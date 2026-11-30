@@ -2598,6 +2598,7 @@ void MainWindow::loadMarkersFile(const QString& filename, bool forceLoading)
       updateMarkActionStates();
 
       markerFileHistory->addFile(filename);
+      markerFile = filename;
 
       statusBar->setStatusMessage(tr("Map Markers loaded."));
     }
@@ -2611,20 +2612,20 @@ void MainWindow::loadMarkersFile(const QString& filename, bool forceLoading)
 
 void MainWindow::appendMarkers()
 {
-  QString file = dialog->openFileDialog(tr("Open and Append Map Markers"),
+  QString filename = dialog->openFileDialog(tr("Open and Append Map Markers"),
                                         tr("Map Marker Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_LNM_MAPMARKERS),
                                         "Map/Markers", atools::documentsDir());
 
-  qDebug() << Q_FUNC_INFO << file;
+  qDebug() << Q_FUNC_INFO << filename;
 
-  if(!file.isEmpty())
+  if(!filename.isEmpty())
   {
-    if(MapMarkers::isMarkersFile(file))
+    if(MapMarkers::isMarkersFile(filename))
     {
       // Load into temporary lists
       QGuiApplication::setOverrideCursor(Qt::WaitCursor);
       MapMarkers markers;
-      markers.restore(file);
+      markers.restore(filename);
       QGuiApplication::restoreOverrideCursor();
 
       // Append selected
@@ -2633,14 +2634,15 @@ void MainWindow::appendMarkers()
       updateActionStates();
       updateMarkActionStates();
 
-      markerFileHistory->addFile(file);
+      markerFileHistory->addFile(filename);
+      markerFile = filename;
 
       statusBar->setStatusMessage(tr("Map Markers loaded."));
     }
     else
     {
-      markerFileHistory->removeFile(file);
-      atools::gui::Dialog::warning(this, tr("The file \"%1\" is no valid map markers file.").arg(file));
+      markerFileHistory->removeFile(filename);
+      atools::gui::Dialog::warning(this, tr("The file \"%1\" is no valid map markers file.").arg(filename));
     }
   }
 }
@@ -2649,10 +2651,12 @@ void MainWindow::saveMarkers()
 {
   qDebug() << Q_FUNC_INFO;
 
+  QString filenameDefault = markerFile.isEmpty() ? tr("Map Markers.lnmmarker") : markerFileHistory->getTopFile();
+
   QString filename = dialog->saveFileDialog(
     tr("Save Map Markers"),
     tr("Map Markers Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_LNM_MAPMARKERS), "lnmmarker", "Map/Markers",
-    atools::documentsDir(), tr("Map Markers.lnmmarker"));
+    atools::documentsDir(), filenameDefault);
 
   if(!filename.isEmpty())
   {
@@ -2661,7 +2665,7 @@ void MainWindow::saveMarkers()
     QGuiApplication::restoreOverrideCursor();
 
     markerFileHistory->addFile(filename);
-
+    markerFile = filename;
     updateActionStates();
     statusBar->setStatusMessage(tr("Map Markers saved."));
   }

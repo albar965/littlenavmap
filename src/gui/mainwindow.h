@@ -622,6 +622,8 @@ private:
   atools::gui::FileHistoryHandler *routeFileHistory = nullptr, *kmlFileHistory = nullptr, *layoutFileHistory = nullptr,
                                   *markerFileHistory = nullptr;
 
+  QString markerFile;
+
   /* Filepath of the inline nav map legend */
   QString legendFile;
 
