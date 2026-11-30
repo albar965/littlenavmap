@@ -168,9 +168,6 @@ void MapContextMenu::buildMainMenu()
   insertAppendRouteMenu(mapMenu);
   mapMenu.addSeparator();
 
-  insertConvertProcedureMenu(mapMenu);
-  mapMenu.addSeparator();
-
   insertDirectToMenu(mapMenu);
   mapMenu.addSeparator();
 
@@ -229,6 +226,9 @@ void MapContextMenu::buildMainMenu()
     subMenuMore->addSeparator();
     insertShowInSearchMenu(*subMenuMore);
     insertShowInRouteMenu(*subMenuMore);
+    subMenuMore->addSeparator();
+
+    insertConvertProcedureMenu(*subMenuMore);
     subMenuMore->addSeparator();
 
     // Used directly in MapWidget::contextMenuEvent()
