@@ -180,7 +180,7 @@ void StatusBar::updateClock() const
       atools::util::HtmlBuilder html(false /* backgroundColorUsed */, NavApp::isGuiStyleDark());
 
       if(OptionData::instance().getFlags().testFlag(opts::ENABLE_TOOLTIPS_LINK))
-        html.small().b(tr("Right click to change time.")).smallEnd().hr();
+        html.small(tr("Right click to change time.")).hr();
 
       html.nobr(tr("Statusbar shows day of month and %1.").arg(statusBarTimeTypeStr), ahtml::BOLD);
 
@@ -501,7 +501,7 @@ void StatusBar::updateConnectionStatusMessageText()
 
     QString tooltipHint;
     if(OptionData::instance().getFlags().testFlag(opts::ENABLE_TOOLTIPS_LINK))
-      tooltipHint = tr("<small><b>Connect to flight simulator or change connection settings in menu \"Tools\"</b></small><hr/>");
+      tooltipHint = tr("<small>Connect to flight simulator or change connection settings in menu \"Tools\"</small><hr/>");
 
     if(onlineConnectionStatusTooltip.isEmpty())
       connectStatusLabel->setToolTip(tooltipHint % connectionStatusTooltip);
@@ -787,12 +787,10 @@ void StatusBar::updateDetailLabelTooltip()
   if(OptionData::instance().getFlags().testFlag(opts::ENABLE_TOOLTIPS_LINK))
 #ifdef Q_OS_MACOS
     tooltipHint =
-      tr("<small><b>Adjust detail levels in menu \"View\" or using \"Command+Mouse Wheel\" and \"Command+Ctrl+Mouse Wheel\"."
-         "</b></small><hr/>");
+      tr("<small>Adjust detail levels in menu \"View\" or using \"Command+Mouse Wheel\" and \"Command+Ctrl+Mouse Wheel\".</small><hr/>");
 #else
     tooltipHint =
-      tr("<small><b>Adjust detail levels in menu \"View\" or using \"Ctrl+Mouse Wheel\" and \"Ctrl+Shift+Mouse Wheel\"."
-         "</b></small><hr/>");
+      tr("<small>Adjust detail levels in menu \"View\" or using \"Ctrl+Mouse Wheel\" and \"Ctrl+Shift+Mouse Wheel\".</small><hr/>");
 #endif
 
   tooltipHint = tooltipHint % tr("Map detail level / text label level.");

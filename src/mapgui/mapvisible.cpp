@@ -74,7 +74,7 @@ void MapVisible::updateVisibleObjectsStatusBar()
       atools::util::HtmlBuilder tooltip(false /* backgroundColorUsed */, NavApp::isGuiStyleDark());
       if(OptionData::instance().getFlags().testFlag(opts::ENABLE_TOOLTIPS_LINK))
         tooltip.text(tr("Click \"Reset Display Settings\" in menu \"View\" to restore to defaults."),
-                     atools::util::html::SMALL | atools::util::html::BOLD).hr().
+                     atools::util::html::SMALL).hr().
         b(tr("Currently shown on map:"));
       tooltip.table();
 
