@@ -1510,8 +1510,12 @@ void MapPainterMark::paintPatternMarkers()
 {
   atools::util::PainterContextSaver saver(context->painter);
   GeoPainter *painter = context->painter;
+
+  bool detail = context->mapLayerText->isPatternInfo();
+  bool detail2 = context->mapLayerText->isPatternInfo2();
+
   const QList<PatternMarker>& patternMarkers = mapPaintWidget->getMapMarkers()->getPatternMarkers().values();
-  float lineWidth = context->szF(context->thicknessMapMarker, (context->mapLayerText->isAirportDiagramRunway() ? 2.5f : 1.5f));
+  float lineWidth = context->szF(context->thicknessMapMarker, (context->mapLayer->isPatternInfo() ? 2.5f : 1.5f));
   context->szFont(context->textSizeRangeMarker);
 
   TextPlacement textPlacement(painter, this, context->screenRect);
@@ -1539,27 +1543,23 @@ void MapPainterMark::paintPatternMarkers()
                           ageo::nmToMeter(marker.departureDistance);
     float finalDist = ageo::nmToMeter(marker.base45Degree ? marker.downwindParallelDistance : marker.finalDistance);
 
-    if(context->mapLayer->isApproach() && scale->getPixelForNm(finalDist) > 5.f)
+    if(context->mapLayer->isPattern() && scale->getPixelForNm(finalDist) > 5.f)
     {
       // Turn point base to final - extend from runway
-      ageo::Pos baseToFinal =
-        marker.position.endpoint(finalDist, ageo::opposedCourseDeg(marker.courseTrue));
+      ageo::Pos baseToFinal = marker.position.endpoint(finalDist, ageo::opposedCourseDeg(marker.courseTrue));
 
       // Turn point downwind to base
-      ageo::Pos downwindToBase =
-        baseToFinal.endpoint(parallelDist, marker.courseTrue + (marker.turnRight ? 90.f : -90.f));
+      ageo::Pos downwindToBase = baseToFinal.endpoint(parallelDist, marker.courseTrue + (marker.turnRight ? 90.f : -90.f));
 
       // Turn point departure to crosswind
-      ageo::Pos departureToCrosswind =
-        marker.position.endpoint(departureDist, marker.courseTrue);
+      ageo::Pos departureToCrosswind = marker.position.endpoint(departureDist, marker.courseTrue);
 
       // Turn point crosswind to downwind
-      ageo::Pos crosswindToDownwind =
-        departureToCrosswind.endpoint(parallelDist, marker.courseTrue + (marker.turnRight ? 90.f : -90.f));
+      ageo::Pos crosswindToDownwind = departureToCrosswind.endpoint(parallelDist, marker.courseTrue + (marker.turnRight ? 90.f : -90.f));
 
       // Calculate bounding rectangle and check if it is at least partially visible
-      ageo::Rect rect =
-        atools::geo::bounding(atools::geo::LineString({baseToFinal, downwindToBase, departureToCrosswind, crosswindToDownwind}));
+      ageo::Rect rect = atools::geo::bounding(atools::geo::LineString({baseToFinal, downwindToBase, departureToCrosswind,
+                                                                       crosswindToDownwind}));
 
       // Expand rect by approximately 2 NM
       rect.inflateMeter(ageo::nmToMeter(2.f), ageo::nmToMeter(2.f));
@@ -1598,7 +1598,7 @@ void MapPainterMark::paintPatternMarkers()
         float angle = static_cast<float>(ageo::angleFromQt(downwind.angle()));
         float oppositeAngle = static_cast<float>(ageo::opposedCourseDeg(ageo::angleFromQt(downwind.angle())));
 
-        if(marker.showEntryExit && context->mapLayerText->isApproachText())
+        if(marker.showEntryExit && detail)
         {
           // Draw a line below to fill the gap because of round edges
           painter->setBrush(Qt::white);
@@ -1635,7 +1635,7 @@ void MapPainterMark::paintPatternMarkers()
         painter->setBrush(Qt::NoBrush);
         painter->drawPath(polygon.getPainterPath());
 
-        if(drawDetails && context->mapLayerText->isApproachText())
+        if(drawDetails && detail2)
         {
           QLineF finalLine(baseFinalPoint, originPoint);
 

@@ -239,6 +239,12 @@ void MapLayer::loadFromXml(atools::util::XmlStreamReader& xmlStream)
       holdingInfo = xmlStream.readElementTextBool();
     else if(xmlStream.name() == QStringLiteral("HoldingInfo2"))
       holdingInfo2 = xmlStream.readElementTextBool();
+    else if(xmlStream.name() == QStringLiteral("Pattern"))
+      pattern = xmlStream.readElementTextBool();
+    else if(xmlStream.name() == QStringLiteral("PatternInfo"))
+      patternInfo = xmlStream.readElementTextBool();
+    else if(xmlStream.name() == QStringLiteral("PatternInfo2"))
+      patternInfo2 = xmlStream.readElementTextBool();
     else if(xmlStream.name() == QStringLiteral("Ils"))
       ils = xmlStream.readElementTextBool();
     else if(xmlStream.name() == QStringLiteral("IlsDetail"))
@@ -407,6 +413,9 @@ QDebug operator<<(QDebug out, const MapLayer& record)
   out << "<Holding>" << record.holding << "</Holding>" << Qt::endl;
   out << "<HoldingInfo>" << record.holdingInfo << "</HoldingInfo>" << Qt::endl;
   out << "<HoldingInfo2>" << record.holdingInfo2 << "</HoldingInfo2>" << Qt::endl;
+  out << "<Pattern>" << record.pattern << "</Pattern>" << Qt::endl;
+  out << "<PatternInfo>" << record.patternInfo << "</PatternInfo>" << Qt::endl;
+  out << "<PatternInfo2>" << record.patternInfo2 << "</PatternInfo2>" << Qt::endl;
   out << "<Ils>" << record.ils << "</Ils>" << Qt::endl;
   out << "<IlsDetail>" << record.ilsDetail << "</IlsDetail>" << Qt::endl;
   out << "<IlsIdent>" << record.ilsIdent << "</IlsIdent>" << Qt::endl;
