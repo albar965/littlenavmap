@@ -95,6 +95,14 @@ public:
   void setOnlineConnectionStatusMessageText(const QString& text, const QString& tooltipText);
 
 private:
+  enum TimeType
+  {
+    TIME_REAL_UTC,
+    TIME_REAL_LOCAL,
+    TIME_SIM_UTC,
+    TIME_SIM_LOCAL
+  };
+
   /* Map zoom changed */
   void distanceChanged();
 
@@ -129,7 +137,7 @@ private:
                          const QString& tooltip = QString()) const;
   void customContextMenuRequested(const QPoint& point);
 
-  QString dateTimeString(const QDateTime& datetime, const QString& invalidStr, bool sim) const;
+  QString dateTimeString(const QDateTime& datetime, StatusBar::TimeType timeType, bool connected) const;
 
   void showStatusBarToggled(bool checked);
 
@@ -181,15 +189,7 @@ private:
 
   QTimer clockTimer /* MainWindow::updateClock() every second */;
 
-  enum TimeType
-  {
-    TIME_UTC_REAL,
-    TIME_LOCAL_REAL,
-    TIME_UTC_SIM,
-    TIME_LOCAL_SIM
-  };
-
-  TimeType timeType = TIME_UTC_REAL;
+  TimeType timeType = TIME_REAL_UTC;
   QStatusBar *statusBar = nullptr;
 };
 
