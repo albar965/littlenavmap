@@ -78,7 +78,7 @@ public:
 
   /* Default file dialogs for opening and saving.
    *  Offers the INI format as alternative if oldFormat is not null. */
-  QString saveAsFileDialog(const QString& filepath, bool *oldFormat = nullptr) const;
+  QString saveAsFileDialog(const QString& filepath) const;
   QString openFileDialog() const;
 
   /* Ask user if data can be deleted when quitting.

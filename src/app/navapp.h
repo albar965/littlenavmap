@@ -352,6 +352,8 @@ public:
 
   static QString getDatabaseAiracCycleSim();
   static QString getDatabaseAiracCycleNav();
+  static QString getDatabaseSourceSim();
+  static QString getDatabaseSourceNav();
 
   /* True if online data and ATC centers are available */
   static bool hasOnlineData();

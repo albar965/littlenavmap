@@ -554,7 +554,11 @@ void LogdataController::recordFlightplanAndPerf(atools::sql::SqlRecord& record)
   else
     record.setValue("flightplan", FlightplanIO().saveLnmGz(fp)); // blob
 
-  record.setValue("aircraft_perf", NavApp::getAircraftPerformance().saveXmlGz()); // blob
+  atools::fs::perf::AircraftPerf perf = NavApp::getAircraftPerformance();
+  perf.setMetadata(NavApp::getDatabaseSourceSim(), NavApp::getDatabaseAiracCycleSim(),
+                   NavApp::getDatabaseSourceNav(), NavApp::getDatabaseAiracCycleNav());
+
+  record.setValue("aircraft_perf", perf.saveXmlGz()); // blob
 }
 
 void LogdataController::resetTakeoffLandingDetection()
@@ -1381,6 +1385,8 @@ void LogdataController::perfAttachLnmperf(atools::sql::SqlRecord *record, const 
       perf.load(filename);
 
       // Save in new XML format ============
+      perf.setMetadata(NavApp::getDatabaseSourceSim(), NavApp::getDatabaseAiracCycleSim(),
+                       NavApp::getDatabaseSourceNav(), NavApp::getDatabaseAiracCycleNav());
       record->setValue("aircraft_perf", perf.saveXmlGz());
     }
     else

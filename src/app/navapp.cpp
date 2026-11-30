@@ -1264,6 +1264,16 @@ QString NavApp::getDatabaseAiracCycleNav()
   return databaseMetaNav != nullptr ? databaseMetaNav->getAiracCycle() : QStringLiteral();
 }
 
+QString NavApp::getDatabaseSourceSim()
+{
+  return databaseMetaSim != nullptr ? databaseMetaSim->getDataSource() : QStringLiteral();
+}
+
+QString NavApp::getDatabaseSourceNav()
+{
+  return databaseMetaNav != nullptr ? databaseMetaNav->getDataSource() : QStringLiteral();
+}
+
 bool NavApp::hasOnlineData()
 {
   return onlinedataController->hasData();

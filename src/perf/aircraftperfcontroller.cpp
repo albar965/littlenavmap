@@ -410,6 +410,8 @@ bool AircraftPerfController::save()
     bool retval = true;
     try
     {
+      perf->setMetadata(NavApp::getDatabaseSourceSim(), NavApp::getDatabaseAiracCycleSim(),
+                        NavApp::getDatabaseSourceNav(), NavApp::getDatabaseAiracCycleNav());
       perf->saveXml(currentFilename);
       fileHistory->addFile(currentFilename);
       changed = false;
@@ -472,23 +474,11 @@ bool AircraftPerfController::saveAsStr(const QString& string) const
   return retval;
 }
 
-QString AircraftPerfController::saveAsFileDialog(const QString& filepath, bool *oldFormat) const
+QString AircraftPerfController::saveAsFileDialog(const QString& filepath) const
 {
-  QString nameFilter;
-
-  if(oldFormat != nullptr)
-    nameFilter = tr("Aircraft Performance Files %1;;Aircraft Performance Files old Format %2;;All Files (*)").
-                 arg(lnm::FILE_PATTERN_AIRCRAFT_PERF).arg(lnm::FILE_PATTERN_AIRCRAFT_PERF_INI);
-  else
-    nameFilter = tr("Aircraft Performance Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_AIRCRAFT_PERF);
-
-  int nameFilterIndex = 0;
   QString file = atools::gui::Dialog(mainWindow).saveFileDialog(
-    tr("Save Aircraft Performance File"), nameFilter, "lnmperf", "AircraftPerformance/",
-    QStringLiteral(), filepath, false /* dontComfirmOverwrite */, false /* autoNumberFilename */, &nameFilterIndex);
-
-  if(oldFormat != nullptr)
-    *oldFormat = nameFilterIndex == 1;
+    tr("Save Aircraft Performance File"), tr("Aircraft Performance Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_AIRCRAFT_PERF),
+    "lnmperf", "AircraftPerformance/", QStringLiteral(), filepath, false /* dontComfirmOverwrite */, false /* autoNumberFilename */);
 
   return file;
 }
@@ -508,17 +498,15 @@ bool AircraftPerfController::saveAs()
 
   try
   {
-    bool oldFormat = false;
     QString perfFile = saveAsFileDialog(currentFilename.isEmpty() ?
                                         atools::cleanFilename(perf->getName()) % ".lnmperf" :
-                                        QFileInfo(currentFilename).fileName(), &oldFormat);
+                                        QFileInfo(currentFilename).fileName());
     if(!perfFile.isEmpty())
     {
       currentFilename = perfFile;
-      if(oldFormat)
-        perf->saveIni(perfFile);
-      else
-        perf->saveXml(perfFile);
+      perf->setMetadata(NavApp::getDatabaseSourceSim(), NavApp::getDatabaseAiracCycleSim(),
+                        NavApp::getDatabaseSourceNav(), NavApp::getDatabaseAiracCycleNav());
+      perf->saveXml(perfFile);
       changed = false;
       retval = true;
       fileHistory->addFile(perfFile);
