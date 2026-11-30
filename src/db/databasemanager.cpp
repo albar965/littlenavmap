@@ -441,8 +441,7 @@ void DatabaseManager::checkCopyAndPrepareDatabases()
     if(appCycleNum > settingsCycleNum || (appCycleNum == settingsCycleNum && appLastLoad > settingsLastLoad))
     {
       // We have a database in the application folder and it is newer than the one in the settings folder
-      atools::gui::SimpleWaitDialog simpleWaitDialog(parentWidget, tr("Preparing %1 Database ...").
-                                               arg(FsPaths::typeToDisplayName(FsPaths::NAVIGRAPH)));
+      Application::showSplashScreenMessage(tr("Preparing %1 Database ...").arg(FsPaths::typeToDisplayName(FsPaths::NAVIGRAPH)));
 
       bool resultRemove = true, resultCopy = false;
       // Remove target
@@ -455,8 +454,6 @@ void DatabaseManager::checkCopyAndPrepareDatabases()
       // Copy to target
       if(resultRemove)
       {
-        simpleWaitDialog.setLabelText(tr("Preparing %1 Database: Copying file ...").
-                                      arg(FsPaths::typeToDisplayName(FsPaths::NAVIGRAPH)));
         resultCopy = QFile(appDb).copy(settingsDb);
         qDebug() << Q_FUNC_INFO << "copied" << appDb << "to" << settingsDb << resultCopy;
       }
@@ -466,16 +463,12 @@ void DatabaseManager::checkCopyAndPrepareDatabases()
       {
         SqlDatabase tempDb(dbtools::DATABASE_NAME_TEMP);
         dbtools::openDatabaseFile(&tempDb, settingsDb, false /* readonly */, true /* createSchema */);
-        simpleWaitDialog.setLabelText(tr("Preparing %1 Database: Creating indexes ...").
-                                      arg(FsPaths::typeToDisplayName(FsPaths::NAVIGRAPH)));
         NavDatabase::runPreparationScript(tempDb);
 
-        simpleWaitDialog.setLabelText(tr("Preparing %1 Database: Analyzing ...").arg(FsPaths::typeToDisplayName(FsPaths::NAVIGRAPH)));
         tempDb.analyze();
         dbtools::closeDatabaseFile(&tempDb);
         settingsNeedsPreparation = false;
       }
-      simpleWaitDialog.close();
 
       if(!resultRemove)
         Dialog::warning(parentWidget, tr("Deleting of database<br/><br/>\"%1\"<br/><br/>failed.<br/><br/>"
@@ -489,8 +482,7 @@ void DatabaseManager::checkCopyAndPrepareDatabases()
 
   if(settingsNeedsPreparation && hasSettingsMeta)
   {
-    atools::gui::SimpleWaitDialog simpleWaitDialog(parentWidget, tr("Preparing %1 Database ...").
-                                             arg(FsPaths::typeToDisplayName(FsPaths::NAVIGRAPH)));
+    Application::showSplashScreenMessage(tr("Preparing %1 Database ...").arg(FsPaths::typeToDisplayName(FsPaths::NAVIGRAPH)));
 
     SqlDatabase tempDb(dbtools::DATABASE_NAME_TEMP);
     dbtools::openDatabaseFile(&tempDb, settingsDb, false /* readonly */, true /* createSchema */);
@@ -675,7 +667,8 @@ void DatabaseManager::insertSimSwitchActions()
 #if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
     QDate validTo = QDate::fromString(meta.getValidThrough().mid(4, 4) % meta.getValidThrough().right(2), "ddMMyy", 2000);
 #else
-    QDate validTo = QDate::fromString(meta.getValidThrough().mid(4, 4) % QStringLiteral("20") % meta.getValidThrough().right(2), "ddMMyyyy");
+    QDate validTo = QDate::fromString(meta.getValidThrough().mid(4, 4) % QStringLiteral("20") % meta.getValidThrough().right(2),
+                                      "ddMMyyyy");
 #endif
     if(!cycle.isEmpty())
     {
