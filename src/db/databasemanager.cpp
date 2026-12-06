@@ -169,7 +169,7 @@ DatabaseManager::DatabaseManager(QWidget *parent, bool verbose)
     databaseNavAirspace = new SqlDatabase(dbtools::DATABASE_NAME_NAV_AIRSPACE);
 
     // Open user point database =================================
-    openWriteableDatabase(databaseUser, "userdata", true /* backup */);
+    openWriteableDatabase(databaseUser, "userdata", {"userdata", "undo_data"}, true /* backup */);
     userdataManager = new atools::fs::userdata::UserdataManager(databaseUser);
     if(!userdataManager->hasSchema())
       userdataManager->createSchema(false /* verboseLogging */);
@@ -177,7 +177,7 @@ DatabaseManager::DatabaseManager(QWidget *parent, bool verbose)
       userdataManager->updateSchema();
 
     // Open logbook database =================================
-    openWriteableDatabase(databaseLogbook, "logbook", true /* backup */);
+    openWriteableDatabase(databaseLogbook, "logbook", {"logbook", "undo_data"}, true /* backup */);
     logdataManager = new atools::fs::userdata::LogdataManager(databaseLogbook);
     if(!logdataManager->hasSchema())
       logdataManager->createSchema(false /* verboseLogging */);
@@ -185,7 +185,7 @@ DatabaseManager::DatabaseManager(QWidget *parent, bool verbose)
       logdataManager->updateSchema();
 
     // Open user airspace database =================================
-    openWriteableDatabase(databaseUserAirspace, "userairspace", false /* backup */);
+    openWriteableDatabase(databaseUserAirspace, "userairspace", QStringList(), false /* backup */);
     if(!SqlUtil(databaseUserAirspace).hasTable("boundary"))
     {
       SqlTransaction transaction(databaseUserAirspace);
@@ -195,7 +195,7 @@ DatabaseManager::DatabaseManager(QWidget *parent, bool verbose)
     }
 
     // Open track database =================================
-    openWriteableDatabase(databaseTrack, "track", false /* backup */);
+    openWriteableDatabase(databaseTrack, "track", QStringList(), false /* backup */);
     trackManager = new TrackManager(databaseTrack, databaseNav);
     trackManager->createSchema(false /* verboseLogging */);
     // trackManager->initQueries();
@@ -203,7 +203,7 @@ DatabaseManager::DatabaseManager(QWidget *parent, bool verbose)
     // Open online network database ==============================
     bool verbose = settings.getAndStoreValue(lnm::OPTIONS_WHAZZUP_PARSER_DEBUG, false).toBool();
 
-    openWriteableDatabase(databaseOnline, "onlinedata", false /* backup */);
+    openWriteableDatabase(databaseOnline, "onlinedata", QStringList(), false /* backup */);
     onlinedataManager = new atools::fs::online::OnlinedataManager(databaseOnline, verbose);
     onlinedataManager->createSchema();
     onlinedataManager->initQueries();
@@ -939,30 +939,44 @@ void DatabaseManager::switchSimInternal(atools::fs::FsPaths::SimulatorType type)
   checkDatabaseVersion();
 }
 
-void DatabaseManager::openWriteableDatabase(atools::sql::SqlDatabase *database, const QString& name, bool backup)
+void DatabaseManager::openWriteableDatabase(atools::sql::SqlDatabase *database, const QString& name, const QStringList& tables, bool backup)
 {
-  QString databaseName = databaseDirectory % QDir::separator() % lnm::DATABASE_PREFIX % name % lnm::DATABASE_SUFFIX;
+  const QString databaseName = databaseDirectory % QDir::separator() % lnm::DATABASE_PREFIX % name % lnm::DATABASE_SUFFIX;
 
-  QString databaseNameBackup = databaseDirectory % QDir::separator() % QFileInfo(databaseName).baseName() % "_backup" %
-                               lnm::DATABASE_SUFFIX;
+  const QString databaseNameBackup = databaseDirectory % QDir::separator() % QFileInfo(databaseName).baseName() % "_backup" %
+                                     lnm::DATABASE_SUFFIX;
 
   try
   {
+    bool open = false;
     if(backup)
     {
-      // Roll copies
-      // .../ABarthel/little_navmap_db/little_navmap_userdata_backup.sqlite
-      // .../ABarthel/little_navmap_db/little_navmap_userdata_backup.sqlite.1
-      atools::io::FileRoller roller(1);
-      roller.rollFile(databaseNameBackup);
+      dbtools::openDatabaseFileExt(database, databaseName, false /* readonly */, false /* createSchema */,
+                                   false /* exclusive */, false /* auto transactions */);
+      open = true;
 
-      // Copy database before opening
-      bool result = QFile(databaseName).copy(databaseNameBackup);
-      qInfo() << Q_FUNC_INFO << "Copied" << databaseName << "to" << databaseNameBackup << "result" << result;
+      // Only roll backups if at least one database table exists in the current one and has rows
+      if(SqlUtil(database).hasRows(tables))
+      {
+        dbtools::closeDatabaseFile(database);
+        open = false;
+
+        // Roll the backup - moves backup files but not the original
+        // .../ABarthel/little_navmap_db/little_navmap_userdata_backup.sqlite
+        // .../ABarthel/little_navmap_db/little_navmap_userdata_backup.sqlite.1
+        // .../ABarthel/little_navmap_db/little_navmap_userdata_backup.sqlite.2
+        // .../ABarthel/little_navmap_db/little_navmap_userdata_backup.sqlite.3
+        atools::io::FileRoller roller(3);
+        roller.rollFile(databaseNameBackup);
+
+        // Copy database to the first backup before opening
+        atools::io::FileRoller::copyFile(databaseName, databaseNameBackup);
+      }
     }
 
-    dbtools::openDatabaseFileExt(database, databaseName, false /* readonly */, false /* createSchema */,
-                                 false /* exclusive */, false /* auto transactions */);
+    if(!open)
+      dbtools::openDatabaseFileExt(database, databaseName, false /* readonly */, false /* createSchema */,
+                                   false /* exclusive */, false /* auto transactions */);
   }
   catch(atools::sql::SqlException& e)
   {
