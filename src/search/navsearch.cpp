@@ -296,7 +296,8 @@ void NavSearch::restoreState()
     ui->actionNavSearchShowSceneryOptions->setChecked(false);
   }
 
-  comboBoxHandler->restoreState();
+  comboBoxHandler->restoreState(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_SEARCH) &&
+                                !NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_INFO_SEARCH));
 
   finishRestore();
 }

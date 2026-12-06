@@ -357,7 +357,7 @@ void ConnectDialog::restoreState()
                        ui->tabWidgetConnect, ui->checkBoxConnectFetchAiAircraftXp, ui->checkBoxConnectFetchAiAircraftFsx,
                        ui->checkBoxConnectFetchAiShipFsx, ui->checkBoxConnectFetchAiShipXp});
 
-  comboBoxHandler->restoreState();
+  comboBoxHandler->restoreState(true /* restoreEditField */);
 
   updateButtonStates();
   updateWarningMessage();

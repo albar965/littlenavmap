@@ -131,6 +131,12 @@ bool Column::isWidgetEnabled() const
     return false;
 }
 
+const QString Column::getCleanDisplayName() const
+{
+  QString dispName = getDisplayName();
+  return dispName.replace(QStringLiteral("-\n"), QString()).replace('\n', ' ');
+}
+
 Column& Column::defaultSortOrder(Qt::SortOrder order)
 {
   colDefaultSortOrd = order;

@@ -60,7 +60,7 @@ const static QSet<QString> AIRPORT_NUMBER_COLUMNS({"num_approach", "num_runway_h
                                                    "num_parking_ga_ramp", "num_parking_cargo", "num_parking_mil_cargo",
                                                    "num_parking_mil_combat", "num_helipad"});
 
-AirportSearch::AirportSearch(MainWindow *parent, QTableView *tableView, si::TabSearchId tabWidgetIndex)
+AirportSearch::AirportSearch(MainWindow * parent, QTableView * tableView, si::TabSearchId tabWidgetIndex)
   : SearchBaseTable(parent, tableView, new ColumnList("airport", "airport_id"), tabWidgetIndex)
 {
   setObjectName("AirportSearch");
@@ -463,7 +463,8 @@ void AirportSearch::restoreState()
   // Adapt min/max in spin boxes for random plan search
   keepRandomFlightRangeSane();
 
-  comboBoxHandler->restoreState();
+  comboBoxHandler->restoreState(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_SEARCH) &&
+                                !NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_INFO_SEARCH));
 
   finishRestore();
 }
@@ -536,7 +537,7 @@ QString AirportSearch::formatModelData(const Column *col, const QVariant& displa
      col->getColumnName() == QStringLiteral("unicom_frequency"))
   {
     if(displayRoleValue.isNull())
-      return QStringLiteral();
+      return QString();
     else
       return QLocale().toString(atools::fs::util::roundComFrequency(displayRoleValue.toInt()), 'f', 3);
   }
@@ -547,7 +548,7 @@ QString AirportSearch::formatModelData(const Column *col, const QVariant& displa
   else if(col->getColumnName() == QStringLiteral("mag_var"))
     return map::magvarText(displayRoleValue.toFloat(), true /* shortText */, false /* degSign */);
   else if(AIRPORT_NUMBER_COLUMNS.contains(col->getColumnName()))
-    return displayRoleValue.toInt() > 0 ? displayRoleValue.toString() : QStringLiteral();
+    return displayRoleValue.toInt() > 0 ? displayRoleValue.toString() : QString();
   else if(col->getColumnName() == QStringLiteral("longest_runway_surface"))
     return map::surfaceName(displayRoleValue.toString());
   else if(col->getColumnName() == QStringLiteral("largest_parking_ramp"))
@@ -752,8 +753,7 @@ void AirportSearch::randomFlightClicked(bool showDialog)
     // Departure and destination random ================================
     choiceDialog.addRadioButton(RANDOM_ALL, RANDOM_BUTTON_GROUP,
                                 tr("&Let select departure and destination airport\n"
-                                   "from airport search result table at random."),
-                                QStringLiteral(), true /* checked */);
+                                   "from airport search result table at random."), QString(), true /* checked */);
 
     choiceDialog.addLine(QFrame::Plain, 1, lineColor);
 
