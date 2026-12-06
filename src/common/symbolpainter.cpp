@@ -666,7 +666,7 @@ void SymbolPainter::drawWindPointer(QPainter *painter, float x, float y, float s
   {
     painter->translate(x, y);
     painter->rotate(atools::geo::normalizeCourse(dir + 180.f));
-    painter->drawPixmap(QPointF(-windPointerPixmap->width() / 2.f, -windPointerPixmap->height() / 2.f), *windPointerPixmap);
+    painter->drawPixmap(QPointF(-size / 2.f, -size / 2.f), *windPointerPixmap);
     painter->resetTransform();
   }
 }

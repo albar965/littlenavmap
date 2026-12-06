@@ -518,7 +518,7 @@ void MapPainterVehicle::appendSpeedText(QStringList& texts, const SimConnectAirc
 
 void MapPainterVehicle::paintWindPointerAndText(const atools::fs::sc::SimConnectUserAircraft& aircraft) const
 {
-  float windPointerSize = static_cast<float>(QFontMetricsF(context->painter->font()).height()) * 2.f * 1.25f;
+  float windPointerSize = static_cast<float>(context->painter->fontMetrics().height()) * 2.f * 1.25f;
   float windDirection = aircraft.getWindDirectionDegT();
   bool windPointerDrawn = false;
   float yOffset = 0.f;
