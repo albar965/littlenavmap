@@ -54,7 +54,8 @@ using atools::sql::SqlRecord;
 using atools::sql::SqlColumn;
 using atools::geo::Pos;
 
-const QStringList UserdataController::USERPOINT_NAV_TYPES({"Waypoint", "VOR", "NDB", "VRP"});
+const QSet<QString> UserdataController::USERPOINT_NAV_TYPES({"DME", "NDB", "Radio Range", "TACAN", "VORDME", "VORTAC", "VOR", "VRP",
+                                                           "Waypoint"});
 
 UserdataController::UserdataController(atools::fs::userdata::UserdataManager *userdataManager, QWidget *parent)
   : manager(userdataManager), parentWidget(parent)
@@ -167,7 +168,7 @@ void UserdataController::enableCategoryOnMap(const QString& category)
   if(icons->hasType(category))
   {
     if(!selectedTypesMap.contains(category))
-      selectedTypesMap.insert(category, QStringLiteral());
+      selectedTypesMap.insert(category, QString());
   }
   else
     selectedUnknownType = true;
@@ -181,7 +182,7 @@ void UserdataController::addToolbarButton()
   userdataToolButton->setObjectName(QStringLiteral("userdataToolButton"));
 
   // Create and add toolbar button =====================================
-  userdataToolButton->setIcon(QIcon(":/littlenavmap/resources/icons/userpoint_POI.svg"));
+  userdataToolButton->setIcon(QIcon(QStringLiteral(":/littlenavmap/resources/icons/userpoint_POI.svg")));
   userdataToolButton->setPopupMode(QToolButton::InstantPopup);
   userdataToolButton->setToolTip(tr("Select userpoints for display"));
   userdataToolButton->setStatusTip(userdataToolButton->toolTip());
@@ -304,7 +305,7 @@ void UserdataController::actionsToTypes()
   for(QAction *action : std::as_const(actions))
   {
     if(action->isChecked())
-      selectedTypesMap.insert(action->data().toString(), QStringLiteral());
+      selectedTypesMap.insert(action->data().toString(), QString());
   }
 
   selectedUnknownType = actionUnknown->isChecked();
@@ -336,7 +337,7 @@ void UserdataController::restoreState()
   // Get the list of icons found the last time which allows to identify new types and enable them per default
 
   for(const QString& key : settings.valueStrList(lnm::MAP_USERDATA_ALL))
-    allLastFoundTypesMap.insert(key, QStringLiteral());
+    allLastFoundTypesMap.insert(key, QString());
 
   if(allLastFoundTypesMap.isEmpty())
     allLastFoundTypesMap = allTypesMap;
@@ -353,7 +354,7 @@ void UserdataController::restoreState()
     for(const QString& type : list)
     {
       if(allTypesMap.contains(type))
-        selectedTypesMap.insert(type, QStringLiteral());
+        selectedTypesMap.insert(type, QString());
     }
 
     // Now check for types that are new and not included in the last saved list and enable them
@@ -361,7 +362,7 @@ void UserdataController::restoreState()
     {
       const QString& type = it.key();
       if(!allLastFoundTypesMap.contains(type))
-        selectedTypesMap.insert(type, QStringLiteral());
+        selectedTypesMap.insert(type, QString());
     }
 
     allLastFoundTypesMap = allTypesMap;
@@ -406,16 +407,16 @@ void UserdataController::addUserpointFromMap(const map::MapResult& result, atool
     {
       const map::MapAirport& ap = result.airports.constFirst();
 
-      prefillRec.appendFieldAndValue("ident", ap.displayIdent()).appendFieldAndValue("name", ap.name).
-      appendFieldAndValue("region", ap.region);
+      prefillRec.appendFieldAndValue(QStringLiteral("ident"), ap.displayIdent()).appendFieldAndValue(QStringLiteral("name"), ap.name).
+      appendFieldAndValue(QStringLiteral("region"), ap.region);
 
       if(airportAddon)
         // Addon type to highlight add-on airports
-        prefillRec.appendFieldAndValue("type", "Addon").
-        appendFieldAndValue("visible_from", 5000.f /* NM */).
-        appendFieldAndValueIf("tags", NavApp::getCurrentSimulatorShortName());
+        prefillRec.appendFieldAndValue(QStringLiteral("type"), QStringLiteral("Addon")).
+        appendFieldAndValue(QStringLiteral("visible_from"), 5000.f /* NM */).
+        appendFieldAndValueIf(QStringLiteral("tags"), NavApp::getCurrentSimulatorShortName());
       else
-        prefillRec.appendFieldAndValue("type", "Airport");
+        prefillRec.appendFieldAndValue(QStringLiteral("type"), QStringLiteral("Airport"));
 
       pos = ap.position;
     }
@@ -424,61 +425,61 @@ void UserdataController::addUserpointFromMap(const map::MapResult& result, atool
       const map::MapVor& vor = result.vors.constFirst();
 
       // Determine default type
-      QString type = "VOR";
+      QString type = QStringLiteral("VOR");
       if(vor.tacan)
-        type = "TACAN";
+        type = QStringLiteral("TACAN");
       else if(vor.vortac)
-        type = "VORTAC";
+        type = QStringLiteral("VORTAC");
       else if(vor.dmeOnly)
-        type = "DME";
+        type = QStringLiteral("DME");
       else if(vor.hasDme)
-        type = "VORDME";
+        type = QStringLiteral("VORDME");
       else
-        type = "VOR";
+        type = QStringLiteral("VOR");
 
-      prefillRec.appendFieldAndValue("ident", vor.ident)
-      .appendFieldAndValue("name", map::vorText(vor))
-      .appendFieldAndValue("type", type)
-      .appendFieldAndValue("region", vor.region);
+      prefillRec.appendFieldAndValue(QStringLiteral("ident"), vor.ident)
+      .appendFieldAndValue(QStringLiteral("name"), map::vorText(vor))
+      .appendFieldAndValue(QStringLiteral("type"), type)
+      .appendFieldAndValue(QStringLiteral("region"), vor.region);
       pos = vor.position;
     }
     else if(result.hasNdb())
     {
       const map::MapNdb& ndb = result.ndbs.constFirst();
-      prefillRec.appendFieldAndValue("ident", ndb.ident)
-      .appendFieldAndValue("name", map::ndbText(ndb))
-      .appendFieldAndValue("type", "NDB")
-      .appendFieldAndValue("region", ndb.region);
+      prefillRec.appendFieldAndValue(QStringLiteral("ident"), ndb.ident)
+      .appendFieldAndValue(QStringLiteral("name"), map::ndbText(ndb))
+      .appendFieldAndValue(QStringLiteral("type"), QStringLiteral("NDB"))
+      .appendFieldAndValue(QStringLiteral("region"), ndb.region);
       pos = ndb.position;
     }
     else if(result.hasWaypoints())
     {
       const map::MapWaypoint& wp = result.waypoints.constFirst();
-      prefillRec.appendFieldAndValue("ident", wp.ident)
-      .appendFieldAndValue("name", map::waypointText(wp))
-      .appendFieldAndValue("type", "Waypoint")
-      .appendFieldAndValue("region", wp.region);
+      prefillRec.appendFieldAndValue(QStringLiteral("ident"), wp.ident)
+      .appendFieldAndValue(QStringLiteral("name"), map::waypointText(wp))
+      .appendFieldAndValue(QStringLiteral("type"), QStringLiteral("Waypoint"))
+      .appendFieldAndValue(QStringLiteral("region"), wp.region);
       pos = wp.position;
     }
     else if(result.hasUserpoints())
     {
       const map::MapUserpoint& up = result.userpoints.constFirst();
-      prefillRec.appendFieldAndValue("ident", up.ident)
-      .appendFieldAndValue("name", up.name)
-      .appendFieldAndValue("type", up.userpointType)
-      .appendFieldAndValue("region", up.region);
-      // .appendFieldAndValue("description", up.description)
-      // .appendFieldAndValue("tags", up.tags)
+      prefillRec.appendFieldAndValue(QStringLiteral("ident"), up.ident)
+      .appendFieldAndValue(QStringLiteral("name"), up.name)
+      .appendFieldAndValue(QStringLiteral("type"), up.userpointType)
+      .appendFieldAndValue(QStringLiteral("region"), up.region);
+      // .appendFieldAndValue(QStringLiteral("description"), up.description)
+      // .appendFieldAndValue(QStringLiteral("tags"), up.tags)
       pos = up.position;
     }
     else
-      prefillRec.appendFieldAndValue("type", UserdataDialog::DEFAULT_TYPE);
+      prefillRec.appendFieldAndValue(QStringLiteral("type"), UserdataDialog::DEFAULT_TYPE);
 
     if(NavApp::isGlobeOfflineProvider() && (atools::almostEqual(pos.getAltitude(), 0.f) ||
                                             !(pos.getAltitude() < map::INVALID_ALTITUDE_VALUE)))
       pos.setAltitude(NavApp::getElevationProvider()->getElevationFt(pos));
 
-    prefillRec.appendFieldAndValue("altitude", pos.getAltitude());
+    prefillRec.appendFieldAndValue(QStringLiteral("altitude"), pos.getAltitude());
 
     if(airportAddon)
       addUserpointInternalAddon(pos, prefillRec);
@@ -495,9 +496,9 @@ void UserdataController::deleteUserpointFromMap(int id)
 void UserdataController::moveUserpointFromMap(const map::MapUserpoint& userpoint)
 {
   SqlRecord rec;
-  rec.appendFieldAndValue("lonx", userpoint.position.getLonX());
-  rec.appendFieldAndValue("laty", userpoint.position.getLatY());
-  rec.appendFieldAndValue("last_edit_timestamp", atools::convertToIsoWithOffset(QDateTime::currentDateTime()));
+  rec.appendFieldAndValue(QStringLiteral("lonx"), userpoint.position.getLonX());
+  rec.appendFieldAndValue(QStringLiteral("laty"), userpoint.position.getLatY());
+  rec.appendFieldAndValue(QStringLiteral("last_edit_timestamp"), atools::convertToIsoWithOffset(QDateTime::currentDateTime()));
 
   SqlTransaction transaction(manager->getDatabase());
 
@@ -525,12 +526,13 @@ map::MapUserpoint UserdataController::getUserpointById(int id)
   return obj;
 }
 
-QList<map::MapUserpoint> UserdataController::getUserpointsByIdent(const QString& ident, const QStringList& types)
+QList<map::MapUserpoint> UserdataController::getUserpointsByIdent(const QString& ident, const QSet<QString>& types)
 {
   QList<map::MapUserpoint> userpoints;
-  for(const SqlRecord& record: manager->getRecords("ident", ident))
+  const QList<SqlRecord> records = manager->getRecords(QStringLiteral("ident"), ident);
+  for(const SqlRecord& record : records)
   {
-    if(types.isEmpty() || types.contains(record.valueStr("type")))
+    if(types.isEmpty() || types.contains(record.valueStr(QStringLiteral("type"))))
     {
       map::MapUserpoint userpoint;
       MapTypesFactory().fillUserdataPoint(record, userpoint);
@@ -567,19 +569,19 @@ void UserdataController::addUserpointInternalAddon(const atools::geo::Pos& pos, 
   *lastAddedRecord = rec;
 
   // Set id to null to let userdata manager select id
-  if(lastAddedRecord->contains("userdata_id"))
-    lastAddedRecord->setNull("userdata_id");
+  if(lastAddedRecord->contains(QStringLiteral("userdata_id")))
+    lastAddedRecord->setNull(QStringLiteral("userdata_id"));
 
   lastAddedRecord->setEmptyStringsToNull();
 
-  lastAddedRecord->appendFieldAndValue("last_edit_timestamp", atools::convertToIsoWithOffset(QDateTime::currentDateTime()));
+  lastAddedRecord->appendFieldAndValue(QStringLiteral("last_edit_timestamp"), atools::convertToIsoWithOffset(QDateTime::currentDateTime()));
 
   if(pos.isValid())
   {
     // Take coordinates for prefill if given
-    lastAddedRecord->appendFieldAndValue("lonx", pos.getLonX()).appendFieldAndValue("laty", pos.getLatY());
+    lastAddedRecord->appendFieldAndValue(QStringLiteral("lonx"), pos.getLonX()).appendFieldAndValue(QStringLiteral("laty"), pos.getLatY());
     if(pos.getAltitude() < map::INVALID_ALTITUDE_VALUE)
-      lastAddedRecord->appendFieldAndValue("altitude", pos.getAltitude());
+      lastAddedRecord->appendFieldAndValue(QStringLiteral("altitude"), pos.getAltitude());
   }
 
   // Add to database
@@ -588,7 +590,7 @@ void UserdataController::addUserpointInternalAddon(const atools::geo::Pos& pos, 
   transaction.commit();
 
   // Enable category on map for new type
-  enableCategoryOnMap(lastAddedRecord->valueStr("type"));
+  enableCategoryOnMap(lastAddedRecord->valueStr(QStringLiteral("type")));
 
   emit refreshUserdataSearch(false /* loadAll */, false /* keepSelection */, true /* force */);
   emit userdataChanged();
@@ -616,15 +618,15 @@ void UserdataController::addUserpointInternal(int id, const atools::geo::Pos& po
     // Otherwise fill nothing
     rec = manager->getEmptyRecord();
 
-  if(rec.valueStr("type").isEmpty())
-    rec.setValue("type", UserdataDialog::DEFAULT_TYPE);
+  if(rec.valueStr(QStringLiteral("type")).isEmpty())
+    rec.setValue(QStringLiteral("type"), UserdataDialog::DEFAULT_TYPE);
 
   if(pos.isValid())
   {
     // Take coordinates for prefill if given
-    rec.appendFieldAndValue("lonx", pos.getLonX()).appendFieldAndValue("laty", pos.getLatY());
+    rec.appendFieldAndValue(QStringLiteral("lonx"), pos.getLonX()).appendFieldAndValue(QStringLiteral("laty"), pos.getLatY());
     if(pos.getAltitude() < map::INVALID_ALTITUDE_VALUE)
-      rec.appendFieldAndValue("altitude", pos.getAltitude());
+      rec.appendFieldAndValue(QStringLiteral("altitude"), pos.getAltitude());
   }
 
 #ifdef DEBUG_INFORMATION
@@ -640,16 +642,16 @@ void UserdataController::addUserpointInternal(int id, const atools::geo::Pos& po
   {
     *lastAddedRecord = dlg.getRecord();
 
-    if(lastAddedRecord->contains("import_file_path"))
-      lastAddedRecord->setNull("import_file_path");
+    if(lastAddedRecord->contains(QStringLiteral("import_file_path")))
+      lastAddedRecord->setNull(QStringLiteral("import_file_path"));
 
 #ifdef DEBUG_INFORMATION
     qDebug() << Q_FUNC_INFO << rec;
 #endif
 
     // Set id to null to let userdata manager select id
-    if(lastAddedRecord->contains("userdata_id"))
-      lastAddedRecord->setNull("userdata_id");
+    if(lastAddedRecord->contains(QStringLiteral("userdata_id")))
+      lastAddedRecord->setNull(QStringLiteral("userdata_id"));
 
     lastAddedRecord->setEmptyStringsToNull();
 
@@ -659,7 +661,7 @@ void UserdataController::addUserpointInternal(int id, const atools::geo::Pos& po
     transaction.commit();
 
     // Enable category on map for new type
-    enableCategoryOnMap(lastAddedRecord->valueStr("type"));
+    enableCategoryOnMap(lastAddedRecord->valueStr(QStringLiteral("type")));
 
     emit refreshUserdataSearch(false /* loadAll */, false /* keepSelection */, true /* force */);
     emit userdataChanged();
@@ -694,8 +696,8 @@ void UserdataController::editUserpoints(const QList<int>& ids)
       transaction.commit();
 
       // Enable category on map if the type has changed
-      if(editedRec.contains("type"))
-        enableCategoryOnMap(editedRec.valueStr("type"));
+      if(editedRec.contains(QStringLiteral("type")))
+        enableCategoryOnMap(editedRec.valueStr(QStringLiteral("type")));
 
       emit refreshUserdataSearch(false /* loadAll */, false /* keepSelection */, true /* force */);
       emit userdataChanged();
@@ -788,7 +790,7 @@ void UserdataController::importXplaneUserFixDat()
     QString file = dialog->openFileDialog(
       tr("Open X-Plane user_fix.dat File"),
       tr("X-Plane User Fix Files %1;;X-Plane Dat Files %2;;All Files (*)").arg(lnm::FILE_PATTERN_USER_FIX_DAT).arg(lnm::FILE_PATTERN_DAT),
-      "Userdata/UserFixDat", xplaneUserWptDatPath());
+      QStringLiteral("Userdata/UserFixDat"), xplaneUserWptDatPath());
 
     if(!file.isEmpty())
     {

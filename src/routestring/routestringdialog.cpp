@@ -378,7 +378,8 @@ void RouteStringDialog::buildButtonMenu()
 
     action = new QAction(tr("Read and Write &Userpoints"), advancedMenu);
     action->setObjectName("actionUserpoints");
-    action->setToolTip(tr("Use userpoints of type \"Waypoint\", \"VOR\", \"NDB\" as \"VRP\" like navaids."));
+    action->setToolTip(tr("Use userpoints of type \"DME\", \"NDB\", \"Radio Range\", \"TACAN\", \"VORDME\", "
+                          "\"VORTAC\", \"VOR\", \"VRP\" and \"Waypoint\" like navaids."));
     action->setCheckable(true);
     action->setData(static_cast<int>(rs::READ_WRITE_USERPOINT_IDENT));
     advancedMenu->addAction(action);

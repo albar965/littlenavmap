@@ -70,9 +70,10 @@ enum RouteStringOption : quint32
   WRITE_RUNWAYS = 1 << 24, /* Add departure runway and approach ARINC name or approach runway.
                             * Example "GCLA/36 TFS3T TFS GCTS/TES2.I07-Y" or "GCLA/36 TFS3T TFS GCTS/07" */
 
-  READ_WRITE_USERPOINT_IDENT = 1 << 25, /* Test if a navaid (VRP, VOR, NDB, waypoint) userpoint exists and write its
+  READ_WRITE_USERPOINT_IDENT = 1 << 25, /* Test if a navaid userpoint exists and write its
                                          * ident instead of coordinates. Also enables scanning for userpoints when reading a string.
-                                         * Uses types "Waypoint", "VOR", "NDB", "VRP".  */
+                                         * Supports types
+                                         * "DME", "NDB", "Radio Range", "TACAN", "VORDME", "VORTAC", "VOR", "VRP", "Waypoint" */
 
   // Next is 25
   // Also update routeStringOptionsToStr()
