@@ -58,7 +58,6 @@
 #include <marble/MarbleDirs.h>
 #include <marble/MarbleDebug.h>
 
-
 using namespace Marble;
 using atools::gui::Application;
 using atools::logging::LoggingHandler;
@@ -414,20 +413,23 @@ int main(int argc, char *argv[])
 
         QApplication::setQuitOnLastWindowClosed(true);
 
-        MainWindow mainWindow;
+        MainWindow *mainWindow = new MainWindow;
 
-        qDebug() << Q_FUNC_INFO << "mainWindow.devicePixelRatioF()" << mainWindow.devicePixelRatioF();
+        qDebug() << Q_FUNC_INFO << "mainWindow.devicePixelRatioF()" << mainWindow->devicePixelRatioF();
 
         // Show database dialog if something was removed
-        mainWindow.setDatabaseErased(databasesErased);
+        mainWindow->setDatabaseErased(databasesErased);
 
-        mainWindow.show();
+        mainWindow->show();
 
         // =============================================================================================
         // Run application
         qDebug() << Q_FUNC_INFO << "Before QApplication::exec()";
         retval = QApplication::exec();
         qDebug() << Q_FUNC_INFO << "After QApplication::exec()";
+
+        // Not freeing the main window causes a memory leak to avoid long shutdown times due to buggy Qt
+        // It is acceptable at shutdown since the OS clears the memory
       }
       else
       {

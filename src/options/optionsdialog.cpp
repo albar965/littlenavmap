@@ -1441,8 +1441,12 @@ OptionsDialog::~OptionsDialog()
   ATOOLS_DELETE_LOG(linkTooltipHandler);
   ATOOLS_DELETE_LOG(savedOptionData);
   ATOOLS_DELETE_LOG(p);
-  ATOOLS_DELETE_LOG(ui);
 
+  // This causes a memory leak to avoid long shutdown times due to buggy Qt
+  // It is acceptable at shutdown since the OS clears the memory
+  ui->splitterOptions->setParent(nullptr);
+
+  ATOOLS_DELETE_LOG(ui);
   qDebug() << Q_FUNC_INFO << "Exit";
 }
 
