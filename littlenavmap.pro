@@ -76,7 +76,7 @@
 # =============================================================================
 
 # Define program version here VERSION_NUMBER_TODO
-VERSION_NUMBER=3.2.5.rc1
+VERSION_NUMBER=3.2.5
 
 QT += core gui sql xml network svg printsupport widgets
 
@@ -775,7 +775,6 @@ TRANSLATION_LANGUAGES = fr it de zh zh_CN pt pt_BR
 
 OTHER_FILES += \
   $$files(build/*, true) \
-  $$files(customize/*, true) \
   $$files(timezone/*, true) \
   $$files(wmm/*, true) \
   $$files(navdata/*, true) \
@@ -822,11 +821,6 @@ unix:!macx {
   copydata.commands += cp -avf $$MARBLE_INC_PATH/../translations/*.qm $$OUT_PWD/translations &&
   copydata.commands += cp -avf $$PWD/help $$OUT_PWD &&
   copydata.commands += cp -avf $$PWD/web $$OUT_PWD &&
-  copydata.commands += cp -avf $$PWD/customize $$OUT_PWD &&
-  copydata.commands += cp -vf $$PWD/resources/config/little_navmap_darkstyle.ini $$OUT_PWD/customize &&
-  copydata.commands += cp -vf $$PWD/resources/config/little_navmap_fusionstyle.ini $$OUT_PWD/customize &&
-  copydata.commands += cp -vf $$PWD/resources/config/little_navmap_mapstyle.ini $$OUT_PWD/customize &&
-  copydata.commands += cp -vf $$PWD/resources/config/maplayers.xml $$OUT_PWD/customize &&
   copydata.commands += cp -avf $$PWD/timezone $$OUT_PWD &&
   copydata.commands += cp -avf $$PWD/wmm $$OUT_PWD &&
   copydata.commands += cp -avf $$PWD/marble/data $$OUT_PWD &&
@@ -839,11 +833,6 @@ unix:!macx {
 macx {
   copydata.commands += cp -Rv $$PWD/help $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
   copydata.commands += cp -Rv $$PWD/web $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
-  copydata.commands += cp -Rv $$PWD/customize $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
-  copydata.commands += cp -vf $$PWD/resources/config/little_navmap_darkstyle.ini $$OUT_PWD/littlenavmap.app/Contents/MacOS/customize &&
-  copydata.commands += cp -vf $$PWD/resources/config/little_navmap_fusionstyle.ini $$OUT_PWD/littlenavmap.app/Contents/MacOS/customize &&
-  copydata.commands += cp -vf $$PWD/resources/config/little_navmap_mapstyle.ini $$OUT_PWD/littlenavmap.app/Contents/MacOS/customize &&
-  copydata.commands += cp -vf $$PWD/resources/config/maplayers.xml $$OUT_PWD/littlenavmap.app/Contents/MacOS/customize &&
   copydata.commands += cp -Rv $$PWD/timezone $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
   copydata.commands += cp -Rv $$PWD/wmm $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
   copydata.commands += cp -Rv $$PWD/marble/data $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
@@ -879,7 +868,6 @@ unix:!macx {
   deploy.commands += cp -Rvf $$OUT_PWD/data $$DEPLOY_DIR &&
   deploy.commands += cp -Rvf $$OUT_PWD/help $$DEPLOY_DIR &&
   deploy.commands += cp -Rvf $$OUT_PWD/web $$DEPLOY_DIR &&
-  deploy.commands += cp -Rvf $$OUT_PWD/customize $$DEPLOY_DIR &&
   deploy.commands += cp -Rvf $$OUT_PWD/timezone $$DEPLOY_DIR &&
   deploy.commands += cp -Rvf $$OUT_PWD/wmm $$DEPLOY_DIR &&
   deploy.commands += cp -Rvf $$OUT_PWD/littlenavmap $$DEPLOY_DIR &&
@@ -1052,11 +1040,6 @@ win32 {
   exists($$HELP_BASE) : deploy.commands += xcopy /I /S /E /F /Y $$p($$HELP_BASE) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/help) &&
   deploy.commands += xcopy /I /S /E /F /Y $$p($$PWD/help/*) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/help/) &&
   deploy.commands += xcopy /I /S /E /F /Y $$p($$PWD/web) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/web) &&
-  deploy.commands += xcopy /I /S /E /F /Y $$p($$PWD/customize) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/customize) &&
-  deploy.commands += xcopy /F $$p($$PWD/resources/config/little_navmap_darkstyle.ini) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/customize) &&
-  deploy.commands += xcopy /F $$p($$PWD/resources/config/little_navmap_fusionstyle.ini) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/customize) &&
-  deploy.commands += xcopy /F $$p($$PWD/resources/config/little_navmap_mapstyle.ini) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/customize) &&
-  deploy.commands += xcopy /F $$p($$PWD/resources/config/maplayers.xml) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/customize) &&
   deploy.commands += xcopy /I /S /E /F /Y $$p($$PWD/timezone) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/timezone) &&
   deploy.commands += xcopy /I /S /E /F /Y $$p($$PWD/wmm) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/wmm) &&
   deploy.commands += xcopy /I /S /E /F /Y $$p($$PWD/navdata) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/navdata) &&
@@ -1094,6 +1077,9 @@ win32 {
   deploy.commands += xcopy /F $$p($$[QT_INSTALL_PLUGINS]/imageformats/qjpeg.dll) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/imageformats) &&
   deploy.commands += xcopy /F $$p($$[QT_INSTALL_PLUGINS]/imageformats/qsvg.dll) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/imageformats) &&
   deploy.commands += mkdir $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/platforms) &&
+  deploy.commands += xcopy /F $$p($$[QT_INSTALL_PLUGINS]/platforms/qdirect2d.dll) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/platforms) &&
+  deploy.commands += xcopy /F $$p($$[QT_INSTALL_PLUGINS]/platforms/qminimal.dll) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/platforms) &&
+  deploy.commands += xcopy /F $$p($$[QT_INSTALL_PLUGINS]/platforms/qoffscreen.dll) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/platforms) &&
   deploy.commands += xcopy /F $$p($$[QT_INSTALL_PLUGINS]/platforms/qwindows.dll) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/platforms) &&
   deploy.commands += mkdir $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/sqldrivers) &&
   deploy.commands += xcopy /F $$p($$[QT_INSTALL_PLUGINS]/sqldrivers/qsqlite.dll) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/sqldrivers) &&
