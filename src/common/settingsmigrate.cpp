@@ -314,7 +314,7 @@ void checkAndMigrateSettings()
         QSettings registrySettings("HKEY_CURRENT_USER\\SOFTWARE\\ABarthel", QSettings::NativeFormat);
         if(registrySettings.contains("Little Navmap/cleanupInterval"))
         {
-          registrySettings.remove(QStringLiteral());
+          registrySettings.remove(QString());
           registrySettings.clear();
           registrySettings.sync();
         }

@@ -339,13 +339,13 @@ QString Unit::speedVertFpm(float fpm, bool addUnit)
   switch(unitVertSpeed)
   {
     case opts::VERT_SPEED_FPM:
-      return locale->toString(fpm, 'f', 0) % (addUnit ? QStringLiteral(" ") % unitVertSpeedStr : QStringLiteral());
+      return locale->toString(fpm, 'f', 0) % (addUnit ? QStringLiteral(" ") % unitVertSpeedStr : QString());
 
     case opts::VERT_SPEED_MS:
       return locale->toString(ageo::feetToMeter(fpm) / 60.f, 'f',
-                              2) % (addUnit ? QStringLiteral(" ") % unitVertSpeedStr : QStringLiteral());
+                              2) % (addUnit ? QStringLiteral(" ") % unitVertSpeedStr : QString());
   }
-  return QStringLiteral();
+  return QString();
 }
 
 float Unit::speedVertFpmF(float fpm)
@@ -368,13 +368,13 @@ QString Unit::speedVertFpmOther(float fpm, bool addUnit)
     case opts::VERT_SPEED_FPM:
       // Default is ft/m and ft/m input - print m/s
       return locale->toString(ageo::feetToMeter(fpm) / 60.f, 'f',
-                              2) % (addUnit ? QStringLiteral(" ") % suffixVertSpeedMs : QStringLiteral());
+                              2) % (addUnit ? QStringLiteral(" ") % suffixVertSpeedMs : QString());
 
     case opts::VERT_SPEED_MS:
       // Default is m/s and ft/m input - print ft/m
-      return locale->toString(fpm, 'f', 0) % (addUnit ? QStringLiteral(" ") % suffixVertSpeedFpm : QStringLiteral());
+      return locale->toString(fpm, 'f', 0) % (addUnit ? QStringLiteral(" ") % suffixVertSpeedFpm : QString());
   }
-  return QStringLiteral();
+  return QString();
 
 }
 
@@ -400,7 +400,7 @@ QString Unit::altFeetOther(float ft, bool addUnit, bool narrow, float round)
       // Default is meter and ft input - print ft
       return u(atools::roundToNearest(ft, round), suffixAltFt, addUnit, narrow);
   }
-  return QStringLiteral();
+  return QString();
 }
 
 float Unit::altMeterF(float meter)
@@ -533,7 +533,7 @@ QString Unit::weightLbsLocalOther(float lbs, bool localBold, bool otherSmall)
         return localOtherText(localBold, otherSmall).
                arg(u(ageo::lbsToKg(lbs), suffixFuelWeightKg, true));
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString Unit::fuelLbsAndGalLocalOther(float lbs, float gal, bool localBold, bool otherSmall)
@@ -562,7 +562,7 @@ QString Unit::fuelLbsAndGalLocalOther(float lbs, float gal, bool localBold, bool
         return localOtherText2(localBold, otherSmall).
                arg(u(ageo::lbsToKg(lbs), suffixFuelWeightKg, true), u(ageo::gallonToLiter(gal), suffixFuelVolLiter, true));
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString Unit::adjustNum(QString num)
@@ -632,7 +632,7 @@ QString Unit::coordsLonX(const ageo::Pos& pos, opts::UnitCoords coordUnit)
              arg(std::abs(pos.getLonXDeg())).
              arg(std::abs(pos.getLonXMin() + pos.getLonXSec() / 60.f), 0, 'f', 2);
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString Unit::coordsLatY(const ageo::Pos& pos, opts::UnitCoords coordUnit)
@@ -669,7 +669,7 @@ QString Unit::coordsLatY(const ageo::Pos& pos, opts::UnitCoords coordUnit)
              arg(std::abs(pos.getLatYDeg())).
              arg(std::abs(pos.getLatYMin() + pos.getLatYSec() / 60.f), 0, 'f', 2);
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString Unit::u(const QString& num, const QString& un, bool addUnit, bool narrow)
@@ -680,10 +680,10 @@ QString Unit::u(const QString& num, const QString& un, bool addUnit, bool narrow
     QString nm(num);
     if(nm.endsWith(QString(locale->decimalPoint()) + QStringLiteral("0")))
       nm.chop(2);
-    return nm % (addUnit ? un : QStringLiteral());
+    return nm % (addUnit ? un : QString());
   }
   else
-    return num % (addUnit ? QStringLiteral(" ") % un : QStringLiteral());
+    return num % (addUnit ? QStringLiteral(" ") % un : QString());
 }
 
 QString Unit::u(float num, const QString& unitStr, bool addUnit, bool narrow, int precision)

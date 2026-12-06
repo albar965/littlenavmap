@@ -133,7 +133,7 @@ void DatabaseDialog::simComboChanged(int index)
 void DatabaseDialog::selectBasePathClicked()
 {
   QString path = atools::gui::Dialog(this).openDirectoryDialog(
-    tr("Select Flight Simulator Basepath"), QStringLiteral() /* lnm::DATABASE_BASEPATH */, ui->lineEditDatabaseBasePath->text());
+    tr("Select Flight Simulator Basepath"), QString() /* lnm::DATABASE_BASEPATH */, ui->lineEditDatabaseBasePath->text());
 
   if(!path.isEmpty())
   {
@@ -147,7 +147,7 @@ void DatabaseDialog::selectSceneryConfigClicked()
   QString path = atools::gui::Dialog(this).openFileDialog(
     tr("Open Scenery Configuration File"),
     tr("Scenery Configuration Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_SCENERYCONFIG),
-    QStringLiteral() /* lnm::DATABASE_SCENERYCONFIG */, ui->lineEditDatabaseSceneryFile->text());
+    QString() /* lnm::DATABASE_SCENERYCONFIG */, ui->lineEditDatabaseSceneryFile->text());
 
   if(!path.isEmpty())
   {
@@ -249,7 +249,7 @@ void DatabaseDialog::updateWidgets()
   ui->pushButtonDatabaseBasePath->setDisabled(showMsfs24);
 
   ui->lineEditDatabaseBasePath->blockSignals(true);
-  ui->lineEditDatabaseBasePath->setText(showMsfs24 ? QStringLiteral() : simulators.value(currentFsType).basePath);
+  ui->lineEditDatabaseBasePath->setText(showMsfs24 ? QString() : simulators.value(currentFsType).basePath);
   ui->lineEditDatabaseBasePath->blockSignals(false);
 
   // Scenery Configuration File:

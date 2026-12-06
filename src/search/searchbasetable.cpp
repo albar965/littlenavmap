@@ -171,9 +171,9 @@ bool SearchBaseTable::exportSelectedQuestion(bool& selected, bool& append, bool&
   choiceDialog.setHelpLanguageOnline(lnm::helpLanguageOnline());
   choiceDialog.addCheckBox(APPEND, tr("&Append to an existing file"),
                            tr("File header will be ignored if this is enabled."), false);
-  choiceDialog.addCheckBox(SELECTED, tr("Export &selected entries only"), QStringLiteral(), true,
+  choiceDialog.addCheckBox(SELECTED, tr("Export &selected entries only"), QString(), true,
                            numSelected == 0 /* disabled */);
-  choiceDialog.addCheckBox(HEADER, tr("Add a &header to the first line"), QStringLiteral(), true);
+  choiceDialog.addCheckBox(HEADER, tr("Add a &header to the first line"), QString(), true);
   choiceDialog.addSpacer();
 
   choiceDialog.restoreState();
@@ -209,7 +209,7 @@ void SearchBaseTable::tableExportCsv()
       QString filename = atools::gui::Dialog(parentWidget).saveFileDialog(
         tr("Export %1 to a CSV File").arg(featureName),
         tr("CSV Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_CSV), ".csv", "SearchPane/CsvExport",
-        QStringLiteral(), featureName % ".csv", append /* dontComfirmOverwrite */);
+        QString(), featureName % ".csv", append /* dontComfirmOverwrite */);
 
       if(!filename.isEmpty())
       {
@@ -382,7 +382,7 @@ QueryBuilderResult SearchBaseTable::queryBuilderFunc(const QueryWidget& queryWid
             clauses.append("coalesce(" % col % ", '') not like \''" % text % "\' escape '\\'");
           else
             clauses.append(col % " like " % '\'' % text % "\' escape '\\'");
-        clauses.removeAll(QStringLiteral());
+        clauses.removeAll(QString());
         clauses.removeDuplicates();
 
         QString query = joinQuery(clauses, exclude /* concatAnd */);
@@ -400,7 +400,7 @@ QueryBuilderResult SearchBaseTable::queryBuilderFunc(const QueryWidget& queryWid
     QStringList queryTextList;
     queryTextList.append(joinQuery(queryList, false /* concatAnd */));
     queryTextList.append(joinQuery(excludeQueryList, true /* concatAnd */));
-    queryTextList.removeAll(QStringLiteral());
+    queryTextList.removeAll(QString());
     queryTextList.removeDuplicates();
 
     QString query = joinQuery(queryTextList, false /* concatAnd */);
@@ -1164,7 +1164,7 @@ void SearchBaseTable::contextMenu(const QPoint& point)
     // Fill result with map objects ===========================
     if(result.hasTypes(map::AIRPORT | map::VOR | map::NDB | map::WAYPOINT))
       mapQuery->getMapObjectByIdent(msaResult, map::AIRPORT_MSA, result.getIdent(MSA_TYPE_LIST),
-                                    result.getRegion(MSA_TYPE_LIST), QStringLiteral(), result.getPosition(MSA_TYPE_LIST));
+                                    result.getRegion(MSA_TYPE_LIST), QString(), result.getPosition(MSA_TYPE_LIST));
 
     if(mapObjType == map::AIRPORT && result.hasAirports())
       airport = result.airports.constFirst();
@@ -1211,7 +1211,7 @@ void SearchBaseTable::contextMenu(const QPoint& point)
     qDebug() << "Invalid index at" << point;
 
   // Add data to menu item text ======================================================================
-  QString filterText = fieldData.isEmpty() ? QStringLiteral() : tr("\"%1\"").arg(fieldData);
+  QString filterText = fieldData.isEmpty() ? QString() : tr("\"%1\"").arg(fieldData);
 
   ui->actionSearchFilterIncluding->setEnabled(!fieldData.isEmpty() && index.isValid() && columnCanFilter);
   ActionTool::setText(ui->actionSearchFilterIncluding, filterText);
@@ -1411,7 +1411,7 @@ void SearchBaseTable::contextMenu(const QPoint& point)
         ui->actionLogdataRouteOpen->setText(ui->actionLogdataRouteOpen->text().arg(tr("(file not found)")));
     }
     else
-      ui->actionLogdataRouteOpen->setText(ui->actionLogdataRouteOpen->text().arg(QStringLiteral()));
+      ui->actionLogdataRouteOpen->setText(ui->actionLogdataRouteOpen->text().arg(QString()));
 
     ui->actionLogdataPerfLoad->setEnabled(false);
     if(!logEntry.performanceFile.isEmpty())
@@ -1426,7 +1426,7 @@ void SearchBaseTable::contextMenu(const QPoint& point)
         ui->actionLogdataPerfLoad->setText(ui->actionLogdataPerfLoad->text().arg(tr("(file not found)")));
     }
     else
-      ui->actionLogdataPerfLoad->setText(ui->actionLogdataPerfLoad->text().arg(QStringLiteral()));
+      ui->actionLogdataPerfLoad->setText(ui->actionLogdataPerfLoad->text().arg(QString()));
   }
 
   // Replace any left over placeholders ========================================================

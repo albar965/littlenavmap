@@ -295,7 +295,7 @@ QString windInformationTailHead(float headWindKts, bool addUnit, bool simple)
       windPtr += TextPointer::getWindPointerSouth(simple); // Headwind
     return QObject::tr(" %1").arg(windPtr);
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString windInformationCross(float crossWindKts, bool addUnit, bool simple)
@@ -382,7 +382,7 @@ QString courseText(float magCourse, float trueCourse, bool magBold, bool magBig,
   if(atools::almostEqual(magCourse, trueCourse, 1.5f))
   {
     if(magStr.isEmpty())
-      return QStringLiteral();
+      return QString();
 
     // Values are close - display only magnetic
     return QObject::tr("%1%2°M%3").arg(style, magStr, styleEnd);
@@ -397,7 +397,7 @@ QString courseText(float magCourse, float trueCourse, bool magBold, bool magBig,
 
       // Values differ and both are valid - display magnetic and true
       return QObject::tr("%1%2°M%3,%4%5%6°T%7").
-             arg(style, magStr, styleEnd, narrow ? QStringLiteral() : QObject::tr(" ", "Separator for mag/true course text")).
+             arg(style, magStr, styleEnd, narrow ? QString() : QObject::tr(" ", "Separator for mag/true course text")).
              arg(small).arg(trueStr).arg(smallEnd);
     }
     else if(!magStr.isEmpty())
@@ -407,7 +407,7 @@ QString courseText(float magCourse, float trueCourse, bool magBold, bool magBig,
       // Only true value is valid
       return QObject::tr("%1%2°T%3").arg(style, trueStr, styleEnd);
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString courseTextNarrow(float magCourse, float trueCourse)

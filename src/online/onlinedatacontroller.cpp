@@ -502,9 +502,9 @@ void OnlinedataController::statusBarMessage()
 {
   QString net = getNetworkTranslated();
   if(!net.isEmpty())
-    NavApp::getStatusBar()->setOnlineConnectionStatusMessageText(QStringLiteral(), tr("Connected to %1.").arg(net));
+    NavApp::getStatusBar()->setOnlineConnectionStatusMessageText(QString(), tr("Connected to %1.").arg(net));
   else
-    NavApp::getStatusBar()->setOnlineConnectionStatusMessageText(QStringLiteral(), QStringLiteral());
+    NavApp::getStatusBar()->setOnlineConnectionStatusMessageText(QString(), QString());
 }
 
 void OnlinedataController::stopAllProcesses()
@@ -582,7 +582,7 @@ QString OnlinedataController::getNetworkTranslated() const
   switch(onlineNetwork)
   {
     case opts::ONLINE_NONE:
-      return QStringLiteral();
+      return QString();
 
     case opts::ONLINE_VATSIM:
       return tr("VATSIM");
@@ -597,7 +597,7 @@ QString OnlinedataController::getNetworkTranslated() const
     case opts::ONLINE_CUSTOM:
       return tr("Custom Network");
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString OnlinedataController::getNetwork() const
@@ -606,7 +606,7 @@ QString OnlinedataController::getNetwork() const
   switch(onlineNetwork)
   {
     case opts::ONLINE_NONE:
-      return QStringLiteral();
+      return QString();
 
     case opts::ONLINE_VATSIM:
       return QStringLiteral("VATSIM");
@@ -621,7 +621,7 @@ QString OnlinedataController::getNetwork() const
     case opts::ONLINE_CUSTOM:
       return QStringLiteral("Custom Network");
   }
-  return QStringLiteral();
+  return QString();
 }
 
 bool OnlinedataController::isNetworkActive() const
@@ -1037,7 +1037,7 @@ QString OnlinedataController::stateAsStr(OnlinedataController::State state)
     case OnlinedataController::DOWNLOADING_WHAZZUP_SERVERS:
       return QStringLiteral("Downloading Servers");
   }
-  return QStringLiteral();
+  return QString();
 }
 
 void OnlinedataController::debugDumpContainerSizes() const

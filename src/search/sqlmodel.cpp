@@ -209,7 +209,7 @@ void SqlModel::filterBy(bool exclude, QString whereCol, QVariant whereValueDisp,
   else if(QLineEdit *edit = columns->getColumn(whereCol)->getLineEditWidget())
   {
     // Set the search text into the corresponding line edit
-    edit->setText((exclude ? QStringLiteral("-") : QStringLiteral()) % whereValueDisp.toString());
+    edit->setText((exclude ? QStringLiteral("-") : QString()) % whereValueDisp.toString());
   }
   else if(QComboBox *combo = columns->getColumn(whereCol)->getComboBoxWidget())
   {
@@ -225,7 +225,7 @@ void SqlModel::filterBy(bool exclude, QString whereCol, QVariant whereValueDisp,
         dispStr.chop(1);
 
       // Set the search text into the corresponding line edit
-      combo->setCurrentText((exclude ? QStringLiteral("-") : QStringLiteral()) % dispStr);
+      combo->setCurrentText((exclude ? QStringLiteral("-") : QString()) % dispStr);
     }
   }
   else if(QCheckBox *checkBox = columns->getColumn(whereCol)->getCheckBoxWidget())
@@ -493,7 +493,7 @@ QString SqlModel::sortOrderToSql(Qt::SortOrder order)
     case Qt::DescendingOrder:
       return QStringLiteral("desc");
   }
-  return QStringLiteral();
+  return QString();
 }
 
 /* Do own sorting in the SQL model */
@@ -681,7 +681,7 @@ QString SqlModel::buildWhere(const atools::sql::SqlRecord& tableCols, QList<cons
     }
   }
 
-  queryWhereBuilder.removeAll(QStringLiteral());
+  queryWhereBuilder.removeAll(QString());
   queryWhereBuilder.removeDuplicates();
 
   QString queryWhere;
@@ -782,7 +782,7 @@ QString SqlModel::buildWhereValue(const WhereCondition& cond)
       return ' ' % valueStr;
   }
 
-  return QStringLiteral();
+  return QString();
 }
 
 void SqlModel::refreshData(bool force)

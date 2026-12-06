@@ -1024,7 +1024,7 @@ void MapPainter::paintHoldings(const QList<const map::MapHolding *>& holdings, c
   for(int i = 0; i < holdings.size(); i++)
   {
     const map::MapHolding *holding = holdings.at(i);
-    const QString& text = texts.isEmpty() ? QStringLiteral() : texts.at(i);
+    const QString& text = texts.isEmpty() ? QString() : texts.at(i);
     bool visible, hidden;
     QPointF pt = wToS(holding->getPosition(), DEFAULT_WTOS_SIZE, &visible, &hidden);
     if(hidden)

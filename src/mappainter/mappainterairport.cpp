@@ -1336,7 +1336,7 @@ QString MapPainterAirport::parkingCompressDigits(const QString& parkingName)
       }
     }
   }
-  strings.removeAll(QStringLiteral());
+  strings.removeAll(QString());
   return strings.join(' ');
 }
 

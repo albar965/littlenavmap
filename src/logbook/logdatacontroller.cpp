@@ -360,16 +360,16 @@ void LogdataController::createTakeoffLanding(const atools::fs::sc::SimConnectUse
 
 bool LogdataController::doesFlightMatchRecord(const atools::sql::SqlRecord& record, const atools::fs::sc::SimConnectUserAircraft& aircraft)
 {
-  return record.valueStr("aircraft_type", QStringLiteral()) == aircraft.getAirplaneModel() &&
-         record.valueStr("simulator", QStringLiteral()) == NavApp::getCurrentSimulatorShortName();
+  return record.valueStr("aircraft_type", QString()) == aircraft.getAirplaneModel() &&
+         record.valueStr("simulator", QString()) == NavApp::getCurrentSimulatorShortName();
 }
 
 bool LogdataController::recordIsTakeoff(const atools::sql::SqlRecord& record)
 {
   // Requires not empty record, departure set and destination empty
   return !record.isEmpty() &&
-         !record.valueStr("departure_ident", QStringLiteral()).isEmpty() &&
-         record.valueStr("destination_ident", QStringLiteral()).isEmpty();
+         !record.valueStr("departure_ident", QString()).isEmpty() &&
+         record.valueStr("destination_ident", QString()).isEmpty();
 }
 
 void LogdataController::recordTakeoff(const atools::fs::sc::SimConnectUserAircraft& aircraft, const map::MapAirport& airport,
@@ -432,7 +432,7 @@ void LogdataController::recordTakeoff(const atools::fs::sc::SimConnectUserAircra
 
   NavApp::setStatusMessage(tr("Logbook entry for %1 at %2%3 added.").
                            arg(tr("departure"), ident,
-                               runwayEnd.isValid() ? tr(" runway %1").arg(runwayEnd.name) : QStringLiteral()), true /* addToLog */);
+                               runwayEnd.isValid() ? tr(" runway %1").arg(runwayEnd.name) : QString()), true /* addToLog */);
 }
 
 void LogdataController::recordLanding(atools::sql::SqlRecord& record, const atools::fs::sc::SimConnectUserAircraft& aircraft,
@@ -493,7 +493,7 @@ void LogdataController::recordLanding(atools::sql::SqlRecord& record, const atoo
 #endif
 
   NavApp::setStatusMessage(tr("Logbook entry for %1 at %2%3 updated.").
-                           arg(tr("arrival"), ident, runwayEnd.isValid() ? tr(" runway %1").arg(runwayEnd.name) : QStringLiteral()),
+                           arg(tr("arrival"), ident, runwayEnd.isValid() ? tr(" runway %1").arg(runwayEnd.name) : QString()),
                            true /* addToLog */);
 
   logEntryId = -1;
@@ -1088,9 +1088,9 @@ void LogdataController::exportCsv()
     int numSelected = NavApp::getLogdataSearch()->getSelectedRowCount();
     choiceDialog.addCheckBox(APPEND, tr("&Append to an existing file"),
                              tr("File header will be ignored if this is enabled."), false);
-    choiceDialog.addCheckBox(SELECTED, tr("Export &selected entries only"), QStringLiteral(), true,
+    choiceDialog.addCheckBox(SELECTED, tr("Export &selected entries only"), QString(), true,
                              numSelected == 0 /* disabled */);
-    choiceDialog.addCheckBox(HEADER, tr("Add a &header to the first line"), QStringLiteral(), true);
+    choiceDialog.addCheckBox(HEADER, tr("Add a &header to the first line"), QString(), true);
     choiceDialog.addLine();
     choiceDialog.addCheckBox(EXPORTPLAN, tr("&Flight plan in LNMPLN format"), attachmentToolTip, false);
     choiceDialog.addCheckBox(EXPORTPERF, tr("&Aircraft performance"), attachmentToolTip, false);
@@ -1111,7 +1111,7 @@ void LogdataController::exportCsv()
       QString file = dialog->saveFileDialog(
         tr("Export Logbook Entry CSV File"),
         tr("CSV Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_CSV), ".csv", "Logdata/Csv",
-        QStringLiteral(), tr("Logbook.csv"), choiceDialog.isButtonChecked(APPEND));
+        QString(), tr("Logbook.csv"), choiceDialog.isButtonChecked(APPEND));
 
       if(!file.isEmpty())
       {

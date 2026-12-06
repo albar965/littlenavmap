@@ -362,7 +362,7 @@ void AircraftPerfDialog::fromDialogToPerf(atools::fs::perf::AircraftPerf *aircra
 
   if(ui->comboBoxSimulator->currentIndex() == 0)
     // First index is always "all"
-    aircraftPerf->setSimulator(QStringLiteral());
+    aircraftPerf->setSimulator(QString());
   else
     aircraftPerf->setSimulator(ui->comboBoxSimulator->currentText());
 

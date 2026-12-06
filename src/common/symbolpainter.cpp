@@ -1347,7 +1347,7 @@ void SymbolPainter::textBoxF(QPainter *painter, QStringList texts, QPen textPen,
 #endif
 
   // Remove empty lines
-  texts.removeAll(QStringLiteral());
+  texts.removeAll(QString());
 
   if(texts.isEmpty())
     return;

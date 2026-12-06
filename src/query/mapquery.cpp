@@ -1062,7 +1062,7 @@ const QList<map::MapUserpoint>& MapQuery::getUserdataPoints(const GeoDataLatLonB
       if(unknownType || (allTypesSelected && unknownType))
       {
         // Either query all unknowns too and filter later or all and unknown are selected
-        queryTypes.insert(QStringLiteral("%"), QStringLiteral()); // Only one query type "%"
+        queryTypes.insert(QStringLiteral("%"), QString()); // Only one query type "%"
         sqlQueries.append(userdataPointByRectQueryNullType); // Extra for null types
       }
       else
@@ -1412,7 +1412,7 @@ void MapQuery::runwayEndByNameFuzzy(QList<map::MapRunwayEnd>& runwayEnds, const 
     QString bestRunway = atools::fs::util::runwayBestFit(name, queries->getAirportQuery(navdata)->getRunwayNames(airport.id));
 
     if(!bestRunway.isEmpty())
-      getMapObjectByIdent(result, map::RUNWAYEND, bestRunway, QStringLiteral(), airport.ident,
+      getMapObjectByIdent(result, map::RUNWAYEND, bestRunway, QString(), airport.ident,
                           navdata /* airport or runway from nav database */);
   }
 

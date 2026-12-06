@@ -264,7 +264,7 @@ bool RouteStringReader::createRouteFromString(const QString& routeString, rs::Ro
     cleanItems.append(starEntryWp);
 
     // Remove empty entries and all consecutive duplicates
-    cleanItems.removeAll(QStringLiteral());
+    cleanItems.removeAll(QString());
     cleanItems.erase(std::unique(cleanItems.begin(), cleanItems.end()), cleanItems.end());
 
 #ifdef DEBUG_INFORMATION
@@ -292,7 +292,7 @@ bool RouteStringReader::createRouteFromString(const QString& routeString, rs::Ro
   if(!lastPos.isValid())
   {
     appendError(tr("Could not determine starting position for first item %1.").
-                arg(cleanItems.isEmpty() ? QStringLiteral() : cleanItems.constFirst()));
+                arg(cleanItems.isEmpty() ? QString() : cleanItems.constFirst()));
     return false;
   }
 
@@ -331,7 +331,7 @@ bool RouteStringReader::createRouteFromString(const QString& routeString, rs::Ro
     filterWaypoints(result, lastPos, fp->getDestinationPosition(), lastResult, item, maxDistance);
 
     if(!result.isEmpty(routeTypesAndAirway))
-      resultList.append({item, QStringLiteral(), result});
+      resultList.append({item, QString(), result});
     else
       appendWarning(tr("Nothing found for %1. Ignoring.").arg(item));
   }
@@ -561,15 +561,15 @@ const QStringList RouteStringReader::getAllMessages() const
   QStringList messages(errorMessages);
 
   if(!messages.isEmpty() && !warningMessages.isEmpty())
-    messages << QStringLiteral(); // Converted to newline
+    messages << QString(); // Converted to newline
   messages << warningMessages;
 
   if(!messages.isEmpty() && !noteMessages.isEmpty())
-    messages << QStringLiteral(); // Converted to newline
+    messages << QString(); // Converted to newline
   messages << noteMessages;
 
   if(!messages.isEmpty() && !logMessages.isEmpty())
-    messages << QStringLiteral(); // Converted to newline
+    messages << QString(); // Converted to newline
   messages << logMessages;
 
   return messages;
@@ -615,7 +615,7 @@ void RouteStringReader::addReport(atools::fs::pln::Flightplan *flightplan, const
     QString sid = ProcedureQuery::getSidAndTransition(properties, sidRunway);
     if(!sid.isEmpty())
     {
-      QString rwMsg = !sidRunway.isEmpty() ? tr(" and runway <b>%1</b>").arg(sidRunway) : QStringLiteral();
+      QString rwMsg = !sidRunway.isEmpty() ? tr(" and runway <b>%1</b>").arg(sidRunway) : QString();
       insertMessage(tr("Depart using SID <b>%1</b>%2.").arg(sid, rwMsg), insertIndex++);
     }
   }
@@ -625,7 +625,7 @@ void RouteStringReader::addReport(atools::fs::pln::Flightplan *flightplan, const
   QString star = ProcedureQuery::getStarAndTransition(properties, starRunway);
   if(!star.isEmpty())
   {
-    QString rwMsg = !starRunway.isEmpty() ? tr(" and runway <b>%1</b>").arg(starRunway) : QStringLiteral();
+    QString rwMsg = !starRunway.isEmpty() ? tr(" and runway <b>%1</b>").arg(starRunway) : QString();
     insertMessage(tr("Arrive using STAR <b>%1</b>%2.").arg(star, rwMsg), insertIndex++);
   }
 
@@ -662,7 +662,7 @@ void RouteStringReader::addReport(atools::fs::pln::Flightplan *flightplan, const
   }
 
   // Add empty line ==============
-  insertMessage(QStringLiteral(), insertIndex++);
+  insertMessage(QString(), insertIndex++);
 
   // Raw route description and found waypoints ===================================================================================
   insertMessage(tr("Route description:<br/>"
@@ -1118,7 +1118,7 @@ bool RouteStringReader::addDestination(atools::fs::pln::Flightplan *flightplan, 
       {
         // Get VOR, NDB or waypoints
         map::MapResult result;
-        mapQuery->getMapObjectByIdent(result, map::VOR | map::NDB | map::WAYPOINT, items.value(idx), QStringLiteral(), QStringLiteral(),
+        mapQuery->getMapObjectByIdent(result, map::VOR | map::NDB | map::WAYPOINT, items.value(idx), QString(), QString(),
                                       airport.position, ageo::nmToMeter(MAX_ALTERNATE_DISTANCE_NM));
         if(result.hasNavaids())
           // Have overlapping navaid names - ignore airport identifier and stop here
@@ -1228,7 +1228,7 @@ bool RouteStringReader::addDestination(atools::fs::pln::Flightplan *flightplan, 
   } // if(!airports.isEmpty())
   else
   {
-    QString airport = items.isEmpty() ? QStringLiteral() : items.constLast();
+    QString airport = items.isEmpty() ? QString() : items.constLast();
     if(airport.contains('/'))
       appendError(tr("Required destination airport %1 not found or wrong runway given after \"/\".").arg(airport));
     else
@@ -1245,10 +1245,10 @@ void RouteStringReader::readApproachAndTrans(const QString& approachArinc, const
   approachId = transitionId = -1;
 
   if(!approachArinc.isEmpty())
-    approachId = procQuery->getApproachId(destAirport, approachArinc, QStringLiteral());
+    approachId = procQuery->getApproachId(destAirport, approachArinc, QString());
 
   if(approachId != -1 && !approachTrans.isEmpty())
-    transitionId = procQuery->getTransitionId(destAirport, approachTrans, QStringLiteral(), approachId);
+    transitionId = procQuery->getTransitionId(destAirport, approachTrans, QString(), approachId);
 }
 
 void RouteStringReader::readStarAndTransDot(const QString& starTrans, const QString& runway, int& starId, int& starTransId,
@@ -1440,7 +1440,7 @@ atools::geo::Pos RouteStringReader::findFirstCoordinate(const QStringList& items
 
   if(result.isEmpty(routeTypesNavaids))
     // No navaid found ===============================================
-    appendError(tr("First item %1 not found as waypoint, VOR or NDB.").arg(items.isEmpty() ? QStringLiteral() : items.constFirst()));
+    appendError(tr("First item %1 not found as waypoint, VOR or NDB.").arg(items.isEmpty() ? QString() : items.constFirst()));
   else
   {
     if(result.size(routeTypesNavaids) == 1)
@@ -1769,11 +1769,11 @@ void RouteStringReader::filterAirways(QList<ParseEntry>& resultList, int i)
         {
           if(startIndex == -1)
             appendWarning(tr("Waypoint %1 not found in airway %2. Ignoring flight plan segment.").
-                          arg(lastResult.waypoints.isEmpty() ? QStringLiteral() : lastResult.waypoints.constFirst().ident, airwayName));
+                          arg(lastResult.waypoints.isEmpty() ? QString() : lastResult.waypoints.constFirst().ident, airwayName));
 
           if(endIndex == -1)
             appendWarning(tr("Waypoint %1 not found in airway %2. Ignoring flight plan segment.").
-                          arg(nextResult.waypoints.isEmpty() ? QStringLiteral() : nextResult.waypoints.constFirst().ident, airwayName));
+                          arg(nextResult.waypoints.isEmpty() ? QString() : nextResult.waypoints.constFirst().ident, airwayName));
           result.airways.clear();
         }
       }
@@ -1798,7 +1798,7 @@ void RouteStringReader::findWaypoints(MapResult& result, const QString& item, bo
     // User coordinates for sure
     searchCoords = true;
 
-  mapQuery->getMapObjectByIdent(result, routeTypesAndAirway, item, QStringLiteral(), QStringLiteral(),
+  mapQuery->getMapObjectByIdent(result, routeTypesAndAirway, item, QString(), QString(),
                                 false /* airportFromNavdatabase */, map::AP_QUERY_ALL);
 
   if(item.length() == 5 && result.waypoints.isEmpty())

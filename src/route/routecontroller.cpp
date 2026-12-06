@@ -724,7 +724,7 @@ QString RouteController::getFlightplanTableAsHtmlDoc(float iconSizePixel) const
 
   atools::util::HtmlBuilder html(true /* backgroundColorUsed */, NavApp::isGuiStyleDark());
   html.doc(tr("%1 - %2").arg(QCoreApplication::applicationName(), QFileInfo(routeFilename).fileName()),
-           css, QStringLiteral() /* bodyStyle */, headerLines);
+           css, QString() /* bodyStyle */, headerLines);
   html.text(getFlightplanTableAsHtml(iconSizePixel, true /* print */), atools::util::html::NO_ENTITIES);
 
   // Add footer ==============================
@@ -741,7 +741,7 @@ QString RouteController::getFlightplanTableAsHtml(float iconSizePixel, bool prin
 
   // Check if model is already initailized
   if(model->rowCount() == 0)
-    return QStringLiteral();
+    return QString();
 
   using atools::util::HtmlBuilder;
 
@@ -765,7 +765,7 @@ QString RouteController::getFlightplanTableAsHtml(float iconSizePixel, bool prin
   // Table header
   QHeaderView *header = tableViewRoute->horizontalHeader();
   html.tr(Qt::lightGray);
-  html.th(QStringLiteral()); // Icon
+  html.th(QString()); // Icon
   for(int viewCol = 0; viewCol < model->columnCount(); viewCol++)
   {
     // Convert view position to model position - needed to keep order
@@ -843,7 +843,7 @@ QString RouteController::getFlightplanTableAsHtml(float iconSizePixel, bool prin
             html.td(TextPointer::simplifyPointers(item->text()), flags, color);
         }
         else
-          html.td(QStringLiteral());
+          html.td(QString());
       }
     }
     html.trEnd();
@@ -1505,7 +1505,7 @@ bool RouteController::loadFlightplanLnmLogdataStr(const QString& string)
     // Will throw an exception if something goes wrong
     flightplanIO->loadLnmStr(fp, string);
 
-    loadFlightplanInternal(fp, atools::fs::pln::LNM_PLN, QStringLiteral(),
+    loadFlightplanInternal(fp, atools::fs::pln::LNM_PLN, QString(),
                            false /*changed*/, false /* adjustAltitude */, false /* undo */, true /* warnAltitude */,
                            true /* correctProfile */, false /* clearUndoState */);
   }
@@ -1567,7 +1567,7 @@ bool RouteController::loadFlightplanRouteStrCmdOrDataExchange(const QString& rou
     if(!altIncluded)
       fp.setCruiseAltitudeFt(0.f);
 
-    loadFlightplanInternal(fp, atools::fs::pln::LNM_PLN, QStringLiteral(),
+    loadFlightplanInternal(fp, atools::fs::pln::LNM_PLN, QString(),
                            false /* changed */, !altIncluded /* adjustAltitude */, false /* undo */, false /* warnAltitude */,
                            true /* correctProfile */, true /* clearUndoState */);
     return true;
@@ -1877,7 +1877,7 @@ bool RouteController::saveFlightplanLnmSelectionAs(const QString& filename, int 
     saveplan.adjustDepartureAndDestination(true /* force */);
 
     // Remove original comment
-    saveplan.setComment(QStringLiteral());
+    saveplan.setComment(QString());
 
     // Add performance file type and name ===============
     saveRoute.updateAircraftPerfMetadata();
@@ -2278,7 +2278,7 @@ bool RouteController::calculateRouteInternal(atools::routing::RouteFinder *route
 
       if(calcRange)
       {
-        flightplan[toIndex].setAirway(QStringLiteral());
+        flightplan[toIndex].setAirway(QString());
         flightplan[toIndex].setFlag(atools::fs::pln::entry::TRACK, false);
         flightplan.erase(flightplan.begin() + fromIndex + 1, flightplan.begin() + toIndex);
       }
@@ -2450,12 +2450,12 @@ void RouteController::reverseRoute()
   // Overwrite parking position with airport position
   flightplan.setDepartureParkingPosition(flightplan.constFirst().getPosition(),
                                          atools::fs::pln::INVALID_ALTITUDE, atools::fs::pln::INVALID_HEADING);
-  flightplan.setDepartureParkingName(QStringLiteral());
+  flightplan.setDepartureParkingName(QString());
   flightplan.setDepartureParkingType(departureIsAirport ? atools::fs::pln::AIRPORT : atools::fs::pln::NO_POS);
 
   // Erase all airways to avoid wrong direction travel against one way
   for(atools::fs::pln::FlightplanEntry& entry : flightplan)
-    entry.setAirway(QStringLiteral());
+    entry.setAirway(QString());
   flightplan.getProperties().remove(atools::fs::pln::PROCAIRWAY);
 
   // Rebuild route from flight plan ========================================
@@ -2939,7 +2939,7 @@ void RouteController::tableContextMenu(const QPoint& pos)
 
     if(routeLeg->getVor().isValid() || routeLeg->getNdb().isValid() || routeLeg->getWaypoint().isValid() || routeLeg->isAirport())
       QueryManager::instance()->getQueriesGui()->getMapQuery()->getMapObjectByIdent(msaResult, map::AIRPORT_MSA, routeLeg->getIdent(),
-                                                                                    routeLeg->getRegion(), QStringLiteral(),
+                                                                                    routeLeg->getRegion(), QString(),
                                                                                     routeLeg->getPosition());
 
     if(routeLeg->isAnyProcedure())
@@ -3087,7 +3087,7 @@ void RouteController::tableContextMenu(const QPoint& pos)
   if(routeLeg != nullptr && routeLeg->isAirport())
     ActionTool::setText(ui->actionMapTrafficPattern, !routeLeg->getAirport().noRunways(), objectText, tr(" (no runway)"));
   else
-    ActionTool::setText(ui->actionMapTrafficPattern, false /* enabled */, QStringLiteral(), tr(" (not an airport)"));
+    ActionTool::setText(ui->actionMapTrafficPattern, false /* enabled */, QString(), tr(" (not an airport)"));
 
   // build menu ====================================================================
 
@@ -4065,7 +4065,7 @@ void RouteController::routeClearParkingAndStart()
 
   // Update flightplan copy
   pln::Flightplan& flightplan = route.getFlightplan();
-  flightplan.setDepartureParkingName(QStringLiteral());
+  flightplan.setDepartureParkingName(QString());
   flightplan.setDepartureParkingType(atools::fs::pln::NO_POS);
   flightplan.setDepartureParkingPosition(atools::geo::EMPTY_POS, atools::fs::pln::INVALID_ALTITUDE, atools::fs::pln::INVALID_HEADING);
 
@@ -4631,7 +4631,7 @@ void RouteController::updateRouteTabChangedStatus()
         ui->tabWidgetRoute->setTabText(idxRoute, ui->tabWidgetRoute->tabText(idxRoute) % tr(" *"));
     }
     else
-      ui->tabWidgetRoute->setTabText(idxRoute, ui->tabWidgetRoute->tabText(idxRoute).replace(tr(" *"), QStringLiteral()));
+      ui->tabWidgetRoute->setTabText(idxRoute, ui->tabWidgetRoute->tabText(idxRoute).replace(tr(" *"), QString()));
   }
 
   // Update status in remarks tab
@@ -4645,7 +4645,7 @@ void RouteController::updateRouteTabChangedStatus()
         ui->tabWidgetRoute->setTabText(idxRemark, ui->tabWidgetRoute->tabText(idxRemark) % tr(" *"));
     }
     else
-      ui->tabWidgetRoute->setTabText(idxRemark, ui->tabWidgetRoute->tabText(idxRemark).replace(tr(" *"), QStringLiteral()));
+      ui->tabWidgetRoute->setTabText(idxRemark, ui->tabWidgetRoute->tabText(idxRemark).replace(tr(" *"), QString()));
   }
 }
 
@@ -5356,7 +5356,7 @@ void RouteController::updateTableModelAndErrors()
           awname.append("[" + map::airwayRouteTypeToStringShort(airway.routeType) + "]");
 #endif
 
-          awname.removeAll(QStringLiteral());
+          awname.removeAll(QString());
           itemRow[rcol::RESTRICTION] = new QStandardItem(map::airwayAltTextShort(airway, false /* addUnit */, false /* narrow */));
         }
 
@@ -5608,14 +5608,14 @@ void RouteController::updateModelTimeFuelWindAlt()
     if(!setValues)
     {
       // Do not fill if collecting performance or route altitude is invalid
-      model->item(row, rcol::LEG_TIME)->setText(QStringLiteral());
-      model->item(row, rcol::ETA)->setText(QStringLiteral());
-      model->item(row, rcol::FUEL_WEIGHT)->setText(QStringLiteral());
-      model->item(row, rcol::FUEL_VOLUME)->setText(QStringLiteral());
-      model->item(row, rcol::WIND)->setText(QStringLiteral());
-      model->item(row, rcol::WIND_HEAD_TAIL)->setText(QStringLiteral());
-      model->item(row, rcol::ALTITUDE)->setText(QStringLiteral());
-      model->item(row, rcol::SAFE_ALTITUDE)->setText(QStringLiteral());
+      model->item(row, rcol::LEG_TIME)->setText(QString());
+      model->item(row, rcol::ETA)->setText(QString());
+      model->item(row, rcol::FUEL_WEIGHT)->setText(QString());
+      model->item(row, rcol::FUEL_VOLUME)->setText(QString());
+      model->item(row, rcol::WIND)->setText(QString());
+      model->item(row, rcol::WIND_HEAD_TAIL)->setText(QString());
+      model->item(row, rcol::ALTITUDE)->setText(QString());
+      model->item(row, rcol::SAFE_ALTITUDE)->setText(QString());
     }
     else
     {
@@ -5625,7 +5625,7 @@ void RouteController::updateModelTimeFuelWindAlt()
       // Leg time =====================================================================
       float travelTime = altLeg.getTime();
       if(row == 0 || !(travelTime < map::INVALID_TIME_VALUE) || leg.getProcedureLeg().isMissed())
-        model->item(row, rcol::LEG_TIME)->setText((QStringLiteral()));
+        model->item(row, rcol::LEG_TIME)->setText((QString()));
       else
       {
         QString txt = formatter::formatMinutesHours(travelTime);
@@ -5676,10 +5676,10 @@ void RouteController::updateModelTimeFuelWindAlt()
           // Avoid -0 case
           weight = 0.f;
 
-        txt = perf.isFuelFlowValid() ? Unit::weightLbs(weight, false /* addUnit */) : QStringLiteral();
+        txt = perf.isFuelFlowValid() ? Unit::weightLbs(weight, false /* addUnit */) : QString();
         model->item(row, rcol::FUEL_WEIGHT)->setText(txt);
 
-        txt = perf.isFuelFlowValid() ? Unit::volGallon(vol, false /* addUnit */) : QStringLiteral();
+        txt = perf.isFuelFlowValid() ? Unit::volGallon(vol, false /* addUnit */) : QString();
         model->item(row, rcol::FUEL_VOLUME)->setText(txt);
 
         // Wind at waypoint ========================================================
@@ -6032,7 +6032,7 @@ void RouteController::updateModelHighlightsAndErrors()
             flightplanErrors.append(err);
           }
           else
-            item->setToolTip(QStringLiteral());
+            item->setToolTip(QString());
 
           if(leg.isAirport())
           {
@@ -6072,7 +6072,7 @@ void RouteController::updateModelHighlightsAndErrors()
             QFont font = item->font();
             font.setBold(tableViewRoute->font().bold());
             item->setFont(font);
-            item->setToolTip(QStringLiteral());
+            item->setToolTip(QString());
           }
 
           trackErrors |= trackError;
@@ -6360,10 +6360,10 @@ void RouteController::updateRemarkHeader()
     QString navcycle = props.value(atools::fs::pln::NAVDATA_CYCLE);
 
     if(!simdata.isEmpty())
-      data.append(tr("%1%2").arg(simdata, simcycle.isEmpty() ? QStringLiteral() : tr(" cycle %1").arg(simcycle)));
+      data.append(tr("%1%2").arg(simdata, simcycle.isEmpty() ? QString() : tr(" cycle %1").arg(simcycle)));
 
     if(!navdata.isEmpty() && (navdata != simdata || simcycle != navcycle))
-      data.append(tr("%1%2").arg(navdata, navcycle.isEmpty() ? QStringLiteral() : tr(" cycle %1").arg(navcycle)));
+      data.append(tr("%1%2").arg(navdata, navcycle.isEmpty() ? QString() : tr(" cycle %1").arg(navcycle)));
 
     if(!data.isEmpty())
     {

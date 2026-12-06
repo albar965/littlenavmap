@@ -246,7 +246,7 @@ int main(int argc, char *argv[])
       // Start splash screen
       if(settings.valueBool(lnm::OPTIONS_DIALOG_SHOW_SPLASH, true))
       {
-        QString fontStr = settings.valueStr(lnm::OPTIONS_DIALOG_GUI_FONT, QStringLiteral());
+        QString fontStr = settings.valueStr(lnm::OPTIONS_DIALOG_GUI_FONT, QString());
         QFont font;
         if(fontStr.isEmpty())
           font = QFontDatabase::systemFont(QFontDatabase::GeneralFont);

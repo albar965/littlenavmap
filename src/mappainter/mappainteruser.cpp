@@ -110,7 +110,7 @@ void MapPainterUser::paintUserpoints(const QList<MapUserpoint>& userpoints, bool
           int maxTextLength = context->mapLayerText->getMaxTextLengthUserpoint();
           QStringList texts;
           texts.append(atools::elideTextShort(userpoint.ident, maxTextLength));
-          texts.append(userpoint.name != userpoint.ident ? atools::elideTextShort(userpoint.name, maxTextLength) : QStringLiteral());
+          texts.append(userpoint.name != userpoint.ident ? atools::elideTextShort(userpoint.name, maxTextLength) : QString());
 
           text::Attribute textatts = text::NO_ATTRIBUTE;
           float xpos = x, ypos = y;

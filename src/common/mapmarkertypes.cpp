@@ -403,7 +403,7 @@ void DistanceMarker::restore(atools::util::XmlStreamReader& stream)
 QString DistanceMarker::displayText() const
 {
   float distanceMeter = getDistanceMeter();
-  QString distStr(distanceMeter < map::INVALID_DISTANCE_VALUE ? Unit::distMeter(distanceMeter) : QStringLiteral());
+  QString distStr(distanceMeter < map::INVALID_DISTANCE_VALUE ? Unit::distMeter(distanceMeter) : QString());
 
   if(text.isEmpty())
     return tr("Measurement %1").arg(distStr);

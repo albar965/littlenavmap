@@ -898,7 +898,7 @@ const map::MapHelipad AirportQuery::getHelipadForStart(const map::MapStart& star
 
 const map::MapResultIndex *AirportQuery::getNearestAirportObjects(const atools::geo::Pos& pos, float distanceNm)
 {
-  const NearestCacheKeyPosIdentDist key(pos, QStringLiteral(), distanceNm);
+  const NearestCacheKeyPosIdentDist key(pos, QString(), distanceNm);
 
   map::MapResultIndex *resultIndex = nearestAirportObjectCache.object(key);
 

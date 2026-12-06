@@ -668,7 +668,7 @@ void RouteStringDialog::textChangedInternal(bool forceUpdate)
                                     true /* keepSelection */);
     }
     else
-      atools::gui::updateTextEdit(ui->textEditRouteStringErrors, QStringLiteral(), false /* scrollToTop */, true /* keepSelection */);
+      atools::gui::updateTextEdit(ui->textEditRouteStringErrors, QString(), false /* scrollToTop */, true /* keepSelection */);
   }
 
   // Avoid update issues with macOS and mac style - force repaint

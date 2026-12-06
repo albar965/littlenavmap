@@ -794,7 +794,7 @@ void NavApp::getReportFiles(QStringList& crashReportFiles, QString& reportFilena
     if(!filename.isEmpty() && !QFile::exists(filename))
       filename.clear();
   }
-  crashReportFiles.removeAll(QStringLiteral());
+  crashReportFiles.removeAll(QString());
 }
 
 void NavApp::recordStartNavApp()
@@ -1256,22 +1256,22 @@ ConnectClient *NavApp::getConnectClient()
 
 QString NavApp::getDatabaseAiracCycleSim()
 {
-  return databaseMetaSim != nullptr ? databaseMetaSim->getAiracCycle() : QStringLiteral();
+  return databaseMetaSim != nullptr ? databaseMetaSim->getAiracCycle() : QString();
 }
 
 QString NavApp::getDatabaseAiracCycleNav()
 {
-  return databaseMetaNav != nullptr ? databaseMetaNav->getAiracCycle() : QStringLiteral();
+  return databaseMetaNav != nullptr ? databaseMetaNav->getAiracCycle() : QString();
 }
 
 QString NavApp::getDatabaseSourceSim()
 {
-  return databaseMetaSim != nullptr ? databaseMetaSim->getDataSource() : QStringLiteral();
+  return databaseMetaSim != nullptr ? databaseMetaSim->getDataSource() : QString();
 }
 
 QString NavApp::getDatabaseSourceNav()
 {
-  return databaseMetaNav != nullptr ? databaseMetaNav->getDataSource() : QStringLiteral();
+  return databaseMetaNav != nullptr ? databaseMetaNav->getDataSource() : QString();
 }
 
 bool NavApp::hasOnlineData()
@@ -1417,7 +1417,7 @@ void NavApp::recordStartAndDetectCrashNav(QWidget *parent, const QString& lockFi
                 arg(applicationName(), atools::util::HtmlBuilder::aFilePath(crashReportFile, atools::util::html::NOBR_WHITESPACE),
                     getContactHtml());
 
-    atools::gui::ChoiceDialog choiceDialog(parent, tr("%1 - Crash Detected").arg(applicationName()), message, QStringLiteral(),
+    atools::gui::ChoiceDialog choiceDialog(parent, tr("%1 - Crash Detected").arg(applicationName()), message, QString(),
                                            helpOnlineUrl + helpDocument);
     choiceDialog.setHelpLanguageOnline(helpLanguageOnline);
     choiceDialog.setDefaultButtonCancel();
@@ -1425,23 +1425,23 @@ void NavApp::recordStartAndDetectCrashNav(QWidget *parent, const QString& lockFi
     choiceDialog.addCheckBox(safemode::SAFE_MODE_ALL,
                              tr("&Reset all Settings\n"
                                 "Completely clears all settings except scenery library databases and userpoints."),
-                             QStringLiteral(), false);
+                             QString(), false);
     choiceDialog.addCheckBox(safemode::SAFE_MODE_LAYOUT,
                              tr("Window &Layout\n"
                                 "Resets the layout of all dock windows and the main window back to default."),
-                             QStringLiteral(), true);
+                             QString(), true);
     choiceDialog.addCheckBox(safemode::SAFE_MODE_ROUTE_PERF_TRAIL,
                              tr("&Flight Plan, Aircraft Performance, KML and User Aircraft Trail\n"
                                 "Skips loading of the current files and clears the current user aircraft trail."),
-                             QStringLiteral(), true);
+                             QString(), true);
     choiceDialog.addCheckBox(safemode::SAFE_MODE_MAP_MARKERS,
                              tr("&Map Display Settings and Map Markers\n"
                                 "Resets all map display settings in menu \"View\" and clears all map markers."),
-                             QStringLiteral(), false);
+                             QString(), false);
     choiceDialog.addCheckBox(safemode::SAFE_MODE_INFO_SEARCH,
                              tr("&Information and Search\n"
                                 "Skips loading of search parameters and content in the information window."),
-                             QStringLiteral(), false);
+                             QString(), false);
     choiceDialog.addSpacer();
 
     // Callback to disable buttons =======================

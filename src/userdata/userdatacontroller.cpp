@@ -751,7 +751,7 @@ void UserdataController::importCsv()
   {
     QStringList files = dialog->openFileDialogMulti(tr("Open Userpoint CSV File(s)"),
                                                     tr("CSV Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_CSV), "Userdata/Csv");
-    files.removeAll(QStringLiteral());
+    files.removeAll(QString());
 
     if(!files.isEmpty())
     {
@@ -865,7 +865,7 @@ void UserdataController::exportCsv()
       QString file = dialog->saveFileDialog(
         tr("Export Userpoint CSV File"),
         tr("CSV Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_CSV),
-        ".csv", "Userdata/Csv", QStringLiteral(), tr("Userpoints.csv"), append /* dontComfirmOverwrite */);
+        ".csv", "Userdata/Csv", QString(), tr("Userpoints.csv"), append /* dontComfirmOverwrite */);
 
       if(!file.isEmpty())
       {
@@ -972,7 +972,7 @@ void UserdataController::exportBglXml()
       QString file = dialog->saveFileDialog(
         tr("Export XML File for FSX/P3D BGL Compiler"),
         tr("XML Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_BGL_XML),
-        ".xml", "Userdata/BglXml", QStringLiteral(), QStringLiteral());
+        ".xml", "Userdata/BglXml", QString(), QString());
 
       if(!file.isEmpty())
       {
@@ -1050,11 +1050,11 @@ bool UserdataController::exportSelectedQuestion(bool& selected, bool& append, bo
     // Add a hidden dummy which still allows to save the settings to the same key/variable
     choiceDialog.addCheckBoxHidden(APPEND);
 
-  choiceDialog.addCheckBox(SELECTED, tr("Export &selected entries only"), QStringLiteral(), true,
+  choiceDialog.addCheckBox(SELECTED, tr("Export &selected entries only"), QString(), true,
                            numSelected == 0 /* disabled */);
 
   if(headerAllowed)
-    choiceDialog.addCheckBox(HEADER, tr("Add a &header to the first line"), QStringLiteral(), true);
+    choiceDialog.addCheckBox(HEADER, tr("Add a &header to the first line"), QString(), true);
   else
     choiceDialog.addCheckBoxHidden(HEADER);
 
@@ -1102,7 +1102,7 @@ void UserdataController::cleanupUserdata()
   choiceDialog.setHelpLanguageOnline(lnm::helpLanguageOnline());
 
   choiceDialog.addCheckBox(EMPTY, tr("Delete userpoints having no information\n"
-                                     "except coordinates and type."), QStringLiteral(), true);
+                                     "except coordinates and type."), QString(), true);
   choiceDialog.addLine();
 
   choiceDialog.addLabel(tr("Remove duplicates using the additional fields below as criteria.\n"

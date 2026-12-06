@@ -50,7 +50,7 @@ void initTranslateableTexts()
       {proc::FACF, QObject::tr("FACF")},
       {proc::MAP, QObject::tr("MAP")},
       {proc::FEP, QObject::tr("FEP")},
-      {proc::NONE, QStringLiteral()}
+      {proc::NONE, QString()}
     });
 
   specialTypeLongStr = QHash<LegSpecialType, QString>(
@@ -60,7 +60,7 @@ void initTranslateableTexts()
       {proc::FACF, QObject::tr("Final Approach Course Fix")},
       {proc::MAP, QObject::tr("Missed Approach Point")},
       {proc::FEP, QObject::tr("Final Endpoint Fix")},
-      {proc::NONE, QStringLiteral()}
+      {proc::NONE, QString()}
     });
 
   approachFixTypeToStr = QHash<QString, QString>(
@@ -144,41 +144,41 @@ void initTranslateableTexts()
 
   approachLegRemarkStr = QHash<ProcedureLegType, QString>(
     {
-      {ARC_TO_FIX, QStringLiteral()},
-      {COURSE_TO_ALTITUDE, QStringLiteral()},
-      {COURSE_TO_DME_DISTANCE, QStringLiteral()},
-      {COURSE_TO_FIX, QStringLiteral()},
-      {COURSE_TO_INTERCEPT, QStringLiteral()},
-      {COURSE_TO_RADIAL_TERMINATION, QStringLiteral()},
-      {DIRECT_TO_FIX, QStringLiteral()},
-      {FIX_TO_ALTITUDE, QStringLiteral()},
-      {TRACK_FROM_FIX_FROM_DISTANCE, QStringLiteral()},
-      {TRACK_FROM_FIX_TO_DME_DISTANCE, QStringLiteral()},
-      {FROM_FIX_TO_MANUAL_TERMINATION, QStringLiteral()},
+      {ARC_TO_FIX, QString()},
+      {COURSE_TO_ALTITUDE, QString()},
+      {COURSE_TO_DME_DISTANCE, QString()},
+      {COURSE_TO_FIX, QString()},
+      {COURSE_TO_INTERCEPT, QString()},
+      {COURSE_TO_RADIAL_TERMINATION, QString()},
+      {DIRECT_TO_FIX, QString()},
+      {FIX_TO_ALTITUDE, QString()},
+      {TRACK_FROM_FIX_FROM_DISTANCE, QString()},
+      {TRACK_FROM_FIX_TO_DME_DISTANCE, QString()},
+      {FROM_FIX_TO_MANUAL_TERMINATION, QString()},
       {HOLD_TO_ALTITUDE, QObject::tr("Mandatory hold")},
       {HOLD_TO_FIX, QObject::tr("Single circuit")},
       {HOLD_TO_MANUAL_TERMINATION, QObject::tr("Mandatory hold")},
-      {INITIAL_FIX, QStringLiteral()},
-      {PROCEDURE_TURN, QStringLiteral()},
-      {CONSTANT_RADIUS_ARC, QStringLiteral()},
-      {TRACK_TO_FIX, QStringLiteral()},
-      {HEADING_TO_ALTITUDE_TERMINATION, QStringLiteral()},
-      {HEADING_TO_DME_DISTANCE_TERMINATION, QStringLiteral()},
-      {HEADING_TO_INTERCEPT, QStringLiteral()},
-      {HEADING_TO_MANUAL_TERMINATION, QStringLiteral()},
-      {HEADING_TO_RADIAL_TERMINATION, QStringLiteral()},
+      {INITIAL_FIX, QString()},
+      {PROCEDURE_TURN, QString()},
+      {CONSTANT_RADIUS_ARC, QString()},
+      {TRACK_TO_FIX, QString()},
+      {HEADING_TO_ALTITUDE_TERMINATION, QString()},
+      {HEADING_TO_DME_DISTANCE_TERMINATION, QString()},
+      {HEADING_TO_INTERCEPT, QString()},
+      {HEADING_TO_MANUAL_TERMINATION, QString()},
+      {HEADING_TO_RADIAL_TERMINATION, QString()},
 
-      {DIRECT_TO_RUNWAY, QStringLiteral()},
-      {CIRCLE_TO_LAND, QStringLiteral()},
-      {STRAIGHT_IN, QStringLiteral()},
-      {START_OF_PROCEDURE, QStringLiteral()},
-      {VECTORS, QStringLiteral()},
+      {DIRECT_TO_RUNWAY, QString()},
+      {CIRCLE_TO_LAND, QString()},
+      {STRAIGHT_IN, QString()},
+      {START_OF_PROCEDURE, QString()},
+      {VECTORS, QString()},
 
-      {CUSTOM_APP_START, QStringLiteral()},
-      {CUSTOM_APP_RUNWAY, QStringLiteral()},
+      {CUSTOM_APP_START, QString()},
+      {CUSTOM_APP_RUNWAY, QString()},
 
-      {CUSTOM_DEP_END, QStringLiteral()},
-      {CUSTOM_DEP_RUNWAY, QStringLiteral()},
+      {CUSTOM_DEP_END, QString()},
+      {CUSTOM_DEP_RUNWAY, QString()},
     });
 }
 
@@ -350,7 +350,7 @@ QString vertRestrictionText(const MapProcedureLeg& procedureLeg)
   if(procedureLeg.isVerticalAngleValid())
     return QObject::tr("%L1°").arg(procedureLeg.verticalAngle, 0, 'g', 3);
 
-  return QStringLiteral();
+  return QString();
 }
 
 QString altRestrictionText(const MapAltRestriction& restriction)
@@ -366,7 +366,7 @@ QString altRestrictionText(const MapAltRestriction& restriction)
         return QObject::tr("ILS GS %1").arg(Unit::altFeet(restriction.alt1));
 
       case proc::MapAltRestriction::NO_ALT_RESTR:
-        return QStringLiteral();
+        return QString();
 
       case proc::MapAltRestriction::AT:
         return QObject::tr("At %1").arg(Unit::altFeet(restriction.alt1));
@@ -381,7 +381,7 @@ QString altRestrictionText(const MapAltRestriction& restriction)
         return QObject::tr("At or above %1 and at or below %2").arg(Unit::altFeet(restriction.alt2), Unit::altFeet(restriction.alt1));
     }
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString altRestrictionTextNarrow(const proc::MapAltRestriction& altRestriction)
@@ -461,7 +461,7 @@ QString speedRestrictionTextShort(const proc::MapSpeedRestriction& speedRestrict
     case proc::MapSpeedRestriction::MAX:
       return QObject::tr("B ") + Unit::speedKts(speedRestriction.speed, false);
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString speedRestrictionText(const proc::MapSpeedRestriction& speedRestriction)
@@ -480,7 +480,7 @@ QString speedRestrictionText(const proc::MapSpeedRestriction& speedRestriction)
     case proc::MapSpeedRestriction::MAX:
       return QObject::tr("Below ") + Unit::speedKts(speedRestriction.speed);
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString speedRestrictionTextNarrow(const proc::MapSpeedRestriction& speedRestriction)
@@ -501,7 +501,7 @@ QString speedRestrictionTextNarrow(const proc::MapSpeedRestriction& speedRestric
       return QObject::tr("B", "Procedure speed restriction - avoid translation") +
              Unit::speedKts(speedRestriction.speed, false) + Unit::getUnitSpeedStr();
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QDebug operator<<(QDebug out, const proc::MapProcedureRef& ref)
@@ -808,7 +808,7 @@ QString procedureLegCourse(const MapProcedureLeg& leg)
   if(!leg.noCalcCourseDisplay() && leg.calculatedDistance > 0.f && leg.calculatedTrueCourse < map::INVALID_COURSE_VALUE)
     return QLocale().toString(leg.calculatedMagCourse(), 'f', 0);
   else
-    return QStringLiteral();
+    return QString();
 }
 
 QString procedureLegDistance(const MapProcedureLeg& leg)
@@ -916,7 +916,7 @@ QStringList procedureLegRemark(const MapProcedureLeg& leg)
                    arg(leg.recFixIdent, leg.recFixRegion, leg.recFixType));
 
   remarks.removeDuplicates();
-  remarks.removeAll(QStringLiteral());
+  remarks.removeAll(QString());
 
   return remarks;
 }
@@ -986,10 +986,10 @@ QString procedureLegsText(const proc::MapProcedureLegs& legs, proc::MapProcedure
         // Approach procedure or transition =================================================
         procText = QObject::tr("%1%2%3 %4").
                    // Add missed text if leg ist missed
-                   arg(narrow ? QStringLiteral() :
+                   arg(narrow ? QString() :
                        (procType.testFlag(proc::PROCEDURE_MISSED) && !missedAsApproach ?
                         QObject::tr("Missed ") : QObject::tr("Approach ")), legs.displayType(),
-                       legs.suffix.isEmpty() ? QStringLiteral() : (QObject::tr("-") + legs.suffix), legs.procedureFixIdent);
+                       legs.suffix.isEmpty() ? QString() : (QObject::tr("-") + legs.suffix), legs.procedureFixIdent);
 
         // Add transition text if type from related leg is a transitionn
         if(procType.testFlag(proc::PROCEDURE_TRANSITION) && legs.mapType.testFlag(proc::PROCEDURE_TRANSITION))
@@ -1393,7 +1393,7 @@ QString aircraftCategoryText(const QString& cat)
 {
   // Aircraft category
   if(cat.isEmpty())
-    return QStringLiteral();
+    return QString();
   else if(cat == "A")
     return QObject::tr("All Aircraft");
   else if(cat == "C")
@@ -1418,7 +1418,7 @@ QString aircraftCategoryText(const QString& cat)
     return QObject::tr("Non-Jet, Cruise below 190 kts");
   else if(cat == "R")
     // return QObject::tr("Aircraft as defined in a Notes Continuation Record");
-    return QStringLiteral();
+    return QString();
   else if(cat == "S")
     return QObject::tr("Single Engine");
   else if(cat == "T")
@@ -1428,7 +1428,7 @@ QString aircraftCategoryText(const QString& cat)
   return QStringLiteral("[Aircraft %1]").arg(cat);
 
 #else
-  return QStringLiteral();
+  return QString();
 
 #endif
 }

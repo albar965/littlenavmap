@@ -441,18 +441,18 @@ void SearchController::searchSelectionChanged(const SearchBaseTable *source, int
   if(tabIndex == si::SEARCH_ONLINE_CLIENT || tabIndex == si::SEARCH_ONLINE_CENTER)
   {
     lastUpdate = NavApp::getOnlinedataController()->getLastUpdateTime().isValid() ?
-                 tr(" Last Update: %1").arg(QLocale().toString(QLocale::ShortFormat)) : QStringLiteral();
+                 tr(" Last Update: %1").arg(QLocale().toString(QLocale::ShortFormat)) : QString();
   }
 
   if(tabIndex == si::SEARCH_AIRPORT)
     ui->labelAirportSearchStatus->setText(selectionLabelText.arg(selected).arg(total).
-                                          arg(tr("Airports")).arg(visible).arg(QStringLiteral()));
+                                          arg(tr("Airports")).arg(visible).arg(QString()));
   else if(tabIndex == si::SEARCH_NAV)
     ui->labelNavSearchStatus->setText(selectionLabelText.arg(selected).arg(total).
-                                      arg(tr("Navaids")).arg(visible).arg(QStringLiteral()));
+                                      arg(tr("Navaids")).arg(visible).arg(QString()));
   else if(tabIndex == si::SEARCH_USER)
     ui->labelUserdata->setText(selectionLabelText.arg(selected).arg(total).
-                               arg(tr("Userpoints")).arg(visible).arg(QStringLiteral()));
+                               arg(tr("Userpoints")).arg(visible).arg(QString()));
   else if(tabIndex == si::SEARCH_LOG)
   {
     updateLogEntries = true;

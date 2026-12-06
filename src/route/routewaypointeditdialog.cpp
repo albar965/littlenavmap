@@ -342,7 +342,7 @@ void RouteWaypointEditDialog::entryToWidgets(const atools::fs::pln::FlightplanEn
     ui->lineEditRouteUserWaypointName->clear();
     ui->plainTextEditRouteUserWaypointComment->clear();
     ui->lineEditRouteUserWaypointLatLon->clear();
-    coordsEdited(QStringLiteral());
+    coordsEdited(QString());
   }
   else
   {
@@ -359,7 +359,7 @@ void RouteWaypointEditDialog::entryToWidgets(const atools::fs::pln::FlightplanEn
       ui->lineEditRouteUserWaypointRegion->setText(entry.getRegion());
       ui->lineEditRouteUserWaypointName->setText(entry.getName());
       ui->lineEditRouteUserWaypointLatLon->setText(Unit::coords(entry.getPosition()));
-      coordsEdited(QStringLiteral());
+      coordsEdited(QString());
     }
 
     // Commend is always copied

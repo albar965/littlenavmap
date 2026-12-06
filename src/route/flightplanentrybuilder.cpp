@@ -218,7 +218,7 @@ void FlightplanEntryBuilder::buildFlightplanEntry(const atools::geo::Pos& userPo
   else if(moType == map::USERPOINT)
     entryFromUserpoint(result.userpoints.constFirst(), entry);
   else if(moType == map::USERPOINTROUTE)
-    entryFromUserPos(userPos, entry, QStringLiteral(), QStringLiteral(), QStringLiteral());
+    entryFromUserPos(userPos, entry, QString(), QString(), QString());
   else
     qWarning() << "Unknown Map object type" << moType;
 }
@@ -241,7 +241,7 @@ void FlightplanEntryBuilder::buildFlightplanEntry(const proc::MapProcedureLeg& l
   else if(leg.navaids.hasNdb())
     entryFromNdb(leg.navaids.ndbs.constFirst(), entry);
   else
-    entryFromUserPos(leg.line.getPos2(), entry, leg.fixIdent, leg.fixRegion, QStringLiteral());
+    entryFromUserPos(leg.line.getPos2(), entry, leg.fixIdent, leg.fixRegion, QString());
 
   // Position is not correct for some leg types
   // entry.setPosition(leg.line.getPos2());

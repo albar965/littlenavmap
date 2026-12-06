@@ -206,7 +206,7 @@ void ParkingDialog::updateTable()
       items[internal::TYPE] = new QTableWidgetItem(map::parkingTypeName(startPos.parking.parkingType));
       items[internal::SIZE] = new QTableWidgetItem(Unit::distShortFeet(startPos.parking.getRadius() * 2));
       items[internal::CODES] = new QTableWidgetItem(startPos.parking.airlineCodes.split(",").join(tr(", ")));
-      items[internal::FACILITIES] = new QTableWidgetItem(startPos.parking.jetway ? tr("Has Jetway") : QStringLiteral());
+      items[internal::FACILITIES] = new QTableWidgetItem(startPos.parking.jetway ? tr("Has Jetway") : QString());
     }
     else if(startPos.start.isValid())
     {
@@ -251,7 +251,7 @@ void ParkingDialog::updateTable()
               for(const map::MapIls& ils : queries->getMapQuery()->getIlsByAirportAndRunway(departureAirport.ident, runwayEnd.name))
                 atts.append(map::ilsTypeShort(ils));
             }
-            atts.removeAll(QStringLiteral());
+            atts.removeAll(QString());
             atts.removeDuplicates();
             items[internal::FACILITIES] = new QTableWidgetItem(atts.join(tr(",")));
           }

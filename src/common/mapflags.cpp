@@ -402,7 +402,7 @@ QString mapWeatherSourceString(MapWeatherSource source)
     case map::WEATHER_SOURCE_IVAO:
       return QObject::tr("IVAO");
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString mapWeatherSourceStringShort(MapWeatherSource source)
@@ -427,7 +427,7 @@ QString mapWeatherSourceStringShort(MapWeatherSource source)
     case map::WEATHER_SOURCE_IVAO:
       return QObject::tr("IVAO");
   }
-  return QStringLiteral();
+  return QString();
 }
 
 } // namespace map

@@ -183,7 +183,7 @@ void ConnectDialog::updateWarningMessage()
   {
     ui->labelConnectWarning->hide();
     ui->labelConnectWarning->clear();
-    ui->labelConnectWarning->setToolTip(QStringLiteral());
+    ui->labelConnectWarning->setToolTip(QString());
   }
 }
 

@@ -704,9 +704,9 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
                                         tr("Airport name and ident in brackets depending on zoom factor.\n"
                                            "Ident can be internal, ICAO, FAA, IATA or local depending on availability."),
                                         optsd::ITEM_AIRPORT_NAME, true /* checked */);
-  addItem<optsd::DisplayOptionsAirport>(airport, p->displayOptItemIndexAirport, tr("Tower Frequency"), QStringLiteral(),
+  addItem<optsd::DisplayOptionsAirport>(airport, p->displayOptItemIndexAirport, tr("Tower Frequency"), QString(),
                                         optsd::ITEM_AIRPORT_TOWER, true /* checked */);
-  addItem<optsd::DisplayOptionsAirport>(airport, p->displayOptItemIndexAirport, tr("ATIS / ASOS / AWOS Frequency"), QStringLiteral(),
+  addItem<optsd::DisplayOptionsAirport>(airport, p->displayOptItemIndexAirport, tr("ATIS / ASOS / AWOS Frequency"), QString(),
                                         optsd::ITEM_AIRPORT_ATIS, true /* checked */);
   addItem<optsd::DisplayOptionsAirport>(airport, p->displayOptItemIndexAirport, tr("Runway Information"),
                                         tr("Show runway elevation, light indicator \"L\" and length text."),
@@ -746,7 +746,7 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
                                               optsac::ITEM_USER_AIRCRAFT_WIND_POINTER, true /* checked */);
 
   // Map Navigation Aids =====================================================
-  QTreeWidgetItem *navAids = addTopItem(ui->treeWidgetOptionsDisplayTextOptions, tr("Map Navigation Aids"), QStringLiteral());
+  QTreeWidgetItem *navAids = addTopItem(ui->treeWidgetOptionsDisplayTextOptions, tr("Map Navigation Aids"), QString());
   addItem<optsd::DisplayOptionsNavAid>(navAids, p->displayOptItemIndexNavAid, tr("Center Cross"),
                                        tr("Shows the map center. Useful if \"Click map to center position\"\n"
                                           "on page \"Map Navigation\" is enabled."),
@@ -797,7 +797,7 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
                                       optsd::ROUTE_INITIAL_FINAL_TRUE_COURSE);
 
   // Airspace =====================================================
-  QTreeWidgetItem *airspaces = addTopItem(ui->treeWidgetOptionsDisplayTextOptions, tr("Airspace Labels"), QStringLiteral());
+  QTreeWidgetItem *airspaces = addTopItem(ui->treeWidgetOptionsDisplayTextOptions, tr("Airspace Labels"), QString());
   addItem<optsd::DisplayOptionsAirspace>(airspaces, p->displayOptItemIndexAirspace, tr("Name"),
                                          tr("Shows the airspace name."),
                                          optsd::AIRSPACE_NAME);
@@ -842,7 +842,7 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
   addItem<optsac::DisplayOptionsUserAircraft>(userAircraft, p->displayOptItemIndexUser, tr("True Airspeed"),
                                               tr("Value prefixed with \"TAS\" on the map."),
                                               optsac::ITEM_USER_AIRCRAFT_TAS);
-  addItem<optsac::DisplayOptionsUserAircraft>(userAircraft, p->displayOptItemIndexUser, tr("Climb- and Sinkrate"), QStringLiteral(),
+  addItem<optsac::DisplayOptionsUserAircraft>(userAircraft, p->displayOptItemIndexUser, tr("Climb- and Sinkrate"), QString(),
                                               optsac::ITEM_USER_AIRCRAFT_CLIMB_SINK);
   addItem<optsac::DisplayOptionsUserAircraft>(userAircraft, p->displayOptItemIndexUser, tr("Heading"),
                                               tr("Aircraft magnetic heading prefixed with \"HDG\" on the map."),
@@ -896,7 +896,7 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
   addItem<optsac::DisplayOptionsAiAircraft>(aiAircraft, p->displayOptItemIndexAi, tr("True Airspeed"),
                                             tr("Value prefixed with \"TAS\" on the map"),
                                             optsac::ITEM_AI_AIRCRAFT_TAS);
-  addItem<optsac::DisplayOptionsAiAircraft>(aiAircraft, p->displayOptItemIndexAi, tr("Climb- and Sinkrate"), QStringLiteral(),
+  addItem<optsac::DisplayOptionsAiAircraft>(aiAircraft, p->displayOptItemIndexAi, tr("Climb- and Sinkrate"), QString(),
                                             optsac::ITEM_AI_AIRCRAFT_CLIMB_SINK);
   addItem<optsac::DisplayOptionsAiAircraft>(aiAircraft, p->displayOptItemIndexAi, tr("Heading"),
                                             tr("Aircraft magnetic heading prefixed with \"HDG\" on the map"),
@@ -1462,7 +1462,7 @@ void OptionsDialog::hintLinkActivated(const QString& link)
     if(item != nullptr)
     {
       ui->lineEditOptionSearch->clear();
-      searchTextEdited(QStringLiteral());
+      searchTextEdited(QString());
       ui->listWidgetOptionPages->setCurrentItem(item);
     }
     else
@@ -1485,7 +1485,7 @@ void OptionsDialog::styleChanged()
   // Update potential search hightlights with new color
   listWidgetIndex->styleChanged();
   listWidgetIndex->setHighlightColor(NavApp::isGuiStyleDark() ? QColor(200, 0, 0, 200) : QColor(255, 255, 0, 200));
-  listWidgetIndex->find(QStringLiteral());
+  listWidgetIndex->find(QString());
   listWidgetIndex->find(ui->lineEditOptionSearch->text());
 
   atools::gui::updateAllPalette(this, QApplication::palette());
@@ -1900,7 +1900,7 @@ void OptionsDialog::onlineTestUrl(const QString& url, bool statusFile)
   qDebug() << Q_FUNC_INFO << url;
   QStringList result;
 
-  if(atools::fs::weather::testUrl(result, url, QStringLiteral(), QHash<QString, QString>(), 250))
+  if(atools::fs::weather::testUrl(result, url, QString(), QHash<QString, QString>(), 250))
   {
     bool ok = false;
     for(const QString& str : std::as_const(result))
@@ -2211,13 +2211,13 @@ void OptionsDialog::restoreState()
   highlightProfileColor = settings.valueVar(lnm::OPTIONS_DIALOG_PROFILE_HIGHLIGHT_COLOR,
                                             defaultData.highlightProfileColor).value<QColor>();
 
-  mapFont = settings.valueStr(lnm::OPTIONS_DIALOG_MAP_FONT, QStringLiteral());
+  mapFont = settings.valueStr(lnm::OPTIONS_DIALOG_MAP_FONT, QString());
   adjustFont(mapFont);
 
-  profileFont = settings.valueStr(lnm::OPTIONS_DIALOG_PROFILE_FONT, QStringLiteral());
+  profileFont = settings.valueStr(lnm::OPTIONS_DIALOG_PROFILE_FONT, QString());
   adjustFont(profileFont);
 
-  guiFont = settings.valueStr(lnm::OPTIONS_DIALOG_GUI_FONT, QStringLiteral());
+  guiFont = settings.valueStr(lnm::OPTIONS_DIALOG_GUI_FONT, QString());
   adjustFont(guiFont);
 
   guiLanguage = settings.valueStr(lnm::OPTIONS_DIALOG_LANGUAGE, QLocale().name());
@@ -2495,7 +2495,7 @@ void OptionsDialog::testWeatherNoaaUrlClicked()
   datetime.setTime(QTime(datetime.time().hour(), 0, 0));
   QString url = ui->lineEditOptionsWeatherNoaaStationsUrl->text().arg(datetime.time().hour(), 2, 10, QChar('0')).trimmed();
 
-  bool result = WeatherReporter::testUrl(resultStr, url, QStringLiteral());
+  bool result = WeatherReporter::testUrl(resultStr, url, QString());
 
   QGuiApplication::restoreOverrideCursor();
 
@@ -2513,7 +2513,7 @@ void OptionsDialog::testWeatherVatsimUrlClicked()
   QStringList resultStr;
 
   QGuiApplication::setOverrideCursor(Qt::WaitCursor);
-  bool result = WeatherReporter::testUrl(resultStr, ui->lineEditOptionsWeatherVatsimUrl->text().trimmed(), QStringLiteral());
+  bool result = WeatherReporter::testUrl(resultStr, ui->lineEditOptionsWeatherVatsimUrl->text().trimmed(), QString());
   QGuiApplication::restoreOverrideCursor();
 
   if(result)
@@ -2530,7 +2530,7 @@ void OptionsDialog::testWeatherIvaoUrlClicked()
   QStringList resultStr;
 
   QGuiApplication::setOverrideCursor(Qt::WaitCursor);
-  bool result = WeatherReporter::testUrl(resultStr, ui->lineEditOptionsWeatherIvaoUrl->text().trimmed(), QStringLiteral(), {
+  bool result = WeatherReporter::testUrl(resultStr, ui->lineEditOptionsWeatherIvaoUrl->text().trimmed(), QString(), {
     {QStringLiteral("accept"), QStringLiteral("application/json")},
     {QStringLiteral("apiKey"),
      atools::strFromCryptFile(QStringLiteral(":/littlenavmap/little_navmap_keys/ivao_weather_api_key.bin"), 0x2B1A96468EB62460)}
@@ -2551,7 +2551,7 @@ void OptionsDialog::testWeatherNoaaWindUrlClicked()
   qDebug() << Q_FUNC_INFO;
   QStringList resultStr;
   QGuiApplication::setOverrideCursor(Qt::WaitCursor);
-  bool result = WeatherReporter::testUrl(resultStr, ui->lineEditOptionsWeatherNoaaWindUrl->text().trimmed(), QStringLiteral());
+  bool result = WeatherReporter::testUrl(resultStr, ui->lineEditOptionsWeatherNoaaWindUrl->text().trimmed(), QString());
   QGuiApplication::restoreOverrideCursor();
   if(result)
     Dialog::information(this, tr("Success."));
@@ -2614,7 +2614,7 @@ void OptionsDialog::addDatabaseExcludeFileClicked()
   qDebug() << Q_FUNC_INFO;
 
   const QStringList paths = Dialog(this).openFileDialogMulti(tr("Open Files to exclude from Scenery Loading"),
-                                                             QStringLiteral(), // filter lnm::OPTIONS_DIALOG_DB_FILE_DLG,
+                                                             QString(), // filter lnm::OPTIONS_DIALOG_DB_FILE_DLG,
                                                              NavApp::getCurrentSimulatorBasePath());
 
   for(const QString& path : paths)
@@ -3447,7 +3447,7 @@ void OptionsDialog::mapThemeDirSelectClicked()
   qDebug() << Q_FUNC_INFO;
 
   QString path = Dialog(this).
-                 openDirectoryDialog(tr("Select directory for map themes"), QStringLiteral(), ui->lineEditCacheMapThemeDir->text());
+                 openDirectoryDialog(tr("Select directory for map themes"), QString(), ui->lineEditCacheMapThemeDir->text());
 
   if(!path.isEmpty())
     ui->lineEditCacheMapThemeDir->setText(atools::nativeCleanPath(path));
@@ -3476,7 +3476,7 @@ void OptionsDialog::offlineDataSelectClicked()
   qDebug() << Q_FUNC_INFO;
 
   QString path = Dialog(this).
-                 openDirectoryDialog(tr("Open GLOBE data directory"), QStringLiteral(), ui->lineEditCacheOfflineDataPath->text());
+                 openDirectoryDialog(tr("Open GLOBE data directory"), QString(), ui->lineEditCacheOfflineDataPath->text());
 
   if(!path.isEmpty())
     ui->lineEditCacheOfflineDataPath->setText(atools::nativeCleanPath(path));
@@ -4235,7 +4235,7 @@ void OptionsDialog::mapboxUserMapClicked()
 
       if(url.startsWith(QStringLiteral("mapbox://styles/"), Qt::CaseInsensitive))
       {
-        url.replace(QStringLiteral("mapbox://styles/"), QStringLiteral(), Qt::CaseInsensitive);
+        url.replace(QStringLiteral("mapbox://styles/"), QString(), Qt::CaseInsensitive);
         // Now "USERNAME/STYLEID"
 
         QString userName = url.section('/', 0, 0);

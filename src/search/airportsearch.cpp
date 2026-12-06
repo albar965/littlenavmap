@@ -154,13 +154,13 @@ AirportSearch::AirportSearch(MainWindow * parent, QTableView * tableView, si::Ta
 
   // Build SQL query conditions
   QStringList gateCondMap;
-  gateCondMap << QStringLiteral()
+  gateCondMap << QString()
               << "like 'G%'"
               << "in ('GM', 'GH')"
               << "= 'GH'";
 
   QStringList ratingCondMap;
-  ratingCondMap << QStringLiteral()
+  ratingCondMap << QString()
                 << "rating >= 1"
                 << "rating >= 2"
                 << "rating >= 3"
@@ -169,7 +169,7 @@ AirportSearch::AirportSearch(MainWindow * parent, QTableView * tableView, si::Ta
                 << "is_3d > 0 /*is_3d*/"; // Add required column for this query as comment - will be checked if available
 
   QStringList rampCondMap;
-  rampCondMap << QStringLiteral()
+  rampCondMap << QString()
               << "largest_parking_ramp like 'RGA%'"
               << "largest_parking_ramp in ('RGAM', 'RGAL')"
               << "largest_parking_ramp = 'RGAL'"
@@ -178,7 +178,7 @@ AirportSearch::AirportSearch(MainWindow * parent, QTableView * tableView, si::Ta
               << "num_parking_mil_combat > 0";
 
   QStringList rwSurface;
-  rwSurface << QStringLiteral()
+  rwSurface << QString()
             << "num_runway_hard > 0"
             << "num_runway_soft > 0"
             << "num_runway_water > 0"
@@ -188,7 +188,7 @@ AirportSearch::AirportSearch(MainWindow * parent, QTableView * tableView, si::Ta
             << "num_runway_water = 0 and num_runway_hard = 0 and num_runway_soft = 0";
 
   QStringList helipadCondMap;
-  helipadCondMap << QStringLiteral()
+  helipadCondMap << QString()
                  << "num_helipad > 0"
                  << "num_helipad > 0 and num_runway_hard = 0  and "
      "num_runway_soft = 0 and num_runway_water = 0";

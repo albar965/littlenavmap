@@ -228,7 +228,7 @@ QString StatusBar::dateTimeString(const QDateTime& datetime, StatusBar::TimeType
            arg(timeStr, QLocale().toString(datetime).replace(GMT, UTC).replace(UTC % QStringLiteral(" ") % UTC, UTC),
                formatter::formatTimeZoneOffset(datetime.timeZone().standardTimeOffset(datetime)));
   else
-    return QStringLiteral();
+    return QString();
 }
 
 void StatusBar::addLabel(QLabel *& label, const QString& objectName, const QString& text, const QString& tooltip)
@@ -249,12 +249,12 @@ void StatusBar::setupLabels()
   // Create labels for the statusbar
   addLabel(connectStatusLabel, "connectStatusLabel", tr("Not connected."), tr("Simulator connection status."));
   addLabel(mapVisibleLabel, "mapVisibleLabel");
-  addLabel(mapDetailLabel, "mapDetailLabel", QStringLiteral(), tr("Map detail level / text label level."));
-  addLabel(mapRenderStatusLabel, "mapRenderStatusLabel", QStringLiteral(), tr("Map rendering and download status."));
-  addLabel(mapDistanceLabel, "mapDistanceLabel", QStringLiteral(), tr("Map view distance to ground."));
-  addLabel(mapPositionLabel, "mapPositionLabel", QStringLiteral(), tr("Coordinates and elevation at cursor position."));
-  addLabel(mapMagvarLabel, "mapMagvarLabel", QStringLiteral(), tr("Magnetic declination at cursor position."));
-  addLabel(timeZoneLabel, "timeZoneLabel", QStringLiteral(),
+  addLabel(mapDetailLabel, "mapDetailLabel", QString(), tr("Map detail level / text label level."));
+  addLabel(mapRenderStatusLabel, "mapRenderStatusLabel", QString(), tr("Map rendering and download status."));
+  addLabel(mapDistanceLabel, "mapDistanceLabel", QString(), tr("Map view distance to ground."));
+  addLabel(mapPositionLabel, "mapPositionLabel", QString(), tr("Coordinates and elevation at cursor position."));
+  addLabel(mapMagvarLabel, "mapMagvarLabel", QString(), tr("Magnetic declination at cursor position."));
+  addLabel(timeZoneLabel, "timeZoneLabel", QString(),
            tr("Time Zone, country and offset from UTC at cursor position."));
   addLabel(timeLabel, "timeLabel");
 
@@ -333,7 +333,7 @@ void StatusBar::customContextMenuRequested(const QPoint& point)
   // Time type actions =======================
   QActionGroup *group = new QActionGroup(&menu);
   QAction *actionUtcReal = new QAction(tr("&UTC Real Time"), group);
-  actionUtcReal->setToolTip(QStringLiteral());
+  actionUtcReal->setToolTip(QString());
   actionUtcReal->setCheckable(true);
   actionUtcReal->setChecked(timeType == TIME_REAL_UTC);
   actionUtcReal->setEnabled(actionTimeLabel->isChecked());
@@ -341,7 +341,7 @@ void StatusBar::customContextMenuRequested(const QPoint& point)
   menu.addAction(actionUtcReal);
 
   QAction *actionLocalReal = new QAction(tr("&Local Real Time"), group);
-  actionLocalReal->setToolTip(QStringLiteral());
+  actionLocalReal->setToolTip(QString());
   actionLocalReal->setCheckable(true);
   actionLocalReal->setChecked(timeType == TIME_REAL_LOCAL);
   actionLocalReal->setEnabled(actionTimeLabel->isChecked());
@@ -349,7 +349,7 @@ void StatusBar::customContextMenuRequested(const QPoint& point)
   menu.addAction(actionLocalReal);
 
   QAction *actionUtcSim = new QAction(tr("&UTC Simulator Time"), group);
-  actionUtcSim->setToolTip(QStringLiteral());
+  actionUtcSim->setToolTip(QString());
   actionUtcSim->setCheckable(true);
   actionUtcSim->setChecked(timeType == TIME_SIM_UTC);
   actionUtcSim->setEnabled(actionTimeLabel->isChecked());
@@ -357,7 +357,7 @@ void StatusBar::customContextMenuRequested(const QPoint& point)
   menu.addAction(actionUtcSim);
 
   QAction *actionLocalSim = new QAction(tr("&Local Simulator Time"), group);
-  actionLocalSim->setToolTip(QStringLiteral());
+  actionLocalSim->setToolTip(QString());
   actionLocalSim->setCheckable(true);
   actionLocalSim->setChecked(timeType == TIME_SIM_LOCAL);
   actionLocalSim->setEnabled(actionTimeLabel->isChecked());

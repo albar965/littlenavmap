@@ -612,7 +612,7 @@ QString MapPaintWidget::createAvitabJson()
     doc.setObject(calibrationObj);
     return doc.toJson();
   }
-  return QStringLiteral();
+  return QString();
 }
 
 void MapPaintWidget::centerRectOnMapPrecise(const atools::geo::Rect& rect)

@@ -600,7 +600,7 @@ MainWindow::MainWindow()
   // Set font for user interface ====================================================
   // Signal font change is sent again manually later in mainWindowShown()
   Application::showSplashScreenMessage(tr("Setting user interface font ... "));
-  QString fontString = settings.valueStr(lnm::OPTIONS_DIALOG_GUI_FONT, QStringLiteral());
+  QString fontString = settings.valueStr(lnm::OPTIONS_DIALOG_GUI_FONT, QString());
   QFont font;
   if(!fontString.isEmpty())
   {
@@ -2107,7 +2107,7 @@ void MainWindow::updateWindowTitle()
   if(!NavApp::getCurrentAircraftPerfFilePath().isEmpty())
     title += tr(" — %1%2").
              arg(atools::elideTextShortMiddle(QFileInfo(NavApp::getCurrentAircraftPerfFilePath()).fileName(), 60),
-                 NavApp::getAircraftPerfController()->hasChanged() ? tr(" *") : QStringLiteral());
+                 NavApp::getAircraftPerfController()->hasChanged() ? tr(" *") : QString());
   else if(NavApp::getAircraftPerfController()->hasChanged())
     title += tr(" — *");
 
@@ -2216,7 +2216,7 @@ void MainWindow::routeFromStringCurrent()
   if(routeStringDialog == nullptr)
   {
     // No parent to create non-modal dialog
-    routeStringDialog = new RouteStringDialog(nullptr, QStringLiteral());
+    routeStringDialog = new RouteStringDialog(nullptr, QString());
 
     // Load last content
     routeStringDialog->restoreState();
@@ -2270,7 +2270,7 @@ void MainWindow::routeFromFlightplan(const atools::fs::pln::Flightplan& flightpl
   {
     // Transfer flag to new flightplan to avoid silently overwriting non LNMPLN files with own format
     bool lnmpln = routeController->getRouteConst().getFlightplanConst().isLnmFormat();
-    routeController->loadFlightplan(flightplan, atools::fs::pln::LNM_PLN, QStringLiteral(), changed, adjustAltitude, undo, correctProfile,
+    routeController->loadFlightplan(flightplan, atools::fs::pln::LNM_PLN, QString(), changed, adjustAltitude, undo, correctProfile,
                                     false /* clearUndoState */);
     routeController->getRoute().getFlightplan().setLnmFormat(lnmpln);
     if(OptionData::instance().getFlags().testFlag(opts::GUI_CENTER_ROUTE))
@@ -2519,19 +2519,19 @@ void MainWindow::copyMarkersSelection(const MapMarkers& markers, bool append, bo
     choiceDialog.setHelpLanguageOnline(lnm::helpLanguageOnline());
     choiceDialog.setRequiredAnyChecked({CHOICE_RANGE, CHOICE_DISTANCE, CHOICE_HOLDING, CHOICE_PATTERNS, CHOICE_MSA});
 
-    choiceDialog.addCheckBox(CHOICE_RANGE, tr("&Range Rings"), QStringLiteral(),
+    choiceDialog.addCheckBox(CHOICE_RANGE, tr("&Range Rings"), QString(),
                              markers.hasRangeMarkers(), /* checked */
                              !markers.hasRangeMarkers() /* disabled */);
-    choiceDialog.addCheckBox(CHOICE_DISTANCE, tr("&Measurement Lines"), QStringLiteral(),
+    choiceDialog.addCheckBox(CHOICE_DISTANCE, tr("&Measurement Lines"), QString(),
                              markers.hasDistanceMarkers(), /* checked */
                              !markers.hasDistanceMarkers() /* disabled */);
-    choiceDialog.addCheckBox(CHOICE_HOLDING, tr("&Holdings"), QStringLiteral(),
+    choiceDialog.addCheckBox(CHOICE_HOLDING, tr("&Holdings"), QString(),
                              markers.hasHoldingMarkers(), /* checked */
                              !markers.hasHoldingMarkers() /* disabled */);
-    choiceDialog.addCheckBox(CHOICE_PATTERNS, tr("&Traffic Patterns"), QStringLiteral(),
+    choiceDialog.addCheckBox(CHOICE_PATTERNS, tr("&Traffic Patterns"), QString(),
                              markers.hasPatternMarkers(), /* checked */
                              !markers.hasPatternMarkers() /* disabled */);
-    choiceDialog.addCheckBox(CHOICE_MSA, tr("&MSA Diagrams"), QStringLiteral(),
+    choiceDialog.addCheckBox(CHOICE_MSA, tr("&MSA Diagrams"), QString(),
                              markers.hasMsaMarkers(), /* checked */
                              !markers.hasMsaMarkers() /* disabled */);
     choiceDialog.addSpacer();
@@ -2676,7 +2676,7 @@ bool MainWindow::routeSaveSelection()
   // Have to get a simple copy of the plan to be able to extract new name
   const Route routeForSelection = routeController->getRouteForSelection();
 
-  QString routeFile = routeSaveFileDialogLnm(routeForSelection.buildDefaultFilename(QStringLiteral(), ".lnmpln", tr("Flight Plan")));
+  QString routeFile = routeSaveFileDialogLnm(routeForSelection.buildDefaultFilename(QString(), ".lnmpln", tr("Flight Plan")));
 
   if(!routeFile.isEmpty())
   {
@@ -2783,9 +2783,9 @@ bool MainWindow::routeSaveLnm()
     // Forbid saving of other formats than LNMPLN directly =========================================
     atools::gui::DialogButtonList buttonList =
     {
-      atools::gui::DialogButton(QStringLiteral(), QMessageBox::Cancel),
+      atools::gui::DialogButton(QString(), QMessageBox::Cancel),
       atools::gui::DialogButton(tr("Save &as LNMPLN ..."), QMessageBox::Save),
-      atools::gui::DialogButton(QStringLiteral(), QMessageBox::Help)
+      atools::gui::DialogButton(QString(), QMessageBox::Help)
     };
 
     // Ask before saving file
@@ -2830,7 +2830,7 @@ QString MainWindow::routeSaveFileDialogLnm(const QString& filename)
   return dialog->saveFileDialog(
     tr("Save Flight Plan as LNMPLN Format"),
     tr("Flight Plan Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_LNMPLN), "lnmpln", "Route/LnmPln", atools::documentsDir(),
-    filename.isEmpty() ? NavApp::getRouteConst().buildDefaultFilename(QStringLiteral(), ".lnmpln", tr("Flight Plan")) : filename);
+    filename.isEmpty() ? NavApp::getRouteConst().buildDefaultFilename(QString(), ".lnmpln", tr("Flight Plan")) : filename);
 }
 
 bool MainWindow::routeSaveAsLnm()
@@ -2878,7 +2878,7 @@ void MainWindow::kmlClear()
 void MainWindow::kmlOpen()
 {
   QString kmlFile = dialog->openFileDialog(tr("Google Earth KML"), tr("Google Earth KML %1;;All Files (*)").arg(lnm::FILE_PATTERN_KML),
-                                           "Kml/", QStringLiteral());
+                                           "Kml/", QString());
 
   if(!kmlFile.isEmpty())
   {
@@ -2924,7 +2924,7 @@ void MainWindow::layoutOpen()
 {
   QString layoutFile = dialog->openFileDialog(tr("Window Layout"),
                                               tr("Window Layout Files %1;;All Files (*)").
-                                              arg(lnm::FILE_PATTERN_LAYOUT), "WindowLayout/", QStringLiteral());
+                                              arg(lnm::FILE_PATTERN_LAYOUT), "WindowLayout/", QString());
 
   if(!layoutFile.isEmpty())
   {
@@ -3108,7 +3108,7 @@ void MainWindow::mapSaveImage()
     QString imageFile = dialog->saveFileDialog(
       tr("Save Map as Image"),
       tr("JPG Image Files (*.jpg *.jpeg);;PNG Image Files (*.png);;BMP Image Files (*.bmp);;All Files (*)"),
-      QStringLiteral(), "MainWindow/MapSaveImage",
+      QString(), "MainWindow/MapSaveImage",
       atools::fs::FsPaths::getFilesPath(NavApp::getCurrentSimulatorDb()), tr("Little Navmap Map %1.jpg").
       arg(QDateTime::currentDateTime().toString("yyyyMMdd-HHmmss")),
       false /* dontComfirmOverwrite */,
@@ -3171,7 +3171,7 @@ void MainWindow::mapSaveImageAviTab()
 
         QString imageFile = dialog->saveFileDialog(tr("Save Map as Image for AviTab"),
                                                    tr("PNG Image Files (*.png);;JPG Image Files (*.jpg *.jpeg);;All Files (*)"),
-                                                   QStringLiteral(), "MainWindow/MapSaveImageAviTab",
+                                                   QString(), "MainWindow/MapSaveImageAviTab",
                                                    path, defaultFileName, false /* dontComfirmOverwrite */, false /* autoNumber */,
                                                    &filterIndex);
 
@@ -3520,7 +3520,7 @@ void MainWindow::mainWindowShown()
     emit Application::applicationInstance()->fontChanged(QGuiApplication::font());
 
   // Set empty to disable arbitrary messages from map view changes
-  statusBar->setStatusMessage(QStringLiteral());
+  statusBar->setStatusMessage(QString());
 
   // Enable dock handler
   dockHandler->setHandleDockViews(true);
@@ -4393,7 +4393,7 @@ void MainWindow::resetWindowLayoutInternal()
   ui->menuBar->setVisible(true);
 
   // Reset non modal dialogs and center them on the main screen again
-  RouteStringDialog::resetWindowLayout(routeStringDialog, QStringLiteral()); // RouteStringDialog is created on demand
+  RouteStringDialog::resetWindowLayout(routeStringDialog, QString()); // RouteStringDialog is created on demand
   routeController->resetWindowLayout(); // RouteCalcDialog is permanent
   optionsDialog->resetWindowLayout();
   NavApp::getLogdataController()->resetWindowLayout(); // LogStatisticsDialog is permanent
@@ -5042,7 +5042,7 @@ void MainWindow::debugPrintShortcuts()
             if(!submenu.startsWith("Recent") && !subAction->text().isEmpty())
             {
               QString actionText = subAction->text().remove(QChar('&')).simplified().remove(" ...").remove("...");
-              QString imageName = subAction->icon().name().isEmpty() ? QStringLiteral() : QFileInfo(subAction->icon().name()).baseName() %
+              QString imageName = subAction->icon().name().isEmpty() ? QString() : QFileInfo(subAction->icon().name()).baseName() %
                                   ".png";
 
               streamItems << (".. ===== " % mainmenu % " -> " % submenu % " -> " % subAction->text().remove(QChar('&'))) << Qt::endl;
@@ -5092,7 +5092,7 @@ void MainWindow::debugPrintShortcuts()
           {
             streamItems << (".. ===== " % mainmenu % " -> " % mainAction->text().remove(QChar('&'))) << Qt::endl;
             QString actionText = mainAction->text().remove(QChar('&')).simplified().remove(" ...").remove("...");
-            QString imageName = mainAction->icon().name().isEmpty() ? QStringLiteral() : QFileInfo(mainAction->icon().name()).baseName() %
+            QString imageName = mainAction->icon().name().isEmpty() ? QString() : QFileInfo(mainAction->icon().name()).baseName() %
                                 ".png";
 
             // if(imageName.isEmpty())

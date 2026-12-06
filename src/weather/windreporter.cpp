@@ -306,7 +306,7 @@ void WindReporter::windDownloadFinished()
 
     QString validText = from.isValid() && to.isValid() ? tr(" Forecast from %1 to %2 UTC.").
                         arg(QLocale().toString(from, QLocale::ShortFormat),
-                            QLocale().toString(to, QLocale::ShortFormat)) : QStringLiteral();
+                            QLocale().toString(to, QLocale::ShortFormat)) : QString();
 
     QString msg;
     switch(currentSource)
@@ -642,7 +642,7 @@ QString WindReporter::getLevelText() const
     case wind::SELECTED:
       return Unit::altFeet(sliderActionAltitude->getAltitudeFt());
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString WindReporter::getSourceText() const
@@ -661,7 +661,7 @@ QString WindReporter::getSourceText() const
     case wind::WIND_SOURCE_SIMULATOR:
       return tr("Simulator");
   }
-  return QStringLiteral();
+  return QString();
 }
 
 wind::WindSource WindReporter::getSource() const
@@ -944,7 +944,7 @@ void WindReporter::updateManualRouteWinds()
 QString WindReporter::getDebug(const atools::geo::Pos& pos)
 {
   atools::grib::WindQuery *query = isWindManual() ? windQueryManual : windQuery;
-  return query != nullptr ? query->getDebug(pos) : QStringLiteral();
+  return query != nullptr ? query->getDebug(pos) : QString();
 }
 
 #endif

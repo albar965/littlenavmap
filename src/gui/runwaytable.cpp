@@ -274,7 +274,7 @@ void RunwayTable::fillRunwayList()
   else
   {
     // Build header information
-    const QStringList header({QStringLiteral(), // Icon
+    const QStringList header({QString(), // Icon
                               addAirport ? tr(" Runway Number or\nAirport Name and Ident") : tr(" Runway Number"),
                               tr(" Length and Width\n%1").arg(Unit::getUnitShortDistStr()),
                               tr(" Heading\n°M", "Runway heading"),
@@ -282,12 +282,12 @@ void RunwayTable::fillRunwayList()
                               tr(" Facilities "),
                               tr(" Head- and Crosswind\n%1").arg(Unit::getUnitSpeedStr())});
 
-    const QStringList headerTooltips({QStringLiteral(), // Icon
+    const QStringList headerTooltips({QString(), // Icon
                                       addAirport ? tr(" Runway Number or Airport Name and Ident. ") : tr(" Runway Number."),
                                       tr("Length and width of runway in %1.").arg(Unit::getUnitShortDistStr()),
                                       tr("Runway heading in degree magnetic."),
-                                      QStringLiteral(),
-                                      QStringLiteral(),
+                                      QString(),
+                                      QString(),
                                       tr("Head- and crosswind components for runway in %1.\n"
                                          "Weather source is selected in menu \"Weather\" -> \"Airport Weather Source\".\n"
                                          "Tailwinds are omitted.").arg(Unit::getUnitSpeedStr())});
@@ -335,7 +335,7 @@ void RunwayTable::addAirportItem(const map::MapAirport& airport, int tableIndex)
   // Icon without text
   QTableWidgetItem *item =
     new QTableWidgetItem(SymbolPainter::createAirportIcon(airport, runwayTableWidget->verticalHeader()->defaultSectionSize()),
-                         QStringLiteral());
+                         QString());
 
   item->setData(DATA_ROLE, QVariant(DATA_AIRPORT));
   runwayTableWidget->setItem(tableIndex, 0, item);
@@ -367,7 +367,7 @@ void RunwayTable::addRunwayItem(const RunwayIdxEntry& entry, const QString& wind
   // Add ILS and similar approach aids
   for(const map::MapIls& ils : mapQuery->getIlsByAirportAndRunway(airport->ident, entry.end.name))
     atts.append(map::ilsTypeShort(ils));
-  atts.removeAll(QStringLiteral());
+  atts.removeAll(QString());
   atts.removeDuplicates();
 
   if(showPattern && runway.patternAlt > 100.f)
@@ -378,7 +378,7 @@ void RunwayTable::addRunwayItem(const RunwayIdxEntry& entry, const QString& wind
   // Column index in table
   int col = 0;
   // Icon =======================
-  QTableWidgetItem *item = new QTableWidgetItem(icon, QStringLiteral());
+  QTableWidgetItem *item = new QTableWidgetItem(icon, QString());
   item->setData(DATA_ROLE, QVariant(runwayListIndex));
   runwayTableWidget->setItem(tableIndex, col++, item);
 

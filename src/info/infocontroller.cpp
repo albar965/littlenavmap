@@ -126,7 +126,7 @@ InfoController::InfoController(QWidget *parent)
   linkTooltipHandler->addUrlTooltip(QStringLiteral("showfilepath"), tr("Show the file in a file manager"));
 #endif
 
-  QPushButton *pushButtonInfoHelp = new QPushButton(QIcon(":/littlenavmap/resources/icons/help.svg"), QStringLiteral(),
+  QPushButton *pushButtonInfoHelp = new QPushButton(QIcon(":/littlenavmap/resources/icons/help.svg"), QString(),
                                                     ui->tabWidgetInformation);
   pushButtonInfoHelp->setToolTip(tr("Show help for the information window"));
   pushButtonInfoHelp->setStatusTip(tr("Show help for the information window"));
@@ -143,7 +143,7 @@ InfoController::InfoController(QWidget *parent)
   tabHandlerAirportInfo->init(ic::TabAirportInfoIds, lnm::INFOWINDOW_WIDGET_AIRPORT_TABS);
   tabHandlerAirportInfo->setStyleCallback(std::bind(&NavApp::applyStyleSheetMenu, std::placeholders::_1));
 
-  QPushButton *pushButtonAircraftHelp = new QPushButton(QIcon(":/littlenavmap/resources/icons/help.svg"), QStringLiteral(),
+  QPushButton *pushButtonAircraftHelp = new QPushButton(QIcon(":/littlenavmap/resources/icons/help.svg"), QString(),
                                                         ui->tabWidgetAircraft);
   pushButtonAircraftHelp->setToolTip(tr("Show help for the aircraft window"));
   pushButtonAircraftHelp->setStatusTip(tr("Show help for the aircraft window"));
@@ -189,7 +189,7 @@ InfoController::InfoController(QWidget *parent)
   // ==================================================================================
   // Create a configuration push button and place it into the aircraft progress info text browser
   pushButtonConfig = new QPushButton(QIcon(":/littlenavmap/resources/icons/settingsroute.svg"),
-                                     QStringLiteral(), ui->textBrowserAircraftProgressInfo->viewport());
+                                     QString(), ui->textBrowserAircraftProgressInfo->viewport());
   pushButtonConfig->setToolTip(tr("Select the fields to show in the aircraft progress tab."));
   pushButtonConfig->setSizePolicy(QSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed));
 
@@ -282,7 +282,7 @@ QString InfoController::getConnectionTypeText()
 
 #endif
 
-  return QStringLiteral();
+  return QString();
 }
 
 void InfoController::showProgressContextMenu(const QPoint& point)
@@ -1316,7 +1316,7 @@ void InfoController::postDatabaseLoad()
   for(const map::MapWaypoint& waypoint : std::as_const(savedSearchResult->waypoints))
   {
     map::MapResult result;
-    mapQuery->getMapObjectByIdent(result, map::WAYPOINT, waypoint.ident, waypoint.region, QStringLiteral(), waypoint.position, 50);
+    mapQuery->getMapObjectByIdent(result, map::WAYPOINT, waypoint.ident, waypoint.region, QString(), waypoint.position, 50);
     if(result.hasWaypoints())
       currentSearchResult->waypoints.append(result.waypoints.constFirst());
   }
@@ -1324,7 +1324,7 @@ void InfoController::postDatabaseLoad()
   for(const map::MapVor& vor : std::as_const(savedSearchResult->vors))
   {
     map::MapResult result;
-    mapQuery->getMapObjectByIdent(result, map::VOR, vor.ident, vor.region, QStringLiteral(), vor.position, 50);
+    mapQuery->getMapObjectByIdent(result, map::VOR, vor.ident, vor.region, QString(), vor.position, 50);
     if(result.hasVor())
       currentSearchResult->vors.append(result.vors.constFirst());
   }
@@ -1332,7 +1332,7 @@ void InfoController::postDatabaseLoad()
   for(const map::MapNdb& ndb : std::as_const(savedSearchResult->ndbs))
   {
     map::MapResult result;
-    mapQuery->getMapObjectByIdent(result, map::NDB, ndb.ident, ndb.region, QStringLiteral(), ndb.position, 50);
+    mapQuery->getMapObjectByIdent(result, map::NDB, ndb.ident, ndb.region, QString(), ndb.position, 50);
     if(result.hasNdb())
       currentSearchResult->ndbs.append(result.ndbs.constFirst());
   }
@@ -1385,8 +1385,8 @@ void InfoController::updateUserAircraftText()
         infoBuilder->aircraftTextWeightAndFuel(lastSimData->getUserAircraftConst(), html);
         updateTextEdit(ui->textBrowserAircraftInfo, html.getHtml(), false /* scrollToTop*/, true /* keepSelection */);
       }
-      ui->textBrowserAircraftInfo->setToolTip(QStringLiteral());
-      ui->textBrowserAircraftInfo->setStatusTip(QStringLiteral());
+      ui->textBrowserAircraftInfo->setToolTip(QString());
+      ui->textBrowserAircraftInfo->setStatusTip(QString());
     }
     else
     {
@@ -1416,8 +1416,8 @@ void InfoController::updateAircraftProgressText()
         infoBuilder->aircraftProgressText(lastSimData->getUserAircraftConst(), html, &NavApp::getRouteConst());
         updateTextEdit(ui->textBrowserAircraftProgressInfo, html.getHtml(), false /* scrollToTop*/, true /* keepSelection */);
       }
-      ui->textBrowserAircraftProgressInfo->setToolTip(QStringLiteral());
-      ui->textBrowserAircraftProgressInfo->setStatusTip(QStringLiteral());
+      ui->textBrowserAircraftProgressInfo->setToolTip(QString());
+      ui->textBrowserAircraftProgressInfo->setStatusTip(QString());
     }
     else
     {
@@ -1471,8 +1471,8 @@ void InfoController::updateAiAircraftText()
           updateTextEdit(ui->textBrowserAircraftAiInfo, text, false /* scrollToTop*/, true /* keepSelection */);
         }
       }
-      ui->textBrowserAircraftAiInfo->setToolTip(QStringLiteral());
-      ui->textBrowserAircraftAiInfo->setStatusTip(QStringLiteral());
+      ui->textBrowserAircraftAiInfo->setToolTip(QString());
+      ui->textBrowserAircraftAiInfo->setStatusTip(QString());
     }
     else
     {

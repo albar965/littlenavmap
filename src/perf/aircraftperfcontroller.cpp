@@ -478,7 +478,7 @@ QString AircraftPerfController::saveAsFileDialog(const QString& filepath) const
 {
   QString file = atools::gui::Dialog(mainWindow).saveFileDialog(
     tr("Save Aircraft Performance File"), tr("Aircraft Performance Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_AIRCRAFT_PERF),
-    "lnmperf", "AircraftPerformance/", QStringLiteral(), filepath, false /* dontComfirmOverwrite */, false /* autoNumberFilename */);
+    "lnmperf", "AircraftPerformance/", QString(), filepath, false /* dontComfirmOverwrite */, false /* autoNumberFilename */);
 
   return file;
 }
@@ -718,7 +718,7 @@ void AircraftPerfController::updateTabTiltle()
         ui->tabWidgetRoute->setTabText(idx, ui->tabWidgetRoute->tabText(idx) % tr(" *"));
     }
     else
-      ui->tabWidgetRoute->setTabText(idx, ui->tabWidgetRoute->tabText(idx).replace(tr(" *"), QStringLiteral()));
+      ui->tabWidgetRoute->setTabText(idx, ui->tabWidgetRoute->tabText(idx).replace(tr(" *"), QString()));
   }
 }
 
@@ -760,7 +760,7 @@ void AircraftPerfController::updateReport()
 
     // Icon, name and aircraft type =======================================================
     QStringList headerList({perf->getName(), perf->getAircraftType(), perf->getSimulator()});
-    headerList.removeAll(QStringLiteral());
+    headerList.removeAll(QString());
     QString header = headerList.join(tr(" - "));
 
     if(!header.isEmpty())
@@ -860,7 +860,7 @@ void AircraftPerfController::updateReportCurrent()
 
     // Icon, name and aircraft type =======================================================
     QStringList header({curPerfLbs.getName(), curPerfLbs.getAircraftType(), curPerfLbs.getSimulator()});
-    header.removeAll(QStringLiteral());
+    header.removeAll(QString());
 
     if(header.isEmpty())
       header.append(tr("Unknown Aircraft"));
@@ -886,7 +886,7 @@ void AircraftPerfController::updateReportCurrent()
       html.p().b(tr("Aircraft")).pEnd();
       html.table();
       html.row2(tr("Flight segment:"), perfHandler->getCurrentFlightSegmentString() %
-                (perfHandler->isFinished() ? tr(", <b>Finished.</b>") : QStringLiteral()), ahtml::NO_ENTITIES);
+                (perfHandler->isFinished() ? tr(", <b>Finished.</b>") : QString()), ahtml::NO_ENTITIES);
 
       if(!perfHandler->isFinished())
         html.row2If(tr("Aircraft status:"), perfHandler->getAircraftStatusTexts().join(tr(", ")));
@@ -1206,7 +1206,7 @@ void AircraftPerfController::fuelReport(atools::util::HtmlBuilder& html, bool pr
     if(blockFuel > 0.f && valid)
     {
       QString percent = perf->getUsableFuel() > 1.f ? tr("<br/><b>%1 % of usable Fuel</b>").
-                        arg(100.f / perf->getUsableFuel() * blockFuel, 0, 'f', 0) : QStringLiteral();
+                        arg(100.f / perf->getUsableFuel() * blockFuel, 0, 'f', 0) : QString();
 
       QString block = HtmlBuilder::textStr(ft.weightVolLocalOther(blockFuel, true /* bold */),
                                            ahtml::BIG | ahtml::BOLD | ahtml::NO_ENTITIES);
@@ -1277,7 +1277,7 @@ void AircraftPerfController::fuelReport(atools::util::HtmlBuilder& html, bool pr
     if(print && !perf->getDescription().isEmpty())
     {
       html.p().b(tr("Remarks")).pEnd();
-      html.table(1).row2(QStringLiteral(), perf->getDescription()).tableEnd();
+      html.table(1).row2(QString(), perf->getDescription()).tableEnd();
     }
   }
 }
@@ -1567,7 +1567,7 @@ void AircraftPerfController::windChangedDelayed()
 void AircraftPerfController::noPerfLoaded()
 {
   // Invalidate performance file after an error - state "none loaded"
-  perf->resetToDefault(QStringLiteral());
+  perf->resetToDefault(QString());
   changed = false;
   currentFilename.clear();
 }

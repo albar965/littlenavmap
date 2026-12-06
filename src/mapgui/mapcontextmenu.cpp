@@ -247,8 +247,8 @@ void MapContextMenu::buildMainMenu()
 bool MapContextMenu::alphaSort(const map::MapBase *base1, const map::MapBase *base2)
 {
   // Remove & before sorting
-  return QString::localeAwareCompare(mapBaseText(base1, TEXT_ELIDE_AIRPORT_NAME).replace('&', QStringLiteral()),
-                                     mapBaseText(base2, TEXT_ELIDE_AIRPORT_NAME).replace('&', QStringLiteral())) < 0;
+  return QString::localeAwareCompare(mapBaseText(base1, TEXT_ELIDE_AIRPORT_NAME).replace('&', QString()),
+                                     mapBaseText(base2, TEXT_ELIDE_AIRPORT_NAME).replace('&', QString())) < 0;
 }
 
 QAction *MapContextMenu::insertAction(QMenu& menu, mc::MenuActionType actionType, const QString& text,
@@ -311,7 +311,7 @@ QAction *MapContextMenu::insertAction(QMenu& menu, mc::MenuActionType actionType
         actionText = actionText.arg(tr("this position"));
       else
         // Replace %1 since menu item will be disabled anyway
-        actionText = actionText.arg(QStringLiteral());
+        actionText = actionText.arg(QString());
     }
 
     // Needs main window as parent for status tip
@@ -356,10 +356,10 @@ void MapContextMenu::insertMenuOrAction(QMenu& menu, mc::MenuActionType actionTy
     insertAction(menu, actionType, text, tip, key, icon, 0, resultIndex, allowNoMapObject, callback);
   else
   {
-    QString subText = text.contains(QStringLiteral("%1")) ? text.arg(QStringLiteral()) : text;
+    QString subText = text.contains(QStringLiteral("%1")) ? text.arg(QString()) : text;
 
     if(text.contains("%1"))
-      subText = text.arg(QStringLiteral());
+      subText = text.arg(QString());
     else
       subText = text;
 
@@ -403,12 +403,12 @@ void MapContextMenu::insertMenuOrAction(QMenu& menu, mc::MenuActionType actionTy
         // Add ellipsis if there was one in the parent menu
         text = ActionTool::addEllipsis(text);
 
-      insertAction(*subMenu, actionType, text, tip, QStringLiteral(), QIcon(), i, resultIndex, allowNoMapObject, callback);
+      insertAction(*subMenu, actionType, text, tip, QString(), QIcon(), i, resultIndex, allowNoMapObject, callback);
     }
 
     if(allowNoMapObject)
       // Add a coordinate menu item if no map object is allowed
-      insertAction(*subMenu, actionType, tr("&Position %1").arg(Unit::coords(mapBasePos->position)), tip, QStringLiteral(),
+      insertAction(*subMenu, actionType, tr("&Position %1").arg(Unit::coords(mapBasePos->position)), tip, QString(),
                    QIcon(":/littlenavmap/resources/icons/coordinate.svg"), -1, resultIndex, allowNoMapObject, callback);
   }
 }
@@ -508,7 +508,7 @@ void MapContextMenu::insertProcedureMenu(QMenu& menu)
   insertMenuOrAction(menu, mc::PROCEDURE,
                      MapResultIndex().addRef(*result, map::AIRPORT).sort(alphaSort),
                      tr("Show &Procedures for %1"), tr("Show procedures for this airport"),
-                     QStringLiteral(), QIcon(":/littlenavmap/resources/icons/approach.svg"), false /* allowNoMapObject */, callback);
+                     QString(), QIcon(":/littlenavmap/resources/icons/approach.svg"), false /* allowNoMapObject */, callback);
 }
 
 void MapContextMenu::insertProcedureAddMenu(QMenu& menu)
@@ -591,7 +591,7 @@ void MapContextMenu::insertProcedureAddMenu(QMenu& menu)
 
   insertMenuOrAction(menu, mc::PROCEDUREADD, index,
                      tr("&Insert Procedure %1 into Flight Plan"), tr("Add procedure to flight plan"),
-                     QStringLiteral(), QIcon(":/littlenavmap/resources/icons/approachselect.svg"), false /* allowNoMapObject */, callback);
+                     QString(), QIcon(":/littlenavmap/resources/icons/approachselect.svg"), false /* allowNoMapObject */, callback);
 }
 
 void MapContextMenu::insertDepartureMenu(QMenu& menu)
@@ -718,7 +718,7 @@ void MapContextMenu::insertDepartureMenu(QMenu& menu)
                      MapResultIndex().addRef(*result, map::AIRPORT | map::HELIPAD | map::START | map::PARKING | map::RUNWAYEND).
                      sort(alphaSort),
                      tr("&Select %1 as Departure ..."), tr("Select departure for airport"),
-                     QStringLiteral(), QIcon(":/littlenavmap/resources/icons/airportroutestart.svg"), false /* allowNoMapObject */,
+                     QString(), QIcon(":/littlenavmap/resources/icons/airportroutestart.svg"), false /* allowNoMapObject */,
                      callback);
 }
 
@@ -773,7 +773,7 @@ void MapContextMenu::insertDestinationMenu(QMenu& menu)
   insertMenuOrAction(menu, mc::DESTINATION,
                      MapResultIndex().addRef(*result, map::AIRPORT).sort(alphaSort),
                      tr("Select %1 as &Destination ..."), tr("Select destination for airport"),
-                     QStringLiteral(), QIcon(":/littlenavmap/resources/icons/airportroutedest.svg"), false /* allowNoMapObject */,
+                     QString(), QIcon(":/littlenavmap/resources/icons/airportroutedest.svg"), false /* allowNoMapObject */,
                      callback);
 }
 
@@ -808,7 +808,7 @@ void MapContextMenu::insertAlternateMenu(QMenu& menu)
 
   insertMenuOrAction(menu, mc::ALTERNATE, MapResultIndex().addRef(*result, map::AIRPORT).sort(alphaSort),
                      tr("Select %1 as &Alternate"), tr("Add airport as alternate to the flight plan"),
-                     QStringLiteral(), QIcon(":/littlenavmap/resources/icons/airportroutealt.svg"), false /* allowNoMapObject */, callback);
+                     QString(), QIcon(":/littlenavmap/resources/icons/airportroutealt.svg"), false /* allowNoMapObject */, callback);
 }
 
 void MapContextMenu::insertDirectToMenu(QMenu& menu)
@@ -832,7 +832,7 @@ void MapContextMenu::insertDirectToMenu(QMenu& menu)
                      addRef(*result, map::AIRPORT | map::VOR | map::NDB | map::WAYPOINT | map::USERPOINT | map::USERPOINTROUTE).
                      sort(DEFAULT_TYPE_SORT, alphaSort),
                      tr("&Direct to %1"), tr("Change flight plan to fly direct to navaid, flight plan leg or position"),
-                     QStringLiteral(), QIcon(":/littlenavmap/resources/icons/directto.svg"), true /* allowNoMapObject */, callback);
+                     QString(), QIcon(":/littlenavmap/resources/icons/directto.svg"), true /* allowNoMapObject */, callback);
 }
 
 void MapContextMenu::insertEditMenu(QMenu& menu)
@@ -1054,7 +1054,7 @@ void MapContextMenu::insertPatternMenu(QMenu& menu)
 
   insertMenuOrAction(menu, mc::PATTERN, MapResultIndex().addRef(*result, map::AIRPORT).sort(alphaSort),
                      tr("Add &Traffic Pattern at %1 ..."), tr("Add a traffic pattern to a runway for this airport"),
-                     QStringLiteral(), QIcon(":/littlenavmap/resources/icons/trafficpattern.svg"), false /* allowNoMapObject */, callback);
+                     QString(), QIcon(":/littlenavmap/resources/icons/trafficpattern.svg"), false /* allowNoMapObject */, callback);
 }
 
 void MapContextMenu::insertHoldMenu(QMenu& menu)
@@ -1071,7 +1071,7 @@ void MapContextMenu::insertHoldMenu(QMenu& menu)
                      addRef(*result, map::AIRPORT | map::VOR | map::NDB | map::WAYPOINT | map::USERPOINT | map::USERPOINTROUTE).
                      sort(DEFAULT_TYPE_SORT, alphaSort),
                      tr("Add &Holding at %1 ..."), tr("Add a holding pattern on the map at a position or a navaid"),
-                     QStringLiteral(), QIcon(":/littlenavmap/resources/icons/enroutehold.svg"), true /* allowNoMapObject */, callback);
+                     QString(), QIcon(":/littlenavmap/resources/icons/enroutehold.svg"), true /* allowNoMapObject */, callback);
 }
 
 void MapContextMenu::insertAirportMsaMenu(QMenu& menu)
@@ -1085,7 +1085,7 @@ void MapContextMenu::insertAirportMsaMenu(QMenu& menu)
   insertMenuOrAction(menu, mc::AIRPORT_MSA, MapResultIndex().addRef(*result, map::AIRPORT_MSA).
                      sort(DEFAULT_TYPE_SORT, alphaSort),
                      tr("Add &MSA Diagram at %1"), tr("Add a MSA sector diagram on the map at an airport or a navaid"),
-                     QStringLiteral(), QIcon(":/littlenavmap/resources/icons/msa.svg"), false /* allowNoMapObject */, callback);
+                     QString(), QIcon(":/littlenavmap/resources/icons/msa.svg"), false /* allowNoMapObject */, callback);
 }
 
 void MapContextMenu::insertAddRouteMenu(QMenu& menu)
@@ -1177,7 +1177,7 @@ void MapContextMenu::insertConvertProcedureMenu(QMenu& menu)
 
   insertMenuOrAction(menu, mc::CONVERTPROCEDURE, index,
                      tr("&Convert %1 to &Waypoints"), tr("Convert the procedure to waypoints which allows editing"),
-                     QStringLiteral(), QIcon(":/littlenavmap/resources/icons/approachconvert.svg"), false /* allowNoMapObject */,
+                     QString(), QIcon(":/littlenavmap/resources/icons/approachconvert.svg"), false /* allowNoMapObject */,
                      callback);
 
 }
@@ -1195,7 +1195,7 @@ void MapContextMenu::insertMarkAddonAirportMenu(QMenu& menu)
                      addRef(*result, map::AIRPORT).
                      sort(DEFAULT_TYPE_SORT, alphaSort),
                      tr("&Mark %1 as Add-on"), tr("Create a userpoint highlighting the airport as add-on"),
-                     QStringLiteral(), QIcon(":/littlenavmap/resources/icons/airportaddon.svg"), false /* allowNoMapObject */,
+                     QString(), QIcon(":/littlenavmap/resources/icons/airportaddon.svg"), false /* allowNoMapObject */,
                      callback);
 }
 
@@ -1237,7 +1237,7 @@ void MapContextMenu::insertShowInRouteMenu(QMenu& menu)
 
   insertMenuOrAction(menu, mc::SHOWINROUTE, index,
                      tr("Select Leg %1 in &Flight Plan"), tr("Select the related flight plan leg for a navaid or airport"),
-                     QStringLiteral(), QIcon(":/littlenavmap/resources/icons/routeselect.svg"), false);
+                     QString(), QIcon(":/littlenavmap/resources/icons/routeselect.svg"), false);
 
 }
 
@@ -1287,7 +1287,7 @@ void MapContextMenu::insertShowInSearchMenu(QMenu& menu)
 
   insertMenuOrAction(menu, mc::SHOWINSEARCH, index,
                      tr("&Show %1 in Search"), tr("Show the airport, navaid, userpoint or other object in the search window"),
-                     QStringLiteral(), QIcon(":/littlenavmap/resources/icons/search.svg"), false, callback);
+                     QString(), QIcon(":/littlenavmap/resources/icons/search.svg"), false, callback);
 }
 
 bool MapContextMenu::exec(QPoint menuPos, QPoint point)
@@ -1396,7 +1396,7 @@ QString MapContextMenu::procedureName(const map::MapBase *base) const
                                          false /* includeRunway */, true /* missedAsApproach */, false /* transitionAsProcedure */);
     }
   }
-  return QStringLiteral();
+  return QString();
 }
 
 bool MapContextMenu::isProcedure(const map::MapBase *base) const

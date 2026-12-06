@@ -657,7 +657,7 @@ void MapWidget::hideTooltip()
 
   // Passing empty string hides tooltip
   // This affects and hides tooltips across the whole application
-  QToolTip::showText(tooltipGlobalPos, QStringLiteral(), this);
+  QToolTip::showText(tooltipGlobalPos, QString(), this);
 
   tooltipGlobalPos = QPoint();
 }
@@ -2461,8 +2461,8 @@ void MapWidget::editRangeMark(int id)
 
   // Get related navaid if applicable
   map::MapResult result;
-  queries->getMapQuery()->getMapObjectByIdent(result, markerRef.nav.type, markerRef.nav.ident, QStringLiteral(),
-                                              QStringLiteral(), markerRef.position, 2000);
+  queries->getMapQuery()->getMapObjectByIdent(result, markerRef.nav.type, markerRef.nav.ident, QString(),
+                                              QString(), markerRef.position, 2000);
   RangeMarkerDialog dialog(this, markerRef, result, true /* editMode */);
   dialog.restoreState();
 
@@ -2480,8 +2480,8 @@ void MapWidget::editDistanceMark(int id)
 
   // Get related navaid if applicable
   map::MapResult result;
-  queries->getMapQuery()->getMapObjectByIdent(result, markerRef.nav.type, markerRef.nav.ident, QStringLiteral(),
-                                              QStringLiteral(), markerRef.from, 2000);
+  queries->getMapQuery()->getMapObjectByIdent(result, markerRef.nav.type, markerRef.nav.ident, QString(),
+                                              QString(), markerRef.from, 2000);
   DistanceMarkerDialog dialog(this, markerRef, result, true /* editMode */);
   dialog.restoreState();
 
@@ -2500,7 +2500,7 @@ void MapWidget::editHoldingMark(int id)
   // Get related navaid if applicable
   map::MapResult result;
   queries->getMapQuery()->getMapObjectByIdent(result, markerRef.holding.nav.type, markerRef.holding.nav.ident,
-                                              QStringLiteral(), QStringLiteral(), markerRef.position, 2000);
+                                              QString(), QString(), markerRef.position, 2000);
   HoldingMarkerDialog dialog(this, markerRef, result, true /* editMode */);
   dialog.restoreState();
 
@@ -2518,7 +2518,7 @@ void MapWidget::editPatternMark(int id)
 
   // Get related navaid if applicable
   map::MapResult result;
-  queries->getMapQuery()->getMapObjectByIdent(result, map::AIRPORT, markerRef.airportIdent, QStringLiteral(), QStringLiteral(),
+  queries->getMapQuery()->getMapObjectByIdent(result, map::AIRPORT, markerRef.airportIdent, QString(), QString(),
                                               markerRef.position, 10000);
 
   if(result.hasAirports())
@@ -3004,7 +3004,7 @@ void MapWidget::updateHelpOverlayLabel()
     backgroundColor.setAlpha(140);
 
     // Set text into floating item / overlay
-    setLabelText(text, QStringLiteral(), QApplication::palette().color(QPalette::Normal, QPalette::Text), backgroundColor);
+    setLabelText(text, QString(), QApplication::palette().color(QPalette::Normal, QPalette::Text), backgroundColor);
 
     update();
   }
@@ -4145,7 +4145,7 @@ void MapWidget::showResultInSearch(const map::MapBase *base)
     map::MapWaypoint waypoint = base->asObj<map::MapWaypoint>();
     SqlRecord rec;
     rec.appendFieldAndValue("ident", QString("\"" % waypoint.ident % "\""));
-    rec.appendFieldAndValueIf("name", QStringLiteral());
+    rec.appendFieldAndValueIf("name", QString());
     rec.appendFieldAndValueIf("region", waypoint.region);
 
     emit showInSearch(map::WAYPOINT, rec, true /* select */);
@@ -4481,8 +4481,8 @@ void MapWidget::addRangeMarkFromMap(const atools::geo::Pos& pos, bool showDialog
 
   // Get related object information
   map::MapResult result;
-  queries->getMapQuery()->getMapObjectByIdent(result, marker.nav.type, marker.nav.ident, QStringLiteral(),
-                                              QStringLiteral(), marker.position, 2000);
+  queries->getMapQuery()->getMapObjectByIdent(result, marker.nav.type, marker.nav.ident, QString(),
+                                              QString(), marker.position, 2000);
   RangeMarkerDialog dialog(this, marker, result, false /* editMode */);
   dialog.restoreState();
 

@@ -140,7 +140,7 @@ RangeMarkerDialog::RangeMarkerDialog(QWidget *parent, const map::RangeMarker& ma
     ui->labelRangeMarkerAircraft->setText(tr("%1Estimated range not valid.").arg(header));
 
   ui->lineEditRangeMarkerLatLon->setText(Unit::coords(marker->position));
-  coordinatesEdited(QStringLiteral());
+  coordinatesEdited(QString());
 }
 
 RangeMarkerDialog::~RangeMarkerDialog()
@@ -171,7 +171,7 @@ void RangeMarkerDialog::buttonBoxClicked(QAbstractButton *button)
   {
     // Reset all back to default
     ui->lineEditRangeMarkerLatLon->setText(Unit::coords(marker->position));
-    coordinatesEdited(QStringLiteral());
+    coordinatesEdited(QString());
     ui->lineEditRangeMarkerRadii->setText(rangeDoubleToString(MAP_RANGERINGS_DEFAULT));
     ui->lineEditRangeMarkerLabel->clear();
 

@@ -214,8 +214,8 @@ void MapPainterAirspace::render()
       // Prepare text placement without arrows
       TextPlacement textPlacement(painter, this, context->screenRect);
       textPlacement.setArrowForEmpty(false);
-      textPlacement.setArrowLeft(QStringLiteral());
-      textPlacement.setArrowRight(QStringLiteral());
+      textPlacement.setArrowLeft(QString());
+      textPlacement.setArrowRight(QString());
       textPlacement.setTextPosition(TextPlacement::ABOVE_LINE);
 
       // Adjust text pen and background =======================================

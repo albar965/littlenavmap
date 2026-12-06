@@ -88,7 +88,7 @@ void initTranslateableTexts()
       {QStringLiteral("TR"), QObject::tr("Transparent")},
       {QStringLiteral("UNKNOWN"), QObject::tr("Unknown")},
       {QStringLiteral("INVALID"), QObject::tr("Invalid")},
-      {QStringLiteral(), QObject::tr("Unknown")}
+      {QString(), QObject::tr("Unknown")}
     });
 
   /* Short size name for gate and full name for others */
@@ -107,7 +107,7 @@ void initTranslateableTexts()
       {QStringLiteral("RMCB"), QObject::tr("Ramp Mil Combat")},
       {QStringLiteral("T"), QObject::tr("Tie down")},
       {QStringLiteral("H"), QObject::tr("Hangar")},
-      {QStringLiteral("G"), QStringLiteral()},
+      {QStringLiteral("G"), QString()},
       {QStringLiteral("GS"), QObject::tr("Small")},
       {QStringLiteral("GM"), QObject::tr("Medium")},
       {QStringLiteral("GH"), QObject::tr("Heavy")},
@@ -541,7 +541,7 @@ void initTranslateableTexts()
   airspaceRemarkMap = QHash<map::MapAirspaceType, QString>(
     {
       {map::AIRSPACE_NONE, QObject::tr("No Airspace")},
-      {map::CENTER, QStringLiteral()},
+      {map::CENTER, QString()},
       {map::CLASS_A, QObject::tr("Controlled, above 18,000 ft MSL, IFR, no VFR, ATC clearance required.")},
       {map::CLASS_B, QObject::tr("Controlled, IFR and VFR, ATC clearance required.")},
       {map::CLASS_C, QObject::tr("Controlled, IFR and VFR, ATC clearance required, transponder required.")},
@@ -551,27 +551,27 @@ void initTranslateableTexts()
       {map::CLASS_G, QObject::tr("Uncontrolled, IFR and VFR, ATC clearance not required.")},
       {map::FIR, QObject::tr("Uncontrolled, IFR and VFR, ATC clearance not required.")},
       {map::UIR, QObject::tr("Uncontrolled, IFR and VFR, ATC clearance not required.")},
-      {map::TOWER, QStringLiteral()},
-      {map::CLEARANCE, QStringLiteral()},
-      {map::GROUND, QStringLiteral()},
-      {map::DEPARTURE, QStringLiteral()},
-      {map::APPROACH, QStringLiteral()},
+      {map::TOWER, QString()},
+      {map::CLEARANCE, QString()},
+      {map::GROUND, QString()},
+      {map::DEPARTURE, QString()},
+      {map::APPROACH, QString()},
       {map::MOA,
        QObject::tr("Military operations area. Needs clearance for IFR if active. Check for traffic advisories.")},
       {map::RESTRICTED, QObject::tr("Needs authorization.")},
       {map::PROHIBITED, QObject::tr("No flight allowed.")},
       {map::WARNING, QObject::tr("Contains activity that may be hazardous to aircraft.")},
-      {map::CAUTION, QStringLiteral()},
+      {map::CAUTION, QString()},
       {map::ALERT, QObject::tr("High volume of pilot training or an unusual type of aerial activity.")},
       {map::DANGER, QObject::tr("Avoid or proceed with caution.")},
-      {map::NATIONAL_PARK, QStringLiteral()},
+      {map::NATIONAL_PARK, QString()},
       {map::MODEC, QObject::tr("Needs altitude aware transponder.")},
       {map::RADAR, QObject::tr("Terminal radar area. Not controlled.")},
-      {map::GCA, QStringLiteral()},
-      {map::MCTR, QStringLiteral()},
-      {map::TRSA, QStringLiteral()},
-      {map::TRAINING, QStringLiteral()},
-      {map::GLIDERPROHIBITED, QStringLiteral()},
+      {map::GCA, QString()},
+      {map::MCTR, QString()},
+      {map::TRSA, QString()},
+      {map::TRAINING, QString()},
+      {map::GLIDERPROHIBITED, QString()},
       {map::WAVEWINDOW, QObject::tr("Sailplane Area.")},
       {map::ONLINE_OBSERVER, QObject::tr("Online network observer")}
     });
@@ -907,7 +907,7 @@ QString helipadTypeToStr(const QString& type)
   else if(type.startsWith(QStringLiteral("M")))
     return QObject::tr("Medical", "Helipad type");
 
-  return QStringLiteral();
+  return QString();
 }
 
 QString smoothnessName(QVariant smoothnessVar)
@@ -967,7 +967,7 @@ QString parkingText(const MapParking& parking)
 
   retval.append(map::parkingName(parking.name));
 
-  retval.append(parking.number != -1 ? QStringLiteral(" ") % QLocale().toString(parking.number) % parking.suffix : QStringLiteral());
+  retval.append(parking.number != -1 ? QStringLiteral(" ") % QLocale().toString(parking.number) % parking.suffix : QString());
   return atools::strJoin(retval, QObject::tr(" "));
 }
 
@@ -1003,7 +1003,7 @@ QString startType(const map::MapStart& start)
   else if(start.isHelipad())
     return QObject::tr("Helipad");
   else
-    return QStringLiteral();
+    return QString();
 }
 
 QString parkingNameForFlightplan(const map::MapParking& parking)
@@ -1191,7 +1191,7 @@ QString airwayTrackTypeToShortString(MapAirwayTrackType type)
       return QObject::tr("B", "Oceanic track type");
 
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString airwayTrackTypeToString(MapAirwayTrackType type)
@@ -1217,7 +1217,7 @@ QString airwayTrackTypeToString(MapAirwayTrackType type)
       return QObject::tr("Both", "Oceanic track system name");
 
   }
-  return QStringLiteral();
+  return QString();
 }
 
 MapAirwayTrackType airwayTrackTypeFromString(const QString& typeStr)
@@ -1267,7 +1267,7 @@ QString airwayRouteTypeToString(map::MapAirwayRouteType type)
     case map::RT_TRACK:
       return QObject::tr("Track");
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString airwayRouteTypeToStringShort(map::MapAirwayRouteType type)
@@ -1301,7 +1301,7 @@ QString airwayRouteTypeToStringShort(map::MapAirwayRouteType type)
     case map::RT_TRACK:
       return QStringLiteral("T");
   }
-  return QStringLiteral();
+  return QString();
 }
 
 MapAirwayRouteType airwayRouteTypeFromString(const QString& typeStr)
@@ -1329,7 +1329,7 @@ QString vorType(const MapVor& vor)
   if(vor.isValid())
     return vorType(vor.dmeOnly, vor.hasDme, vor.tacan, vor.vortac);
   else
-    return QStringLiteral();
+    return QString();
 }
 
 QString vorType(const map::MapNav& nav)
@@ -1491,7 +1491,7 @@ QString airwayAltTextShort(const MapAirway& airway, bool addUnit, bool narrow)
   else if(airway.minAltitude > 0)
     return Unit::altFeet(airway.minAltitude, addUnit, narrow);
   else
-    return QStringLiteral();
+    return QString();
 }
 
 QString airportText(const MapAirport& airport, int elideName, bool includeIdent)
@@ -1568,7 +1568,7 @@ QString magvarText(float magvar, bool shortText, bool degSign)
     else
       return degSign ? QObject::tr("0°") : QObject::tr("0");
   }
-  return QStringLiteral();
+  return QString();
 }
 
 bool isHardSurface(const QString& surface)
@@ -1596,7 +1596,7 @@ QString edgeLights(const QString& type)
   else if(type == QStringLiteral("H"))
     return QObject::tr("High", "Taxi edge lights");
   else
-    return QStringLiteral();
+    return QString();
 }
 
 QString patternDirection(const QString& type)
@@ -1606,7 +1606,7 @@ QString patternDirection(const QString& type)
   else if(type == QStringLiteral("R"))
     return QObject::tr("Right", "Traffic pattern direction");
   else
-    return QStringLiteral();
+    return QString();
 }
 
 QString ndbFullShortText(const MapNdb& ndb)
@@ -1893,7 +1893,7 @@ QString MapIls::freqMHzOrChannelLocale() const
 QString MapIls::freqMHz() const
 {
   if(ilsType == GLS_GROUND_STATION || ilsType == SBAS_GBAS_THRESHOLD)
-    return QStringLiteral();
+    return QString();
   else
     return QObject::tr("%1").arg(static_cast<float>(frequency / 1000.f), 0, 'f', 2);
 }
@@ -1901,7 +1901,7 @@ QString MapIls::freqMHz() const
 QString MapIls::freqMHzLocale() const
 {
   if(ilsType == GLS_GROUND_STATION || ilsType == SBAS_GBAS_THRESHOLD)
-    return QStringLiteral();
+    return QString();
   else
     return QObject::tr("%L1").arg(static_cast<float>(frequency / 1000.f), 0, 'f', 2);
 }
@@ -2187,7 +2187,7 @@ QString mapBaseText(const map::MapBase *base, int elideAirportName)
         return map::parkingText(*base->asPtr<map::MapParking>());
 
       case map::START:
-        return QStringLiteral();
+        return QString();
 
       case map::HELIPAD:
         return map::helipadText(*base->asPtr<map::MapHelipad>());
@@ -2217,7 +2217,7 @@ QString mapBaseText(const map::MapBase *base, int elideAirportName)
         return base->asPtr<map::MsaMarker>()->displayText();
     }
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QIcon mapBaseIconDelete(const map::MapBase *base, int size)
@@ -2411,7 +2411,7 @@ bool aircraftHasIcing(const atools::fs::sc::SimConnectUserAircraft& aircraft)
 QStringList MapRunwayEnd::uniqueVasiTypeStr() const
 {
   QStringList vasi({leftVasiTypeStr(), rightVasiTypeStr()});
-  vasi.removeAll(QStringLiteral());
+  vasi.removeAll(QString());
   vasi.removeDuplicates();
   return vasi;
 }
@@ -2568,7 +2568,7 @@ QString airspaceRestrictiveName(const MapAirspace& airspace)
     if(restrictedName != airspace.name)
       return restrictedName;
   }
-  return QStringLiteral();
+  return QString();
 }
 
 void registerMapMetaTypes()

@@ -296,7 +296,7 @@ QString LogdataSearch::formatModelData(const Column *col, const QVariant& displa
   {
     // Virtual columns from SQL functions
     if(displayRoleValue.isNull())
-      return QStringLiteral();
+      return QString();
     else
       return formatter::formatMinutesHours(displayRoleValue.toDouble() / 3600.);
   }
@@ -305,7 +305,7 @@ QString LogdataSearch::formatModelData(const Column *col, const QVariant& displa
   else if(col->getColumnName() == QStringLiteral("flightplan_cruise_altitude"))
   {
     if(displayRoleValue.isNull())
-      return QStringLiteral();
+      return QString();
     else
       return Unit::altFeet(displayRoleValue.toFloat(), false, 0);
   }

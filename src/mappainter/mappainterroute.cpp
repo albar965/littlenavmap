@@ -188,7 +188,7 @@ void MapPainterRoute::paintDirectToDeparture()
 QString MapPainterRoute::buildLegText(const RouteLeg& leg, int distPrecision, int degPrecision)
 {
   if(mapPaintWidget->isDistanceCutOff())
-    return QStringLiteral();
+    return QString();
 
   QStringList texts;
   if(context->dOptRoute(optsd::ROUTE_AIRWAY) && !leg.getAirwayName().isEmpty())
@@ -203,7 +203,7 @@ QString MapPainterRoute::buildLegText(const RouteLeg& leg, int distPrecision, in
 QString MapPainterRoute::buildLegText(float distance, float courseMag, float courseTrue, int distPrecision, int degPrecision)
 {
   if(mapPaintWidget->isDistanceCutOff())
-    return QStringLiteral();
+    return QString();
 
   if(!context->dOptRoute(optsd::ROUTE_DISTANCE))
     distance = map::INVALID_DISTANCE_VALUE;
@@ -277,7 +277,7 @@ void MapPainterRoute::paintRoute()
       else
       {
         // Add empty texts to skip drawing
-        routeTexts.append(QStringLiteral());
+        routeTexts.append(QString());
         lines.append(Line());
       }
     }
@@ -292,14 +292,14 @@ void MapPainterRoute::paintRoute()
           routeTexts.append(buildLegText(leg, distPrecision, degPrecision));
         else
           // No texts for passed legs
-          routeTexts.append(QStringLiteral());
+          routeTexts.append(QString());
 
         lines.append(Line(last.getPosition(), leg.getPosition()));
       }
       else
       {
         // Text and lines are drawn by paintProcedure
-        routeTexts.append(QStringLiteral());
+        routeTexts.append(QString());
         lines.append(Line());
       }
     }
@@ -1010,7 +1010,7 @@ void MapPainterRoute::paintProcedure(QSet<map::MapRef>& idMap, const proc::MapPr
         if((i < passedProcLeg && activeValid && !preview) || (previewAll && leg.isMissed()))
         {
           // No texts for passed legs and missed approach legs in mult preview
-          approachTexts.append(QStringLiteral());
+          approachTexts.append(QString());
           lines.append(leg.line);
           textColors.append(Qt::transparent);
         }
@@ -1037,7 +1037,7 @@ void MapPainterRoute::paintProcedure(QSet<map::MapRef>& idMap, const proc::MapPr
             approachTexts.append(buildLegText(dist, courseMag, courseTrue, distPrecision, degPrecision));
           }
           else
-            approachTexts.append(QStringLiteral() /*legs.approachFixIdent*/);
+            approachTexts.append(QString() /*legs.approachFixIdent*/);
 
           lines.append(leg.line);
           textColors.append(leg.missed ? mapcolors::routeProcedureMissedTextColor : mapcolors::routeProcedureTextColor);
@@ -1993,7 +1993,7 @@ void MapPainterRoute::paintProcedurePoint(QSet<map::MapRef>& idMap, const proc::
   texts.append(restrTexts);
 
   // Remove duplicates and empty strings
-  texts.removeAll(QStringLiteral());
+  texts.removeAll(QString());
   texts.removeDuplicates();
 
   const map::MapResult& navaids = leg.navaids;
@@ -2264,7 +2264,7 @@ void MapPainterRoute::paintText(const QColor& color, float x, float y, float siz
   context->szFont(context->textSizeRoute * context->textSizeNavaid * context->mapLayerRouteText->getRouteFontScale());
 
   texts.removeDuplicates();
-  texts.removeAll(QStringLiteral());
+  texts.removeAll(QString());
 
   // Move position according to text placement
   symbolPainter->adjustPos(x, y, size, atts);

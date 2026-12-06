@@ -301,9 +301,9 @@ void FetchRouteDialog::downloadFinished(const QByteArray& data, QString)
   if(alternate == departure || alternate == destination)
     alternate.clear();
 
-  routeString = departure % (departureRunway.isEmpty() ? QStringLiteral() : '/' % departureRunway) % ' ' %
+  routeString = departure % (departureRunway.isEmpty() ? QString() : '/' % departureRunway) % ' ' %
                 route % ' ' %
-                destination % (destinationRunway.isEmpty() ? QStringLiteral() : '/' % destinationRunway) % ' ' % alternate;
+                destination % (destinationRunway.isEmpty() ? QString() : '/' % destinationRunway) % ' ' % alternate;
 
   // Read string to flight plan
   RouteStringReader routeStringReader(NavApp::getRouteController()->getFlightplanEntryBuilder());

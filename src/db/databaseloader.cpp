@@ -178,8 +178,8 @@ void DatabaseLoader::loadScenery()
   navDatabaseOpts->setBasepath(basePath);
 
   // Clear defaults
-  navDatabaseOpts->setMsfsCommunityPath(QStringLiteral());
-  navDatabaseOpts->setMsfsOfficialPath(QStringLiteral());
+  navDatabaseOpts->setMsfsCommunityPath(QString());
+  navDatabaseOpts->setMsfsOfficialPath(QString());
 
   // Set MSFS pecularities
   if(selectedFsType == atools::fs::FsPaths::MSFS)
@@ -240,7 +240,7 @@ void DatabaseLoader::compileDatabasePost()
   {
     // Show dialog if something went wrong but do not exit program
     ErrorHandler(progressDialog).handleException(e, currentBglFilePath.isEmpty() ?
-                                                 QStringLiteral() : tr("Processed files:\n%1\n").arg(currentBglFilePath));
+                                                 QString() : tr("Processed files:\n%1\n").arg(currentBglFilePath));
     resultFlagsShared |= atools::fs::COMPILE_FAILED;
   }
 
@@ -312,7 +312,7 @@ void DatabaseLoader::progressCallback()
       // Run script etc.
       progressDialog->setLabelText(labelText(databaseTextLoading, {
         QStringLiteral("<b>%1</b>").arg(atools::elideTextShortMiddle(progressShared->getOtherAction(), MAX_TEXT_LENGTH)),
-        progressShared->isNavigraphDetected() ? tr("<b>Navigraph navdata update found in simulator.</b>") : QStringLiteral(),
+        progressShared->isNavigraphDetected() ? tr("<b>Navigraph navdata update found in simulator.</b>") : QString(),
         tr("<b>Time:</b> %1").arg(formatter::formatElapsed(timer)),
         tr("<b>Errors:</b> %1").arg(QLocale().toString(progressShared->getNumErrors()))
       }));
@@ -333,8 +333,8 @@ void DatabaseLoader::progressCallback()
         tr("<b>Scenery:</b> %1 (%2)").
         arg(atools::elideTextShortMiddle(progressShared->getSceneryTitle(), MAX_TEXT_LENGTH),
             atools::elideTextShortMiddle(path, MAX_TEXT_LENGTH)),
-        file.isEmpty() ? QStringLiteral() : tr("<b>File:</b> %1").arg(atools::elideTextShortMiddle(file, MAX_TEXT_LENGTH)),
-        progressShared->isNavigraphDetected() ? tr("<b>Navigraph navdata update found in simulator.</b>") : QStringLiteral(),
+        file.isEmpty() ? QString() : tr("<b>File:</b> %1").arg(atools::elideTextShortMiddle(file, MAX_TEXT_LENGTH)),
+        progressShared->isNavigraphDetected() ? tr("<b>Navigraph navdata update found in simulator.</b>") : QString(),
         tr("<b>Time:</b> %1").arg(formatter::formatElapsed(timer)),
         tr("<b>Errors:</b> %1").arg(QLocale().toString(progressShared->getNumErrors()))
       }));
@@ -351,7 +351,7 @@ void DatabaseLoader::progressCallback()
       // Last report
       progressDialog->setLabelText(labelText(databaseTextLoading, {
         tr("<b>Done.</b>"),
-        progressShared->isNavigraphDetected() ? tr("<b>Navigraph navdata update found in simulator.</b>") : QStringLiteral(),
+        progressShared->isNavigraphDetected() ? tr("<b>Navigraph navdata update found in simulator.</b>") : QString(),
         tr("<b>Time:</b> %1").arg(formatter::formatElapsed(timer)),
         tr("<b>Errors:</b> %1").arg(QLocale().toString(progressShared->getNumErrors()))
       }));
@@ -564,13 +564,13 @@ QString DatabaseLoader::getDatabaseInfoText(atools::fs::FsPaths::SimulatorType s
     // Count only airports in MSFS 2024 with navdata update
     if(navdataUdpdateDetected && sim == atools::fs::FsPaths::MSFS_2024)
       return databaseInfoText.arg(tr("Airports:"), locale.toString(numAirport), // Files
-                                  QStringLiteral(), QStringLiteral(), // VOR
-                                  QStringLiteral(), QStringLiteral(), // Marker
-                                  QStringLiteral(), QStringLiteral(), // Airports
-                                  QStringLiteral(), QStringLiteral(), // ILS
-                                  QStringLiteral(), QStringLiteral(), // Waypoints
-                                  QStringLiteral(), QStringLiteral(), // NDB
-                                  QStringLiteral(), QStringLiteral()); // Airspaces
+                                  QString(), QString(), // VOR
+                                  QString(), QString(), // Marker
+                                  QString(), QString(), // Airports
+                                  QString(), QString(), // ILS
+                                  QString(), QString(), // Waypoints
+                                  QString(), QString(), // NDB
+                                  QString(), QString()); // Airspaces
     else
       return databaseInfoText.arg(files, filesNum,
                                   tr("VOR:"), locale.toString(numVor),
@@ -583,20 +583,20 @@ QString DatabaseLoader::getDatabaseInfoText(atools::fs::FsPaths::SimulatorType s
   }
   else
     // Database is empty
-    return databaseInfoText.arg(QStringLiteral(), QStringLiteral(), // Files
-                                QStringLiteral(), QStringLiteral(), // VOR
-                                QStringLiteral(), QStringLiteral(), // Marker
-                                QStringLiteral(), QStringLiteral(), // Airports
-                                QStringLiteral(), QStringLiteral(), // ILS
-                                QStringLiteral(), QStringLiteral(), // Waypoints
-                                QStringLiteral(), QStringLiteral(), // NDB
-                                QStringLiteral(), QStringLiteral()); // Airspaces
+    return databaseInfoText.arg(QString(), QString(), // Files
+                                QString(), QString(), // VOR
+                                QString(), QString(), // Marker
+                                QString(), QString(), // Airports
+                                QString(), QString(), // ILS
+                                QString(), QString(), // Waypoints
+                                QString(), QString(), // NDB
+                                QString(), QString()); // Airspaces
 }
 
 QString DatabaseLoader::labelText(const QString& textTemplate, QStringList header) const
 {
   QLocale locale;
-  header.removeAll(QStringLiteral());
+  header.removeAll(QString());
 
   QString files, filesNum;
   if(selectedFsType != atools::fs::FsPaths::MSFS_2024)

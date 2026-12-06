@@ -89,7 +89,7 @@ CommandLine::CommandLine()
               lnm::STARTUP_MARKER);
 
   // Force =============================
-  buildOption(forceOpt, QStringLiteral(), lnm::STARTUP_FORCE_LOADING,
+  buildOption(forceOpt, QString(), lnm::STARTUP_FORCE_LOADING,
               tr("Force overwriting of files without asking. Be careful with this option."));
 
   // Quit =============================
@@ -98,15 +98,15 @@ CommandLine::CommandLine()
                  "The running instance might still ask about exiting or saving files."));
 
   // Disable data exchange - do not send a message to a running application =============================
-  buildOption(noDataExchangeOpt, QStringLiteral(), lnm::STARTUP_NO_DATA_EXCHANGE,
+  buildOption(noDataExchangeOpt, QString(), lnm::STARTUP_NO_DATA_EXCHANGE,
               tr("Do not activate another instance. "
-                 "This is used only internally. Using this the wrong way might result in data loss."), QStringLiteral(), QStringLiteral(),
+                 "This is used only internally. Using this the wrong way might result in data loss."), QString(), QString(),
               true /* hiddenFromHelp */);
 
   // Reset window layout after restart =============================
-  buildOption(resetLayoutOpt, QStringLiteral(), lnm::STARTUP_RESET_LAYOUT,
+  buildOption(resetLayoutOpt, QString(), lnm::STARTUP_RESET_LAYOUT,
               tr("Reset window layout back to default. "
-                 "This is used only internally. Using this the wrong way might result in data loss."), QStringLiteral(), QStringLiteral(),
+                 "This is used only internally. Using this the wrong way might result in data loss."), QString(), QString(),
               true /* hiddenFromHelp */);
 
   // Language =============================
@@ -138,7 +138,7 @@ void CommandLine::buildOption(QCommandLineOption *& option, const QString& short
                               const QString& description, const QString& valueName, const QString& defaultValue, bool hiddenFromHelp)
 {
   QStringList opts({shortOption, longOption});
-  opts.removeAll(QStringLiteral());
+  opts.removeAll(QString());
   option = new QCommandLineOption(opts, description, valueName, defaultValue);
   if(hiddenFromHelp)
     option->setFlags(QCommandLineOption::HiddenFromHelp);
@@ -171,7 +171,7 @@ QString CommandLine::getOption(int argc, char *argv[], const QString& name, cons
     }
   }
 
-  return QStringLiteral();
+  return QString();
 }
 
 void CommandLine::process()
@@ -210,16 +210,16 @@ void CommandLine::process()
     Application::addStartupOptionStr(lnm::STARTUP_MARKER, parser->value(*markerOpt));
 
   if(parser->isSet(*forceOpt))
-    Application::addStartupOptionStr(lnm::STARTUP_FORCE_LOADING, QStringLiteral());
+    Application::addStartupOptionStr(lnm::STARTUP_FORCE_LOADING, QString());
 
   if(parser->isSet(*quitOpt))
-    Application::addStartupOptionStr(lnm::STARTUP_COMMAND_QUIT, QStringLiteral());
+    Application::addStartupOptionStr(lnm::STARTUP_COMMAND_QUIT, QString());
 
   if(parser->isSet(*noDataExchangeOpt))
-    Application::addStartupOptionStr(lnm::STARTUP_NO_DATA_EXCHANGE, QStringLiteral());
+    Application::addStartupOptionStr(lnm::STARTUP_NO_DATA_EXCHANGE, QString());
 
   if(parser->isSet(*resetLayoutOpt))
-    Application::addStartupOptionStr(lnm::STARTUP_RESET_LAYOUT, QStringLiteral());
+    Application::addStartupOptionStr(lnm::STARTUP_RESET_LAYOUT, QString());
 
   // Other arguments without option
   if(!parser->positionalArguments().isEmpty())
