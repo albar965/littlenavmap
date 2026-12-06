@@ -379,6 +379,9 @@ void checkAndMigrateSettings()
         removeAndLog("Map/DetailLevelText2");
       }
 
+      if(optionsVersion <= Version("3.2.4.beta"))
+        removeAndLog("OptionsDialog/Widget_checkBoxOptionsStartupLoadSearch");
+
       qInfo() << Q_FUNC_INFO << "Clearing all essential messages since version differs";
       messages::resetEssentialMessages();
 
