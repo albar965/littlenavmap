@@ -4,27 +4,43 @@
     <Header>
       <FlightplanType>IFR</FlightplanType>
       <CruisingAlt>10000</CruisingAlt>
+      <CruisingAltF>10000</CruisingAltF>
       <Comment>This flight plan is for the Little Navmap tutorial
 &quot;Building an IFR Flight Plan with Approach Procedures&quot;
 
 https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/TUTORIALIFR.html</Comment>
-      <CreationDate>2020-09-07T18:27:10</CreationDate>
-      <FileVersion>1.0</FileVersion>
+      <CreationDate>2026-12-06T17:16:27+01:00</CreationDate>
+      <FileVersion>1.2</FileVersion>
       <ProgramName>Little Navmap</ProgramName>
-      <ProgramVersion>2.6.0.beta</ProgramVersion>
+      <ProgramVersion>3.2.5</ProgramVersion>
       <Documentation>https://www.littlenavmap.org/lnmpln.html</Documentation>
     </Header>
+    <SimData Cycle="2611">XP12</SimData>
+    <NavData Cycle="2611">JEPPESEN</NavData>
+    <AircraftPerformance>
+      <FilePath>EVO King Air C90.lnmperf</FilePath>
+      <Type>BE9L</Type>
+      <Name>King Air C90</Name>
+    </AircraftPerformance>
     <Departure>
-      <Pos Lon="-1.114792" Lat="50.679806" Alt="55.00"/>
+      <Pos Lon="-1.114743" Lat="50.679798" Alt="52.00"/>
       <Start>12</Start>
+      <Type>Runway</Type>
+      <Heading>118.107</Heading>
     </Departure>
     <Procedures>
+      <SID>
+        <Name>EGHJ12</Name>
+        <Runway>12</Runway>
+        <Type>CUSTOMDEPART</Type>
+        <CustomDistance>6.00</CustomDistance>
+      </SID>
       <Approach>
         <Name>FD13</Name>
         <ARINC>D13</ARINC>
         <Runway>13</Runway>
         <Type>VORDME</Type>
-        <Transition>CHINN</Transition>
+        <Transition>CHIN1</Transition>
         <TransitionType>D</TransitionType>
       </Approach>
     </Procedures>
@@ -33,14 +49,14 @@ https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/TUTORIALIFR.
         <Name>Bembridge</Name>
         <Ident>EGHJ</Ident>
         <Type>AIRPORT</Type>
-        <Pos Lon="-1.109450" Lat="50.678059" Alt="28.00"/>
+        <Pos Lon="-1.109450" Lat="50.678059" Alt="52.00"/>
       </Waypoint>
       <Waypoint>
         <Name>Southampton</Name>
         <Ident>SAM</Ident>
         <Region>EG</Region>
         <Type>VOR</Type>
-        <Pos Lon="-1.345056" Lat="50.955250" Alt="5694.59"/>
+        <Pos Lon="-1.345056" Lat="50.955250" Alt="10000.00"/>
       </Waypoint>
       <Waypoint>
         <Ident>PEPIS</Ident>
@@ -54,35 +70,35 @@ https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/TUTORIALIFR.
         <Region>EG</Region>
         <Airway>Q41</Airway>
         <Type>WAYPOINT</Type>
-        <Pos Lon="-1.172778" Lat="51.363609" Alt="10000.00"/>
+        <Pos Lon="-1.172906" Lat="51.363625" Alt="10000.00"/>
       </Waypoint>
       <Waypoint>
         <Ident>NORRY</Ident>
         <Region>EG</Region>
         <Airway>Q41</Airway>
         <Type>WAYPOINT</Type>
-        <Pos Lon="-1.123333" Lat="51.479721" Alt="10000.00"/>
+        <Pos Lon="-1.123369" Lat="51.479752" Alt="10000.00"/>
       </Waypoint>
       <Waypoint>
         <Ident>COWLY</Ident>
         <Region>EG</Region>
         <Airway>Q41</Airway>
         <Type>WAYPOINT</Type>
-        <Pos Lon="-1.065000" Lat="51.616112" Alt="10000.00"/>
+        <Pos Lon="-1.064922" Lat="51.615993" Alt="10000.00"/>
       </Waypoint>
       <Waypoint>
         <Ident>SILVA</Ident>
         <Region>EG</Region>
         <Airway>Q41</Airway>
         <Type>WAYPOINT</Type>
-        <Pos Lon="-1.005278" Lat="51.847500" Alt="10000.00"/>
+        <Pos Lon="-1.005389" Lat="51.847595" Alt="10000.00"/>
       </Waypoint>
       <Waypoint>
         <Ident>FINMA</Ident>
         <Region>EG</Region>
         <Airway>M605</Airway>
         <Type>WAYPOINT</Type>
-        <Pos Lon="-1.053611" Lat="51.996387" Alt="10000.00"/>
+        <Pos Lon="-1.053706" Lat="51.996449" Alt="10000.00"/>
       </Waypoint>
       <Waypoint>
         <Name>Daventry</Name>
@@ -97,7 +113,7 @@ https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/TUTORIALIFR.
         <Region>EG</Region>
         <Airway>M605</Airway>
         <Type>WAYPOINT</Type>
-        <Pos Lon="-1.719444" Lat="52.746666" Alt="10000.00"/>
+        <Pos Lon="-1.719436" Lat="52.746552" Alt="10000.00"/>
       </Waypoint>
       <Waypoint>
         <Name>Pole Hill</Name>
@@ -105,21 +121,21 @@ https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/TUTORIALIFR.
         <Region>EG</Region>
         <Airway>M605</Airway>
         <Type>VOR</Type>
-        <Pos Lon="-2.103328" Lat="53.743767" Alt="10000.00"/>
+        <Pos Lon="-2.103286" Lat="53.743778" Alt="10000.00"/>
       </Waypoint>
       <Waypoint>
         <Ident>NELSA</Ident>
         <Region>EG</Region>
         <Airway>N601</Airway>
         <Type>WAYPOINT</Type>
-        <Pos Lon="-2.184722" Lat="53.863335" Alt="10000.00"/>
+        <Pos Lon="-2.184797" Lat="53.863335" Alt="10000.00"/>
       </Waypoint>
       <Waypoint>
         <Ident>RIBEL</Ident>
         <Region>EG</Region>
         <Airway>N601</Airway>
         <Type>WAYPOINT</Type>
-        <Pos Lon="-2.289722" Lat="54.016109" Alt="10000.00"/>
+        <Pos Lon="-2.289655" Lat="54.016109" Alt="10000.00"/>
       </Waypoint>
       <Waypoint>
         <Ident>ERGAB</Ident>
@@ -133,14 +149,14 @@ https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/TUTORIALIFR.
         <Region>EG</Region>
         <Airway>N601</Airway>
         <Type>WAYPOINT</Type>
-        <Pos Lon="-2.627222" Lat="54.500000" Alt="10000.00"/>
+        <Pos Lon="-2.627314" Lat="54.500000" Alt="10000.00"/>
       </Waypoint>
       <Waypoint>
         <Ident>ABEVI</Ident>
         <Region>EG</Region>
         <Airway>N601</Airway>
         <Type>WAYPOINT</Type>
-        <Pos Lon="-2.774722" Lat="54.707500" Alt="10000.00"/>
+        <Pos Lon="-2.774789" Lat="54.707500" Alt="10000.00"/>
       </Waypoint>
       <Waypoint>
         <Ident>INPIP</Ident>
@@ -183,7 +199,7 @@ https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/TUTORIALIFR.
         <Region>EG</Region>
         <Airway>N601</Airway>
         <Type>VOR</Type>
-        <Pos Lon="-3.352833" Lat="55.499146" Alt="10000.00"/>
+        <Pos Lon="-3.352803" Lat="55.499123" Alt="10000.00"/>
       </Waypoint>
       <Waypoint>
         <Ident>GRICE</Ident>
@@ -196,7 +212,7 @@ https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/TUTORIALIFR.
         <Name>Wick</Name>
         <Ident>EGPC</Ident>
         <Type>AIRPORT</Type>
-        <Pos Lon="-3.092772" Lat="58.458611" Alt="114.00"/>
+        <Pos Lon="-3.092772" Lat="58.458611" Alt="125.00"/>
       </Waypoint>
     </Waypoints>
   </Flightplan>

@@ -4,40 +4,50 @@
     <Header>
       <FlightplanType>VFR</FlightplanType>
       <CruisingAlt>6500</CruisingAlt>
+      <CruisingAltF>6500</CruisingAltF>
       <Comment>This flight plan is for the Little Navmap tutorial &quot;Building a VFR Flight Plan&quot;
 
 https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/TUTORIALVFR.html</Comment>
-      <CreationDate>2020-09-07T18:26:11</CreationDate>
-      <FileVersion>1.0</FileVersion>
+      <CreationDate>2026-12-06T17:21:31+01:00</CreationDate>
+      <FileVersion>1.2</FileVersion>
       <ProgramName>Little Navmap</ProgramName>
-      <ProgramVersion>2.6.0.beta</ProgramVersion>
+      <ProgramVersion>3.2.5</ProgramVersion>
       <Documentation>https://www.littlenavmap.org/lnmpln.html</Documentation>
     </Header>
+    <SimData Cycle="2611">XP12</SimData>
+    <NavData Cycle="2611">JEPPESEN</NavData>
+    <AircraftPerformance>
+      <FilePath>EVO King Air C90.lnmperf</FilePath>
+      <Type>BE9L</Type>
+      <Name>King Air C90</Name>
+    </AircraftPerformance>
     <Departure>
-      <Pos Lon="6.092314" Lat="45.923458" Alt="1520.00"/>
+      <Pos Lon="6.092220" Lat="45.923424" Alt="1520.00"/>
       <Start>04</Start>
+      <Type>Runway</Type>
+      <Heading>38.5143</Heading>
     </Departure>
     <Waypoints>
       <Waypoint>
-        <Name>Meythet</Name>
+        <Name>Annecy Meythet</Name>
         <Ident>LFLP</Ident>
         <Type>AIRPORT</Type>
-        <Pos Lon="6.106389" Lat="45.930832" Alt="1503.00"/>
+        <Pos Lon="6.106389" Lat="45.930832" Alt="1520.00"/>
       </Waypoint>
       <Waypoint>
         <Ident>LacDAnnecy</Ident>
         <Type>USER</Type>
-        <Pos Lon="6.167864" Lat="45.869450" Alt="2872.89"/>
+        <Pos Lon="6.167864" Lat="45.869450" Alt="5212.74"/>
       </Waypoint>
       <Waypoint>
         <Ident>Verthier</Ident>
         <Type>USER</Type>
-        <Pos Lon="6.230936" Lat="45.782368" Alt="4629.67"/>
+        <Pos Lon="6.230936" Lat="45.782368" Alt="6500.00"/>
       </Waypoint>
       <Waypoint>
         <Ident>Faverges</Ident>
         <Type>USER</Type>
-        <Pos Lon="6.294453" Lat="45.746685" Alt="5654.28"/>
+        <Pos Lon="6.294453" Lat="45.746685" Alt="6500.00"/>
       </Waypoint>
       <Waypoint>
         <Ident>Frontenex</Ident>
@@ -47,13 +57,13 @@ https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/TUTORIALVFR.
       <Waypoint>
         <Ident>SaintHelen</Ident>
         <Type>USER</Type>
-        <Pos Lon="6.051172" Lat="45.479874" Alt="2700.29"/>
+        <Pos Lon="6.051172" Lat="45.479874" Alt="3457.52"/>
       </Waypoint>
       <Waypoint>
-        <Name>Challes-les-Eaux</Name>
+        <Name>Chambéry Challes Les Eaux</Name>
         <Ident>LFLE</Ident>
         <Type>AIRPORT</Type>
-        <Pos Lon="5.976944" Lat="45.561390" Alt="963.00"/>
+        <Pos Lon="5.976944" Lat="45.561390" Alt="980.00"/>
       </Waypoint>
     </Waypoints>
   </Flightplan>
