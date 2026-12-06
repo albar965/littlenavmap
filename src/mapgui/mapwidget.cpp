@@ -1984,6 +1984,10 @@ void MapWidget::mouseMoveEvent(QMouseEvent *event)
             if(isDragAndDropEditActive() && (index.getResult().hasAnyMovableMarker() || index.getResult().hasUserpoints()))
               cursor = Qt::CrossCursor; // SizeAllCursor does not work on Linux
           }
+
+          // Before measurement line mode shows always a cross
+          if(mouseState.testFlag(ms::DRAG_DIST_PRE))
+            cursor = Qt::CrossCursor; // SizeAllCursor does not work on Linux
         }
 
         setMouseCursor(cursor);
