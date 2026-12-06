@@ -1735,7 +1735,8 @@ optc::OptionChangeFlags OptionsDialog::buildFlagsFromChange(const OptionData& sa
 
   changeFlags.setFlag(optc::OPTION_CHANGE_OTHER, saved != changed);
   changeFlags.setFlag(optc::OPTION_CHANGE_UI_FONT, saved.guiFont != changed.guiFont);
-  changeFlags.setFlag(optc::OPTION_CHANGE_LANGUAGE, saved.guiLanguage != changed.guiLanguage);
+  changeFlags.setFlag(optc::OPTION_CHANGE_LANGUAGE, saved.guiLanguage != changed.guiLanguage ||
+                      saved.flags.testFlag(opts::GUI_OVERRIDE_LOCALE) != changed.flags.testFlag(opts::GUI_OVERRIDE_LOCALE));
 
   changeFlags.setFlag(optc::OPTION_CHANGE_UNITS,
                       saved.unitDist != changed.unitDist ||
