@@ -71,8 +71,8 @@ public:
   bool isGuiStyleAnyFusion() const;
 
   /* Style for toolbar and other buttons */
-  void applyStyleSheet(QWidget *parentWidget, const QList<QWidget *>& buttonWidgets) const;
-  void applyStyleSheet(QMenu *toolButtonMenu, QString buttonStylesheet = QString(), QString menuStylesheet = QString()) const;
+  void applyStyleSheet(QWidget *parentWidget) const;
+  void applyStyleSheet(QMenu *toolButtonMenu, QString menuStylesheet = QString()) const;
 
   static void logPalette(const QPalette& palette);
 
@@ -102,7 +102,7 @@ private:
   /* Index to current or dark/fusion */
   int styleIndex() const;
 
-  void styleSheets(QString& buttonStylesheet, QString& menuStyleSheet) const;
+  QString buildMenuStyleSheet() const;
 
   /* All system and custom styleDescriptions */
   QList<StyleDescription> styleDescriptions;

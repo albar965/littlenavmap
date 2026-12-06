@@ -319,7 +319,7 @@ public:
   static MainWindow *getMainWindow();
   static void registerDialogInDockHandler(QDialog *dialog);
   static void unregisterDialogInDockHandler(QDialog *dialog);
-  static void applyStyleSheet(QWidget *parentWidget, const QList<QWidget *>& buttonWidgets = QList<QWidget *>());
+  static void applyStyleSheet(QWidget *parentWidget);
   static void applyStyleSheetMenu(QMenu *menu);
 
   static QList<QAction *> getMainWindowActions();

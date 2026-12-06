@@ -41,6 +41,7 @@
 #include <QAbstractButton>
 #include <QPushButton>
 #include <QToolButton>
+#include <QMenuBar>
 
 const QLatin1String StyleHandler::STYLE_FUSION("Fusion");
 const QLatin1String StyleHandler::STYLE_DARK("Dark");
@@ -127,7 +128,8 @@ StyleHandler::StyleHandler(QMainWindow *mainWindowParam)
   connect(atools::gui::Application::applicationInstance(), &atools::gui::Application::paletteChanged, this, &StyleHandler::paletteChanged);
 
   // Collect names and palettes from all system styles ===================================
-  for(const QString& styleName : QStyleFactory::keys())
+  const QStringList keys = QStyleFactory::keys();
+  for(const QString& styleName : keys)
   {
     qDebug() << Q_FUNC_INFO << "Found style" << styleName;
     const QStyle *style = QStyleFactory::create(styleName);
@@ -163,11 +165,11 @@ StyleHandler::StyleHandler(QMainWindow *mainWindowParam)
           stylePalette = brightFusionPalette;
         }
 
-        styleDescriptions.append(StyleDescription(styleName, styleName, QStringLiteral(), stylePalette, false /* dark */));
+        styleDescriptions.append(StyleDescription(styleName, styleName, QString(), stylePalette, false /* dark */));
         fusionStyleIndex = styleDescriptions.size() - 1;
       }
       else
-        styleDescriptions.append(StyleDescription(styleName, styleName, QStringLiteral(), false /* dark */));
+        styleDescriptions.append(StyleDescription(styleName, styleName, QString(), false /* dark */));
 
       delete style;
     }
@@ -197,6 +199,7 @@ StyleHandler::StyleHandler(QMainWindow *mainWindowParam)
     PaletteSettings(lnm::DARKSTYLE_INI, STYLE_COLOR_GROUP).loadPalette(darkPalette);
   }
 
+#if 0
   // Add stylesheet for better checkbox radio button and toolbutton visibility
   QString darkStyleSheet(
     // Menu item separator ===============
@@ -242,8 +245,9 @@ StyleHandler::StyleHandler(QMainWindow *mainWindowParam)
     // "QTabBar::close-button:hover { image: url(:/littlenavmap/resources/icons/close_dark_hover.svg); }"
     // #endif
     );
+#endif
 
-  styleDescriptions.append(StyleDescription(STYLE_DARK, STYLE_FUSION, QStringLiteral(), darkPalette, true /* dark */));
+  styleDescriptions.append(StyleDescription(STYLE_DARK, STYLE_FUSION, QString(), darkPalette, true /* dark */));
   darkStyleIndex = styleDescriptions.size() - 1;
 }
 
@@ -330,59 +334,39 @@ bool StyleHandler::isGuiStyleAnyFusion() const
   return name == STYLE_FUSION || name == STYLE_DARK;
 }
 
-void StyleHandler::applyStyleSheet(QMenu *toolButtonMenu, QString buttonStylesheet, QString menuStylesheet) const
+void StyleHandler::applyStyleSheet(QMenu *toolButtonMenu, QString menuStylesheet) const
 {
   if(toolButtonMenu != nullptr)
   {
-    if(buttonStylesheet.isEmpty() || menuStylesheet.isEmpty())
-      styleSheets(buttonStylesheet, menuStylesheet);
+    if(menuStylesheet.isEmpty())
+      menuStylesheet = buildMenuStyleSheet();
 
     // Tool bar menu button =====================================
     toolButtonMenu->setStyleSheet(menuStylesheet);
-    for(QAction *toolButtonMenuAction: toolButtonMenu->actions())
-    {
-      // Action for tool bar menu button =====================================
-#ifdef DEBUG_INFORMATION_STYLE_WIDGETS
-      qDebug() << Q_FUNC_INFO << "......" << toolButtonMenuAction->objectName() << toolButtonMenuAction->text();
-#endif
-
-      QAbstractButton *abstractButton = dynamic_cast<QAbstractButton *>(toolButtonMenuAction);
-      if(abstractButton != nullptr)
-      {
-#ifdef DEBUG_INFORMATION_STYLE_WIDGETS
-        qDebug() << Q_FUNC_INFO << "........" << abstractButton->objectName() << abstractButton->text();
-#endif
-
-        abstractButton->setStyleSheet(buttonStylesheet);
-
-        QPushButton *button = dynamic_cast<QPushButton *>(abstractButton);
-        if(button != nullptr && !button->icon().isNull())
-          button->setFlat(true);
-      }
-    }
   }
 }
 
-void StyleHandler::applyStyleSheet(QWidget *parentWidget, const QList<QWidget *>& buttonWidgets) const
+void StyleHandler::applyStyleSheet(QWidget *parentWidget) const
 {
 #ifdef DEBUG_INFORMATION
   qDebug() << Q_FUNC_INFO << isGuiStyleAnyFusion();
 #endif
 
-  QString buttonStylesheet, menuStylesheet;
-  styleSheets(buttonStylesheet, menuStylesheet);
+  QString menuStylesheet = buildMenuStyleSheet();
 
   // Get all toolbars and widgets to the respective actions
   if(parentWidget != nullptr)
   {
-    for(QToolBar *toolBar : parentWidget->findChildren<QToolBar *>())
+    const QList<QToolBar *> toolBars = parentWidget->findChildren<QToolBar *>();
+    for(QToolBar *toolBar : toolBars)
     {
 #ifdef DEBUG_INFORMATION
       qDebug() << Q_FUNC_INFO << toolBar->objectName();
 #endif
 
       // All toolbar actions =====================================
-      for(QAction *action : toolBar->actions())
+      const QList<QAction *> actions = toolBar->actions();
+      for(QAction *action : actions)
       {
 #ifdef DEBUG_INFORMATION
         qDebug() << Q_FUNC_INFO << ".." << action->objectName() << action->text();
@@ -395,46 +379,15 @@ void StyleHandler::applyStyleSheet(QWidget *parentWidget, const QList<QWidget *>
 #ifdef DEBUG_INFORMATION
           qDebug() << Q_FUNC_INFO << "...." << toolButton->objectName() << toolButton->text();
 #endif
-          applyStyleSheet(toolButton->menu(), buttonStylesheet, menuStylesheet);
-        }
-        else
-        {
-          // Normal push or other button =====================================
-          QAbstractButton *abstractButton = dynamic_cast<QAbstractButton *>(widgetForAction);
-          if(abstractButton != nullptr)
-          {
-#ifdef DEBUG_INFORMATION
-            qDebug() << Q_FUNC_INFO << "...." << abstractButton->objectName() << abstractButton->text();
-#endif
-
-            abstractButton->setStyleSheet(buttonStylesheet);
-
-            QPushButton *pushButton = dynamic_cast<QPushButton *>(abstractButton);
-            if(pushButton != nullptr && !pushButton->icon().isNull())
-              pushButton->setFlat(true);
-          }
+          applyStyleSheet(toolButton->menu(), menuStylesheet);
         }
       }
     }
 
     // Set style to all menus =================================================
-    for(QMenu *menu : parentWidget->findChildren<QMenu *>())
-      applyStyleSheet(menu, buttonStylesheet, menuStylesheet);
-  }
-
-  // Get all other toolbar-like buttons ========================================
-  for(QWidget *widget : std::as_const(buttonWidgets))
-  {
-    QPushButton *pushButton = dynamic_cast<QPushButton *>(widget);
-    if(pushButton != nullptr && !pushButton->icon().isNull())
-    {
-#ifdef DEBUG_INFORMATION
-      qDebug() << Q_FUNC_INFO << "...." << pushButton->objectName() << pushButton->text();
-#endif
-
-      pushButton->setStyleSheet(buttonStylesheet);
-      pushButton->setFlat(true);
-    }
+    const QList<QMenu *> menus = parentWidget->findChildren<QMenu *>();
+    for(QMenu *menu : menus)
+      applyStyleSheet(menu, menuStylesheet);
   }
 
 #ifdef DEBUG_INFORMATION
@@ -442,7 +395,7 @@ void StyleHandler::applyStyleSheet(QWidget *parentWidget, const QList<QWidget *>
 #endif
 }
 
-void StyleHandler::styleSheets(QString& buttonStylesheet, QString& menuStyleSheet) const
+QString StyleHandler::buildMenuStyleSheet() const
 {
   if(isGuiStyleAnyFusion())
   {
@@ -450,18 +403,10 @@ void StyleHandler::styleSheets(QString& buttonStylesheet, QString& menuStyleShee
     // Limit to QAbstractButton to avoid changing the menu items
     QPalette palette = QGuiApplication::palette();
 
-    buttonStylesheet = QStringLiteral(
-      "QAbstractButton { border: 1px solid transparent; padding: 1px; margin: 1px; }"
-      "QAbstractButton:checked { border: 1px solid %1; padding: 1px; background: %2; margin: 1px; }"
-      "QAbstractButton:hover { border: 1px solid %3; padding: 1px; margin: 1px; }").
-                       arg(palette.color(QPalette::Active, QPalette::Mid).name(),
-                           palette.color(QPalette::Active, QPalette::Midlight).name(),
-                           palette.color(QPalette::Active, QPalette::Highlight).name());
-
     if(isGuiStyleDark())
     {
-      menuStyleSheet =
-        //// Menu item separator ===============
+      return
+        // Menu item separator ===============
         QStringLiteral("QMenu::separator { background-color: %1; }").arg(palette.color(QPalette::Light).name()) %
         QStringLiteral("QMenu::item:selected { border-color: lightgray; background: %1; }").
         arg(palette.color(QPalette::Highlight).name()) %
@@ -473,6 +418,8 @@ void StyleHandler::styleSheets(QString& buttonStylesheet, QString& menuStyleShee
         "QMenu::icon:checked:disabled { background: #808080; border: 1px solid dimgray; border-radius: none; }";
     }
   }
+
+  return QString();
 }
 
 int StyleHandler::styleIndex() const
@@ -611,7 +558,8 @@ void StyleHandler::applyCurrentStyle(bool initial)
 
     qDebug() << Q_FUNC_INFO << "setPalette()";
     QApplication::setPalette(palette);
-    QToolTip::setPalette(QApplication::palette());
+    QToolTip::setPalette(palette);
+    mainWindow->setPalette(palette);
     logPalette(palette);
   }
   else

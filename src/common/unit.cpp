@@ -686,6 +686,12 @@ QString Unit::u(const QString& num, const QString& un, bool addUnit, bool narrow
     return num % (addUnit ? QStringLiteral(" ") % un : QStringLiteral());
 }
 
+QString Unit::u(float num, const QString& unitStr, bool addUnit, bool narrow, int precision)
+{
+  return narrow ? clocale->toString(num, 'f', precision) % (addUnit ? QString() % unitStr : QString()) :
+         locale->toString(num, 'f', precision) % (addUnit ? QStringLiteral(" ") % unitStr : QString());
+}
+
 void Unit::optionsChanged(const optc::OptionChangeFlags& changeFlags)
 {
   if(changeFlags.testFlag(optc::OPTION_CHANGE_UNITS))

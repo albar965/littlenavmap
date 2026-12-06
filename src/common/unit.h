@@ -516,11 +516,7 @@ private:
   /* Merges numbers and units depending on flags */
   static QString u(const QString& num, const QString& un, bool addUnit, bool narrow);
 
-  static QString u(float num, const QString& unitStr, bool addUnit, bool narrow = false, int precision = 0)
-  {
-    return narrow ? clocale->toString(num, 'f', precision) % (addUnit ? QStringLiteral() % unitStr : QStringLiteral()) :
-           locale->toString(num, 'f', precision) % (addUnit ? QStringLiteral(" ") % unitStr : QStringLiteral());
-  }
+  static QString u(float num, const QString& unitStr, bool addUnit, bool narrow = false, int precision = 0);
 
   static QString localOtherText(bool localBold, bool otherSmall);
   static QString localOtherText2(bool localBold, bool otherSmall);

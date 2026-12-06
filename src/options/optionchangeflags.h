@@ -30,7 +30,7 @@ enum OptionChangeFlag : quint32
   OPTION_CHANGE_NONE = 0,
   OPTION_CHANGE_OTHER = 1 << 1,
   OPTION_CHANGE_UI_FONT = 1 << 2, /* User interface font */
-  OPTION_CHANGE_LANGUAGE = 1 << 3, /* User interface language */
+  OPTION_CHANGE_LANGUAGE = 1 << 3, /* User interface language or number formats */
   OPTION_CHANGE_UNITS = 1 << 4, /* Units */
   // OPTION_CHANGE_UNDOCKMAP = 1 << 5, /* Map window undock status */
   OPTION_CHANGE_MAPTHEMES = 1 << 6, /* Map theme directory or keys changed */

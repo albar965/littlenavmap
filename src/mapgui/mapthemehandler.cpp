@@ -141,7 +141,7 @@ void MapThemeHandler::loadThemes()
         for(auto conflictIt = conflictSourceDirKeys.begin(); conflictIt != conflictSourceDirKeys.end(); ++conflictIt)
         {
           auto foundIt = sourceDirs.constFind(*conflictIt);
-          while(foundIt != sourceDirs.end() && foundIt.key() == *conflictIt)
+          while(foundIt != sourceDirs.constEnd() && foundIt.key() == *conflictIt)
           {
             otherThemes.append(foundIt.value());
             ++foundIt;

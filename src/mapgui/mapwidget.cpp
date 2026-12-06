@@ -350,7 +350,7 @@ void MapWidget::addFullScreenExitButton()
   pushButtonExitFullscreen->setStatusTip(pushButtonExitFullscreen->toolTip());
 
   // Need to set palette since button inherits an empty one from the mapwidget
-  pushButtonExitFullscreen->setPalette(QApplication::palette());
+  pushButtonExitFullscreen->setPalette(mainWindow->palette());
   pushButtonExitFullscreen->setFont(QApplication::font());
   pushButtonExitFullscreen->adjustSize();
   pushButtonExitFullscreen->move(size().width() / 8, 0);

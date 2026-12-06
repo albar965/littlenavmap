@@ -491,7 +491,7 @@ MainWindow::MainWindow()
     }
 
     atools::gui::Application::showSplashScreenMessage(tr("Applying menu styles ... "));
-    NavApp::getStyleHandler()->applyStyleSheet(this, widgetsToResize);
+    NavApp::getStyleHandler()->applyStyleSheet(this);
 
     qDebug() << Q_FUNC_INFO << "Constructor done";
   }
@@ -4659,18 +4659,19 @@ void MainWindow::optionsChanged(const optc::OptionChangeFlags& changeFlags)
 
 void MainWindow::fontChanged(const QFont& font)
 {
-  qDebug() << Q_FUNC_INFO << font;
+  qDebug() << Q_FUNC_INFO << font << NavApp::getMinButtonSize();
 
   // Only apply this when changing from options - not on startup
   if(!Application::isStartingUp())
   {
     // Update menu bar, statusbar and toolbar =============================================
-    atools::gui::updateAllFonts(ui->menuBar, font, atools::gui::WidgetZoomHandler::getRegisteredWidgets());
-    atools::gui::updateAllFonts(ui->statusBar, font, atools::gui::WidgetZoomHandler::getRegisteredWidgets());
-    atools::gui::updateAllFonts(ui->toolBarMain, font, atools::gui::WidgetZoomHandler::getRegisteredWidgets());
+    const QSet<QObject *> widgets = atools::gui::WidgetZoomHandler::getRegisteredWidgets();
+    atools::gui::updateAllFonts(ui->menuBar, font, widgets);
+    atools::gui::updateAllFonts(ui->statusBar, font, widgets);
+    atools::gui::updateAllFonts(ui->toolBarMain, font, widgets);
 
     for(QDockWidget *dock : dockHandler->getDockWidgets())
-      atools::gui::updateAllFonts(dock, font, atools::gui::WidgetZoomHandler::getRegisteredWidgets());
+      atools::gui::updateAllFonts(dock, font, widgets);
 
     // Update the map widget title bar
     DockWidgetHandler::fontChangedWidget(ui->dockWidgetMap, font);
@@ -4713,7 +4714,7 @@ void MainWindow::styleChanged()
   statusBar->styleChanged();
   NavApp::getLogdataController()->styleChanged();
 
-  NavApp::getStyleHandler()->applyStyleSheet(this, widgetsToResize);
+  NavApp::getStyleHandler()->applyStyleSheet(this);
 
 #ifdef DEBUG_INFORMATION
   qDebug() << Q_FUNC_INFO << "Done";
@@ -5250,7 +5251,9 @@ void MainWindow::closeEvent(QCloseEvent *event)
       NavApp::getDatabaseManager()->loadSceneryStop();
 
       // Close all registerd non-modal dialogs to allow application to close
+      QToolTip::hideText();
       dockHandler->closeAllDialogs();
+      QApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
     }
 
     if(!Application::isResetSettings())

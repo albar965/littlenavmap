@@ -1091,10 +1091,10 @@ MainWindow *NavApp::getMainWindow()
   return mainWindow;
 }
 
-void NavApp::applyStyleSheet(QWidget *parentWidget, const QList<QWidget *>& buttonWidgets)
+void NavApp::applyStyleSheet(QWidget *parentWidget)
 {
   if(styleHandler != nullptr)
-    styleHandler->applyStyleSheet(parentWidget, buttonWidgets);
+    styleHandler->applyStyleSheet(parentWidget);
 }
 
 void NavApp::applyStyleSheetMenu(QMenu *menu)

@@ -315,6 +315,9 @@ public:
   /* Called from route context menu */
   void routeSaveCsv();
 
+  /* Shutdown all services after close with following application exit */
+  void deInit();
+
 signals:
   /* Emitted when window is shown the first time */
   void windowShown();
@@ -328,8 +331,6 @@ private:
   virtual void dragEnterEvent(QDragEnterEvent *event) override;
   virtual void dropEvent(QDropEvent *event) override;
 
-  /* Shutdown all services after close with following application exit */
-  void deInit();
 
   void connectAllSlots();
 
