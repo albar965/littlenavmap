@@ -473,7 +473,7 @@ void DatabaseLoader::showErrors()
     {
       // Let the error dialog be a child of the progress dialog to avoid issues when other modal dialog windows are open
       TextDialog errorDialog(progressDialog, tr("%1 - Load Scenery Library Results").arg(QCoreApplication::applicationName()),
-                             QStringLiteral("SCENERY.html#errors")); // anchor for future use
+                             QStringLiteral("SCENERY.html#scenery-errors")); // anchor for future use
 
       // Block only the parent progress dialog
       errorDialog.setWindowModality(Qt::WindowModal);

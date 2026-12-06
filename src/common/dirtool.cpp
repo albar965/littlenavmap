@@ -96,13 +96,14 @@ void DirTool::run(bool manual, bool& created)
   message.append(tr("<ul>"));
   message.append(tr("<li><b>%1</b><br/>For flight plans in Little Navmap's own format <code>.lnmpln</code></li>").arg(flightplanDir));
   message.append(tr("<li><b>%1</b><br/>Directory for aircraft performance files (<code>.lnmperf</code>)</li>").arg(perfDir));
+  message.append(tr("<li><b>%1</b><br/>Folder to store map markers like range rings and "
+                      "measurement lines (<code>.lnmmarker</code>)</li>").arg(mapMarkerDir));
   message.append(tr("<li><b>%1</b><br/>For saved window layouts (<code>.lnmlayout</code>)</li>").arg(layoutDir));
   message.append(tr("<li><b>%1</b><br/>A place to store PDF, text, image or other files that are linked in the Airport information").
                  arg(airportsDir));
   message.append(tr("<li><b>%1</b><br/>User defined airspaces in OpenAir format</li>").arg(airspaceDir));
   message.append(tr("<li><b>%1</b><br/>A place for the GLOBE data used by the flight plan elevation profile</li>").arg(globeDir));
   message.append(tr("<li><b>%1</b><br/>Folder to store additional map themes</li>").arg(mapThemesDir));
-  message.append(tr("<li><b>%1</b><br/>Folder to store map markers like range rings and measurement lines</li>").arg(mapMarkerDir));
   message.append(tr("</li></ul>"));
   message.append(tr("<p>This step is optional.</p>"));
   message.append(tr("<p>Should Little Navmap create these directories now?</p>"));

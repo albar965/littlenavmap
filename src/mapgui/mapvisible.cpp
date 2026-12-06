@@ -420,7 +420,7 @@ void MapVisible::updateVisibleObjectsStatusBar()
 
       QStringList markTypes = NavApp::getMapMarkHandler()->getMarkTypesText();
       if(!markTypes.isEmpty())
-        tooltip.tr().td().b(tr("Map Markers: ")).text(markTypes.join(tr(", "))).tdEnd().trEnd();
+        tooltip.tr().td().b(tr("Markers: ")).text(markTypes.join(tr(", "))).tdEnd().trEnd();
 
       tooltip.tableEnd();
 

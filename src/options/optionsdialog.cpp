@@ -595,7 +595,7 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
                   tr("Tooltip and map click settings."),
                   QStringLiteral(":/littlenavmap/resources/icons/mapclick.svg"));
 
-  addPageListItem(QStringLiteral("mapdisplayfont"),
+  addPageListItem(QStringLiteral("mapdisplay"),
                   tr("Map Display"),
                   tr("Change the map display font, overall scale for symbols and labels and shading."),
                   QStringLiteral(":/littlenavmap/resources/icons/mapfont.svg"));
@@ -691,7 +691,7 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
                   tr("Exclude scenery files from loading and\nadd-on recognition."),
                   QStringLiteral(":/littlenavmap/resources/icons/database.svg"));
 
-  addPageListItem(QStringLiteral("connections"),
+  addPageListItem(QStringLiteral("advanced"),
                   tr("Advanced"),
                   tr("Change cache parameters and connection parameters."),
                   QStringLiteral(":/littlenavmap/resources/icons/settings.svg"));
@@ -3780,7 +3780,13 @@ void OptionsDialog::addPageListItem(const QString& id, const QString& text, cons
 {
   Q_ASSERT(!listWidgetItemIndex.contains(id));
 
-  QListWidgetItem *item = new QListWidgetItem(text, ui->listWidgetOptionPages);
+  QString itemText = text;
+
+#ifdef DEBUG_INFORMATION
+  itemText += " [" % id % "]";
+#endif
+
+  QListWidgetItem *item = new QListWidgetItem(itemText, ui->listWidgetOptionPages);
   item->setData(PAGE_LIST_ITEM_DATA_ID, id);
 
   if(!tooltip.isEmpty())
@@ -3793,7 +3799,7 @@ void OptionsDialog::addPageListItem(const QString& id, const QString& text, cons
   listWidgetItemIndex.insert(id, item);
 
 #ifdef DEBUG_INFORMATION
-  qDebug() << Q_FUNC_INFO << id << item->text();
+  qDebug() << Q_FUNC_INFO << id << item->text() << iconPath;
 #endif
 }
 

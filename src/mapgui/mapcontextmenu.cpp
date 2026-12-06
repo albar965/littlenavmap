@@ -217,24 +217,27 @@ void MapContextMenu::buildMainMenu()
   subMenuOverlays->addAction(ui->actionMapOverlayLabelHint);
   mapMenu.addSeparator();
 
+  // Sub menu more ========================================
+  // More rarely used menu items
   QMenu *subMenuMore = new QMenu(tr("&More"), &mapMenu);
   mapMenu.addMenu(subMenuMore);
   if(visibleOnMap)
   {
-    // More rarely used menu items
     subMenuMore->addAction(ui->actionMapJumpCoordinates); // Action from main menu
+    subMenuMore->addAction(ui->actionMapCopyCoordinates);
     subMenuMore->addSeparator();
+
+    // Used directly in MapWidget::contextMenuEvent()
+    subMenuMore->addAction(ui->actionMapSetHome);
+    subMenuMore->addAction(ui->actionMapSetMark);
+    subMenuMore->addSeparator();
+
     insertShowInSearchMenu(*subMenuMore);
     insertShowInRouteMenu(*subMenuMore);
     subMenuMore->addSeparator();
 
     insertConvertProcedureMenu(*subMenuMore);
     subMenuMore->addSeparator();
-
-    // Used directly in MapWidget::contextMenuEvent()
-    subMenuMore->addAction(ui->actionMapCopyCoordinates);
-    subMenuMore->addAction(ui->actionMapSetMark);
-    subMenuMore->addAction(ui->actionMapSetHome);
   }
   else
     // No position - no sub-menu
@@ -1011,7 +1014,7 @@ void MapContextMenu::insertNavaidRangeMenu(QMenu& menu)
 
   insertMenuOrAction(menu, mc::NAVAIDRANGE,
                      MapResultIndex().addRef(*result, map::VOR | map::NDB).sort(DEFAULT_TYPE_SORT, alphaSort),
-                     tr("Add &Navaid Range Ring for %1"), tr("Show a ring for the radio navaid range on the map"),
+                     tr("Add &Navaid Range Ring for %1"), tr("Add a range ring for the radio navaid on the map"),
                      tr("Shift+Click"), QIcon(":/littlenavmap/resources/icons/navrange.svg"), false /* allowNoMapObject */, callback);
 }
 
@@ -1050,7 +1053,7 @@ void MapContextMenu::insertPatternMenu(QMenu& menu)
     };
 
   insertMenuOrAction(menu, mc::PATTERN, MapResultIndex().addRef(*result, map::AIRPORT).sort(alphaSort),
-                     tr("Add &Traffic Pattern at %1 ..."), tr("Show a traffic pattern to a runway for this airport"),
+                     tr("Add &Traffic Pattern at %1 ..."), tr("Add a traffic pattern to a runway for this airport"),
                      QStringLiteral(), QIcon(":/littlenavmap/resources/icons/trafficpattern.svg"), false /* allowNoMapObject */, callback);
 }
 
@@ -1067,7 +1070,7 @@ void MapContextMenu::insertHoldMenu(QMenu& menu)
   insertMenuOrAction(menu, mc::HOLDING, MapResultIndex().
                      addRef(*result, map::AIRPORT | map::VOR | map::NDB | map::WAYPOINT | map::USERPOINT | map::USERPOINTROUTE).
                      sort(DEFAULT_TYPE_SORT, alphaSort),
-                     tr("Add &Holding at %1 ..."), tr("Show a holding pattern on the map at a position or a navaid"),
+                     tr("Add &Holding at %1 ..."), tr("Add a holding pattern on the map at a position or a navaid"),
                      QStringLiteral(), QIcon(":/littlenavmap/resources/icons/enroutehold.svg"), true /* allowNoMapObject */, callback);
 }
 
@@ -1081,7 +1084,7 @@ void MapContextMenu::insertAirportMsaMenu(QMenu& menu)
 
   insertMenuOrAction(menu, mc::AIRPORT_MSA, MapResultIndex().addRef(*result, map::AIRPORT_MSA).
                      sort(DEFAULT_TYPE_SORT, alphaSort),
-                     tr("Add &MSA Diagram at %1"), tr("Show a MSA sector diagram on the map at an airport or a navaid"),
+                     tr("Add &MSA Diagram at %1"), tr("Add a MSA sector diagram on the map at an airport or a navaid"),
                      QStringLiteral(), QIcon(":/littlenavmap/resources/icons/msa.svg"), false /* allowNoMapObject */, callback);
 }
 

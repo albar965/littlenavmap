@@ -2569,8 +2569,8 @@ void MainWindow::loadMarkersRecent(const QString& filename)
 
 void MainWindow::loadMarkers()
 {
-  QString file = dialog->openFileDialog(tr("Open and Replace Map Markers"),
-                                        tr("Map Markers Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_LNM_MAPMARKERS),
+  QString file = dialog->openFileDialog(tr("Open and Replace Markers"),
+                                        tr("Marker Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_LNM_MAPMARKERS),
                                         "Map/Markers", atools::documentsDir());
 
   if(!file.isEmpty())
@@ -2600,7 +2600,7 @@ void MainWindow::loadMarkersFile(const QString& filename, bool forceLoading)
       markerFileHistory->addFile(filename);
       markerFile = filename;
 
-      statusBar->setStatusMessage(tr("Map Markers loaded."));
+      statusBar->setStatusMessage(tr("Markers loaded."));
     }
     else
     {
@@ -2612,9 +2612,9 @@ void MainWindow::loadMarkersFile(const QString& filename, bool forceLoading)
 
 void MainWindow::appendMarkers()
 {
-  QString filename = dialog->openFileDialog(tr("Open and Append Map Markers"),
-                                        tr("Map Marker Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_LNM_MAPMARKERS),
-                                        "Map/Markers", atools::documentsDir());
+  QString filename = dialog->openFileDialog(tr("Open and Append Markers"),
+                                            tr("Marker Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_LNM_MAPMARKERS),
+                                            "Map/Markers", atools::documentsDir());
 
   qDebug() << Q_FUNC_INFO << filename;
 
@@ -2637,12 +2637,12 @@ void MainWindow::appendMarkers()
       markerFileHistory->addFile(filename);
       markerFile = filename;
 
-      statusBar->setStatusMessage(tr("Map Markers loaded."));
+      statusBar->setStatusMessage(tr("Markers loaded."));
     }
     else
     {
       markerFileHistory->removeFile(filename);
-      atools::gui::Dialog::warning(this, tr("The file \"%1\" is no valid map markers file.").arg(filename));
+      atools::gui::Dialog::warning(this, tr("The file \"%1\" is no valid markers file.").arg(filename));
     }
   }
 }
@@ -2651,11 +2651,11 @@ void MainWindow::saveMarkers()
 {
   qDebug() << Q_FUNC_INFO;
 
-  QString filenameDefault = markerFile.isEmpty() ? tr("Map Markers.lnmmarker") : markerFileHistory->getTopFile();
+  QString filenameDefault = markerFile.isEmpty() ? tr("Markers.lnmmarker") : markerFileHistory->getTopFile();
 
   QString filename = dialog->saveFileDialog(
-    tr("Save Map Markers"),
-    tr("Map Markers Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_LNM_MAPMARKERS), "lnmmarker", "Map/Markers",
+    tr("Save Markers"),
+    tr("Markers Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_LNM_MAPMARKERS), "lnmmarker", "Map/Markers",
     atools::documentsDir(), filenameDefault);
 
   if(!filename.isEmpty())
@@ -2667,7 +2667,7 @@ void MainWindow::saveMarkers()
     markerFileHistory->addFile(filename);
     markerFile = filename;
     updateActionStates();
-    statusBar->setStatusMessage(tr("Map Markers saved."));
+    statusBar->setStatusMessage(tr("Markers saved."));
   }
 }
 
@@ -3498,7 +3498,7 @@ void MainWindow::resetMessages()
                                                            "\"Do not show again\"\n"
                                                            "button to be displayed again.\n\n"
                                                            "Reset all messages to show up again now?"),
-                                                        QMessageBox::Yes | QMessageBox::No | QMessageBox::Help);
+                                                        QMessageBox::Yes | QMessageBox::No | QMessageBox::Help, QMessageBox::No);
   if(result == QMessageBox::Yes)
   {
     messages::resetAllMessages();
@@ -3593,6 +3593,8 @@ void MainWindow::loadWindowState()
 void MainWindow::mainWindowShownDelayed()
 {
   qDebug() << Q_FUNC_INFO << "enter";
+
+  atools::gui::setWidgetAndIconSize(widgetsToResize, NavApp::getMinButtonSize());
 
   // Center flight plan after loading - do this delayed to consider window size changes
   const OptionData& optionData = OptionData::instance();
@@ -4328,7 +4330,7 @@ void MainWindow::resetAllSettings()
   box.setMessage(tr("<p><b>This will reset all options, window layout, dialog layout, "
                       "aircraft trail, map position history and file histories "
                       "back to default and will restart %1.</b></p>"
-                      "<p>Map Markers like range rings or traffic patterns as well as "
+                      "<p>Markers like range rings or traffic patterns as well as "
                         "scenery, logbook and userpoint databases are not affected.</p>"
                         "<p>A copy of the settings file</p>"
                           "%2&nbsp;(click to open)"
@@ -4358,9 +4360,18 @@ void MainWindow::resetAllSettings()
 void MainWindow::resetWindowLayout()
 {
   qDebug() << Q_FUNC_INFO;
-  saveStateMain();
-  resetWindowLayoutInternal();
-  saveStateMain();
+  QMessageBox::StandardButton result = dialog->question(tr("This will restore the size, position and state (maximized, floating or docked) "
+                                                           "of the main window and all dock windows back to the default layout\n"
+                                                           "Reset the layout now?"),
+                                                        QMessageBox::Yes | QMessageBox::No | QMessageBox::Help, QMessageBox::No);
+  if(result == QMessageBox::Yes)
+  {
+    saveStateMain();
+    resetWindowLayoutInternal();
+    saveStateMain();
+  }
+  else if(result == QMessageBox::Help)
+    atools::gui::HelpHandler::openHelpUrlWeb(this, lnm::helpOnlineUrl % "LAYOUT.html", lnm::helpLanguageOnline());
 }
 
 void MainWindow::resetWindowLayoutInternal()

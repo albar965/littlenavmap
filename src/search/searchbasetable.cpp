@@ -166,7 +166,7 @@ bool SearchBaseTable::exportSelectedQuestion(bool& selected, bool& append, bool&
 
   atools::gui::ChoiceDialog choiceDialog(parentWidget, QCoreApplication::applicationName() + tr(" - Export Options for %1").arg(feature),
                                          tr("Select export options for %1.").arg(feature),
-                                         lnm::SEARCHTAB_EXPORT_CHOICE_DIALOG, "SEARCH.html#csvexport");
+                                         lnm::SEARCHTAB_EXPORT_CHOICE_DIALOG, "SEARCH.html#search-csvexport");
   choiceDialog.setHelpOnlineUrl(lnm::helpOnlineUrl);
   choiceDialog.setHelpLanguageOnline(lnm::helpLanguageOnline());
   choiceDialog.addCheckBox(APPEND, tr("&Append to an existing file"),

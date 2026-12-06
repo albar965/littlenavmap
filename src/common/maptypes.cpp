@@ -1805,7 +1805,7 @@ QString holdingTextShort(const map::MapHolding& holding, bool user)
 {
   QString text;
   if(user)
-    text.append(QObject::tr("User holding at %1").
+    text.append(QObject::tr("Holding marker at %1").
                 arg(holding.nav.ident.isEmpty() ? Unit::coords(holding.position) : holding.nav.ident));
   else
     text.append(QObject::tr("Holding at %1").

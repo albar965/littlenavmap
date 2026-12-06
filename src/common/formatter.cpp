@@ -184,6 +184,8 @@ bool checkCoords(QString *message, const QString& text, bool country, atools::ge
         const QString countryText = QLocale::territoryToString(NavApp::getTimeZone(readPos).territory());
         if(!countryText.isEmpty() && countryText != QStringLiteral("Default"))
           message->append(QObject::tr(" Country: %1").arg(countryText));
+        else
+          message->append(QObject::tr(" Not inside a country."));
       }
     }
 
@@ -279,7 +281,7 @@ QDateTime readDateTime(QString str)
 
 QString windInformationTailHead(float headWindKts, bool addUnit, bool simple)
 {
-#ifdef DEBUG_INFORMATION
+#ifdef DEBUG_INFORMATION_WIND
   qDebug() << Q_FUNC_INFO << "simple" << simple;
 #endif
   if(std::abs(headWindKts) >= 1.0f)
@@ -298,7 +300,7 @@ QString windInformationTailHead(float headWindKts, bool addUnit, bool simple)
 
 QString windInformationCross(float crossWindKts, bool addUnit, bool simple)
 {
-#ifdef DEBUG_INFORMATION
+#ifdef DEBUG_INFORMATION_WIND
   qDebug() << Q_FUNC_INFO << "simple" << simple;
 #endif
   QString windPtr;

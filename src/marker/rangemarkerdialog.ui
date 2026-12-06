@@ -215,7 +215,7 @@ Falls back to default if empty or not valid.</string>
      </property>
      <property name="text">
       <string>&amp;Do not show this dialog when using &quot;Shift+Click&quot; in the map
-and use range ring radii as above.</string>
+and use settings as above.</string>
      </property>
      <property name="checked">
       <bool>false</bool>

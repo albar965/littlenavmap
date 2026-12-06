@@ -4199,7 +4199,7 @@ void MapWidget::addPatternMarker(const map::MapAirport& airport)
     getMapMarkers()->addPatternMark(dialog.getMarker());
     mainWindow->updateMarkActionStates();
     update();
-    NavApp::getStatusBar()->setStatusMessage(tr("Added airport traffic pattern for %1.").arg(airport.displayIdent()));
+    NavApp::getStatusBar()->setStatusMessage(tr("Added traffic pattern for %1.").arg(airport.displayIdent()));
   }
 }
 

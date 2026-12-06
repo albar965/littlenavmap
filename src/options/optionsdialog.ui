@@ -76,14 +76,6 @@
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_3">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>585</width>
-             <height>531</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_21">
             <item>
              <widget class="QGroupBox" name="groupBox_9">
@@ -106,20 +98,40 @@
                <property name="spacing">
                 <number>2</number>
                </property>
-               <item row="1" column="0">
-                <widget class="QCheckBox" name="checkBoxOptionsStartupLoadPerf">
+               <item row="4" column="0">
+                <widget class="QCheckBox" name="checkBoxOptionsStartupShowSplash">
+                 <property name="toolTip">
+                  <string>Show the startup image screen if enabled</string>
+                 </property>
                  <property name="text">
-                  <string>Load last used &amp;aircraft performance</string>
+                  <string>&amp;Show the startup image screen</string>
                  </property>
                  <property name="checked">
                   <bool>true</bool>
                  </property>
                 </widget>
                </item>
-               <item row="2" column="0">
-                <widget class="QCheckBox" name="checkBoxOptionsStartupLoadKml">
+               <item row="2" column="1">
+                <widget class="QCheckBox" name="checkBoxOptionsStartupLoadSearch">
+                 <property name="toolTip">
+                  <string>Restore the search settings in airport, navaid, procedure, userpoint,
+logbook and other search tabs</string>
+                 </property>
                  <property name="text">
-                  <string>Load all last used Google Earth &amp;KML files</string>
+                  <string>Restore &amp;search parameters</string>
+                 </property>
+                 <property name="checked">
+                  <bool>false</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QCheckBox" name="checkBoxOptionsStartupLoadMapSettings">
+                 <property name="toolTip">
+                  <string>Load the last used map display settings (airport, VOR, etc.) at startup. Otherwise goes back to default settings on startup.</string>
+                 </property>
+                 <property name="text">
+                  <string>Load the &amp;map display saved settings</string>
                  </property>
                  <property name="checked">
                   <bool>true</bool>
@@ -136,6 +148,39 @@
                  </property>
                 </widget>
                </item>
+               <item row="2" column="0">
+                <widget class="QCheckBox" name="checkBoxOptionsStartupLoadKml">
+                 <property name="text">
+                  <string>Load all last used Google Earth &amp;KML files</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QCheckBox" name="checkBoxOptionsStartupLoadPerf">
+                 <property name="text">
+                  <string>Load last used &amp;aircraft performance</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="0">
+                <widget class="QCheckBox" name="checkBoxOptionsStartupLoadTrail">
+                 <property name="toolTip">
+                  <string>Load the last flight trail flown</string>
+                 </property>
+                 <property name="text">
+                  <string>Restore aircraft &amp;trail</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
                <item row="1" column="1">
                 <widget class="QCheckBox" name="checkBoxOptionsStartupLoadInfoContent">
                  <property name="toolTip">
@@ -143,20 +188,6 @@
                  </property>
                  <property name="text">
                   <string>Restore &amp;information window content</string>
-                 </property>
-                 <property name="checked">
-                  <bool>true</bool>
-                 </property>
-                </widget>
-               </item>
-               <item row="2" column="1">
-                <widget class="QCheckBox" name="checkBoxOptionsStartupLoadSearch">
-                 <property name="toolTip">
-                  <string>Restore the search settings in airport, navaid, procedure, userpoint,
-logbook and other search tabs</string>
-                 </property>
-                 <property name="text">
-                  <string>Restore &amp;search parameters</string>
                  </property>
                  <property name="checked">
                   <bool>true</bool>
@@ -177,42 +208,19 @@ This is the file on top of the list &quot;Recent Window Layouts&quot;.</string>
                  </property>
                 </widget>
                </item>
-               <item row="3" column="0">
-                <widget class="QCheckBox" name="checkBoxOptionsStartupLoadTrail">
-                 <property name="toolTip">
-                  <string>Load the last flight trail flown</string>
-                 </property>
+               <item row="5" column="0" colspan="2">
+                <widget class="QLabel" name="labelOptionsUpdatesHint_2">
                  <property name="text">
-                  <string>Restore aircraft &amp;trail</string>
+                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Press the &amp;quot;Ctrl&amp;quot; key when starting up Little Namvap to select the safe mode settings. This will allow you to skip the loading of default files and the resetting of settings if you see problems.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                  </property>
-                 <property name="checked">
+                 <property name="wordWrap">
                   <bool>true</bool>
                  </property>
-                </widget>
-               </item>
-               <item row="0" column="1">
-                <widget class="QCheckBox" name="checkBoxOptionsStartupLoadMapSettings">
-                 <property name="toolTip">
-                  <string>Load the last used map display settings (airport, VOR, etc.) at startup. Otherwise goes back to default settings on startup.</string>
+                 <property name="margin">
+                  <number>10</number>
                  </property>
-                 <property name="text">
-                  <string>Load the &amp;map display saved settings</string>
-                 </property>
-                 <property name="checked">
-                  <bool>true</bool>
-                 </property>
-                </widget>
-               </item>
-               <item row="4" column="0">
-                <widget class="QCheckBox" name="checkBoxOptionsStartupShowSplash">
-                 <property name="toolTip">
-                  <string>Show the startup image screen if enabled</string>
-                 </property>
-                 <property name="text">
-                  <string>&amp;Show the startup image screen</string>
-                 </property>
-                 <property name="checked">
-                  <bool>true</bool>
+                 <property name="textInteractionFlags">
+                  <set>Qt::TextInteractionFlag::LinksAccessibleByMouse|Qt::TextInteractionFlag::TextSelectableByMouse</set>
                  </property>
                 </widget>
                </item>
@@ -225,7 +233,7 @@ This is the file on top of the list &quot;Recent Window Layouts&quot;.</string>
                <string>On startup show on map:</string>
               </property>
               <property name="alignment">
-               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+               <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
               </property>
               <layout class="QVBoxLayout" name="verticalLayout_3">
                <property name="spacing">
@@ -433,14 +441,6 @@ This is the file on top of the list &quot;Recent Window Layouts&quot;.</string>
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_4">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>585</width>
-             <height>531</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_22">
             <item>
              <widget class="QGroupBox" name="groupBox_6">
@@ -563,7 +563,7 @@ Note that some translations might be incomplete.</string>
 opening files, modifying the flight plan and other operations.</string>
                  </property>
                  <property name="text">
-                  <string>&amp;Raise related windows on actions. Show flight plan after opening file, for example.</string>
+                  <string>&amp;Open and raise related windows on actions. Show flight plan after opening file, for example.</string>
                  </property>
                  <property name="checked">
                   <bool>true</bool>
@@ -626,14 +626,6 @@ opening files, modifying the flight plan and other operations.</string>
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_5">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>571</width>
-             <height>849</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_23">
             <item>
              <widget class="QGroupBox" name="groupBox_19">
@@ -672,7 +664,7 @@ opening files, modifying the flight plan and other operations.</string>
                <item row="3" column="0" colspan="4">
                 <widget class="QLabel" name="labelOptionsGuiFontHint">
                  <property name="text">
-                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Note that not all fonts are suitable for the user interface.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The map font can be changed on the page &lt;a href=&quot;lnm://mapdisplayfont&quot;&gt;Map Display&lt;/a&gt; and the elevation profile font on the page &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Elevation Profile&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Note that not all fonts are suitable for the user interface.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The map font can be changed on the page &lt;a href=&quot;lnm://mapdisplay&quot;&gt;Map Display&lt;/a&gt; and the elevation profile font on the page &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Elevation Profile&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                  </property>
                  <property name="wordWrap">
                   <bool>true</bool>
@@ -1223,14 +1215,6 @@ This does not affect the map window which can be changed separately on the optio
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_10">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>585</width>
-             <height>531</height>
-            </rect>
-           </property>
            <layout class="QGridLayout" name="gridLayout_36">
             <item row="2" column="0">
              <spacer name="verticalSpacer_9">
@@ -1578,14 +1562,6 @@ aircraft progress, tooltips and information window.</string>
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_19">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>585</width>
-             <height>531</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_59">
             <item>
              <widget class="QGroupBox" name="groupBox_5">
@@ -1889,14 +1865,6 @@ Note that this does not affect the stored trail points.</string>
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_6">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>571</width>
-             <height>485</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_12">
             <item>
              <widget class="QGroupBox" name="groupBoxOptionsMapZoomClick_2">
@@ -2218,14 +2186,6 @@ Map views might be shown with a larger zoom distance than expected if this optio
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_21">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>597</width>
-             <height>392</height>
-            </rect>
-           </property>
            <layout class="QGridLayout" name="gridLayout_2">
             <item row="2" column="1">
              <widget class="QGroupBox" name="groupBoxOptionsMapInfoClicks_2">
@@ -2643,7 +2603,7 @@ userpoints and logbook entries when hovering the cursor over the map</string>
                <item>
                 <widget class="QCheckBox" name="checkBoxOptionsMapTooltipUser">
                  <property name="toolTip">
-                  <string>Show tooltip at the hotspot of map markers like range rings, measurement lines, MSA diagrams, user holdings or traffic patterns.</string>
+                  <string>Show tooltip at the hotspot of map markers like range rings, measurement lines, MSA diagrams, holding markers or traffic patterns.</string>
                  </property>
                  <property name="text">
                   <string>&amp;Map Markers</string>
@@ -2683,14 +2643,6 @@ userpoints and logbook entries when hovering the cursor over the map</string>
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_26">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>585</width>
-             <height>406</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_65">
             <item>
              <widget class="QGroupBox" name="groupBox_20">
@@ -2822,7 +2774,7 @@ Note that some fonts, especially large fonts, can result in display errors on th
                   <string>&amp;Scale factor for all map display features, labels and symbols:</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="buddy">
                   <cstring>spinBoxOptionsDisplayScaleAll</cstring>
@@ -2953,14 +2905,6 @@ Note that some fonts, especially large fonts, can result in display errors on th
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_28">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>571</width>
-             <height>779</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_71">
             <item>
              <widget class="QGroupBox" name="groupBox_45">
@@ -3065,7 +3009,7 @@ Note that some fonts, especially large fonts, can result in display errors on th
                   <string>&amp;Airports:</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="buddy">
                   <cstring>spinBoxOptionsDisplaySymbolSizeAirport</cstring>
@@ -3118,7 +3062,7 @@ Note that some fonts, especially large fonts, can result in display errors on th
                   <string>&amp;Runways:</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="buddy">
                   <cstring>spinBoxOptionsDisplaySymbolSizeAirport</cstring>
@@ -3181,7 +3125,7 @@ Note that some fonts, especially large fonts, can result in display errors on th
                   <string>&amp;Taxiways:</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="buddy">
                   <cstring>spinBoxOptionsDisplaySymbolSizeAirport</cstring>
@@ -3376,14 +3320,6 @@ Note that this function is disabled for X-Plane 12 since the 3D flag is unreliab
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>571</width>
-             <height>869</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_20">
             <item>
              <widget class="QGroupBox" name="groupBoxOptionsDisplay">
@@ -3412,7 +3348,7 @@ Note that this function is disabled for X-Plane 12 since the 3D flag is unreliab
                   <string>Air&amp;ways:</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="buddy">
                   <cstring>spinBoxOptionsDisplayThicknessAirway</cstring>
@@ -3484,7 +3420,7 @@ For VOR, NDB, ILS, waypoints and holdings. Not for flight plan labels.</string>
                   <string>&amp;Navaids, VOR, NDB, waypoints and more:</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="buddy">
                   <cstring>spinBoxOptionsDisplaySymbolSizeNavaid</cstring>
@@ -3568,7 +3504,7 @@ For VOR, NDB and waypoints. Not for flight plan labels.</string>
                   <string>Air&amp;spaces:</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="buddy">
                   <cstring>spinBoxOptionsDisplayThicknessAirspace</cstring>
@@ -3952,7 +3888,7 @@ Value 0 is opaque and 90 is most transparent.</string>
                   <string>&amp;User aircraft:</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="buddy">
                   <cstring>spinBoxOptionsDisplaySymbolSizeAircraftUser</cstring>
@@ -3990,7 +3926,7 @@ Value 0 is opaque and 90 is most transparent.</string>
                   <string>AI or &amp;multiplayer aircraft:</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="buddy">
                   <cstring>spinBoxOptionsDisplaySymbolSizeAircraftAi</cstring>
@@ -4200,14 +4136,6 @@ to avoid a cluttered up airports</string>
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_9">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>571</width>
-             <height>550</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_35">
             <item>
              <widget class="QGroupBox" name="groupBox_28">
@@ -4286,7 +4214,7 @@ to avoid a cluttered up airports</string>
                   <string>&amp;Flight plan:</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="buddy">
                   <cstring>spinBoxOptionsDisplayThicknessFlightplan</cstring>
@@ -4675,14 +4603,6 @@ Also used in the elevation profile.</string>
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_20">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>585</width>
-             <height>406</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_57">
             <item>
              <widget class="QGroupBox" name="groupBoxOptionsDisplay_2">
@@ -4952,14 +4872,6 @@ Note that this does not affect the stored trail points.</string>
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_7">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>571</width>
-             <height>633</height>
-            </rect>
-           </property>
            <layout class="QGridLayout" name="gridLayout_35">
             <item row="3" column="0">
              <spacer name="verticalSpacer_7">
@@ -5300,7 +5212,7 @@ Value 0 is opaque and 90 is most transparent.</string>
                   <string>&amp;Userpoints:</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="wordWrap">
                   <bool>true</bool>
@@ -5313,10 +5225,10 @@ Value 0 is opaque and 90 is most transparent.</string>
                <item row="0" column="2">
                 <widget class="QLabel" name="labelOptionsMapSizeUserFeature">
                  <property name="text">
-                  <string>&amp;Range rings, traffic patterns, user holdings, airway highlights and logbook entries:</string>
+                  <string>&amp;Range rings, traffic patterns, holding markers, airway highlights and logbook entries:</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="wordWrap">
                   <bool>true</bool>
@@ -5408,7 +5320,7 @@ Value 0 is opaque and 90 is most transparent.</string>
                   <string>&amp;Distance measurements:</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="wordWrap">
                   <bool>true</bool>
@@ -5436,7 +5348,7 @@ Value 0 is opaque and 90 is most transparent.</string>
                   <string>&amp;Highlights for selection in search tables, flight plan table or elevation profile hover:</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="wordWrap">
                   <bool>true</bool>
@@ -5580,14 +5492,6 @@ if you hover over the elevation profile.</string>
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_23">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>183</width>
-             <height>132</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_61">
             <item>
              <widget class="QGroupBox" name="groupBox_27">
@@ -5653,14 +5557,6 @@ if you hover over the elevation profile.</string>
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_24">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>395</width>
-             <height>273</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_62">
             <item>
              <widget class="QGroupBox" name="groupBox_18">
@@ -5772,14 +5668,6 @@ if you hover over the elevation profile.</string>
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_25">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>319</width>
-             <height>850</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_63">
             <item>
              <widget class="QGroupBox" name="groupBox_33">
@@ -5907,14 +5795,6 @@ if you hover over the elevation profile.</string>
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_8">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>328</width>
-             <height>494</height>
-            </rect>
-           </property>
            <layout class="QGridLayout" name="gridLayout_39">
             <item row="0" column="0">
              <widget class="QGroupBox" name="groupBox_16">
@@ -6377,14 +6257,6 @@ airspace filename has to match the callsign of the online center.</string>
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_27">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>462</width>
-             <height>266</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_67">
             <item>
              <widget class="QGroupBox" name="groupBox_43">
@@ -6541,14 +6413,6 @@ The buffer radius defines the surrounding from where the maximum elevation is ca
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_22">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>399</width>
-             <height>312</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_60">
             <item>
              <widget class="QGroupBox" name="groupBox_3">
@@ -6684,14 +6548,6 @@ Download the file &lt;b&gt;&lt;i&gt;All Tiles in One .zip (all10g.zip)&lt;/i&gt;
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_11">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>581</width>
-             <height>611</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_25">
             <item>
              <widget class="QGroupBox" name="groupBoxOptionsSimUpdates">
@@ -7144,14 +7000,6 @@ put the active leg back on top after the given timeout while flying.</string>
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_12">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>317</width>
-             <height>201</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_26">
             <item>
              <widget class="QGroupBox" name="groupBox_4">
@@ -7304,14 +7152,6 @@ Note that this value does not affect flight plan calculation or saving of flight
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_13">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>448</width>
-             <height>671</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_27">
             <item>
              <widget class="QGroupBox" name="groupBoxOptionsWeatherInfo">
@@ -7611,14 +7451,6 @@ Note that this value does not affect flight plan calculation or saving of flight
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_14">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>251</width>
-             <height>766</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_28">
             <item>
              <widget class="QGroupBox" name="groupBox_10">
@@ -7677,7 +7509,7 @@ The default X-Plane wind file in the X-Plane base path will be used if this fiel
                   <string>Valid</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="wordWrap">
                   <bool>true</bool>
@@ -7746,7 +7578,7 @@ The default X-Plane weather file in the X-Plane base path will be used if this f
                   <string>Valid</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="wordWrap">
                   <bool>true</bool>
@@ -7829,7 +7661,7 @@ The default X-Plane 12 weather directory in the X-Plane base path will be used i
                   <string>Valid</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="wordWrap">
                   <bool>true</bool>
@@ -7894,7 +7726,7 @@ The default X-Plane 12 weather directory in the X-Plane base path will be used i
                   <string>Valid</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="wordWrap">
                   <bool>true</bool>
@@ -7977,14 +7809,6 @@ If this field is empty, the default Active Sky weather file path will be used wh
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_15">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>388</width>
-             <height>368</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_29">
             <item>
              <widget class="QGroupBox" name="groupBoxOptionsOnlineServices">
@@ -8285,14 +8109,6 @@ If this field is empty, the default Active Sky weather file path will be used wh
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_16">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>542</width>
-             <height>427</height>
-            </rect>
-           </property>
            <layout class="QGridLayout" name="gridLayout_37">
             <item row="4" column="0">
              <spacer name="verticalSpacer_15">
@@ -8536,7 +8352,7 @@ Uncheck if you use such an add-on or see issues like a corruped map display.</st
                   <string>&amp;Scale factor for all map display features, labels and symbols:</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+                  <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
                  </property>
                  <property name="buddy">
                   <cstring>spinBoxOptionsDisplayScaleAll</cstring>
@@ -8585,14 +8401,6 @@ Uncheck if you use such an add-on or see issues like a corruped map display.</st
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_18">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>585</width>
-             <height>531</height>
-            </rect>
-           </property>
            <layout class="QGridLayout" name="gridLayout_38">
             <property name="verticalSpacing">
              <number>12</number>
@@ -8954,14 +8762,6 @@ You have to reload the scenery library so that the changes take effect.</string>
            <bool>true</bool>
           </property>
           <widget class="QWidget" name="scrollAreaWidgetContents_29">
-           <property name="geometry">
-            <rect>
-             <x>0</x>
-             <y>0</y>
-             <width>571</width>
-             <height>876</height>
-            </rect>
-           </property>
            <layout class="QVBoxLayout" name="verticalLayout_75">
             <item>
              <widget class="QLabel" name="labelOptionsConnectionHiint">

@@ -118,9 +118,9 @@ QColor profileLabelColor(Qt::black);
 QColor profileVasiAboveColor(QColor(QStringLiteral("#70ffffff")));
 QColor profileVasiBelowColor(QColor(QStringLiteral("#70ff0000")));
 
-QColor profileTricolorVasiAboveColor(QColor(QStringLiteral("#b0e0a000")));
-QColor profileTricolorVasiCenterColor(QColor(QStringLiteral("#b000ff00")));
-QColor profileTricolorVasiBelowColor(QColor(QStringLiteral("#70ff0000")));
+QColor profileTricolorVasiAboveColor(QColor(QStringLiteral("#90e0a000")));
+QColor profileTricolorVasiCenterColor(QColor(QStringLiteral("#9000ff00")));
+QColor profileTricolorVasiBelowColor(QColor(QStringLiteral("#90ff0000")));
 
 QColor profileAltRestrictionFill(QColor(255, 255, 90));
 QColor profileAltRestrictionOutline(Qt::black);

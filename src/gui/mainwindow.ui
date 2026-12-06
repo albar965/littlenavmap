@@ -29,14 +29,6 @@
    <layout class="QVBoxLayout" name="verticalLayout_10"/>
   </widget>
   <widget class="QMenuBar" name="menuBar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>1261</width>
-     <height>22</height>
-    </rect>
-   </property>
    <widget class="QMenu" name="menuFile">
     <property name="title">
      <string>&amp;File</string>
@@ -456,7 +448,7 @@
     </widget>
     <widget class="QMenu" name="menuViewMarkers">
      <property name="title">
-      <string>Map &amp;Markers</string>
+      <string>&amp;Markers</string>
      </property>
      <addaction name="actionShowHomeViewMarker"/>
      <addaction name="actionShowDistanceSearchCenterMarker"/>
@@ -1345,7 +1337,7 @@ Not available for all simulators.</string>
                 <string>&amp;Rwy:</string>
                </property>
                <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+                <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
                </property>
                <property name="buddy">
                 <cstring>spinBoxAirportRunwaysMinSearch</cstring>
@@ -2784,9 +2776,6 @@ Hides all items not beginning with the specified search term.</string>
               <bool>true</bool>
              </property>
              <property name="checked">
-              <bool>false</bool>
-             </property>
-             <property name="flat">
               <bool>false</bool>
              </property>
             </widget>
@@ -5331,7 +5320,7 @@ Wind speed will be interpolated between this altitude and ground level.</string>
         <string/>
        </property>
        <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+        <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
        </property>
        <property name="wordWrap">
         <bool>true</bool>
@@ -5347,7 +5336,7 @@ Wind speed will be interpolated between this altitude and ground level.</string>
         <string/>
        </property>
        <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+        <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
        </property>
        <property name="wordWrap">
         <bool>true</bool>
@@ -6047,7 +6036,7 @@ relation to shown airport</string>
             <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOn</enum>
            </property>
            <property name="alignment">
-            <set>Qt::AlignmentFlag::AlignBottom|Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft</set>
+            <set>Qt::AlignmentFlag::AlignBottom|Qt::AlignmentFlag::AlignLeft</set>
            </property>
            <widget class="QWidget" name="scrollAreaWidgetContentsProfile">
             <property name="geometry">
@@ -9621,10 +9610,10 @@ relation to shown airport</string>
     <string>Add &amp;Traffic Pattern at %1 ...</string>
    </property>
    <property name="toolTip">
-    <string>Show Airport traffic pattern for a runway at this airport</string>
+    <string>Add traffic pattern for a runway at this airport</string>
    </property>
    <property name="statusTip">
-    <string>Show Airport traffic pattern for a runway at this airport</string>
+    <string>Add traffic pattern for a runway at this airport</string>
    </property>
   </action>
   <action name="actionMapHideTrafficPattern">
@@ -9636,10 +9625,10 @@ relation to shown airport</string>
     <string>Delete &amp;Traffic Pattern</string>
    </property>
    <property name="toolTip">
-    <string>Delete this airport traffic pattern</string>
+    <string>Delete this traffic pattern</string>
    </property>
    <property name="statusTip">
-    <string>Delete this airport traffic pattern</string>
+    <string>Delete this traffic pattern</string>
    </property>
   </action>
   <action name="actionRouteInsert">
@@ -11181,7 +11170,7 @@ relation to shown airport</string>
      <normaloff>:/littlenavmap/resources/icons/fullscreen.svg</normaloff>:/littlenavmap/resources/icons/fullscreen.svg</iconset>
    </property>
    <property name="text">
-    <string>Exit &amp;fullscreen mode</string>
+    <string>Toggle &amp;Fullscreen Mode</string>
    </property>
    <property name="toolTip">
     <string>Maximize the map and hide all other dock windows and the toolbar</string>
@@ -12623,38 +12612,38 @@ from either the departure parking or the user aircraft while taxiing.</string>
   </action>
   <action name="actionMapSaveMarkers">
    <property name="text">
-    <string>&amp;Save Map Markers ...</string>
+    <string>&amp;Save Markers ...</string>
    </property>
    <property name="toolTip">
-    <string>Save Map Markers to file</string>
+    <string>Save Markers to file</string>
    </property>
    <property name="statusTip">
-    <string>Save Map Markers to file</string>
+    <string>Save Markers to file</string>
    </property>
   </action>
   <action name="actionMapLoadMarkers">
    <property name="text">
-    <string>&amp;Load Map Markers ...</string>
+    <string>&amp;Load Markers ...</string>
    </property>
    <property name="toolTip">
-    <string>Load Map Markers from file</string>
+    <string>Load Markers from file</string>
    </property>
    <property name="statusTip">
-    <string>Load Map Markers from file</string>
+    <string>Load Markers from file</string>
    </property>
   </action>
   <action name="actionMapAppendMarkers">
    <property name="text">
-    <string>Load and &amp;Append Map Markers ...</string>
+    <string>Load and &amp;Append Markers ...</string>
    </property>
    <property name="iconText">
-    <string>Load and Append Map Markers from file</string>
+    <string>Load and Append Markers from file</string>
    </property>
    <property name="toolTip">
-    <string>Load and Append Map Markers from file</string>
+    <string>Load and Append Markers from file</string>
    </property>
    <property name="statusTip">
-    <string>Load and Append Map Markers from file</string>
+    <string>Load and Append Markers from file</string>
    </property>
   </action>
   <action name="actionMapHideAllMarkers">
@@ -12663,13 +12652,13 @@ from either the departure parking or the user aircraft while taxiing.</string>
      <normaloff>:/littlenavmap/resources/icons/routedeleteleg.svg</normaloff>:/littlenavmap/resources/icons/routedeleteleg.svg</iconset>
    </property>
    <property name="text">
-    <string>Delete &amp;all Map Markers</string>
+    <string>Delete &amp;all Markers</string>
    </property>
    <property name="toolTip">
-    <string>Delete all Map Markers from the map</string>
+    <string>Delete all Markers from the map</string>
    </property>
    <property name="statusTip">
-    <string>Delete all Map Markers from the map</string>
+    <string>Delete all Markers from the map</string>
    </property>
   </action>
   <action name="actionRouteSaveAsCsv">

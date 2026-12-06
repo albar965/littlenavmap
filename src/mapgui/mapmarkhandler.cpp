@@ -145,14 +145,14 @@ void MapMarkHandler::addToolbarButton()
   ui->toolBarMapOptions->addWidget(toolButtonMapMarks);
 
   // Create and add actions to toolbar and menu =================================
-  actionAll = new QAction(tr("&All Map Markers"), buttonMenu);
+  actionAll = new QAction(tr("&All Markers"), buttonMenu);
   actionAll->setToolTip(tr("Toggle all / current selection of map markers"));
   actionAll->setStatusTip(actionAll->toolTip());
   buttonMenu->addAction(actionAll);
   buttonHandler->setAllAction(actionAll);
   ui->menuViewMarkers->addAction(actionAll);
 
-  actionNone = new QAction(tr("&No Map Markers"), buttonMenu);
+  actionNone = new QAction(tr("&No Markers"), buttonMenu);
   actionNone->setToolTip(tr("Toggle none / current selection of map markers"));
   actionNone->setStatusTip(actionNone->toolTip());
   buttonMenu->addAction(actionNone);
