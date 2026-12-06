@@ -239,6 +239,12 @@ Type: files; Name: "{app}\SimConnect.dll"
 ; Customize ===================================================
 Type: files; Name: "{app}\customize\aircraft-icons.zip"
 Type: files; Name: "{app}\customize\userpoint-icons.zip"
+Type: files; Name: "{app}\customize\little_navmap_alternative_darkstyle.ini"
+Type: files; Name: "{app}\customize\little_navmap_darkstyle.ini"
+Type: files; Name: "{app}\customize\little_navmap_fusionstyle.ini"
+Type: files; Name: "{app}\customize\little_navmap_mapstyle.ini"
+Type: files; Name: "{app}\customize\maplayers.xml"
+Type: files; Name: "{app}\customize\README.txt"
 ; Delete other Marble files ===================================================
 Type: files; Name: "{app}\customize\little_navmap_alternative_nightstyle.ini"
 Type: files; Name: "{app}\data\bitmaps\cursor_bc.png"
