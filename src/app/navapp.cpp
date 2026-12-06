@@ -1384,11 +1384,12 @@ void NavApp::recordStartAndDetectCrashNav(QWidget *parent, const QString& lockFi
   qDebug() << Q_FUNC_INFO << "Lock file" << lockFileParam;
 
   // Check if lock file exists - no for last clean exit and yes for crash
-#ifndef DEBUG_INFORMATION_ALWAYS_DETECT_CRASH
-  if(QFile::exists(lockFileParam))
-#endif
+  bool ctrlPressed = QApplication::queryKeyboardModifiers().testFlag(Qt::ControlModifier);
+  bool unsafeShutdown = QFile::exists(lockFileParam);
+
+  if(unsafeShutdown || ctrlPressed)
   {
-    qWarning() << Q_FUNC_INFO << "Found previous crash";
+    qWarning() << Q_FUNC_INFO << "unsafeShutdown" << unsafeShutdown << "ctrlPressed" << ctrlPressed;
 
     // Do not open splash to avoid dialog re-appearing
     setShowSplash(false);
@@ -1397,21 +1398,29 @@ void NavApp::recordStartAndDetectCrashNav(QWidget *parent, const QString& lockFi
     qWarning() << Q_FUNC_INFO << "Creating crash report" << crashReportFile << filenames;
     buildCrashReport(crashReportFile, filenames);
 
-    QString message = tr("<p><b>%1 did not exit cleanly the last time.</b><br/>"
-                         "This was most likely caused by a crash.</p>"
-                         "<p>A crash report has been generated and saved with all related files in a Zip archive.</p>"
-                           "<p>%2&nbsp;(click to show file in your file manager)</p>"
-                             "<p>You might want to send this file to the author of %1 to investigate the crash.</p>"
-                               "<p><b>Please make sure to use the latest version of %1 before reporting a crash and "
-                                 "describe all steps to reproduce the problem.</b></p>"
-                                 "<p>%3</p>"
-                                   "<p><b>Select options to skip for a safe start or select \"Cancel\" to continue normally.</b></p>").
-                      arg(applicationName(), atools::util::HtmlBuilder::aFilePath(crashReportFile, atools::util::html::NOBR_WHITESPACE),
-                          getContactHtml());
+    QString message;
+    if(ctrlPressed && !unsafeShutdown)
+      message = tr("<p><b>You pressed the Ctrl key during startup of %1 to enter the safe mode.</b></p>"
+                     "<p><b>Select options to skip for a safe start or select \"Continue normal Start\" to continue normally.</b></p>").
+                arg(applicationName());
+    else
+      message = tr("<p><b>%1 did not exit cleanly the last time.</b><br/>"
+                   "This was most likely caused by a crash.</p>"
+                   "<p>A crash report has been generated and saved with all related files in a Zip archive.</p>"
+                     "<p>%2&nbsp;(click to show file in your file manager)</p>"
+                       "<p>You might want to send this file to the author of %1 to investigate the crash.</p>"
+                         "<p><b>Please make sure to use the latest version of %1 before reporting a crash and "
+                           "describe all steps to reproduce the problem.</b></p>"
+                           "<p>%3</p>"
+                             "<p><b>Select options to skip for a safe start or select \"Continue normal Start\" "
+                               "to continue normally.</b></p>").
+                arg(applicationName(), atools::util::HtmlBuilder::aFilePath(crashReportFile, atools::util::html::NOBR_WHITESPACE),
+                    getContactHtml());
 
     atools::gui::ChoiceDialog choiceDialog(parent, tr("%1 - Crash Detected").arg(applicationName()), message, QStringLiteral(),
                                            helpOnlineUrl + helpDocument);
     choiceDialog.setHelpLanguageOnline(helpLanguageOnline);
+    choiceDialog.setDefaultButtonCancel();
 
     choiceDialog.addCheckBox(safemode::SAFE_MODE_ALL,
                              tr("&Reset all Settings\n"
