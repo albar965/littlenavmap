@@ -1444,7 +1444,9 @@ OptionsDialog::~OptionsDialog()
 
   // This causes a memory leak to avoid long shutdown times due to buggy Qt
   // It is acceptable at shutdown since the OS clears the memory
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
   ui->splitterOptions->setParent(nullptr);
+#endif
 
   ATOOLS_DELETE_LOG(ui);
   qDebug() << Q_FUNC_INFO << "Exit";

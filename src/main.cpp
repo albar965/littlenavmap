@@ -430,6 +430,9 @@ int main(int argc, char *argv[])
 
         // Not freeing the main window causes a memory leak to avoid long shutdown times due to buggy Qt
         // It is acceptable at shutdown since the OS clears the memory
+#if QT_VERSION <= QT_VERSION_CHECK(6, 6, 0)
+        ATOOLS_DELETE_LOG(mainWindow);
+#endif
       }
       else
       {
