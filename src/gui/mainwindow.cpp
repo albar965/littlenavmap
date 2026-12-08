@@ -3751,7 +3751,7 @@ void MainWindow::mainWindowShownDelayed()
     settings.setValue(lnm::MAINWINDOW_FIRSTAPPLICATIONSTART, false);
 
     QString text = tr("<html>"
-                        "<head><style>body { font-size: large; white-space: pre; }</style></head>"
+                        "<head><style>body { font-size: large; }</style></head>"
                           "<body>"
                             "<h2>Welcome to Little Navmap</h2>"
                               "<p>This seems to be the first time you are installing the program.</p>"
