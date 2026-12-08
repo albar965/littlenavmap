@@ -588,7 +588,7 @@ MainWindow::MainWindow()
     connect(debugActionPerfEdit, &QAction::triggered, this, &MainWindow::debugActionTriggeredPerfEdit);
     connect(debugActionDumpLayers, &QAction::triggered, this, &MainWindow::debugActionTriggeredDumpLayers);
     connect(debugActionResetUpdate, &QAction::triggered, this, &MainWindow::debugActionTriggeredResetUpdate);
-    connect(debugActionRestartApplication, &QAction::triggered, [this]()->void {restartApplication(false);});
+    connect(debugActionRestartApplication, &QAction::triggered, this, [this]()->void {restartApplication(false);});
     connect(debugActionThrowException, &QAction::triggered, this, &MainWindow::debugActionTriggeredThrowException);
     connect(debugActionSegfault, &QAction::triggered, this, &MainWindow::debugActionTriggeredSegfault);
     connect(debugActionAssert, &QAction::triggered, this, &MainWindow::debugActionTriggeredAssert);
@@ -3818,18 +3818,17 @@ void MainWindow::mainWindowShownDelayed()
       qint64 timestampDays = settings.valueLongLong(lnm::OPTIONS_DONATION_TIMESTAMP, 0LL) * 3600LL * 24LL;
       if(QDateTime::currentSecsSinceEpoch() > timestampDays + DONATION_TIMEOUT_DAYS)
       {
-        QString text = tr("<p style=\"font-size: xx-large; font-weight: 900; white-space: nowrap;\">"
+        QString text = tr("<p style=\"font-size: large; font-weight: 900;\">"
                             "Donate to keep Little Navmap running!</p>"
-                            "<p style=\"font-size: large; font-weight: 700;\">"
+                            "<p style=\"font-size: medium; font-weight: 700;\">"
                               "If Little Navmap has guided you through more flights than you can count, "
                               "maybe it is time to return a small favor. "
-                              "Donate a bit and help Little Navmap stay airborne!"
-                            "</p>"
-                            "<p style=\"font-size: large; font-weight: 700; white-space: nowrap;\">"
-                              "Already donated?<br/>"
-                              "Just ignore this, feel proud and press \"Do not show this again for a while\".</p>"
-                              "<p style=\"font-size: large; font-weight: 700; white-space: nowrap;\">"
-                                "<a href=\"%1\">Click here to go to the donations page</a></p>").arg(lnm::helpDonateUrl);
+                              "Donate a bit and help Little Navmap stay airborne!</p>"
+                              "<p style=\"font-size: medium; font-weight: 700;\">"
+                                "Already donated?<br/>"
+                                "Just ignore this, feel proud and press \"Do not show this again for a while\".</p>"
+                                "<p style=\"font-size: medium; font-weight: 700;\">"
+                                  "<a href=\"%1\">Click here to go to the donations page</a></p>").arg(lnm::helpDonateUrl);
         Application::closeSplashScreen();
 
         QMessageBox box(QMessageBox::Information, QCoreApplication::applicationName(), text, QMessageBox::Ok, this);
@@ -5169,7 +5168,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
     statusBar->setStatusMessage(tr("Closing ..."));
 
     // Send a close again once the remaining time is over
-    QTimer::singleShot(remaining, [this]() -> void {
+    QTimer::singleShot(remaining, this, [this]() -> void {
       delayedShutdownInProgress = false;
       close();
     });
