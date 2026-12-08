@@ -716,6 +716,10 @@ void MainWindow::deInit()
 #endif
 
     qDebug() << Q_FUNC_INFO << "About to exit";
+
+    // Remove lock file
+    atools::gui::Application::recordExit();
+
     atools::logging::LoggingGuiAbortHandler::resetGuiAbortFunction();
   }
   else

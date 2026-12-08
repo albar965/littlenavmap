@@ -465,9 +465,6 @@ int main(int argc, char *argv[])
   atools::util::crashhandler::clearStackTrace(Settings::getConfigFilename(lnm::STACKTRACE_SUFFIX, lnm::CRASHREPORTS_DIR));
   NavApp::deInitDataExchange();
 
-  // Remove lock file
-  atools::gui::Application::recordExit();
-
   // All databases and settings file should be closed by now
   if(Application::isRestartApplication())
     NavApp::restartApplication(true /* noDataExchange */, Application::isResetWindowLayout());
