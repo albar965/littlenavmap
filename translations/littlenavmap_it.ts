@@ -31801,11 +31801,6 @@ apertura dei file, modifica del piano di volo e altre operazioni.</translation>
         <translation type="unfinished">Carattere dell&apos;Interfaccia Utente</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="667"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Note that not all fonts are suitable for the user interface.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The map font can be changed on the page &lt;a href=&quot;lnm://mapdisplay&quot;&gt;Map Display&lt;/a&gt; and the elevation profile font on the page &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Elevation Profile&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/options/optionsdialog.ui" line="719"/>
         <source>Reset font for user interface back to system default.
 Changes are applied immediately. </source>
@@ -31849,9 +31844,8 @@ Questo ridimensionerà la grafica e le icone della mappa Little Navmap per una m
         <translation type="unfinished">&amp;Utilizzare il motore di caratteri FreeType su Windows</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="703"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;A restart is required after changing the font engine.&lt;/span&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Enabling this option results in better and faster text display on the map, especially for rotated labels. &lt;br/&gt;As a result, the text will appear slightly blurred throughout the whole application. Deselect this to avoid the slightly blurred text in menus and application windows.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Dopo aver cambiato il motore del font è necessario un riavvio.&lt;/span&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Abilitando questa opzione si ottiene una migliore e più rapida visualizzazione del testo sulla mappa, soprattutto per le etichette ruotate. &lt;br/&gt;Di conseguenza, il testo apparirà leggermente sfocato in tutta l&apos;applicazione. Deselezionare questa opzione per evitare il testo leggermente sfocato nei menu e nelle finestre dell&apos;applicazione.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="obsolete">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Dopo aver cambiato il motore del font è necessario un riavvio.&lt;/span&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Abilitando questa opzione si ottiene una migliore e più rapida visualizzazione del testo sulla mappa, soprattutto per le etichette ruotate. &lt;br/&gt;Di conseguenza, il testo apparirà leggermente sfocato in tutta l&apos;applicazione. Deselezionare questa opzione per evitare il testo leggermente sfocato nei menu e nelle finestre dell&apos;applicazione.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="740"/>
@@ -33416,9 +33410,8 @@ Il valore 0 è opaco e 90 è il più trasparente.</translation>
         <translation type="unfinished">&amp;Rosa dei venti:</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5247"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Right click on a MSA symbol and select &amp;quot;Add MSA diagram at ...&amp;quot; to get a true-to-scale MSA sector.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Fare clic con il tasto destro del mouse su un simbolo MSA e selezionare &amp;quot;Aggiungi diagramma MSA a ...&amp;quot; per ottenere un settore MSA in scala reale.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="obsolete">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Fare clic con il tasto destro del mouse su un simbolo MSA e selezionare &amp;quot;Aggiungi diagramma MSA a ...&amp;quot; per ottenere un settore MSA in scala reale.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5348"/>
@@ -34484,6 +34477,16 @@ L&apos;inserimento di un valore errato causerà errori durante il download dei b
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/options/optionsdialog.ui" line="667"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Note that not all fonts are suitable for the user interface. Some might break the user interface layout and others can reduce performance.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The map font can be changed on the page &lt;a href=&quot;lnm://mapdisplay&quot;&gt;Map Display&lt;/a&gt; and the elevation profile font on the page &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Elevation Profile&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/options/optionsdialog.ui" line="703"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;A restart is required after changing the font engine.&lt;/span&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Enabling this option results in better and faster text display on the map, especially for rotated labels. &lt;br/&gt;As a result, the text will appear slightly blurred throughout the whole application. Deselect this to avoid the slightly blurred text in menus and application windows. Also try to toggle this options if you see performance issues in the user interface.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/options/optionsdialog.ui" line="1019"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;You can temporarily change the text size for information and progress pages using %1+Mouse Wheel.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
@@ -34587,6 +34590,11 @@ CRUISEALT: Cruise altitude</source>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5228"/>
         <source>&amp;Range rings, traffic patterns, holding markers, airway highlights and logbook entries:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/options/optionsdialog.ui" line="5247"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Right-click on a MSA symbol and select &amp;quot;Add MSA diagram at ...&amp;quot; to get a true-to-scale MSA sector.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -51145,11 +51153,6 @@ Totale Viaggi: %1.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="183"/>
-        <source>Right click to change time.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/gui/statusbar.cpp" line="185"/>
         <source>Statusbar shows day of month and %1.</source>
         <translation type="unfinished"></translation>
@@ -51177,6 +51180,11 @@ Totale Viaggi: %1.</translation>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="218"/>
         <source>UTC simulator: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/gui/statusbar.cpp" line="183"/>
+        <source>Right-click to change time.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

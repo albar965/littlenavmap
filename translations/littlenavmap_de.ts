@@ -32714,9 +32714,8 @@ Dadurch werden die Grafiken und Symbole skaliert, um die Sichtbarkeit zu verbess
         <translation>&amp;FreeType-Schriftartendarstellung benutzen</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="703"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;A restart is required after changing the font engine.&lt;/span&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Enabling this option results in better and faster text display on the map, especially for rotated labels. &lt;br/&gt;As a result, the text will appear slightly blurred throughout the whole application. Deselect this to avoid the slightly blurred text in menus and application windows.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Nach dem Ändern der Schriftartendarstellung ist eine Neustart notwendig.&lt;/span&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Die Aktivierung dieser Einstellung führt zu einer besseren und schnelleren Textdarstellung auf der Karte, insbesondere für gedrehte Beschriftungen &lt;br/&gt;Dadurch wird der Text in der gesamten Anwendung leicht unscharf erscheinen. Deaktivieren Sie diese Einstellung, um den leicht unscharfen Text in Menüs und Anwendungsfenstern zu vermeiden.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Nach dem Ändern der Schriftartendarstellung ist eine Neustart notwendig.&lt;/span&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Die Aktivierung dieser Einstellung führt zu einer besseren und schnelleren Textdarstellung auf der Karte, insbesondere für gedrehte Beschriftungen &lt;br/&gt;Dadurch wird der Text in der gesamten Anwendung leicht unscharf erscheinen. Deaktivieren Sie diese Einstellung, um den leicht unscharfen Text in Menüs und Anwendungsfenstern zu vermeiden.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="740"/>
@@ -33314,9 +33313,8 @@ und Logbuch</translation>
         <translation>&amp;Fenster für Aktionen öffnen und in den Vordergrund bringen. Zum Beispiel Flugplan nach dem Öffnen einer Datei anzeigen.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="667"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Note that not all fonts are suitable for the user interface.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The map font can be changed on the page &lt;a href=&quot;lnm://mapdisplay&quot;&gt;Map Display&lt;/a&gt; and the elevation profile font on the page &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Elevation Profile&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Beachten Sie, dass nicht alle Schriftarten für die Benutzeroberfläche geeignet sind.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Die Kartenschriftart kann auf der Seite &lt;a href=&quot;lnm://mapdisplayq&quot;&gt;Kartenanzeige&lt;/a&gt; geändert werden und die Schriftart des Höhenprofils auf der Seite &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Höhenprofil&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Beachten Sie, dass nicht alle Schriftarten für die Benutzeroberfläche geeignet sind.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Die Kartenschriftart kann auf der Seite &lt;a href=&quot;lnm://mapdisplayq&quot;&gt;Kartenanzeige&lt;/a&gt; geändert werden und die Schriftart des Höhenprofils auf der Seite &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Höhenprofil&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2214"/>
@@ -33465,6 +33463,16 @@ Kleinere Werte erlauben eine genauere Auswahl.</translation>
         <location filename="../src/options/optionsdialog.ui" line="1872"/>
         <source>Navigation</source>
         <translation>Navigation</translation>
+    </message>
+    <message>
+        <location filename="../src/options/optionsdialog.ui" line="667"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Note that not all fonts are suitable for the user interface. Some might break the user interface layout and others can reduce performance.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The map font can be changed on the page &lt;a href=&quot;lnm://mapdisplay&quot;&gt;Map Display&lt;/a&gt; and the elevation profile font on the page &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Elevation Profile&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Nicht alle Schriftarten sind für die Benutzeroberfläche geeignet. Einige können die Anordnung der Benutzeroberfläche beeinträchtigen, andere können die Leistung mindern.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot; &gt;Die Schriftart der Karte kann auf der Seite &lt;a href=&quot;lnm://mapdisplay&quot;&gt;Kartenanzeige&lt;/a&gt; und die Schriftart des Höhenprofils auf der Seite &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Höhenprofil&lt;/span&gt;&lt;/a&gt; geändert werden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/options/optionsdialog.ui" line="703"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;A restart is required after changing the font engine.&lt;/span&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Enabling this option results in better and faster text display on the map, especially for rotated labels. &lt;br/&gt;As a result, the text will appear slightly blurred throughout the whole application. Deselect this to avoid the slightly blurred text in menus and application windows. Also try to toggle this options if you see performance issues in the user interface.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Nach dem Wechsel der Schriftartendarstellung ist ein Neustart erforderlich.&lt;/span&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Die Aktivierung dieser Einstellung führt zu einer besseren und schnelleren Textdarstellung auf der Karte, insbesondere bei gedrehten Beschriftungen. &lt;br/&gt;Der Text in der gesamten Anwendung kann aber leicht unscharf erscheinen. Deaktivieren Sie diese Option, um den leicht unscharfen Text in Menüs und Anwendungsfenstern zu vermeiden. Versuchen Sie auch, diese Option ein- und auszuschalten, wenn Sie Leistungsprobleme in der Benutzeroberfläche feststellen.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1897"/>
@@ -34300,9 +34308,8 @@ Der Wert 0 ist undurchsichtig und 90 ist am transparentesten.</translation>
         <translation>&amp;Kompassrose:</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5247"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Right click on a MSA symbol and select &amp;quot;Add MSA diagram at ...&amp;quot; to get a true-to-scale MSA sector.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Klicken Sie mit der rechten Maustaste auf ein MSA-Symbol und wählen Sie &amp;quot;MSA Sektordiagramm hinzufügen&amp;quot;, um einen maßstabsgetreuen MSA-Sektor zu erhalten.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Klicken Sie mit der rechten Maustaste auf ein MSA-Symbol und wählen Sie &amp;quot;MSA Sektordiagramm hinzufügen&amp;quot;, um einen maßstabsgetreuen MSA-Sektor zu erhalten.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5348"/>
@@ -34778,6 +34785,11 @@ nach der angegeben Zeit während des Fliegens.</translation>
         <location filename="../src/options/optionsdialog.ui" line="5228"/>
         <source>&amp;Range rings, traffic patterns, holding markers, airway highlights and logbook entries:</source>
         <translation>&amp;Distanzkreise, Platzrunden, Warteschleifen, Luftstraßenhervorhebungen und Logbucheinträge:</translation>
+    </message>
+    <message>
+        <location filename="../src/options/optionsdialog.ui" line="5247"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Right-click on a MSA symbol and select &amp;quot;Add MSA diagram at ...&amp;quot; to get a true-to-scale MSA sector.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Klicken Sie mit der rechten Maustaste auf ein MSA-Symbol und wählen Sie &amp;quot;MSA Sektordiagramm hinzufügen&amp;quot;, um einen maßstabsgetreuen MSA-Sektor zu erhalten.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6897"/>
@@ -51784,8 +51796,12 @@ Travel Totals: %1.</source>
         <translation>lokale Simulatorzeit</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="183"/>
         <source>Right click to change time.</source>
+        <translation type="vanished">Rechtsklick um die Zeitanzeige zu ändern.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/statusbar.cpp" line="183"/>
+        <source>Right-click to change time.</source>
         <translation>Rechtsklick um die Zeitanzeige zu ändern.</translation>
     </message>
     <message>

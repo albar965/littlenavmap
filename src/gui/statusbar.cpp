@@ -180,7 +180,7 @@ void StatusBar::updateClock() const
       atools::util::HtmlBuilder html(false /* backgroundColorUsed */, NavApp::isGuiStyleDark());
 
       if(OptionData::instance().getFlags().testFlag(opts::ENABLE_TOOLTIPS_LINK))
-        html.small(tr("Right click to change time.")).hr();
+        html.small(tr("Right-click to change time.")).hr();
 
       html.nobr(tr("Statusbar shows day of month and %1.").arg(statusBarTimeTypeStr), ahtml::BOLD);
 
