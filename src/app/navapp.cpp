@@ -778,7 +778,9 @@ void NavApp::getReportFiles(QStringList& crashReportFiles, QString& reportFilena
   Settings& settings = Settings::instance();
   crashReportFiles.append(settings.valueStr(lnm::ROUTE_FILENAME));
   crashReportFiles.append(settings.valueStr(lnm::AIRCRAFT_PERF_FILENAME));
-  crashReportFiles.append(Settings::getConfigFilename(".lnmpln"));
+  crashReportFiles.append(Settings::getConfigFilename(lnm::PERF_COLLECTED_SUFFIX));
+  crashReportFiles.append(Settings::getConfigFilename(lnm::ROUTE_DEFAULT_SUFFIX));
+  crashReportFiles.append(Settings::getConfigFilename(lnm::MAP_MARKERS_FILE_SUFFIX));
   crashReportFiles.append(Settings::getConfigFilename(lnm::AIRCRAFT_TRACK_SUFFIX));
   crashReportFiles.append(Settings::getConfigFilename(lnm::STACKTRACE_SUFFIX, lnm::CRASHREPORTS_DIR));
   crashReportFiles.append(Settings::getFilename());
