@@ -3450,7 +3450,7 @@ Nutzen Sie den Namen Ihres X-Plane-Computers, wenn Sie das Little Xpconnect X-Pl
         <location filename="../src/connect/connectdialog.ui" line="127"/>
         <location filename="../src/connect/connectdialog.ui" line="262"/>
         <source>Deselect to disable fetching and transmission of AI or multiplayer ships</source>
-        <translation>Abwählen, um das Übertragen von KI- oder Mehrspielerschiffen zu deaktivieren</translation>
+        <translation>Abwählen, um das Übertragen von KI-Schiffen zu deaktivieren</translation>
     </message>
     <message>
         <location filename="../src/connect/connectdialog.ui" line="130"/>
@@ -3854,7 +3854,7 @@ Die obigen Formate müssen genau, wie in den Beispielen gezeigt angegeben werden
         <location filename="../src/route/customproceduredialog.ui" line="273"/>
         <source>&amp;Do not show this dialog again and select the airport automatically.
 You can still select a runway from the context menu after adding the departure or destination.</source>
-        <translation>&amp;Diesen Dialog nicht erneut angezeigen und den Flugplatz automatisch auswählen.
+        <translation>&amp;Diesen Dialog nicht erneut anzeigen und den Flugplatz automatisch auswählen.
 Nach dem Hinzufügen des Start oder Ziels kann weiterhin ein Runway aus dem Kontextmenü ausgewählt werden.</translation>
     </message>
     <message>
@@ -4918,7 +4918,7 @@ Beachten Sie, dass der Ladevorgang eine Weile dauern kann. Rechnen Sie mit etwa 
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1360"/>
         <source>&lt;p&gt;Scenery library mode is correct. Mode is set automatically by Little Navmap.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Der Modus der Szenenbibliothek ist korrekt. Der Modus wird automatisch von Little Navmap eingestellt.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Der Modus der Szeneriebibliothek ist korrekt. Der Modus wird automatisch von Little Navmap eingestellt.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1361"/>
@@ -4932,7 +4932,7 @@ Beachten Sie, dass der Ladevorgang eine Weile dauern kann. Rechnen Sie mit etwa 
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1378"/>
         <source>&lt;p&gt;Simulator database is empty.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can load the simulator scenery library database in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Load Scenery Library&quot;.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Alternatively, you can switch to Navigraph only data in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for all Features&quot;.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Die Simulatordatenbank ist leer.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Sie können die Datenbank der Simulator-Szeneriebibliothek über das Menü&lt;br/&gt;&quot;Szeneriebibliothek&quot; -&gt; &quot;Szeneriebilothek laden&quot; einspielen.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Alternativ können Sie über das Menü&lt;br/&gt;&quot;Szeneriebibliothek&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Navigraph für alle Funktionen benutzen&quot; auf Navigraph-Daten umschalten.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Die Simulatordatenbank ist leer.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Sie können die Datenbank der Simulator-Szeneriebibliothek über das Menü&lt;br/&gt;&quot;Szeneriebibliothek&quot; -&gt; &quot;Szeneriebibliothek laden&quot; einspielen.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Alternativ können Sie über das Menü&lt;br/&gt;&quot;Szeneriebibliothek&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Navigraph für alle Funktionen benutzen&quot; auf Navigraph-Daten umschalten.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1391"/>
@@ -11821,7 +11821,7 @@ Der beste Track wird automatisch ausgewählt.</translation>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12785"/>
         <source>Delete all recent marker files from the menu</source>
-        <translation>Alle Kartenmarkierungssateien aus dem Menü löschen</translation>
+        <translation>Alle Kartenmarkierungsdateien aus dem Menü löschen</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12800"/>
@@ -13682,8 +13682,8 @@ Die Windgeschwindigkeit wird zwischen dieser Höhe und der Bodenhöhe interpolie
         <location filename="../src/gui/mainwindow.ui" line="12590"/>
         <source>Assign a normal window frame to dock windows and
 let them appear in the task list</source>
-        <translation>Weist Andockfenstern einen normalen Fensterrahmen zu und
-läßt sie in der Taskleiste erscheinen</translation>
+        <translation>Weist Dockfenstern einen normalen Fensterrahmen zu und
+lässt sie in der Taskleiste erscheinen</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12606"/>
@@ -18184,7 +18184,7 @@ Kartendetails im Menü &quot;Ansicht&quot; reduzieren.</translation>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="144"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;is a free open source flight planner, navigation tool, moving map,&lt;br/&gt;airport search and airport information system&lt;br/&gt;for X-Plane 11, X-Plane 12, Flight Simulator X, Prepar3D, Microsoft Flight Simulator 2020 and Microsoft Flight Simulator 2024.&lt;/p&gt;&lt;p&gt;&lt;b&gt;&lt;a href=&quot;%1&quot;&gt;Donate here to support the development of %2&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This software is licensed under &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; or any later version.&lt;/p&gt;&lt;p&gt;The source code for this application is available at &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;More about my projects at &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2026 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</source>
-        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;ist ein freier Open-Source-Flugplaner, ein Navigationswerkzeug, eine Karte,&lt;br/&gt;eine Flugplatzsuche und ein Flugplatzinformationssystem&lt;br/&gt;für X-Plane 11, X-Plane 12, Flight Simulator X, Prepar3D, Microsoft Flight Simulator 2020 und Microsoft Flight Simulator 2024.&lt;/p&gt;&lt;p&gt;&lt;b&gt;&lt;a href=&quot;%1&quot;&gt;Spenden Sie hier, um die Entwicklung von %2 zu unterstützen&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Diese Software ist unter der &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; oder einer späteren Version lizenziert.&lt;/p&gt;&lt;p&gt;Der Quellcode dieser Anwendung ist auf &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt; verfügbar.&lt;/p&gt;&lt;p&gt;Mehr über meine Projekte auf &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2026 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;ist ein freier quelloffener Flugplaner, ein Navigationswerkzeug, eine Karte,&lt;br/&gt;eine Flugplatzsuche und ein Flugplatzinformationssystem&lt;br/&gt;für X-Plane 11, X-Plane 12, Flight Simulator X, Prepar3D, Microsoft Flight Simulator 2020 und Microsoft Flight Simulator 2024.&lt;/p&gt;&lt;p&gt;&lt;b&gt;&lt;a href=&quot;%1&quot;&gt;Spenden Sie hier, um die Entwicklung von %2 zu unterstützen&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Diese Software ist unter der &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; oder einer späteren Version lizenziert.&lt;/p&gt;&lt;p&gt;Der Quellcode dieser Anwendung ist auf &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt; verfügbar.&lt;/p&gt;&lt;p&gt;Mehr über meine Projekte auf &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2026 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="285"/>
@@ -18506,7 +18506,7 @@ Jetzt zur passenden Szeneriedatenbank für %1 wechseln?</translation>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="4266"/>
         <source>Do not &amp;show this dialog again and correct the mode automatically.</source>
-        <translation>&amp;Diesen Dialog nicht mehr angezeigen und den Modus automatisch korrigieren.</translation>
+        <translation>&amp;Diesen Dialog nicht mehr anzeigen und den Modus automatisch korrigieren.</translation>
     </message>
     <message>
         <source>&lt;p&gt;&lt;b&gt;This will reset all options, window layout, dialog layout, aircraft trail, map position history and file histories back to default and restart %1.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;User features like range rings or traffic patterns as well as scenery, logbook and userpoint databases are not affected.&lt;/p&gt;&lt;p&gt;A copy of the settings file&lt;/p&gt;%2&amp;nbsp;(click to open)&lt;p&gt;will be created in the folder&lt;/p&gt;%3&amp;nbsp;(click to open).&lt;p&gt;This allows you to undo this change.&lt;/p&gt;&lt;p&gt;Reset and restart now?&lt;/p&gt;</source>
@@ -25718,7 +25718,7 @@ Gehen Sie in das Menü &quot;Werkzeuge&quot; -&gt; &quot;Einstellungen&quot; und
     <message>
         <location filename="../src/mapgui/mapvisible.cpp" line="76"/>
         <source>Click &quot;Reset Display Settings&quot; in menu &quot;View&quot; to restore to defaults.</source>
-        <translation>Um die Standardeinstellungen wiederherzustellen, im Menü &quot;Ansicht&quot; auf &quot;Anzeigeinstellungen zurücksetzen&quot; zu klicken.</translation>
+        <translation>Um die Standardeinstellungen wiederherzustellen, im Menü &quot;Ansicht&quot; auf &quot;Anzeigeeinstellungen zurücksetzen&quot; zu klicken.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapvisible.cpp" line="97"/>
@@ -26963,16 +26963,16 @@ Bitte sicherstellen, dass das Fenster komplett abgedeckt ist.</translation>
     <message>
         <location filename="../src/app/navapp.cpp" line="1426"/>
         <source>&amp;Reset all Settings
-Completely clears all settings except scenery library databases and userpoints.</source>
+Completely clears all settings except scenery library databases, the logbook and the userpoints.</source>
         <translation>&amp;Alle Einstellungen zurücksetzen
-Löscht alle Einstellungen vollständig, mit Ausnahme der Szeneriebibliotheksdatenbanken und der Nutzerpunkte.</translation>
+Löscht alle Einstellungen vollständig, mit Ausnahme der Szeneriebibliotheksdatenbanken, des Logbuches und der Nutzerpunkte.</translation>
     </message>
     <message>
         <location filename="../src/app/navapp.cpp" line="1430"/>
         <source>Window &amp;Layout
 Resets the layout of all dock windows and the main window back to default.</source>
         <translation>&amp;Fensteranordnung
-Setzt die Anordnung aller Andockfenster und des Hauptfensters auf die Standardwerte zurück.</translation>
+Setzt die Anordnung aller Dockfenster und des Hauptfensters auf die Standardwerte zurück.</translation>
     </message>
     <message>
         <location filename="../src/app/navapp.cpp" line="1434"/>
@@ -27038,7 +27038,7 @@ Skips loading of search parameters and content in the information window.</sourc
     <message>
         <location filename="../src/search/navsearch.cpp" line="51"/>
         <source>&lt;p&gt;All set search conditions have to match.&lt;/p&gt;&lt;p&gt;Search tips for text fields: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Default is search for navaids that contain the entered text.&lt;/li&gt;&lt;li&gt;Use &amp;quot;*&amp;quot; as a placeholder for any text. &lt;/li&gt;&lt;li&gt;Prefix with &amp;quot;-&amp;quot; as first character to negate search.&lt;/li&gt;&lt;li&gt;Only ident field: Use double quotes like &amp;quot;TAU&amp;quot; or &amp;quot;BOMBI&amp;quot; to force exact search.&lt;/li&gt;&lt;li&gt;Only ident field: Enter a space separated list of idents to look for more than one navaid.&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;p&gt;Alle eingestellten Suchbedingungen müssen übereinstimmen.&lt;/p&gt;&lt;p&gt;Suchtipps für Textfelder: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Standard ist die Suche nach Navigationshilfen, die den eingegebenen Text enthalten.&lt;/li&gt;&lt;li&gt;Verwenden Sie &quot;*&quot; als Platzhalter für beliebigen Text. &lt;/li&gt;&lt;li&gt;Präfix mit &quot;-&quot;, um die Suche zu negieren.&lt;/li&gt;&lt;li&gt;Nur für das Kennungfeld: Verwenden Sie doppelte Anführungszeichen wie &quot;TAU&quot; oder &quot;BOMBI&quot;, um eine genaue Suche zu erzwingen.&lt;/li&gt;&lt;li&gt;Nur Kennungsfeld: Geben Sie eine mit Leerzeichen getrennte Liste von Kennungen ein, um nach mehr als einer Navigationshilfe zu suchen.&lt;/li&gt;&lt;/ul&gt;</translation>
+        <translation>&lt;p&gt;Alle eingestellten Suchbedingungen müssen übereinstimmen.&lt;/p&gt;&lt;p&gt;Suchtipps für Textfelder: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Standard ist die Suche nach Navigationshilfen, die den eingegebenen Text enthalten.&lt;/li&gt;&lt;li&gt;Verwenden Sie &quot;*&quot; als Platzhalter für beliebigen Text. &lt;/li&gt;&lt;li&gt;Präfix mit &quot;-&quot;, um die Suche zu negieren.&lt;/li&gt;&lt;li&gt;Nur für das Feld &quot;Kennung&quot;: Verwenden Sie doppelte Anführungszeichen wie &quot;TAU&quot; oder &quot;BOMBI&quot;, um eine genaue Suche zu erzwingen.&lt;/li&gt;&lt;li&gt;Nur Kennungsfeld: Geben Sie eine mit Leerzeichen getrennte Liste von Kennungen ein, um nach mehr als einer Navigationshilfe zu suchen.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <location filename="../src/search/navsearch.cpp" line="162"/>
@@ -30417,7 +30417,7 @@ Die Flugplatzschaltfläche in der Symbolleiste kann verwendet werden, um leere F
 to avoid a cluttered up airports</source>
         <oldsource>Hide on ground AI aircraft at higher zoom distances
 to avoid a cluttered up airports</oldsource>
-        <translation type="vanished">KI- und Mehrspielerflugzeuge am Boden bei höheren Zoomabständen ausblenden,
+        <translation type="vanished">KI- und Mehrspielerflugzeuge am Boden bei höheren Zoomdistanzen ausblenden,
 um überfüllte Flugplätze zu vermeiden</translation>
     </message>
     <message>
@@ -30765,7 +30765,7 @@ CRUISEALT: Reiseflughöhe</translation>
     </message>
     <message>
         <source>&amp;Pattern for default flight plan file names used when saving LNMPLN:</source>
-        <translation type="vanished">&amp;Muster für Standard-Flugplan-Dateinamen, die beim Speichern von LNMPLN verwendet werden:</translation>
+        <translation type="vanished">&amp;Muster für Standardflugplandateinamen, die beim Speichern von LNMPLN verwendet werden:</translation>
     </message>
     <message>
         <source>Add departure parking, runway or airport to an empty flight plan after connecting to simulator.</source>
@@ -30785,7 +30785,7 @@ are drawn underneath all other airports and use a gray symbol.
 The airports toolbar button can be used to hide empty airports if this box is checked.
 
 Note that this function is disabled for X-Plane 12 since the 3D flag is unreliable there.</source>
-        <translation type="vanished">Alle X-Plane 11 Flugplätze, die 2D- und Standard-Flugplätze sind
+        <translation type="vanished">Alle X-Plane 11 Flugplätze, die 2D- und Standardflugplätze sind
 sind, werden unterhalb aller anderen Flugplätze gezeichnet und verwenden ein graues Symbol.
 Die Schaltfläche Flugplätze in der Symbolleiste kann verwendet werden, um leere Flugplätze auszublenden, wenn dieses Feld markiert ist.
 
@@ -31019,7 +31019,7 @@ Das standardmäßige X-Plane 12 Wetterverzeichnis im X-Plane Basispfad wird verw
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;A restart is required after changing the document root directory.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Ein Neustart ist notwending nach dem Ändern des Basisverzeichnisses.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Ein Neustart ist notwendig nach dem Ändern des Basisverzeichnisses.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Map Display</source>
@@ -31550,7 +31550,7 @@ Das Dialogfenster zur Seite schieben, um Änderungen sofort im Hauptfenster oder
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="595"/>
         <source>Tooltip and map click settings.</source>
-        <translation>Kurzhilfen- und Kartenklickeinstellungen.</translation>
+        <translation>Einstellungen zu Kurzhilfen und Kartenklicks.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="590"/>
@@ -31822,7 +31822,7 @@ Wird bei Verfahrensabschnitte nicht angezeigt.</translation>
         <source>Show the aircraft track as a black pin
 in front of the user aircraft.</source>
         <translation>Die Flugzeugspur als schwarzen Nadel
-vor dem Benutzerflugzeug anzeigen.</translation>
+vor dem Nutzerflugzeug anzeigen.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="891"/>
@@ -31988,7 +31988,7 @@ in Prozent an, wenn Flugzeugvereisung auftritt.</translation>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="873"/>
         <source>AI, Multiplayer and Online Client Aircraft Labels</source>
-        <translation>Beschriftungen für KI-, Multiplayer- und Online-Client-Flugzeuge</translation>
+        <translation>Beschriftungen für KI-, Mehrspieler- und Online-Flugzeuge</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="911"/>
@@ -32495,8 +32495,8 @@ Dies ist die Datei, die oben auf der Liste &quot;Zuletzt verwendete Fensteranord
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="214"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Press the &amp;quot;Ctrl&amp;quot; key when starting up Little Namvap to select the safe mode settings. This will allow you to skip the loading of default files and the resetting of settings if you see problems.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Drücken Sie beim Starten von Little Namvap die &amp;quot;Strg&amp;quot;-Taste, um die Einstellungen für den abgesicherten Modus auszuwählen. Auf diese Weise können Sie das Laden der Standarddateien überspringen und Einstellungen zurücksetzen, falls Probleme auftreten.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Press the &amp;quot;Ctrl&amp;quot; key when starting up Little Navmap to select the safe mode settings. This will allow you to skip the loading of default files and the resetting of settings if you see problems.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Drücken Sie beim Starten von Little Navmap die &amp;quot;Strg&amp;quot;-Taste, um die Einstellungen für den abgesicherten Modus auszuwählen. Auf diese Weise können Sie das Laden der Standarddateien überspringen und Einstellungen zurücksetzen, falls Probleme auftreten.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="233"/>
@@ -33120,7 +33120,7 @@ Anstatt den gegenwärtigen Flugplan zu überschreiben (z.B. wenn die Route umgek
     </message>
     <message>
         <source>&amp;Pattern for default flight plan file names used when saving LNMPLN:</source>
-        <translation type="obsolete">&amp;Muster für Standard-Flugplan-Dateinamen, die beim Speichern von LNMPLN verwendet werden:</translation>
+        <translation type="obsolete">&amp;Muster für Standardflugplandateinamen, die beim Speichern von LNMPLN verwendet werden:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6880"/>
@@ -33224,7 +33224,7 @@ are drawn underneath all other airports and use a gray symbol.
 The airports toolbar button can be used to hide empty airports if this box is checked.
 
 Note that this function is disabled for X-Plane 12 since the 3D flag is unreliable there.</source>
-        <translation>Alle X-Plane 11 Flugplätze, die 2D- und Standard-Flugplätze sind
+        <translation>Alle X-Plane 11 Flugplätze, die 2D- und Standardflugplätze sind
 sind, werden unterhalb aller anderen Flugplätze gezeichnet und verwenden ein graues Symbol.
 Die Schaltfläche Flugplätze in der Symbolleiste kann verwendet werden, um leere Flugplätze auszublenden, wenn dieses Feld markiert ist.
 
@@ -33782,7 +33782,7 @@ Für VOR, NDB, ILS, Wegpunkte und Warteschleifen. Nicht für Flugplanbeschriftun
         <location filename="../src/options/optionsdialog.ui" line="3964"/>
         <source>Hide on ground AI/multiplayer aircraft at higher zoom distances
 to avoid a cluttered up airports</source>
-        <translation>KI- und Mehrspielerflugzeuge am Boden bei höheren Zoomabständen ausblenden,
+        <translation>KI- und Mehrspielerflugzeuge am Boden bei höheren Zoomdistanzen ausblenden,
 um überfüllte Flugplätze zu vermeiden</translation>
     </message>
     <message>
@@ -34739,7 +34739,7 @@ nach der angegeben Zeit während des Fliegens.</translation>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2689"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Change the font for the whole application on page &lt;a href=&quot;lnm://displayandtext&quot;&gt;Display and Text&lt;/a&gt;. The elevation profile font can be changed on the page &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Elevation Profile&lt;/a&gt;. You can change the text and symbole sizes for all map features on the option pages starting with &amp;quot;Map&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Ändern Sie die Schriftart für die gesamte Anwendung auf der Seite &lt;a href=&quot;lnm://displayandtext&quot;&gt;Anzeige und Text&lt;/a&gt;. Die Schriftart des Höhenprofils kann auf der Seite &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Höhenprofil&lt;/a&gt; geändert werden. Sie können die Text- und Symbolgrößen für alle Kartenmerkmale auf den Optionenseiten ändern, die mit &amp;quot;Karte&amp;quot; beginnen.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Ändern Sie die Schriftart für die gesamte Anwendung auf der Seite &lt;a href=&quot;lnm://displayandtext&quot;&gt;Anzeige und Text&lt;/a&gt;. Die Schriftart des Höhenprofils kann auf der Seite &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Höhenprofil&lt;/a&gt; geändert werden. Sie können die Text- und Symbolgrößen für alle Kartenmerkmale auf den Einstellungsseiten ändern, die mit &amp;quot;Karte&amp;quot; beginnen.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2758"/>
@@ -35070,14 +35070,14 @@ den Flugzeugfortschritt, Tooltips und das Informationsfenster gilt.</translation
         <source>You can still use the default click and drag method to scroll and the mouse wheel to zoom in this mode.
 Enable &quot;Navigation Aids&quot;, &quot;Screen Areas&quot; on options page &quot;Map Options and Labels&quot; to display hints on the map.</source>
         <translation>Sie können in diesem Modus weiterhin die standardmäßige Klick-und-Ziehen-Methode zum Scrollen und das Mausrad zum Zoomen verwenden.
-Aktivieren Sie &quot;Navigationshilfen&quot; und &quot;Kartenregionen&quot; auf der Optionenseite &quot;Karte und Beschriftungen&quot;, um Hinweise auf der Karte anzuzeigen.</translation>
+Aktivieren Sie &quot;Navigationshilfen&quot; und &quot;Kartenregionen&quot; auf der Einstellungsseite &quot;Karte und Beschriftungen&quot;, um Hinweise auf der Karte anzuzeigen.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1924"/>
         <source>Enable &quot;Navigation Aids&quot;, &quot;Center Cross&quot; on
 options page &quot;Map Options and Labels&quot; to display a screen center hint.</source>
         <translation>Aktivieren Sie &quot;Navigationshilfen&quot; und &quot;Kartenmitte&quot; auf
-der Optionenseite &quot;Karte und Beschriftungen&quot;, um einen Hinweis auf die Bildschirmmitte anzuzeigen.</translation>
+der Einstellungsseite &quot;Karte und Beschriftungen&quot;, um einen Hinweis auf die Bildschirmmitte anzuzeigen.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2650"/>
@@ -35428,7 +35428,7 @@ Die Eingabe eines falschen Wertes führt zu Fehlern beim Download.</translation>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1626"/>
         <source>&amp;Pattern for default flight plan file names used when saving LNMPLN. Hover the mouse above the input field for help:</source>
-        <translation>&amp;Muster für Standard-Flugplandateinamen beim Speichern von LNMPLN. Bewegen Sie die Maus über das Eingabefeld, um Hilfe zu erhalten:</translation>
+        <translation>&amp;Muster für Standardflugplandateinamen beim Speichern von LNMPLN. Bewegen Sie die Maus über das Eingabefeld, um Hilfe zu erhalten:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1639"/>
@@ -35479,7 +35479,7 @@ CRUISEALT: Reiseflughöhe</translation>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2790"/>
         <source>Map Shading Options</source>
-        <translation>Schattierungsoptionen für die Karte</translation>
+        <translation>Schattierungseinstellungen für die Karte</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2912"/>
@@ -35591,12 +35591,12 @@ CRUISEALT: Reiseflughöhe</translation>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6303"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Change the font for the whole application on page &lt;a href=&quot;lnm://displayandtext&quot;&gt;Display and Text&lt;/a&gt;. You can change text and symbole sizes for the elevation profile on some of the option pages starting with &amp;quot;Map&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Enable or disable shown features in main menu &amp;quot;Tools&amp;quot; -&amp;gt; &amp;quot;Elevation Profile Display Options&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Ändern Sie die Schriftart für die gesamte Anwendung auf der Seite &lt;a href=&quot;lnm://displayandtext&quot;&gt;Anzeige und Text&lt;/a&gt;. Sie können Text- und Symbolgrößen für das Höhenprofil auf einigen der Optionenseiten ändern, die mit &amp;quot;Karte&amp;quot; beginnen.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Aktivieren oder deaktivieren Sie angezeigte Merkmale im Hauptmenü &amp;quot;Werkzeuge&amp;quot; -&amp;gt; &amp;quot;Anzeigeeinstellungen für das Höhenprofil&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Ändern Sie die Schriftart für die gesamte Anwendung auf der Seite &lt;a href=&quot;lnm://displayandtext&quot;&gt;Anzeige und Text&lt;/a&gt;. Sie können Text- und Symbolgrößen für das Höhenprofil auf einigen der Einstellungsseiten ändern, die mit &amp;quot;Karte&amp;quot; beginnen.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Aktivieren oder deaktivieren Sie angezeigte Merkmale im Hauptmenü &amp;quot;Werkzeuge&amp;quot; -&amp;gt; &amp;quot;Anzeigeeinstellungen für das Höhenprofil&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7417"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;See in the main menu &amp;quot;Weather&amp;quot; for more options to display winds aloft and weather at airports.&lt;br/&gt;The page &lt;a href=&quot;lnm://weatherfiles&quot;&gt;Weather Files&lt;/a&gt; allows to select paths if non-standard simulator installations are used.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Disable unneeded options to improve performance.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The source for selection &amp;quot;Flight Simulator&amp;quot; depends on the simulator connection and the selected scenery library.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Weitere Optionen zur Anzeige von Höhenwinden und Wetter an Flugplätzen finden Sie im Hauptmenü &amp;quot;Wetter&amp;quot;.&lt;br/&gt;Auf der Seite &lt;a href=&quot;lnm://weatherfiles&quot;&gt;Wetterdateien&lt;/a&gt; können Pfade ausgewählt werden, wenn keine Standard-Simulatorinstallationen verwendet werden.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Deaktivieren Sie nicht benötigte Optionen, um die Leistung zu verbessern.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Die Quelle für die Auswahl &amp;quot;Flugsimulator&amp;quot; hängt von der Simulatorverbindung und der ausgewählten Szeneriebibliothek ab.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Weitere Optionen zur Anzeige von Höhenwinden und Wetter an Flugplätzen finden Sie im Hauptmenü &amp;quot;Wetter&amp;quot;.&lt;br/&gt;Auf der Seite &lt;a href=&quot;lnm://weatherfiles&quot;&gt;Wetterdateien&lt;/a&gt; können Pfade ausgewählt werden, wenn keine Standardinstallation verwendet wird.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Deaktivieren Sie nicht benötigte Optionen, um die Leistung zu verbessern.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Die Quelle für die Auswahl &amp;quot;Flugsimulator&amp;quot; hängt von der Simulatorverbindung und der ausgewählten Szeneriebibliothek ab.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7816"/>
@@ -35814,7 +35814,7 @@ Little Navmap GIT-Repository öffentlich ist.
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8150"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;A restart is required after changing the document root directory.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Ein Neustart ist notwending nach dem Ändern des Basisverzeichnisses.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Ein Neustart ist notwendig nach dem Ändern des Basisverzeichnisses.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8315"/>
@@ -49440,7 +49440,7 @@ Press &quot;Ctrl+E&quot; or double click to edit filename pattern.
 
 %2</source>
         <translation>Fehler: %1
-&quot;Ctrl+E&quot; drücken oder Doppelklick, um das Dateinamenmuster zu bearbeiten.
+&quot;Ctrl+E&quot; drücken oder Doppelklick, um das Dateinamensmuster zu bearbeiten.
 
 %2</translation>
     </message>
@@ -49981,7 +49981,7 @@ ENROUTE is a space separated list of navaids, airway/navaid combinations or user
 ETD and ETA are ignored. ALTERNATES do not work in combination with a STAR procedure.
 </oldsource>
         <translation type="vanished">Format: FROM[ETD] [SPEEDALT] [SID][.TRANS] [ENROUTE] [STAR][.TRANS] TO[ETA] [ALTERNATES]
-FROM und TO Flugplätze sind notwending. Alles andere ist optional.
+FROM und TO Flugplätze sind notwendig. Alles andere ist optional.
 SPEEDALT Beschreibt die Reiseflughöhe und -geschwindigkeit.
 ENROUTE ist eine mit Leerzeichen getrennte Liste von Navigationshilfen, einer Kombination von Luftstraße/Navigationshilfen oder Benutzerdefinierten Wegpunkten.
 ALTERNATES Liste von Ausweichflugplätzen.

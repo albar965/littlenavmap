@@ -26967,7 +26967,7 @@ Assurez-vous que la carte remplit complètement la fenêtre.</translation>
     <message>
         <location filename="../src/app/navapp.cpp" line="1426"/>
         <source>&amp;Reset all Settings
-Completely clears all settings except scenery library databases and userpoints.</source>
+Completely clears all settings except scenery library databases, the logbook and the userpoints.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -34676,7 +34676,7 @@ La saisie d&apos;une valeur erronée entraînera des erreurs lors du télécharg
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="214"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Press the &amp;quot;Ctrl&amp;quot; key when starting up Little Namvap to select the safe mode settings. This will allow you to skip the loading of default files and the resetting of settings if you see problems.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Press the &amp;quot;Ctrl&amp;quot; key when starting up Little Navmap to select the safe mode settings. This will allow you to skip the loading of default files and the resetting of settings if you see problems.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

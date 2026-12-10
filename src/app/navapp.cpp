@@ -1424,7 +1424,7 @@ void NavApp::recordStartAndDetectCrashNav(QWidget *parent, const QString& lockFi
 
     choiceDialog.addCheckBox(safemode::SAFE_MODE_ALL,
                              tr("&Reset all Settings\n"
-                                "Completely clears all settings except scenery library databases and userpoints."),
+                                "Completely clears all settings except scenery library databases, the logbook and the userpoints."),
                              QString(), false);
     choiceDialog.addCheckBox(safemode::SAFE_MODE_LAYOUT,
                              tr("Window &Layout\n"
