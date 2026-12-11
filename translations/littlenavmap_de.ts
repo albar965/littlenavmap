@@ -26946,62 +26946,62 @@ Bitte sicherstellen, dass das Fenster komplett abgedeckt ist.</translation>
         <translation type="vanished">&lt;p&gt;&lt;b&gt;%1 wurde beim letzten Mal nicht ordnungsgemäß beendet.&lt;/b&gt;&lt;br/&gt;Dies wurde höchstwahrscheinlich durch einen Absturz verursacht.&lt;/p&gt;&lt;p&gt;Ein Absturzbericht wurde erstellt und mit allen zugehörigen Dateien in einem Zip-Archiv gespeichert.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(zum Anzeigen der Datei im Dateimanager klicken)&lt;/p&gt;&lt;p&gt;Möglicherweise möchten Sie diese Datei an den Autor von %1 senden, um den Absturz zu untersuchen.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Bitte stellen Sie sicher, dass Sie die neueste Version von %1 verwenden, bevor Sie einen Absturz melden, und beschreiben Sie alle Schritte zur Reproduktion des Problems.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;%3&lt;/p&gt;&lt;p&gt;&lt;b&gt;Wählen Sie Optionen aus, die für einen sicheren Start übersprungen werden sollen, oder wählen Sie &quot;Abbrechen&quot;, um normal fortzufahren.&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1403"/>
+        <location filename="../src/app/navapp.cpp" line="1405"/>
         <source>&lt;p&gt;&lt;b&gt;You pressed the Ctrl key during startup of %1 to enter the safe mode.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Select options to skip for a safe start or select &quot;Continue normal Start&quot; to continue normally.&lt;/b&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Sie haben beim Start von %1 die Strg-Taste gedrückt, um den abgesicherten Modus aufzurufen.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Wählen Sie die Optionen aus, die Sie für einen sicheren Start überspringen möchten, oder wählen Sie &quot;Normal Starten&quot;, um normal fortzufahren.&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1407"/>
+        <location filename="../src/app/navapp.cpp" line="1409"/>
         <source>&lt;p&gt;&lt;b&gt;%1 did not exit cleanly the last time.&lt;/b&gt;&lt;br/&gt;This was most likely caused by a crash.&lt;/p&gt;&lt;p&gt;A crash report has been generated and saved with all related files in a Zip archive.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(click to show file in your file manager)&lt;/p&gt;&lt;p&gt;You might want to send this file to the author of %1 to investigate the crash.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Please make sure to use the latest version of %1 before reporting a crash and describe all steps to reproduce the problem.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;%3&lt;/p&gt;&lt;p&gt;&lt;b&gt;Select options to skip for a safe start or select &quot;Continue normal Start&quot; to continue normally.&lt;/b&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;%1 wurde beim letzten Mal nicht ordnungsgemäß beendet.&lt;/b&gt;&lt;br/&gt;Dies wurde höchstwahrscheinlich durch einen Absturz verursacht.&lt;/p&gt;&lt;p&gt;Ein Absturzbericht wurde erstellt und mit allen zugehörigen Dateien in einem Zip-Archiv gespeichert.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(zum Anzeigen der Datei im Dateimanager klicken)&lt;/p&gt;&lt;p&gt;Möglicherweise möchten Sie diese Datei an den Autor von %1 senden, um den Absturz zu untersuchen.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Bitte stellen Sie sicher, dass Sie die neueste Version von %1 verwenden, bevor Sie einen Absturz melden, und beschreiben Sie alle Schritte zur Reproduktion des Problems.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;%3&lt;/p&gt;&lt;p&gt;&lt;b&gt;Wählen Sie Optionen aus, die für einen sicheren Start übersprungen werden sollen, oder wählen Sie &quot;Normal Starten&quot;, um normal fortzufahren.&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1420"/>
+        <location filename="../src/app/navapp.cpp" line="1422"/>
         <source>%1 - Crash Detected</source>
         <translation>%1 - Absturz erkannt</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1426"/>
+        <location filename="../src/app/navapp.cpp" line="1428"/>
         <source>&amp;Reset all Settings
 Completely clears all settings except scenery library databases, the logbook and the userpoints.</source>
         <translation>&amp;Alle Einstellungen zurücksetzen
 Löscht alle Einstellungen vollständig, mit Ausnahme der Szeneriebibliotheksdatenbanken, des Logbuches und der Nutzerpunkte.</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1430"/>
+        <location filename="../src/app/navapp.cpp" line="1432"/>
         <source>Window &amp;Layout
 Resets the layout of all dock windows and the main window back to default.</source>
         <translation>&amp;Fensteranordnung
 Setzt die Anordnung aller Dockfenster und des Hauptfensters auf die Standardwerte zurück.</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1434"/>
+        <location filename="../src/app/navapp.cpp" line="1436"/>
         <source>&amp;Flight Plan, Aircraft Performance, KML and User Aircraft Trail
 Skips loading of the current files and clears the current user aircraft trail.</source>
         <translation>&amp;Flugplan, Flugzeugleistung, KML und Nutzerflugzeugspur
 Überspringt das Laden der aktuellen Dateien und löscht die aktuelle Flugzeugspur.</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1438"/>
+        <location filename="../src/app/navapp.cpp" line="1440"/>
         <source>&amp;Map Display Settings and Map Markers
 Resets all map display settings in menu &quot;View&quot; and clears all map markers.</source>
         <translation>&amp;Kartenanzeigeeinstellungen und Kartenmarkierungen
 Setzt alle Kartenanzeigeeinstellungen im Menü &quot;Ansicht&quot; zurück und löscht alle Kartenmarkierungen.</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1442"/>
+        <location filename="../src/app/navapp.cpp" line="1444"/>
         <source>&amp;Information and Search
 Skips loading of search parameters and content in the information window.</source>
         <translation>&amp;Informationen und Suche
 Überspringt das Laden von Suchparametern und Inhalten im Informationsfenster.</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1463"/>
+        <location filename="../src/app/navapp.cpp" line="1465"/>
         <source>&amp;Apply and Start</source>
         <translation>&amp;Anwenden und Starten</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1464"/>
+        <location filename="../src/app/navapp.cpp" line="1466"/>
         <source>&amp;Continue normal Start</source>
         <translation>&amp;Normal Starten</translation>
     </message>

@@ -3280,7 +3280,7 @@ Tentará novamente.</translation>
     <message>
         <location filename="../src/connect/connectdialog.cpp" line="175"/>
         <source>Using FSX, P3D or MSFS scenery library when connecting to X-Plane.&lt;br/&gt;Click here for details.</source>
-        <translation type="unfinished"></translation>
+        <translation>Usando a biblioteca de cenários do FSX, P3D ou MSFS ao conectar ao X-Plane.&lt;br/&gt;Clique aqui para ver detalhes.</translation>
     </message>
     <message>
         <source>Using FSX, P3D or MSFS scenery library when connecting to X-Plane.&lt;br&gt;Click here for details.</source>
@@ -4404,37 +4404,37 @@ Ative a opção &quot;Ler entradas de cenários inativos ou desativados&quot; ou
         <location filename="../src/db/databasemanager.cpp" line="1423"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;The AIRAC cycle %1 of your navigation data is equal to the simulator cycle.&lt;p&gt;&lt;p&gt;You should use the scenery library mode &quot;Use Navigraph for Navaids and Procedures&quot; to fetch airports from the simulator and navdata from the update.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for Navaids and Procedures&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;O ciclo AIRAC %1 dos seus dados de navegação é igual ao ciclo do simulador.&lt;p&gt;&lt;p&gt;Você deve usar o modo de biblioteca de cenários &quot;Usar Navigraph para Navaids e Procedimentos&quot; para buscar aeroportos do simulador e dados de navegação da atualização.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Você pode alterar isso manualmente no menu&lt;br/&gt;&quot;Biblioteca de Cenários&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Usar Navigraph para Navaids e Procedimentos&quot;.&lt;/p&gt;&lt;p&gt;Corrigir o modo de biblioteca de cenários agora?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1439"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;The AIRAC cycle %1 of the Little Navmap navigation data is newer than the simulator cycle %2.&lt;/p&gt;&lt;p&gt;Update the X-Plane navdata to use the same cycle as the Little Navmap navdata. Reload the scenery library to fix this.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Do not use Navigraph Database&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;O ciclo AIRAC %1 dos dados de navegação do Little Navmap é mais recente que o ciclo do simulador %2.&lt;/p&gt;&lt;p&gt;Atualize os dados de navegação do X-Plane para usar o mesmo ciclo dos dados de navegação do Little Navmap. Recarregue a biblioteca de cenários para corrigir isso.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Você pode alterar isso manualmente no menu&lt;br/&gt;&quot;Biblioteca de Cenários&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Não usar o banco de dados Navigraph&quot;.&lt;/p&gt;&lt;p&gt;Corrigir o modo de biblioteca de cenários agora?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1455"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;The AIRAC cycle %1 of your navigation data is older than the simulator cycle %2.&lt;/p&gt;&lt;p&gt;This can result in warning messages when loading flight plans in X-Plane.&lt;/p&gt;&lt;p&gt;Update the Little Navmap navdata to use the same cycle as the X-Plane navdata with the Navigraph FMS Data Manager to fix this.&lt;/p&gt;&lt;p&gt;You can also use the scenery library mode &quot;Do not use Navigraph Database&quot; to fetch all data from the simulator.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Do not use Navigraph Database&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;O ciclo AIRAC %1 dos seus dados de navegação é mais antigo que o ciclo %2 do simulador.&lt;/p&gt;&lt;p&gt;Isso pode gerar mensagens de aviso ao carregar planos de voo no X-Plane.&lt;/p&gt;&lt;p&gt;Atualize os dados de navegação do Little Navmap para usar o mesmo ciclo dos dados de navegação do X-Plane com o Navigraph FMS Data Manager para corrigir isso.&lt;/p&gt;&lt;p&gt;Você também pode usar o modo de biblioteca de cenários &quot;Não usar banco de dados Navigraph&quot; para buscar todos os dados do simulador.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Você pode alterar isso manualmente no menu&lt;br/&gt;&quot;Biblioteca de Cenários&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Não usar banco de dados Navigraph&quot;.&lt;/p&gt;&lt;p&gt;Corrigir o modo de biblioteca de cenários agora?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1474"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;Your navdata based on AIRAC cycle %1 is outdated.&lt;/p&gt;&lt;p&gt;This can result in warning messages when loading flight plans.&lt;/p&gt;&lt;p&gt;Update the Little Navmap navdata with the Navigraph FMS Data Manager to fix this.&lt;/p&gt;&lt;p&gt;You can also use the scenery library mode &quot;Do not use Navigraph Database&quot; to fetch all data from the simulator.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Do not use Navigraph Database&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Seus dados de navegação baseados no ciclo AIRAC %1 estão desatualizados.&lt;/p&gt;&lt;p&gt;Isso pode gerar mensagens de aviso ao carregar planos de voo.&lt;/p&gt;&lt;p&gt;Atualize os dados de navegação do Little Navmap com o Navigraph FMS Data Manager para corrigir isso.&lt;/p&gt;&lt;p&gt;Você também pode usar o modo de biblioteca de cenários &quot;Não usar banco de dados Navigraph&quot; para buscar todos os dados do simulador.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Você pode alterar isso manualmente no menu&lt;br/&gt;&quot;Biblioteca de Cenários&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Não usar banco de dados Navigraph&quot;.&lt;/p&gt;&lt;p&gt;Corrigir o modo de biblioteca de cenários agora?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1491"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;&lt;p&gt;You are using an updated Navigraph database with a not optimal scenery library mode.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can fix this in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for Navaids and Procedures&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;&lt;p&gt;Você está usando um banco de dados Navigraph atualizado com um modo de biblioteca de cenários que não é o ideal.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Você pode corrigir isso no menu&lt;br/&gt;&quot;Biblioteca de Cenários&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Usar Navigraph para Navaids e Procedimentos&quot;.&lt;/p&gt;&lt;p&gt;Corrigir o modo de biblioteca de cenários agora?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1504"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;Your current scenery library mode is &quot;Use Navigraph for all Features&quot;.&lt;/p&gt;&lt;p&gt;All information from the simulator scenery library is ignored in this mode.&lt;/p&gt;&lt;p&gt;Note that airport information is limited in this mode. This means that aprons, taxiways, parking positions, runway surfaces and more are not available, smaller airports will be missing and the runway layout might not match the one in the simulator.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for Navaids and Procedures&quot;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Normally you should not use this mode.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;O seu modo atual da biblioteca de cenários é &quot;Usar Navigraph para todos os recursos&quot;.&lt;/p&gt;&lt;p&gt;Todas as informações da biblioteca de cenários do simulador são ignoradas neste modo.&lt;/p&gt;&lt;p&gt;Observe que as informações de aeroporto são limitadas neste modo. Isso significa que pátios, taxiways, posições de estacionamento, superfícies de pista e outros dados não ficam disponíveis, aeroportos menores estarão ausentes e o traçado das pistas pode não corresponder ao do simulador.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Você pode alterar isso manualmente no menu&lt;br/&gt;&quot;Biblioteca de Cenários&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Usar Navigraph para Navaids e Procedimentos&quot;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Normalmente você não deve usar este modo.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Corrigir o modo de biblioteca de cenários agora?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1918"/>
@@ -5128,7 +5128,7 @@ Observe que o processo de carregamento pode demorar um pouco. Espere de %1 a %2 
     <message>
         <location filename="../src/common/dirtool.cpp" line="99"/>
         <source>&lt;li&gt;&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;Folder to store map markers like range rings and measurement lines (&lt;code&gt;.lnmmarker&lt;/code&gt;)&lt;/li&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;li&gt;&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;Pasta para armazenar marcadores do mapa, como anéis de alcance e linhas de medição (&lt;code&gt;.lnmmarker&lt;/code&gt;)&lt;/li&gt;</translation>
     </message>
     <message>
         <location filename="../src/common/dirtool.cpp" line="101"/>
@@ -8290,59 +8290,59 @@ Cruzeiro %alt%</translation>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2576"/>
         <source>Open and Replace Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir e Substituir Marcadores</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2577"/>
         <location filename="../src/gui/mainwindow.cpp" line="2620"/>
         <source>Marker Files %1;;All Files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Arquivos de Marcadores %1;;Todos os Arquivos (*)</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2607"/>
         <location filename="../src/gui/mainwindow.cpp" line="2644"/>
         <source>Markers loaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>Marcadores carregados.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2619"/>
         <source>Open and Append Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir e Anexar Marcadores</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2649"/>
         <source>The file &quot;%1&quot; is no valid markers file.</source>
-        <translation type="unfinished"></translation>
+        <translation>O arquivo &quot;%1&quot; não é um arquivo de marcadores válido.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2658"/>
         <source>Markers.lnmmarker</source>
-        <translation type="unfinished"></translation>
+        <translation>Markers.lnmmarker</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2661"/>
         <source>Save Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>Salvar Marcadores</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2662"/>
         <source>Markers Files %1;;All Files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Arquivos de Marcadores %1;;Todos os Arquivos (*)</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2674"/>
         <source>Markers saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>Marcadores salvos.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="3753"/>
         <source>&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Welcome to Little Navmap&lt;/h2&gt;&lt;p&gt;This seems to be the first time you are installing the program.&lt;/p&gt;&lt;p&gt;In the following several dialog windows and a web page will&lt;br/&gt;open to guide you through the first steps:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Web page in the online user manual showing&lt;br/&gt;important information for first time users.&lt;/li&gt;&lt;li&gt;A dialog window which allows to create a&lt;br/&gt;directory structure to save your files.&lt;br/&gt;You can do this later in menu &quot;Tools&quot; -&gt; &quot;Create Directory Structure&quot;.&lt;br/&gt;This step is optional.&lt;/li&gt;&lt;li&gt;The dialog window &quot;Load Scenery Library&quot; opens to load the&lt;br/&gt;simulator scenery into the Little Navmap database.&lt;br/&gt;This process runs in the background.&lt;br/&gt;You can start this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Load Scenery Library&quot;.&lt;/li&gt;&lt;li&gt;The connection dialog window opens allowing to attach Little Navmap&lt;br/&gt;to a simulator while flying.&lt;br/&gt;Do this manually in menu &quot;Tools&quot; -&gt; &quot;Connect to Flight Simulator&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;You can also skip all these steps and run them later.&lt;/p&gt;&lt;p&gt;See the help menu to access the online user manual and tutorials.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Bem-vindo ao Little Navmap&lt;/h2&gt;&lt;p&gt;Parece que esta é a primeira vez que você está instalando o programa.&lt;/p&gt;&lt;p&gt;A seguir, várias janelas de diálogo e uma página da web serão&lt;br/&gt;abertas para orientá-lo nos primeiros passos:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Página da web no manual do usuário online mostrando&lt;br/&gt;informações importantes para novos usuários.&lt;/li&gt;&lt;li&gt;Uma janela de diálogo que permite criar uma&lt;br/&gt;estrutura de diretórios para salvar seus arquivos.&lt;br/&gt;Você pode fazer isso depois no menu &quot;Configurações&quot; -&gt; &quot;Criar Estrutura de Diretórios para Salvar Arquivos&quot;.&lt;br/&gt;Esta etapa é opcional.&lt;/li&gt;&lt;li&gt;A janela de diálogo &quot;Carregar Biblioteca de Cenários&quot; é aberta para carregar os&lt;br/&gt;cenários do simulador no banco de dados do Little Navmap.&lt;br/&gt;Este processo é executado em segundo plano.&lt;br/&gt;Você pode iniciar isso manualmente no menu&lt;br/&gt;&quot;Biblioteca de Cenários&quot; -&gt; &quot;Carregar Biblioteca de Cenários&quot;.&lt;/li&gt;&lt;li&gt;A janela de diálogo de conexão é aberta, permitindo conectar o Little Navmap&lt;br/&gt;a um simulador durante o voo.&lt;br/&gt;Faça isso manualmente no menu &quot;Configurações&quot; -&gt; &quot;Conectar ao Flight Simulator ...&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Você também pode pular todas estas etapas e executá-las depois.&lt;/p&gt;&lt;p&gt;Consulte o menu de ajuda para acessar o manual do usuário online e os tutoriais.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="3821"/>
         <source>&lt;p style=&quot;font-size: large; font-weight: 900;&quot;&gt;Donate to keep Little Navmap running!&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;If Little Navmap has guided you through more flights than you can count, maybe it is time to return a small favor. Donate a bit and help Little Navmap stay airborne!&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;Already donated?&lt;br/&gt;Just ignore this, feel proud and press &quot;Do not show this again for a while&quot;.&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;&lt;a href=&quot;%1&quot;&gt;Click here to go to the donations page&lt;/a&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p style=&quot;font-size: large; font-weight: 900;&quot;&gt;Faça uma doação para manter o Little Navmap no ar!&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;Se o Little Navmap já guiou você por mais voos do que dá para contar, talvez seja a hora de retribuir com uma pequena ajuda. Doe um pouco e ajude o Little Navmap a continuar voando!&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;Já doou?&lt;br/&gt;Basta ignorar isto, sentir-se orgulhoso e clicar em &quot;Não mostrar isso novamente por um tempo&quot;.&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;&lt;a href=&quot;%1&quot;&gt;Clique aqui para ir à página de doações&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="3873"/>
@@ -9033,13 +9033,14 @@ Redefinir todas as mensagens para serem exibidas novamente agora?</translation>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="4333"/>
         <source>&lt;p&gt;&lt;b&gt;This will reset all options, window layout, dialog layout, aircraft trail, map position history and file histories back to default and will restart %1.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Markers like range rings or traffic patterns as well as scenery, logbook and userpoint databases are not affected.&lt;/p&gt;&lt;p&gt;A copy of the settings file&lt;/p&gt;%2&amp;nbsp;(click to open)&lt;p&gt;will be created in the folder&lt;/p&gt;%3&amp;nbsp;(click to open).&lt;p&gt;This allows you to undo this change.&lt;/p&gt;&lt;p&gt;Reset and restart now?&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;&lt;b&gt;Isso redefinirá todas as opções, o layout de janelas, o layout de diálogos, a trilha da aeronave, o histórico de posições do mapa e os históricos de arquivos para o padrão e reiniciará o %1.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Markers como range rings ou traffic patterns, bem como os bancos de dados de cenários, logbook e Userpoint, não são afetados.&lt;/p&gt;&lt;p&gt;Uma cópia do arquivo de configurações&lt;/p&gt;%2&amp;nbsp;(clique para abrir)&lt;p&gt;será criada na pasta&lt;/p&gt;%3&amp;nbsp;(clique para abrir).&lt;p&gt;Isso permite desfazer essa alteração.&lt;/p&gt;&lt;p&gt;Redefinir e reiniciar agora?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="4366"/>
         <source>This will restore the size, position and state (maximized, floating or docked) of the main window and all dock windows back to the default layout
 Reset the layout now?</source>
-        <translation type="unfinished"></translation>
+        <translation>Isso restaurará o tamanho, a posição e o estado (maximizada, flutuante ou encaixada) da janela principal e de todas as janelas encaixáveis de volta para o layout padrão
+Redefinir o layout agora?</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="5561"/>
@@ -11857,7 +11858,7 @@ A velocidade do vento será interpolada entre esta altitude e o nível do solo.<
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11173"/>
         <source>Toggle &amp;Fullscreen Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Alternar Modo de &amp;Tela Cheia</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11219"/>
@@ -11999,47 +12000,47 @@ A velocidade do vento será interpolada entre esta altitude e o nível do solo.<
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12615"/>
         <source>&amp;Save Markers ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Salvar Marcadores ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12618"/>
         <location filename="../src/gui/mainwindow.ui" line="12621"/>
         <source>Save Markers to file</source>
-        <translation type="unfinished"></translation>
+        <translation>Salvar Marcadores em arquivo</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12626"/>
         <source>&amp;Load Markers ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Carregar Marcadores ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12629"/>
         <location filename="../src/gui/mainwindow.ui" line="12632"/>
         <source>Load Markers from file</source>
-        <translation type="unfinished"></translation>
+        <translation>Carregar Marcadores de arquivo</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12637"/>
         <source>Load and &amp;Append Markers ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Carregar e &amp;Anexar Marcadores ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12640"/>
         <location filename="../src/gui/mainwindow.ui" line="12643"/>
         <location filename="../src/gui/mainwindow.ui" line="12646"/>
         <source>Load and Append Markers from file</source>
-        <translation type="unfinished"></translation>
+        <translation>Carregar e Anexar Marcadores de arquivo</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12655"/>
         <source>Delete &amp;all Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>Excluir &amp;todos os Marcadores</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12658"/>
         <location filename="../src/gui/mainwindow.ui" line="12661"/>
         <source>Delete all Markers from the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Excluir todos os Marcadores do mapa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12836"/>
@@ -12381,7 +12382,7 @@ de decolagem a partir do estacionamento de partida ou da aeronave do usuário du
     <message>
         <location filename="../src/gui/mainwindow.ui" line="451"/>
         <source>&amp;Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Marcadores</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6532"/>
@@ -12407,13 +12408,13 @@ de decolagem a partir do estacionamento de partida ou da aeronave do usuário du
         <location filename="../src/gui/mainwindow.ui" line="9613"/>
         <location filename="../src/gui/mainwindow.ui" line="9616"/>
         <source>Add traffic pattern for a runway at this airport</source>
-        <translation type="unfinished"></translation>
+        <translation>Adicionar circuito de tráfego para uma pista neste aeroporto</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9628"/>
         <location filename="../src/gui/mainwindow.ui" line="9631"/>
         <source>Delete this traffic pattern</source>
-        <translation type="unfinished"></translation>
+        <translation>Excluir este circuito de tráfego</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12060"/>
@@ -18896,7 +18897,7 @@ O botão é destacado se algum filtro estiver selecionado.</translation>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1017"/>
         <source>Add a range ring for the radio navaid on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Adicionar um anel de alcance para o auxílio de radionavegação no mapa</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1033"/>
@@ -18906,17 +18907,17 @@ O botão é destacado se algum filtro estiver selecionado.</translation>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1056"/>
         <source>Add a traffic pattern to a runway for this airport</source>
-        <translation type="unfinished"></translation>
+        <translation>Adicionar um circuito de tráfego a uma pista deste aeroporto</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1073"/>
         <source>Add a holding pattern on the map at a position or a navaid</source>
-        <translation type="unfinished"></translation>
+        <translation>Adicionar um circuito de espera no mapa em uma posição ou em um navaid</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1087"/>
         <source>Add a MSA sector diagram on the map at an airport or a navaid</source>
-        <translation type="unfinished"></translation>
+        <translation>Adicionar um diagrama de setor MSA no mapa em um aeroporto ou em um navaid</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1209"/>
@@ -21922,7 +21923,7 @@ O botão é destacado se o nível de detalhe não for o padrão.</translation>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="629"/>
         <source>Nearest Radio Navaids</source>
-        <translation>Rádio Navaids mais Próximos</translation>
+        <translation>Auxílios de Radionavegação Mais Próximos</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="630"/>
@@ -23854,12 +23855,12 @@ kHz/MHz</translation>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="148"/>
         <source>&amp;All Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Todos os Marcadores</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="155"/>
         <source>&amp;No Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nenhum Marcador</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="156"/>
@@ -25256,7 +25257,7 @@ Vá ao menu &quot;Configurações&quot; -&gt; &quot;Opções&quot; e depois à p
     <message>
         <location filename="../src/mapgui/mapvisible.cpp" line="423"/>
         <source>Markers: </source>
-        <translation type="unfinished"></translation>
+        <translation>Marcadores: </translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapvisible.cpp" line="442"/>
@@ -25827,7 +25828,7 @@ O circuito de tráfego não é válido.</translation>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="4206"/>
         <source>Added traffic pattern for %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Circuito de tráfego adicionado para %1.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="4244"/>
@@ -26084,17 +26085,17 @@ Assegure-se de que o mapa preencha a janela completamente.</translation>
         <translation type="vanished">&lt;p&gt;&lt;b&gt;%1 não foi encerrado corretamente da última vez.&lt;/b&gt;&lt;br/&gt;Isso provavelmente foi causado por uma falha (crash).&lt;/p&gt;&lt;p&gt;Um relatório de falha foi gerado e salvo com todos os arquivos relacionados em um pacote Zip.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(clique para exibir o arquivo no gerenciador de arquivos)&lt;/p&gt;&lt;p&gt;Você pode enviar este arquivo ao autor do %1 para investigar a falha.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Certifique-se de usar a versão mais recente do %1 antes de relatar uma falha e descreva todos os passos para reproduzir o problema.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;%3&lt;/p&gt;&lt;p&gt;&lt;b&gt;Selecione as opções a ignorar para uma inicialização segura ou clique em &quot;Cancelar&quot; para continuar normalmente.&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1403"/>
+        <location filename="../src/app/navapp.cpp" line="1405"/>
         <source>&lt;p&gt;&lt;b&gt;You pressed the Ctrl key during startup of %1 to enter the safe mode.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Select options to skip for a safe start or select &quot;Continue normal Start&quot; to continue normally.&lt;/b&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;&lt;b&gt;Você pressionou a tecla Ctrl durante a inicialização do %1 para entrar no modo de segurança.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Selecione as opções a ignorar para uma inicialização segura ou selecione &quot;Continuar inicialização normal&quot; para continuar normalmente.&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1407"/>
+        <location filename="../src/app/navapp.cpp" line="1409"/>
         <source>&lt;p&gt;&lt;b&gt;%1 did not exit cleanly the last time.&lt;/b&gt;&lt;br/&gt;This was most likely caused by a crash.&lt;/p&gt;&lt;p&gt;A crash report has been generated and saved with all related files in a Zip archive.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(click to show file in your file manager)&lt;/p&gt;&lt;p&gt;You might want to send this file to the author of %1 to investigate the crash.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Please make sure to use the latest version of %1 before reporting a crash and describe all steps to reproduce the problem.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;%3&lt;/p&gt;&lt;p&gt;&lt;b&gt;Select options to skip for a safe start or select &quot;Continue normal Start&quot; to continue normally.&lt;/b&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;&lt;b&gt;%1 não foi encerrado corretamente da última vez.&lt;/b&gt;&lt;br/&gt;Isso provavelmente foi causado por um travamento.&lt;/p&gt;&lt;p&gt;Um relatório de travamento foi gerado e salvo com todos os arquivos relacionados em um arquivo Zip.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(clique para mostrar o arquivo no seu gerenciador de arquivos)&lt;/p&gt;&lt;p&gt;Você pode querer enviar este arquivo ao autor de %1 para investigar o travamento.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Certifique-se de usar a versão mais recente de %1 antes de relatar um travamento e descreva todas as etapas para reproduzir o problema.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;%3&lt;/p&gt;&lt;p&gt;&lt;b&gt;Selecione as opções a ignorar para uma inicialização segura ou selecione &quot;Continuar inicialização normal&quot; para continuar normalmente.&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1420"/>
+        <location filename="../src/app/navapp.cpp" line="1422"/>
         <source>%1 - Crash Detected</source>
         <translation>%1 - Falha Detectada</translation>
     </message>
@@ -26105,46 +26106,46 @@ Completely clears all settings except scenery library databases and userpoints.<
 Limpa completamente todas as configurações, exceto os bancos de dados da biblioteca de cenários e userpoints.</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1426"/>
+        <location filename="../src/app/navapp.cpp" line="1428"/>
         <source>&amp;Reset all Settings
 Completely clears all settings except scenery library databases, the logbook and the userpoints.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1430"/>
+        <location filename="../src/app/navapp.cpp" line="1432"/>
         <source>Window &amp;Layout
 Resets the layout of all dock windows and the main window back to default.</source>
         <translation>&amp;Layout da Janela
 Redefine o layout de todas as janelas acopláveis e da janela principal para o padrão.</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1434"/>
+        <location filename="../src/app/navapp.cpp" line="1436"/>
         <source>&amp;Flight Plan, Aircraft Performance, KML and User Aircraft Trail
 Skips loading of the current files and clears the current user aircraft trail.</source>
         <translation>&amp;Plano de Voo, Performance da Aeronave, KML e Trilha da Aeronave do Usuário
 Ignora o carregamento dos arquivos atuais e limpa a trilha atual da aeronave do usuário.</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1438"/>
+        <location filename="../src/app/navapp.cpp" line="1440"/>
         <source>&amp;Map Display Settings and Map Markers
 Resets all map display settings in menu &quot;View&quot; and clears all map markers.</source>
         <translation>&amp;Configurações de Exibição do Mapa e Marcadores do Mapa
 Redefine todas as configurações de exibição do mapa no menu &quot;Visualizar&quot; e limpa todos os marcadores do mapa.</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1442"/>
+        <location filename="../src/app/navapp.cpp" line="1444"/>
         <source>&amp;Information and Search
 Skips loading of search parameters and content in the information window.</source>
         <translation>&amp;Informações e Pesquisa
 Ignora o carregamento dos parâmetros de pesquisa e do conteúdo na janela de informações.</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1463"/>
+        <location filename="../src/app/navapp.cpp" line="1465"/>
         <source>&amp;Apply and Start</source>
         <translation>&amp;Aplicar e Iniciar</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1464"/>
+        <location filename="../src/app/navapp.cpp" line="1466"/>
         <source>&amp;Continue normal Start</source>
         <translation>&amp;Continuar Inicialização Normal</translation>
     </message>
@@ -30534,6 +30535,11 @@ Este é o arquivo no topo da lista &quot;Layouts de Janela Recentes&quot;.</tran
         <translation>&amp;Exibir a tela de imagem de inicialização</translation>
     </message>
     <message>
+        <location filename="../src/options/optionsdialog.ui" line="214"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Press the &amp;quot;Ctrl&amp;quot; key when starting up Little Navmap to select the safe mode settings. This will allow you to skip the loading of default files and the resetting of settings if you see problems.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/options/optionsdialog.ui" line="233"/>
         <source>On startup show on map:</source>
         <translation>Exibir no mapa na inicialização:</translation>
@@ -32704,9 +32710,8 @@ after the given timeout while flying.</source>
 após o tempo limite definido durante o voo.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="214"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Press the &amp;quot;Ctrl&amp;quot; key when starting up Little Navmap to select the safe mode settings. This will allow you to skip the loading of default files and the resetting of settings if you see problems.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Press the &amp;quot;Ctrl&amp;quot; key when starting up Little Namvap to select the safe mode settings. This will allow you to skip the loading of default files and the resetting of settings if you see problems.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Pressione a tecla &amp;quot;Ctrl&amp;quot; ao iniciar o Little Navmap para selecionar as configurações do modo de segurança. Isso permitirá ignorar o carregamento de arquivos padrão e a redefinição das configurações caso encontre problemas.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="472"/>
@@ -32716,17 +32721,17 @@ após o tempo limite definido durante o voo.</translation>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="566"/>
         <source>&amp;Open and raise related windows on actions. Show flight plan after opening file, for example.</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Abrir e trazer janelas relacionadas para frente nas ações. Exibir o plano de voo após abrir o arquivo, por exemplo.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="667"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Note that not all fonts are suitable for the user interface. Some might break the user interface layout and others can reduce performance.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The map font can be changed on the page &lt;a href=&quot;lnm://mapdisplay&quot;&gt;Map Display&lt;/a&gt; and the elevation profile font on the page &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Elevation Profile&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Observe que nem todas as fontes são adequadas para a interface do usuário. Algumas podem quebrar o layout da interface do usuário e outras podem reduzir o desempenho.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;A fonte do mapa pode ser alterada na página &lt;a href=&quot;lnm://mapdisplay&quot;&gt;Exibição do Mapa&lt;/a&gt; e a fonte do perfil de elevação na página &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Perfil de Elevação&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="703"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;A restart is required after changing the font engine.&lt;/span&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Enabling this option results in better and faster text display on the map, especially for rotated labels. &lt;br/&gt;As a result, the text will appear slightly blurred throughout the whole application. Deselect this to avoid the slightly blurred text in menus and application windows. Also try to toggle this options if you see performance issues in the user interface.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;É necessário reiniciar após alterar o mecanismo de fontes.&lt;/span&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Ativar esta opção resulta em uma exibição de texto melhor e mais rápida no mapa, especialmente para rótulos rotacionados. &lt;br/&gt;Como resultado, o texto aparecerá levemente desfocado em todo o aplicativo. Desmarque isto para evitar o texto levemente desfocado nos menus e janelas do aplicativo. Tente também alternar esta opção se notar problemas de desempenho na interface do usuário.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="802"/>
@@ -33466,7 +33471,7 @@ CRUISEALT: Altitude de cruzeiro</translation>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2606"/>
         <source>Show tooltip at the hotspot of map markers like range rings, measurement lines, MSA diagrams, holding markers or traffic patterns.</source>
-        <translation type="unfinished"></translation>
+        <translation>Exibir dica de ferramenta no ponto ativo de marcadores do mapa, como anéis de alcance, linhas de medição, diagramas MSA, marcadores de espera ou circuitos de tráfego.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2790"/>
@@ -33516,12 +33521,12 @@ CRUISEALT: Altitude de cruzeiro</translation>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5228"/>
         <source>&amp;Range rings, traffic patterns, holding markers, airway highlights and logbook entries:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Anéis de alcance, circuitos de tráfego, marcadores de espera, destaques de aerovias e registros do diário de bordo:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5247"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Right-click on a MSA symbol and select &amp;quot;Add MSA diagram at ...&amp;quot; to get a true-to-scale MSA sector.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Clique com o botão direito em um símbolo MSA e selecione &amp;quot;Adicionar diagrama MSA em ...&amp;quot; para obter um setor MSA em escala real.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5598"/>
@@ -34532,8 +34537,8 @@ O rótulo é fixo e não é exibido em pernas de procedimento.</translation>
         <location filename="../src/options/optionsdialog.cpp" line="979"/>
         <source>Show ident if attached to navaid or airport.
 Also show frequency if attached to a radio navaid. </source>
-        <translation>Exibir identificador se anexado a um navaid ou aeroporto.
-Também exibe a frequência se anexado a um rádio navaid. </translation>
+        <translation>Exibir o ident se anexado a navaid ou aeroporto.
+Também exibir a frequência se anexado a um auxílio de radionavegação. </translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="1878"/>
@@ -36194,12 +36199,12 @@ A aeronave é posicionada automaticamente nos simuladores MSFS. No X-Plane, voc�
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="175"/>
         <source>Holding Marker %1 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Marcador de Espera %1 %2</translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="178"/>
         <source>Holding Marker %1 %2 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Marcador de Espera %1 %2 %3</translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="336"/>
@@ -36266,7 +36271,7 @@ A aeronave é posicionada automaticamente nos simuladores MSFS. No X-Plane, voc�
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="14"/>
         <source>Little Navmap - Add Traffic Pattern</source>
-        <translation type="unfinished"></translation>
+        <translation>Little Navmap - Adicionar Circuito de Tráfego</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="49"/>
@@ -38359,7 +38364,7 @@ Spaces are replaced with underscores.</oldsource>
     <message>
         <location filename="../src/common/formatter.cpp" line="188"/>
         <source> Not inside a country.</source>
-        <translation type="unfinished"></translation>
+        <translation> Não está dentro de um país.</translation>
     </message>
     <message>
         <location filename="../src/common/formatter.cpp" line="355"/>
@@ -40474,7 +40479,7 @@ Procedimento</translation>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1808"/>
         <source>Holding marker at %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Marcador de espera em %1</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="2652"/>
@@ -42636,7 +42641,8 @@ Retorna ao padrão se estiver vazia ou inválida.</translation>
         <location filename="../src/marker/rangemarkerdialog.ui" line="217"/>
         <source>&amp;Do not show this dialog when using &quot;Shift+Click&quot; in the map
 and use settings as above.</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Não exibir este diálogo ao usar &quot;Shift+Clique&quot; no mapa
+e usar as configurações acima.</translation>
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="235"/>
@@ -43154,12 +43160,12 @@ Desativado se o banco de dados de navegação não permitir.</translation>
         <location filename="../src/route/routecalcdialog.ui" line="437"/>
         <location filename="../src/route/routecalcdialog.ui" line="440"/>
         <source>Calculate a flight plan using radio navaids like VOR and NDB</source>
-        <translation>Calcular um plano de voo usando rádio navaids como VOR e NDB</translation>
+        <translation>Calcular um plano de voo usando auxílios de radionavegação como VOR e NDB</translation>
     </message>
     <message>
         <location filename="../src/route/routecalcdialog.ui" line="443"/>
         <source>&amp;Radio Navaids:</source>
-        <translation>&amp;Rádio Navaids:</translation>
+        <translation>&amp;Auxílios de Radionavegação:</translation>
     </message>
     <message>
         <location filename="../src/route/routecalcdialog.ui" line="456"/>
@@ -43736,14 +43742,14 @@ aproximações por localizador na última perna da pista.</translation>
         <source>Frequency or channel of a radio navaid.
 Also shows ILS or localizer frequency for corresponding approaches
 on the last runway leg.</source>
-        <translation>Frequência ou canal de um rádio navaid.
-Também exibe a frequência ILS ou de localizador para aproximações correspondentes
-na última perna da pista.</translation>
+        <translation>Frequência ou canal de um auxílio de radionavegação.
+Também exibe a frequência de ILS ou localizer para aproximações correspondentes
+no último segmento de pista.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="232"/>
         <source>Range of a radio navaid if available.</source>
-        <translation>Alcance de um rádio navaid, se disponível.</translation>
+        <translation>Alcance de um auxílio de radionavegação, se disponível.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="236"/>
@@ -44191,8 +44197,8 @@ As aerovias têm um sufixo que indica o tipo:
         <location filename="../src/route/routecontroller.cpp" line="227"/>
         <source>Type of a radio navaid. Shows ILS, LOC or other for
 approaches like ILS or localizer on the last runway leg.</source>
-        <translation>Tipo de um rádio navaid. Exibe ILS, LOC ou outro para
-aproximações como ILS ou localizador na última perna da pista.</translation>
+        <translation>Tipo de um auxílio de radionavegação. Exibe ILS, LOC ou outro para
+aproximações como ILS ou localizer no último segmento de pista.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="238"/>
@@ -45085,7 +45091,7 @@ to select departure and destination.</oldsource>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="2132"/>
         <source>Radionnav Flight Plan Calculation</source>
-        <translation>Cálculo em Radionnav</translation>
+        <translation>Cálculo de plano de voo por Radionnav</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="511"/>
@@ -47954,7 +47960,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <message>
         <location filename="../src/routestring/routestringdialog.ui" line="148"/>
         <source>Paste flight plan route description from clipboard.</source>
-        <translation type="unfinished"></translation>
+        <translation>Colar descrição da rota do plano de voo da área de transferência.</translation>
     </message>
     <message>
         <location filename="../src/routestring/routestringdialog.ui" line="151"/>
@@ -48172,7 +48178,7 @@ ao ler uma descrição em um plano de voo.</translation>
     <message>
         <location filename="../src/routestring/routestringdialog.cpp" line="381"/>
         <source>Use userpoints of type &quot;DME&quot;, &quot;NDB&quot;, &quot;Radio Range&quot;, &quot;TACAN&quot;, &quot;VORDME&quot;, &quot;VORTAC&quot;, &quot;VOR&quot;, &quot;VRP&quot; and &quot;Waypoint&quot; like navaids.</source>
-        <translation type="unfinished"></translation>
+        <translation>Usar userpoints do tipo &quot;DME&quot;, &quot;NDB&quot;, &quot;Radio Range&quot;, &quot;TACAN&quot;, &quot;VORDME&quot;, &quot;VORTAC&quot;, &quot;VOR&quot;, &quot;VRP&quot; e &quot;Waypoint&quot; como navaids.</translation>
     </message>
     <message>
         <source>&amp;Advanced</source>
@@ -48508,33 +48514,33 @@ Exemplos: &quot;WP1&quot;, &quot;WP2&quot; ou &quot;WP10&quot;.</translation>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="14"/>
         <source>Little Navmap - Edit Position</source>
-        <translation type="unfinished">Little Navmap - Editar Posição</translation>
+        <translation>Little Navmap - Editar Posição</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="23"/>
         <source>Optional two letter ICAO region of the waypoint.</source>
-        <translation type="unfinished">Região ICAO de duas letras opcional do waypoint.</translation>
+        <translation>Região ICAO de duas letras opcional do waypoint.</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="36"/>
         <source>Click on a leg in the flight plan table and select &quot;Edit Remarks&quot; or &quot;Edit Userpoint&quot; from the context menu or press &quot;Ctrl+E&quot; to edit.</source>
-        <translation type="unfinished">Clique em uma perna na tabela do plano de voo e selecione &quot;Editar Observações&quot; ou &quot;Editar Userpoint&quot; no menu de contexto ou pressione &quot;Ctrl+E&quot; para editar.</translation>
+        <translation>Clique em uma perna na tabela do plano de voo e selecione &quot;Editar observações&quot; ou &quot;Editar Userpoint&quot; no menu de contexto ou pressione &quot;Ctrl+E&quot; para editar.</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="52"/>
         <source>&amp;Ident:</source>
-        <translation type="unfinished">&amp;Identificador:</translation>
+        <translation>&amp;Ident:</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="84"/>
         <location filename="../src/route/routewaypointeditdialog.cpp" line="353"/>
         <source>&amp;Latitude and Longitude:</source>
-        <translation type="unfinished">&amp;Latitude e Longitude:</translation>
+        <translation>&amp;Latitude e Longitude:</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="94"/>
         <source>&amp;Name:</source>
-        <translation type="unfinished">&amp;Nome:</translation>
+        <translation>&amp;Nome:</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="120"/>
@@ -48554,17 +48560,32 @@ Other formats:
 - Degrees and minutes in pair &quot;N6500 W08000&quot; or &quot;N6500/W08000&quot;
 - NAT type 5020N
 Formats above have to be given exactly as shown in the examples.</source>
-        <translation type="unfinished"></translation>
+        <translation>Formatos de coordenadas reconhecidos:
+- Graus, minutos e segundos : N49° 26&apos; 41.57&quot; E9° 12&apos; 5.49&quot; ou 49° 26&apos; 41.57&quot; N 9° 12&apos; 5.49&quot; E
+- Graus e minutos: N54* 16.82&apos; W008* 35.95&apos;, N 52 33.58 E 13 17.26 ou 49° 26.69&apos; N 9° 12.09&apos; E
+- Apenas graus: 49.4449° N 9.2015° E ou N 49.4449° E 9.2015°
+- Graus com sinal: 49.4449 9.2015. Negativo é oeste ou sul. A ordem de latitude e longitude depende das configurações de opções.
+Os símbolos de grau, minuto e segundo podem ser omitidos nos formatos acima.
+A latitude precisa vir primeiro e os designadores N/S e E/W são obrigatórios.
+Um espaço só é necessário para separar latitude e longitude ou graus/minutos/segundos caso não sejam usados sinais.
+Outros formatos:
+- Graus e minutos: N44124W122451, N14544W017479 ou S31240E136502
+- Apenas graus 46N078W
+- Graus e minutos 4620N07805W
+- Graus, minutos e segundos 481200N0112842E (SkyVector)
+- Graus e minutos em par &quot;N6500 W08000&quot; ou &quot;N6500/W08000&quot;
+- Tipo NAT 5020N
+Os formatos acima precisam ser fornecidos exatamente como mostrado nos exemplos.</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="142"/>
         <source>Waypoint name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome do waypoint</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="159"/>
         <source>&amp;Remarks:</source>
-        <translation type="unfinished">&amp;Observações:</translation>
+        <translation>&amp;Observações:</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="169"/>
@@ -48573,42 +48594,46 @@ A short all upper case ident without spaces is recommended.
 
 Idents starting with &quot;WP&quot; followed by a number are automatically renamed to reflect flying order.
 Examples: &quot;WP0&quot;, &quot;WP2&quot; or &quot;WP10&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ident obrigatório do waypoint.
+Recomenda-se um ident curto em letras maiúsculas sem espaços.
+
+Idents que começam com &quot;WP&quot; seguido de um número são renomeados automaticamente para refletir a ordem de voo.
+Exemplos: &quot;WP0&quot;, &quot;WP2&quot; ou &quot;WP10&quot;.</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="187"/>
         <source>&amp;Region:</source>
-        <translation type="unfinished">&amp;Região:</translation>
+        <translation>&amp;Região:</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="197"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;An ident that begins with “WP” followed by a number is automatically renumbered according to the order in the flight plan. For example: “WP0” or “WP99.”&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Um identificador que começa com “WP” seguido de um número é renumerado automaticamente de acordo com a ordem no plano de voo. Por exemplo: “WP0” ou “WP99.”&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Um ident que começa com “WP” seguido por um número é renumerado automaticamente de acordo com a ordem no plano de voo. Por exemplo: “WP0” ou “WP99.”&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.cpp" line="241"/>
         <source> - Edit Flight Plan Position Remarks</source>
-        <translation type="unfinished"> - Editar Observações de Posição do Plano de Voo</translation>
+        <translation> - Editar Observações de Posição do Plano de Voo</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.cpp" line="251"/>
         <source> - Edit Flight Plan Position</source>
-        <translation type="unfinished"> - Editar Posição do Plano de Voo</translation>
+        <translation> - Editar Posição do Plano de Voo</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.cpp" line="351"/>
         <source>&amp;Longitude and Latitude:</source>
-        <translation type="unfinished">&amp;Longitude e Latitude:</translation>
+        <translation>&amp;Longitude e Latitude:</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.cpp" line="401"/>
         <source>&lt;b&gt;%1 %2 region %3&lt;/b&gt;</source>
-        <translation type="unfinished">&lt;b&gt;%1 %2 região %3&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;%1 %2 região %3&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.cpp" line="410"/>
         <source>Coordinates not set.</source>
-        <translation type="unfinished">Coordenadas não definidas.</translation>
+        <translation>Coordenadas não definidas.</translation>
     </message>
 </context>
 <context>
@@ -49611,22 +49636,22 @@ Totais de Viagem: %1.</translation>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="183"/>
         <source>Right-click to change time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Clique com o botão direito para alterar a hora.</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="188"/>
         <source> Not connected to simulator.</source>
-        <translation type="unfinished"></translation>
+        <translation> Não conectado ao simulador.</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="210"/>
         <source>UTC real: </source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="214"/>
         <source>Local real: </source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="218"/>
@@ -49817,17 +49842,17 @@ Totais de Viagem: %1.</translation>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="504"/>
         <source>&lt;small&gt;Connect to flight simulator or change connection settings in menu &quot;Tools&quot;&lt;/small&gt;&lt;hr/&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;small&gt;Conecte-se ao simulador de voo ou altere as configurações de conexão no menu &quot;Configurações&quot;&lt;/small&gt;&lt;hr/&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="790"/>
         <source>&lt;small&gt;Adjust detail levels in menu &quot;View&quot; or using &quot;Command+Mouse Wheel&quot; and &quot;Command+Ctrl+Mouse Wheel&quot;.&lt;/small&gt;&lt;hr/&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;small&gt;Ajuste os níveis de detalhe no menu &quot;Visualizar&quot; ou usando &quot;Command+Roda do Mouse&quot; e &quot;Command+Ctrl+Roda do Mouse&quot;.&lt;/small&gt;&lt;hr/&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="793"/>
         <source>&lt;small&gt;Adjust detail levels in menu &quot;View&quot; or using &quot;Ctrl+Mouse Wheel&quot; and &quot;Ctrl+Shift+Mouse Wheel&quot;.&lt;/small&gt;&lt;hr/&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;small&gt;Ajuste os níveis de detalhe no menu &quot;Visualizar&quot; ou usando &quot;Ctrl+Roda do Mouse&quot; e &quot;Ctrl+Shift+Roda do Mouse&quot;.&lt;/small&gt;&lt;hr/&gt;</translation>
     </message>
     <message>
         <source>&lt;small&gt;&lt;b&gt;Connect to flight simulator or change connection settings in menu &quot;Tools&quot;&lt;/b&gt;&lt;/small&gt;&lt;hr/&gt;</source>
@@ -51489,7 +51514,22 @@ Other formats:
 - Degrees and minutes in pair &quot;N6500 W08000&quot; or &quot;N6500/W08000&quot;
 - NAT type 5020N
 Formats above have to be given exactly as shown in the examples.</source>
-        <translation type="unfinished"></translation>
+        <translation>Formatos de coordenadas reconhecidos:
+- Graus, minutos e segundos : N49° 26&apos; 41.57&quot; E9° 12&apos; 5.49&quot; ou 49° 26&apos; 41.57&quot; N 9° 12&apos; 5.49&quot; E
+- Graus e minutos: N54* 16.82&apos; W008* 35.95&apos;, N 52 33.58 E 13 17.26 ou 49° 26.69&apos; N 9° 12.09&apos; E
+- Apenas graus: 49.4449° N 9.2015° E ou N 49.4449° E 9.2015°
+- Graus com sinal: 49.4449 9.2015. Negativo é oeste ou sul. A ordem de latitude e longitude depende das configurações de opções.
+Os símbolos de grau, minuto e segundo podem ser omitidos nos formatos acima.
+A latitude precisa vir primeiro e os designadores N/S e E/W são obrigatórios.
+Um espaço só é necessário para separar latitude e longitude ou graus/minutos/segundos caso não sejam usados sinais.
+Outros formatos:
+- Graus e minutos: N44124W122451, N14544W017479 ou S31240E136502
+- Apenas graus 46N078W
+- Graus e minutos 4620N07805W
+- Graus, minutos e segundos 481200N0112842E (SkyVector)
+- Graus e minutos em par &quot;N6500 W08000&quot; ou &quot;N6500/W08000&quot;
+- Tipo NAT 5020N
+Os formatos acima precisam ser informados exatamente como nos exemplos.</translation>
     </message>
     <message>
         <location filename="../src/userdata/userdatadialog.ui" line="437"/>
