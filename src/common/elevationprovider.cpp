@@ -257,7 +257,6 @@ void ElevationProvider::updateReader(bool startupParam)
 void ElevationProvider::showErrors()
 {
   const QString& path = OptionData::instance().getOfflineElevationPath();
-  bool useOffline = OptionData::instance().getFlags().testFlag(opts::CACHE_USE_OFFLINE_ELEVATION);
 
   // Show this warning at startup and when changing options
   if(warnOpenFiles)
@@ -272,7 +271,11 @@ void ElevationProvider::showErrors()
                                     "to page \"Elevation Data\". Then click \"Select Directory\" and<br/>"
                                     "select the correct place with the GLOBE elevation files.",
                                     "Keep instructions in sync with translated menus").arg(path));
+}
 
+void ElevationProvider::showOnlineNote()
+{
+  bool useOffline = OptionData::instance().getFlags().testFlag(opts::CACHE_USE_OFFLINE_ELEVATION);
   // Show this only on startup
   if(!useOffline && startup)
   {
@@ -291,4 +294,5 @@ void ElevationProvider::showErrors()
                                                                  tr("Do not &show this dialog again."));
 #endif
   }
+
 }

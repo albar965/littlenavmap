@@ -3845,6 +3845,9 @@ void MainWindow::mainWindowShownDelayed()
           settings.setValue(lnm::OPTIONS_DONATION_TIMESTAMP, QDateTime::currentSecsSinceEpoch());
       }
     }
+
+    // Show note about bad online elevation data but not at first start
+    NavApp::getElevationProvider()->showOnlineNote();
   }
 
   // Checks if version of database is smaller than application database version and shows a warning dialog if it is

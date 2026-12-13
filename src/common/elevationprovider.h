@@ -86,6 +86,9 @@ public:
   /* Show errors after init() */
   void showErrors();
 
+  /* Show note about bad online elevation data */
+  void showOnlineNote();
+
   bool isValid() const
   {
     return isGlobeOfflineProvider() || marbleModel != nullptr;
