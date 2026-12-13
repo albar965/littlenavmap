@@ -1181,7 +1181,7 @@ void MapPainterMark::paintCompassRose()
       {
         float trackTrue = aircraft.getTrackDegTrue();
         ageo::Pos trueTrackPos = pos.endpoint(radiusMeter, trackTrue);
-        drawLine(painter, ageo::Line(pos, trueTrackPos));
+        drawLine(painter, pos, trueTrackPos);
       }
 
       // Dotted heading line
@@ -1190,7 +1190,7 @@ void MapPainterMark::paintCompassRose()
         float headingTrue = aircraft.getHeadingDegTrue();
         ageo::Pos trueHeadingPos = pos.endpoint(radiusMeter, headingTrue);
         painter->setPen(headingLinePen);
-        drawLine(painter, ageo::Line(pos, trueHeadingPos));
+        drawLine(painter, pos, trueHeadingPos);
       }
       painter->setPen(rosePen);
     }
@@ -1729,7 +1729,7 @@ void MapPainterMark::paintRouteDrag()
 
       // Draw lines from current mouse position to all fixed points which can be waypoints or several alternates
       for(const ageo::Pos& pos : std::as_const(fixed))
-        drawLine(context->painter, ageo::Line(curGeo, pos));
+        drawLine(context->painter, curGeo, pos);
     }
   }
 }

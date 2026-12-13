@@ -66,7 +66,7 @@
      </widget>
      <widget class="QStackedWidget" name="stackedWidgetOptions">
       <property name="currentIndex">
-       <number>0</number>
+       <number>11</number>
       </property>
       <widget class="QWidget" name="stackedWidgetOptionsStartup">
        <layout class="QVBoxLayout" name="verticalLayout_41">
@@ -4774,7 +4774,7 @@ Also used in the elevation profile.</string>
                 <number>2</number>
                </property>
                <item row="0" column="1">
-                <widget class="QSpinBox" name="spinBoxSimMaxTrailPoints">
+                <widget class="QSpinBox" name="spinBoxSimMaximumTrailPoints">
                  <property name="toolTip">
                   <string>The shown user aircraft trail will be pruned if it contains more than this number of points. 
 Lower this value to avoid too long tracks and avoid stutters in map display.
@@ -4806,7 +4806,7 @@ Note that this does not affect the stored trail points.</string>
                   <string>Maximum number of aircraft &amp;trail points shown:</string>
                  </property>
                  <property name="buddy">
-                  <cstring>spinBoxSimMaxTrailPoints</cstring>
+                  <cstring>spinBoxSimMaximumTrailPoints</cstring>
                  </property>
                 </widget>
                </item>

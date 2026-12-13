@@ -484,9 +484,9 @@ void MapPainter::drawPolygon(Marble::GeoPainter *painter, const QPolygonF& polyg
 #endif
 }
 
-void MapPainter::drawLine(Marble::GeoPainter *painter, const atools::geo::Line& line, bool forceDraw) const
+void MapPainter::drawLine(Marble::GeoPainter *painter, const atools::geo::Pos& pos1, const atools::geo::Pos& pos2, bool forceDraw) const
 {
-  LineString linestring(line.getPos1(), line.getPos2());
+  LineString linestring(pos1, pos2);
 
   // Move latitude values slightly up and down to workaround Marble drawing straight lines
   maptools::correctLatY(linestring, false /* polygon */);
@@ -500,7 +500,7 @@ void MapPainter::drawLine(Marble::GeoPainter *painter, const atools::geo::Line& 
   else if(forceDraw)
   {
     // Avoid disappearing line segments due to Marble
-    for(const Line& splitLine : line.splitAtAntiMeridian())
+    for(const Line& splitLine : atools::geo::splitAtAntiMeridian(pos1, pos2))
     {
       bool visible1, visible2, hidden1, hidden2;
       const QPointF pt1 = wToSF(splitLine.getPos1(), DEFAULT_WTOS_SIZE, &visible1, &hidden1);
@@ -509,6 +509,11 @@ void MapPainter::drawLine(Marble::GeoPainter *painter, const atools::geo::Line& 
         drawLine(context->painter, pt1, pt2);
     }
   }
+}
+
+void MapPainter::drawLine(Marble::GeoPainter *painter, const atools::geo::Line& line, bool forceDraw) const
+{
+  drawLine(painter, line.getPos1(), line.getPos2(), forceDraw);
 }
 
 void MapPainter::paintArc(QPainter *painter, const QPointF& p1, const QPointF& p2, const QPointF& center, bool left) const
@@ -757,39 +762,72 @@ void MapPainter::paintAircraftTrail(const QList<LineString>& lineStrings, float 
   if(!lineStrings.isEmpty())
   {
     // Add aircraft position to avoid gap to current position
-    Line lastToAircraft;
+    Line lastPosToAircraft;
     if(aircraftPos.isValid() && !lineStrings.constLast().isEmpty())
-      lastToAircraft = Line(lineStrings.constLast().constLast(), aircraftPos);
+      lastPosToAircraft = Line(lineStrings.constLast().constLast(), aircraftPos);
 
     if(context->flags.testFlag(opts::MAP_TRAIL_GRADIENT))
     {
+#ifdef DEBUG_INFORMATION_TRAIL_PERF_DEBUG
+      context->startTimer("Trail Gradient Back");
+#endif
       // Draw black or white background as one single line ==========================
       context->painter->setPen(mapcolors::aircraftTrailPenOuter(context->szF(context->thicknessTrail, 2.f)));
       for(const LineString& lineString : lineStrings)
         drawPolyline(context->painter, lineString);
 
-      if(lastToAircraft.isValid())
-        drawLine(context->painter, lastToAircraft);
+      if(lastPosToAircraft.isValid())
+        drawLine(context->painter, lastPosToAircraft);
 
-      // Split linestring and draw single line segments using different colors for gradient ==========================
-      for(const LineString& lineString : lineStrings)
+#ifdef DEBUG_INFORMATION_TRAIL_PERF_DEBUG
+      context->endTimer("Trail Gradient Back");
+#endif
+
+      if(context->lazyUpdate)
       {
-        for(int i = 0; i < lineString.size() - 1; i++)
-        {
-          Line line(lineString.at(i), lineString.at(i + 1));
+#ifdef DEBUG_INFORMATION_TRAIL_PERF_DEBUG
+        context->startTimer("Trail Gradient Lazy");
+#endif
+        context->painter->setPen(mapcolors::aircraftTrailPen(context->szF(context->thicknessTrail, 2.f), minAlt, maxAlt, minAlt));
 
-          // Average altitude between start and end point
-          float alt = static_cast<float>((line.getPos1().getAltitude() + line.getPos2().getAltitude()) / 2.);
+        for(const LineString& lineString : lineStrings)
+          drawPolyline(context->painter, lineString);
 
-          context->painter->setPen(mapcolors::aircraftTrailPen(context->szF(context->thicknessTrail, 2.f), minAlt, maxAlt, alt));
+        if(lastPosToAircraft.isValid())
+          drawLine(context->painter, lastPosToAircraft);
 
-          // Draw line and force drawing also for very short segments
-          drawLine(context->painter, line, true /* forceDraw */);
-        }
+#ifdef DEBUG_INFORMATION_TRAIL_PERF_DEBUG
+        context->endTimer("Trail Gradient Lazy");
+#endif
       }
+      else
+      {
+#ifdef DEBUG_INFORMATION_TRAIL_PERF_DEBUG
+        context->startTimer("Trail Gradient Center");
+#endif
 
-      if(lastToAircraft.isValid())
-        drawLine(context->painter, lastToAircraft);
+        // Split linestring and draw single line segments using different colors for gradient ==========================
+        for(const LineString& lineString : lineStrings)
+        {
+          for(int i = 0; i < lineString.size() - 1; i++)
+          {
+            // Average altitude between start and end point
+            float altitude = static_cast<float>((lineString.at(i).getAltitude() + lineString.at(i + 1).getAltitude()) / 2.);
+
+            context->painter->setPen(mapcolors::aircraftTrailPen(context->szF(context->thicknessTrail, 2.f), minAlt, maxAlt, altitude));
+
+            // Draw line and force drawing also for very short segments
+            drawLine(context->painter, lineString.at(i), lineString.at(i + 1), true /* forceDraw */);
+          }
+        }
+
+        if(lastPosToAircraft.isValid())
+          drawLine(context->painter, lastPosToAircraft);
+
+#ifdef DEBUG_INFORMATION_TRAIL_PERF_DEBUG
+        context->endTimer("Trail Gradient Center");
+#endif
+      }
     }
     else
     {
@@ -798,8 +836,8 @@ void MapPainter::paintAircraftTrail(const QList<LineString>& lineStrings, float 
       for(const LineString& lineString : lineStrings)
         drawPolyline(context->painter, lineString);
 
-      if(lastToAircraft.isValid())
-        drawLine(context->painter, lastToAircraft);
+      if(lastPosToAircraft.isValid())
+        drawLine(context->painter, lastPosToAircraft);
     }
   }
 }

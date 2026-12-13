@@ -1048,7 +1048,7 @@ private:
   int displaySunShadingDimFactor = 40;
 
   // spinBoxSimMaxTrackPoints
-  int aircraftTrailMaxPoints = 20000;
+  int aircraftTrailMaxPoints = 5000;
 
   // spinBoxSimSaveTrackMinutes
   int aircraftTrailSaveMinutes = 5;

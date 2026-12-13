@@ -476,19 +476,20 @@ bool CoordinateConverter::resolves(const atools::geo::Line& line) const
 const QList<QPolygonF *> CoordinateConverter::createPolylinesInternal(const atools::geo::LineString& linestring,
                                                                       const QRectF& screenRect, bool splitLongLines) const
 {
+  const Rect viewRect = mconvert::fromGdc(viewport->viewLatLonAltBox());
   QList<QPolygonF *> polylineList;
 
   if(!linestring.isEmpty())
   {
     // Build Marble geometry objects from anti-meridian split
-    QList<GeoDataLineString> geoLineStrList;
+    QList<LineString> lineStrList;
 
     for(int i = 0; i < linestring.size() - 1; i++)
     {
       for(const Line& splitLine : atools::geo::splitAtAntiMeridian(linestring.at(i), linestring.at(i + 1)))
       {
-        GeoDataLineString geoLineStr;
-        geoLineStr.setTessellate(true);
+        if(splitLine.isPoint())
+          continue;
 
         // Split long lines to work around the buggy visibility check in Marble resulting in disappearing line segments
         // Do a quick check using Manhattan distance in degree
@@ -501,13 +502,15 @@ const QList<QPolygonF *> CoordinateConverter::createPolylinesInternal(const atoo
           lines.append(splitLine.getPos1());
 
         // Append split points or single point
+        LineString lineStr;
         for(const Pos& pos : std::as_const(lines))
-          geoLineStr << mconvert::toGdc(pos);
+          lineStr.append(pos);
 
         // Add last missing point
-        geoLineStr << mconvert::toGdc(splitLine.getPos2());
+        lineStr.append(splitLine.getPos2());
 
-        geoLineStrList.append(geoLineStr);
+        if(!lineStr.isPoint())
+          lineStrList.append(lineStr);
       }
     }
 
@@ -517,13 +520,13 @@ const QList<QPolygonF *> CoordinateConverter::createPolylinesInternal(const atoo
       qDebug() << Q_FUNC_INFO << "long" << c.longitude(GeoDataCoordinates::Degree) << "lat" << c.latitude(GeoDataCoordinates::Degree);
 #endif
 
-    for(const GeoDataLineString& geoLineStr : geoLineStrList)
+    for(const LineString& lineStr : lineStrList)
     {
       // Build polyline vector ==============================================
-      if(viewport->viewLatLonAltBox().intersects(geoLineStr.latLonAltBox()))
+      if(viewRect.overlaps(lineStr.boundingRect()))
       {
         QList<QPolygonF *> polygons;
-        viewport->screenCoordinates(geoLineStr, polygons, false /* checkResolves */);
+        viewport->screenCoordinates(mconvert::toGdcStr(lineStr), polygons, false /* checkResolves */);
 
         if(!polygons.isEmpty())
         {

@@ -125,7 +125,7 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
   defaultSize = size();
 
 #ifndef QT_NO_DEBUG
-  ui->spinBoxSimMaxTrailPoints->setMinimum(10);
+  ui->spinBoxSimMaximumTrailPoints->setMinimum(10);
 #endif
 
   // Linux/Win macOS
@@ -313,7 +313,7 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
     ui->comboBoxOptionsDisplayTrailType,
     ui->checkBoxOptionsDisplayTrailGradient,
     ui->comboBoxOptionsDisplayTrailGradient,
-    ui->spinBoxSimMaxTrailPoints,
+    ui->spinBoxSimMaximumTrailPoints,
     ui->scrollArea_6,
     ui->spinBoxOptionsDisplayThicknessUserFeature,
     ui->spinBoxOptionsDisplayTextSizeUserFeature,
@@ -1072,7 +1072,7 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
     ui->checkBoxOptionsSimUpdatesConstant,
     ui->spinBoxOptionsSimUpdateBox,
     ui->spinBoxOptionsSimCenterLegZoom,
-    ui->spinBoxSimMaxTrailPoints,
+    ui->spinBoxSimMaximumTrailPoints,
     ui->spinBoxSimSaveTrackMinutes,
     ui->radioButtonOptionsStartupShowHome,
     ui->radioButtonOptionsStartupShowLast,
@@ -2901,7 +2901,7 @@ void OptionsDialog::widgetsToOptionData(OptionData& data)
 
   data.simUpdateBox = ui->spinBoxOptionsSimUpdateBox->value();
   data.simUpdateBoxCenterLegZoom = ui->spinBoxOptionsSimCenterLegZoom->value();
-  data.aircraftTrailMaxPoints = ui->spinBoxSimMaxTrailPoints->value();
+  data.aircraftTrailMaxPoints = ui->spinBoxSimMaximumTrailPoints->value();
   data.aircraftTrailSaveMinutes = ui->spinBoxSimSaveTrackMinutes->value();
 
   data.cacheSizeDisk = ui->spinBoxOptionsCacheDiskMap->value();
@@ -3258,7 +3258,7 @@ void OptionsDialog::optionDataToWidgets(const OptionData& data)
   ui->spinBoxOptionsSimCleanupTableTime->setValue(data.simCleanupTableTime);
   ui->spinBoxOptionsSimUpdateBox->setValue(data.simUpdateBox);
   ui->spinBoxOptionsSimCenterLegZoom->setValue(data.simUpdateBoxCenterLegZoom);
-  ui->spinBoxSimMaxTrailPoints->setValue(data.aircraftTrailMaxPoints);
+  ui->spinBoxSimMaximumTrailPoints->setValue(data.aircraftTrailMaxPoints);
   ui->spinBoxSimSaveTrackMinutes->setValue(data.aircraftTrailSaveMinutes);
   ui->spinBoxOptionsCacheDiskMap->setValue(data.cacheSizeDisk);
   ui->spinBoxOptionsCacheMemoryMap->setValue(data.cacheSizeMemoryMap);

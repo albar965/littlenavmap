@@ -264,7 +264,7 @@ void MapPainterNav::paintAirways(const QList<map::MapAirway> *airways, bool fast
       if(context->objCount())
         return;
 
-      drawLine(painter, Line(airway.from, airway.to));
+      drawLine(painter, airway.from, airway.to);
 
       if(!fast)
       {

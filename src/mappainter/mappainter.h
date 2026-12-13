@@ -128,6 +128,7 @@ protected:
   void paintArc(Marble::GeoPainter *painter, const atools::geo::Pos& centerPos, float radiusNm, int angleDegStart, int angleDegEnd,
                 bool fast) const;
 
+  void drawLine(Marble::GeoPainter *painter, const atools::geo::Pos& pos1, const atools::geo::Pos& pos2, bool forceDraw = false) const;
   void drawLine(Marble::GeoPainter *painter, const atools::geo::Line& line, bool forceDraw = false) const;
 
   void drawPolygon(Marble::GeoPainter *painter, const atools::geo::LineString& linestring) const;
