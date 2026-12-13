@@ -217,8 +217,6 @@ void MapPainterAirport::collectVisibleAirports(QList<AirportPaintData>& visibleA
      (!context->mapLayer->isAirportDiagramRunway()) && context->routeProcIdMap.isEmpty())
     return;
 
-  atools::util::PainterContextSaver saver(context->painter);
-
   // Get airports from cache/database for the bounding rectangle and add them to the map
 
   bool overflow = false;
@@ -262,9 +260,11 @@ void MapPainterAirport::collectVisibleAirports(QList<AirportPaintData>& visibleA
   // Merge flight plan airports with other visible airports
   if(airportCache != nullptr)
   {
+    Rect rect = context->viewportRect.inflatedMeter(10000.f, 10000.f);
+
     for(const MapAirport& airport : *airportCache)
     {
-      if(!routeAirportIds.contains(airport.id))
+      if(!routeAirportIds.contains(airport.id) && rect.contains(airport.position))
         airports.append(airport);
     }
   }
@@ -794,8 +794,6 @@ void MapPainterAirport::drawAirportDiagram(const map::MapAirport& airport, const
   context->endTimer("Airport Diagram Taxi Names");
 
   // Draw parking, fuel and tower ===========================================================
-  context->startTimer("Airport Diagram Parking");
-
   if(mapLayer->isAirportDiagram() && context->dOptAp(optsd::ITEM_AIRPORT_DETAIL_PARKING))
     // Add to index indicating that tooltips for parking or helipads are needed
     context->shownParkingAirportIds->insert(airport.id);
@@ -806,6 +804,8 @@ void MapPainterAirport::drawAirportDiagram(const map::MapAirport& airport, const
 
   if(mapLayer->isAirportDiagram() && context->dOptAp(optsd::ITEM_AIRPORT_DETAIL_PARKING))
   {
+    context->startTimer("Airport Diagram Parking");
+    float parkingLineWidth = context->szF(2);
     // Approximate needed margins by largest parking diameter to avoid parking circles dissappearing on the screen borders
     int size = scale->getPixelIntForFeet(200);
     QMargins margins(size, size, size, size);
@@ -844,7 +844,7 @@ void MapPainterAirport::drawAirportDiagram(const map::MapAirport& airport, const
         w = scale->getPixelForFeet(radius, 90.f);
         h = scale->getPixelForFeet(radius, 0.f);
 
-        painter->setPen(QPen(mapcolors::colorOutlineForParkingType(parking.parkingType), context->szF(2), Qt::SolidLine, Qt::FlatCap));
+        painter->setPen(QPen(mapcolors::colorOutlineForParkingType(parking.parkingType), parkingLineWidth, Qt::SolidLine, Qt::FlatCap));
         painter->setBrush(mapcolors::colorForParkingType(parking.parkingType));
         painter->drawEllipse(QPointF(x, y), w, h);
 
@@ -893,12 +893,12 @@ void MapPainterAirport::drawAirportDiagram(const map::MapAirport& airport, const
       {
         if(airport.towerFrequency > 0)
         {
-          painter->setPen(QPen(mapcolors::activeTowerOutlineColor, context->szF(2), Qt::SolidLine, Qt::FlatCap));
+          painter->setPen(QPen(mapcolors::activeTowerOutlineColor, parkingLineWidth, Qt::SolidLine, Qt::FlatCap));
           painter->setBrush(mapcolors::activeTowerColor);
         }
         else
         {
-          painter->setPen(QPen(mapcolors::inactiveTowerOutlineColor, context->szF(2), Qt::SolidLine, Qt::FlatCap));
+          painter->setPen(QPen(mapcolors::inactiveTowerOutlineColor, parkingLineWidth, Qt::SolidLine, Qt::FlatCap));
           painter->setBrush(mapcolors::inactiveTowerColor);
         }
 
@@ -909,12 +909,14 @@ void MapPainterAirport::drawAirportDiagram(const map::MapAirport& airport, const
     }
 
     painter->setBackgroundMode(Qt::TransparentMode);
+    context->endTimer("Airport Diagram Parking");
 
     // Draw parking, fuel and tower texts ===========================================================
     context->szFont(1.f);
     QFontMetricsF metrics(painter->font());
     if(!fast && mapLayerEffective->isAirportDiagramDetail())
     {
+      context->startTimer("Airport Diagram Parking Text");
       for(int i = 0; i < parkingList.size(); i++)
       {
         const Parking& parkingSpot = parkingList.at(i);
@@ -923,10 +925,13 @@ void MapPainterAirport::drawAirportDiagram(const map::MapAirport& airport, const
           const MapParking& parking = parkings->at(i);
 
           // Use different text pen for better readability depending on background
-          painter->setPen(QPen(mapcolors::colorTextForParkingType(parking.parkingType), context->szF(2), Qt::SolidLine, Qt::FlatCap));
+          painter->setPen(mapcolors::colorTextForParkingType(parking.parkingType));
 
           // Get possibly truncated parking name but not for lowest layer
-          QString text = parkingNameForSize(parking, mapLayerEffective->isAirportDiagramDetail3() ? 0.f : parkingSpot.width * 2.2f);
+          const QString text = queries->getAirportQuerySim()->parkingNameForSize(parking, context->painter->fontMetrics(),
+                                                                                 mapLayerEffective->isAirportDiagramDetail3() ? 0.f :
+                                                                                 parkingSpot.width * 2.2f,
+                                                                                 false /* fast */);
           if(!text.isEmpty())
             painter->drawText(QPointF(parkingSpot.x - metrics.horizontalAdvance(text) / 2., parkingSpot.y + metrics.ascent() / 2.), text);
         }
@@ -939,13 +944,14 @@ void MapPainterAirport::drawAirportDiagram(const map::MapAirport& airport, const
         if(wToSBuf(airport.towerCoords, x, y, MARGINS_SMALL))
         {
           QString text = mapLayerEffective->isAirportDiagramDetail3() ? tr("Tower") : tr("T", "Tower short name");
-          painter->setPen(QPen(mapcolors::towerTextColor, context->szF(2), Qt::SolidLine, Qt::FlatCap));
+          painter->setPen(mapcolors::towerTextColor);
           painter->drawText(QPointF(x - metrics.horizontalAdvance(text) / 2., y + metrics.ascent() / 2.), text);
         }
       }
+
+      context->endTimer("Airport Diagram Parking Text");
     } // if(!fast && mapLayer->isAirportDiagramDetail())
   } // if(mapLayer->isAirportDiagram() && context->dOptAp(optsd::ITEM_AIRPORT_DETAIL_PARKING))
-  context->endTimer("Airport Diagram Parking");
 
   // Draw runway texts ===========================================================
   context->startTimer("Airport Diagram Runway Texts");
@@ -1295,117 +1301,4 @@ void MapPainterAirport::runwayCoords(QList<RunwayPaintData>& runwayPaintData, co
       runwayPaintData.append(RunwayPaintData(runway, QPointF(xc, yc), rect, outline, inner));
     }
   }
-}
-
-QString MapPainterAirport::parkingReplaceKeywords(QString parkingName, bool erase)
-{
-  const auto& replacements = map::parkingKeywords();
-  parkingName.replace('_', ' ');
-  // parkingName.replace('-', ' ');
-
-  if(erase)
-  {
-    for(const auto& str : replacements)
-      parkingName.remove(str.first);
-  }
-  else
-  {
-    for(const auto& str : replacements)
-      parkingName.replace(str.first, str.second);
-  }
-  return parkingName.simplified();
-}
-
-QString MapPainterAirport::parkingCompressDigits(const QString& parkingName)
-{
-  QStringList strings = parkingName.split(' ');
-  for(int i = 0; i < strings.size(); i++)
-  {
-    QString& str = strings[i];
-
-    if(i > 0)
-    {
-      bool ok;
-      str.toUInt(&ok);
-
-      if(ok)
-      {
-        QString& prev = strings[i - 1];
-        str = prev % str;
-        prev.clear();
-      }
-    }
-  }
-  strings.removeAll(QString());
-  return strings.join(' ');
-}
-
-QString MapPainterAirport::parkingExtractNumber(const QString& parkingName)
-{
-  QString number;
-  for(int i = parkingName.size() - 1; i >= 0; i--)
-  {
-    QChar c = parkingName.at(i);
-    if(c.isDigit())
-      number.prepend(c);
-    else if(!number.isEmpty())
-      break;
-  }
-  return number.simplified();
-}
-
-QString MapPainterAirport::parkingNameForSize(const map::MapParking& parking, float width)
-{
-  QString text;
-  if(parking.number != -1)
-    // FSX/P3D style names =========
-    text = map::parkingName(parking.name) % QStringLiteral(" ") % QLocale().toString(parking.number) % parking.suffix;
-  else if(!parking.name.isEmpty())
-    // X-Plane style names =========
-    text = parking.name;
-
-  // Try to extract and/or shorten keywords and numbers =============
-  QString shortText = text;
-  if(width > 0.f)
-  {
-    QFontMetricsF metrics(context->painter->font());
-    if(metrics.horizontalAdvance(shortText) > width)
-    {
-      // "Gate A 11" to "G A 11"
-      shortText = parkingReplaceKeywords(text, false);
-
-      if(metrics.horizontalAdvance(shortText) > width)
-      {
-        // "Gate A 11" to "A 11"
-        shortText = parkingReplaceKeywords(text, true);
-
-        if(metrics.horizontalAdvance(shortText) > width)
-        {
-          // "A 11" to "A11"
-          shortText = parkingCompressDigits(shortText);
-
-          if(metrics.horizontalAdvance(shortText) > width)
-            // "A11" to "11"
-            shortText = parkingExtractNumber(shortText);
-        }
-      }
-    }
-
-    if(shortText.isEmpty())
-      // Nothing found elide original text
-      shortText = atools::elidedText(metrics, text, Qt::ElideRight, width);
-    else if(metrics.horizontalAdvance(shortText) > width)
-      // Shortened but still too long
-      shortText = atools::elidedText(metrics, shortText, Qt::ElideRight, width);
-
-    shortText = shortText.simplified();
-
-    // Clear if only a dot or ellipse
-    if(shortText == atools::elidedStrDot() || shortText == atools::elidedStrDots())
-      shortText.clear();
-
-    return shortText;
-  }
-  else
-    return atools::elideTextShort(text, 30);
 }

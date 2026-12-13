@@ -30,7 +30,9 @@
 #include "sql/sqlutil.h"
 #include "fs/util/fsutil.h"
 
+#include <QFontMetrics>
 #include <QStringBuilder>
+#include <QRegularExpression>
 
 using namespace Marble;
 using namespace atools::sql;
@@ -67,6 +69,7 @@ AirportQuery::AirportQuery(atools::sql::SqlDatabase *sqlDb, const Queries *queri
   apronCache.setMaxCost(settings.getAndStoreValue(lnm::SETTINGS_MAPQUERY % "ApronCache", 1000).toInt());
   taxipathCache.setMaxCost(settings.getAndStoreValue(lnm::SETTINGS_MAPQUERY % "TaxipathCache", 1000).toInt());
   parkingCache.setMaxCost(settings.getAndStoreValue(lnm::SETTINGS_MAPQUERY % "ParkingCache", 1000).toInt());
+  parkingNamesCache.setMaxCost(settings.getAndStoreValue(lnm::SETTINGS_MAPQUERY % "ParkingNamesCache", 5000).toInt());
   startCache.setMaxCost(settings.getAndStoreValue(lnm::SETTINGS_MAPQUERY % "StartCache", 1000).toInt());
   helipadCache.setMaxCost(settings.getAndStoreValue(lnm::SETTINGS_MAPQUERY % "HelipadCache", 1000).toInt());
   airportIdCache.setMaxCost(settings.getAndStoreValue(lnm::SETTINGS_MAPQUERY % "AirportIdCache", 1000).toInt());
@@ -859,6 +862,126 @@ void AirportQuery::getParkingByName(QList<map::MapParking>& parkings, int airpor
   maptools::sortByDistance(parkings, sortByDistancePos);
 }
 
+QString AirportQuery::parkingReplaceKeywords(QString parkingName, bool erase)
+{
+  const auto& replacements = map::parkingKeywords();
+  parkingName.replace('_', ' ');
+  // parkingName.replace('-', ' ');
+
+  if(erase)
+  {
+    for(const auto& str : replacements)
+      parkingName.remove(str.first);
+  }
+  else
+  {
+    for(const auto& str : replacements)
+      parkingName.replace(str.first, str.second);
+  }
+  return parkingName.simplified();
+}
+
+QString AirportQuery::parkingNameForSize(const map::MapParking& parking, const QFontMetrics& metrics, float width, bool fast)
+{
+  QString text;
+  if(parking.number != -1)
+    // FSX/P3D style names =========
+    text = map::parkingName(parking.name) % QStringLiteral(" ") % QLocale().toString(parking.number) % parking.suffix;
+  else if(!parking.name.isEmpty())
+    // X-Plane style names =========
+    text = parking.name;
+
+  auto key = std::make_pair(atools::roundToInt(width), text);
+
+  if(!fast && !parkingNamesCache.contains(key))
+  {
+    // Try to extract and/or shorten keywords and numbers =============
+    QString shortText = text;
+    if(width > 0.f)
+    {
+      if(metrics.horizontalAdvance(shortText) > width)
+      {
+        // "Gate A 11" to "G A 11"
+        shortText = parkingReplaceKeywords(text, false);
+
+        if(metrics.horizontalAdvance(shortText) > width)
+        {
+          // "Gate A 11" to "A 11"
+          shortText = parkingReplaceKeywords(text, true);
+
+          if(metrics.horizontalAdvance(shortText) > width)
+          {
+            // "A 11" to "A11"
+            shortText = parkingCompressDigits(shortText);
+
+            if(metrics.horizontalAdvance(shortText) > width)
+              // "A11" to "11"
+              shortText = parkingExtractNumber(shortText);
+          }
+        }
+      }
+
+      if(shortText.isEmpty())
+        // Nothing found elide original text
+        shortText = atools::elidedText(metrics, text, Qt::ElideRight, width);
+      else if(metrics.horizontalAdvance(shortText) > width)
+        // Shortened but still too long
+        shortText = atools::elidedText(metrics, shortText, Qt::ElideRight, width);
+
+      shortText = shortText.simplified();
+
+      // Clear if only a dot or ellipse
+      if(shortText == atools::elidedStrDot() || shortText == atools::elidedStrDots())
+        shortText.clear();
+    }
+    else
+      shortText = atools::elideTextShort(text, 30);
+
+    parkingNamesCache.insert(key, new QString(shortText));
+  }
+
+  QString *retval = parkingNamesCache.object(key);
+  return retval != nullptr ? *retval : QString();
+}
+
+QString AirportQuery::parkingCompressDigits(const QString& parkingName)
+{
+  QStringList strings = parkingName.split(' ');
+  for(int i = 0; i < strings.size(); i++)
+  {
+    QString& str = strings[i];
+
+    if(i > 0)
+    {
+      bool ok;
+      str.toUInt(&ok);
+
+      if(ok)
+      {
+        QString& prev = strings[i - 1];
+        str = prev % str;
+        prev.clear();
+      }
+    }
+  }
+  strings.removeAll(QString());
+  return strings.join(' ');
+}
+
+QString AirportQuery::parkingExtractNumber(const QString& parkingName)
+{
+  QString number;
+  for(int i = parkingName.size() - 1; i >= 0; i--)
+  {
+    QChar c = parkingName.at(i);
+    if(c.isDigit())
+      number.prepend(c);
+    else if(!number.isEmpty())
+      break;
+  }
+  return number.simplified();
+}
+
 const QList<map::MapHelipad> *AirportQuery::getHelipads(int airportId)
 {
   if(!query::valid(Q_FUNC_INFO, helipadQuery))
@@ -1551,6 +1674,7 @@ void AirportQuery::deInitQueries()
   apronCache.clear();
   taxipathCache.clear();
   parkingCache.clear();
+  parkingNamesCache.clear();
   startCache.clear();
   helipadCache.clear();
   airportIdentCache.clear();
