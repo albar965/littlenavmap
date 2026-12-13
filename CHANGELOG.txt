@@ -4,6 +4,9 @@ This text is partially Markdown, so the formatting might look strange.
 
 ==>>=============================================================================
 
+
+## Notes
+
 **This is a stable release of Little Navmap which fixes several bugs and adds improvements as well
 as new features.**
 
@@ -19,7 +22,7 @@ window on the top left if you cannot find a setting.**
 **Editing of features on the map has changed. See section `Markers and Userpoints` below.**
 
 **FSX or Prepar3D:** You have to download and install the 32 bit version of Little Navconnect
-[LittleNavconnect-win32-3.0.17.zip](https://github.com/albar965/littlenavmap/releases/download/v3.2.1.beta/LittleNavconnect-win32-3.0.17.zip)
+[LittleNavconnect-win32-3.0.17 - Zip](https://github.com/albar965/littlenavmap/releases/download/v3.2.1.beta/LittleNavconnect-win32-3.0.17.zip)
 and connect through it to FSX or Prepar3D. See the included file `README.txt` in the Zip file.
 
 **Also update Little Navconnect and Little Xpconnect if you're using one of these.**
@@ -30,16 +33,15 @@ Rosetta is not needed anymore to run Little Navmap and Little Navconnect.
 **macOS:** Keep in mind that you have to **clear the quarantine flag** when updating Little Xpconnect. See
 [Little Navmap - User Manual - Clearing the Quarantine Flag on macOS](https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/XPCONNECT.html#clearing-the-quarantine-flag-on-macos).
 
-**🎄🧑‍🎄🎁 Happy Holidays! 🎁🧑‍🎄🎄**
+**🎄🎄🎄🎁🎁🎁 Happy Holidays! 🎁🎁🎁🎄🎄🎄**
 
-# Version 3.2.5
+## The Little Navmap Handbook
+
+**[Flying Low: The Little Navmap Handbook - Updated for Little Navmap 3.2 Versions](https://flying-low.net/product/littlenavmap/)**
+
+Master Your Flight Planning: The Comprehensive Illustrated Guide to Little Navmap by Dave Britzius: 570+ Pages – Version 1.2
 
 ## Changes from 3.0.18 to 3.2.5
-
-### The Little Navmap Handbook
-
-**[Flying Low: The Little Navmap Handbook - Updated for Little Navmap 3.2 Versions](https://flying-low.net/product/littlenavmap/)
-The Comprehensive Illustrated Guide to Little Navmap by Dave Britzius: 570+ Pages.**
 
 ### User Manual
 
@@ -50,7 +52,6 @@ Updated chapters.
 * [Markers](https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/MAPMARKER.html)
 * [Map Drag and Drop Edit Mode](https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/MAPFPEDIT.html)
 * [Departure and Destination Runway](https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/CUSTOMPROCEDURE.html)
-
 
 ### User Interface
 
@@ -152,7 +153,7 @@ Updated chapters.
   column order and visibility in the flight plan table. Copying the table to the clipboard still uses
   the old behavior and omits hidden columns. #1345
 * Added a dedicated SimBrief export dialog window with flight plan summary, optional airline and
-  flight number fields, and clipboard export. Thanks to [6639835](https://github.com/6639835) for
+  flight number fields, and clipboard export. Thanks to Justin [6639835](https://github.com/6639835) for
   the change.
 * Added real local time indication in aircraft progress tab. Real local time can be shown for
   destination, top of climb, top of descent and the next waypoint. The display is off by default.
@@ -220,6 +221,9 @@ See also section `Options` above for new map display related settings.
 * Using long name `Danger` for airspaces now where needed. #1312
 * Changed drawing of regions for touch screen map mode and removed crosses. Removed option
   `Screen Areas Marks`.
+* The number of visible user aircraft trail points is now reset to 5000. You can adjust the value on
+  options page `Map Aircraft Trail` if needed but keep in mind that bigger values can make the
+  map movement stuttery.
 * Fixed turn rendering when the previous procedure leg has no drawable distance, such as a
   zero-length IF leg, and the current leg has an explicit turn direction indicator. The change is
   limited to procedure legs where the previous leg cannot provide a valid inbound course for the turn
