@@ -1409,6 +1409,8 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
   for(auto it = listWidgetItemIndex.begin(); it != listWidgetItemIndex.end(); ++it)
     // "lnm://units": key is "units" and tooltip is "Open options page "Units""
     linkTooltipHandler->addUrlTooltip(it.key(), tr("Open options page \"%1\"").arg(it.value()->text()));
+
+  restoreDialogState();
 }
 
 /* called at program end */
@@ -1541,7 +1543,7 @@ void OptionsDialog::showEvent(QShowEvent *)
 {
   qDebug() << Q_FUNC_INFO;
 
-  QTimer::singleShot(50, this, &OptionsDialog::restoreDialogState);
+  restoreDialogState();
 
   // Fetch keys from handler
   OptionData::instanceInternal().mapThemeKeys = NavApp::getMapThemeHandler()->getMapThemeKeys();
