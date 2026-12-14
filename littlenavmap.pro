@@ -1036,6 +1036,14 @@ win32 {
   deploy.commands += xcopy /F $$p($$PWD/translations/*.qm) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/translations) &&
   deploy.commands += xcopy /F $$p($$ATOOLS_INC_PATH/../translations/*.qm) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/translations) &&
   deploy.commands += xcopy /F $$p($$MARBLE_INC_PATH/../translations/*.qm) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/translations) &&
+  for(TL, TRANSLATION_LANGUAGES) {
+    exists($$[QT_INSTALL_TRANSLATIONS]/qt_$${TL}.qm) {
+      deploy.commands += xcopy /F $$p($$[QT_INSTALL_TRANSLATIONS]/qt_$${TL}.qm) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/translations) &&
+    }
+    exists($$[QT_INSTALL_TRANSLATIONS]/qt_$${TL}.qm) {
+      deploy.commands += xcopy /F $$p($$[QT_INSTALL_TRANSLATIONS]/qtbase_$${TL}.qm) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/translations) &&
+    }
+  } &&
   exists($$DATABASE_BASE) : deploy.commands += xcopy /I /S /E /F /Y $$p($$DATABASE_BASE) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/little_navmap_db) &&
   exists($$HELP_BASE) : deploy.commands += xcopy /I /S /E /F /Y $$p($$HELP_BASE) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/help) &&
   deploy.commands += xcopy /I /S /E /F /Y $$p($$PWD/help/*) $$p($$DEPLOY_BASE/$$WIN_TARGET_NAME/help/) &&
