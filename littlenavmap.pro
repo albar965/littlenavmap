@@ -762,11 +762,13 @@ exists($$PWD/../little_navmap_keys) {
 
 ICON = resources/icons/littlenavmap.icns
 
-TRANSLATIONS = translations/littlenavmap_fr.ts \
-               translations/littlenavmap_it.ts \
-               translations/littlenavmap_de.ts \
-               translations/littlenavmap_pt_BR.ts \
-               translations/littlenavmap_zh.ts
+TRANSLATIONS = \
+  translations/littlenavmap_de.ts \
+  translations/littlenavmap_es.ts \
+  translations/littlenavmap_fr.ts \
+  translations/littlenavmap_it.ts \
+  translations/littlenavmap_pt_BR.ts \
+  translations/littlenavmap_zh.ts
 
 TRANSLATION_LANGUAGES = fr it de zh zh_CN pt pt_BR
 

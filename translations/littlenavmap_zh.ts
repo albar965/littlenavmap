@@ -5190,19 +5190,19 @@ and use color and label as above.</source>
         <translation type="vanished">&lt;p&gt;当前作为默认使用的在线高程数据受限并且包含错误.&lt;br/&gt;因此, 推荐下载并使用离线GLOBE高程数据以提供全球范围内的覆盖.&lt;/p&gt;&lt;p&gt;前往菜单 -&amp;gt; &quot;工具&quot; -&amp;gt; &quot;选项&quot; 然后 &quot;缓存及文件&quot; 来添加GLOBE数据&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;点击此处来在Little Navmap在线手册中获取更多信息&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/common/elevationprovider.cpp" line="270"/>
+        <location filename="../src/common/elevationprovider.cpp" line="269"/>
         <source>GLOBE elevation data directory is not valid:&lt;br/&gt;&quot;%1&quot;&lt;br/&gt;&lt;br/&gt;Go to menu &quot;Tools&quot; -&amp;gt; &quot;Options&quot; and then&lt;br/&gt;to page &quot;Elevation Data&quot;. Then click &quot;Select Directory&quot; and&lt;br/&gt;select the correct place with the GLOBE elevation files.</source>
         <comment>Keep instructions in sync with translated menus</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/common/elevationprovider.cpp" line="281"/>
+        <location filename="../src/common/elevationprovider.cpp" line="284"/>
         <source>&lt;p&gt;The online elevation data which is used by default for the elevation profile is limited and has issues.&lt;br/&gt;Therefore, it is strongly recommended to download and use the offline GLOBE elevation data which provides world wide coverage and significantly faster calculation.&lt;/p&gt;&lt;p&gt;Go to the main menu -&amp;gt; &quot;Tools&quot; -&amp;gt; &quot;Options&quot; and then to page &quot;Elevation Data&quot;. Follow the instructions on the options page to add the GLOBE data.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;Click here for more information in the Little Navmap online manual&lt;/a&gt;&lt;/p&gt;</source>
         <comment>Keep instructions in sync with translated menus</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/common/elevationprovider.cpp" line="291"/>
+        <location filename="../src/common/elevationprovider.cpp" line="294"/>
         <source>Do not &amp;show this dialog again.</source>
         <translation>不要再显示此对话框 (&amp;S)。</translation>
     </message>
@@ -5211,7 +5211,7 @@ and use color and label as above.</source>
         <translation type="vanished">不能从此目录下打开 GLOBE&lt;br/&gt;&lt;i&gt;%1&lt;/i&gt;</translation>
     </message>
     <message>
-        <location filename="../src/common/elevationprovider.cpp" line="264"/>
+        <location filename="../src/common/elevationprovider.cpp" line="263"/>
         <source>Cannot open GLOBE data in directory&lt;br/&gt;&quot;%1&quot;</source>
         <translation>无法打开此目录中的 GLOBE 数据&lt;br/&gt;“%1”</translation>
     </message>
@@ -16000,13 +16000,13 @@ Selected features will %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4366"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4369"/>
         <source>This will restore the size, position and state (maximized, floating or docked) of the main window and all dock windows back to the default layout
 Reset the layout now?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5293"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5296"/>
         <source>Showing main window ... </source>
         <translation type="unfinished"></translation>
     </message>
@@ -16016,42 +16016,42 @@ Reset the layout now?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3873"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3876"/>
         <source>Started.</source>
         <translation>已启动。</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3906"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3909"/>
         <source>&lt;p&gt;Directory structure for Little Navmap files is already complete.&lt;/p&gt;The base directory is&lt;br/&gt;%1&lt;br/&gt;(click to open)&lt;br/&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4333"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4336"/>
         <source>&lt;p&gt;&lt;b&gt;This will reset all options, window layout, dialog layout, aircraft trail, map position history and file histories back to default and will restart %1.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Markers like range rings or traffic patterns as well as scenery, logbook and userpoint databases are not affected.&lt;/p&gt;&lt;p&gt;A copy of the settings file&lt;/p&gt;%2&amp;nbsp;(click to open)&lt;p&gt;will be created in the folder&lt;/p&gt;%3&amp;nbsp;(click to open).&lt;p&gt;This allows you to undo this change.&lt;/p&gt;&lt;p&gt;Reset and restart now?&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5561"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5564"/>
         <source>Computer Name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5561"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5564"/>
         <source>IP Address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5564"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5567"/>
         <source>Scan QR code to open web address&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.&lt;br/&gt;Note that the IP Address can change between reboots.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5562"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5565"/>
         <source>Scan the QR code to open the web address&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5567"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5570"/>
         <source> - QR code for Web Server</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16456,8 +16456,8 @@ Online Network:
         <location filename="../src/gui/mainwindow.cpp" line="3681"/>
         <location filename="../src/gui/mainwindow.cpp" line="3708"/>
         <location filename="../src/gui/mainwindow.cpp" line="3725"/>
-        <location filename="../src/gui/mainwindow.cpp" line="4245"/>
-        <location filename="../src/gui/mainwindow.cpp" line="4257"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4248"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4260"/>
         <source>Do not &amp;show this dialog again.</source>
         <translation>不要再显示此对话框 (&amp;S)。</translation>
     </message>
@@ -16978,12 +16978,12 @@ Reset all messages to show up again now?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3888"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3891"/>
         <source>Little Xpconnect successfully installed.</source>
         <translation>Little Xpconnec已成功安装。</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3889"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3892"/>
         <source>Little Xpconnect installed.</source>
         <translation>Little Xpconnec已安装。</translation>
     </message>
@@ -16992,53 +16992,53 @@ Reset all messages to show up again now?</source>
         <translation type="vanished">&lt;p&gt;Little Navmap 文件的目录结构已完成。&lt;/p&gt;根目录为%1&amp;nbsp;(点击以打开)&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4210"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4213"/>
         <source>X-Plane 11</source>
         <translation>X-Plane 11</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4216"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4219"/>
         <source>X-Plane 12</source>
         <translation>X-Plane 12</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4222"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4225"/>
         <source>MSFS 2020</source>
         <translation>MSFS 2020</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4228"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4231"/>
         <source>MSFS 2024</source>
         <translation>MSFS 2024</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4234"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4237"/>
         <source>FSX or Prepar3D</source>
         <translation>FSX 或 Prepar3D</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4242"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4245"/>
         <source>You are connected to %1 but use the scenery library database of %2.
 Switch to the correct scenery library database in menu &quot;Scenery Library&quot; now or before flying.</source>
         <translation>您正连接至 %1 但使用了 %2 的地景数据库。
 现在或飞行前在菜单 &quot;地景库&quot; 中切换至正确的地景数据库。</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4254"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4257"/>
         <source>You are connected to %1 but no scenery library database was found for this simulator.
 Either install the related simulator and load the scenery library database from menu &quot;Scenery Library&quot; or copy a scenery library database file from another computer.</source>
         <translation>您正连接至 %1 但并没有找到对应的地景库。
 安装对应模拟器并在菜单 &quot;地景库&quot; 中加载，或从另外一台计算机中复制数据库文件。</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4263"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4266"/>
         <source>You are connected to %1 but use the scenery library database of %2.
 Switch to the correct scenery library database for %1 now?</source>
         <translation>您正连接至 %1 但使用了 %2 的地景数据库。
 现在切换为 %1 的数据库 ?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4266"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4269"/>
         <source>Do not &amp;show this dialog again and correct the mode automatically.</source>
         <translation>不再显示此对话框并自动修正模式(&amp;S)。</translation>
     </message>
@@ -17047,30 +17047,30 @@ Switch to the correct scenery library database for %1 now?</source>
         <translation type="vanished">&lt;p&gt;&lt;b&gt;这将会重置所有选项、窗口布局、对话框布局、飞行器轨迹、地图位置历史和文件历史至默认值并重启 %1。&lt;/b&gt;&lt;/p&gt;&lt;p&gt;用户要素例如距离环或者起落航线、地景、记录本和用户航点数据库不会受影响。&lt;/p&gt;&lt;p&gt;设置文件的备份&lt;/p&gt;%2&amp;nbsp;(点击以打开)&lt;p&gt;会被创建于文件夹&lt;/p&gt;%3&amp;nbsp;(点击以打开)。&lt;p&gt;这将允许您撤销该操作。&lt;/p&gt;&lt;p&gt;现在重置并重启?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5168"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5171"/>
         <source>Closing ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5231"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5234"/>
         <source>%1 is loading the scenery library database in the background.
 Really quit and cancel the loading process?</source>
         <translation>%1 正在加载地景库数据中.
 确定退出且取消加载地景?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5233"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5236"/>
         <source>Do not &amp;show this dialog again and cancel loading.</source>
         <oldsource>Do not &amp;show this dialog again and cancel loading in the future.</oldsource>
         <translation>不再显示该对话框(&amp;S)，且取消加载。</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5249"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5252"/>
         <source>Really quit?</source>
         <translation>真的要退出？</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5250"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5253"/>
         <source>Do not &amp;show this dialog again and quit.</source>
         <oldsource>Do not &amp;show this dialog again and quit in the future.</oldsource>
         <translation>不再显示该对话框(&amp;S)，且退出。</translation>
@@ -22864,7 +22864,7 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
         <translation type="vanished">F</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainterairport.cpp" line="941"/>
+        <location filename="../src/mappainter/mappainterairport.cpp" line="945"/>
         <source>Tower</source>
         <translation>塔台</translation>
     </message>
@@ -22873,23 +22873,23 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
         <translation type="vanished">T</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainterairport.cpp" line="941"/>
+        <location filename="../src/mappainter/mappainterairport.cpp" line="945"/>
         <source>T</source>
         <comment>Tower short name</comment>
         <translation>T</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainterairport.cpp" line="976"/>
+        <location filename="../src/mappainter/mappainterairport.cpp" line="981"/>
         <source> x </source>
         <translation> x </translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainterairport.cpp" line="981"/>
+        <location filename="../src/mappainter/mappainterairport.cpp" line="986"/>
         <source> / L</source>
         <translation> / L</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainterairport.cpp" line="988"/>
+        <location filename="../src/mappainter/mappainterairport.cpp" line="993"/>
         <location filename="../src/mappainter/mappainternav.cpp" line="284"/>
         <location filename="../src/mappainter/mappainternav.cpp" line="294"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="200"/>
@@ -22898,8 +22898,8 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
         <translation> / </translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainterairport.cpp" line="1032"/>
-        <location filename="../src/mappainter/mappainterairport.cpp" line="1043"/>
+        <location filename="../src/mappainter/mappainterairport.cpp" line="1037"/>
+        <location filename="../src/mappainter/mappainterairport.cpp" line="1048"/>
         <location filename="../src/mappainter/mappainternav.cpp" line="378"/>
         <location filename="../src/mappainter/mappainternav.cpp" line="378"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1412"/>
@@ -22938,31 +22938,31 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
         <translation type="vanished">°M/T</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainter.cpp" line="937"/>
+        <location filename="../src/mappainter/mappainter.cpp" line="981"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1407"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1442"/>
         <source>°M</source>
         <translation>°M</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainter.cpp" line="937"/>
+        <location filename="../src/mappainter/mappainter.cpp" line="981"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1407"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1442"/>
         <source>°T</source>
         <translation>°T</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainter.cpp" line="1062"/>
+        <location filename="../src/mappainter/mappainter.cpp" line="1106"/>
         <source>%1min</source>
         <translation>%1分</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainter.cpp" line="1091"/>
+        <location filename="../src/mappainter/mappainter.cpp" line="1135"/>
         <source>A%1</source>
         <translation>A%1</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainter.cpp" line="1094"/>
+        <location filename="../src/mappainter/mappainter.cpp" line="1138"/>
         <source>B%2</source>
         <translation>B%2</translation>
     </message>
@@ -22977,14 +22977,14 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
         <translation>下降顶点</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainter.cpp" line="1104"/>
-        <location filename="../src/mappainter/mappainter.cpp" line="1104"/>
+        <location filename="../src/mappainter/mappainter.cpp" line="1148"/>
+        <location filename="../src/mappainter/mappainter.cpp" line="1148"/>
         <source>/</source>
         <translation>/</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainterairport.cpp" line="1038"/>
-        <location filename="../src/mappainter/mappainterairport.cpp" line="1048"/>
+        <location filename="../src/mappainter/mappainterairport.cpp" line="1043"/>
+        <location filename="../src/mappainter/mappainterairport.cpp" line="1053"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1410"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1424"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1444"/>
@@ -23041,7 +23041,7 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
         <translation type="vanished">ALT %1, IND %2%3</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainter.cpp" line="937"/>
+        <location filename="../src/mappainter/mappainter.cpp" line="981"/>
         <source>%1%2</source>
         <translation>%1%2</translation>
     </message>
@@ -33487,172 +33487,172 @@ VORTAC, TACAN or NDB.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1615"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1617"/>
         <source>Apply option changes?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1651"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1653"/>
         <source>Reset all option changes?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1672"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1674"/>
         <source>Reset all options back to default?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1806"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1808"/>
         <source>You changed options that require a restart.
 Restart %1 now?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1818"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1820"/>
         <source>You changed options that need to reload the scenery library.
 
 Reload the scenery library later after restarting.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1820"/>
-        <location filename="../src/options/optionsdialog.cpp" line="1826"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1822"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1828"/>
         <source>Do not &amp;show this dialog again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1824"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1826"/>
         <source>You changed options that need to reload the scenery library.
 
 Open the dialog window &quot;Load Scenery Library&quot; now?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="2588"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2590"/>
         <source>Open Directory to include</source>
         <translation>打开目录以包含</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3452"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3454"/>
         <source>Select directory for map themes</source>
         <translation>选择地图主题目录</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3495"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3497"/>
         <source>Using default user agent:
 &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3497"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3499"/>
         <source>User agent:
 &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3565"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3567"/>
         <source>Weather snapshot file is valid. Using selected for all simulators</source>
         <translation>天气文件有效。将为所有模拟器启用所选</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3599"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3601"/>
         <source>No Active Sky weather snapshot file selected. Using default for ASP5 for %1.</source>
         <translation>没有选择 Active Sky 天气快照文件。为 %1 使用默认 ASP5。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3604"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3606"/>
         <source>No Active Sky weather snapshot file selected. Using default for Active Sky XP 11 for %1.</source>
         <translation>没有选择 Active Sky 天气快照文件。为 %1 使用默认 Active Sky XP11。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3609"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3611"/>
         <source>No Active Sky weather snapshot file selected. Using default for Active Sky XP 12 for %1.</source>
         <translation>没有选择 Active Sky 天气快照文件。为 %1 使用默认 Active Sky XP12。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3614"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3616"/>
         <source>No Active Sky weather snapshot file selected. Using default for Active Sky FS for %1.</source>
         <translation>没有选择 Active Sky 天气快照文件。为 %1 使用默认 Active Sky FS。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3635"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3637"/>
         <source>Weather file is valid. Using selected for X-Plane 11.</source>
         <translation>天气文件有效。将为 X-Plane11.启用所选。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3639"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3641"/>
         <source>Using default weather from X-Plane 11 base path.</source>
         <translation>使用 X-Plane11 根目录的默认天气。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3652"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3654"/>
         <source>Is not a directory.</source>
         <translation>不是一个目录。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3654"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3656"/>
         <source>Weather directory is valid. Using selected for X-Plane 12.</source>
         <translation>天气目录有效。将为 X-Plane12.启用所选。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3658"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3660"/>
         <source>Using default weather from X-Plane 12 base path.</source>
         <translation>使用 X-Plane12 根目录的默认天气。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3672"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3674"/>
         <source>Is not a X-Plane 11 wind file.</source>
         <translation>不是一个有效的 X-Plane 风况文件。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3674"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3676"/>
         <source>X-Plane 11 wind file is valid.</source>
         <translation>X-Plane 11风况文件是有效的。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3677"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3679"/>
         <source>Using default X-Plane 11 wind file.</source>
         <translation>正在使用默认的 X-Plane11 风况文件。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3685"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3687"/>
         <source>Select Active Sky Weather Snapshot File</source>
         <translation>选择 Active Sky 天气快照文件</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3704"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3706"/>
         <source>Select X-Plane 11 METAR File</source>
         <translation>选择 X-Plane11 METAR 文件</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3726"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3728"/>
         <source>Select X-Plane 12 Weather Directory</source>
         <translation>选择 X-Plane12 的天气目录</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3743"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3745"/>
         <source>Select X-Plane 11 Wind File</source>
         <translation>选择 X-Plane11 的风况文件</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3744"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3746"/>
         <source>X-Plane 11 Wind Files %1;;All Files (*)</source>
         <translation>X-Plane 11 风况文件 %1;;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3841"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3843"/>
         <source>No valid address found.</source>
         <translation>无效的地址。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3843"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3845"/>
         <source>Web Server is running at the address:&lt;br/&gt;%1</source>
         <translation>Web服务正运行在:&lt;br/&gt;%1</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4038"/>
-        <location filename="../src/options/optionsdialog.cpp" line="4049"/>
-        <location filename="../src/options/optionsdialog.cpp" line="4060"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4040"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4051"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4062"/>
         <source>Selected font: </source>
         <translation type="unfinished"></translation>
     </message>
@@ -33661,52 +33661,52 @@ Open the dialog window &quot;Load Scenery Library&quot; now?</source>
         <translation type="vanished">Web服务正运行在:&lt;br/&gt;%1</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4145"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4147"/>
         <source>Font too large for user interface. Size was corrected. Maximum is 30 pixels/points.</source>
         <translation>用户界面的字体过大。大小已被修正。最大值为 30像素。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4193"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4195"/>
         <source>&lt;p&gt;Here you can enter a Mapbox User Style URL.&lt;/p&gt;&lt;p&gt;Open the Mapbox Studio, login and click on the three-dot menu button of your style.&lt;br/&gt; Then click on the copy icon of the &quot;Style URL&quot; to add it to the clipboard and enter it below.&lt;/p&gt;&lt;p&gt;A style URL looks like &quot;mapbox://styles/USERNAME/STYLEID&quot;.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://studio.mapbox.com/&quot;&gt;&lt;b&gt;Click here to open the Mapbox Studio page in your browser&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;您可以在这里输入 Mapbox 用户样式的URL.&lt;/p&gt;&lt;p&gt;打开 Mapbox Studio，登录并点击您样式中带有三个点的菜单。&lt;br/&gt; 然后点击并复制图标 &quot;Style URL&quot; 来添加至剪贴板并在下方输入。&lt;/p&gt;&lt;p&gt;一个样式 URL 形如&quot;mapbox://styles/USERNAME/STYLEID&quot;.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://studio.mapbox.com/&quot;&gt;&lt;b&gt;点击此处在浏览器中打开 Mapbox Studio页面&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4200"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4202"/>
         <source>&lt;p&gt;You can also to provide you Mapbox Access Token below if not already done.&lt;br/&gt;You can find the Token on your Mapbox Account page.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://account.mapbox.com/&quot;&gt;&lt;b&gt;Click here to open the Mapbox Account page in your browser&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;您需要在下面提供您的 Mapbox 令牌(Token).&lt;br/&gt;令牌可以在您 Mapbox 账户页面进行获取.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://account.mapbox.com/&quot;&gt;&lt;b&gt;点击此处以在浏览器中打开 Mapbox 账户页面&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4207"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4209"/>
         <source>&lt;p&gt;&lt;b&gt;You have to clear the map cache manually after updating or changing your Mapbox style.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;&lt;b&gt;Click here to open cache folder for the Mapbox user style.&lt;/b&gt;&lt;/a&gt; Backup the folder if needed and then delete the folder contents manually to clear the cache.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;在更新或改变 Mapbox 样式后，您需要手动清理地图缓存.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;&lt;b&gt;点击此处打开 Mapbox 用户样式缓存目录.&lt;/b&gt;&lt;/a&gt; 手动删除目录来清理缓存，必要时请备份.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4226"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4228"/>
         <source> - Enter Mapbox Keys</source>
         <translation> - 输入Mapbox Keys</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4257"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4259"/>
         <source>Mapbox Token is empty.</source>
         <translation>Mapbox令牌(Token)为空。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4260"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4262"/>
         <source>Mapbox User Style not found in URL.</source>
         <translation>Mapbox 用户样式未在URL中找到 。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4263"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4265"/>
         <source>Mapbox Username not found in URL.</source>
         <translation>在URL中未找到Mapbox用户名。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4266"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4268"/>
         <source>Style URL has to start with &quot;mapbox://styles/&quot;.</source>
         <translation>样式URL需要以 &quot;mapbox://styles/&quot; 开头。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4270"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4272"/>
         <source>One or more Mapbox keys are missing. Installation might be incomplete since map themes are missing.</source>
         <translation>一个或多个Mapbox Key丢失。安装可能不完全由于地图主题丢失。</translation>
     </message>
@@ -33760,7 +33760,7 @@ Also show frequency if attached to a radio navaid. </source>
 如果附加到无线电助航设备，同时显示频率。 </translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1878"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1880"/>
         <source>Do not use an update period smaller than %1 seconds for official networks like VATSIM, IVAO or PilotEdge.
 
 Resetting update period back to %1 seconds.</source>
@@ -33769,29 +33769,29 @@ Resetting update period back to %1 seconds.</source>
 将更新周期重置为 %1 秒。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1917"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2505"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2522"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2544"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1919"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2507"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2524"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2546"/>
         <source>&lt;p&gt;Success. First lines in file:&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</source>
         <translation>&lt;p&gt;成功。文件里的第一行是：&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1922"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1924"/>
         <source>&lt;p&gt;Downloaded successfully but the file does not look like a status.txt file.&lt;/p&gt;&lt;p&gt;&lt;b&gt;One of the keys &lt;i&gt;url0&lt;/i&gt; and/or &lt;i&gt;url1&lt;/i&gt; is missing.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;First lines in file:&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</source>
         <translation>&lt;p&gt;下载成功但是文件不像是 status.txt 文件。&lt;/p&gt;&lt;p&gt;&lt;b&gt;以下一个或多个关键词缺失 &lt;i&gt;url0&lt;/i&gt; 和/或 &lt;i&gt;url1&lt;/i&gt;。&lt;/b&gt;&lt;/p&gt;&lt;p&gt;文件第一行是：&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1927"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1929"/>
         <source>&lt;p&gt;Downloaded successfully but the file does not look like a whazzup.txt file.&lt;/p&gt;&lt;p&gt;&lt;b&gt;One of the sections &lt;i&gt;!GENERAL&lt;/i&gt; and/or &lt;i&gt;!CLIENTS&lt;/i&gt; is missing.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;First lines in file:&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</source>
         <translation>&lt;p&gt;下载成功但是文件不像是 whazzup.txt 文件。&lt;/p&gt;&lt;p&gt;&lt;b&gt;缺少 &lt;i&gt;!GENERAL&lt;/i&gt; 或 &lt;i&gt;!CLIENTS&lt;/i&gt; 部分代码。&lt;/b&gt;&lt;/p&gt;&lt;p&gt;文件第一行是：&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1934"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2508"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2525"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2547"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2561"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1936"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2510"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2527"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2549"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2563"/>
         <source>Failed. Reason:
 %1</source>
         <translation>失败。原因是：
@@ -33802,7 +33802,7 @@ Resetting update period back to %1 seconds.</source>
         <translation type="vanished">重置所有选项到默认？</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="2283"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2285"/>
         <source>%1, %2</source>
         <translation>%1, %2</translation>
     </message>
@@ -33811,22 +33811,22 @@ Resetting update period back to %1 seconds.</source>
         <translation type="vanished">&lt;p&gt;成功。文件中第一行 METAR 文本是：&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="2559"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2561"/>
         <source>Success.</source>
         <translation>成功。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3845"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3847"/>
         <source>Web Server is running at addresses:&lt;br/&gt;%1&lt;br/&gt;Click an address to open page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4013"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4015"/>
         <source>Example: &quot;%1&quot;</source>
         <translation>例如：“%1”</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4016"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4018"/>
         <source>&lt;br/&gt;</source>
         <translation>&lt;br/&gt;</translation>
     </message>
@@ -33849,7 +33849,7 @@ Resetting update period back to %1 seconds.</source>
         <translation type="vanished"> </translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4022"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4024"/>
         <source>Pattern is empty. Using default &quot;%1&quot;.</source>
         <translation>模式为空。使用默认“%1”。</translation>
     </message>
@@ -33863,7 +33863,7 @@ Resetting update period back to %1 seconds.</source>
         <translation type="vanished">为用户飞行器航向显示为一个小品红圆圈。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4179"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4181"/>
         <source>%1 - Select font</source>
         <translation>%1 - 已选择的字体</translation>
     </message>
@@ -33872,22 +33872,22 @@ Resetting update period back to %1 seconds.</source>
         <translation type="vanished">&lt;p&gt;成功。结果是：&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="2606"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2608"/>
         <source>Open Directory to exclude from Scenery Loading</source>
         <translation>打开从地景载入中排除的目录</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="2618"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2620"/>
         <source>Open Files to exclude from Scenery Loading</source>
         <translation>打开从地景载入中排除的文件</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="2639"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2641"/>
         <source>Open Directory to exclude from Add-On Recognition</source>
         <translation>打开从插件识别中排除的目录</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3481"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3483"/>
         <source>Open GLOBE data directory</source>
         <translation>打开 GLOBE 数据目录</translation>
     </message>
@@ -33896,8 +33896,8 @@ Resetting update period back to %1 seconds.</source>
         <translation type="vanished">选择用户空域目录</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3512"/>
-        <location filename="../src/options/optionsdialog.cpp" line="3650"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3514"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3652"/>
         <source>Directory does not exist.</source>
         <translation>目录不存在。</translation>
     </message>
@@ -33906,12 +33906,12 @@ Resetting update period back to %1 seconds.</source>
         <translation type="vanished">目录无效。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3521"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3523"/>
         <source>No directory selected.</source>
         <translation>没有选择目录。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3516"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3518"/>
         <source>No valid GLOBE data found.</source>
         <translation>没有找到有效的 GLOBE 数据。</translation>
     </message>
@@ -33979,51 +33979,51 @@ prefixed with &quot;From User&quot;.</source>
         <translation type="unfinished">纵剖图</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3416"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3418"/>
         <source>No keys found in DGML map configuration files.</source>
         <translation>没有在 DGML 地图配置文件中找到密钥(key)。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3424"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3426"/>
         <source> API Key / Username / Token </source>
         <translation> API 密钥(Key) / 用户名 / 令牌(Token) </translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3424"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3426"/>
         <source> Value </source>
         <translation> 值 </translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3438"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3440"/>
         <source>Double click to edit key value</source>
         <translation>双击来编辑key</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3473"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3475"/>
         <source>No map theme directory set.</source>
         <translation>没有设置地图主题目录。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3518"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3520"/>
         <source>Directory and files are valid.</source>
         <translation>目录和文件是有效的。</translation>
-    </message>
-    <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3558"/>
-        <location filename="../src/options/optionsdialog.cpp" line="3631"/>
-        <location filename="../src/options/optionsdialog.cpp" line="3668"/>
-        <source>File does not exist.</source>
-        <translation>文件不存在。</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="3560"/>
         <location filename="../src/options/optionsdialog.cpp" line="3633"/>
         <location filename="../src/options/optionsdialog.cpp" line="3670"/>
+        <source>File does not exist.</source>
+        <translation>文件不存在。</translation>
+    </message>
+    <message>
+        <location filename="../src/options/optionsdialog.cpp" line="3562"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3635"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3672"/>
         <source>Is not a file.</source>
         <translation>不是文件。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3562"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3564"/>
         <source>Is not an Active Sky weather snapshot file.</source>
         <translation>不是 Active Sky 天气快照文件。</translation>
     </message>
@@ -34032,27 +34032,27 @@ prefixed with &quot;From User&quot;.</source>
         <translation type="vanished">天气文件有效。将为所有模拟器启用</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3577"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3579"/>
         <source>No Active Sky weather snapshot found. Active Sky METARs are not available.</source>
         <translation>没有选择 Active Sky 天气快照文件。Active Sky METAR 不可用。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3581"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3583"/>
         <source>Will use default weather snapshot after confirming change.</source>
         <translation>确认更改以后会使用默认的天气快照。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3585"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3587"/>
         <source>No Active Sky weather snapshot file selected. Using default for Active Sky Next for %1.</source>
         <translation>没有选择 Active Sky 天气快照文件。为 %1 使用默认 Active Sky Next。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3589"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3591"/>
         <source>No Active Sky weather snapshot file selected. Using default for AS16 for %1.</source>
         <translation>没有选择 Active Sky 天气快照文件。为 %1 使用默认 AS16。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3594"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3596"/>
         <source>No Active Sky weather snapshot file selected. Using default for ASP4 for %1.</source>
         <translation>没有选择 Active Sky 天气快照文件。为 %1 使用默认 ASP4。</translation>
     </message>
@@ -34085,7 +34085,7 @@ prefixed with &quot;From User&quot;.</source>
         <translation type="vanished">打开 Active Sky 天气快照文件</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3686"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3688"/>
         <source>Active Sky Weather Snapshot Files %1;;All Files (*)</source>
         <translation>Active Sky 天气快照文件 %1;;All Files (*)</translation>
     </message>
@@ -34094,7 +34094,7 @@ prefixed with &quot;From User&quot;.</source>
         <translation type="vanished">打开 X-Plane METAR 文件</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3705"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3707"/>
         <source>X-Plane METAR Files %1;;All Files (*)</source>
         <translation>X-Plane METAR 文件  %1;;所有文件 (*)</translation>
     </message>
@@ -34107,8 +34107,8 @@ prefixed with &quot;From User&quot;.</source>
         <translation type="vanished">X-Plane 风况文件  %1;;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3769"/>
-        <location filename="../src/options/optionsdialog.cpp" line="3777"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3771"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3779"/>
         <source>Memory cache cleared.</source>
         <translation>内存缓存已清空。</translation>
     </message>
@@ -34141,17 +34141,17 @@ This process will run in background and can take a while.</source>
         <translation type="vanished">, </translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3848"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3850"/>
         <source>&amp;Stop Web Server</source>
         <translation>停止 Web 服务器(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3853"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3855"/>
         <source>Web Server is not running.</source>
         <translation>Web 服务器未运行。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3854"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3856"/>
         <source>&amp;Start Web Server</source>
         <translation>启动 Web 服务器(&amp;S)</translation>
     </message>
@@ -34168,22 +34168,22 @@ This process will run in background and can take a while.</source>
         <translation type="vanished">警告：没有找到“index.html”文件。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3878"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3880"/>
         <source>Document root is valid.</source>
         <translation>文档根目录有效。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3898"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3900"/>
         <source>Using default document root &quot;%1&quot;.</source>
         <translation>正在使用默认的文档根目录：“%1”。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3903"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3905"/>
         <source>Not initialized.</source>
         <translation>没有初始化。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3911"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3913"/>
         <source>Open Document Root Directory</source>
         <translation>打开文档根目录</translation>
     </message>
@@ -40887,32 +40887,32 @@ Spaces are replaced with underscores.</oldsource>
         <translation type="vanished">仅能使用参数 -f 和 -d 中的一个</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="257"/>
+        <location filename="../src/main.cpp" line="252"/>
         <source>Initializing ... </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="319"/>
+        <location filename="../src/main.cpp" line="314"/>
         <source>Log files:</source>
         <translation>日志文件：</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="320"/>
+        <location filename="../src/main.cpp" line="315"/>
         <source>Database directory:</source>
         <translation>数据库目录：</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="321"/>
+        <location filename="../src/main.cpp" line="316"/>
         <source>Configuration:</source>
         <translation>配置：</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="406"/>
+        <location filename="../src/main.cpp" line="401"/>
         <source>Checking navdata ... </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="409"/>
+        <location filename="../src/main.cpp" line="404"/>
         <source>Checking databases ... </source>
         <translation type="unfinished"></translation>
     </message>
@@ -41306,7 +41306,7 @@ The range ring is static and does not change with aircraft performance and fuel 
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="111"/>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="108"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="106"/>
         <source>&amp;Latitude and Longitude:</source>
         <translation>经纬度(&amp;L):</translation>
     </message>
@@ -41401,7 +41401,7 @@ and use range ring radii as above.</source>
         <translation>最多 %L1 个值，值范围自 %L2 至 %L3 %dist%。</translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="106"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="104"/>
         <source>&amp;Longitude and Latitude:</source>
         <translation>经纬度(&amp;L):</translation>
     </message>
@@ -41414,46 +41414,46 @@ and use range ring radii as above.</source>
         <translation type="vanished">点击处坐标: %1</translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="87"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="85"/>
         <source>Range Rings</source>
         <translation type="unfinished">距离环</translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="133"/>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="133"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="131"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="131"/>
         <source> - </source>
         <translation> - </translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="133"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="131"/>
         <source>.
 </source>
         <translation>.
 </translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="135"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="133"/>
         <source>Aircraft Performance: </source>
         <translation>飞行器性能: </translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="138"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="136"/>
         <source>%1Estimated range with reserve: %2</source>
         <translation>%1 包含储备油量的预计航程: %2</translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="140"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="138"/>
         <source>%1Estimated range not valid.</source>
         <translation>%1 预计航程不可用。</translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="259"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="257"/>
         <source> </source>
         <comment>Range ring number separator</comment>
         <translation> </translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="265"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="263"/>
         <source> </source>
         <comment>Range ring separator</comment>
         <translation> </translation>
@@ -41462,7 +41462,7 @@ and use range ring radii as above.</source>
 <context>
     <name>RangeRingValidator</name>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="52"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="50"/>
         <source> </source>
         <comment>Range ring separator</comment>
         <translation> </translation>
@@ -41531,39 +41531,39 @@ Click or reload to continue.</source>
 <context>
     <name>Route</name>
     <message>
-        <location filename="../src/route/route.cpp" line="1348"/>
+        <location filename="../src/route/route.cpp" line="1347"/>
         <source> (not found)</source>
         <translation> (未找到)</translation>
     </message>
     <message>
-        <location filename="../src/route/route.cpp" line="3219"/>
+        <location filename="../src/route/route.cpp" line="3218"/>
         <source> / </source>
         <translation> / </translation>
     </message>
     <message>
-        <location filename="../src/route/route.cpp" line="3909"/>
+        <location filename="../src/route/route.cpp" line="3908"/>
         <source>, above %1</source>
         <translation>, above %1</translation>
     </message>
     <message>
-        <location filename="../src/route/route.cpp" line="3911"/>
+        <location filename="../src/route/route.cpp" line="3910"/>
         <source>, below %1</source>
         <translation>, below %1</translation>
     </message>
     <message>
-        <location filename="../src/route/route.cpp" line="3932"/>
-        <location filename="../src/route/route.cpp" line="3943"/>
+        <location filename="../src/route/route.cpp" line="3931"/>
+        <location filename="../src/route/route.cpp" line="3942"/>
         <source> %1</source>
         <translation> %1</translation>
     </message>
     <message>
-        <location filename="../src/route/route.cpp" line="3974"/>
+        <location filename="../src/route/route.cpp" line="3973"/>
         <source>FLIGHTPLAN</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/route/route.cpp" line="3931"/>
-        <location filename="../src/route/route.cpp" line="3943"/>
+        <location filename="../src/route/route.cpp" line="3930"/>
+        <location filename="../src/route/route.cpp" line="3942"/>
         <source>%L1°, %L2</source>
         <translation>%L1°, %L2</translation>
     </message>

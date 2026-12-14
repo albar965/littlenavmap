@@ -5279,24 +5279,24 @@ e usar a cor e o rótulo acima.</translation>
         <translation type="vanished">&lt;p&gt;Os dados de elevação online, que são usados por padrão para o perfil de elevação, são limitados e contêm muitos erros.&lt;br/&gt;Portanto, é recomendável baixar e usar os dados de elevação offline do GLOBE, que fornecem cobertura mundial.&lt;/p&gt;&lt;p&gt;vá ao menu principal -&gt; &quot;Configurações&quot; -&gt; &quot;e, em seguida, para a página &quot;Cache e arquivos&quot; para adicionar os dados GLOBE.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;Clique aqui para mais informações no manual online do Little Navmap&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/common/elevationprovider.cpp" line="270"/>
+        <location filename="../src/common/elevationprovider.cpp" line="269"/>
         <source>GLOBE elevation data directory is not valid:&lt;br/&gt;&quot;%1&quot;&lt;br/&gt;&lt;br/&gt;Go to menu &quot;Tools&quot; -&amp;gt; &quot;Options&quot; and then&lt;br/&gt;to page &quot;Elevation Data&quot;. Then click &quot;Select Directory&quot; and&lt;br/&gt;select the correct place with the GLOBE elevation files.</source>
         <comment>Keep instructions in sync with translated menus</comment>
         <translation>O diretório de dados de elevação do GLOBE não é válido:&lt;br/&gt;&quot;%1&quot;&lt;br/&gt;&lt;br/&gt;Vá para o menu &quot;Configurações&quot; -&amp;gt; &quot;Opções&quot; e, em seguida,&lt;br/&gt;para a página &quot;Dados de Elevação&quot;. Em seguida, clique em &quot;Selecionar Diretório&quot; e&lt;br/&gt;selecione o local correto com os arquivos de elevação do GLOBE.</translation>
     </message>
     <message>
-        <location filename="../src/common/elevationprovider.cpp" line="281"/>
+        <location filename="../src/common/elevationprovider.cpp" line="284"/>
         <source>&lt;p&gt;The online elevation data which is used by default for the elevation profile is limited and has issues.&lt;br/&gt;Therefore, it is strongly recommended to download and use the offline GLOBE elevation data which provides world wide coverage and significantly faster calculation.&lt;/p&gt;&lt;p&gt;Go to the main menu -&amp;gt; &quot;Tools&quot; -&amp;gt; &quot;Options&quot; and then to page &quot;Elevation Data&quot;. Follow the instructions on the options page to add the GLOBE data.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;Click here for more information in the Little Navmap online manual&lt;/a&gt;&lt;/p&gt;</source>
         <comment>Keep instructions in sync with translated menus</comment>
         <translation>&lt;p&gt;Os dados de elevação online usados por padrão no perfil de elevação são limitados e apresentam problemas.&lt;br/&gt;Portanto, é altamente recomendável baixar e usar os dados de elevação offline do GLOBE, que oferecem cobertura mundial e cálculo significativamente mais rápido.&lt;/p&gt;&lt;p&gt;Vá para o menu principal -&amp;gt; &quot;Configurações&quot; -&amp;gt; &quot;Opções&quot; e, em seguida, para a página &quot;Dados de Elevação&quot;. Siga as instruções na página de opções para adicionar os dados do GLOBE.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;Clique aqui para mais informações no manual online do Little Navmap&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/common/elevationprovider.cpp" line="291"/>
+        <location filename="../src/common/elevationprovider.cpp" line="294"/>
         <source>Do not &amp;show this dialog again.</source>
         <translation>Não &amp;mostrar este diálogo novamente.</translation>
     </message>
     <message>
-        <location filename="../src/common/elevationprovider.cpp" line="264"/>
+        <location filename="../src/common/elevationprovider.cpp" line="263"/>
         <source>Cannot open GLOBE data in directory&lt;br/&gt;&quot;%1&quot;</source>
         <oldsource>Cannot open GLOBE data in directory&lt;br/&gt;&lt;i&gt;%1&lt;/i&gt;</oldsource>
         <translation>Não foi possível abrir os dados GLOBE no diretório&lt;br/&gt;&quot;%1&quot;</translation>
@@ -8345,7 +8345,7 @@ Cruzeiro %alt%</translation>
         <translation>&lt;p style=&quot;font-size: large; font-weight: 900;&quot;&gt;Faça uma doação para manter o Little Navmap no ar!&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;Se o Little Navmap já guiou você por mais voos do que dá para contar, talvez seja a hora de retribuir com uma pequena ajuda. Doe um pouco e ajude o Little Navmap a continuar voando!&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;Já doou?&lt;br/&gt;Basta ignorar isto, sentir-se orgulhoso e clicar em &quot;Não mostrar isso novamente por um tempo&quot;.&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;&lt;a href=&quot;%1&quot;&gt;Clique aqui para ir à página de doações&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3873"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3876"/>
         <source>Started.</source>
         <translation>Iniciado.</translation>
     </message>
@@ -8997,7 +8997,7 @@ Redefinir todas as mensagens para serem exibidas novamente agora?</translation>
         <translation type="vanished">&lt;p&gt;&lt;b&gt;Isso redefinirá todas as opções, layout de janela, layout de diálogos, trilha da aeronave, histórico de posições do mapa e históricos de arquivos para o padrão e reiniciará o %1.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Marcadores do mapa, como anéis de alcance ou circuitos de tráfego, bem como os bancos de dados de cenários, logbook e userpoints, não serão afetados.&lt;/p&gt;&lt;p&gt;Uma cópia do arquivo de configurações&lt;/p&gt;%2&amp;nbsp;(clique para abrir)&lt;p&gt;será criada na pasta&lt;/p&gt;%3&amp;nbsp;(clique para abrir).&lt;p&gt;Isso permite desfazer essa alteração.&lt;/p&gt;&lt;p&gt;Redefinir e reiniciar agora?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5293"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5296"/>
         <source>Showing main window ... </source>
         <translation>Exibindo janela principal ... </translation>
     </message>
@@ -9016,54 +9016,54 @@ Redefinir todas as mensagens para serem exibidas novamente agora?</translation>
         <translation type="vanished">&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; white-space: pre; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Bem-vindo ao Little Navmap&lt;/h2&gt;&lt;p&gt;Parece que esta é a primeira vez que você está instalando o programa.&lt;/p&gt;&lt;p&gt;A seguir, várias janelas de diálogo e uma página da web&lt;br/&gt;serão abertas para orientá-lo nos primeiros passos:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Página da web no manual do usuário online exibindo&lt;br/&gt;informações importantes para novos usuários.&lt;/li&gt;&lt;li&gt;Uma janela de diálogo que permite criar uma&lt;br/&gt;estrutura de diretórios para salvar seus arquivos.&lt;br/&gt;Você pode fazer isso depois no menu &quot;Configurações&quot; -&gt; &quot;Criar Estrutura de Diretórios para Salvar Arquivos&quot;.&lt;br/&gt;Esta etapa é opcional.&lt;/li&gt;&lt;li&gt;A janela de diálogo &quot;Carregar Biblioteca de Cenários&quot; é aberta para carregar&lt;br/&gt;o cenário do simulador no banco de dados do Little Navmap.&lt;br/&gt;Esse processo é executado em segundo plano.&lt;br/&gt;Você pode iniciar isso manualmente no menu&lt;br/&gt;&quot;Biblioteca de Cenários&quot; -&gt; &quot;Carregar Biblioteca de Cenários&quot;.&lt;/li&gt;&lt;li&gt;A janela de diálogo de conexão é aberta, permitindo conectar o Little Navmap&lt;br/&gt;a um simulador durante o voo.&lt;br/&gt;Faça isso manualmente no menu &quot;Configurações&quot; -&gt; &quot;Conectar ao Flight Simulator&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Você também pode pular todas essas etapas e executá-las depois.&lt;/p&gt;&lt;p&gt;Consulte o menu Ajuda para acessar o manual do usuário online e os tutoriais.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3888"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3891"/>
         <source>Little Xpconnect successfully installed.</source>
         <translation>Little Xpconnect instalado com sucesso.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3889"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3892"/>
         <source>Little Xpconnect installed.</source>
         <translation>Little Xpconnect instalado.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3906"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3909"/>
         <source>&lt;p&gt;Directory structure for Little Navmap files is already complete.&lt;/p&gt;The base directory is&lt;br/&gt;%1&lt;br/&gt;(click to open)&lt;br/&gt;</source>
         <translation>&lt;p&gt;A estrutura de diretórios para os arquivos do Little Navmap já está completa.&lt;/p&gt;O diretório base é&lt;br/&gt;%1&lt;br/&gt;(clique para abrir)&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4333"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4336"/>
         <source>&lt;p&gt;&lt;b&gt;This will reset all options, window layout, dialog layout, aircraft trail, map position history and file histories back to default and will restart %1.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Markers like range rings or traffic patterns as well as scenery, logbook and userpoint databases are not affected.&lt;/p&gt;&lt;p&gt;A copy of the settings file&lt;/p&gt;%2&amp;nbsp;(click to open)&lt;p&gt;will be created in the folder&lt;/p&gt;%3&amp;nbsp;(click to open).&lt;p&gt;This allows you to undo this change.&lt;/p&gt;&lt;p&gt;Reset and restart now?&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Isso redefinirá todas as opções, o layout de janelas, o layout de diálogos, a trilha da aeronave, o histórico de posições do mapa e os históricos de arquivos para o padrão e reiniciará o %1.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Markers como range rings ou traffic patterns, bem como os bancos de dados de cenários, logbook e Userpoint, não são afetados.&lt;/p&gt;&lt;p&gt;Uma cópia do arquivo de configurações&lt;/p&gt;%2&amp;nbsp;(clique para abrir)&lt;p&gt;será criada na pasta&lt;/p&gt;%3&amp;nbsp;(clique para abrir).&lt;p&gt;Isso permite desfazer essa alteração.&lt;/p&gt;&lt;p&gt;Redefinir e reiniciar agora?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4366"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4369"/>
         <source>This will restore the size, position and state (maximized, floating or docked) of the main window and all dock windows back to the default layout
 Reset the layout now?</source>
         <translation>Isso restaurará o tamanho, a posição e o estado (maximizada, flutuante ou encaixada) da janela principal e de todas as janelas encaixáveis de volta para o layout padrão
 Redefinir o layout agora?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5561"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5564"/>
         <source>Computer Name</source>
         <translation>Nome do Computador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5561"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5564"/>
         <source>IP Address</source>
         <translation>Endereço IP</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5564"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5567"/>
         <source>Scan QR code to open web address&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.&lt;br/&gt;Note that the IP Address can change between reboots.</source>
         <translation>Escaneie o código QR para abrir o endereço web&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.&lt;br/&gt;Observe que o endereço IP pode mudar entre reinicializações.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5562"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5565"/>
         <source>Scan the QR code to open the web address&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.</source>
         <translation>Escaneie o código QR para abrir o endereço web&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5567"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5570"/>
         <source> - QR code for Web Server</source>
         <translation> - Código QR do Servidor Web</translation>
     </message>
@@ -9072,32 +9072,32 @@ Redefinir o layout agora?</translation>
         <translation type="vanished">&lt;p&gt;A estrutura de diretórios para os arquivos do Little Navmap já está completa.&lt;/p&gt;O diretório base é %1&amp;nbsp;(clique para abrir)&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4210"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4213"/>
         <source>X-Plane 11</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4216"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4219"/>
         <source>X-Plane 12</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4222"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4225"/>
         <source>MSFS 2020</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4228"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4231"/>
         <source>MSFS 2024</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4234"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4237"/>
         <source>FSX or Prepar3D</source>
         <translation>FSX ou Prepar3D</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4242"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4245"/>
         <source>You are connected to %1 but use the scenery library database of %2.
 Switch to the correct scenery library database in menu &quot;Scenery Library&quot; now or before flying.</source>
         <oldsource>You are connected to %1 but use the scenery library database of %2.
@@ -9106,21 +9106,21 @@ Switch to the correct scenery library database in menu &quot;Scenery Library&quo
 Altere para o banco de dados correto da biblioteca de cenários no menu &quot;Biblioteca de Cenários&quot; agora ou antes de voar.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4254"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4257"/>
         <source>You are connected to %1 but no scenery library database was found for this simulator.
 Either install the related simulator and load the scenery library database from menu &quot;Scenery Library&quot; or copy a scenery library database file from another computer.</source>
         <translation>Você está conectado a %1, mas nenhum banco de dados da biblioteca de cenários foi encontrado para este simulador.
 Instale o simulador correspondente e carregue o banco de dados da biblioteca de cenários no menu &quot;Biblioteca de Cenários&quot; ou copie um arquivo de banco de dados da biblioteca de cenários de outro computador.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4263"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4266"/>
         <source>You are connected to %1 but use the scenery library database of %2.
 Switch to the correct scenery library database for %1 now?</source>
         <translation>Você está conectado a %1, mas está usando o banco de dados da biblioteca de cenários de %2.
 Deseja alterar para o banco de dados correto da biblioteca de cenários para %1 agora?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4266"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4269"/>
         <source>Do not &amp;show this dialog again and correct the mode automatically.</source>
         <translation>Não &amp;mostrar este diálogo novamente e corrigir o modo automaticamente.</translation>
     </message>
@@ -9129,7 +9129,7 @@ Deseja alterar para o banco de dados correto da biblioteca de cenários para %1 
         <translation type="vanished">&lt;p&gt;&lt;b&gt;Isso irá redefinir todas as opções, layout da janela, layout do diálogo, rastro da aeronave, histórico de posição do mapa e históricos de arquivos para o padrão e reiniciar %1.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Recursos do usuário como anéis de alcance ou padrões de tráfego, bem como bancos de dados de cenários, logbook e userpoint não são afetados.&lt;/p&gt;&lt;p&gt;Uma cópia do arquivo de configurações&lt;/p&gt;%2&amp;nbsp;(clique para abrir)&lt;p&gt;será criada na pasta&lt;/p&gt;%3&amp;nbsp;(clique para abrir).&lt;p&gt;Isso permite que você desfaça essa alteração.&lt;/p&gt;&lt;p&gt;Redefinir e reiniciar agora?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5168"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5171"/>
         <source>Closing ...</source>
         <translation>Fechando ...</translation>
     </message>
@@ -9138,7 +9138,7 @@ Deseja alterar para o banco de dados correto da biblioteca de cenários para %1 
         <translation type="vanished">&lt;b&gt;Isso redefinirá todas as opções, layout da janela, layout da caixa de diálogo, trilha da aeronave, histórico de posição do mapa e histórico de arquivos de volta ao padrão e reiniciará %1.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;Recursos do usuário, como anéis de alcance ou padrões, bem como cenários, logbook e bancos de dados de userpoints não são afetados.&lt;br/&gt;&lt;br/&gt;Uma cópia do arquivo de configurações&lt;br/&gt;&lt;br/&gt;&quot;%2&quot;&lt;br/&gt;&lt;br/&gt;será criado na pasta&lt;br/&gt;&lt;br/&gt;&quot;%3&quot;&lt;br/&gt;&lt;br/&gt;que permite desfazer esta alteração.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5231"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5234"/>
         <source>%1 is loading the scenery library database in the background.
 Really quit and cancel the loading process?</source>
         <translatorcomment>%1 está carregando o banco de dados da biblioteca de cenários em segundo plano.
@@ -9147,17 +9147,17 @@ Realmente sair e cancelar o processo de carregamento?</translatorcomment>
 Deseja realmente sair e cancelar o processo de carregamento?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5233"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5236"/>
         <source>Do not &amp;show this dialog again and cancel loading.</source>
         <translation>Não &amp;mostrar este diálogo novamente e cancelar o carregamento.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5249"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5252"/>
         <source>Really quit?</source>
         <translation>Deseja realmente sair?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5250"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5253"/>
         <source>Do not &amp;show this dialog again and quit.</source>
         <translation>Não &amp;mostrar este diálogo novamente e sair.</translation>
     </message>
@@ -16103,8 +16103,8 @@ Local: %2</translation>
         <location filename="../src/gui/mainwindow.cpp" line="3681"/>
         <location filename="../src/gui/mainwindow.cpp" line="3708"/>
         <location filename="../src/gui/mainwindow.cpp" line="3725"/>
-        <location filename="../src/gui/mainwindow.cpp" line="4245"/>
-        <location filename="../src/gui/mainwindow.cpp" line="4257"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4248"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4260"/>
         <source>Do not &amp;show this dialog again.</source>
         <translation>Não &amp;exibir este diálogo novamente.</translation>
     </message>
@@ -24110,7 +24110,7 @@ Você pode salvar os marcadores do mapa atuais pelo menu &quot;Marcadores&quot; 
 <context>
     <name>MapPainter</name>
     <message>
-        <location filename="../src/mappainter/mappainterairport.cpp" line="988"/>
+        <location filename="../src/mappainter/mappainterairport.cpp" line="993"/>
         <location filename="../src/mappainter/mappainternav.cpp" line="284"/>
         <location filename="../src/mappainter/mappainternav.cpp" line="294"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="200"/>
@@ -24119,24 +24119,24 @@ Você pode salvar os marcadores do mapa atuais pelo menu &quot;Marcadores&quot; 
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainterairport.cpp" line="981"/>
+        <location filename="../src/mappainter/mappainterairport.cpp" line="986"/>
         <source> / L</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainterairport.cpp" line="941"/>
+        <location filename="../src/mappainter/mappainterairport.cpp" line="945"/>
         <source>T</source>
         <comment>Tower short name</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainterairport.cpp" line="976"/>
+        <location filename="../src/mappainter/mappainterairport.cpp" line="981"/>
         <source> x </source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainterairport.cpp" line="1032"/>
-        <location filename="../src/mappainter/mappainterairport.cpp" line="1043"/>
+        <location filename="../src/mappainter/mappainterairport.cpp" line="1037"/>
+        <location filename="../src/mappainter/mappainterairport.cpp" line="1048"/>
         <location filename="../src/mappainter/mappainternav.cpp" line="378"/>
         <location filename="../src/mappainter/mappainternav.cpp" line="378"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1412"/>
@@ -24146,8 +24146,8 @@ Você pode salvar os marcadores do mapa atuais pelo menu &quot;Marcadores&quot; 
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainterairport.cpp" line="1038"/>
-        <location filename="../src/mappainter/mappainterairport.cpp" line="1048"/>
+        <location filename="../src/mappainter/mappainterairport.cpp" line="1043"/>
+        <location filename="../src/mappainter/mappainterairport.cpp" line="1053"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1410"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1424"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1444"/>
@@ -24228,28 +24228,28 @@ Você pode salvar os marcadores do mapa atuais pelo menu &quot;Marcadores&quot; 
         <translation type="vanished">Nenhum</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainter.cpp" line="937"/>
+        <location filename="../src/mappainter/mappainter.cpp" line="981"/>
         <source>%1%2</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainter.cpp" line="1062"/>
+        <location filename="../src/mappainter/mappainter.cpp" line="1106"/>
         <source>%1min</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainter.cpp" line="1091"/>
+        <location filename="../src/mappainter/mappainter.cpp" line="1135"/>
         <source>A%1</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainter.cpp" line="1094"/>
+        <location filename="../src/mappainter/mappainter.cpp" line="1138"/>
         <source>B%2</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainter.cpp" line="1104"/>
-        <location filename="../src/mappainter/mappainter.cpp" line="1104"/>
+        <location filename="../src/mappainter/mappainter.cpp" line="1148"/>
+        <location filename="../src/mappainter/mappainter.cpp" line="1148"/>
         <source>/</source>
         <translation></translation>
     </message>
@@ -24326,7 +24326,7 @@ Você pode salvar os marcadores do mapa atuais pelo menu &quot;Marcadores&quot; 
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainterairport.cpp" line="941"/>
+        <location filename="../src/mappainter/mappainterairport.cpp" line="945"/>
         <source>Tower</source>
         <translation>Torre</translation>
     </message>
@@ -24336,14 +24336,14 @@ Você pode salvar os marcadores do mapa atuais pelo menu &quot;Marcadores&quot; 
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainter.cpp" line="937"/>
+        <location filename="../src/mappainter/mappainter.cpp" line="981"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1407"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1442"/>
         <source>°M</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainter.cpp" line="937"/>
+        <location filename="../src/mappainter/mappainter.cpp" line="981"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1407"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1442"/>
         <source>°T</source>
@@ -30374,7 +30374,7 @@ Valores menores aproximarão o zoom de um aeroporto ou navaid.
         <translation>Frequência ATIS / ASOS / AWOS</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3686"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3688"/>
         <source>Active Sky Weather Snapshot Files %1;;All Files (*)</source>
         <translation>Arquivos de Snapshot Meteorológico do Active Sky %1;;Todos os Arquivos (*)</translation>
     </message>
@@ -34541,7 +34541,7 @@ Also show frequency if attached to a radio navaid. </source>
 Também exibir a frequência se anexado a um auxílio de radionavegação. </translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1878"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1880"/>
         <source>Do not use an update period smaller than %1 seconds for official networks like VATSIM, IVAO or PilotEdge.
 
 Resetting update period back to %1 seconds.</source>
@@ -34550,65 +34550,65 @@ Resetting update period back to %1 seconds.</source>
 Redefinindo o período de atualização de volta para %1 segundos.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1917"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2505"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2522"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2544"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1919"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2507"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2524"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2546"/>
         <source>&lt;p&gt;Success. First lines in file:&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</source>
         <translation>&lt;p&gt;Sucesso. Primeiras linhas do arquivo:&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1927"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1929"/>
         <source>&lt;p&gt;Downloaded successfully but the file does not look like a whazzup.txt file.&lt;/p&gt;&lt;p&gt;&lt;b&gt;One of the sections &lt;i&gt;!GENERAL&lt;/i&gt; and/or &lt;i&gt;!CLIENTS&lt;/i&gt; is missing.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;First lines in file:&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</source>
         <translation>&lt;p&gt;Baixado com sucesso, mas o arquivo não se parece com um arquivo whazzup.txt.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Uma das seções &lt;i&gt;!GENERAL&lt;/i&gt; e/ou &lt;i&gt;!CLIENTS&lt;/i&gt; está ausente.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Primeiras linhas do arquivo:&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="2283"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2285"/>
         <source>%1, %2</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="2588"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2590"/>
         <source>Open Directory to include</source>
         <translation>Abrir Diretório para Inclusão</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3452"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3454"/>
         <source>Select directory for map themes</source>
         <translation>Selecionar diretório para temas de mapa</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3473"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3475"/>
         <source>No map theme directory set.</source>
         <translation>Nenhum diretório de temas de mapa definido.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3599"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3601"/>
         <source>No Active Sky weather snapshot file selected. Using default for ASP5 for %1.</source>
         <translation>Nenhum arquivo de snapshot de meteorologia do Active Sky selecionado. Usando o padrão do ASP5 para %1.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3604"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3606"/>
         <source>No Active Sky weather snapshot file selected. Using default for Active Sky XP 11 for %1.</source>
         <translation>Nenhum arquivo de snapshot de meteorologia do Active Sky selecionado. Usando o padrão do Active Sky XP 11 para %1.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3609"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3611"/>
         <source>No Active Sky weather snapshot file selected. Using default for Active Sky XP 12 for %1.</source>
         <translation>Nenhum arquivo de snapshot de meteorologia do Active Sky selecionado. Usando o padrão do Active Sky XP 12 para %1.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3614"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3616"/>
         <source>No Active Sky weather snapshot file selected. Using default for Active Sky FS for %1.</source>
         <translation>Nenhum arquivo de snapshot de meteorologia do Active Sky selecionado. Usando o padrão do Active Sky FS para %1.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3841"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3843"/>
         <source>No valid address found.</source>
         <translation>Nenhum endereço válido encontrado.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3843"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3845"/>
         <source>Web Server is running at the address:&lt;br/&gt;%1</source>
         <translation>O Servidor Web está em execução no endereço:&lt;br/&gt;%1</translation>
     </message>
@@ -34617,52 +34617,52 @@ Redefinindo o período de atualização de volta para %1 segundos.</translation>
         <translation type="vanished">O Servidor Web está em execução nos endereços:&lt;br/&gt;%1</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4145"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4147"/>
         <source>Font too large for user interface. Size was corrected. Maximum is 30 pixels/points.</source>
         <translation>Fonte grande demais para a interface do usuário. O tamanho foi corrigido. O máximo é 30 pixels/pontos.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4193"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4195"/>
         <source>&lt;p&gt;Here you can enter a Mapbox User Style URL.&lt;/p&gt;&lt;p&gt;Open the Mapbox Studio, login and click on the three-dot menu button of your style.&lt;br/&gt; Then click on the copy icon of the &quot;Style URL&quot; to add it to the clipboard and enter it below.&lt;/p&gt;&lt;p&gt;A style URL looks like &quot;mapbox://styles/USERNAME/STYLEID&quot;.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://studio.mapbox.com/&quot;&gt;&lt;b&gt;Click here to open the Mapbox Studio page in your browser&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;Aqui você pode inserir uma URL de Estilo de Usuário do Mapbox.&lt;/p&gt;&lt;p&gt;Abra o Mapbox Studio, faça login e clique no botão de menu de três pontos do seu estilo.&lt;br/&gt; Depois, clique no ícone de cópia da &quot;Style URL&quot; para copiá-la para a área de transferência e colá-la abaixo.&lt;/p&gt;&lt;p&gt;Uma URL de estilo é semelhante a &quot;mapbox://styles/USERNAME/STYLEID&quot;.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://studio.mapbox.com/&quot;&gt;&lt;b&gt;Clique aqui para abrir a página do Mapbox Studio no navegador&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4200"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4202"/>
         <source>&lt;p&gt;You can also to provide you Mapbox Access Token below if not already done.&lt;br/&gt;You can find the Token on your Mapbox Account page.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://account.mapbox.com/&quot;&gt;&lt;b&gt;Click here to open the Mapbox Account page in your browser&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;Você também pode informar seu Token de Acesso do Mapbox abaixo, caso ainda não o tenha feito.&lt;br/&gt;Você encontra o Token na página da sua Conta Mapbox.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://account.mapbox.com/&quot;&gt;&lt;b&gt;Clique aqui para abrir a página da Conta Mapbox no navegador&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4207"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4209"/>
         <source>&lt;p&gt;&lt;b&gt;You have to clear the map cache manually after updating or changing your Mapbox style.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;&lt;b&gt;Click here to open cache folder for the Mapbox user style.&lt;/b&gt;&lt;/a&gt; Backup the folder if needed and then delete the folder contents manually to clear the cache.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Você precisa limpar o cache do mapa manualmente após atualizar ou alterar seu estilo do Mapbox.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;&lt;b&gt;Clique aqui para abrir a pasta de cache do estilo de usuário do Mapbox.&lt;/b&gt;&lt;/a&gt; Faça backup da pasta se necessário e depois exclua o conteúdo da pasta manualmente para limpar o cache.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4226"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4228"/>
         <source> - Enter Mapbox Keys</source>
         <translation> - Inserir Chaves do Mapbox</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4257"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4259"/>
         <source>Mapbox Token is empty.</source>
         <translation>O Token do Mapbox está vazio.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4260"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4262"/>
         <source>Mapbox User Style not found in URL.</source>
         <translation>Estilo de usuário do Mapbox não encontrado na URL.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4263"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4265"/>
         <source>Mapbox Username not found in URL.</source>
         <translation>Nome de usuário do Mapbox não encontrado na URL.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4266"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4268"/>
         <source>Style URL has to start with &quot;mapbox://styles/&quot;.</source>
         <translation>A URL do estilo precisa começar com &quot;mapbox://styles/&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4270"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4272"/>
         <source>One or more Mapbox keys are missing. Installation might be incomplete since map themes are missing.</source>
         <translation>Uma ou mais chaves do Mapbox estão ausentes. A instalação pode estar incompleta, pois faltam temas de mapa.</translation>
     </message>
@@ -34671,82 +34671,82 @@ Redefinindo o período de atualização de volta para %1 segundos.</translation>
         <translation type="vanished">&lt;p&gt;Sucesso. Primeiros METARs no arquivo:&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="2559"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2561"/>
         <source>Success.</source>
         <translation>Sucesso.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3635"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3637"/>
         <source>Weather file is valid. Using selected for X-Plane 11.</source>
         <translation>O arquivo meteorológico é válido. Usando o selecionado para o X-Plane 11.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3639"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3641"/>
         <source>Using default weather from X-Plane 11 base path.</source>
         <translation>Usando a meteorologia padrão do caminho base do X-Plane 11.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3652"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3654"/>
         <source>Is not a directory.</source>
         <translation>Não é um diretório.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3654"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3656"/>
         <source>Weather directory is valid. Using selected for X-Plane 12.</source>
         <translation>O diretório de meteorologia é válido. Usando o selecionado para o X-Plane 12.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3658"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3660"/>
         <source>Using default weather from X-Plane 12 base path.</source>
         <translation>Usando a meteorologia padrão do caminho base do X-Plane 12.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3672"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3674"/>
         <source>Is not a X-Plane 11 wind file.</source>
         <translation>Não é um arquivo de vento do X-Plane 11.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3674"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3676"/>
         <source>X-Plane 11 wind file is valid.</source>
         <translation>O arquivo de vento do X-Plane 11 é válido.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3677"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3679"/>
         <source>Using default X-Plane 11 wind file.</source>
         <translation>Usando o arquivo de vento padrão do X-Plane 11.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3685"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3687"/>
         <source>Select Active Sky Weather Snapshot File</source>
         <translation>Selecionar Arquivo de Snapshot de Meteorologia do Active Sky</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3704"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3706"/>
         <source>Select X-Plane 11 METAR File</source>
         <translation>Selecionar Arquivo METAR do X-Plane 11</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3726"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3728"/>
         <source>Select X-Plane 12 Weather Directory</source>
         <translation>Selecionar Diretório de Meteorologia do X-Plane 12</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3743"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3745"/>
         <source>Select X-Plane 11 Wind File</source>
         <translation>Selecionar Arquivo de Vento do X-Plane 11</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3744"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3746"/>
         <source>X-Plane 11 Wind Files %1;;All Files (*)</source>
         <translation>Arquivos de Vento do X-Plane 11 %1;;Todos os Arquivos (*)</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4013"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4015"/>
         <source>Example: &quot;%1&quot;</source>
         <translation>Exemplo: &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4016"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4018"/>
         <source>&lt;br/&gt;</source>
         <translation></translation>
     </message>
@@ -34759,19 +34759,19 @@ Redefinindo o período de atualização de volta para %1 segundos.</translation>
         <translation type="vanished">Não permitidos são:  \  /  :  &apos;  *  &amp;amp;  &amp;gt;  &amp;lt;  ?  $  |</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4022"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4024"/>
         <source>Pattern is empty. Using default &quot;%1&quot;.</source>
         <translation>O padrão está vazio. Usando o padrão &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4038"/>
-        <location filename="../src/options/optionsdialog.cpp" line="4049"/>
-        <location filename="../src/options/optionsdialog.cpp" line="4060"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4040"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4051"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4062"/>
         <source>Selected font: </source>
         <translation>Fonte selecionada: </translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4179"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4181"/>
         <source>%1 - Select font</source>
         <translation>%1 - Selecionar fonte</translation>
     </message>
@@ -34780,7 +34780,7 @@ Redefinindo o período de atualização de volta para %1 segundos.</translation>
         <translation type="vanished">&lt;p&gt;Sucesso. Resultado:&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="2618"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2620"/>
         <source>Open Files to exclude from Scenery Loading</source>
         <translation>Abrir Arquivos para Excluir do Carregamento de Cenários</translation>
     </message>
@@ -34789,8 +34789,8 @@ Redefinindo o período de atualização de volta para %1 segundos.</translation>
         <translation type="vanished">Selecionar Diretório para Espaços Aéreos do Usuário</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3512"/>
-        <location filename="../src/options/optionsdialog.cpp" line="3650"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3514"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3652"/>
         <source>Directory does not exist.</source>
         <translation>O diretório não existe.</translation>
     </message>
@@ -34799,31 +34799,31 @@ Redefinindo o período de atualização de volta para %1 segundos.</translation>
         <translation type="vanished">O diretório é válido.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3516"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3518"/>
         <source>No valid GLOBE data found.</source>
         <translation>Nenhum dado válido do GLOBE encontrado.</translation>
-    </message>
-    <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3558"/>
-        <location filename="../src/options/optionsdialog.cpp" line="3631"/>
-        <location filename="../src/options/optionsdialog.cpp" line="3668"/>
-        <source>File does not exist.</source>
-        <translation>O arquivo não existe.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="3560"/>
         <location filename="../src/options/optionsdialog.cpp" line="3633"/>
         <location filename="../src/options/optionsdialog.cpp" line="3670"/>
+        <source>File does not exist.</source>
+        <translation>O arquivo não existe.</translation>
+    </message>
+    <message>
+        <location filename="../src/options/optionsdialog.cpp" line="3562"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3635"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3672"/>
         <source>Is not a file.</source>
         <translation>Não é um arquivo.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3562"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3564"/>
         <source>Is not an Active Sky weather snapshot file.</source>
         <translation>Não é um arquivo de snapshot de meteorologia do Active Sky.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3565"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3567"/>
         <source>Weather snapshot file is valid. Using selected for all simulators</source>
         <translation>O arquivo de snapshot de meteorologia é válido. Usando o selecionado para todos os simuladores</translation>
     </message>
@@ -34856,7 +34856,7 @@ Redefinindo o período de atualização de volta para %1 segundos.</translation>
         <translation type="vanished">Abrir Arquivo METAR do X-Plane</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3705"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3707"/>
         <source>X-Plane METAR Files %1;;All Files (*)</source>
         <translation>Arquivos METAR do X-Plane %1;;Todos os Arquivos (*)</translation>
     </message>
@@ -34889,17 +34889,17 @@ Este processo será executado em segundo plano e pode levar um tempo.</translati
         <translation type="vanished">O Servidor Web está em execução em %1</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3848"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3850"/>
         <source>&amp;Stop Web Server</source>
         <translation>&amp;Parar Servidor Web</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3853"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3855"/>
         <source>Web Server is not running.</source>
         <translation>O Servidor Web não está em execução.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3854"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3856"/>
         <source>&amp;Start Web Server</source>
         <translation>&amp;Iniciar Servidor Web</translation>
     </message>
@@ -34916,12 +34916,12 @@ Este processo será executado em segundo plano e pode levar um tempo.</translati
         <translation type="vanished">Aviso: Nenhum arquivo &quot;index.html&quot; foi encontrado.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3898"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3900"/>
         <source>Using default document root &quot;%1&quot;.</source>
         <translation>Usando o diretório raiz padrão de documentos &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3878"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3880"/>
         <source>Document root is valid.</source>
         <translation>O diretório raiz de documentos é válido.</translation>
     </message>
@@ -35051,29 +35051,29 @@ in front of the user aircraft.</source>
         <translation>Abrir página de opções &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1615"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1617"/>
         <source>Apply option changes?</source>
         <translation>Aplicar alterações nas opções?</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1651"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1653"/>
         <source>Reset all option changes?</source>
         <translation>Redefinir todas as alterações nas opções?</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1672"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1674"/>
         <source>Reset all options back to default?</source>
         <translation>Redefinir todas as opções para o padrão?</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1806"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1808"/>
         <source>You changed options that require a restart.
 Restart %1 now?</source>
         <translation>Você alterou opções que exigem reinicialização.
 Reiniciar o %1 agora?</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1818"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1820"/>
         <source>You changed options that need to reload the scenery library.
 
 Reload the scenery library later after restarting.</source>
@@ -35082,13 +35082,13 @@ Reload the scenery library later after restarting.</source>
 Recarregue a biblioteca de cenários mais tarde após reiniciar.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1820"/>
-        <location filename="../src/options/optionsdialog.cpp" line="1826"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1822"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1828"/>
         <source>Do not &amp;show this dialog again.</source>
         <translation>Não &amp;exibir este diálogo novamente.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1824"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1826"/>
         <source>You changed options that need to reload the scenery library.
 
 Open the dialog window &quot;Load Scenery Library&quot; now?</source>
@@ -35097,31 +35097,31 @@ Open the dialog window &quot;Load Scenery Library&quot; now?</source>
 Abrir a janela &quot;Carregar Biblioteca de Cenários&quot; agora?</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3495"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3497"/>
         <source>Using default user agent:
 &quot;%1&quot;</source>
         <translation>Usando o User-Agent padrão:
 &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3497"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3499"/>
         <source>User agent:
 &quot;%1&quot;</source>
         <translation>User-Agent:
 &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3845"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3847"/>
         <source>Web Server is running at addresses:&lt;br/&gt;%1&lt;br/&gt;Click an address to open page.</source>
         <translation>O Servidor Web está em execução nos endereços:&lt;br/&gt;%1&lt;br/&gt;Clique em um endereço para abrir a página.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3903"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3905"/>
         <source>Not initialized.</source>
         <translation>Não inicializado.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3911"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3913"/>
         <source>Open Document Root Directory</source>
         <translation>Abrir Diretório Raiz de Documentos</translation>
     </message>
@@ -35397,7 +35397,7 @@ O identificador pode ser interno, ICAO, FAA, IATA ou local, conforme a disponibi
         <translation>Distância e Rumo a partir do Usuário</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1922"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1924"/>
         <source>&lt;p&gt;Downloaded successfully but the file does not look like a status.txt file.&lt;/p&gt;&lt;p&gt;&lt;b&gt;One of the keys &lt;i&gt;url0&lt;/i&gt; and/or &lt;i&gt;url1&lt;/i&gt; is missing.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;First lines in file:&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</source>
         <translation>&lt;p&gt;Baixado com sucesso, mas o arquivo não se parece com um arquivo status.txt.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Uma das chaves &lt;i&gt;url0&lt;/i&gt; e/ou &lt;i&gt;url1&lt;/i&gt; está ausente.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Primeiras linhas do arquivo:&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</translation>
     </message>
@@ -35406,7 +35406,7 @@ O identificador pode ser interno, ICAO, FAA, IATA ou local, conforme a disponibi
         <translation type="vanished">Selecionar Diretório para Espaços Aéreos do Usuário</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3518"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3520"/>
         <source>Directory and files are valid.</source>
         <translation>O diretório e os arquivos são válidos.</translation>
     </message>
@@ -35419,11 +35419,11 @@ O identificador pode ser interno, ICAO, FAA, IATA ou local, conforme a disponibi
         <translation type="vanished">Erro ao abrir a URL de ajuda &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1934"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2508"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2525"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2547"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2561"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1936"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2510"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2527"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2549"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2563"/>
         <source>Failed. Reason:
 %1</source>
         <translation>Falhou. Motivo:
@@ -35463,8 +35463,8 @@ O identificador pode ser interno, ICAO, FAA, IATA ou local, conforme a disponibi
         <translation>Velocidade Indicada</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3769"/>
-        <location filename="../src/options/optionsdialog.cpp" line="3777"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3771"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3779"/>
         <source>Memory cache cleared.</source>
         <translation>Cache de memória limpo.</translation>
     </message>
@@ -35474,27 +35474,27 @@ O identificador pode ser interno, ICAO, FAA, IATA ou local, conforme a disponibi
         <translation>Nome (Ident)</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3589"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3591"/>
         <source>No Active Sky weather snapshot file selected. Using default for AS16 for %1.</source>
         <translation>Nenhum arquivo de snapshot de meteorologia do Active Sky selecionado. Usando o padrão do AS16 para %1.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3594"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3596"/>
         <source>No Active Sky weather snapshot file selected. Using default for ASP4 for %1.</source>
         <translation>Nenhum arquivo de snapshot de meteorologia do Active Sky selecionado. Usando o padrão do ASP4 para %1.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3585"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3587"/>
         <source>No Active Sky weather snapshot file selected. Using default for Active Sky Next for %1.</source>
         <translation>Nenhum arquivo de snapshot de meteorologia do Active Sky selecionado. Usando o padrão do Active Sky Next para %1.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3577"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3579"/>
         <source>No Active Sky weather snapshot found. Active Sky METARs are not available.</source>
         <translation>Nenhum snapshot de meteorologia do Active Sky encontrado. Os METARs do Active Sky não estão disponíveis.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3521"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3523"/>
         <source>No directory selected.</source>
         <translation>Nenhum diretório selecionado.</translation>
     </message>
@@ -35503,17 +35503,17 @@ O identificador pode ser interno, ICAO, FAA, IATA ou local, conforme a disponibi
         <translation type="vanished">Abrir Arquivo de Snapshot de Meteorologia do Active Sky</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="2639"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2641"/>
         <source>Open Directory to exclude from Add-On Recognition</source>
         <translation>Abrir Diretório para Excluir do Reconhecimento de Add-Ons</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="2606"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2608"/>
         <source>Open Directory to exclude from Scenery Loading</source>
         <translation>Abrir Diretório para Excluir do Carregamento de Cenários</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3481"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3483"/>
         <source>Open GLOBE data directory</source>
         <translation>Abrir diretório de dados do GLOBE</translation>
     </message>
@@ -35959,22 +35959,22 @@ VORTAC, TACAN or NDB.</source>
 VORTAC, TACAN ou NDB.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3416"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3418"/>
         <source>No keys found in DGML map configuration files.</source>
         <translation>Nenhuma chave encontrada nos arquivos de configuração de mapa DGML.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3424"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3426"/>
         <source> API Key / Username / Token </source>
         <translation> Chave da API / Nome de Usuário / Token </translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3424"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3426"/>
         <source> Value </source>
         <translation> Valor </translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3438"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3440"/>
         <source>Double click to edit key value</source>
         <translation>Clique duas vezes para editar o valor da chave</translation>
     </message>
@@ -35983,7 +35983,7 @@ VORTAC, TACAN ou NDB.</translation>
         <translation type="vanished">O arquivo de snapshot de meteorologia é válido. Usando este para todos os simuladores</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3581"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3583"/>
         <source>Will use default weather snapshot after confirming change.</source>
         <translation>Usará o snapshot de meteorologia padrão após confirmar a alteração.</translation>
     </message>
@@ -38696,22 +38696,22 @@ Procedimento</translation>
         <translation>Concreto</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="257"/>
+        <location filename="../src/main.cpp" line="252"/>
         <source>Initializing ... </source>
         <translation>Inicializando ... </translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="321"/>
+        <location filename="../src/main.cpp" line="316"/>
         <source>Configuration:</source>
         <translation>Configuração:</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="406"/>
+        <location filename="../src/main.cpp" line="401"/>
         <source>Checking navdata ... </source>
         <translation>Verificando dados de navegação ... </translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="409"/>
+        <location filename="../src/main.cpp" line="404"/>
         <source>Checking databases ... </source>
         <translation>Verificando bancos de dados ... </translation>
     </message>
@@ -39127,7 +39127,7 @@ Procedimento</translation>
         <translation type="vanished">Perigo</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="320"/>
+        <location filename="../src/main.cpp" line="315"/>
         <source>Database directory:</source>
         <translation>Diretório do Banco de Dados:</translation>
     </message>
@@ -41537,7 +41537,7 @@ hh:mm</translation>
         <translation>Localizador Backcourse</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="319"/>
+        <location filename="../src/main.cpp" line="314"/>
         <source>Log files:</source>
         <translation>Arquivos de log:</translation>
     </message>
@@ -42571,7 +42571,7 @@ O anel de alcance é estático e não muda com a performance da aeronave nem com
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="111"/>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="108"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="106"/>
         <source>&amp;Latitude and Longitude:</source>
         <translation>&amp;Latitude e Longitude:</translation>
     </message>
@@ -42666,7 +42666,7 @@ e usar os raios de anel de alcance definidos acima.</translation>
         <translation>Máximo de %L1 valores de %L2 a %L3 %dist%.</translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="106"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="104"/>
         <source>&amp;Longitude and Latitude:</source>
         <translation>&amp;Longitude e Latitude:</translation>
     </message>
@@ -42675,45 +42675,45 @@ e usar os raios de anel de alcance definidos acima.</translation>
         <translation type="vanished">Coordenadas no local do clique: %1</translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="87"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="85"/>
         <source>Range Rings</source>
         <translation>Anéis de Alcance</translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="133"/>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="133"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="131"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="131"/>
         <source> - </source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="133"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="131"/>
         <source>.
 </source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="135"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="133"/>
         <source>Aircraft Performance: </source>
         <translation>Performance da Aeronave: </translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="138"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="136"/>
         <source>%1Estimated range with reserve: %2</source>
         <translation>%1Alcance estimado com reserva: %2</translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="140"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="138"/>
         <source>%1Estimated range not valid.</source>
         <translation>%1Alcance estimado inválido.</translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="259"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="257"/>
         <source> </source>
         <comment>Range ring number separator</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="265"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="263"/>
         <source> </source>
         <comment>Range ring separator</comment>
         <translation></translation>
@@ -42722,7 +42722,7 @@ e usar os raios de anel de alcance definidos acima.</translation>
 <context>
     <name>RangeRingValidator</name>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="52"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="50"/>
         <source> </source>
         <comment>Range ring separator</comment>
         <translation></translation>
@@ -42791,33 +42791,33 @@ Clique ou recarregue para continuar.</translation>
 <context>
     <name>Route</name>
     <message>
-        <location filename="../src/route/route.cpp" line="1348"/>
+        <location filename="../src/route/route.cpp" line="1347"/>
         <source> (not found)</source>
         <translation> (não encontrado)</translation>
     </message>
     <message>
-        <location filename="../src/route/route.cpp" line="3219"/>
+        <location filename="../src/route/route.cpp" line="3218"/>
         <source> / </source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/route/route.cpp" line="3909"/>
+        <location filename="../src/route/route.cpp" line="3908"/>
         <source>, above %1</source>
         <translation>, acima de %1</translation>
     </message>
     <message>
-        <location filename="../src/route/route.cpp" line="3911"/>
+        <location filename="../src/route/route.cpp" line="3910"/>
         <source>, below %1</source>
         <translation>, abaixo de %1</translation>
     </message>
     <message>
-        <location filename="../src/route/route.cpp" line="3932"/>
-        <location filename="../src/route/route.cpp" line="3943"/>
+        <location filename="../src/route/route.cpp" line="3931"/>
+        <location filename="../src/route/route.cpp" line="3942"/>
         <source> %1</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/route/route.cpp" line="3974"/>
+        <location filename="../src/route/route.cpp" line="3973"/>
         <source>FLIGHTPLAN</source>
         <translation>FLIGHTPLAN</translation>
     </message>
@@ -42830,8 +42830,8 @@ Clique ou recarregue para continuar.</translation>
         <translation type="vanished">, abaixo ▲</translation>
     </message>
     <message>
-        <location filename="../src/route/route.cpp" line="3931"/>
-        <location filename="../src/route/route.cpp" line="3943"/>
+        <location filename="../src/route/route.cpp" line="3930"/>
+        <location filename="../src/route/route.cpp" line="3942"/>
         <source>%L1°, %L2</source>
         <translation></translation>
     </message>
