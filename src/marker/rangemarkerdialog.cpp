@@ -33,8 +33,6 @@
 #include "settings/settings.h"
 #include "ui_rangemarkerdialog.h"
 
-#include <QRegularExpressionValidator>
-
 using atools::geo::Pos;
 
 // Also adjust text in options dialog if changing these numbers

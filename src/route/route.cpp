@@ -36,7 +36,6 @@
 #include "route/routealtitude.h"
 
 #include <QBitArray>
-#include <QRegularExpression>
 #include <QStringBuilder>
 
 using atools::geo::Pos;

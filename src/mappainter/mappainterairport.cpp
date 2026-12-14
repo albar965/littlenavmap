@@ -42,7 +42,6 @@
 #include <QElapsedTimer>
 #include <QPainterPath>
 #include <QStringBuilder>
-#include <QRegularExpression>
 
 #include <marble/GeoPainter.h>
 #include <marble/ViewportParams.h>
