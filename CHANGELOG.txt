@@ -362,6 +362,7 @@ customized and placed on the map by the user. You can save and load markers from
   the scenery library. This is done by checking for folder names starting with `navigraph-...`.
   This speeds up loading significantly if an update is installed in MSFS 2024 but requires the
   additional installation of the Navigraph update in Little Navmap.
+* Updated navaid reference file `navaids24.csv` for MSFS 2024.
 
 ### General
 
