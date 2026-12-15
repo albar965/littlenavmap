@@ -4551,6 +4551,7 @@ void RouteController::showCustomDeparture(map::MapAirport airport, const map::Ma
     int runwayEndId = -1;
     const Queries *queries = QueryManager::instance()->getQueriesGui();
 
+    // Get current runway end id from simulator for dialog =====================
     if(!route.getSidLegs().isEmpty())
     {
       QList<map::MapRunwayEnd> runwayEnds;
@@ -4578,22 +4579,24 @@ void RouteController::showCustomDeparture(map::MapAirport airport, const map::Ma
     {
       map::MapRunway runway;
       map::MapRunwayEnd end;
-      bool airportSelected;
-      procedureDialog.getSelected(runway, end, airportSelected);
+      bool airportSelected = false;
+      if(airportChange || !startChange)
+        procedureDialog.getSelected(runway, end, airportSelected);
 
       RouteCommand *undoCommand = preChange(tr("Departure changed"));
 
       if(airportSelected)
       {
-        // User clicked on airport on top of table
         if(airportChange)
+          // User clicked on airport on top of table and airport is new - set airport as departure
           routeSetDeparture(airport, false /* undo */);
         else if(route.getSidLegIndex() > 0)
+          // User clicked on airport on top of table and airport is already departure - remove SID or custom departure
           deleteSelectedLegs({route.getSidLegIndex()}, false /* selectCurrent */, false /* undo */);
       }
-      else
+      else if(end.isValid())
       {
-        // User selected a runway
+        // User selected runway end in dialog - add departure
         proc::MapProcedureLegs procedure;
         queries->getProcedureQuery()->createCustomDeparture(procedure, airport, end, procedureDialog.getLegDistance());
         routeAddProcedure(procedure, false /* undo */);
