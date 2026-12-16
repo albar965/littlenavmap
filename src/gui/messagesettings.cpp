@@ -138,6 +138,9 @@ void messages::resetAllMessages()
   settings.setValue(lnm::ACTIONS_SHOW_DELETE_USERPOINT, true);
   settings.setValue(lnm::ACTIONS_SHOW_DELETE_LOGBOOKENTRY, true);
   settings.setValue(lnm::ACTIONS_SHOW_STATUSBAR_INFO, true);
+
+  settings.remove(lnm::DISTANCE_MARKER_DIALOG % "_checkBoxDistanceMarkerDoNotShow");
+  settings.remove(lnm::RANGE_MARKER_DIALOG % "_checkBoxRangeMarkerDoNotShow");
 }
 
 void messages::resetEssentialMessages()
