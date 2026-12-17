@@ -30133,62 +30133,62 @@ Open the dialog window &quot;Load Scenery Library&quot; now?</source>
         <translation>Archivos de viento de X-Plane 11 %1;;Todos los archivos (*)</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3843"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3840"/>
         <source>No valid address found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3845"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3842"/>
         <source>Web Server is running at the address:&lt;br/&gt;%1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4147"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4144"/>
         <source>Font too large for user interface. Size was corrected. Maximum is 30 pixels/points.</source>
         <translation>Fuente demasiado grande para la interfaz de usuario. Se corrigió el tamaño. El máximo es 30 píxeles/puntos.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4195"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4192"/>
         <source>&lt;p&gt;Here you can enter a Mapbox User Style URL.&lt;/p&gt;&lt;p&gt;Open the Mapbox Studio, login and click on the three-dot menu button of your style.&lt;br/&gt; Then click on the copy icon of the &quot;Style URL&quot; to add it to the clipboard and enter it below.&lt;/p&gt;&lt;p&gt;A style URL looks like &quot;mapbox://styles/USERNAME/STYLEID&quot;.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://studio.mapbox.com/&quot;&gt;&lt;b&gt;Click here to open the Mapbox Studio page in your browser&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;Aquí puede introducir una URL de estilo de usuario de Mapbox.&lt;/p&gt;&lt;p&gt;Abra Mapbox Studio, inicie sesión y haga clic en el botón de menú de tres puntos de su estilo.&lt;br/&gt; Luego haga clic en el icono de copiar de &quot;Style URL&quot; para añadirlo al portapapeles e introdúzcalo a continuación.&lt;/p&gt;&lt;p&gt;Una URL de estilo tiene el aspecto &quot;mapbox://styles/USERNAME/STYLEID&quot;.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://studio.mapbox.com/&quot;&gt;&lt;b&gt;Haga clic aquí para abrir la página de Mapbox Studio en su navegador&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4202"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4199"/>
         <source>&lt;p&gt;You can also to provide you Mapbox Access Token below if not already done.&lt;br/&gt;You can find the Token on your Mapbox Account page.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://account.mapbox.com/&quot;&gt;&lt;b&gt;Click here to open the Mapbox Account page in your browser&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;También puede proporcionar su token de acceso de Mapbox a continuación si aún no lo ha hecho.&lt;br/&gt;Puede encontrar el token en su página de cuenta de Mapbox.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://account.mapbox.com/&quot;&gt;&lt;b&gt;Haga clic aquí para abrir la página de cuenta de Mapbox en su navegador&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4209"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4206"/>
         <source>&lt;p&gt;&lt;b&gt;You have to clear the map cache manually after updating or changing your Mapbox style.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;&lt;b&gt;Click here to open cache folder for the Mapbox user style.&lt;/b&gt;&lt;/a&gt; Backup the folder if needed and then delete the folder contents manually to clear the cache.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4228"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4225"/>
         <source> - Enter Mapbox Keys</source>
         <translation> - Introducir claves de Mapbox</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4259"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4256"/>
         <source>Mapbox Token is empty.</source>
         <translation>El token de Mapbox está vacío.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4262"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4259"/>
         <source>Mapbox User Style not found in URL.</source>
         <translation>No se encontró el estilo de usuario de Mapbox en la URL.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4265"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4262"/>
         <source>Mapbox Username not found in URL.</source>
         <translation>No se encontró el nombre de usuario de Mapbox en la URL.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4268"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4265"/>
         <source>Style URL has to start with &quot;mapbox://styles/&quot;.</source>
         <translation>La URL de estilo debe empezar por &quot;mapbox://styles/&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4272"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4269"/>
         <source>One or more Mapbox keys are missing. Installation might be incomplete since map themes are missing.</source>
         <translation>Faltan una o más claves de Mapbox. La instalación puede estar incompleta ya que faltan temas de mapa.</translation>
     </message>
@@ -30541,17 +30541,17 @@ Restableciendo periodo de actualización a %1 segundos.</translation>
         <translation type="vanished">, </translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3850"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3847"/>
         <source>&amp;Stop Web Server</source>
         <translation>&amp;Detener servidor web</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3855"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3852"/>
         <source>Web Server is not running.</source>
         <translation>El servidor web no se está ejecutando.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3856"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3853"/>
         <source>&amp;Start Web Server</source>
         <translation>&amp;Iniciar servidor web</translation>
     </message>
@@ -30568,54 +30568,54 @@ Restableciendo periodo de actualización a %1 segundos.</translation>
         <translation type="vanished">Advertencia: No se encontró el archivo &quot;index.html&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3900"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3897"/>
         <source>Using default document root &quot;%1&quot;.</source>
         <translation>Usando directorio raíz de documentos predeterminado &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4015"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4012"/>
         <source>Example: &quot;%1&quot;</source>
         <translation>Ejemplo: &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4018"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4015"/>
         <source>&lt;br/&gt;</source>
         <translation>&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4024"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4021"/>
         <source>Pattern is empty. Using default &quot;%1&quot;.</source>
         <translation>El patrón está vacío. Usando predeterminado &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4040"/>
-        <location filename="../src/options/optionsdialog.cpp" line="4051"/>
-        <location filename="../src/options/optionsdialog.cpp" line="4062"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4037"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4048"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4059"/>
         <source>Selected font: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4181"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4178"/>
         <source>%1 - Select font</source>
         <translation>%1 - Seleccionar fuente</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3880"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3877"/>
         <source>Document root is valid.</source>
         <translation>El directorio raíz de documentos es válido.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3847"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3844"/>
         <source>Web Server is running at addresses:&lt;br/&gt;%1&lt;br/&gt;Click an address to open page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3905"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3902"/>
         <source>Not initialized.</source>
         <translation>No inicializado.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3913"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3910"/>
         <source>Open Document Root Directory</source>
         <translation>Abrir directorio raíz de documentos</translation>
     </message>
@@ -37963,7 +37963,7 @@ Puede incluir el final de una salida o el inicio de un procedimiento de llegada.
         <translation>Falla al cargar Plan de Vuelo de FLP :&lt;br/&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5111"/>
+        <location filename="../src/route/routecontroller.cpp" line="5114"/>
         <source>Change Waypoint</source>
         <translation>Cambiar waypoint</translation>
     </message>
@@ -37978,7 +37978,7 @@ Puede incluir el final de una salida o el inicio de un procedimiento de llegada.
         <translation>Remover tramos del Plan de Vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4779"/>
+        <location filename="../src/route/routecontroller.cpp" line="4782"/>
         <source>Add Procedure</source>
         <translation>Agregar procedimiento</translation>
     </message>
@@ -38137,12 +38137,12 @@ cree el plan de vuelo manualmente.</translation>
         <translation>Borrar waypoints</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4849"/>
+        <location filename="../src/route/routecontroller.cpp" line="4852"/>
         <source>Added procedure to flight plan.</source>
         <translation>Procedimiento agregado al Plan de Vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5029"/>
+        <location filename="../src/route/routecontroller.cpp" line="5032"/>
         <source>Added waypoint to flight plan.</source>
         <translation>Waypoint agregado al Plan de Vuelo.</translation>
     </message>
@@ -38152,7 +38152,7 @@ cree el plan de vuelo manualmente.</translation>
         <translation>Cambiar tipo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5013"/>
+        <location filename="../src/route/routecontroller.cpp" line="5016"/>
         <source>Add Waypoint</source>
         <translation>Agregar waypoint</translation>
     </message>
@@ -38187,7 +38187,7 @@ cree el plan de vuelo manualmente.</translation>
         <translation>Advertencias mientras carga archivo de Plan de Vuelo FLP:&lt;br/&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5170"/>
+        <location filename="../src/route/routecontroller.cpp" line="5173"/>
         <source>Replaced waypoint in flight plan.</source>
         <translation>Reemplazar waypoint en Plan de Vuelo.</translation>
     </message>
@@ -38563,7 +38563,7 @@ Haga clic derecho en el centro del símbolo de un aeropuerto en el mapa y selecc
         <translation type="vanished"> - Tabla del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6104"/>
+        <location filename="../src/route/routecontroller.cpp" line="6107"/>
         <source>Download oceanic tracks in menu &quot;Flight Plan&quot;
 or calculate the flight plan again if the flight plan uses tracks.</source>
         <comment>Keep in sync with menu names</comment>
@@ -38581,18 +38581,18 @@ o calcule el plan de vuelo de nuevo si usa rutas oceánicas.</translation>
         <translation>Alternativo %1 añadido.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4630"/>
-        <location filename="../src/route/routecontroller.cpp" line="4631"/>
+        <location filename="../src/route/routecontroller.cpp" line="4633"/>
         <location filename="../src/route/routecontroller.cpp" line="4634"/>
-        <location filename="../src/route/routecontroller.cpp" line="4644"/>
-        <location filename="../src/route/routecontroller.cpp" line="4645"/>
+        <location filename="../src/route/routecontroller.cpp" line="4637"/>
+        <location filename="../src/route/routecontroller.cpp" line="4647"/>
         <location filename="../src/route/routecontroller.cpp" line="4648"/>
+        <location filename="../src/route/routecontroller.cpp" line="4651"/>
         <source> *</source>
         <translation> *</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="2721"/>
-        <location filename="../src/route/routecontroller.cpp" line="5334"/>
+        <location filename="../src/route/routecontroller.cpp" line="5337"/>
         <source>Departure</source>
         <translation>Partida</translation>
     </message>
@@ -38970,28 +38970,28 @@ Se recomienda encarecidamente mantener activada la etiqueta de error.</translati
         <translation type="vanished">Todo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5332"/>
+        <location filename="../src/route/routecontroller.cpp" line="5335"/>
         <source>Destination</source>
         <translation>Destino</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5336"/>
+        <location filename="../src/route/routecontroller.cpp" line="5339"/>
         <source>Alternate</source>
         <translation>Alternativo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5349"/>
+        <location filename="../src/route/routecontroller.cpp" line="5352"/>
         <source>Track %1</source>
         <translation>Ruta oceánica %1</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5363"/>
-        <location filename="../src/route/routecontroller.cpp" line="5461"/>
+        <location filename="../src/route/routecontroller.cpp" line="5366"/>
+        <location filename="../src/route/routecontroller.cpp" line="5464"/>
         <source> / </source>
         <translation> / </translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5696"/>
+        <location filename="../src/route/routecontroller.cpp" line="5699"/>
         <source>%1 / %2</source>
         <oldsource>%1, %2</oldsource>
         <translation>%1 / %2</translation>
@@ -39007,49 +39007,49 @@ Se recomienda encarecidamente mantener activada la etiqueta de error.</translati
         <translation type="vanished">▲</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5712"/>
+        <location filename="../src/route/routecontroller.cpp" line="5715"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6030"/>
+        <location filename="../src/route/routecontroller.cpp" line="6033"/>
         <source>Waypoint &quot;%1&quot; not found.</source>
         <translation>Punto de ruta &quot;%1&quot; no encontrado.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6065"/>
+        <location filename="../src/route/routecontroller.cpp" line="6068"/>
         <source>
 </source>
         <translation>
 </translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6094"/>
-        <location filename="../src/route/routecontroller.cpp" line="6100"/>
+        <location filename="../src/route/routecontroller.cpp" line="6097"/>
+        <location filename="../src/route/routecontroller.cpp" line="6103"/>
         <source>Cannot load %1: %2</source>
         <translation>No se puede cargar %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6095"/>
+        <location filename="../src/route/routecontroller.cpp" line="6098"/>
         <source>procedures</source>
         <translation>procedimientos</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6095"/>
+        <location filename="../src/route/routecontroller.cpp" line="6098"/>
         <source>procedure</source>
         <translation>procedimiento</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="2962"/>
-        <location filename="../src/route/routecontroller.cpp" line="5371"/>
-        <location filename="../src/route/routecontroller.cpp" line="5372"/>
-        <location filename="../src/route/routecontroller.cpp" line="5382"/>
-        <location filename="../src/route/routecontroller.cpp" line="5450"/>
-        <location filename="../src/route/routecontroller.cpp" line="6095"/>
-        <location filename="../src/route/routecontroller.cpp" line="6101"/>
-        <location filename="../src/route/routecontroller.cpp" line="6350"/>
-        <location filename="../src/route/routecontroller.cpp" line="6350"/>
-        <location filename="../src/route/routecontroller.cpp" line="6372"/>
+        <location filename="../src/route/routecontroller.cpp" line="5374"/>
+        <location filename="../src/route/routecontroller.cpp" line="5375"/>
+        <location filename="../src/route/routecontroller.cpp" line="5385"/>
+        <location filename="../src/route/routecontroller.cpp" line="5453"/>
+        <location filename="../src/route/routecontroller.cpp" line="6098"/>
+        <location filename="../src/route/routecontroller.cpp" line="6104"/>
+        <location filename="../src/route/routecontroller.cpp" line="6353"/>
+        <location filename="../src/route/routecontroller.cpp" line="6353"/>
+        <location filename="../src/route/routecontroller.cpp" line="6375"/>
         <source>, </source>
         <translation>, </translation>
     </message>
@@ -39162,79 +39162,79 @@ Selecting a runway from the list will insert additional waypoints for departure 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4584"/>
+        <location filename="../src/route/routecontroller.cpp" line="4586"/>
         <source>Departure changed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4874"/>
+        <location filename="../src/route/routecontroller.cpp" line="4877"/>
         <source>Direct to</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5000"/>
+        <location filename="../src/route/routecontroller.cpp" line="5003"/>
         <source>Changed flight plan for direct to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5038"/>
+        <location filename="../src/route/routecontroller.cpp" line="5041"/>
         <source>PPOS</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5456"/>
+        <location filename="../src/route/routecontroller.cpp" line="5459"/>
         <source>Press &quot;Ctrl+E&quot; or double click to edit remarks.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5980"/>
+        <location filename="../src/route/routecontroller.cpp" line="5983"/>
         <source>Parking or start position &quot;%1&quot; not found at departure airport.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6096"/>
+        <location filename="../src/route/routecontroller.cpp" line="6099"/>
         <source>Save and reload flight plan or select new procedures to fix this.</source>
         <translation>Guarde y recargue el plan de vuelo o seleccione nuevos procedimientos para solucionarlo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6101"/>
+        <location filename="../src/route/routecontroller.cpp" line="6104"/>
         <source>alternates</source>
         <translation>alternativos</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6101"/>
+        <location filename="../src/route/routecontroller.cpp" line="6104"/>
         <source>alternate</source>
         <translation>alternativo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6321"/>
+        <location filename="../src/route/routecontroller.cpp" line="6324"/>
         <source>Remarks changed</source>
         <translation>Comentarios cambiados</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6352"/>
+        <location filename="../src/route/routecontroller.cpp" line="6355"/>
         <source>Aircraft Performance: </source>
         <translation>Rendimiento de aeronave: </translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6363"/>
         <location filename="../src/route/routecontroller.cpp" line="6366"/>
+        <location filename="../src/route/routecontroller.cpp" line="6369"/>
         <source>%1%2</source>
         <translation>%1%2</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6363"/>
         <location filename="../src/route/routecontroller.cpp" line="6366"/>
+        <location filename="../src/route/routecontroller.cpp" line="6369"/>
         <source> cycle %1</source>
         <translation> ciclo %1</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6372"/>
+        <location filename="../src/route/routecontroller.cpp" line="6375"/>
         <source>Scenery data: </source>
         <translation>Datos de escenario: </translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6400"/>
+        <location filename="../src/route/routecontroller.cpp" line="6403"/>
         <source>No flight plan.
 
 Remarks for the flight plan.</source>
@@ -39243,7 +39243,7 @@ Remarks for the flight plan.</source>
 Comentarios para el plan de vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6405"/>
+        <location filename="../src/route/routecontroller.cpp" line="6408"/>
         <source>Remarks for the flight plan.</source>
         <translation>Comentarios para el plan de vuelo.</translation>
     </message>
