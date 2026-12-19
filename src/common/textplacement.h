@@ -155,6 +155,11 @@ public:
     textPosition = textPositionParam;
   }
 
+  void setRotateText(bool rotateTextParam)
+  {
+    rotateText = rotateTextParam;
+  }
+
 private:
   bool findTextPosInternal(const atools::geo::Line& line, float distanceMeter, float textWidth, float textHeight, int numPoints,
                            bool allowPartial,
@@ -182,7 +187,7 @@ private:
 
   int maximumPoints = 50;
 
-  bool fast = false, arrowForEmpty = false;
+  bool fast = false, arrowForEmpty = false, rotateText = true;
   TextPosition textPosition = ABOVE_LINE;
 
   QPainter *painter = nullptr;

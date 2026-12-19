@@ -205,10 +205,13 @@ void TextPlacement::drawTextAlongOneLine(QString text, float bearing, const QPoi
 
     // Add arrow to center line ================================
     int mid = txts.size() / 2;
-    if(bearing < 180.)
-      txts[mid].append(arrow);
-    else
-      txts[mid] = arrow % txts.at(mid);
+    if(rotateText)
+    {
+      if(bearing < 180.)
+        txts[mid].append(arrow);
+      else
+        txts[mid].prepend(arrow);
+    }
 
     // Remove all too short texts which contain only "..." but keep arrows
     txts.erase(std::remove_if(txts.begin(), txts.end(), [&arrow](const QString& txt) -> bool {
@@ -234,7 +237,8 @@ void TextPlacement::drawTextAlongOneLine(QString text, float bearing, const QPoi
         yoffset = yoffsetBelow;
 
       painter->translate(textCoord.x(), textCoord.y());
-      painter->rotate(rotate);
+      if(rotateText)
+        painter->rotate(rotate);
 
       for(int i = 0; i < txts.size(); i++)
       {
@@ -244,7 +248,8 @@ void TextPlacement::drawTextAlongOneLine(QString text, float bearing, const QPoi
       }
 
       // Bug in resetTransform() doubles the viewport size - therefore, use the inverse here
-      painter->rotate(-rotate);
+      if(rotateText)
+        painter->rotate(-rotate);
       painter->translate(-textCoord.x(), -textCoord.y());
     }
   }

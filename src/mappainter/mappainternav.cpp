@@ -199,11 +199,7 @@ void MapPainterNav::render()
 /* Draw airways and texts */
 void MapPainterNav::paintAirways(const QList<map::MapAirway> *airways, bool fast, bool track)
 {
-#ifdef Q_OS_WIN
   bool rotateText = context->viewContext == Marble::Still;
-#else
-  bool rotateText = true;
-#endif
 
   // Keep text placement information for each airway line which can cover multiple texts/airways
   struct Place

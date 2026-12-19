@@ -48,6 +48,8 @@ MapPainterAltitude::~MapPainterAltitude()
 void MapPainterAltitude::render()
 {
   using atools::fs::common::MoraReader;
+  Marble::GeoPainter *painter = context->painter;
+  bool useAlpha = context->viewContext != Marble::Animation;
 
   if(!context->objectDisplayTypes.testFlag(map::MORA))
     return;
@@ -57,15 +59,16 @@ void MapPainterAltitude::render()
     MoraReader *moraReader = NavApp::getMoraReader();
     if(moraReader->isDataAvailable())
     {
-      atools::util::PainterContextSaver paintContextSaver(context->painter);
+      atools::util::PainterContextSaver paintContextSaver(painter);
 
       // Use width and style from pen but override transparency
       QColor gridCol = context->darkMap ? mapcolors::minimumAltitudeGridColorDark : mapcolors::minimumAltitudeGridColor;
-      gridCol.setAlphaF(atools::minmax(0., 1., 1. - context->transparencyMora));
+      if(useAlpha)
+        gridCol.setAlphaF(atools::minmax(0., 1., 1. - context->transparencyMora));
       QPen pen = context->darkMap ? mapcolors::minimumAltitudeGridColorDark : mapcolors::minimumAltitudeGridColor;
       pen.setColor(gridCol);
       pen.setWidthF(context->szF(context->thicknessMora, 1.f));
-      context->painter->setPen(pen);
+      painter->setPen(pen);
 
       // Get covered one degree coordinate rectangles
       int west = static_cast<int>(context->viewportRect.getWest());
@@ -105,10 +108,10 @@ void MapPainterAltitude::render()
               // Build rectangle
               float lonxF = static_cast<float>(lonx);
               float latyF = static_cast<float>(laty);
-              drawLine(context->painter, Line(lonxF, latyF, lonxF + 1.f, latyF));
-              drawLine(context->painter, Line(lonxF + 1.f, latyF, lonxF + 1, latyF - 1.f));
-              drawLine(context->painter, Line(lonxF + 1.f, latyF - 1, lonxF, latyF - 1.f));
-              drawLine(context->painter, Line(lonxF, latyF - 1.f, lonxF, latyF));
+              drawLine(painter, Line(lonxF, latyF, lonxF + 1.f, latyF));
+              drawLine(painter, Line(lonxF + 1.f, latyF, lonxF + 1, latyF - 1.f));
+              drawLine(painter, Line(lonxF + 1.f, latyF - 1, lonxF, latyF - 1.f));
+              drawLine(painter, Line(lonxF, latyF - 1.f, lonxF, latyF));
 
               if(!context->drawFast)
               {
@@ -135,17 +138,22 @@ void MapPainterAltitude::render()
         minWidth = std::min(minWidth * 0.6f, 150.f);
 
         // Do not use transparency but override from options
-        QColor textCol = context->darkMap ? mapcolors::minimumAltitudeNumberColorDark : mapcolors::minimumAltitudeNumberColor;
-        textCol.setAlphaF(atools::minmax(0., 1., 1. - context->transparencyMora));
-        context->painter->setPen(textCol);
+        if(useAlpha)
+        {
+          QColor textCol = context->darkMap ? mapcolors::minimumAltitudeNumberColorDark : mapcolors::minimumAltitudeNumberColor;
+          textCol.setAlphaF(atools::minmax(0., 1., 1. - context->transparencyMora));
+          painter->setPen(textCol);
+        }
+        else
+          painter->setPen(context->darkMap ? Qt::darkGray : Qt::gray);
 
         float fontSize = minWidth * context->textSizeMora * context->scaleAll;
-        QFont font = context->painter->font();
+        QFont font = painter->font();
         font.setItalic(true);
         font.setPixelSize(atools::roundToInt(fontSize));
-        context->painter->setFont(font);
+        painter->setFont(font);
 
-        QFontMetricsF fontmetrics = context->painter->fontMetrics();
+        QFontMetricsF fontmetrics = painter->fontMetrics();
 
         if(fontmetrics.height() > 4)
         {
@@ -162,7 +170,7 @@ void MapPainterAltitude::render()
               qreal w = fontmetrics.horizontalAdvance(numTxt);
               pt += QPointF(-w * 0.7, fontmetrics.height() / 2. - fontmetrics.descent());
 
-              context->painter->drawText(pt, numTxt);
+              painter->drawText(pt, numTxt);
               baseline.append(QPointF(pt.x() + w, pt.y()));
             }
             else
@@ -171,8 +179,8 @@ void MapPainterAltitude::render()
 
           // Draw smaller hundreds numbers ==============================
           font.setPixelSize(atools::roundToInt(fontSize * .6f));
-          context->painter->setFont(font);
-          fontmetrics = context->painter->fontMetrics();
+          painter->setFont(font);
+          fontmetrics = painter->fontMetrics();
 
           for(int i = 0; i < centers.size(); i++)
           {
@@ -182,7 +190,7 @@ void MapPainterAltitude::render()
               int alt = altitudes.at(i);
               QString smallNumTxt = QString::number(alt - (alt / 10 * 10));
               pt.setY(pt.y() + fontmetrics.ascent() / 3.f);
-              context->painter->drawText(pt, smallNumTxt);
+              painter->drawText(pt, smallNumTxt);
             }
           }
         } // if(fontmetrics.height() > ...)

@@ -1438,6 +1438,7 @@ void MapPainterMark::paintDistanceMarkers()
   atools::util::PainterContextSaver saver(context->painter);
   GeoPainter *painter = context->painter;
   context->szFont(context->textSizeRangeMeasurement);
+  bool rotateText = context->viewContext == Marble::Still;
 
   // Sort markers into a list of pointers where the last one is the one currently edited and drawn on top
   auto distanceMarkers = putMarkerToFront(context->currentDistanceMarkerId, mapPaintWidget->getMapMarkers()->getDistanceMarkers());
@@ -1496,6 +1497,7 @@ void MapPainterMark::paintDistanceMarkers()
         textPlacement.setArrowForEmpty(true);
         textPlacement.setMinLengthForText(painter->fontMetrics().averageCharWidth() * 2);
         textPlacement.setDrawFast(context->drawFast);
+        textPlacement.setRotateText(rotateText);
         textPlacement.setLineWidth(lineWidth);
         textPlacement.setTextPosition(TextPlacement::ON_LINE);
         textPlacement.calculateTextAlongLine(line, texts.join('\n'));
