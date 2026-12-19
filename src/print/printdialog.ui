@@ -35,45 +35,6 @@
       <property name="spacing">
        <number>2</number>
       </property>
-      <item row="1" column="0">
-       <widget class="QCheckBox" name="checkBoxPrintFuel">
-        <property name="toolTip">
-         <string>Include estimated fuel consumption, trip and block fuel if aircraft performance is loaded.</string>
-        </property>
-        <property name="text">
-         <string>Print fuel &amp;report</string>
-        </property>
-        <property name="checked">
-         <bool>true</bool>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="0">
-       <widget class="QCheckBox" name="checkBoxPrintNewPage">
-        <property name="toolTip">
-         <string>Start a new page after each chapter.</string>
-        </property>
-        <property name="text">
-         <string>&amp;New page after each chapter</string>
-        </property>
-        <property name="checked">
-         <bool>true</bool>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="0">
-       <widget class="QCheckBox" name="checkBoxPrintHeader">
-        <property name="toolTip">
-         <string>Include a header which shows total distance, flight time and procedures.</string>
-        </property>
-        <property name="text">
-         <string>Print table &amp;header</string>
-        </property>
-        <property name="checked">
-         <bool>true</bool>
-        </property>
-       </widget>
-      </item>
       <item row="3" column="0">
        <widget class="QSpinBox" name="spinBoxPrintTextSize">
         <property name="sizePolicy">
@@ -105,10 +66,49 @@
         </property>
        </widget>
       </item>
+      <item row="2" column="0">
+       <widget class="QCheckBox" name="checkBoxPrintNewPage">
+        <property name="toolTip">
+         <string>Start a new page after each chapter.</string>
+        </property>
+        <property name="text">
+         <string>&amp;New page after each chapter</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="0">
+       <widget class="QCheckBox" name="checkBoxPrintHeader">
+        <property name="toolTip">
+         <string>Include a header which shows total distance, flight time and procedures.</string>
+        </property>
+        <property name="text">
+         <string>Print table &amp;header</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QCheckBox" name="checkBoxPrintFuel">
+        <property name="toolTip">
+         <string>Include estimated fuel consumption, trip and block fuel if aircraft performance is loaded.</string>
+        </property>
+        <property name="text">
+         <string>Print fuel &amp;report</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
       <item row="0" column="1">
        <spacer name="horizontalSpacer">
         <property name="orientation">
-         <enum>Qt::Horizontal</enum>
+         <enum>Qt::Orientation::Horizontal</enum>
         </property>
         <property name="sizeHint" stdset="0">
          <size>
@@ -132,10 +132,7 @@
      <property name="title">
       <string>Flight Plan</string>
      </property>
-     <layout class="QHBoxLayout" name="horizontalLayout">
-      <property name="spacing">
-       <number>2</number>
-      </property>
+     <layout class="QGridLayout" name="gridLayout_2">
       <property name="leftMargin">
        <number>2</number>
       </property>
@@ -148,118 +145,94 @@
       <property name="bottomMargin">
        <number>2</number>
       </property>
-      <item>
-       <layout class="QVBoxLayout" name="verticalLayout">
-        <property name="spacing">
-         <number>2</number>
+      <property name="spacing">
+       <number>2</number>
+      </property>
+      <item row="1" column="0" colspan="2">
+       <widget class="QLabel" name="labelPrintFlightplanCols">
+        <property name="text">
+         <string>Select Flight Plan &amp;Columns to Print:</string>
         </property>
-        <item>
-         <widget class="QCheckBox" name="checkBoxPrintFlightplan">
-          <property name="toolTip">
-           <string>Include the flight plan</string>
-          </property>
-          <property name="text">
-           <string>Print &amp;flight plan table</string>
-          </property>
-          <property name="checked">
-           <bool>true</bool>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QSpinBox" name="spinBoxPrintTextSizeFlightplan">
-          <property name="sizePolicy">
-           <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-            <horstretch>0</horstretch>
-            <verstretch>0</verstretch>
-           </sizepolicy>
-          </property>
-          <property name="toolTip">
-           <string>Text size for the flight plan</string>
-          </property>
-          <property name="suffix">
-           <string> %</string>
-          </property>
-          <property name="prefix">
-           <string>Text size </string>
-          </property>
-          <property name="minimum">
-           <number>20</number>
-          </property>
-          <property name="maximum">
-           <number>200</number>
-          </property>
-          <property name="singleStep">
-           <number>10</number>
-          </property>
-          <property name="value">
-           <number>100</number>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <spacer name="verticalSpacer">
-          <property name="orientation">
-           <enum>Qt::Vertical</enum>
-          </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>20</width>
-            <height>40</height>
-           </size>
-          </property>
-         </spacer>
-        </item>
-       </layout>
+        <property name="buddy">
+         <cstring>tableWidgetPrintFlightplanCols</cstring>
+        </property>
+       </widget>
       </item>
-      <item>
-       <layout class="QVBoxLayout" name="verticalLayout_5">
-        <property name="spacing">
-         <number>2</number>
+      <item row="0" column="0">
+       <widget class="QCheckBox" name="checkBoxPrintFlightplan">
+        <property name="toolTip">
+         <string>Include the flight plan</string>
         </property>
-        <item>
-         <widget class="QLabel" name="labelPrintFlightplanCols">
-          <property name="text">
-           <string>Select Flight Plan &amp;Columns to Print:</string>
-          </property>
-          <property name="buddy">
-           <cstring>tableWidgetPrintFlightplanCols</cstring>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QTableWidget" name="tableWidgetPrintFlightplanCols">
-          <property name="toolTip">
-           <string>Select columns from the flight plan table to include in the printout.
+        <property name="text">
+         <string>Print &amp;flight plan table</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0" colspan="2">
+       <widget class="QTableWidget" name="tableWidgetPrintFlightplanCols">
+        <property name="toolTip">
+         <string>Select columns from the flight plan table to include in the printout.
 Note that the order of columns is as selected in the flight plan table.</string>
-          </property>
-          <property name="editTriggers">
-           <set>QAbstractItemView::NoEditTriggers</set>
-          </property>
-          <property name="tabKeyNavigation">
-           <bool>false</bool>
-          </property>
-          <property name="showDropIndicator" stdset="0">
-           <bool>false</bool>
-          </property>
-          <property name="selectionMode">
-           <enum>QAbstractItemView::MultiSelection</enum>
-          </property>
-          <property name="selectionBehavior">
-           <enum>QAbstractItemView::SelectRows</enum>
-          </property>
-          <attribute name="horizontalHeaderVisible">
-           <bool>false</bool>
-          </attribute>
-          <attribute name="horizontalHeaderStretchLastSection">
-           <bool>true</bool>
-          </attribute>
-          <attribute name="verticalHeaderVisible">
-           <bool>false</bool>
-          </attribute>
-         </widget>
-        </item>
-       </layout>
+        </property>
+        <property name="editTriggers">
+         <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+        </property>
+        <property name="tabKeyNavigation">
+         <bool>false</bool>
+        </property>
+        <property name="showDropIndicator" stdset="0">
+         <bool>false</bool>
+        </property>
+        <property name="selectionMode">
+         <enum>QAbstractItemView::SelectionMode::MultiSelection</enum>
+        </property>
+        <property name="selectionBehavior">
+         <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+        </property>
+        <attribute name="horizontalHeaderVisible">
+         <bool>false</bool>
+        </attribute>
+        <attribute name="horizontalHeaderStretchLastSection">
+         <bool>true</bool>
+        </attribute>
+        <attribute name="verticalHeaderVisible">
+         <bool>false</bool>
+        </attribute>
+       </widget>
+      </item>
+      <item row="3" column="0">
+       <widget class="QSpinBox" name="spinBoxPrintTextSizeFlightplan">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="toolTip">
+         <string>Text size for the flight plan</string>
+        </property>
+        <property name="suffix">
+         <string> %</string>
+        </property>
+        <property name="prefix">
+         <string>Text size </string>
+        </property>
+        <property name="minimum">
+         <number>20</number>
+        </property>
+        <property name="maximum">
+         <number>200</number>
+        </property>
+        <property name="singleStep">
+         <number>10</number>
+        </property>
+        <property name="value">
+         <number>100</number>
+        </property>
+       </widget>
       </item>
      </layout>
     </widget>
@@ -511,7 +484,7 @@ Note that the order of columns is as selected in the flight plan table.</string>
    <item>
     <spacer name="verticalSpacer_2">
      <property name="orientation">
-      <enum>Qt::Vertical</enum>
+      <enum>Qt::Orientation::Vertical</enum>
      </property>
      <property name="sizeHint" stdset="0">
       <size>
@@ -524,10 +497,10 @@ Note that the order of columns is as selected in the flight plan table.</string>
    <item>
     <widget class="QDialogButtonBox" name="buttonBoxPrint">
      <property name="orientation">
-      <enum>Qt::Horizontal</enum>
+      <enum>Qt::Orientation::Horizontal</enum>
      </property>
      <property name="standardButtons">
-      <set>QDialogButtonBox::Close|QDialogButtonBox::Help|QDialogButtonBox::Ok|QDialogButtonBox::Yes</set>
+      <set>QDialogButtonBox::StandardButton::Close|QDialogButtonBox::StandardButton::Help|QDialogButtonBox::StandardButton::Ok|QDialogButtonBox::StandardButton::Yes</set>
      </property>
     </widget>
    </item>
@@ -539,8 +512,6 @@ Note that the order of columns is as selected in the flight plan table.</string>
   <tabstop>checkBoxPrintNewPage</tabstop>
   <tabstop>spinBoxPrintTextSize</tabstop>
   <tabstop>checkBoxPrintFlightplan</tabstop>
-  <tabstop>spinBoxPrintTextSizeFlightplan</tabstop>
-  <tabstop>tableWidgetPrintFlightplanCols</tabstop>
   <tabstop>checkBoxPrintDepartureOverview</tabstop>
   <tabstop>checkBoxPrintDepartureRunways</tabstop>
   <tabstop>checkBoxPrintDepartureSoftRunways</tabstop>
