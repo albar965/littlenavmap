@@ -657,7 +657,7 @@ opening files, modifying the flight plan and other operations.</string>
                   <string>&amp;Use FreeType font engine on Windows</string>
                  </property>
                  <property name="checked">
-                  <bool>true</bool>
+                  <bool>false</bool>
                  </property>
                 </widget>
                </item>

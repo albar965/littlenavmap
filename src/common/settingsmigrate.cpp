@@ -380,7 +380,10 @@ void checkAndMigrateSettings()
       }
 
       if(optionsVersion <= Version("3.2.4.beta"))
+      {
         removeAndLog("OptionsDialog/Widget_checkBoxOptionsStartupLoadSearch");
+        removeAndLog("OptionsDialog/Widget_checkBoxOptionsFreetype");
+      }
 
       qInfo() << Q_FUNC_INFO << "Clearing all essential messages since version differs";
       messages::resetEssentialMessages();
