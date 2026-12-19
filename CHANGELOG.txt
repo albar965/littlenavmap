@@ -27,6 +27,10 @@ and connect through it to FSX or Prepar3D. See the included file `README.txt` in
 
 **Also update Little Navconnect and Little Xpconnect if you're using one of these.**
 
+**Look at
+[Frequently asked Questions - The program is slow or the map stutters](https://albar965.github.io/littlenavmap-faq.html#slow)
+if you see performance issues when moving the map.**
+
 **macOS:** Little Navmap is now built into a universal binary containing Intel and Arm architectures.
 Rosetta is not needed anymore to run Little Navmap and Little Navconnect.
 
@@ -99,6 +103,7 @@ Updated chapters.
 * Improvements for tooltips. Fixed misplaced information, wrong line breaks and more. Reduced
   tooltip size and added help hints.
 * Updated Brazilian Portuguese translation by Ricardo.
+* Updated Italian translation by Flavio.
 * Other improvements to menus, tooltips and display.
 
 ### Options
@@ -242,7 +247,7 @@ See also section `Options` above for new map display related settings.
   indicates editable or removable features. This depends if `Map Drag and Drop Edit Mode` is
   enabled or not. See more below in section `Markers and Userpoints`.
 * Better display of short measurement lines across the anti-meridian. #1381
-* More map display improvements.
+* More map display improvements and performance optmizations.
 
 ### Map Themes
 
