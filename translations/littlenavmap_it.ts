@@ -337,12 +337,12 @@ Salvare le modifiche?</translation>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="776"/>
         <source>Cannot calculate fuel report. Flight Plan not complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile calcolare il rapporto sul consumo di carburante. Il piano di volo non è completo.</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="778"/>
         <source>Cannot calculate fuel report. Invalid Flight Plan.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile calcolare il rapporto sul consumo di carburante. Il piano di volo non è valido.</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="780"/>
@@ -401,18 +401,18 @@ Salvare le modifiche?</translation>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="888"/>
         <source>Flight segment:</source>
-        <translation type="unfinished"></translation>
+        <translation>Segmento di volo:</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="892"/>
         <source>Aircraft status:</source>
-        <translation type="unfinished"></translation>
+        <translation>Stato dell&apos;aereo:</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="907"/>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="909"/>
         <source>—</source>
-        <translation type="unfinished">—</translation>
+        <translation>—</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="921"/>
@@ -900,17 +900,17 @@ Il rapporto sul carburante mostrerà un avviso se questo non corrisponde al tipo
     <message>
         <location filename="../src/perf/aircraftperfdialog.ui" line="225"/>
         <source>Runway</source>
-        <translation type="unfinished">Pista</translation>
+        <translation>Pista</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfdialog.ui" line="246"/>
         <source>&amp;Required length:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Lunghezza richiesta:</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfdialog.ui" line="274"/>
         <source>Required &amp;type:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Tipo richiesta:</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfdialog.ui" line="374"/>
@@ -1212,7 +1212,7 @@ Questo è solo a scopo informativo.</translation>
     <message>
         <location filename="../src/perf/aircraftperfdialog.ui" line="206"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;The aircraft type is a required value.&lt;br/&gt;&lt;/span&gt;Click on the links below to look up aircraft types:&lt;br/&gt;&lt;a href=&quot;https://www.icao.int/operational-safety/doc-8643-aircraft-type-designators/search&quot;&gt;&lt;b&gt;ICAO - Aircraft Type Designators&lt;/b&gt;&lt;/a&gt; or &lt;a href=&quot;https://en.wikipedia.org/wiki/List_of_aircraft_type_designators&quot;&gt;&lt;b&gt;Wikipedia - List of ICAO aircraft type designators&lt;/b&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Il tipo di aeromobile è un campo obbligatorio.&lt;br/&gt;&lt;/span&gt;Clicca sui link sottostanti per consultare i tipi di aeromobile:&lt;br/&gt;&lt;a href=&quot;https://www.icao.int/operational-safety/doc-8643-aircraft-type-designators/search&quot;&gt;&lt;b&gt;ICAO - Codici Identificativi dei Tipi di Aeromobile&lt;/b&gt;&lt;/a&gt; oppure &lt;a href=&quot;https://en.wikipedia.org/wiki/List_of_aircraft_type_designators&quot;&gt;&lt;b&gt;Wikipedia - Elenco dei codici identificativi ICAO dei tipi di aeromobile&lt;/b&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfdialog.ui" line="256"/>
@@ -1343,7 +1343,7 @@ L&apos;impostazione predefinita è la velocità di crociera.</translation>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="91"/>
         <source> - Aircraft Progress Display Options</source>
-        <translation type="unfinished"></translation>
+        <translation> - Opzioni di Visualizzazione dello Stato di Avanzamento dell&apos;Aeromobile</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="92"/>
@@ -1465,12 +1465,12 @@ Mostra l&apos;avvertimento in arancione se sotto la riserva e il testo di errore
         <location filename="../src/info/aircraftprogressconfig.cpp" line="139"/>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="152"/>
         <source>Arrival Real Local Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Ora locale effettiva all&apos;arrivo</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="122"/>
         <source>Arrival time in real local time at destination.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ora di arrivo in ora locale effettiva a destinazione.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="125"/>
@@ -1500,7 +1500,7 @@ Mostra l&apos;avvertimento in arancione se sotto la riserva e il testo di errore
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="131"/>
         <source>Arrival time in real local time at top of climb.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ora di arrivo in ora locale effettiva al punto di fine salita.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="134"/>
@@ -1530,7 +1530,7 @@ Mostra l&apos;avvertimento in arancione se sotto la riserva e il testo di errore
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="140"/>
         <source>Arrival time in real local time at top of descent.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ora di arrivo in ora locale effettiva al punto di inizio discesa.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="143"/>
@@ -1589,7 +1589,7 @@ la posizione di correzione rispetto allla radioassistenza.</translation>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="153"/>
         <source>Arrival time in real local time at next waypoint.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ora di arrivo in ora locale effettiva al prossimo punto rotta.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="155"/>
@@ -1677,13 +1677,14 @@ declinazione calibrata.</translation>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="211"/>
         <source>True Alternate</source>
-        <translation type="unfinished"></translation>
+        <translation>Alternato Effettivo</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="212"/>
         <source>Aircraft true speed additional display in other
 than selected default units (kts, km/h or mph).</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizzazione aggiuntiva della velocità reale dell&apos;aeromobile in unità diverse
+da quelle predefinite selezionate (kts, km/h o mph).</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="222"/>
@@ -2187,7 +2188,7 @@ Codice Area</translation>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="74"/>
         <source>&lt;p&gt;All set search conditions have to match.&lt;/p&gt;&lt;p&gt;Search tips for text fields:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Default is to search for airports that contain entered text or words in all data fields like ident or city name, for example.&lt;/li&gt;&lt;li&gt;Use &amp;quot;*&amp;quot; as a placeholder for any text.&lt;/li&gt;&lt;li&gt;Use double quotes like &amp;quot;FRA&amp;quot; or &amp;quot;EDDF&amp;quot; to force exact search.&lt;/li&gt;&lt;li&gt;Only fields that search for idents: Enter a space separated list of words or idents to look for more than one airport.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Check boxes: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Gray means: Condition is ignored.&lt;/li&gt;&lt;li&gt;Checked means: Condition must match.&lt;/li&gt;&lt;li&gt;Unchecked means: Condition must not match.&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Tutte le condizioni di ricerca impostate devono corrispondere. &lt;/p&gt;&lt;p&gt;Suggerimenti per la ricerca nei campi di testo:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Per impostazione predefinita, la ricerca individua gli aeroporti che contengono il testo o le parole inserite in tutti i campi dati, come ad esempio l’identificativo o il nome della città.&lt;/li&gt;&lt;li&gt;Utilizzare &amp;quot;*&amp;quot; come carattere jolly per qualsiasi testo.&lt;/li&gt;&lt;li&gt;Utilizzare le virgolette doppie, come &amp;quot;FRA&amp;quot; o &amp;quot;EDDF&amp;quot; per forzare la ricerca esatta. &lt;/li&gt;&lt;li&gt;Solo campi che cercano gli identificativi: inserisci un elenco di parole o identificativi separati da spazi per cercare più di un aeroporto.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Caselle di controllo: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Il grigio significa: la condizione viene ignorata.&lt;/li&gt;&lt;li&gt;Selezionato significa: la condizione deve corrispondere.&lt;/li&gt;&lt;li&gt;Deselezionato significa: la condizione non deve corrispondere.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="217"/>
@@ -2394,7 +2395,7 @@ Runway Surface</source>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="288"/>
         <source>Ident, ICAO, IATA, FAA, local, name, city, country</source>
-        <translation type="unfinished"></translation>
+        <translation>Identificativo, ICAO, IATA, FAA, località, nome, città, paese</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="326"/>
@@ -2420,7 +2421,8 @@ Runway Surface</source>
         <location filename="../src/search/airportsearch.cpp" line="755"/>
         <source>&amp;Let select departure and destination airport
 from airport search result table at random.</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Selezioniamo a caso l&apos;aeroporto di partenza e quello di destinazione
+dalla tabella dei risultati della ricerca degli aeroporti.</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="764"/>
@@ -2429,7 +2431,11 @@ from airport search result table at random.</source>
 as fixed departure airport and let select a
 destination airport from airport search result
 table at random.</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Utilizza l&apos;aeroporto di partenza del piano di volo corrente
+%1
+come aeroporto di partenza fisso e consenti di selezionare un
+aeroporto di destinazione a caso dalla tabella dei risultati della ricerca
+degli aeroporti.</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="774"/>
@@ -2438,7 +2444,10 @@ table at random.</source>
 as fixed destination airport and let select a
 departure airport from airport search result
 table at random.</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilizza l&apos;aeroporto di partenza del “piano di volo &amp;corrente”
+%1
+come aeroporto di destinazione fisso e consenti di selezionare un
+aeroporto di partenza a caso dalla tabella dei risultati della ricerca degli aeroporti.</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="785"/>
@@ -2447,7 +2456,11 @@ table at random.</source>
 as fixed departure airport and let select a
 destination airport from airport search result
 table at random.</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Mantieni l&apos;aeroporto di partenza del piano di volo attuale
+%1
+come aeroporto di partenza fisso e consenti di selezionare un
+aeroporto di destinazione a caso dalla
+tabella dei risultati della ricerca degli aeroporti.</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="795"/>
@@ -2456,19 +2469,24 @@ table at random.</source>
 as fixed destination airport and let select a
 departure airport from airport search result
 table at random.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mantenere l&apos;aeroporto di destinazione del piano di volo &amp;attuale
+%1
+come aeroporto di destinazione fisso e consentire la selezione casuale di un
+aeroporto di partenza dalla tabella dei risultati della ricerca degli aeroporti.</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="806"/>
         <source>&amp;Let select only a destination airport from
 airport search result table at random.</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Selezioniamo a caso un solo aeroporto di destinazione dalla
+tabella dei risultati della ricerca degli aeroporti.</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="812"/>
         <source>Let &amp;select only a departure airport from
 airport search result table at random.</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Seleziona in modo casuale solo un aeroporto di partenza dalla
+tabella dei risultati della ricerca degli aeroporti.</translation>
     </message>
     <message>
         <source>Let create a new flight plan for a single flight from an airport chosen at random from the airport search result table to an airport chosen at random from the airport search result table.
@@ -2881,92 +2899,92 @@ i tipi di file compatibili e vengono caricati se possibile.</translation>
     <message>
         <location filename="../src/app/commandline.cpp" line="42"/>
         <source>Use &lt;settings-path&gt; to store options and databases into the given directory. &lt;settings-path&gt; can be relative or absolute. Missing directories are created. Path can be on any drive.</source>
-        <translation type="unfinished">Usare &lt;settings-path&gt; per memorizzare le opzioni e i database nella cartella indicata. &lt;settings-path&gt; può essere relativo o assoluto. Vengono create le cartelle mancanti. Il percorso può essere su qualsiasi unità.</translation>
+        <translation>Usare &lt;settings-path&gt; per memorizzare le opzioni e i database nella cartella indicata. &lt;settings-path&gt; può essere relativo o assoluto. Vengono create le cartelle mancanti. Il percorso può essere su qualsiasi unità.</translation>
     </message>
     <message>
         <location filename="../src/app/commandline.cpp" line="45"/>
         <source>settings-path</source>
-        <translation type="unfinished">percorso impostazioni</translation>
+        <translation>percorso impostazioni</translation>
     </message>
     <message>
         <location filename="../src/app/commandline.cpp" line="48"/>
         <source>Use &lt;log-path&gt; to store log files into the given directory. &lt;log-path&gt; can be relative or absolute. Missing directories are created. Path can be on any drive.</source>
-        <translation type="unfinished">Utilizzare &lt;log-path&gt; per memorizzare i file di log nella cartella indicata. &lt;log-path&gt; può essere relativo o assoluto. Vengono create le cartelle mancanti. Il percorso può essere su qualsiasi unità disco.</translation>
+        <translation>Utilizzare &lt;log-path&gt; per memorizzare i file di log nella cartella indicata. &lt;log-path&gt; può essere relativo o assoluto. Vengono create le cartelle mancanti. Il percorso può essere su qualsiasi unità disco.</translation>
     </message>
     <message>
         <location filename="../src/app/commandline.cpp" line="51"/>
         <source>log-path</source>
-        <translation type="unfinished"></translation>
+        <translation>Percorso dei log</translation>
     </message>
     <message>
         <location filename="../src/app/commandline.cpp" line="54"/>
         <source>Use &lt;cache-path&gt; to store tiles from online maps. Missing directories are created. Path can be on any drive.</source>
-        <translation type="unfinished">Utilizzare &lt;cache-path&gt; per memorizzare le tessere delle mappe online. Vengono create le cartelle mancanti. Il percorso può essere su qualsiasi unità disco.</translation>
+        <translation>Utilizzare &lt;cache-path&gt; per memorizzare le tessere delle mappe online. Vengono create le cartelle mancanti. Il percorso può essere su qualsiasi unità disco.</translation>
     </message>
     <message>
         <location filename="../src/app/commandline.cpp" line="56"/>
         <source>cache-path</source>
-        <translation type="unfinished">percorso della cache</translation>
+        <translation>percorso della cache</translation>
     </message>
     <message>
         <location filename="../src/app/commandline.cpp" line="59"/>
         <source>Load the given &lt;%1&gt; file on startup. Can be one of the supported formats like &quot;.lnmpln&quot;, &quot;.pln&quot;, &quot;.fms&quot;, &quot;.fgfp&quot;, &quot;.fpl&quot;, &quot;.gfp&quot; or others.</source>
-        <translation type="unfinished">Carica il file &lt;%1&gt; indicato all&apos;avvio. Può essere uno dei formati supportati, come &quot;.lnmpln&quot;, &quot;.pln&quot;, &quot;.fms&quot;, &quot;.fgfp&quot;, &quot;.fpl&quot;, &quot;.gfp&quot; o altri.</translation>
+        <translation>Carica il file &lt;%1&gt; indicato all&apos;avvio. Può essere uno dei formati supportati, come &quot;.lnmpln&quot;, &quot;.pln&quot;, &quot;.fms&quot;, &quot;.fgfp&quot;, &quot;.fpl&quot;, &quot;.gfp&quot; o altri.</translation>
     </message>
     <message>
         <location filename="../src/app/commandline.cpp" line="65"/>
         <source>Parse and load the given &lt;%1&gt; flight plan route description on startup. Example &quot;EDDF BOMBI LIRF&quot;.</source>
-        <translation type="unfinished">Analizza e carica la descrizione della rotta del piano di volo &lt;%1&gt; all&apos;avvio. Esempio &quot;EDDF BOMBI LIRF&quot;.</translation>
+        <translation>Analizza e carica la descrizione della rotta del piano di volo &lt;%1&gt; all&apos;avvio. Esempio &quot;EDDF BOMBI LIRF&quot;.</translation>
     </message>
     <message>
         <location filename="../src/app/commandline.cpp" line="71"/>
         <source>Load the given &lt;%1&gt; aircraft performance file &quot;.lnmperf&quot; on startup.</source>
-        <translation type="unfinished">Carica il file &lt;%1&gt; delle prestazioni del velivolo &quot;.lnmperf&quot; all&apos;avvio.</translation>
+        <translation>Carica il file &lt;%1&gt; delle prestazioni del velivolo &quot;.lnmperf&quot; all&apos;avvio.</translation>
     </message>
     <message>
         <location filename="../src/app/commandline.cpp" line="77"/>
         <source>Load the given &lt;%1&gt; window layout file&quot;.lnmlayout&quot; on startup.</source>
-        <translation type="unfinished">Carica il file &lt;%1&gt; di layout della finestra&quot;.lnmlayout&quot; all&apos;avvio.</translation>
+        <translation>Carica il file &lt;%1&gt; di layout della finestra&quot;.lnmlayout&quot; all&apos;avvio.</translation>
     </message>
     <message>
         <location filename="../src/app/commandline.cpp" line="83"/>
         <source>Load the given &lt;%1&gt; GPX file &quot;.gpx&quot; on startup.</source>
-        <translation type="unfinished"></translation>
+        <translation>Carica il file GPX &lt;%1&gt; &quot;.gpx&quot; specificato all&apos;avvio.</translation>
     </message>
     <message>
         <location filename="../src/app/commandline.cpp" line="88"/>
         <source>Load the given &lt;%1&gt; map marker file &quot;.lnmmarker&quot; on startup.</source>
-        <translation type="unfinished"></translation>
+        <translation>Carica il file dell&apos;indicatore sulla mappa &lt;%1&gt; &quot;.lnmmarker&quot; all&apos;avvio.</translation>
     </message>
     <message>
         <location filename="../src/app/commandline.cpp" line="93"/>
         <source>Force overwriting of files without asking. Be careful with this option.</source>
-        <translation type="unfinished"></translation>
+        <translation>Forza la sovrascrittura dei file senza chiedere conferma. Si raccomanda di prestare attenzione quando si utilizza questa opzione.</translation>
     </message>
     <message>
         <location filename="../src/app/commandline.cpp" line="97"/>
         <source>Quit an already running instance. The running instance might still ask about exiting or saving files.</source>
-        <translation type="unfinished">Esci da un&apos;istanza già in esecuzione. L&apos;istanza in esecuzione potrebbe ancora chiedere di uscire o di salvare i file.</translation>
+        <translation>Esci da un&apos;istanza già in esecuzione. L&apos;istanza in esecuzione potrebbe ancora chiedere di uscire o di salvare i file.</translation>
     </message>
     <message>
         <location filename="../src/app/commandline.cpp" line="102"/>
         <source>Do not activate another instance. This is used only internally. Using this the wrong way might result in data loss.</source>
-        <translation type="unfinished"></translation>
+        <translation>Non attivare un&apos;altra istanza. Questa funzione è destinata esclusivamente all&apos;uso interno. Un utilizzo improprio potrebbe causare la perdita dei dati.</translation>
     </message>
     <message>
         <location filename="../src/app/commandline.cpp" line="108"/>
         <source>Reset window layout back to default. This is used only internally. Using this the wrong way might result in data loss.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripristina la disposizione predefinita delle finestre. Questa funzione è utilizzata solo internamente. Un uso improprio potrebbe causare la perdita di dati.</translation>
     </message>
     <message>
         <location filename="../src/app/commandline.cpp" line="114"/>
         <source>Use language code &lt;language&gt; like &quot;de&quot; or &quot;en_US&quot; for the user interface. The code is not checked for existence or validity and is saved for the next startup.</source>
-        <translation type="unfinished">Utilizzare il codice lingua &lt;language&gt; come &quot;de&quot; o &quot;en_US&quot; per l&apos;interfaccia utente. Il codice non viene controllato per verificarne l&apos;esistenza o la validità e viene salvato per l&apos;avvio successivo.</translation>
+        <translation>Utilizzare il codice lingua &lt;language&gt; come &quot;de&quot; o &quot;en_US&quot; per l&apos;interfaccia utente. Il codice non viene controllato per verificarne l&apos;esistenza o la validità e viene salvato per l&apos;avvio successivo.</translation>
     </message>
     <message>
         <location filename="../src/app/commandline.cpp" line="192"/>
         <source>Only one of options -f and -d can be used</source>
-        <translation type="unfinished">È possibile utilizzare solo una delle opzioni -f e -d</translation>
+        <translation>È possibile utilizzare solo una delle opzioni -f e -d</translation>
     </message>
 </context>
 <context>
@@ -3099,12 +3117,12 @@ i tipi di file compatibili e vengono caricati se possibile.</translation>
     <message>
         <location filename="../src/connect/connectclient.cpp" line="746"/>
         <source>&lt;p&gt;You are using an outdated version of the X-Plane Little Xpconnect plugin.&lt;br/&gt;Minimum recommended version is &quot;%1&quot;.&lt;/p&gt;&lt;p&gt;It is recommended to remove the old plugin and install the plugin using the function &quot;Install Little Xpconnect in X-Plane Plugins&quot; in menu &quot;Tools&quot;.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Stai utilizzando una versione obsoleta del plugin X-Plane Little Xpconnect.&lt;br/&gt;La versione minima consigliata è “%1”.&lt;/p&gt;&lt;p&gt;Si consiglia di rimuovere il vecchio plugin e di installarne uno nuovo utilizzando la funzione “Installa Little Xpconnect nei plugin di X-Plane” nel menu “Strumenti”.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/connect/connectclient.cpp" line="752"/>
         <source>&lt;p&gt;You are using an outdated version &quot;%1&quot; of the X-Plane Little Xpconnect plugin.&lt;br/&gt;Minimum recommended version is &quot;%2&quot;.&lt;p&gt;&lt;p&gt;It is recommended to remove the old plugin and install the plugin using the function &quot;Install Little Xpconnect in X-Plane Plugins&quot; in menu &quot;Tools&quot;.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Stai utilizzando una versione obsoleta “%1” del plugin X-Plane Little Xpconnect.&lt;br/&gt;La versione minima consigliata è “%2”.&lt;p&gt;&lt;p&gt;Si consiglia di rimuovere il vecchio plugin e di installarne uno nuovo utilizzando la funzione “Installa Little Xpconnect nei plugin di X-Plane” nel menu “Strumenti”.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/connect/connectclient.cpp" line="761"/>
@@ -3281,7 +3299,7 @@ FSX, P3D e MSFS consentono un massimo di 105 NM.</translation>
     <message>
         <location filename="../src/connect/connectdialog.ui" line="24"/>
         <source>&amp;MSFS</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;MSFS</translation>
     </message>
     <message>
         <location filename="../src/connect/connectdialog.ui" line="166"/>
@@ -3301,7 +3319,7 @@ FSX, P3D e MSFS consentono un massimo di 105 NM.</translation>
     <message>
         <location filename="../src/connect/connectdialog.ui" line="415"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; You will need to install Little Navconnect 3.0.17 32-bit to connect to FSX or P3D. &lt;br/&gt;Download Little Navconnect from the Little Navmap relase page, install and run it and then connect to it using the hostname &amp;quot;localhost&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Per collegarti a FSX o P3D dovrai installare Little Navconnect 3.0.17 a 32 bit. &lt;br/&gt;Scarica Little Navconnect dalla pagina delle versioni di Little Navmap, installalo ed eseguilo, quindi connettiti utilizzando il nome host &amp;quot;localhost&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/connect/connectdialog.ui" line="53"/>
@@ -3370,7 +3388,7 @@ Valori inferiori risulteranno in un movimento più fluido dell&apos;aereo ma pot
     <message>
         <location filename="../src/connect/connectdialog.ui" line="289"/>
         <source>&amp;Network (also FSX and P3D)</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Network (anche FSX e P3D)</translation>
     </message>
     <message>
         <location filename="../src/connect/connectdialog.ui" line="378"/>
@@ -3501,27 +3519,27 @@ Proverà a connettersi se è selezionato &quot;Connetti automaticamente&quot;.</
     <message>
         <location filename="../src/connect/connectdialog.cpp" line="154"/>
         <source>&lt;p&gt;Little Navmap is using navdata and airports from the Navigraph database.&lt;br/&gt;Airport aprons, taxiways and more are not available, smaller airports will be missing and the runway layout might not match the one in the simulator.&lt;br/&gt;Change to the right database the in menu &quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot;.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Little Navmap utilizza i dati di navigazione e gli aeroporti provenienti dal database Navigraph.&lt;br/&gt;I piazzali aeroportuali, le vie di rullaggio e altre informazioni non sono disponibili; alcuni aeroporti minori potrebbero non essere presenti e la configurazione delle piste potrebbe non corrispondere a quella del simulatore.&lt;br/&gt;Per selezionare il database corretto, accedere al menu “Libreria Scenari” -&gt; “Navigraph”.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/connect/connectdialog.cpp" line="164"/>
         <source>Using X-Plane scenery library when connecting to MSFS.&lt;br&gt;Click here for details.</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilizzo della libreria di scenari di X-Plane quando ci si connette a MSFS. &lt;br&gt;Clicca qui per maggiori dettagli.</translation>
     </message>
     <message>
         <location filename="../src/connect/connectdialog.cpp" line="166"/>
         <source>&lt;p&gt;Little Navmap is using navdata and airports from the X-Plane scenery library database but you are about to connect to MSFS.&lt;br/&gt;Change to the right database the in menu &quot;Scenery Library&quot;.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Little Navmap utilizza i dati di navigazione e gli aeroporti provenienti dal database della libreria degli scenari di X-Plane, ma stai per collegarti a MSFS.&lt;br/&gt;Seleziona il database corretto dal menu “Libreria Scenari”.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/connect/connectdialog.cpp" line="175"/>
         <source>Using FSX, P3D or MSFS scenery library when connecting to X-Plane.&lt;br/&gt;Click here for details.</source>
-        <translation type="unfinished"></translation>
+        <translation>Come utilizzare la libreria di scenari di FSX, P3D o MSFS quando ci si connette a X-Plane. &lt;br/&gt;Clicca qui per maggiori dettagli.</translation>
     </message>
     <message>
         <location filename="../src/connect/connectdialog.cpp" line="177"/>
         <source>&lt;p&gt;Little Navmap is using navdata and airports from a FSX, P3D or MSFS scenery library database but you are about to connect to X-Plane.&lt;br/&gt;Change to the right database the in menu &quot;Scenery Library&quot;.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Little Navmap utilizza i dati di navigazione e gli aeroporti provenienti dal database di una libreria di scenari di FSX, P3D o MSFS, ma stai per collegarti a X-Plane.&lt;br/&gt;Seleziona il database corretto dal menu “Libreria Scenari”.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;p&gt;Little Navmap is using navdata and airports from the Navigraph database.&lt;br/&gt;Airport aprons, taxiways and more are not available, smaller airports will be missing and the runway layout might not match the one in the simulator.&lt;/p&gt;</source>
@@ -3549,125 +3567,125 @@ Proverà a connettersi se è selezionato &quot;Connetti automaticamente&quot;.</
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="33"/>
         <source>Select as &amp;Destination{hint}</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona come &amp;Destinazione{hint}</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="34"/>
         <source>&amp;Select as Departure{hint}</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona come &amp;Partenza{hint}</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="53"/>
         <source>Show Departure &amp;Procedures for %1</source>
-        <translation type="unfinished">Mostra Procedure di &amp;Partenza per %1</translation>
+        <translation>Mostra Procedure di &amp;Partenza per %1</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="57"/>
         <source>Show Procedures (no departure procedure)</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra Procedure (nessuna procedure di partenza)</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="63"/>
         <source>Show Arrival and Approach &amp;Procedures for %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra &amp;Procedure di Arrivo e Avvicinamento per %1</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="67"/>
         <source>Show &amp;Procedures (no arrival and no approch procedure)</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra &amp;Procedure (nessuna procedura di arrivo e avvicinamento)</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="71"/>
         <source>Show &amp;Procedures for %1</source>
-        <translation type="unfinished">Mostra &amp;Procedure per %1</translation>
+        <translation>Mostra &amp;Procedure per %1</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="76"/>
         <source>Show Procedures (no procedure)</source>
-        <translation type="unfinished">Mostra Procedure (nessuna procedura)</translation>
+        <translation>Mostra Procedure (nessuna procedura)</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="84"/>
         <location filename="../src/gui/contextmenutool.cpp" line="99"/>
         <source>&amp;Select %1 as Departure{hint}</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona %1 come &amp;Partenza{hint}</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="86"/>
         <location filename="../src/gui/contextmenutool.cpp" line="110"/>
         <source>Select %1 as &amp;Destination{hint}</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona %1 come &amp;Destinazione{hint}</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="94"/>
         <source>&amp;Select Departure Runway for %1{hint}</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Seleziona la Pista di Partenza per %1{hint}</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="105"/>
         <source>Select &amp;Destination Runway for %1{hint}</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona Pista di &amp;Destinazione per %1{hint}</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="125"/>
         <source>Show &amp;Procedures</source>
-        <translation type="unfinished">Mostra &amp;Procedure</translation>
+        <translation>Mostra &amp;Procedure</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="126"/>
         <source>&amp;Select Departure %1</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Seleziona Partenza %1</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="127"/>
         <source>Select &amp;Destination %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona &amp;Destinazione %1</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="138"/>
         <source>is round trip</source>
-        <translation type="unfinished"></translation>
+        <translation>è andata e ritorno</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="140"/>
         <source>is departure</source>
-        <translation type="unfinished"></translation>
+        <translation>è la partenza</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="142"/>
         <source>is destination</source>
-        <translation type="unfinished"></translation>
+        <translation>è la destinazione</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="144"/>
         <source>is alternate</source>
-        <translation type="unfinished"></translation>
+        <translation>è l&apos;alternato</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="147"/>
         <source>no runway</source>
-        <translation type="unfinished">nessuna pista</translation>
+        <translation>nessuna pista</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="153"/>
         <source> (</source>
-        <translation type="unfinished"> (</translation>
+        <translation> (</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="153"/>
         <location filename="../src/gui/contextmenutool.cpp" line="153"/>
         <source>, </source>
-        <translation type="unfinished">, </translation>
+        <translation>, </translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="153"/>
         <source>)</source>
-        <translation type="unfinished">)</translation>
+        <translation>)</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="163"/>
         <source> ...</source>
-        <translation type="unfinished"> ...</translation>
+        <translation> ...</translation>
     </message>
 </context>
 <context>
@@ -3679,7 +3697,7 @@ Proverà a connettersi se è selezionato &quot;Connetti automaticamente&quot;.</
     <message>
         <location filename="../src/gui/coordinatedialog.ui" line="14"/>
         <source>Little Navmap - Go to Coordinates</source>
-        <translation type="unfinished"></translation>
+        <translation>Little Navmap - Vai alle coordinate</translation>
     </message>
     <message>
         <location filename="../src/gui/coordinatedialog.ui" line="23"/>
@@ -3797,7 +3815,8 @@ I formati sopra indicati devono essere inseriti esattamente come mostrato negli 
         <location filename="../src/route/customproceduredialog.ui" line="273"/>
         <source>&amp;Do not show this dialog again and select the airport automatically.
 You can still select a runway from the context menu after adding the departure or destination.</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Non mostrare più questa finestra di dialogo e seleziona automaticamente l&apos;aeroporto.
+È comunque possibile selezionare una pista dal menu contestuale dopo aver aggiunto la partenza o la destinazione.</translation>
     </message>
     <message>
         <location filename="../src/route/customproceduredialog.ui" line="30"/>
@@ -3846,22 +3865,22 @@ You can still select a runway from the context menu after adding the departure o
     <message>
         <location filename="../src/route/customproceduredialog.cpp" line="54"/>
         <source>Ok and Show Departure &amp;Proc.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ok e Mostra Procedura di &amp;Partenza.</translation>
     </message>
     <message>
         <location filename="../src/route/customproceduredialog.cpp" line="55"/>
         <source>Ok and Show Arrival/Approach &amp;Proc.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ok e Mostra &amp;Procedure di Arrivo e Avvicinamento.</translation>
     </message>
     <message>
         <location filename="../src/route/customproceduredialog.cpp" line="74"/>
         <source> - Select Departure Airport or Runway</source>
-        <translation type="unfinished"></translation>
+        <translation> - Seleziona l&apos;Aeroporto di Partenza o la Pista</translation>
     </message>
     <message>
         <location filename="../src/route/customproceduredialog.cpp" line="74"/>
         <source> - Select Destination Airport or Runway</source>
-        <translation type="unfinished"></translation>
+        <translation> - Seleziona l&apos;Aeroporto di Destinazione o la Pista</translation>
     </message>
     <message>
         <location filename="../src/route/customproceduredialog.cpp" line="91"/>
@@ -3931,7 +3950,7 @@ Per MSFS deve puntare alla cartella contenente &amp;quot;Community&amp;quot; e &
     <message>
         <location filename="../src/db/databasedialog.ui" line="68"/>
         <source>Paths and Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Percorsi e Opzioni</translation>
     </message>
     <message>
         <location filename="../src/db/databasedialog.ui" line="99"/>
@@ -3954,7 +3973,9 @@ Per MSFS deve puntare alla cartella contenente &amp;quot;Community&amp;quot; e &
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note that the flight simulator base path is also used to detect weather files and the Little Xpconnect installation path for X-Plane.&lt;br/&gt;
 To avoid outdated weather reports, always change the base path to point to the X-Plane installation being used.
 &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Si noti che il percorso di base del simulatore di volo viene utilizzato anche per individuare i file meteorologici e il percorso di installazione di Little Xpconnect per X-Plane.&lt;br/&gt;
+Per evitare che i bollettini meteorologici risultino obsoleti, modificare sempre il percorso di base in modo che punti all’installazione di X-Plane in uso.
+&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasedialog.ui" line="132"/>
@@ -4087,48 +4108,48 @@ Utile se usi utility che disabilitano o abilitano certi scenari per ogni volo.</
     <message>
         <location filename="../src/db/databaseloader.cpp" line="95"/>
         <source>%1&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Found:&lt;/b&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>%1&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Trovato:&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="196"/>
         <source>&lt;b&gt;Counting files ...&lt;/b&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Conteggio dei files ...&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="315"/>
         <location filename="../src/db/databaseloader.cpp" line="337"/>
         <location filename="../src/db/databaseloader.cpp" line="354"/>
         <source>&lt;b&gt;Navigraph navdata update found in simulator.&lt;/b&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Aggiornamento dei dati di navigazione Navigraph rilevato nel simulatore.&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="316"/>
         <location filename="../src/db/databaseloader.cpp" line="338"/>
         <location filename="../src/db/databaseloader.cpp" line="355"/>
         <source>&lt;b&gt;Time:&lt;/b&gt; %1</source>
-        <translation type="unfinished">&lt;b&gt;Tempo:&lt;/b&gt; %1</translation>
+        <translation>&lt;b&gt;Tempo:&lt;/b&gt; %1</translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="317"/>
         <location filename="../src/db/databaseloader.cpp" line="339"/>
         <location filename="../src/db/databaseloader.cpp" line="356"/>
         <source>&lt;b&gt;Errors:&lt;/b&gt; %1</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Errori:&lt;/b&gt; %1</translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="333"/>
         <source>&lt;b&gt;Scenery:&lt;/b&gt; %1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Scenari:&lt;/b&gt; %1 (%2)</translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="336"/>
         <source>&lt;b&gt;File:&lt;/b&gt; %1</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;File:&lt;/b&gt; %1</translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="353"/>
         <source>&lt;b&gt;Done.&lt;/b&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Fatto.&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="411"/>
@@ -4198,54 +4219,54 @@ Utile se usi utility che disabilitano o abilitano certi scenari per ogni volo.</
         <location filename="../src/db/databaseloader.cpp" line="559"/>
         <location filename="../src/db/databaseloader.cpp" line="604"/>
         <source>Files:</source>
-        <translation type="unfinished">Files:</translation>
+        <translation>Files:</translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="566"/>
         <location filename="../src/db/databaseloader.cpp" line="578"/>
         <location filename="../src/db/databaseloader.cpp" line="611"/>
         <source>Airports:</source>
-        <translation type="unfinished"></translation>
+        <translation>Aeroporti:</translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="576"/>
         <location filename="../src/db/databaseloader.cpp" line="612"/>
         <source>VOR:</source>
-        <translation type="unfinished"></translation>
+        <translation>VOR:</translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="577"/>
         <source>Marker:</source>
-        <translation type="unfinished"></translation>
+        <translation>Segnale:</translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="579"/>
         <location filename="../src/db/databaseloader.cpp" line="613"/>
         <source>ILS:</source>
-        <translation type="unfinished">ILS:</translation>
+        <translation>ILS:</translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="580"/>
         <location filename="../src/db/databaseloader.cpp" line="616"/>
         <source>Waypoints:</source>
-        <translation type="unfinished"></translation>
+        <translation>Punti rotta:</translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="581"/>
         <location filename="../src/db/databaseloader.cpp" line="614"/>
         <source>NDB:</source>
-        <translation type="unfinished"></translation>
+        <translation>NDB:</translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="582"/>
         <location filename="../src/db/databaseloader.cpp" line="617"/>
         <source>Airspaces:</source>
-        <translation type="unfinished"></translation>
+        <translation>Spazi aerei:</translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="615"/>
         <source>Markers:</source>
-        <translation type="unfinished"></translation>
+        <translation>Segnali:</translation>
     </message>
     <message>
         <source>&lt;hr/&gt;Some files or scenery directories could not be read properly due to encrypted airport data or other issues.&lt;hr/&gt;</source>
@@ -4345,12 +4366,12 @@ Utile se usi utility che disabilitano o abilitano certi scenari per ogni volo.</
     <message>
         <location filename="../src/db/databasemanager.cpp" line="82"/>
         <source>&lt;b&gt;Last Database Update:&lt;/b&gt; %1. &lt;b&gt;Database Version:&lt;/b&gt; %2. &lt;b&gt;Current Version:&lt;/b&gt; %3. %4&lt;/b&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Ultimo Aggiornamento del Database:&lt;/b&gt; %1. &lt;b&gt;Versione del Database:&lt;/b&gt; %2. &lt;b&gt;Versione Attuale:&lt;/b&gt; %3. %4&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="83"/>
         <source> &lt;b&gt;AIRAC Cycle:&lt;/b&gt; %1.</source>
-        <translation type="unfinished"></translation>
+        <translation> &lt;b&gt;Ciclo AIRAC:&lt;/b&gt; %1.</translation>
     </message>
     <message>
         <source>Your current navdata is older than the navdata included in the Little Navmap download archive.&lt;br/&gt;&lt;br/&gt;Overwrite the current navdata file with the new one?&lt;hr/&gt;Current file to overwrite:&lt;br/&gt;&lt;br/&gt;&lt;i&gt;%1&lt;br/&gt;&lt;br/&gt;%2, cycle %3, compiled on %4&lt;/i&gt;&lt;hr/&gt;New file:&lt;br/&gt;&lt;br/&gt;&lt;i&gt;%5&lt;br/&gt;&lt;br/&gt;%6, cycle %7, compiled on %8&lt;/i&gt;&lt;hr/&gt;&lt;br/&gt;</source>
@@ -4398,7 +4419,7 @@ Utile se usi utility che disabilitano o abilitano certi scenari per ogni volo.</
     <message>
         <location filename="../src/db/databasemanager.cpp" line="676"/>
         <source> - AIRAC Cycle %1, valid until %2</source>
-        <translation type="unfinished"></translation>
+        <translation> - Ciclo AIRAC  %1, valido fino a %2</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="678"/>
@@ -4444,7 +4465,7 @@ Utile se usi utility che disabilitano o abilitano certi scenari per ogni volo.</
     <message>
         <location filename="../src/db/databasemanager.cpp" line="707"/>
         <source>Use %1 for &amp;Navaids and Procedures</source>
-        <translation>Utilizza %1 per &amp;Aiuti alla Navigazione e Procedure</translation>
+        <translation>Utilizza %1 per &amp;radioassistenze e Procedure</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="710"/>
@@ -4532,13 +4553,13 @@ Utile se usi utility che disabilitano o abilitano certi scenari per ogni volo.</
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1368"/>
         <source>&lt;p&gt;Simulator database is empty.&lt;/p&gt;&lt;p&gt;Showing Navigraph airports and navaids.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can load the simulator scenery library database in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Load Scenery Library&quot;.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Il database del simulatore è vuoto.&lt;/p&gt;&lt;p&gt;Vengono visualizzati gli aeroporti e gli radioassistenze di Navigraph.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile caricare il database della libreria degli scenari del simulatore dal menu&lt;br/&gt;&quot;Libreria Scenari&quot; -&gt; &quot;Carica Libreria Scenari&quot;.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1408"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;You are using MSFS 2020 or 2024 without the Navigraph navdata update.&lt;/p&gt;&lt;p&gt;You should use the scenery library mode &quot;Do not use Navigraph Database&quot; to avoid issues with airport information in Little Navmap.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change the mode manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Do not use Navigraph Database&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
-        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Si sta utilizzando MSFS 2020 o 2024 senza l&apos;aggiornamento dei navdata di Navigraph.&lt;/p&gt;&lt;p&gt;Dovresti utilizzare la modalità di cartella dello scenario &quot;Non utilizzare il database Navigraph&quot; per evitare problemi con le informazioni sugli aeroporti in Little Navmap.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile modificare la modalità manualmente nel menu&lt;br/&gt;&quot;Cartella Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Non utilizzare il database Navigraph&quot;.&lt;/p&gt;&lt;p&gt;Correggere la modalità di libreria dello scenario ora?&lt;/p&gt;</translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Si sta utilizzando MSFS 2020 o 2024 senza l&apos;aggiornamento dei navdata di Navigraph.&lt;/p&gt;&lt;p&gt;Dovresti utilizzare la modalità di cartella dello scenario &quot;Non utilizzare il database Navigraph&quot; per evitare problemi con le informazioni sugli aeroporti in Little Navmap.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile modificare la modalità manualmente nel menu&lt;br/&gt;&quot;Libreria Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Non utilizzare il database Navigraph&quot;.&lt;/p&gt;&lt;p&gt;Correggere la modalità di libreria dello scenario ora?&lt;/p&gt;</translation>
     </message>
     <message>
         <source>%1 - Validate scenery library mode</source>
@@ -4565,12 +4586,12 @@ You can load the simulator scenery library database in the menu
     <message>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;You are using MSFS with the Navigraph navdata update.&lt;/p&gt;&lt;p&gt;You should update the Little Navmap navdata with the Navigraph FMS Data Manager as well and use the right scenery library mode &quot;Use Navigraph for Navaids and Procedures&quot; to avoid issues with airport information in Little Navmap.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change the mode manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for Navaids and Procedures&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
-        <translation type="vanished">&lt;p style=&apos;white-space:pre&apos;&gt;Si sta utilizzando MSFS con l&apos;aggiornamento dei navdata di Navigraph.&lt;/p&gt;&lt;p&gt;Dovresti aggiornare i navdata di Little Navmap con Navigraph FMS Data Manager e utilizzare la modalità di libreria dello scenario &quot;Usa Navigraph per Aiuti alla Navigazione and Procedure&quot; per evitare problemi con le informazioni sugli aeroporti in Little Navmap.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile modificare la modalità manualmente nel menu&lt;br/&gt;&quot;Cartella Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Utilizza Navigraph per Aiuti alla Navigazione e Procedure&quot;.&lt;/p&gt;&lt;p&gt;Correggere la modalità di libreria dello scenario ora?&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p style=&apos;white-space:pre&apos;&gt;Si sta utilizzando MSFS con l&apos;aggiornamento dei navdata di Navigraph.&lt;/p&gt;&lt;p&gt;Dovresti aggiornare i navdata di Little Navmap con Navigraph FMS Data Manager e utilizzare la modalità di libreria dello scenario &quot;Usa Navigraph per radioassistenze and Procedure&quot; per evitare problemi con le informazioni sugli aeroporti in Little Navmap.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile modificare la modalità manualmente nel menu&lt;br/&gt;&quot;Libreria Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Utilizza Navigraph per radioassistenze e Procedure&quot;.&lt;/p&gt;&lt;p&gt;Correggere la modalità di libreria dello scenario ora?&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;You are using MSFS without the Navigraph navdata update.&lt;/p&gt;&lt;p&gt;You should use the scenery library mode &quot;Do not use Navigraph Database&quot; to avoid issues with airport information in Little Navmap.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change the mode manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Do not use Navigraph Database&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
-        <translation type="vanished">&lt;p style=&apos;white-space:pre&apos;&gt;Si sta utilizzando MSFS senza l&apos;aggiornamento dei navdata di Navigraph.&lt;/p&gt;&lt;p&gt;Dovresti utilizzare la modalità di libreria dello scenario &quot;Non utilizzare il database Navigraph&quot; per evitare problemi con le informazioni sugli aeroporti in Little Navmap.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile modificare la modalità manualmente nel menu&lt;br/&gt;&quot;Cartella Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Non utilizzare il database Navigraph&quot;.&lt;/p&gt;&lt;p&gt;Correggere la modalità di libreria dello scenario ora?&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p style=&apos;white-space:pre&apos;&gt;Si sta utilizzando MSFS senza l&apos;aggiornamento dei navdata di Navigraph.&lt;/p&gt;&lt;p&gt;Dovresti utilizzare la modalità di libreria dello scenario &quot;Non utilizzare il database Navigraph&quot; per evitare problemi con le informazioni sugli aeroporti in Little Navmap.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile modificare la modalità manualmente nel menu&lt;br/&gt;&quot;Libreria Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Non utilizzare il database Navigraph&quot;.&lt;/p&gt;&lt;p&gt;Correggere la modalità di libreria dello scenario ora?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="2065"/>
@@ -4581,18 +4602,18 @@ You can load the simulator scenery library database in the menu
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;The AIRAC cycle %1 of your navigation data is equal to the simulator cycle.&lt;p&gt;&lt;p&gt;This means you ignore the updated Navigraph navdata for Little Navmap.&lt;/p&gt;&lt;p&gt;You should use the scenery library mode &quot;Use Navigraph for Navaids and Procedures&quot; to fetch airports from the simulator and navdata from the update.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for Navaids and Procedures&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <oldsource>&lt;p style=&apos;white-space:pre&apos;&gt;The AIRAC cycle %1 of your navigation data is equal to the simulator cycle&lt;p&gt;&lt;p&gt;This means you ignore the updated Navigraph navdata for Little Navmap.&lt;/p&gt;&lt;p&gt;You should use the scenery library mode &quot;Use Navigraph for Navaids and Procedures&quot; to fetch airports from the simulator and navdata from the update.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for Navaids and Procedures&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</oldsource>
         <comment>Sync texts with menu items</comment>
-        <translation type="vanished">&lt;p style=&apos;white-space:pre&apos;&gt;Il ciclo AIRAC %1 dei tuoi dati di navigazione è uguale al ciclo del simulatore&lt;p&gt;&lt;p&gt;Ciò significa che si ignorano i navdata aggiornati di Navigraph per Little Navmap.&lt;/p&gt;&lt;p&gt;Dovresti utilizzare la modalità di libreria dello scenario &quot;Utilizza Navigraph per Aiuti alla Navigazione e Procedure&quot; per recuperare gli aeroporti dal simulatore e i dati navali dall&apos;aggiornamento.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile modificarlo manualmente nel menu&lt;br/&gt;&quot;Cartella Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Utilizza Navigraph per Aiuti alla Navigazione e Procedure&quot;.&lt;/p&gt;&lt;p&gt;Correggere la modalità di libreria dello scenario ora?&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p style=&apos;white-space:pre&apos;&gt;Il ciclo AIRAC %1 dei tuoi dati di navigazione è uguale al ciclo del simulatore&lt;p&gt;&lt;p&gt;Ciò significa che si ignorano i navdata aggiornati di Navigraph per Little Navmap.&lt;/p&gt;&lt;p&gt;Dovresti utilizzare la modalità di libreria dello scenario &quot;Utilizza Navigraph per radioassistenze e Procedure&quot; per recuperare gli aeroporti dal simulatore e i dati navali dall&apos;aggiornamento.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile modificarlo manualmente nel menu&lt;br/&gt;&quot;Libreria Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Utilizza Navigraph per radioassistenze e Procedure&quot;.&lt;/p&gt;&lt;p&gt;Correggere la modalità di libreria dello scenario ora?&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;The AIRAC cycle %1 of your navigation data is older than the simulator cycle %2.&lt;/p&gt;&lt;p&gt;This can result warning messages when loading flight plans in X-Plane.&lt;/p&gt;&lt;p&gt;Update the Little Navmap navdata to use the same cycle as the X-Plane navdata with the Navigraph FMS Data Manager to fix this.&lt;/p&gt;&lt;p&gt;You can also use the scenery library mode &quot;Do not use Navigraph Database&quot; to fetch all data from the simulator.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Do not use Navigraph Database&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
-        <translation type="vanished">&lt;p style=&apos;white-space:pre&apos;&gt;Il ciclo AIRAC %1 dei tuoi dati di navigazione è più vecchio del ciclo del simulatore %2&lt;/p&gt;&lt;p&gt;Può causare messaggi di avviso durante il caricamento dei piani di volo in X-Plane.&lt;/p&gt;&lt;p&gt;Aggiornare i navdati di Little Navmap per utilizzare lo stesso ciclo dei navdata di X-Plane con Navigraph FMS Data Manager per risolvere il problema.&lt;/p&gt;&lt;p&gt;È anche possibile utilizzare la modalità libreria dello scenario &quot;Non utilizzare il database Navigraph&quot; per recuperare tutti i dati dal simulatore.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile modificarlo manualmente nel menu&lt;br/&gt;&quot;Cartella Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Non utilizzare il database Navigraph&quot;.&lt;/p&gt;&lt;p&gt;Correggere la modalità di libreria dello scenario ora?&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p style=&apos;white-space:pre&apos;&gt;Il ciclo AIRAC %1 dei tuoi dati di navigazione è più vecchio del ciclo del simulatore %2&lt;/p&gt;&lt;p&gt;Può causare messaggi di avviso durante il caricamento dei piani di volo in X-Plane.&lt;/p&gt;&lt;p&gt;Aggiornare i navdati di Little Navmap per utilizzare lo stesso ciclo dei navdata di X-Plane con Navigraph FMS Data Manager per risolvere il problema.&lt;/p&gt;&lt;p&gt;È anche possibile utilizzare la modalità libreria dello scenario &quot;Non utilizzare il database Navigraph&quot; per recuperare tutti i dati dal simulatore.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile modificarlo manualmente nel menu&lt;br/&gt;&quot;Libreria Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Non utilizzare il database Navigraph&quot;.&lt;/p&gt;&lt;p&gt;Correggere la modalità di libreria dello scenario ora?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1504"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;Your current scenery library mode is &quot;Use Navigraph for all Features&quot;.&lt;/p&gt;&lt;p&gt;All information from the simulator scenery library is ignored in this mode.&lt;/p&gt;&lt;p&gt;Note that airport information is limited in this mode. This means that aprons, taxiways, parking positions, runway surfaces and more are not available, smaller airports will be missing and the runway layout might not match the one in the simulator.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for Navaids and Procedures&quot;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Normally you should not use this mode.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
-        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;La modalità attuale della libreria di scenari è &quot;Usa Navigraph per tutte le funzionalità&quot;.&lt;/p&gt;&lt;p&gt;Tutte le informazioni della libreria di scenari del simulatore vengono ignorate in questa modalità.&lt;/p&gt;&lt;p&gt;Si noti che le informazioni sugli aeroporti sono limitate in questa modalità. Ciò significa che i piazzali, le vie di rullaggio, le posizioni di parcheggio, le superfici delle piste e altro ancora non sono disponibili, gli aeroporti più piccoli saranno assenti e il layout della pista potrebbe non corrispondere a quello del simulatore.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile modificarlo manualmente nel menu&lt;br/&gt;&quot;Cartella Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Utilizza Navigraph per Aiuti alla Navigazione e Procedure&quot;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Normalmente non si dovrebbe utilizzare questa modalità.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Correggere la modalità di libreria dello scenario ora?&lt;/p&gt;</translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;La modalità attuale della libreria di scenari è &quot;Usa Navigraph per tutte le funzionalità&quot;.&lt;/p&gt;&lt;p&gt;Tutte le informazioni della libreria di scenari del simulatore vengono ignorate in questa modalità.&lt;/p&gt;&lt;p&gt;Si noti che le informazioni sugli aeroporti sono limitate in questa modalità. Ciò significa che i piazzali, le vie di rullaggio, le posizioni di parcheggio, le superfici delle piste e altro ancora non sono disponibili, gli aeroporti più piccoli saranno assenti e il layout della pista potrebbe non corrispondere a quello del simulatore.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile modificarlo manualmente nel menu&lt;br/&gt;&quot;Libreria Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Utilizza Navigraph per radioassistenze e Procedure&quot;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Normalmente non si dovrebbe utilizzare questa modalità.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Correggere la modalità di libreria dello scenario ora?&lt;/p&gt;</translation>
     </message>
     <message>
         <source>%1 - Validate Scenery Library Settings</source>
@@ -4604,7 +4625,7 @@ You can load the simulator scenery library database in the menu
     </message>
     <message>
         <source>&lt;p&gt;%1&lt;/p&gt;&lt;p&gt;It is advised to reload the scenery library database after each Little Navmap update, after installing new add-on scenery or after a flight simulator update to enable new features or benefit from bug fixes.&lt;/p&gt;&lt;p&gt;You can do this in menu &quot;Scenery Library&quot; -&gt; &quot;Reload Scenery Library&quot;.&lt;/p&gt;&lt;p&gt;Open the &quot;Reload Scenery Library&quot; dialog window now?&lt;/p&gt;</source>
-        <translation type="vanished">&lt;p&gt;%1&lt;/p&gt;&lt;p&gt;Si consiglia di ricaricare il database della libreria di scenari dopo ogni aggiornamento di Little Navmap, dopo l&apos;installazione di nuovi scenari aggiuntivi o dopo un aggiornamento del simulatore di volo per abilitare nuove funzionalità o beneficiare di correzioni di bug.&lt;/p&gt;&lt;p&gt;È possibile farlo nel menu &quot;Cartella Scenari&quot; -&gt; &quot;Carica Libreria Scenari&quot;.&lt;/p&gt;&lt;p&gt;Aprire ora la finestra di dialogo &quot;Carica Libreria Scenari&quot;?&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p&gt;%1&lt;/p&gt;&lt;p&gt;Si consiglia di ricaricare il database della libreria di scenari dopo ogni aggiornamento di Little Navmap, dopo l&apos;installazione di nuovi scenari aggiuntivi o dopo un aggiornamento del simulatore di volo per abilitare nuove funzionalità o beneficiare di correzioni di bug.&lt;/p&gt;&lt;p&gt;È possibile farlo nel menu &quot;Libreria Scenari&quot; -&gt; &quot;Carica Libreria Scenari&quot;.&lt;/p&gt;&lt;p&gt;Aprire ora la finestra di dialogo &quot;Carica Libreria Scenari&quot;?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1614"/>
@@ -4667,22 +4688,22 @@ Exiting now.</oldsource>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1361"/>
         <source>&lt;p&gt;No issues found. Scenery library mode is correct and set manually in menu &quot;Scenery Library&quot;.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Nessun problema riscontrato. La modalità della libreria di scenari è corretta e impostata manualmente nel menu “Cartella Scenari”.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Nessun problema riscontrato. La modalità della libreria di scenari è corretta e impostata manualmente nel menu “Libreria Scenari”.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;p&gt;Simulator database is empty.&lt;/p&gt;&lt;p&gt;Showing Navigraph airports and navaids.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can load the simulator scenery library database in the menu&lt;/br&gt;&quot;Scenery Library&quot; -&gt; &quot;Load Scenery Library&quot;.&lt;/p&gt;</source>
-        <translation type="vanished">&lt;p&gt;Il database del simulatore è vuoto.&lt;/p&gt;&lt;p&gt;Vengono mostrati aeroporti e aiuti alla navigazione Navigraph.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile caricare il database della libreria di scenari del simulatore nel menu&lt;/br&gt; &quot;Cartella Scenati&quot; -&gt; &quot;Carica Libreria Scenari ...&quot;.&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p&gt;Il database del simulatore è vuoto.&lt;/p&gt;&lt;p&gt;Vengono mostrati aeroporti e radioassistenze Navigraph.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile caricare il database della libreria di scenari del simulatore nel menu&lt;/br&gt; &quot;Libreria Scenari&quot; -&gt; &quot;Carica Libreria Scenari ...&quot;.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1378"/>
         <source>&lt;p&gt;Simulator database is empty.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can load the simulator scenery library database in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Load Scenery Library&quot;.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Alternatively, you can switch to Navigraph only data in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for all Features&quot;.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Il database del simulatore è vuoto.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile caricare il database della libreria di scenari del simulatore nel menu&lt;br/&gt;“Cartella Scenari” -&gt; “Carica Libreria Scenari...”.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;In alternativa, è possibile passare ai dati del solo Navigraph nel menu&lt;br/&gt;“Cartella Scenari” -&gt; “Navigraph” -&gt; “Utilizza Navigraph per tutte le funzionalità”.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Il database del simulatore è vuoto.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile caricare il database della libreria di scenari del simulatore nel menu&lt;br/&gt;“Libreria Scenari” -&gt; “Carica Libreria Scenari...”.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;In alternativa, è possibile passare ai dati del solo Navigraph nel menu&lt;br/&gt;“Libreria Scenari” -&gt; “Navigraph” -&gt; “Utilizza Navigraph per tutte le funzionalità”.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1391"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;You are using MSFS 2020 or 2024 with the Navigraph navdata update.&lt;/p&gt;&lt;p&gt;You should update the Little Navmap navdata with the Navigraph FMS Data Manager as well and use the right scenery library mode &quot;Use Navigraph for Navaids and Procedures&quot; to avoid issues with airport information in Little Navmap.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change the mode manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for Navaids and Procedures&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
-        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Si sta utilizzando MSFS 2020 o 2024 con l&apos;aggiornamento dei navdata di Navigraph.&lt;/p&gt;&lt;p&gt;Dovresti aggiornare anche i navdata di Little Navmap con Navigraph FMS Data Manager e utilizzare la modalità corretta in &quot;Cartella Scenari&quot;-&quot;Utilizza Navigraph per Aiuti alla Navigazione and Procedure&quot; per evitare problemi con le informazioni sugli aeroporti in Little Navmap.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile modificare la modalità manualmente nel menu&lt;br/&gt;&quot;Cartella Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Utilizza Navigraph per Aiuti alla Navigazione e Procedure&quot;.&lt;/p&gt;&lt;p&gt;Correggere la modalità di libreria dello scenario ora?&lt;/p&gt;</translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Si sta utilizzando MSFS 2020 o 2024 con l&apos;aggiornamento dei navdata di Navigraph.&lt;/p&gt;&lt;p&gt;Dovresti aggiornare anche i navdata di Little Navmap con Navigraph FMS Data Manager e utilizzare la modalità corretta in &quot;Libreria Scenari&quot;-&quot;Utilizza Navigraph per radioassistenze and Procedure&quot; per evitare problemi con le informazioni sugli aeroporti in Little Navmap.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile modificare la modalità manualmente nel menu&lt;br/&gt;&quot;Libreria Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Utilizza Navigraph per radioassistenze e Procedure&quot;.&lt;/p&gt;&lt;p&gt;Correggere la modalità di libreria dello scenario ora?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1401"/>
@@ -4700,31 +4721,31 @@ Exiting now.</oldsource>
         <location filename="../src/db/databasemanager.cpp" line="1423"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;The AIRAC cycle %1 of your navigation data is equal to the simulator cycle.&lt;p&gt;&lt;p&gt;You should use the scenery library mode &quot;Use Navigraph for Navaids and Procedures&quot; to fetch airports from the simulator and navdata from the update.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for Navaids and Procedures&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
-        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Il ciclo AIRAC %1 dei dati di navigazione è uguale al ciclo del simulatore.&lt;p&gt;&lt;p&gt;Per recuperare gli aeroporti dal simulatore e i dati di navigazione dall&apos;aggiornamento, è necessario utilizzare la modalità della libreria di scenari &quot;Utilizza Navigraph per Aiuti alla Navigazione e Procedures&quot;.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Potete cambiare manualmente questa modalità nel menu&lt;br/&gt;&quot;Cartella Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Utilizza Navigraph per Aiuti alla Navigazione e Procedures&quot;.&lt;/p&gt;&lt;p&gt;Correggete ora la modalità della libreria di scenari?&lt;/p&gt;</translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Il ciclo AIRAC %1 dei dati di navigazione è uguale al ciclo del simulatore.&lt;p&gt;&lt;p&gt;Per recuperare gli aeroporti dal simulatore e i dati di navigazione dall&apos;aggiornamento, è necessario utilizzare la modalità della Libreria Scenari &quot;Utilizza Navigraph per radioassistenze e Procedures&quot;.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Potete cambiare manualmente questa modalità nel menu&lt;br/&gt;&quot;Libreria Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Utilizza Navigraph per radioassistenze e Procedure&quot;.&lt;/p&gt;&lt;p&gt;Correggete ora la modalità della Libreria Scenari?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1439"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;The AIRAC cycle %1 of the Little Navmap navigation data is newer than the simulator cycle %2.&lt;/p&gt;&lt;p&gt;Update the X-Plane navdata to use the same cycle as the Little Navmap navdata. Reload the scenery library to fix this.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Do not use Navigraph Database&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Il ciclo AIRAC %1 dei dati di navigazione Little Navmap è più recente del ciclo del simulatore %2.&lt;/p&gt;&lt;p&gt;Aggiorna i dati di navigazione di X-Plane in modo che utilizzino lo stesso ciclo dei dati di navigazione Little Navmap. Ricarica la libreria degli scenari per risolvere il problema. &lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;È possibile modificare questa impostazione manualmente dal menu&lt;br/&gt;“Libreria Scenari” -&gt; &quot;Navigraph&quot; -&gt; &quot;Non utilizzare il database Navigraph&quot;.&lt;/p&gt;&lt;p&gt;Correggere ora la modalità della libreria scenari?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1455"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;The AIRAC cycle %1 of your navigation data is older than the simulator cycle %2.&lt;/p&gt;&lt;p&gt;This can result in warning messages when loading flight plans in X-Plane.&lt;/p&gt;&lt;p&gt;Update the Little Navmap navdata to use the same cycle as the X-Plane navdata with the Navigraph FMS Data Manager to fix this.&lt;/p&gt;&lt;p&gt;You can also use the scenery library mode &quot;Do not use Navigraph Database&quot; to fetch all data from the simulator.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Do not use Navigraph Database&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
-        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Il ciclo AIRAC %1 dei tuoi dati di navigazione è precedente al ciclo del simulatore %2.&lt;/p&gt;&lt;p&gt;Ciò può generare messaggi di avviso durante il caricamento dei piani di volo in X-Plane.&lt;/p&gt;&lt;p&gt;Per risolvere questo problema aggiorna i dati di navigazione di Little Navmap per utilizzare lo stesso ciclo navdata di X-Plane con Navigraph FMS Data Manager.&lt;/p&gt;&lt;p&gt;Puoi anche utilizzare la modalità Cartella Scenari &apos;Non utilizzare il database Navigraph&apos; per recuperare tutti i dati dal simulatore.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Puoi modificarla manualmente nel menu&lt;br/&gt;&apos;Cartella Scenari&apos; - &apos; Navigraph&apos; - &apos;Non utilizzare il database Navigraph&apos;.&lt;/p&gt;&lt;p&gt;Correggere la modalità carte3lla scenari ora?&lt;/p&gt;</translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Il ciclo AIRAC %1 dei tuoi dati di navigazione è precedente al ciclo del simulatore %2.&lt;/p&gt;&lt;p&gt;Ciò può generare messaggi di avviso durante il caricamento dei piani di volo in X-Plane.&lt;/p&gt;&lt;p&gt;Per risolvere questo problema aggiorna i dati di navigazione di Little Navmap per utilizzare lo stesso ciclo navdata di X-Plane con Navigraph FMS Data Manager.&lt;/p&gt;&lt;p&gt;Puoi anche utilizzare la modalità Libreria Scenari &apos;Non utilizzare il database Navigraph&apos; per recuperare tutti i dati dal simulatore.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Puoi modificarla manualmente nel menu&lt;br/&gt;&apos;Libreria Scenari&apos; - &apos; Navigraph&apos; - &apos;Non utilizzare il database Navigraph&apos;.&lt;/p&gt;&lt;p&gt;Correggere la modalità carte3lla scenari ora?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1474"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;Your navdata based on AIRAC cycle %1 is outdated.&lt;/p&gt;&lt;p&gt;This can result in warning messages when loading flight plans.&lt;/p&gt;&lt;p&gt;Update the Little Navmap navdata with the Navigraph FMS Data Manager to fix this.&lt;/p&gt;&lt;p&gt;You can also use the scenery library mode &quot;Do not use Navigraph Database&quot; to fetch all data from the simulator.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Do not use Navigraph Database&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
-        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;I tuoi dati di navigazione basati sul ciclo AIRAC %1 sono obsoleti.&lt;/p&gt;&lt;p&gt;Questo può causare messaggi di avviso durante il caricamento dei piani di volo.&lt;/p&gt;&lt;p&gt;Per risolvere il problema aggiorna i dati di Little Navmap con Navigraph FMS Data Manager.&lt;/p&gt;&lt;p&gt;È anche possibile utilizzare la modalità di cartella scenari &quot;Non usare il database Navigraph&quot; per recuperare tutti i dati dal simulatore.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Si può cambiare manualmente nel menu&lt;br/&gt;&quot;Cartella Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Non utilizzare il database Navigraph&quot;.&lt;/p&gt;&lt;p&gt;Correggere ora la modalità della cartella scenari? &lt;/p&gt;</translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;I tuoi dati di navigazione basati sul ciclo AIRAC %1 sono obsoleti.&lt;/p&gt;&lt;p&gt;Questo può causare messaggi di avviso durante il caricamento dei piani di volo.&lt;/p&gt;&lt;p&gt;Per risolvere il problema aggiorna i dati di Little Navmap con Navigraph FMS Data Manager.&lt;/p&gt;&lt;p&gt;È anche possibile utilizzare la modalità di Libreria Scenari &quot;Non usare il database Navigraph&quot; per recuperare tutti i dati dal simulatore.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Si può cambiare manualmente nel menu&lt;br/&gt;&quot;Libreria Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Non utilizzare il database Navigraph&quot;.&lt;/p&gt;&lt;p&gt;Correggere ora la modalità della Libreria Scenari? &lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1491"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;&lt;p&gt;You are using an updated Navigraph database with a not optimal scenery library mode.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can fix this in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for Navaids and Procedures&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
-        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;&lt;p&gt;Stai usando un database Navigraph aggiornato con una modalità di cartella scenari non ottimale.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Puoi risolvere questo problema nel menu&lt;br/&gt;&quot;Cartella Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Utilizza Navigraph per Aiuti alla Navigazione e Procedure&quot;.&lt;/p&gt;&lt;p&gt;Correggi ora la modalità della cartella scenari? &lt;/p&gt;</translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;&lt;p&gt;Stai usando un database Navigraph aggiornato con una modalità di Libreria Scenari non ottimale.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Puoi risolvere questo problema nel menu&lt;br/&gt;&quot;Libreria Scenari&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Utilizza Navigraph per radioassistenze e Procedure&quot;.&lt;/p&gt;&lt;p&gt;Correggi ora la modalità della Libreria Scenari? &lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1529"/>
@@ -4790,23 +4811,23 @@ Il processo di caricamento può richiedere un po&apos; di tempo. Aspettarsi da %
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1719"/>
         <source>&lt;b&gt;Caught exception while compiling scenery library.&lt;/b&gt;%3</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Si è verificata un&apos;eccezione durante la compilazione della libreria scenari.&lt;/b&gt;%3</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1725"/>
         <source>&lt;b&gt;Caught unknown exception while compiling scenery library.&lt;/b&gt;</source>
         <oldsource>&lt;b&gt;Caught unknown exception while compiling scenery library.&lt;/b&gt;%3</oldsource>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Si è verificata un&apos;eccezione non identificata durante la compilazione della libreria scenari.&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1918"/>
         <source>&lt;b&gt;Navigraph navdata update found in simulator. No navaids loaded.&lt;/b&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;È stato rilevato un aggiornamento dei dati di navigazione Navigraph nel simulatore. Nessun dato di navigazione caricato.&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1920"/>
         <source>&lt;b&gt;Navigraph navdata update found in simulator.&lt;/b&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Aggiornamento dei dati di navigazione Navigraph rilevato nel simulatore.&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1934"/>
@@ -4878,7 +4899,7 @@ Il processo di caricamento può richiedere un po&apos; di tempo. Aspettarsi da %
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1955"/>
         <source>&lt;p&gt;&lt;b&gt;Currently Loaded:&lt;/b&gt;%1&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;&lt;b&gt;Attualmente Caricato:&lt;/b&gt;%1&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="2052"/>
@@ -5106,7 +5127,7 @@ Abilita l&apos;opzione &quot;Leggi voci scenario inattive o disabilitate&quot; o
         <location filename="../src/common/dirtool.cpp" line="76"/>
         <source>Map Markers</source>
         <extracomment>Default folder name which might be created initially by program. * Change only once. Otherwise program might suggest the user to create the new folders again</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Map Markers</translation>
     </message>
     <message>
         <location filename="../src/common/dirtool.cpp" line="83"/>
@@ -5138,7 +5159,7 @@ Abilita l&apos;opzione &quot;Leggi voci scenario inattive o disabilitate&quot; o
     <message>
         <location filename="../src/common/dirtool.cpp" line="99"/>
         <source>&lt;li&gt;&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;Folder to store map markers like range rings and measurement lines (&lt;code&gt;.lnmmarker&lt;/code&gt;)&lt;/li&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;li&gt;&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;Cartella in cui salvare gli indicatori della mappa, come gli anelli di portata e le linee di misurazione (&lt;code&gt;.lnmmarker&lt;/code&gt;)&lt;/li&gt;</translation>
     </message>
     <message>
         <location filename="../src/common/dirtool.cpp" line="101"/>
@@ -5164,6 +5185,10 @@ Abilita l&apos;opzione &quot;Leggi voci scenario inattive o disabilitate&quot; o
         <location filename="../src/common/dirtool.cpp" line="106"/>
         <source>&lt;li&gt;&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;Folder to store additional map themes&lt;/li&gt;</source>
         <translation>&lt;li&gt;&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;Cartella per memorizzare ulteriori temi di mappe&lt;/li&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;li&gt;&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;Folder to store map markers like range rings and measurement lines&lt;/li&gt;</source>
+        <translation type="vanished">&lt;li&gt;&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;Cartella in cui salvare gli indicatori delle mappe, come gli anelli di portata e le linee di misurazione&lt;/li&gt;</translation>
     </message>
     <message>
         <location filename="../src/common/dirtool.cpp" line="107"/>
@@ -5214,32 +5239,32 @@ Abilita l&apos;opzione &quot;Leggi voci scenario inattive o disabilitate&quot; o
     <message>
         <location filename="../src/marker/distancemarkerdialog.ui" line="14"/>
         <source>Little Navmap - Add Measurement Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Little Navmap - Aggiungi Linea di Misurazione</translation>
     </message>
     <message>
         <location filename="../src/marker/distancemarkerdialog.ui" line="33"/>
         <source>Leave the label field blank so that the name is automatically assigned based on airports or navigation aids at the origin.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lascia vuoto il campo “Etichetta” in modo che il nome venga assegnato automaticamente in base agli aeroporti o agli ausili alla navigazione presenti nel luogo di origine.</translation>
     </message>
     <message>
         <location filename="../src/marker/distancemarkerdialog.ui" line="46"/>
         <source>Attaches a text to the range ring distance labels.</source>
-        <translation type="unfinished">Allega un testo alle etichette di distanza dell&apos;anello dell&apos;intervallo.</translation>
+        <translation>Allega un testo alle etichette di distanza dell&apos;anello dell&apos;intervallo.</translation>
     </message>
     <message>
         <location filename="../src/marker/distancemarkerdialog.ui" line="69"/>
         <source>L&amp;abel:</source>
-        <translation type="unfinished">E&amp;tichetta:</translation>
+        <translation>E&amp;tichetta:</translation>
     </message>
     <message>
         <location filename="../src/marker/distancemarkerdialog.ui" line="101"/>
         <source>Color for the range rings.</source>
-        <translation type="unfinished">Colore per gli anelli di distanza.</translation>
+        <translation>Colore per gli anelli di distanza.</translation>
     </message>
     <message>
         <location filename="../src/marker/distancemarkerdialog.ui" line="104"/>
         <source>&amp;Color</source>
-        <translation type="unfinished">&amp;Colore</translation>
+        <translation>&amp;Colore</translation>
     </message>
     <message>
         <source>&amp;Line Color</source>
@@ -5248,25 +5273,27 @@ Abilita l&apos;opzione &quot;Leggi voci scenario inattive o disabilitate&quot; o
     <message>
         <location filename="../src/marker/distancemarkerdialog.ui" line="118"/>
         <source>Places a range ring with the set radii and color when shift-clicking into the map without showing this dialog.</source>
-        <translation type="unfinished">Quando si fa clic con shift-click sulla mappa, viene posizionato un anello con i raggi e il colore impostati, senza che venga visualizzata la finestra di dialogo.</translation>
+        <translation>Quando si fa clic con shift-click sulla mappa, viene posizionato un anello con i raggi e il colore impostati, senza che venga visualizzata la finestra di dialogo.</translation>
     </message>
     <message>
         <location filename="../src/marker/distancemarkerdialog.ui" line="121"/>
         <location filename="../src/marker/distancemarkerdialog.cpp" line="50"/>
         <source>&amp;Do not show this dialog when using &quot;Ctrl+Click&quot; in the map
 and use color and label as above.</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Non visualizzare questa finestra di dialogo quando si utilizza “Ctrl+Clic” sulla mappa
+e utilizzare il colore e l&apos;etichetta come sopra.</translation>
     </message>
     <message>
         <location filename="../src/marker/distancemarkerdialog.cpp" line="35"/>
         <source>Measurement Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Linea di Misura</translation>
     </message>
     <message>
         <location filename="../src/marker/distancemarkerdialog.cpp" line="47"/>
         <source>&amp;Do not show this dialog when using &quot;Command+Click&quot; in the map
 and use color and label as above.</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Non visualizzare questa finestra di dialogo quando si utilizza “Comando+Clic” sulla mappa
+e utilizzare il colore e l&apos;etichetta come sopra.</translation>
     </message>
 </context>
 <context>
@@ -5291,13 +5318,13 @@ and use color and label as above.</source>
         <location filename="../src/common/elevationprovider.cpp" line="269"/>
         <source>GLOBE elevation data directory is not valid:&lt;br/&gt;&quot;%1&quot;&lt;br/&gt;&lt;br/&gt;Go to menu &quot;Tools&quot; -&amp;gt; &quot;Options&quot; and then&lt;br/&gt;to page &quot;Elevation Data&quot;. Then click &quot;Select Directory&quot; and&lt;br/&gt;select the correct place with the GLOBE elevation files.</source>
         <comment>Keep instructions in sync with translated menus</comment>
-        <translation type="unfinished"></translation>
+        <translation>La directory dei dati altimetrici GLOBE non è valida: &lt;br/&gt;“%1”&lt;br/&gt;&lt;br/&gt;Vai al menu “Strumenti” -&amp;gt; ‘Opzioni’ e poi&lt;br/&gt;alla pagina “Dati Altimetrici”. Quindi fai clic su “Seleziona Cartella” e&lt;br/&gt;seleziona la posizione corretta in cui si trovano i file altimetrici GLOBE.</translation>
     </message>
     <message>
         <location filename="../src/common/elevationprovider.cpp" line="284"/>
         <source>&lt;p&gt;The online elevation data which is used by default for the elevation profile is limited and has issues.&lt;br/&gt;Therefore, it is strongly recommended to download and use the offline GLOBE elevation data which provides world wide coverage and significantly faster calculation.&lt;/p&gt;&lt;p&gt;Go to the main menu -&amp;gt; &quot;Tools&quot; -&amp;gt; &quot;Options&quot; and then to page &quot;Elevation Data&quot;. Follow the instructions on the options page to add the GLOBE data.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;Click here for more information in the Little Navmap online manual&lt;/a&gt;&lt;/p&gt;</source>
         <comment>Keep instructions in sync with translated menus</comment>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;I dati altimetrici online utilizzati per impostazione predefinita per il profilo altimetrico sono limitati e presentano alcuni problemi.&lt;br/&gt;Si raccomanda pertanto vivamente di scaricare e utilizzare i dati altimetrici GLOBE offline, che offrono una copertura mondiale e consentono calcoli notevolmente più rapidi. &lt;/p&gt;&lt;p&gt;Accedere al menu principale -&amp;gt; “Strumenti” -&amp;gt; ‘Opzioni’ e quindi alla pagina “Dati altimetrici”. Seguire le istruzioni riportate nella pagina delle opzioni per aggiungere i dati GLOBE.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;Cliccare qui per ulteriori informazioni nel manuale online di Little Navmap&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/common/elevationprovider.cpp" line="294"/>
@@ -5332,7 +5359,7 @@ and use color and label as above.</source>
     <message>
         <location filename="../src/routeexport/fetchroutedialog.ui" line="43"/>
         <source>Open &lt;a href=&quot;https://www.simbrief.com&quot;&gt;&lt;b&gt;SimBrief&lt;/b&gt;&lt;/a&gt; in a web browser, log in and click &quot;Generate Flight&quot; before starting download.</source>
-        <translation type="unfinished"></translation>
+        <translation>Apri &lt;a href=&quot;https://www.simbrief.com&quot;&gt;&lt;b&gt;SimBrief&lt;/b&gt;&lt;/a&gt; in un browser web, effettua l&apos;accesso e fai clic su &quot;Genera Volo&quot; prima di avviare il download.</translation>
     </message>
     <message>
         <location filename="../src/routeexport/fetchroutedialog.ui" line="62"/>
@@ -5587,47 +5614,47 @@ perfezionamento o correzioni.</translation>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="14"/>
         <source>Little Navmap - Add Holding</source>
-        <translation type="unfinished">Little Navmap - Aggiunta Circuito attesa</translation>
+        <translation>Little Navmap - Aggiunta Circuito di Attesa</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="20"/>
         <source>Magnetic heading of inbound course to fix</source>
-        <translation type="unfinished">Prua magnetica del tratto in entrata al fix</translation>
+        <translation>Prua magnetica del tratto in entrata al fix</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="26"/>
         <source> °M</source>
-        <translation type="unfinished"> °M</translation>
+        <translation> °M</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="211"/>
         <source>&amp;Color</source>
-        <translation type="unfinished">&amp;Colore</translation>
+        <translation>&amp;Colore</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="218"/>
         <source>Turn direction at the holding fix</source>
-        <translation type="unfinished">Direzione di virata al fix del circuito attesa</translation>
+        <translation>Direzione di virata al fix del circuito di attesa</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="222"/>
         <source>Right</source>
-        <translation type="unfinished">Destra</translation>
+        <translation>Destra</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="227"/>
         <source>Left</source>
-        <translation type="unfinished">Sinistra</translation>
+        <translation>Sinistra</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="248"/>
         <source>&amp;Altitude:</source>
-        <translation type="unfinished">&amp;Altitudine:</translation>
+        <translation>&amp;Altitudine:</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="146"/>
         <source>&amp;Time:</source>
-        <translation type="unfinished">&amp;Ora:</translation>
+        <translation>&amp;Ora:</translation>
     </message>
     <message>
         <source>&amp;Line Color</source>
@@ -5640,57 +5667,57 @@ perfezionamento o correzioni.</translation>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="70"/>
         <source>Time to fly the straight legs of the holding</source>
-        <translation type="unfinished">Tempo di volo del tratto dritto del circuito attesa</translation>
+        <translation>Tempo di volo del tratto dritto del circuito di attesa</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="76"/>
         <source> minutes</source>
-        <translation type="unfinished"> minuti</translation>
+        <translation> minuti</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="176"/>
         <source>Altitude to display at label</source>
-        <translation type="unfinished">Altitudine da visualizzare sull&apos;etichetta</translation>
+        <translation>Altitudine da visualizzare sull&apos;etichetta</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="182"/>
         <source> %alt%</source>
-        <translation type="unfinished"> %alt%</translation>
+        <translation> %alt%</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="201"/>
         <source>&amp;Speed:</source>
-        <translation type="unfinished">&amp;Velocità:</translation>
+        <translation>&amp;Velocità:</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="136"/>
         <source>&amp;Turn direction:</source>
-        <translation type="unfinished">Direzione di &amp;Virata:</translation>
+        <translation>Direzione di &amp;Virata:</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="45"/>
         <source>Aircraft speed in the holding</source>
-        <translation type="unfinished">Velocità dell&apos;aereo nel circuito attesa</translation>
+        <translation>Velocità dell&apos;aereo nel circuito di attesa</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="51"/>
         <source> %speed%</source>
-        <translation type="unfinished"> %speed%</translation>
+        <translation> %speed%</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="166"/>
         <source>&amp;Course:</source>
-        <translation type="unfinished">&amp;Rotta:</translation>
+        <translation>&amp;Rotta:</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.cpp" line="38"/>
         <source>Holding</source>
-        <translation type="unfinished">Circuito attesa</translation>
+        <translation>Circuito attesa</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.cpp" line="121"/>
         <source>Straight section length %1.&lt;br/&gt;Total time to complete is %2 minutes.</source>
-        <translation type="unfinished">Lunghezza della sezione diritta %1.&lt;br/&gt;Il tempo totale per il completamento è %2 minuti.</translation>
+        <translation>Lunghezza della sezione diritta %1.&lt;br/&gt;Il tempo totale per il completamento è %2 minuti.</translation>
     </message>
 </context>
 <context>
@@ -5889,152 +5916,152 @@ Quindi scegli il simulatore e fai clic su &quot;Connetti&quot;.
     <message>
         <location filename="../src/info/infocontroller.cpp" line="83"/>
         <source>View airport information</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizza informazioni dell&apos;aeroporto</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="84"/>
         <source>View VOR information</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizza informazioni del VOR</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="85"/>
         <source>View NDB information</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizza informazioni del NDB</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="86"/>
         <source>View waypoint information</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizza informazioni del punto rotta</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="87"/>
         <source>View ILS information</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizza informazioni dell&apos; ILS</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="88"/>
         <source>View navaid information</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizza informazioni sull&apos;aiuto alla navigazione</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="91"/>
         <source>Show the aircraft on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra l&apos;aereo sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="92"/>
         <source>Show the airport on the map</source>
-        <translation type="unfinished">Mostra l&apos;aeroporto sulla mappa</translation>
+        <translation>Mostra l&apos;aeroporto sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="93"/>
         <source>Show and highlight the airspace on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra ed evidenzia lo spazio aereo sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="94"/>
         <source>Show and highlight the airway on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra ed evidenzia l&apos;aerovia sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="95"/>
         <source>Show the runway end on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il fine pista sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="96"/>
         <source>Show the helipad on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra l&apos;eliporto sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="97"/>
         <source>Show the ILS on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra l&apos;ILS sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="98"/>
         <source>Show the logbook entry and similar entries on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la voce del diario di bordo e le voci simili sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="99"/>
         <source>Show the navaid on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra l&apos;aiuto alla navigazione sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="100"/>
         <source>Show the NDB on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra l&apos;NDB sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="101"/>
         <source>Show the position on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la posizione sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="102"/>
         <source>Show the start position on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la posizione di partenza sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="103"/>
         <source>Show the userpoint on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il punto utente sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="104"/>
         <source>Show the VOR on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il VOR sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="105"/>
         <source>Show the waypoint on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il punto rotta sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="109"/>
         <source>View all procedures of the airport in the procedures tab</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizza tutte le procedure dell&apos;aeroporto nella scheda &quot;Procedure&quot;</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="111"/>
         <source>View arrival and approach procedures of the airport in the procedures tab</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizza le procedure di arrivo e di avvicinamento dell&apos;aeroporto nella scheda &quot;Procedure&quot;</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="113"/>
         <source>View departure procedures of the airport in the procedures tab</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizza le procedure di partenza dell&apos;aeroporto nella scheda &quot;Procedure&quot;</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="116"/>
         <source>Remove highlighted online airspaces from the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Rimuovi dalla mappa gli spazi aerei online evidenziati</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="117"/>
         <source>Remove highlighted airways and tracks from the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Rimuovi dalla mappa le aerovie e le piste evidenziate</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="118"/>
         <source>Remove highlighted airspaces from the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Rimuovi dalla mappa gli spazi aerei evidenziati</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="122"/>
         <source>Show the file in Windows Explorer</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizza il file in Esplora Risorse</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="124"/>
         <source>Show the file in Apple Finder</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizza il file in Apple Finder</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="126"/>
         <source>Show the file in a file manager</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizza il file in File Manager</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="131"/>
@@ -6388,7 +6415,7 @@ Scegliere quindi il simulatore e fare clic su &quot;Connetti&quot;.
     <message>
         <location filename="../src/logbook/logstatisticsdialog.cpp" line="175"/>
         <source>&amp;Copy as CSV to Clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Copia come CSV negli Appunti</translation>
     </message>
     <message>
         <location filename="../src/logbook/logstatisticsdialog.cpp" line="379"/>
@@ -7113,27 +7140,27 @@ Note that you can undo this change.</source>
     <message>
         <location filename="../src/logbook/logdatacontroller.cpp" line="957"/>
         <source>&lt;p&gt;Delete %1 %2?&lt;/p&gt;&lt;ul&gt;&lt;li&gt;%3&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Note that you can undo this action in menu &quot;Logbook&quot;.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Elimina %1 %2?&lt;/p&gt;&lt;ul&gt;&lt;li&gt;%3&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Si noti che è possibile annullare questa azione dal menu “Diario di bordo”.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatacontroller.cpp" line="961"/>
         <source>logbook entry</source>
-        <translation type="unfinished">voce del diario di bordo</translation>
+        <translation>voce del diario di bordo</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatacontroller.cpp" line="961"/>
         <source>logbook entries</source>
-        <translation type="unfinished"></translation>
+        <translation>voci del diario di bordo</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatacontroller.cpp" line="961"/>
         <source>&lt;/li&gt;&lt;li&gt;</source>
-        <translation type="unfinished">&lt;/li&gt;&lt;li&gt;</translation>
+        <translation>&lt;/li&gt;&lt;li&gt;</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatacontroller.cpp" line="962"/>
         <source>Do not &amp;show this dialog again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Non &amp;mostrare più questo messaggio.</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatacontroller.cpp" line="993"/>
@@ -7194,17 +7221,17 @@ Le colonne saranno vuote durante l&apos;esportazione se disabilitate.</translati
     <message>
         <location filename="../src/logbook/logdatacontroller.cpp" line="1089"/>
         <source>&amp;Append to an existing file</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Accoda a un file già presente</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatacontroller.cpp" line="1219"/>
         <source>Flight Plan</source>
-        <translation type="unfinished">Piano di volo</translation>
+        <translation>Piano di Volo</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatacontroller.cpp" line="1340"/>
         <source>Aircraft Trail</source>
-        <translation type="unfinished">Traccia Aereo</translation>
+        <translation>Traccia Aereo</translation>
     </message>
     <message>
         <source>&amp;Append to an already present file</source>
@@ -7239,7 +7266,7 @@ Le colonne saranno vuote durante l&apos;esportazione se disabilitate.</translati
     <message>
         <location filename="../src/logbook/logdatacontroller.cpp" line="1114"/>
         <source>Logbook.csv</source>
-        <translation type="unfinished"></translation>
+        <translation>Logbook.csv</translation>
     </message>
     <message>
         <source>This will convert all userpoints of type &quot;Logbook&quot; to logbook entries.&lt;br/&gt;&lt;br/&gt;This works best if you did not modify the field &quot;Description&quot; in the userpoints and if you did not insert entries manually.&lt;br/&gt;&lt;br/&gt;Note that not all fields can be converted automatically.&lt;br/&gt;&lt;br/&gt;The created log entries can be found by searching for&lt;br/&gt;&quot;*Converted from userdata*&quot;&lt;br/&gt;in the field &amp;quot;Remarks&amp;quot;.&lt;br/&gt;&lt;br/&gt;Continue?</source>
@@ -7612,7 +7639,7 @@ Non aggiorna la distanza e l&apos;altitudine di crociera quando viene modificata
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="27"/>
         <source>Aircraft, Departure and Destination</source>
-        <translation type="unfinished"></translation>
+        <translation>Aereo, Partenza e Destinazione</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="203"/>
@@ -7634,7 +7661,7 @@ Non aggiorna la distanza e l&apos;altitudine di crociera quando viene modificata
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="523"/>
         <source>Flight and Files</source>
-        <translation type="unfinished"></translation>
+        <translation>Volo e Files</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="596"/>
@@ -7763,24 +7790,26 @@ I file GPX contengono i punti del piano di volo e la traccia volata.</translatio
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1163"/>
         <source>Aircraft Trail</source>
-        <translation type="unfinished">Traccia Aereo</translation>
+        <translation>Traccia Aereo</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1225"/>
         <source>Attached GPX file:</source>
-        <translation type="unfinished"></translation>
+        <translation>Allegato file GPX:</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1208"/>
         <source>Attach a GPX aircraft trail file to the logbook entry.
 GPX files contain flight plan points and the flown trail.</source>
-        <translation type="unfinished"></translation>
+        <translation>Allega un file GPX con la traccia di volo alla voce del diario di bordfo.
+I file GPX contengono i punti del piano di volo e la traccia percorsa.</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1184"/>
         <source>Save the attached GPX aircraft trail to a new file.
 GPX files contain flight plan points and the flown trail.</source>
-        <translation type="unfinished"></translation>
+        <translation>Salva la traccia di volo GPX allegata in un nuovo file.
+I file GPX contengono i punti del piano di volo e la traccia percorsa.</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="987"/>
@@ -7824,7 +7853,7 @@ Questo è solo un riferimento al percorso del file e non allega il file alla voc
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1314"/>
         <source>Fuel</source>
-        <translation type="unfinished">Carburante</translation>
+        <translation>Carburante</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1467"/>
@@ -7906,7 +7935,7 @@ Questo è solo un riferimento al percorso del file e non allega il file alla voc
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1489"/>
         <source>Weight</source>
-        <translation type="unfinished"></translation>
+        <translation>Peso</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1557"/>
@@ -8235,7 +8264,7 @@ Altitudine %alt%</translation>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="341"/>
         <source>&amp;Scenery Library</source>
-        <translation>Cartella &amp;Scenari</translation>
+        <translation>Libreria &amp;Scenari</translation>
     </message>
     <message>
         <source>&amp;Userdata</source>
@@ -10182,7 +10211,7 @@ Mantieni procedure.</translation>
         <location filename="../src/gui/mainwindow.ui" line="7022"/>
         <location filename="../src/gui/mainwindow.ui" line="7233"/>
         <source>Distance from Mark</source>
-        <translation>Distanza dal Marcatore</translation>
+        <translation>Distanza dall&apos;indicatore</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7025"/>
@@ -10301,7 +10330,7 @@ Mantieni procedure.</translation>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7583"/>
         <source>Add Range &amp;Rings at %1 ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi &amp;Anelli di Distanza a %1 ...</translation>
     </message>
     <message>
         <source>&amp;Remove all Range Rings</source>
@@ -10341,20 +10370,20 @@ Mantieni procedure.</translation>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8099"/>
         <source>Map &amp;Drag and Drop Edit Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modalità di Modifica con &amp;Trascinamento sulla Mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8102"/>
         <location filename="../src/gui/mainwindow.ui" line="8105"/>
         <source>Toggle drag and drop edit mode on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva/disattiva la modalità di modifica “trascina e rilascia” sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8116"/>
         <location filename="../src/gui/mainwindow.ui" line="8119"/>
         <location filename="../src/gui/mainwindow.ui" line="12788"/>
         <source>Delete all recent flight plans from the menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella tutti i piani di volo recenti dal menu</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8139"/>
@@ -10370,25 +10399,25 @@ Mantieni procedure.</translation>
         <location filename="../src/gui/mainwindow.ui" line="8179"/>
         <location filename="../src/gui/mainwindow.ui" line="8182"/>
         <source>Delete all recent KML files from the menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella tutti i file KML recenti dal menu</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8194"/>
         <location filename="../src/gui/mainwindow.ui" line="8197"/>
         <source>Delete all Google Earth KML files from the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella tutti i file KML di Google Earth dalla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8525"/>
         <location filename="../src/gui/mainwindow.ui" line="8528"/>
         <source>Show or hide hints for map object editing</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra o nascondi i suggerimenti per la modifica degli oggetti sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8719"/>
         <location filename="../src/gui/mainwindow.ui" line="8737"/>
         <source>Select %1 as Destination ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona %1 come Destinazione ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8942"/>
@@ -10400,29 +10429,27 @@ Mantieni procedure.</translation>
         <location filename="../src/gui/mainwindow.ui" line="10397"/>
         <location filename="../src/gui/mainwindow.ui" line="10721"/>
         <source>Ctrl+E</source>
-        <translation type="unfinished">Ctrl+E</translation>
+        <translation>Ctrl+E</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9289"/>
         <source>&amp;Create Logbook entries for Flights</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Crea voci del Diario di bordo per i Voli</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9331"/>
         <location filename="../src/gui/mainwindow.ui" line="9334"/>
         <source>Show the flight plan in SkyVector in a web browser</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/gui/mainwindow.ui" line="9613"/>
-        <location filename="../src/gui/mainwindow.ui" line="9616"/>
-        <source>Add traffic pattern for a runway at this airport</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il piano di volo in SkyVector nel browser web</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9625"/>
         <source>Delete &amp;Traffic Pattern</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella Circuito di &amp;Traffico</translation>
+    </message>
+    <message>
+        <source>Delete this airport traffic pattern</source>
+        <translation type="vanished">Cancella questo circuito di traffico aeroportuale</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9702"/>
@@ -10432,68 +10459,68 @@ Mantieni procedure.</translation>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9770"/>
         <source>&amp;Delete all Highlights and Selections</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Elimina tutti gli elementi Evidenziati e Selezionati</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9841"/>
         <location filename="../src/gui/mainwindow.ui" line="9844"/>
         <source>Delete all recent aircraft performance files from the menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella tutti i file delle prestazioni degli aeromobili recenti dal menu</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10001"/>
         <source>Toggle &amp;Airport Search</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva/Disattiva Ricerca &amp;Aeroporti</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10018"/>
         <source>Toggle &amp;Navaid Search</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva/Disattiva Ricerca &amp;radioassistenze</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10035"/>
         <source>Toggle &amp;Userpoint Search</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva/Disattiva Ricerca Punti &amp;utente</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10052"/>
         <source>Toggle &amp;Flight Plan</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva/Disattiva Piano di &amp;Volo</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10069"/>
         <source>Toggle Airport &amp;Information</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva/Disattiva &amp;Informazioni Aeroporto</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10086"/>
         <source>Toggle Airport &amp;Weather Information</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva/Disattiva Informazioni &amp;Meteo Aeroporto</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10103"/>
         <source>Toggle Navaid &amp;Information</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva/Disattiva &amp;Informazioni radioassistenze</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10120"/>
         <source>Toggle &amp;Fuel Report</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva/Disattiva Report &amp;Carburante</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10137"/>
         <source>Toggle &amp;Simulator Aircraft Progress</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva/Disattiva lo Stato di Avanzamento del &amp;Simulatore di volo</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10194"/>
         <source>Activate &amp;Map</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva la &amp;Mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10211"/>
         <source>Toggle &amp;Elevation Profile</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva/Disattiva Profilo &amp;Altimetrico</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10241"/>
@@ -10505,24 +10532,24 @@ Mantieni procedure.</translation>
         <location filename="../src/gui/mainwindow.ui" line="11462"/>
         <location filename="../src/gui/mainwindow.ui" line="11510"/>
         <source>Select %1 as Alternate</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona %1 come Alternato</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10485"/>
         <source>Toggle &amp;Logbook Search</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva/Disattiva Ricerca &amp;Diario di bordo</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10651"/>
         <source>&amp;Delete Holding</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Cancella Circuito di attesa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10654"/>
         <location filename="../src/gui/mainwindow.ui" line="10657"/>
         <location filename="../src/gui/mainwindow.ui" line="11588"/>
         <source>Delete this holding</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella questo Circuito di attesa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10763"/>
@@ -10537,7 +10564,7 @@ Mantieni procedure.</translation>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10810"/>
         <source>Show &amp;Flight Plan Calculation</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il Calcolo del &amp;Piano di volo</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10834"/>
@@ -10545,10 +10572,14 @@ Mantieni procedure.</translation>
         <translation>Mostra le &amp;Tracce Oceaniche</translation>
     </message>
     <message>
+        <source>Exit &amp;fullscreen mode</source>
+        <translation type="vanished">Esci dalla modalità a &amp;schermo intero</translation>
+    </message>
+    <message>
         <location filename="../src/gui/mainwindow.ui" line="11219"/>
         <location filename="../src/gui/mainwindow.ui" line="11222"/>
         <source>Delete all recent window layouts from the menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella tutti i layout delle finestre recenti dal menu</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11290"/>
@@ -10569,28 +10600,28 @@ Mantieni procedure.</translation>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11480"/>
         <source>Set %1 as &amp;Departure ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta %1 come &amp;Partenza ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11495"/>
         <source>Set %1 as &amp;Destination ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta %1 come &amp;Destinazione ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11582"/>
         <source>&amp;Delete MSA Sector Diagram</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Cancella il Diagramma del Settore MSA</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11585"/>
         <source>Delete this MSA sector diagram</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella questo diagramma del settore MSA</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11597"/>
         <location filename="../src/gui/mainwindow.ui" line="11615"/>
         <source>Select %1 as &amp;Departure ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona %1 come &amp;Partenza ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11636"/>
@@ -10607,7 +10638,7 @@ Mantieni procedure.</translation>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11669"/>
         <source>&amp;Go to Coordinates ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Vai alle Coordinate ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11738"/>
@@ -10618,137 +10649,100 @@ Mantieni procedure.</translation>
         <location filename="../src/gui/mainwindow.ui" line="11923"/>
         <location filename="../src/gui/mainwindow.ui" line="11926"/>
         <source>Send the flight plan to SimBrief and open it in a web browser</source>
-        <translation type="unfinished"></translation>
+        <translation>Invia il piano di volo a SimBrief e aprilo in un browser web</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12195"/>
         <location filename="../src/gui/mainwindow.ui" line="12198"/>
         <source>Delete invalid logbook entries</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella le voci non valide del diario di bordo</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12207"/>
         <source>&amp;Changelog (Online)</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Elenco modifiche (Online)</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12210"/>
         <location filename="../src/gui/mainwindow.ui" line="12213"/>
         <source>Open changelog in web browser</source>
-        <translation type="unfinished"></translation>
+        <translation>Apri l&apos;elenco delle modifiche nel browser web</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12537"/>
         <source>Toggle &amp;Procedure Search</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva/Disattiva Ricerca &amp;Procedure</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12615"/>
-        <source>&amp;Save Markers ...</source>
-        <translation type="unfinished"></translation>
+        <source>Delete &amp;all Map Markers</source>
+        <translation type="vanished">Elimina &amp;tutti gli indicatori della mappa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12618"/>
-        <location filename="../src/gui/mainwindow.ui" line="12621"/>
-        <source>Save Markers to file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/gui/mainwindow.ui" line="12626"/>
-        <source>&amp;Load Markers ...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/gui/mainwindow.ui" line="12629"/>
-        <location filename="../src/gui/mainwindow.ui" line="12632"/>
-        <source>Load Markers from file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/gui/mainwindow.ui" line="12637"/>
-        <source>Load and &amp;Append Markers ...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/gui/mainwindow.ui" line="12640"/>
-        <location filename="../src/gui/mainwindow.ui" line="12643"/>
-        <location filename="../src/gui/mainwindow.ui" line="12646"/>
-        <source>Load and Append Markers from file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/gui/mainwindow.ui" line="12655"/>
-        <source>Delete &amp;all Markers</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/gui/mainwindow.ui" line="12658"/>
-        <location filename="../src/gui/mainwindow.ui" line="12661"/>
-        <source>Delete all Markers from the map</source>
-        <translation type="unfinished"></translation>
+        <source>Delete all Map Markers from the map</source>
+        <translation type="vanished">Elimina tutti gli indicatori sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12753"/>
         <source>Show Map Help &amp;Overlay Configuration ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra l&apos;Aiuto della Configurazione delle &amp;Sovrapposizioni della Mappa ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12756"/>
         <source>Show the configuration for the map help overlay</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la configurazione della sovrapposizione della guida alla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12771"/>
         <source>Show &amp;Overview Map Overlay Configuration ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra una &amp;Panoramica della Configurazione delle Sovrapposizioni della Mappa ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12774"/>
         <source>Show the configuration for the overview map overlay</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la configurazione della sovrapposizione sulla mappa panoramica</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12785"/>
         <source>Delete all recent marker files from the menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella tutti gli indicatori recenti dal menu</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12800"/>
         <source>Show &amp;Home View Marker</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra l&apos;Indicatore della Vista &amp;&quot;Home&quot;</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12803"/>
         <location filename="../src/gui/mainwindow.ui" line="12806"/>
         <source>Show the center of the home view</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il centro della vista “Home”</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12818"/>
         <source>Show &amp;Distance Search Center Marker</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra Indicatore Centrale della Ricerca per &amp;Distanza</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12821"/>
         <location filename="../src/gui/mainwindow.ui" line="12824"/>
         <source>Show the center for the airport and navaid distance search</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il centro dell&apos;aeroporto e la ricerca della distanza dagli radioassistenze</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12836"/>
         <source>Go to &amp;last User Aircraft Trail Position</source>
-        <translation type="unfinished"></translation>
+        <translation>Vai all&apos;&amp;ultima Posizione della Traccia dell&apos;Aereo dell&apos;Utente</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12845"/>
         <source>Ctrl+F</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+F</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12839"/>
         <location filename="../src/gui/mainwindow.ui" line="12842"/>
         <source>Go to the last position of the flown aircraft trail</source>
-        <translation type="unfinished"></translation>
+        <translation>Vai all&apos;ultima posizione della traccia che l&apos;aereo ha sorvolato</translation>
     </message>
     <message>
         <source>&amp;Changelog (Offline, Text)</source>
@@ -10762,7 +10756,7 @@ Mantieni procedure.</translation>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12277"/>
         <source>Show Map &amp;Grid Configuration ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la Configurazione della &amp;Griglia della Mappa ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12292"/>
@@ -10803,7 +10797,7 @@ Mantieni procedure.</translation>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12367"/>
         <source>Load and &amp;Append Aircraft Trail from GPX ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Carica e &amp;Accoda la Traccia dell&apos;Aereo da GPX ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12500"/>
@@ -10904,58 +10898,82 @@ from either the departure parking or the user aircraft while taxiing.</source>
 sia dal parcheggio di partenza che dall&apos;aeromobile utente durante il rullaggio.</translation>
     </message>
     <message>
+        <source>&amp;Save Map Markers ...</source>
+        <translation type="vanished">&amp;Salva gli indicatori della Mappa ...</translation>
+    </message>
+    <message>
+        <source>Save Map Markers to file</source>
+        <translation type="vanished">Salva su file gli indicatori della Mappa</translation>
+    </message>
+    <message>
+        <source>&amp;Load Map Markers ...</source>
+        <translation type="vanished">&amp;Carica gli indicatori della Mappa ...</translation>
+    </message>
+    <message>
+        <source>Load Map Markers from file</source>
+        <translation type="vanished">Carica da file gli indicatori della Mappa</translation>
+    </message>
+    <message>
+        <source>Load and &amp;Append Map Markers ...</source>
+        <translation type="vanished">Carica e &amp;Accoda gli indicatori della Mappa ...</translation>
+    </message>
+    <message>
+        <source>Load and Append Map Markers from file</source>
+        <translation type="vanished">Carica da file e Accoda gli indicatori della Mappa</translation>
+    </message>
+    <message>
         <location filename="../src/gui/mainwindow.ui" line="12666"/>
         <location filename="../src/gui/mainwindow.ui" line="12691"/>
         <source>Export Flight Plan as &amp;CSV ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Esporta Piano di Volo come &amp;CSV ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12669"/>
         <location filename="../src/gui/mainwindow.ui" line="12672"/>
         <location filename="../src/gui/mainwindow.ui" line="12675"/>
         <source>Export Flight Plan as CSV file</source>
-        <translation type="unfinished"></translation>
+        <translation>Esporta Piano di Volo come file CSV</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12680"/>
         <source>Export Search Result as &amp;CSV ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Esporta i Risultati di Ricerca come &amp;CSV ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12683"/>
         <source>Export the search result table as CSV</source>
-        <translation type="unfinished"></translation>
+        <translation>Esporta la tabella dei risultati di ricerca come CSV</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12694"/>
         <source>Export the flight plan as CSV</source>
-        <translation type="unfinished"></translation>
+        <translation>Esporta piano di volo come CSV</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12706"/>
         <source>Show Flight Plan Leg on map and in Information</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la Tratta del Piano di Volo sulla mappa e in “Informazioni”</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12709"/>
         <source>HIDDEN IN MENU</source>
-        <translation type="unfinished"></translation>
+        <translation>NASCOSTO NEL MENU</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12730"/>
         <source>&amp;Start Distance Measurement</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Avvia Misurazione di Distanza</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12733"/>
         <location filename="../src/gui/mainwindow.ui" line="12736"/>
         <source>Measure great circle distance on the map</source>
-        <translation type="unfinished">Misura la distanza GC sulla mappa</translation>
+        <translation>Misura la distanza GC sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12741"/>
         <source>Show Web Server Address as &amp;QR code</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra l&apos;Indirizzo del Server Web come &amp;QR code</translation>
     </message>
     <message>
         <source>&amp;Create Issue Report</source>
@@ -11149,18 +11167,24 @@ sia dal parcheggio di partenza che dall&apos;aeromobile utente durante il rullag
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8984"/>
         <source>&amp;Support Little Navmap with a donation</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Supporta Little Navmap con una donazione</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/mainwindow.ui" line="9613"/>
+        <location filename="../src/gui/mainwindow.ui" line="9616"/>
+        <source>Add traffic pattern for a runway at this airport</source>
+        <translation>Aggiungi il circuito di traffico per una pista di questo aeroporto</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9628"/>
         <location filename="../src/gui/mainwindow.ui" line="9631"/>
         <source>Delete this traffic pattern</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella questo circuito di traffico</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11173"/>
         <source>Toggle &amp;Fullscreen Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva/disattiva la modalità a Schermo &amp;Intero</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11974"/>
@@ -11177,46 +11201,46 @@ sia dal parcheggio di partenza che dall&apos;aeromobile utente durante il rullag
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12060"/>
         <source>Delete all &amp;Measurement Lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Rimuovi tutte le Linee di &amp;Misurazione</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12063"/>
         <location filename="../src/gui/mainwindow.ui" line="12066"/>
         <source>Delete all measurement lines from the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella tutte le linee di misurazione dalla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12075"/>
         <source>Delete all &amp;Holdings</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella tutti i Circuiti di &amp;Attesa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12078"/>
         <location filename="../src/gui/mainwindow.ui" line="12081"/>
         <source>Delete all holdings from the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella tutti i circuiti di attesa dalla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12090"/>
         <source>Delete all &amp;Traffic Patterns</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella tutti i Circuiti di &amp;Traffico</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12093"/>
         <location filename="../src/gui/mainwindow.ui" line="12096"/>
         <source>Delete all traffic patterns from the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella tutti i circuiti di traffico dalla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12105"/>
         <source>Delete all &amp;MSA Diagrams</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella tutti i Diagrammi &amp;MSA</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12108"/>
         <location filename="../src/gui/mainwindow.ui" line="12111"/>
         <source>Delete all MSA diagrams from the  map</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella tutti i diagrammi MSA dalla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12161"/>
@@ -11674,7 +11698,7 @@ sia dal parcheggio di partenza che dall&apos;aeromobile utente durante il rullag
     </message>
     <message>
         <source>Remove all &amp;Measurement Lines</source>
-        <translation type="vanished">Rimuovi tuyye le Linee di &amp;Misurazione</translation>
+        <translation type="vanished">Rimuovi tutte le Linee di &amp;Misurazione</translation>
     </message>
     <message>
         <source>Remove all measurement lines from the map</source>
@@ -11739,7 +11763,7 @@ sia dal parcheggio di partenza che dall&apos;aeromobile utente durante il rullag
     <message>
         <location filename="../src/gui/mainwindow.ui" line="451"/>
         <source>&amp;Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Indicatori</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="4858"/>
@@ -11779,40 +11803,40 @@ La velocità del vento sarà interpolata tra questa altitudine e il livello del 
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6532"/>
         <source>Map Placeholder</source>
-        <translation type="unfinished"></translation>
+        <translation>Segnaposto sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7613"/>
         <source>&amp;Delete all Range Rings</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Cancella tutti gli Anelli di Distanza</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7616"/>
         <location filename="../src/gui/mainwindow.ui" line="7619"/>
         <source>Delete all range rings from the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella tutti gli anelli di distanza dalla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7628"/>
         <source>&amp;Delete Range Ring</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Cancella Anello di Distanza</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7631"/>
         <location filename="../src/gui/mainwindow.ui" line="7634"/>
         <source>Delete this range ring</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella questo anello di distanza</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7643"/>
         <source>Delete Distance Measurement</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella Misurazione Distanza</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7646"/>
         <location filename="../src/gui/mainwindow.ui" line="7649"/>
         <source>Delete this distance measurement</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella questa misurazione di distanza</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11426"/>
@@ -12651,7 +12675,7 @@ La velocità del vento sarà interpolata tra questa altitudine e il livello del 
         <location filename="../src/gui/mainwindow.ui" line="9375"/>
         <location filename="../src/gui/mainwindow.ui" line="9378"/>
         <source>Set center mark for distance search</source>
-        <translation>Imposta il marcatore centrale per ricerca distanza</translation>
+        <translation>Imposta l&apos;indicatore centrale per ricerca distanza</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7219"/>
@@ -12747,7 +12771,7 @@ La velocità del vento sarà interpolata tra questa altitudine e il livello del 
         <location filename="../src/gui/mainwindow.ui" line="7394"/>
         <location filename="../src/gui/mainwindow.ui" line="7397"/>
         <source>Go to center mark for distance search</source>
-        <translation>Vai al marcatore per ricerca distanza</translation>
+        <translation>Vai all&apos;indicatore per ricerca distanza</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7400"/>
@@ -15677,6 +15701,10 @@ La velocità del vento sarà interpolata per le fasi di salita e discesa.</trans
         <translation>Manuale Utente - &amp;Capitoli Utili (Online)</translation>
     </message>
     <message>
+        <source>Map &amp;Markers</source>
+        <translation type="vanished">&amp;indicatori della Mappa</translation>
+    </message>
+    <message>
         <location filename="../src/gui/mainwindow.ui" line="459"/>
         <source>&amp;AI and Online Aircraft</source>
         <translation>&amp;AI e Aereo Online</translation>
@@ -15694,12 +15722,12 @@ La velocità del vento sarà interpolata per le fasi di salita e discesa.</trans
     <message>
         <location filename="../src/gui/mainwindow.ui" line="589"/>
         <source>M&amp;arkers</source>
-        <translation type="unfinished"></translation>
+        <translation>I&amp;ndicatori</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="593"/>
         <source>Recent Marker Files</source>
-        <translation type="unfinished"></translation>
+        <translation>File dei indicatori recenti</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="729"/>
@@ -15735,7 +15763,7 @@ Cerca il testo parziale in tutti i campi.</translation>
         <location filename="../src/gui/mainwindow.ui" line="4584"/>
         <location filename="../src/gui/mainwindow.ui" line="4587"/>
         <source>Clear selection and delete highlights on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella la selezione e cancella le evidenze dalla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="917"/>
@@ -15771,22 +15799,22 @@ Non disponibile per tutti i simulatori.</translation>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1152"/>
         <source>At least ★☆☆☆☆</source>
-        <translation type="unfinished"></translation>
+        <translation>Almeno ★☆☆☆☆</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1157"/>
         <source>At least ★★☆☆☆</source>
-        <translation type="unfinished"></translation>
+        <translation>Almeno ★★☆☆☆</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1162"/>
         <source>At least ★★★☆☆</source>
-        <translation type="unfinished"></translation>
+        <translation>Almeno ★★★☆☆</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1167"/>
         <source>At least ★★★★☆</source>
-        <translation type="unfinished"></translation>
+        <translation>Almeno ★★★★☆</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1337"/>
@@ -15834,7 +15862,7 @@ Nasconde tutti gli elementi che non iniziano con il termine di ricerca specifica
         <location filename="../src/gui/mainwindow.ui" line="2803"/>
         <location filename="../src/gui/mainwindow.ui" line="2806"/>
         <source>Clear selection and delete highlights and preview on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella la selezione e cancella le evidenze e anteprime dalla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="3038"/>
@@ -15842,7 +15870,7 @@ Nasconde tutti gli elementi che non iniziano con il termine di ricerca specifica
         <location filename="../src/gui/mainwindow.ui" line="9244"/>
         <location filename="../src/gui/mainwindow.ui" line="9247"/>
         <source>Delete one or more userpoints</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella uno o più punti utente</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="3340"/>
@@ -15867,7 +15895,7 @@ Corrisponde a qualsiasi aeroporto visitato.</translation>
         <location filename="../src/gui/mainwindow.ui" line="10427"/>
         <location filename="../src/gui/mainwindow.ui" line="10430"/>
         <source>Delete one or more logbook entries</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella una o più voci del diario di bordo</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="3554"/>
@@ -15882,7 +15910,7 @@ Corrisponde a qualsiasi aeroporto visitato.</translation>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6284"/>
         <source>Zoom vertically into the elevation profile (%1+Mouse Wheel)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingrandisci verticalmente il profilo altimetrico (%1+ Rotellina del Mouse)</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6541"/>
@@ -15923,24 +15951,69 @@ Corrisponde a qualsiasi aeroporto visitato.</translation>
         <location filename="../src/gui/mainwindow.ui" line="6776"/>
         <location filename="../src/gui/mainwindow.ui" line="8206"/>
         <source>&amp;Copy Selection as CSV</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Copia la Selezione come CSV</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6895"/>
         <source>&amp;Open Flight Plan or File ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Apri Piano di Volo o File ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6898"/>
         <location filename="../src/gui/mainwindow.ui" line="6901"/>
         <source>Open a flight plan or other file</source>
-        <translation type="unfinished"></translation>
+        <translation>Apri un piano di volo o altro file</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7433"/>
         <location filename="../src/gui/mainwindow.ui" line="7436"/>
         <source>Show airports on the map</source>
         <translation>Mostra gli aeroporti sulla mappa</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/mainwindow.ui" line="12615"/>
+        <source>&amp;Save Markers ...</source>
+        <translation>&amp;Salva gli Indicatori ...</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/mainwindow.ui" line="12618"/>
+        <location filename="../src/gui/mainwindow.ui" line="12621"/>
+        <source>Save Markers to file</source>
+        <translation>Salva su file gli Indicatori</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/mainwindow.ui" line="12626"/>
+        <source>&amp;Load Markers ...</source>
+        <translation>&amp;Carica gli Indicatori ...</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/mainwindow.ui" line="12629"/>
+        <location filename="../src/gui/mainwindow.ui" line="12632"/>
+        <source>Load Markers from file</source>
+        <translation>Carica da file gli Indicatori</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/mainwindow.ui" line="12637"/>
+        <source>Load and &amp;Append Markers ...</source>
+        <translation>Carica e &amp;Accoda gli Indicatori ...</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/mainwindow.ui" line="12640"/>
+        <location filename="../src/gui/mainwindow.ui" line="12643"/>
+        <location filename="../src/gui/mainwindow.ui" line="12646"/>
+        <source>Load and Append Markers from file</source>
+        <translation>Carica da file e Accoda gli Indicatori</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/mainwindow.ui" line="12655"/>
+        <source>Delete &amp;all Markers</source>
+        <translation>Elimina &amp;tutti gli Indicatori</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/mainwindow.ui" line="12658"/>
+        <location filename="../src/gui/mainwindow.ui" line="12661"/>
+        <source>Delete all Markers from the map</source>
+        <translation>Elimina tutti gli Indicatori dalla mappa</translation>
     </message>
     <message>
         <source>Add Range &amp;Rings ...</source>
@@ -16975,7 +17048,7 @@ Ci sono modifiche che possono essere ripristinate utilizzando l&apos;annullament
     <message>
         <source>&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; white-space: pre; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Welcome to Little Navmap&lt;/h2&gt;&lt;p&gt;This seems to be the first time you are installing the program.&lt;/p&gt;&lt;p&gt;In the following several dialog windows and a web page will&lt;br/&gt;open to guide you through the first steps:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Web page in the online user manual showing&lt;br/&gt;important information for first time users.&lt;/li&gt;&lt;li&gt;A dialog window which allows to create a&lt;br/&gt;directory structure to save your files.&lt;br/&gt;You can do this later in menu &quot;Tools&quot; -&gt; &quot;Create Directory Structure&quot;.&lt;br/&gt;This step is optional.&lt;/li&gt;&lt;li&gt;The dialog window &quot;Load Scenery Library&quot; opens to load the&lt;br/&gt;simulator scenery into the Little Navmap database.&lt;br/&gt;This process runs in the background.&lt;br/&gt;You can start this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Reload Scenery Library&quot;.&lt;/li&gt;&lt;li&gt;The connection dialog window opens allowing to attach Little Navmap&lt;br/&gt;to a simulator while flying.&lt;br/&gt;Do this manually in menu &quot;Tools&quot; -&gt; &quot;Connect to Flight Simulator&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;You can also skip all these steps and run them later.&lt;/p&gt;&lt;p&gt;See the help menu to access the online user manual and tutorials.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <oldsource>&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; white-space: pre; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Welcome to Little Navmap&lt;/h2&gt;&lt;p&gt;This seems to be the first time you are installing the program.&lt;/p&gt;&lt;p&gt;In the following several dialog windows and a web page will&lt;br/&gt;open to guide you through the first steps:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Web page in the online user manual showing&lt;br/&gt;important information for first time users.&lt;/li&gt;&lt;li&gt;A dialog window which allows to create a&lt;br/&gt;directory structure to save your files.&lt;br/&gt;You can do this later in menu &quot;Tools&quot; -&gt; &quot;Create Directory Structure&quot;.&lt;br/&gt;This step is optional.&lt;/li&gt;&lt;li&gt;The dialog window &quot;Load Scenery Library&quot; opens to load the&lt;br/&gt;simulator scenery into the Little Navmap database.&lt;br/&gt;This process runs in the background.&lt;br/&gt;You can start this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Reload Scenery Library&quot;.&lt;/li&gt;&lt;li&gt;The connection dialog window opens allowing to attach Little Navmap&lt;br/&gt;to a simulator while flying.&lt;br/&gt;Do this manually in menu &quot;Tools&quot; -&gt; &quot;Connect to Flight Simulator&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;You can also skip all these steps and run them later.&lt;/p&gt;&lt;p&gt;See the help menu to access the online user manual and tutorials.&lt;/p&gt;&lt;/body&gt;&lt;/html</oldsource>
-        <translation type="vanished">&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; white-space: pre; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Benvenuto in Little Navmap&lt;/h2&gt;&lt;p&gt;Sembra che sia la prima volta che installi il programma.&lt;/p&gt;&lt;p&gt;Di seguito si apriranno diverse finestre di dialogo e una pagina web&lt;br/&gt;che ti guideranno attraverso i primi passi:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Pagina web del manuale d&apos;uso online che riporta&lt;br/&gt;informazioni importanti per gli utenti alle prime armi.&lt;/li&gt;&lt;li&gt;Una finestra di dialogo che consente di creare una struttura di&lt;br/&gt;cartelle per salvare i file.&lt;br/&gt;È possibile farlo in un secondo momento nel menu &quot;Strumenti&quot; -&gt; &quot;Crea Struttura Cartelle&quot;.&lt;br/&gt;Questo passaggio è facoltativo.&lt;/li&gt;&lt;li&gt;Si apre la finestra di dialogo &quot;Carica Libreria Scenari&quot; per caricare gli scenari del&lt;br/&gt;simulatore nel database di Little Navmap.&lt;br/&gt;Questo processo viene eseguito in background.&lt;br/&gt;È possibile avviarlo manualmente nel menu&lt;br/&gt;&quot;Cartella Scenari&quot; -&gt; &quot;Carica Libreria Scenari&quot;.&lt;/li&gt;&lt;li&gt;Si apre la finestra di dialogo di connessione che consente di collegare Little Navmap&lt;br/&gt;al simulatore durante il volo.&lt;br/&gt;Eseguire questa operazione manualmente nel menu &quot;Strumenti&quot; -&gt; &quot;Collegamento al Simulatore di Volo&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;È anche possibile saltare tutti questi passaggi ed eseguirli successivamente.&lt;/p&gt;&lt;p&gt;Consultare il menu di aiuto per accedere al manuale utente e alle esercitazioni online.&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; white-space: pre; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Benvenuto in Little Navmap&lt;/h2&gt;&lt;p&gt;Sembra che sia la prima volta che installi il programma.&lt;/p&gt;&lt;p&gt;Di seguito si apriranno diverse finestre di dialogo e una pagina web&lt;br/&gt;che ti guideranno attraverso i primi passi:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Pagina web del manuale d&apos;uso online che riporta&lt;br/&gt;informazioni importanti per gli utenti alle prime armi.&lt;/li&gt;&lt;li&gt;Una finestra di dialogo che consente di creare una struttura di&lt;br/&gt;cartelle per salvare i file.&lt;br/&gt;È possibile farlo in un secondo momento nel menu &quot;Strumenti&quot; -&gt; &quot;Crea Struttura Cartelle&quot;.&lt;br/&gt;Questo passaggio è facoltativo.&lt;/li&gt;&lt;li&gt;Si apre la finestra di dialogo &quot;Carica Libreria Scenari&quot; per caricare gli scenari del&lt;br/&gt;simulatore nel database di Little Navmap.&lt;br/&gt;Questo processo viene eseguito in background.&lt;br/&gt;È possibile avviarlo manualmente nel menu&lt;br/&gt;&quot;Libreria Scenari&quot; -&gt; &quot;Carica Libreria Scenari&quot;.&lt;/li&gt;&lt;li&gt;Si apre la finestra di dialogo di connessione che consente di collegare Little Navmap&lt;br/&gt;al simulatore durante il volo.&lt;br/&gt;Eseguire questa operazione manualmente nel menu &quot;Strumenti&quot; -&gt; &quot;Collegamento al Simulatore di Volo&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;È anche possibile saltare tutti questi passaggi ed eseguirli successivamente.&lt;/p&gt;&lt;p&gt;Consultare il menu di aiuto per accedere al manuale utente e alle esercitazioni online.&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
         <source>%1 - Introduction</source>
@@ -17225,54 +17298,57 @@ Il simulatore potrebbe non essere in grado di caricare il piano di volo.</transl
 maximum number of %L2 stored points.
 
 Note that too many trail points can cause performance issues in map display.</source>
-        <translation type="unfinished"></translation>
+        <translation>La traccia dell&apos;aereo è stata troncata di %L1 punti a causa del
+numero massimo di %L2 punti memorizzati.
+
+Si noti che un numero eccessivo di punti della traccia può causare problemi di prestazioni nella visualizzazione della mappa.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2576"/>
         <source>Open and Replace Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>Apri e Sostituisci gli Indicatori</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2577"/>
         <location filename="../src/gui/mainwindow.cpp" line="2620"/>
         <source>Marker Files %1;;All Files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>File dei Indicatori %1;;Tutti i file (*)</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2607"/>
         <location filename="../src/gui/mainwindow.cpp" line="2644"/>
         <source>Markers loaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>Indicatori caricati.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2619"/>
         <source>Open and Append Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>Apri e Aggiungi Indicatori</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2649"/>
         <source>The file &quot;%1&quot; is no valid markers file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il file “%1” non è un file valido contenente indicatori.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2658"/>
         <source>Markers.lnmmarker</source>
-        <translation type="unfinished"></translation>
+        <translation>Markers.lnmmarker</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2661"/>
         <source>Save Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>Salva gli Indicatori</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2662"/>
         <source>Markers Files %1;;All Files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>File dei Indicatori %1;;Tutti i file (*)</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2674"/>
         <source>Markers saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>Indicatori salvati.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2714"/>
@@ -17282,7 +17358,7 @@ Note that too many trail points can cause performance issues in map display.</so
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2722"/>
         <source>Insert Flight Plan</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserisci Piano di Volo</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2756"/>
@@ -17651,14 +17727,28 @@ Il layout potrebbe non essere ripristinato correttamente.
 Applicare comunque il layout della finestra caricato?</translation>
     </message>
     <message>
+        <source>&lt;p&gt;&lt;b&gt;This will reset all options, window layout, dialog layout, aircraft trail, map position history and file histories back to default and will restart %1.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Map Markers like range rings or traffic patterns as well as scenery, logbook and userpoint databases are not affected.&lt;/p&gt;&lt;p&gt;A copy of the settings file&lt;/p&gt;%2&amp;nbsp;(click to open)&lt;p&gt;will be created in the folder&lt;/p&gt;%3&amp;nbsp;(click to open).&lt;p&gt;This allows you to undo this change.&lt;/p&gt;&lt;p&gt;Reset and restart now?&lt;/p&gt;</source>
+        <translation type="vanished">&lt;p&gt;&lt;b&gt;Questa operazione ripristinerà tutte le opzioni, la disposizione delle finestre, la struttura delle finestre di dialogo, la traccia dell&apos;aeromobile, la cronologia delle posizioni sulla mappa e la cronologia dei file ai valori predefiniti e riavvierà %1.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;I indicatori sulla mappa, come gli anelli di portata o i circuiti di traffico, così come gli scenari, il diario di bordo e i database dei punti utente non saranno interessati da questa operazione. &lt;/p&gt;&lt;p&gt;Verrà creata una copia del file delle impostazioni&lt;/p&gt;%2&amp;nbsp;(clicca per aprire)&lt;p&gt;nella cartella&lt;/p&gt;%3&amp;nbsp;(clicca per aprire).&lt;p&gt;Ciò ti consentirà di annullare questa modifica.&lt;/p&gt;&lt;p&gt;Ripristina e riavvia ora?&lt;/p&gt;</translation>
+    </message>
+    <message>
         <location filename="../src/gui/mainwindow.cpp" line="5296"/>
         <source>Showing main window ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizzazione finestra principale ... </translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="3559"/>
         <source>Loading layout ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Caricamento layout ... </translation>
+    </message>
+    <message>
+        <location filename="../src/gui/mainwindow.cpp" line="3753"/>
+        <source>&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Welcome to Little Navmap&lt;/h2&gt;&lt;p&gt;This seems to be the first time you are installing the program.&lt;/p&gt;&lt;p&gt;In the following several dialog windows and a web page will&lt;br/&gt;open to guide you through the first steps:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Web page in the online user manual showing&lt;br/&gt;important information for first time users.&lt;/li&gt;&lt;li&gt;A dialog window which allows to create a&lt;br/&gt;directory structure to save your files.&lt;br/&gt;You can do this later in menu &quot;Tools&quot; -&gt; &quot;Create Directory Structure&quot;.&lt;br/&gt;This step is optional.&lt;/li&gt;&lt;li&gt;The dialog window &quot;Load Scenery Library&quot; opens to load the&lt;br/&gt;simulator scenery into the Little Navmap database.&lt;br/&gt;This process runs in the background.&lt;br/&gt;You can start this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Load Scenery Library&quot;.&lt;/li&gt;&lt;li&gt;The connection dialog window opens allowing to attach Little Navmap&lt;br/&gt;to a simulator while flying.&lt;br/&gt;Do this manually in menu &quot;Tools&quot; -&gt; &quot;Connect to Flight Simulator&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;You can also skip all these steps and run them later.&lt;/p&gt;&lt;p&gt;See the help menu to access the online user manual and tutorials.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Benvenuto in Little Navmap&lt;/h2&gt;&lt;p&gt;Sembra che questa sia la prima volta che installi il programma. &lt;/p&gt;&lt;p&gt;Nelle pagine seguenti si apriranno diverse finestre di dialogo e una pagina web&lt;br/&gt;per guidarvi nei primi passi:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Pagina web nel manuale utente online che mostra&lt;br/&gt;informazioni importanti per chi utilizza il programma per la prima volta.&lt;/li&gt;&lt;li&gt;Una finestra di dialogo che consente di creare una&lt;br/&gt;struttura di directory in cui salvare i file. &lt;br/&gt;Puoi farlo in un secondo momento dal menu “Strumenti” -&gt; “Crea la Struttura delle Cartelle...”.&lt;br/&gt;Questo passaggio è facoltativo.&lt;/li&gt;&lt;li&gt;Si apre la finestra di dialogo “Carica Libreria Scenari” per caricare lo&lt;br/&gt;scenario del simulatore nel database di Little Navmap.&lt;br/&gt;Questo processo viene eseguito in background. &lt;br/&gt;È possibile avviarlo manualmente dal menu&lt;br/&gt;“Libreria Scenari” -&gt; “Carica Libreria Scenari”.&lt;/li&gt;&lt;li&gt;Si apre la finestra di dialogo di connessione che consente di collegare Little Navmap&lt;br/&gt;a un simulatore durante il volo. &lt;br/&gt;Eseguire questa operazione manualmente dal menu “Strumenti” -&gt; “Collegamento al Simulatore di Volo”.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;È anche possibile saltare tutti questi passaggi ed eseguirli in un secondo momento.&lt;/p&gt;&lt;p&gt;Consultare il menu Aiuto per accedere al manuale utente online e ai tutorial.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/mainwindow.cpp" line="3821"/>
+        <source>&lt;p style=&quot;font-size: large; font-weight: 900;&quot;&gt;Donate to keep Little Navmap running!&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;If Little Navmap has guided you through more flights than you can count, maybe it is time to return a small favor. Donate a bit and help Little Navmap stay airborne!&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;Already donated?&lt;br/&gt;Just ignore this, feel proud and press &quot;Do not show this again for a while&quot;.&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;&lt;a href=&quot;%1&quot;&gt;Click here to go to the donations page&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;p style=&quot;font-size: large; font-weight: 900;&quot;&gt;Fai una donazione per aiutare Little Navmap a continuare a funzionare!&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;Se Little Navmap ti ha guidato in più voli di quanti tu possa contare, forse è il momento di ricambiare con un piccolo gesto. Fai una donazione e aiuta Little Navmap a rimanere in volo! &lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;Hai già donato?&lt;br/&gt;Ignora questo messaggio, sii orgoglioso e clicca su “Non mostrare più questo messaggio per un po&apos;”.&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;&lt;a href=&quot;%1&quot;&gt;Clicca qui per andare alla pagina delle donazioni&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="3876"/>
@@ -17836,12 +17926,12 @@ Salvare le modifiche?</translation>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2317"/>
         <source>Open Flight Plan or File</source>
-        <translation type="unfinished"></translation>
+        <translation>Apri Piano di Volo o File</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2318"/>
         <source>Little Navmap Files %1;;All Files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>File di Little Navmap %1;;Tutti i Files(*)</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2338"/>
@@ -17973,167 +18063,204 @@ oppure eliminare la traccia.</translation>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="144"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;is a free open source flight planner, navigation tool, moving map,&lt;br/&gt;airport search and airport information system&lt;br/&gt;for X-Plane 11, X-Plane 12, Flight Simulator X, Prepar3D, Microsoft Flight Simulator 2020 and Microsoft Flight Simulator 2024.&lt;/p&gt;&lt;p&gt;&lt;b&gt;&lt;a href=&quot;%1&quot;&gt;Donate here to support the development of %2&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This software is licensed under &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; or any later version.&lt;/p&gt;&lt;p&gt;The source code for this application is available at &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;More about my projects at &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2026 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;è un pianificatore di volo, strumento di navigazione, mappa mobile,&lt;br/&gt;sistema di ricerca e informazioni sugli aeroporti&lt;br/&gt;gratuito e open source per X-Plane 11, X-Plane 12, Flight Simulator X, Prepar3D, Microsoft Flight Simulator 2020 e Microsoft Flight Simulator 2024. &lt;/p&gt;&lt;p&gt;&lt;b&gt;&lt;a href=&quot;%1&quot;&gt;Fai una donazione qui per sostenere lo sviluppo di %2&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Questo software è concesso in licenza ai sensi della &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; o di qualsiasi versione successiva. &lt;/p&gt;&lt;p&gt;Il codice sorgente di questa applicazione è disponibile su &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Maggiori informazioni sui miei progetti su &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;. &lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2026 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="285"/>
         <source>Loading options ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Caricamento opzioni ... </translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="307"/>
         <source>Loading colors ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Caricamento colori ... </translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="310"/>
         <source>Initializing units ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Inizializzazione delle unità ... </translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="320"/>
         <source>Opening databases ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Apertura del database ... </translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="338"/>
         <source>Initalizing weather ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Inizializzazione meteo ... </translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="362"/>
         <source>Loading map themes ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Caricamento temi della mappa ... </translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="367"/>
         <source>Creating map ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Creazione della mappa ... </translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="399"/>
         <source>Initializing database queries ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Inizializzazione dell&apos;interrogazione del database ... </translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="403"/>
         <source>Creating elevation profile ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Creazione profilo altimetrico ... </translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="411"/>
         <source>Creating search ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Ricerca in corso ... </translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="423"/>
         <source>Creating information ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Creazione delle informazioni ... </translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="453"/>
         <source>Reading settings ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Lettura delle impostazioni ... </translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="493"/>
         <source>Applying menu styles ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Applicazione degli stili di menu  ... </translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="602"/>
         <source>Setting user interface font ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Impostazione del carattere dell&apos;interfaccia utente ... </translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="619"/>
         <source>Initializing pointers ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Inizializzazione dei puntatori ... </translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="644"/>
         <source>Restarting ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Riavvio in corso ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2013"/>
         <source>
 
 Set the path to additional map themes in options on page &quot;Map Themes&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>
+
+Imposta il percorso dei temi aggiuntivi per le mappe nelle opzioni della pagina “Temi della mappa”</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2024"/>
         <source>
 
 Set the path to the offline elevation data in options on page &quot;Elevation Data&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>
+
+Imposta il percorso dei dati altimetrici offline nelle opzioni della pagina “Dati Altimetrici”</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2095"/>
         <source> / A</source>
-        <translation type="unfinished"></translation>
+        <translation> / A</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2448"/>
         <source>Showing %1 of %2 trail points due to limit set in options on page &quot;Map Aircraft Trail&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>Viene visualizzato il %1 dei %2 punti del tracciato, in base al limite impostato nelle opzioni della pagina “Mappa Percorso Aereo”.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2518"/>
         <source> - Map Marker types</source>
-        <translation type="unfinished"></translation>
+        <translation> - Tipi di indicatori sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2519"/>
         <source>Select map marker types to load from file.
 Selected features will %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona i tipi di indicatori sulla mappa da caricare dal file.
+Gli elementi selezionati verranno %1.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2520"/>
         <source>be added</source>
-        <translation type="unfinished"></translation>
+        <translation>essere aggiunto</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2520"/>
         <source>replace current features</source>
-        <translation type="unfinished"></translation>
+        <translation>sostituire le funzionalità attuali</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2526"/>
         <source>&amp;Range Rings</source>
-        <translation type="unfinished">Anelli di &amp;Distanza</translation>
+        <translation>Anelli di &amp;Distanza</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2529"/>
         <source>&amp;Measurement Lines</source>
-        <translation type="unfinished">Linee di &amp;Misurazione</translation>
+        <translation>Linee di &amp;Misurazione</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2532"/>
         <source>&amp;Holdings</source>
-        <translation type="unfinished">&amp;Circuiti di attesa</translation>
+        <translation>&amp;Circuiti di attesa</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2535"/>
         <source>&amp;Traffic Patterns</source>
-        <translation type="unfinished">Circuiti di &amp;Traffico</translation>
+        <translation>Circuiti di &amp;Traffico</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2538"/>
         <source>&amp;MSA Diagrams</source>
-        <translation type="unfinished">Diagrammi &amp;MSA</translation>
+        <translation>Diagrammi &amp;MSA</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2566"/>
         <source>File is valid but empty.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il file è valido ma vuoto.</translation>
+    </message>
+    <message>
+        <source>Open and Replace Map Markers</source>
+        <translation type="vanished">Apri e sostituisci gli indicatori sulla mappa</translation>
+    </message>
+    <message>
+        <source>Map Markers Files %1;;All Files (*)</source>
+        <translation type="vanished">File degli indicatori sulla mappa %1;;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <source>Map Markers loaded.</source>
+        <translation type="vanished">Indicatori sulla mappa caricati.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2612"/>
         <source>The file &quot;%1&quot; is no valid map markers file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il file “%1” non è un file valido contenente indicatori di mappa.</translation>
+    </message>
+    <message>
+        <source>Open and Append Map Markers</source>
+        <translation type="vanished">Apri e aggiungi indicatori sulla mappa</translation>
+    </message>
+    <message>
+        <source>Map Marker Files %1;;All Files (*)</source>
+        <translation type="vanished">File dei indicatori sulla mappa %1;;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <source>Save Map Markers</source>
+        <translation type="vanished">Salva gli indicatori sulla mappa</translation>
+    </message>
+    <message>
+        <source>Map Markers.lnmmarker</source>
+        <translation type="vanished">Indicatori sulla mappa.lnmmarker</translation>
+    </message>
+    <message>
+        <source>Map Markers saved.</source>
+        <translation type="vanished">Indicatori sulla mappa salvati.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="3439"/>
@@ -18159,55 +18286,55 @@ vengono nuovamente visualizzate.
 Ripristinare la visualizzazione di tutti i messaggi?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3753"/>
-        <source>&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Welcome to Little Navmap&lt;/h2&gt;&lt;p&gt;This seems to be the first time you are installing the program.&lt;/p&gt;&lt;p&gt;In the following several dialog windows and a web page will&lt;br/&gt;open to guide you through the first steps:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Web page in the online user manual showing&lt;br/&gt;important information for first time users.&lt;/li&gt;&lt;li&gt;A dialog window which allows to create a&lt;br/&gt;directory structure to save your files.&lt;br/&gt;You can do this later in menu &quot;Tools&quot; -&gt; &quot;Create Directory Structure&quot;.&lt;br/&gt;This step is optional.&lt;/li&gt;&lt;li&gt;The dialog window &quot;Load Scenery Library&quot; opens to load the&lt;br/&gt;simulator scenery into the Little Navmap database.&lt;br/&gt;This process runs in the background.&lt;br/&gt;You can start this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Load Scenery Library&quot;.&lt;/li&gt;&lt;li&gt;The connection dialog window opens allowing to attach Little Navmap&lt;br/&gt;to a simulator while flying.&lt;br/&gt;Do this manually in menu &quot;Tools&quot; -&gt; &quot;Connect to Flight Simulator&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;You can also skip all these steps and run them later.&lt;/p&gt;&lt;p&gt;See the help menu to access the online user manual and tutorials.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <source>&lt;p style=&quot;font-size: xx-large; font-weight: 900; white-space: nowrap;&quot;&gt;Donate to keep Little Navmap running!&lt;/p&gt;&lt;p style=&quot;font-size: large; font-weight: 700;&quot;&gt;If Little Navmap has guided you through more flights than you can count, maybe it is time to return a small favor. Donate a bit and help Little Navmap stay airborne!&lt;/p&gt;&lt;p style=&quot;font-size: large; font-weight: 700; white-space: nowrap;&quot;&gt;Already donated?&lt;br/&gt;Just ignore this, feel proud and press &quot;Do not show this again for a while&quot;.&lt;/p&gt;&lt;p style=&quot;font-size: large; font-weight: 700; white-space: nowrap;&quot;&gt;&lt;a href=&quot;%1&quot;&gt;Click here to go to the donations page&lt;/a&gt;&lt;/p&gt;</source>
+        <translation type="vanished">&lt;p style=&quot;font-size: xx-large; font-weight: 900; white-space: nowrap;&quot;&gt;Fai una donazione per aiutare Little Navmap a continuare a funzionare!&lt;/p&gt;&lt;p style=&quot;font-size: large; font-weight: 700;&quot;&gt;Se Little Navmap ti ha guidato in più voli di quanti tu possa contare, forse è il momento di ricambiare con un piccolo gesto. Fai una piccola donazione e aiuta Little Navmap a restare in volo!&lt;/p&gt;&lt;p style=&quot;font-size: large; font-weight: 700; white-space: nowrap;&quot;&gt;Hai già donato?&lt;br/&gt;Ignora questo messaggio, sii orgoglioso e clicca su “Non mostrare più questo messaggio per un po&apos;”. &lt;/p&gt;&lt;p style=&quot;font-size: large; font-weight: 700; white-space: nowrap;&quot;&gt;&lt;a href=&quot;%1&quot;&gt;Clicca qui per andare alla pagina delle donazioni&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="3840"/>
         <source>&amp;Do not show this again for a while</source>
-        <translation type="unfinished"></translation>
+        <translation>Non &amp;mostrare più questo messaggio per un pò</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="3909"/>
         <source>&lt;p&gt;Directory structure for Little Navmap files is already complete.&lt;/p&gt;The base directory is&lt;br/&gt;%1&lt;br/&gt;(click to open)&lt;br/&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;La struttura delle cartelle per i file di Little Navmap è già completa.&lt;/p&gt;La cartella di base è&lt;br/&gt;%1&lt;br/&gt;(clicca per aprire)&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="4336"/>
         <source>&lt;p&gt;&lt;b&gt;This will reset all options, window layout, dialog layout, aircraft trail, map position history and file histories back to default and will restart %1.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Markers like range rings or traffic patterns as well as scenery, logbook and userpoint databases are not affected.&lt;/p&gt;&lt;p&gt;A copy of the settings file&lt;/p&gt;%2&amp;nbsp;(click to open)&lt;p&gt;will be created in the folder&lt;/p&gt;%3&amp;nbsp;(click to open).&lt;p&gt;This allows you to undo this change.&lt;/p&gt;&lt;p&gt;Reset and restart now?&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;&lt;b&gt;Questa operazione ripristinerà tutte le opzioni, la disposizione delle finestre, la struttura delle finestre di dialogo, la traccia dell&apos;aeromobile, la cronologia delle posizioni sulla mappa e la cronologia dei file ai valori predefiniti e riavvierà %1.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Gli indicatori come gli anelli di portata o i circuiti di traffico, così come i database relativi allo scenario, al diario di bordo e ai punti utente, non saranno interessati da questa operazione. &lt;/p&gt;&lt;p&gt;Verrà creata una copia del file delle impostazioni&lt;/p&gt;%2&amp;nbsp;(clicca per aprire)&lt;p&gt;nella cartella&lt;/p&gt;%3&amp;nbsp;(clicca per aprire).&lt;p&gt;Ciò ti consentirà di annullare questa modifica.&lt;/p&gt;&lt;p&gt;Ripristina e riavvia ora?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="4369"/>
         <source>This will restore the size, position and state (maximized, floating or docked) of the main window and all dock windows back to the default layout
 Reset the layout now?</source>
-        <translation type="unfinished"></translation>
+        <translation>In questo modo le dimensioni, la posizione e lo stato (massimizzata, mobile o agganciata) della finestra principale e di tutte le finestre agganciate torneranno alla configurazione predefinita.
+Vuoi ripristinare subito la configurazione?</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="5564"/>
         <source>Computer Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome del computer</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="5564"/>
         <source>IP Address</source>
-        <translation type="unfinished"></translation>
+        <translation>Indirizzo IP</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="5567"/>
         <source>Scan QR code to open web address&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.&lt;br/&gt;Note that the IP Address can change between reboots.</source>
-        <translation type="unfinished"></translation>
+        <translation>Scansiona il codice QR per aprire l&apos;indirizzo web &lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.&lt;br/&gt;Tieni presente che l&apos;indirizzo IP può cambiare tra un riavvio e l&apos;altro.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="5565"/>
         <source>Scan the QR code to open the web address&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.</source>
-        <translation type="unfinished"></translation>
+        <translation>Scansiona il codice QR per aprire l&apos;indirizzo web &lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="5570"/>
         <source> - QR code for Web Server</source>
-        <translation type="unfinished"></translation>
+        <translation> - Codice QR per il Server Web</translation>
     </message>
     <message>
         <source>%1: %2</source>
@@ -18244,16 +18371,11 @@ Reset the layout now?</source>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="3716"/>
         <source>&lt;p&gt;&lt;b&gt;Little Navmap seems to be running in the Apple translocation sandbox.&lt;br/&gt;This severely limits the program&apos;s functionality.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Download Little Navmap again, extract it &lt;i&gt;outside&lt;/i&gt; the folder &quot;Downloads&quot; and run it again.&lt;/p&gt;&lt;p&gt;Also have a look at the link below for more information how to remove the Apple quarantine flag.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;&lt;b&gt;Little Navmap sembra essere in esecuzione nella sandbox di traslocazione di Apple.&lt;br/&gt;Ciò limita notevolmente le funzionalità del programma.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Scarica nuovamente Little Navmap, estrailo &lt;i&gt;al di fuori&lt;/i&gt; della cartella “Download” ed esegui nuovamente il programma.&lt;/p&gt;&lt;p&gt;Consulta anche il link sottostante per ulteriori informazioni su come rimuovere il flag di quarantena di Apple.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; white-space: pre; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Welcome to Little Navmap&lt;/h2&gt;&lt;p&gt;This seems to be the first time you are installing the program.&lt;/p&gt;&lt;p&gt;In the following several dialog windows and a web page will&lt;br/&gt;open to guide you through the first steps:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Web page in the online user manual showing&lt;br/&gt;important information for first time users.&lt;/li&gt;&lt;li&gt;A dialog window which allows to create a&lt;br/&gt;directory structure to save your files.&lt;br/&gt;You can do this later in menu &quot;Tools&quot; -&gt; &quot;Create Directory Structure&quot;.&lt;br/&gt;This step is optional.&lt;/li&gt;&lt;li&gt;The dialog window &quot;Load Scenery Library&quot; opens to load the&lt;br/&gt;simulator scenery into the Little Navmap database.&lt;br/&gt;This process runs in the background.&lt;br/&gt;You can start this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Load Scenery Library&quot;.&lt;/li&gt;&lt;li&gt;The connection dialog window opens allowing to attach Little Navmap&lt;br/&gt;to a simulator while flying.&lt;br/&gt;Do this manually in menu &quot;Tools&quot; -&gt; &quot;Connect to Flight Simulator&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;You can also skip all these steps and run them later.&lt;/p&gt;&lt;p&gt;See the help menu to access the online user manual and tutorials.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; white-space: pre; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Benvenuti in Little Navmap &lt;/h2&gt;&lt;p&gt;Questa sembra essere la prima volta che installi il programma.&lt;/p&gt;&lt;p&gt;Nelle seguenti diverse finestre di dialogo e una pagina web&lt;br/&gt;si aprirà per guidarti attraverso i primi passaggi:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Pagina Web nel manuale d&apos;uso online che mostra&lt;br/&gt;informazioni importanti per gli utenti al primo utilizzo.&lt;/li&gt;&lt;li&gt; Una finestra di dialogo che consente di creare una&lt;br/&gt;struttura di cartelle per salvare i file.&lt;br/&gt;Puoi farlo in seguito nel menu &quot;Strumenti&quot; -&gt; &quot;Crea la Struttura delle Cartelle&quot;.&lt;br/&gt;Questo passaggio è facoltativo.&lt;/li&gt;&lt;li&gt;La finestra di dialogo &quot;Carica Libreria Scenari&quot; si apre per caricare&lt;br/&gt;lo scenario del simulatore nel database di Little Navmap.&lt;br/&gt;Questo processo gira in background.&lt;br/&gt;Puoi avviarlo manualmente nel menu&lt;br/&gt;&quot;Cartella Scenari&quot; -&gt; &quot;Carica Libreria Scenari&quot;.&lt;/li&gt;&lt;li&gt;La finestra di dialogo di connessione si apre consentendo di collegare Little Navmap&lt;br/&gt;a un simulatore durante il volo.&lt;br/&gt;Fai questo manualmente nel menu&quot; Strumenti &quot; -&gt; &quot;Collegamento al Simulatore di Volo&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Puoi anche saltare tutti questi passaggi ed eseguirli in seguito.&lt;/p&gt;&lt;p&gt;Vedi il menu di aiuto per accedere al manuale d&apos;uso online e tutorials.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3821"/>
-        <source>&lt;p style=&quot;font-size: large; font-weight: 900;&quot;&gt;Donate to keep Little Navmap running!&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;If Little Navmap has guided you through more flights than you can count, maybe it is time to return a small favor. Donate a bit and help Little Navmap stay airborne!&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;Already donated?&lt;br/&gt;Just ignore this, feel proud and press &quot;Do not show this again for a while&quot;.&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;&lt;a href=&quot;%1&quot;&gt;Click here to go to the donations page&lt;/a&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="vanished">&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; white-space: pre; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Benvenuti in Little Navmap &lt;/h2&gt;&lt;p&gt;Questa sembra essere la prima volta che installi il programma.&lt;/p&gt;&lt;p&gt;Nelle seguenti diverse finestre di dialogo e una pagina web&lt;br/&gt;si aprirà per guidarti attraverso i primi passaggi:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Pagina Web nel manuale d&apos;uso online che mostra&lt;br/&gt;informazioni importanti per gli utenti al primo utilizzo.&lt;/li&gt;&lt;li&gt; Una finestra di dialogo che consente di creare una&lt;br/&gt;struttura di cartelle per salvare i file.&lt;br/&gt;Puoi farlo in seguito nel menu &quot;Strumenti&quot; -&gt; &quot;Crea la Struttura delle Cartelle&quot;.&lt;br/&gt;Questo passaggio è facoltativo.&lt;/li&gt;&lt;li&gt;La finestra di dialogo &quot;Carica Libreria Scenari&quot; si apre per caricare&lt;br/&gt;lo scenario del simulatore nel database di Little Navmap.&lt;br/&gt;Questo processo gira in background.&lt;br/&gt;Puoi avviarlo manualmente nel menu&lt;br/&gt;&quot;Libreria Scenari&quot; -&gt; &quot;Carica Libreria Scenari&quot;.&lt;/li&gt;&lt;li&gt;La finestra di dialogo di connessione si apre consentendo di collegare Little Navmap&lt;br/&gt;a un simulatore durante il volo.&lt;br/&gt;Fai questo manualmente nel menu&quot; Strumenti &quot; -&gt; &quot;Collegamento al Simulatore di Volo&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Puoi anche saltare tutti questi passaggi ed eseguirli in seguito.&lt;/p&gt;&lt;p&gt;Vedi il menu di aiuto per accedere al manuale d&apos;uso online e tutorials.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="3891"/>
@@ -18301,14 +18423,14 @@ Switch to the correct scenery library database in menu &quot;Scenery Library&quo
         <oldsource>You are connected to %1 but use the scenery library database of %2.
 Switch to the correct scenery library database in menu &quot;Scenery Library&quot; before flying.</oldsource>
         <translation>Si è connessi a %1 ma si utilizza il database della libreria di scenari di %2.
-Passare al database della libreria di scenari corretta nel menu “Cartella Scenari” ora o prima di volare.</translation>
+Passare al database della libreria di scenari corretta nel menu “Libreria Scenari” ora o prima di volare.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="4257"/>
         <source>You are connected to %1 but no scenery library database was found for this simulator.
 Either install the related simulator and load the scenery library database from menu &quot;Scenery Library&quot; or copy a scenery library database file from another computer.</source>
         <translation>Si è connessi a %1 ma non è stato trovato alcun database della libreria di scenari per questo simulatore.
-Installare il relativo simulatore e caricare il database della libreria di scenari dal menu “Cartella Scenari” oppure copiare un file di database della libreria di scenari da un altro computer.</translation>
+Installare il relativo simulatore e caricare il database della libreria di scenari dal menu “Libreria Scenari” oppure copiare un file di database della libreria di scenari da un altro computer.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="4266"/>
@@ -18329,7 +18451,7 @@ Passare ora al database della libreria di scenari corretto per %1?</translation>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="5171"/>
         <source>Closing ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Chiusura ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="5234"/>
@@ -18572,22 +18694,22 @@ Il pulsante è evidenziato se è selezionato un filtro.</translation>
     <message>
         <location filename="../src/mapgui/mapairporthandler.cpp" line="612"/>
         <source>Only heliports and add-on airports.</source>
-        <translation type="unfinished"></translation>
+        <translation>Solo eliporti e aeroporti aggiuntivi.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapairporthandler.cpp" line="614"/>
         <source>Only heliports.</source>
-        <translation type="unfinished"></translation>
+        <translation>Solo eliporti.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapairporthandler.cpp" line="618"/>
         <source>Maximum runway length %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza pista massima %1.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapairporthandler.cpp" line="621"/>
         <source>No runway length limit. Set minimum and maximum below.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nessun limite alla lunghezza della pista. Impostare i valori minimo e massimo qui sotto.</translation>
     </message>
     <message>
         <source>&amp;Add-on</source>
@@ -18641,17 +18763,17 @@ Il pulsante è evidenziato se è selezionato un filtro.</translation>
     <message>
         <location filename="../src/mapgui/mapairporthandler.cpp" line="598"/>
         <source>Only add-on airports.</source>
-        <translation type="unfinished"></translation>
+        <translation>Solo aeroporti aggiuntivi.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapairporthandler.cpp" line="600"/>
         <source>No airports.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nessun aeroporto.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapairporthandler.cpp" line="603"/>
         <source>Runway length between %1 and %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lunghezza pista tra %1 e %2.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapairporthandler.cpp" line="606"/>
@@ -18826,145 +18948,145 @@ Il pulsante è evidenziato se è selezionato un filtro.</translation>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="642"/>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="658"/>
         <source>is start</source>
-        <translation type="unfinished"></translation>
+        <translation>è partenza</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="651"/>
         <source> as Start Position</source>
-        <translation type="unfinished"></translation>
+        <translation> come Posizione di Partenza</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="671"/>
         <source>%1 </source>
-        <translation type="unfinished">%1 </translation>
+        <translation>%1 </translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="675"/>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="690"/>
         <source>{parking}%1</source>
-        <translation type="unfinished"></translation>
+        <translation>{parking}%1</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="675"/>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="690"/>
         <source>&amp;Select {parking}%1 as Departure</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Seleziona {parking}%1 come Partenza</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="680"/>
         <source>&amp;Select Departure Runway for %1</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Seleziona Pista di Partenza per %1</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="683"/>
         <source>&amp;Select {parking}for %1</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Seleziona {parking}per %1</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="688"/>
         <source>%1 at </source>
-        <translation type="unfinished"></translation>
+        <translation>%1 a </translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="720"/>
         <source>&amp;Select %1 as Departure ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Seleziona %1 come Partenza ...</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="720"/>
         <source>Select departure for airport</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona partenza per aeroporto</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="743"/>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="752"/>
         <source>Select %1 as &amp;Destination</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona %1 come &amp;Destinazione</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="748"/>
         <source>Select &amp;Destination Runway for %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona Pista di &amp;Destinazione per %1</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="775"/>
         <source>Select %1 as &amp;Destination ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona %1 come &amp;Destinazione ...</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="775"/>
         <source>Select destination for airport</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona la destinazione per l&apos;aeroporto</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="797"/>
         <source>no destination</source>
-        <translation type="unfinished"></translation>
+        <translation>nessuna destinazione</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="810"/>
         <source>Select %1 as &amp;Alternate</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona %1 come &amp;Alternato</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="878"/>
         <source>Edit Flight Plan &amp;Position (is alternate)</source>
-        <translation type="unfinished"></translation>
+        <translation>Modifica &amp;Posizione Piano di Volo (è alternato)</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="886"/>
         <source>&amp;%1 ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;%1 ...</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="886"/>
         <source>Edit &amp;%1 ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Modifica &amp;%1 ...</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="893"/>
         <source>&amp;Edit Feature %1 ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Modifica Funzione %1 ...</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="893"/>
         <source>Edit feature</source>
-        <translation type="unfinished"></translation>
+        <translation>Modifica funzione</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="894"/>
         <source>Alt+Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Click</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="961"/>
         <source>&amp;%1</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;%1</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="961"/>
         <source>Delete &amp;%1</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella &amp;%1</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="968"/>
         <source>&amp;Delete Feature %1</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Cancella Funzione %1</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="968"/>
         <source>Delete feature</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancella funzione</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="987"/>
         <source>Add Range &amp;Rings at %1 ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi &amp;Anelli di Distanza a %1 ...</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1017"/>
         <source>Add a range ring for the radio navaid on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi un anello di portata della radioassistenza sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1033"/>
@@ -18974,22 +19096,22 @@ Il pulsante è evidenziato se è selezionato un filtro.</translation>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1056"/>
         <source>Add a traffic pattern to a runway for this airport</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi un circuito di traffico per una pista di questo aeroporto</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1073"/>
         <source>Add a holding pattern on the map at a position or a navaid</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi un circuito di attesa sulla mappa per una posizione o radioassistenza</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1087"/>
         <source>Add a MSA sector diagram on the map at an airport or a navaid</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi un diagramma di settore MSA sulla mappa di un aeroporto o di una radioassistenza</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1209"/>
         <source>Add &amp;Userpoint this position ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi un Punto &amp;utente in questa posizione ...</translation>
     </message>
     <message>
         <source>%1 - add to Flight Plan</source>
@@ -19057,7 +19179,7 @@ Il pulsante è evidenziato se è selezionato un filtro.</translation>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="987"/>
         <source>Add range rings at this position to map</source>
-        <translation type="unfinished">Aggiungi alla mappa anelli di distanza in questa posizione</translation>
+        <translation>Aggiungi gli anelli di portata in questa posizione alla mappa</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1056"/>
@@ -19199,17 +19321,17 @@ Il pulsante è evidenziato se è selezionato un filtro.</translation>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="969"/>
         <source>Delete+Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete+Click</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1046"/>
         <source> (not an airport)</source>
-        <translation type="unfinished"></translation>
+        <translation> (non è un aeroporto)</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1067"/>
         <source>Add &amp;Holding at this position ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi Circuito di &amp;Attesa in questa posizione ...</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1098"/>
@@ -19229,7 +19351,7 @@ Il pulsante è evidenziato se è selezionato un filtro.</translation>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1108"/>
         <source>Command+Alt+Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Command+Alt+Click</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1110"/>
@@ -19303,24 +19425,24 @@ Il pulsante è evidenziato se è selezionato un filtro.</translation>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="183"/>
         <source>	Command+Click</source>
-        <translation type="unfinished"></translation>
+        <translation>	Command+Click</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="210"/>
         <source>M&amp;ap Overlays</source>
-        <translation type="unfinished">&amp;Sovrapposizioni Mappa</translation>
+        <translation>&amp;Sovrapposizioni Mappa</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="311"/>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="827"/>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="981"/>
         <source>this position</source>
-        <translation type="unfinished"></translation>
+        <translation>questa posizione</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="391"/>
         <source>&amp;More ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Più ...</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="869"/>
@@ -19364,7 +19486,7 @@ Il pulsante è evidenziato se è selezionato un filtro.</translation>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1219"/>
         <source>Command+Shift+Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Command+Shift+Click</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1221"/>
@@ -19458,22 +19580,22 @@ Il pulsante è evidenziato se il livello di dettaglio non è quello predefinito.
     <message>
         <location filename="../src/mapgui/mapdetailhandler.cpp" line="225"/>
         <source>Set detail level for map display (also &quot;Command++&quot;, &quot;Command+-&quot; or &quot;Command+Mouse Wheel&quot;).</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta il livello di dettaglio per la visualizzazione della mappa (anche con “Command++”, “Command+-” o “Command+Rotellina del Mouse”).</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapdetailhandler.cpp" line="227"/>
         <source>Set detail level for map display (also &quot;Ctrl++&quot;, &quot;Ctrl+-&quot; or &quot;Ctrl+Mouse Wheel&quot;).</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta il livello di dettaglio per la visualizzazione della mappa (anche con “Ctrl++”, “Ctrl+-” o “Ctrl+Rotellina del Mouse”).</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapdetailhandler.cpp" line="242"/>
         <source>Set detail level for map display labels (also &quot;Command+Shift++&quot;, &quot;Command+-&quot; or &quot;Command+Ctrl+Mouse Wheel&quot;).</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta il livello di dettaglio per la visualizzazione delle etichette della mappa (anche con “Command++”, “Command+-” o “Command+Rotellina del Mouse”).</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapdetailhandler.cpp" line="244"/>
         <source>Set detail level for map display labels (also &quot;Ctrl+Shift++&quot;, &quot;Ctrl+Shift+-&quot; or &quot;Ctrl+Shift+Mouse Wheel&quot;).</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta il livello di dettaglio per la visualizzazione delle etichette della mappa (anche con “Ctrl+Shift++”, “Ctrl+Shift+-” o “Ctrl+Shift+Rotellina del Mouse”).</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapdetailhandler.cpp" line="281"/>
@@ -19503,7 +19625,7 @@ Il pulsante è evidenziato se il livello di dettaglio non è quello predefinito.
     <message>
         <location filename="../src/mapgui/mapdetailhandler.cpp" line="291"/>
         <source> (Command+Mouse Wheel)</source>
-        <translation type="unfinished"></translation>
+        <translation> (Command+Rotellina del Mouse)</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapdetailhandler.cpp" line="293"/>
@@ -19538,7 +19660,7 @@ Il pulsante è evidenziato se il livello di dettaglio non è quello predefinito.
     <message>
         <location filename="../src/mapgui/mapdetailhandler.cpp" line="309"/>
         <source> (Command+Ctrl+Mouse Wheel)</source>
-        <translation type="unfinished"></translation>
+        <translation> (Command+Ctrl+Rotellina del Mouse)</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapdetailhandler.cpp" line="311"/>
@@ -20340,7 +20462,7 @@ Il pulsante è evidenziato se il livello di dettaglio non è quello predefinito.
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="354"/>
         <source>Time Zone:</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuso orario:</translation>
     </message>
     <message>
         <source>Longest Land Runway Length:</source>
@@ -20466,7 +20588,7 @@ Il pulsante è evidenziato se il livello di dettaglio non è quello predefinito.
     </message>
     <message>
         <source>Water %1</source>
-        <translation type="vanished">Meteo %1</translation>
+        <translation type="vanished">Acqua %1</translation>
     </message>
     <message>
         <source>Airport has no start position.</source>
@@ -21985,7 +22107,7 @@ kHz/MHz</translation>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="492"/>
         <source>Cannot show current X-Plane 12 weather which is generated by %1. Showing closest real time weather.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile visualizzare le condizioni meteo attuali di X-Plane 12, generate da %1. Vengono visualizzate le condizioni meteo in tempo reale più vicine.</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="512"/>
@@ -22030,7 +22152,7 @@ kHz/MHz</translation>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1316"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1369"/>
         <source>Flight plan start position</source>
-        <translation type="unfinished"></translation>
+        <translation>Posizione iniziale del piano di volo</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1430"/>
@@ -22183,73 +22305,73 @@ kHz/MHz</translation>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="469"/>
         <source>Longest Land Runway:</source>
-        <translation type="unfinished"></translation>
+        <translation>Pista di Atterraggio più Lunga:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="469"/>
         <source>Longest Runway:</source>
-        <translation type="unfinished"></translation>
+        <translation>Pista più Lunga:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="485"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1807"/>
         <source>Source for airport weather symbols on the map: </source>
-        <translation type="unfinished"></translation>
+        <translation>Fonte dei simboli meteo aeroportuali riportati sulla mappa: </translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="864"/>
         <source>, Wind prefers runway: </source>
-        <translation type="unfinished"></translation>
+        <translation>, Pista preferenziale in base al vento: </translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="864"/>
         <source>, Wind prefers runways: </source>
-        <translation type="unfinished"></translation>
+        <translation>, Piste preferenziali in base al vento: </translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1360"/>
         <source>Water %1:</source>
-        <translation type="unfinished"></translation>
+        <translation>Acqua %1:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1375"/>
         <source>Surface </source>
-        <translation type="unfinished"></translation>
+        <translation>Superficie </translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1379"/>
         <source>Type </source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo </translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2149"/>
         <source>Simulator Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Orario Simulatore</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2153"/>
         <source>Real Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Orario Reale</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2174"/>
         <source>Real time</source>
-        <translation type="unfinished"></translation>
+        <translation>Orario reale</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2557"/>
         <source>%1 at %2 %3, %4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 a %2 %3, %4</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2566"/>
         <source>%1 at %2 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 a %2 %3</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2660"/>
         <source>Navaid Range</source>
-        <translation type="unfinished"></translation>
+        <translation>Portata Radioassistenza</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2697"/>
@@ -22442,7 +22564,7 @@ kHz/MHz</translation>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5010"/>
         <source>True:</source>
-        <translation type="unfinished"></translation>
+        <translation>Vero:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5130"/>
@@ -22484,12 +22606,12 @@ kHz/MHz</translation>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5435"/>
         <source>METAR &amp; TAF</source>
-        <translation type="unfinished"></translation>
+        <translation>METAR &amp; TAF</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5439"/>
         <source>metar.cloud</source>
-        <translation type="unfinished"></translation>
+        <translation>metar.cloud</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5447"/>
@@ -22524,27 +22646,27 @@ kHz/MHz</translation>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5723"/>
         <source>Preset</source>
-        <translation type="unfinished"></translation>
+        <translation>Impostazione predefinita</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5726"/>
         <source>Real Weather</source>
-        <translation type="unfinished"></translation>
+        <translation>Meteo Reale</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5729"/>
         <source>Controlpad</source>
-        <translation type="unfinished"></translation>
+        <translation>Controlpad</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5732"/>
         <source>Plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>Plugin</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5735"/>
         <source>Invalid</source>
-        <translation type="unfinished">Non valido</translation>
+        <translation>Non valido</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5762"/>
@@ -22560,7 +22682,7 @@ kHz/MHz</translation>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5872"/>
         <source>Related navaid for procedure</source>
-        <translation>Aiuti alla navigazione correlati per la procedura</translation>
+        <translation>radioassistenze correlati per la procedura</translation>
     </message>
     <message>
         <source>Flight Plan position: </source>
@@ -23384,12 +23506,12 @@ kHz/MHz</translation>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1812"/>
         <source>Transition Altitude: </source>
-        <translation type="unfinished"></translation>
+        <translation>Altitudine di Transizione: </translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1815"/>
         <source>Transition Level: </source>
-        <translation type="unfinished"></translation>
+        <translation>Livello di Transizione: </translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1821"/>
@@ -23399,7 +23521,7 @@ kHz/MHz</translation>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1828"/>
         <source>Cannot show current X-Plane 12 weather which is generated by a %1. Showing closest real time weather.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile visualizzare le condizioni meteorologiche attuali di X-Plane 12, generate da %1. Vengono visualizzate le condizioni meteorologiche in tempo reale più vicine.</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1890"/>
@@ -23486,13 +23608,13 @@ kHz/MHz</translation>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2172"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5777"/>
         <source>Historical weather using simulator time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dati meteo storici basati sul tempo del simulatore.</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2172"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2174"/>
         <source>Time Source:</source>
-        <translation type="unfinished"></translation>
+        <translation>Fonte Temporale:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2246"/>
@@ -23537,12 +23659,12 @@ kHz/MHz</translation>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4179"/>
         <source>Logbook Aircraft Trail</source>
-        <translation type="unfinished"></translation>
+        <translation>Diario di bordo - Percorso dell&apos;aeromobile</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4181"/>
         <source>User Aircraft Trail</source>
-        <translation type="unfinished"></translation>
+        <translation>Traccia Aereo Utente</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4197"/>
@@ -23573,22 +23695,22 @@ kHz/MHz</translation>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4230"/>
         <source>Date and Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Data e Ora</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4232"/>
         <source>Real:</source>
-        <translation type="unfinished"></translation>
+        <translation>Reale:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4236"/>
         <source>Real Local:</source>
-        <translation type="unfinished"></translation>
+        <translation>Locale Reale:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4244"/>
         <source>Simulator Local:</source>
-        <translation type="unfinished"></translation>
+        <translation>Simulatore Locale:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4259"/>
@@ -23601,7 +23723,7 @@ kHz/MHz</translation>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4482"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4660"/>
         <source>Arrival Real Local Time:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ora locale effettiva all&apos;arrivo:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4386"/>
@@ -24133,77 +24255,85 @@ kHz/MHz</translation>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="135"/>
         <source>Select map markers like range rings or holdings for display</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezionare gli indicatori sulla mappa, come gli anelli di portata o i circuiti attesa, da visualizzare</translation>
+    </message>
+    <message>
+        <source>&amp;All Map Markers</source>
+        <translation type="vanished">&amp;Tutti gli indicatori della Mappa</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="149"/>
         <source>Toggle all / current selection of map markers</source>
-        <translation type="unfinished"></translation>
+        <translation>Alterna tutti / selezione corrente dei indicatori sulla mappa</translation>
+    </message>
+    <message>
+        <source>&amp;No Map Markers</source>
+        <translation type="vanished">&amp;Nessun indicatore della Mappa</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="148"/>
         <source>&amp;All Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Tutti gli Indicatori</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="155"/>
         <source>&amp;No Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nessun Indicatore</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="156"/>
         <source>Toggle none / current selection of map markers</source>
-        <translation type="unfinished"></translation>
+        <translation>Alterna nessuno / selezione corrente degli indicatori sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="248"/>
         <source>one range ring</source>
-        <translation type="unfinished"></translation>
+        <translation>un anello di distanza</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="248"/>
         <source>%1 range rings</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 anelli di distanza</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="252"/>
         <source>one measurement line</source>
-        <translation type="unfinished"></translation>
+        <translation>una linea di misurazione</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="252"/>
         <source>%1 measurement lines</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 linee di misurazione</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="256"/>
         <source>one traffic pattern</source>
-        <translation type="unfinished"></translation>
+        <translation>un circuito di traffico</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="256"/>
         <source>%1 traffic patterns</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 circuiti di traffico</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="260"/>
         <source>one holding</source>
-        <translation type="unfinished"></translation>
+        <translation>un circuto di attesa</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="260"/>
         <source>%1 holdings</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 circuiti di attesa</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="264"/>
         <source>one MSA diagram</source>
-        <translation type="unfinished"></translation>
+        <translation>un diagramma MSA</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="264"/>
         <source>%1 MSA diagrams</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 diagrammi MSA</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="293"/>
@@ -24211,7 +24341,10 @@ kHz/MHz</translation>
 
 Note that this cannot be undone.
 You can save your current map markers from menu &quot;Markers&quot; to a file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Elimina %1 dalla mappa?
+
+Tieni presente che questa operazione non può essere annullata.
+Puoi salvare gli indicatori presenti sulla mappa corrente in un file dal menu “indicatori”.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="296"/>
@@ -24278,7 +24411,7 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="339"/>
         <source>Remove map markers placed on map:</source>
-        <translation type="unfinished"></translation>
+        <translation>Rimuovi gli indicatori posizionati sulla mappa:</translation>
     </message>
     <message>
         <source>Remove user features placed on map:</source>
@@ -24373,8 +24506,8 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
     </message>
     <message>
         <location filename="../src/mappainter/mappainterairport.cpp" line="993"/>
-        <location filename="../src/mappainter/mappainternav.cpp" line="284"/>
-        <location filename="../src/mappainter/mappainternav.cpp" line="294"/>
+        <location filename="../src/mappainter/mappainternav.cpp" line="280"/>
+        <location filename="../src/mappainter/mappainternav.cpp" line="290"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="200"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="217"/>
         <source> / </source>
@@ -24383,8 +24516,8 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
     <message>
         <location filename="../src/mappainter/mappainterairport.cpp" line="1037"/>
         <location filename="../src/mappainter/mappainterairport.cpp" line="1048"/>
-        <location filename="../src/mappainter/mappainternav.cpp" line="378"/>
-        <location filename="../src/mappainter/mappainternav.cpp" line="378"/>
+        <location filename="../src/mappainter/mappainternav.cpp" line="374"/>
+        <location filename="../src/mappainter/mappainternav.cpp" line="374"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1412"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1422"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1446"/>
@@ -24493,8 +24626,8 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
         <translation type="vanished">°M/T</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainternav.cpp" line="362"/>
-        <location filename="../src/mappainter/mappainternav.cpp" line="385"/>
+        <location filename="../src/mappainter/mappainternav.cpp" line="358"/>
+        <location filename="../src/mappainter/mappainternav.cpp" line="381"/>
         <location filename="../src/mappainter/mappaintervehicle.cpp" line="320"/>
         <location filename="../src/mappainter/mappaintervehicle.cpp" line="413"/>
         <location filename="../src/mappainter/mappaintervehicle.cpp" line="516"/>
@@ -24727,7 +24860,7 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
         <location filename="../src/mappainter/mappaintermark.cpp" line="1035"/>
         <source> (RSV)</source>
         <comment>Acronym for reserve on the map</comment>
-        <translation type="unfinished"></translation>
+        <translation> (RSV)</translation>
     </message>
     <message>
         <location filename="../src/mappainter/mappaintermark.cpp" line="1214"/>
@@ -24837,12 +24970,12 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
         <translation type="vanished">%1/%2/%3</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappaintermark.cpp" line="1650"/>
+        <location filename="../src/mappainter/mappaintermark.cpp" line="1652"/>
         <source>%1/%2</source>
         <translation>%1/%2</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappaintermark.cpp" line="1659"/>
+        <location filename="../src/mappainter/mappaintermark.cpp" line="1661"/>
         <source>RW%1/%2</source>
         <translation>RW%1/%2</translation>
     </message>
@@ -24945,47 +25078,47 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="119"/>
         <source>Duplicate map theme id &quot;%1&quot; in element &quot;&amp;lt;theme&amp;gt;&quot;. Theme with first occurrence&lt;br/&gt;%2&amp;nbsp;(click to show).&lt;br/&gt;Theme with second occurrence being ignored:&lt;br/&gt;%3&amp;nbsp;(click to show).&lt;br/&gt;Theme ids have to be unique across all map themes.&lt;br/&gt;&lt;b&gt;Remove one of these two map themes to avoid this message.&lt;br/&gt;Remove any themes you installed manually first.&lt;/b&gt;&lt;br/&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>ID tema mappa duplicato “%1” nell&apos;elemento “&amp;lt;theme&amp;gt;”. Tema con prima occorrenza&lt;br/&gt;%2&amp;nbsp;(clicca per visualizzare).&lt;br/&gt;Tema con seconda occorrenza ignorata:&lt;br/&gt;%3&amp;nbsp;(clicca per visualizzare). &lt;br/&gt;Gli ID dei temi devono essere univoci in tutti i temi della mappa.&lt;br/&gt;&lt;b&gt;Rimuovi uno di questi due temi della mappa per evitare questo messaggio.&lt;br/&gt;Rimuovi prima eventuali temi installati manualmente.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="162"/>
         <source>Duplicate source directory or directories &quot;%1&quot; in element &quot;&amp;lt;sourcedir&amp;gt;&quot;.&lt;br/&gt;Map theme with first occurrence:&lt;br/&gt;%2&amp;nbsp;(click to show).&lt;br/&gt;Theme(s) with second occurrence being ignored:&lt;br/&gt;%3&amp;nbsp;(click to show).&lt;br/&gt;Source directories are used to cache map tiles and have to be unique across all map themes.&lt;br/&gt;&lt;b&gt;Remove one or more of these map themes to avoid this message.&lt;br/&gt;Remove any themes you installed manually first.&lt;/b&gt;&lt;br/&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>La directory o le directory di origine “%1” sono duplicate nell&apos;elemento “&amp;lt;sourcedir&amp;gt;”.&lt;br/&gt;Tema della mappa con la prima occorrenza:&lt;br/&gt;%2&amp;nbsp;(clicca per visualizzare). &lt;br/&gt;Temi con la seconda occorrenza ignorata:&lt;br/&gt;%3&amp;nbsp;(clicca per visualizzare).&lt;br/&gt;Le directory di origine vengono utilizzate per memorizzare nella cache le tessere della mappa e devono essere univoche in tutti i temi della mappa.&lt;br/&gt;&lt;b&gt;Rimuovi uno o più di questi temi della mappa per evitare questo messaggio.&lt;br/&gt;Rimuovi prima eventuali temi installati manualmente.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="177"/>
         <source>Empty id in in element &quot;&amp;lt;theme&amp;gt;&quot; in map theme:&lt;br/&gt;%1&amp;nbsp;(click to show).&lt;br/&gt;&lt;b&gt;Remove or repair this map theme to avoid this message.&lt;/b&gt;&lt;br/&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>ID vuoto nell&apos;elemento “&amp;lt;theme&amp;gt;” nel tema della mappa: &lt;br/&gt;%1&amp;nbsp;(clicca per visualizzare).&lt;br/&gt;&lt;b&gt;Rimuovi o correggi questo tema della mappa per evitare la visualizzazione di questo messaggio.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="186"/>
         <source>Empty source directory in in element &quot;&amp;lt;sourcedir&amp;gt;&quot; in map theme:&lt;br/&gt;%1&amp;nbsp;(click to show).&lt;br/&gt;&lt;b&gt;Remove or repair this map theme to avoid this message.&lt;/b&gt;&lt;br/&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>La directory delle sorgenti nell&apos;elemento “&amp;lt;sourcedir&amp;gt;” del tema della mappa è vuota: &lt;br/&gt;%1&amp;nbsp;(clicca per visualizzare).&lt;br/&gt;&lt;b&gt;Rimuovi o correggi questo tema della mappa per evitare la visualizzazione di questo messaggio.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="195"/>
         <source>Invalid target &quot;%1&quot; in element &quot;&amp;lt;target&amp;gt;&quot; in map theme:&lt;br/&gt;%2&amp;nbsp;(click to show).&lt;br/&gt;Element must contain text &quot;earth&quot;.&lt;br/&gt;&lt;b&gt;Remove or repair this map theme to avoid this message.&lt;/b&gt;&lt;br/&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Obiettivo non valido “%1” nell&apos;elemento “&amp;lt;target&amp;gt;” nel tema della mappa:&lt;br/&gt;%2&amp;nbsp;(clicca per visualizzare).&lt;br/&gt;L&apos;elemento deve contenere il testo “earth”.&lt;br/&gt;&lt;b&gt;Rimuovi o correggi questo tema della mappa per evitare la visualizzazione di questo messaggio.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="218"/>
         <source>Map theme&lt;br/&gt;%1&amp;nbsp;(click to show)&lt;br/&gt;was rejected since the service is discontinued.&lt;br/&gt;&lt;b&gt;Remove this map theme to avoid this message.&lt;/b&gt;&lt;br/&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Il tema della mappa &lt;br/&gt;%1&amp;nbsp;(clicca per visualizzare)&lt;br/&gt; è stato rifiutato poiché il servizio non è più disponibile.&lt;br/&gt;&lt;b&gt;Rimuovi questo tema della mappa per evitare la visualizzazione di questo messaggio.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="231"/>
         <source>Map theme&lt;br/&gt;%1&amp;nbsp;(click to show)&lt;br/&gt;has an invalid shortcut &quot;%2&quot;. Only &quot;Ctrl+Alt+NUMBER&quot; allowed.&lt;br/&gt;&lt;b&gt;Remove this map theme or adjust element &quot;&amp;lt;shortcut&amp;gt;&quot; avoid this message.&lt;/b&gt;&lt;br/&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Il tema della mappa &lt;br/&gt;%1&amp;nbsp;(clicca per visualizzare)&lt;br/&gt; presenta una scorciatoia non valida “%2”. Sono consentite solo le combinazioni “Ctrl+Alt+NUMERO”.&lt;br/&gt;&lt;b&gt;Rimuovi questo tema della mappa o modifica l&apos;elemento “&amp;lt;shortcut&amp;gt;” per evitare questo messaggio.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="242"/>
         <source>Map theme&lt;br/&gt;%1&amp;nbsp;(click to show)&lt;br/&gt;has a duplicate shortcut &quot;%2&quot;.&lt;br/&gt;&lt;b&gt;Remove this map theme or adjust element &quot;&amp;lt;shortcut&amp;gt;&quot; avoid this message.&lt;/b&gt;&lt;br/&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Il tema della mappa &lt;br/&gt;%1&amp;nbsp;(clicca per visualizzare)&lt;br/&gt; presenta una scorciatoia duplicata “%2”.&lt;br/&gt;&lt;b&gt;Per evitare questo messaggio, rimuovi questo tema della mappa o modifica l&apos;elemento “&amp;lt;shortcut&amp;gt;”.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="308"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;Found errors in map %2:&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;&lt;ul&gt;&lt;li&gt;%1&lt;/li&gt;&lt;/ul&gt;&lt;/p&gt;&lt;p&gt;Ignoring duplicate, incorrect or rejected %2.&lt;/p&gt;&lt;p&gt;Note that all other valid map themes are loaded and can be used despite this message.&lt;/p&gt;&lt;p&gt;Restart Little Navmap after fixing the issues.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Sono stati rilevati errori nella mappa %2:&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;&lt;ul&gt;&lt;li&gt;%1&lt;/li&gt;&lt;/ul&gt;&lt;/p&gt;&lt;p&gt;Si ignorano i %2 duplicati, errati o rifiutati.&lt;/p&gt;&lt;p&gt;Si noti che tutti gli altri temi di mappa validi sono stati caricati e possono essere utilizzati nonostante questo messaggio.&lt;/p&gt;&lt;p&gt;Riavviare Little Navmap dopo aver risolto i problemi.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="384"/>
@@ -25040,12 +25173,12 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="777"/>
         <source> (user)</source>
-        <translation type="unfinished"></translation>
+        <translation> (utente)</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="782"/>
         <source>user installed theme</source>
-        <translation type="unfinished"></translation>
+        <translation>tema installato dall&apos;utente</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="783"/>
@@ -25077,28 +25210,28 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
         <location filename="../src/mapgui/mapthemehandler.cpp" line="795"/>
         <source>
 </source>
-        <translation type="unfinished">
+        <translation>
 </translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="796"/>
         <source> </source>
-        <translation type="unfinished"></translation>
+        <translation> </translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="871"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;Click here to create an account or to request a key:&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;&lt;b&gt;&lt;big&gt;%2&lt;/big&gt;&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Clicca qui per creare un account o per richiedere una chiave:&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;&lt;b&gt;&lt;big&gt;%2&lt;/big&gt;&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="876"/>
         <source>&lt;p&gt;The map theme &quot;%1&quot; requires additional information.&lt;/p&gt;&lt;p&gt;You have to create an account at the related website and then create an username, an access key, API key or a token.&lt;br/&gt;Most of these services offer a free plan, while others require a small fee.&lt;/p&gt;&lt;p&gt;Then go to menu &quot;Tools&quot; -&gt; &quot;Options&quot; and to page &quot;Map Theme Keys&quot; in Little Navmap and enter the information for the key or keys below:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;%2&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;You cannot use the map until this is done.&lt;/p&gt;%3</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Il tema della mappa “%1” richiede informazioni aggiuntive.&lt;/p&gt;&lt;p&gt;È necessario creare un account sul sito web corrispondente e quindi generare un nome utente, una chiave di accesso, una chiave API o un token.&lt;br/&gt;La maggior parte di questi servizi offre un piano gratuito, mentre altri richiedono una piccola quota. &lt;/p&gt;&lt;p&gt;Quindi vai al menu “Strumenti” -&gt; ‘Opzioni’ e alla pagina “Chiavi Tema Mappa” in Little Navmap e inserisci le informazioni relative alla chiave o alle chiavi qui sotto:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;%2&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Non è possibile utilizzare la mappa finché questa operazione non è stata completata.&lt;/p&gt;%3</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="892"/>
         <source>Map theme reverted to %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tema della mappa ripristinata a %1.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="1020"/>
@@ -25107,7 +25240,10 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
 
 Go to menu &quot;Tools&quot; -&gt; &quot;Options&quot; and then to page &quot;Map Themes&quot;. Clear the input field &quot;Directory for additional map themes&quot; with the wrong path to disable themes or click &quot;Select Directory&quot; and select the correct folder.</source>
         <comment>Syncronize with texts in menu and options dialog</comment>
-        <translation type="unfinished"></translation>
+        <translation>Percorso/i di base per i temi delle mappe non trovato/i.
+%1
+
+Vai al menu “Strumenti” -&gt; &quot;Opzioni&quot; e poi alla pagina “Temi della mappa”. Cancella il contenuto del campo “Cartella per i temi delle mappe aggiuntive” contenente il percorso errato per disabilitare i temi oppure fai clic su “Seleziona Cartella” e seleziona la cartella corretta.</translation>
     </message>
     <message>
         <source>Base path(s) for map themes not found.
@@ -25374,18 +25510,18 @@ Andare al menu “Strumenti” -&gt; “Opzioni” e poi alla pagina “Cache e 
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;The currently selected scenery database for the simulator is empty.&lt;br/&gt;Go to: Main menu -&amp;gt; &quot;Scenery Library&quot; -&amp;gt; &quot;Load Scenery Library&quot; or press &lt;code&gt;Ctrl+Shift+L&lt;/code&gt;.&lt;br/&gt;Then select the simulator and press &quot;Load&quot;.&lt;/p&gt;</source>
         <oldsource>&lt;p style=&apos;white-space:pre&apos;&gt;The currently selected scenery database for the simulator is empty.&lt;br/&gt;Go to: Main menu -&amp;gt; &quot;Scenery Library&quot; -&amp;gt; &quot;Load Scenery Library&quot; or press &lt;code&gt;Ctrl+Shift+L&lt;/code&gt;.&lt;br/&gt;Then choose the simulator and press &quot;Load&quot;.&lt;/p&gt;</oldsource>
         <comment>Keep instructions in sync with translated menus and shortcuts</comment>
-        <translation type="vanished">&lt;p style=&apos;white-space:pre&apos;&gt;Il database dello scenario attualmente selezionato per il simulatore è vuoto.&lt;br/&gt;Vai a: Menu principale -&amp;gt; &quot;Cartella Scenari&quot; -&amp;gt; &quot;Carica Libreria Scenari&quot; o premi &lt;code&gt;Ctrl+Shift+L&lt;/code&gt;.&lt;br/&gt;Scegli quindi il simulatore e premi &quot;Carica&quot;.&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p style=&apos;white-space:pre&apos;&gt;Il database dello scenario attualmente selezionato per il simulatore è vuoto.&lt;br/&gt;Vai a: Menu principale -&amp;gt; &quot;Libreria Scenari&quot; -&amp;gt; &quot;Carica Libreria Scenari&quot; o premi &lt;code&gt;Ctrl+Shift+L&lt;/code&gt;.&lt;br/&gt;Scegli quindi il simulatore e premi &quot;Carica&quot;.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapvisible.cpp" line="58"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;The currently selected scenery database for the simulator is empty.&lt;br/&gt;Showing Navigraph database with AIRAC cycle %1.&lt;br/&gt;Go to: Main menu -&amp;gt; &quot;Scenery Library&quot; -&amp;gt; &quot;Load Scenery Library&quot; or press &lt;code&gt;Ctrl+Shift+L&lt;/code&gt;.&lt;br/&gt;Then select a simulator and press &quot;Load&quot;.&lt;/p&gt;</source>
         <comment>Keep instructions in sync with translated menus and shortcuts</comment>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Il database degli scenari attualmente selezionato per il simulatore è vuoto. &lt;br/&gt;Visualizzazione del database Navigraph con ciclo AIRAC %1.&lt;br/&gt;Vai a: Menu principale -&amp;gt; “Libreria Scenari” -&amp;gt; “Carica Libreria Scenari” oppure premi &lt;code&gt;Ctrl+Shift+L&lt;/code&gt;.&lt;br/&gt;Quindi seleziona un simulatore e premi “Carica”.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapvisible.cpp" line="76"/>
         <source>Click &quot;Reset Display Settings&quot; in menu &quot;View&quot; to restore to defaults.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fai clic su “Ripristina Impostazioni di Visualizzazione” nel menu “Visualizzazione” per ripristinare le impostazioni predefinite.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapvisible.cpp" line="97"/>
@@ -25554,6 +25690,10 @@ Andare al menu “Strumenti” -&gt; “Opzioni” e poi alla pagina “Cache e 
         <source>T</source>
         <comment>Trail indicator</comment>
         <translation>T</translation>
+    </message>
+    <message>
+        <source>Map Markers: </source>
+        <translation type="vanished">indicatori della Mappa: </translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapvisible.cpp" line="442"/>
@@ -25774,7 +25914,7 @@ Andare al menu “Strumenti” -&gt; “Opzioni” e poi alla pagina “Cache e 
     <message>
         <location filename="../src/mapgui/mapvisible.cpp" line="423"/>
         <source>Markers: </source>
-        <translation type="unfinished"></translation>
+        <translation>Indicatori: </translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapvisible.cpp" line="445"/>
@@ -26057,173 +26197,174 @@ Andare al menu “Strumenti” -&gt; “Opzioni” e poi alla pagina “Cache e 
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2078"/>
         <source>Attach Measurement Line to &amp;%1</source>
-        <translation type="unfinished"></translation>
+        <translation>Collega la linea di misurazione a &amp;%1</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2096"/>
         <source>Attach Range Rings Line to &amp;%1</source>
-        <translation type="unfinished"></translation>
+        <translation>Collega la Linea degli Anelli di Distanza a &amp;%1</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2114"/>
         <source>Attach Holding to &amp;%1</source>
-        <translation type="unfinished"></translation>
+        <translation>Collega Circuito di attesa a &amp;%1</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2537"/>
         <source>Airport %1 not found.
 Traffic Pattern is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aeroporto %1 non trovato.
+Il Circuito di Traffico non è valido.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2602"/>
         <source>&amp;Add %1 to Flight Plan</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Aggiungi %1 al Piano di Volo</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2604"/>
         <source>&amp;Insert %1 to Flight Plan</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Inserisci %1 nel Piano di Volo</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2606"/>
         <source>Append %1 to &amp;Flight Plan</source>
-        <translation type="unfinished">Accoda %1 al Piano di &amp;Volo</translation>
+        <translation>Accoda %1 al Piano di &amp;Volo</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2732"/>
         <source>selected Position</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona Posizione</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2739"/>
         <source>&amp;Cancel</source>
-        <translation type="unfinished">&amp;Cancella</translation>
+        <translation>&amp;Cancella</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2916"/>
         <source>${clickdrag} to add measurement line.</source>
-        <translation type="unfinished"></translation>
+        <translation>${clickdrag} per aggiungere una linea di misurazione.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2920"/>
         <source>Press ${cancel} to cancel dragging.</source>
-        <translation type="unfinished"></translation>
+        <translation>Premi ${cancel} per annullare il trascinamento.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2925"/>
         <source>${clickdrag} to move, ${editclick} to edit or ${delclick} to delete flight plan position.</source>
-        <translation type="unfinished"></translation>
+        <translation>${clickdrag} per muovere, ${editclick} per modificare o ${delclick} per eliminare la posizione del piano di volo.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2927"/>
         <source>${editclick} to edit or ${delclick} to delete flight plan position.</source>
-        <translation type="unfinished"></translation>
+        <translation>${editclick} per modificare o ${delclick} per eliminare la posizione del piano di volo.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2931"/>
         <source>${delclick} to delete flight plan position or procedure.</source>
-        <translation type="unfinished"></translation>
+        <translation>${delclick} per eliminare la posizione o la procedura del piano di volo.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2933"/>
         <source>${clickdrag} to add new flight plan position.</source>
-        <translation type="unfinished"></translation>
+        <translation>${clickdrag} per aggiungere una nuova posizione nel piano di volo.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2937"/>
         <source>${clickdrag} to move, ${editclick} to edit or ${delclick} to delete measurement line.</source>
-        <translation type="unfinished"></translation>
+        <translation>${clickdrag} per spostare, ${editclick} per modificare o ${delclick} per eliminare la linea di misurazione.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2939"/>
         <source>${editclick} to edit or ${delclick} to delete measurement line.</source>
-        <translation type="unfinished"></translation>
+        <translation>${editclick} per modificare o ${delclick} per eliminare la linea di misurazione.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2949"/>
         <source>${clickdrag} to move, ${editclick} to edit or ${delclick} to delete range rings.</source>
-        <translation type="unfinished"></translation>
+        <translation>${clickdrag} per spostare, ${editclick} per modificare o ${delclick} per eliminare gli anelli di portata.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2951"/>
         <source>${editclick} to edit or ${delclick} to delete range rings.</source>
-        <translation type="unfinished"></translation>
+        <translation>${editclick} per modificare o ${delclick} per eliminare gli anelli di portata.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2954"/>
         <source>${delclick} to delete navaid range ring.</source>
-        <translation type="unfinished"></translation>
+        <translation>${delclick} per eliminare l&apos;anello di portata dell&apos;aiuto alla navigazione.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2959"/>
         <source>${clickdrag} to move, ${editclick} to edit or ${delclick} to delete holding.</source>
-        <translation type="unfinished"></translation>
+        <translation>${clickdrag} per spostare, ${editclick} per modificare o ${delclick} per eliminare il circuito di attesa.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2961"/>
         <source>${editclick} to edit or ${delclick} to delete holding.</source>
-        <translation type="unfinished"></translation>
+        <translation>${editclick} per modificare o ${delclick} per eliminare il circuito di attesa.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2964"/>
         <source>${editclick} to edit or ${delclick} to delete traffic pattern.</source>
-        <translation type="unfinished"></translation>
+        <translation>${editclick} per modificare o ${delclick} per eliminare il circuito di traffico.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2966"/>
         <source>${delclick} to delete MSA Diagram.</source>
-        <translation type="unfinished"></translation>
+        <translation>${delclick} per eliminare il Diagramma MSA.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2970"/>
         <source>${clickdrag} to move, ${editclick} to edit or ${delclick} to delete userpoint.</source>
-        <translation type="unfinished"></translation>
+        <translation>${clickdrag} per spostare, ${editclick} per modificare o ${delclick} per eliminare il punto utente.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2972"/>
         <source>${editclick} to edit or ${delclick} to delete userpoint.</source>
-        <translation type="unfinished"></translation>
+        <translation>${editclick} per modificare o ${delclick} per eliminare il punto utente.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2975"/>
         <source>${editclick} to edit or ${delclick} to delete logbook entry.</source>
-        <translation type="unfinished"></translation>
+        <translation>${editclick} per modificare o ${delclick} per eliminare la voce del diario di bordo.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2979"/>
         <source>${editclick} to edit, ${delclick} to delete or ${clickdrag} to move a marker, userpoint or flight plan point or leg.</source>
-        <translation type="unfinished"></translation>
+        <translation>${editclick} per modificare, ${delclick} per eliminare o ${clickdrag} per spostare un indicatore, un punto utente o un punto o una tratta del piano di volo.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2982"/>
         <source>${editclick} to edit or ${delclick} to delete marker, userpoint or flight plan point or leg.</source>
-        <translation type="unfinished"></translation>
+        <translation>${editclick} per modificare o ${delclick} per eliminare un indicatore, un punto utente, un punto del piano di volo o una tratta.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2983"/>
         <source>&lt;br/&gt;&lt;small&gt;&lt;b&gt;Right-Click&lt;/b&gt; here to change this help overlay. &lt;b&gt;Right-Click&lt;/b&gt; on map objects for context menu.&lt;/small&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;br/&gt;&lt;small&gt;&lt;b&gt;Fai clic con il tasto destro del mouse&lt;/b&gt; qui per modificare questa finestra di aiuto. &lt;b&gt;Fai clic con il tasto destro del mouse&lt;/b&gt; sugli oggetti della mappa per visualizzare il menu contestuale.&lt;/small&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2988"/>
         <source>&lt;b&gt;Click and drag&lt;/b&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Clicca e trascina&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2989"/>
         <source>&lt;b&gt;Alt+Click&lt;/b&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Alt+Click&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2990"/>
         <source>&lt;b&gt;Delete+Click&lt;/b&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Canc+Click&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="2991"/>
         <source>&lt;b&gt;Esc&lt;/b&gt; or &lt;b&gt;Right-Click&lt;/b&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Esc&lt;/b&gt; or &lt;b&gt;Click Destro&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="3812"/>
@@ -26239,7 +26380,7 @@ Traffic Pattern is not valid.</source>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="4206"/>
         <source>Added traffic pattern for %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiunto circuito di traffico per %1.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="4244"/>
@@ -26265,7 +26406,7 @@ Traffic Pattern is not valid.</source>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="4310"/>
         <source>Showing last aircraft trail position.</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizzazione dell&apos;ultima posizione della traccia dell&apos;aereo.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="4326"/>
@@ -26571,12 +26712,12 @@ Assicurati che la mappa riempia completamente la finestra.</translation>
     <message>
         <location filename="../src/marker/markerdialog.h" line="76"/>
         <source> - Edit %1</source>
-        <translation type="unfinished"></translation>
+        <translation> - Modifica %1</translation>
     </message>
     <message>
         <location filename="../src/marker/markerdialog.h" line="76"/>
         <source> - Add %1</source>
-        <translation type="unfinished"></translation>
+        <translation> - Aggiungi %1</translation>
     </message>
 </context>
 <context>
@@ -26585,22 +26726,22 @@ Assicurati che la mappa riempia completamente la finestra.</translation>
         <location filename="../src/marker/markerdialog.cpp" line="55"/>
         <location filename="../src/marker/markerdialog.cpp" line="61"/>
         <source> (no range)</source>
-        <translation type="unfinished"> (nessuna distanza)</translation>
+        <translation> (nessuna distanza)</translation>
     </message>
     <message>
         <location filename="../src/marker/markerdialog.cpp" line="69"/>
         <source>Coordinates %1</source>
-        <translation type="unfinished">Coordinate %1</translation>
+        <translation>Coordinate %1</translation>
     </message>
     <message>
         <location filename="../src/marker/markerdialog.cpp" line="71"/>
         <source>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;p&gt;&lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/marker/markerdialog.cpp" line="78"/>
         <source> - Select Color for %1</source>
-        <translation type="unfinished"></translation>
+        <translation> - Seleziona Colore per %1</translation>
     </message>
 </context>
 <context>
@@ -26612,59 +26753,74 @@ Assicurati che la mappa riempia completamente la finestra.</translation>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1405"/>
-        <source>&lt;p&gt;&lt;b&gt;You pressed the Ctrl key during startup of %1 to enter the safe mode.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Select options to skip for a safe start or select &quot;Continue normal Start&quot; to continue normally.&lt;/b&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/app/navapp.cpp" line="1409"/>
-        <source>&lt;p&gt;&lt;b&gt;%1 did not exit cleanly the last time.&lt;/b&gt;&lt;br/&gt;This was most likely caused by a crash.&lt;/p&gt;&lt;p&gt;A crash report has been generated and saved with all related files in a Zip archive.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(click to show file in your file manager)&lt;/p&gt;&lt;p&gt;You might want to send this file to the author of %1 to investigate the crash.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Please make sure to use the latest version of %1 before reporting a crash and describe all steps to reproduce the problem.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;%3&lt;/p&gt;&lt;p&gt;&lt;b&gt;Select options to skip for a safe start or select &quot;Continue normal Start&quot; to continue normally.&lt;/b&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <source>&lt;p&gt;&lt;b&gt;%1 did not exit cleanly the last time.&lt;/b&gt;&lt;br/&gt;This was most likely caused by a crash.&lt;/p&gt;&lt;p&gt;A crash report has been generated and saved with all related files in a Zip archive.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(click to show file in your file manager)&lt;/p&gt;&lt;p&gt;You might want to send this file to the author of %1 to investigate the crash.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Please make sure to use the latest version of %1 before reporting a crash and describe all steps to reproduce the problem.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;%3&lt;/p&gt;&lt;p&gt;&lt;b&gt;Select options to skip for a safe start or select &quot;Cancel&quot; to continue normally.&lt;/b&gt;&lt;/p&gt;</source>
+        <translation type="vanished">&lt;p&gt;&lt;b&gt;L&apos;ultima volta %1 non si è chiuso correttamente.&lt;/b&gt;&lt;br/&gt;Probabilmente ciò è stato causato da un arresto anomalo.&lt;/p&gt;&lt;p&gt;È stato generato un rapporto sull&apos;arresto anomalo, salvato insieme a tutti i file correlati in un archivio Zip.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(fai clic per visualizzare il file nel tuo gestore di file)&lt;/p&gt;&lt;p&gt;Potresti voler inviare questo file all&apos;autore di %1 affinché possa indagare sull&apos;arresto anomalo. &lt;/p&gt;&lt;p&gt;&lt;b&gt;Assicurati di utilizzare l’ultima versione di %1 prima di segnalare un arresto anomalo e descrivi tutti i passaggi necessari per riprodurre il problema.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;%3&lt;/p&gt;&lt;p&gt;&lt;b&gt;Seleziona le opzioni da ignorare per un avvio sicuro oppure seleziona “Annulla” per continuare normalmente.&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/app/navapp.cpp" line="1422"/>
         <source>%1 - Crash Detected</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Rilevato un Crash</translation>
+    </message>
+    <message>
+        <source>&amp;Reset all Settings
+Completely clears all settings except scenery library databases and userpoints.</source>
+        <translation type="vanished">&amp;Ripristina tutte le Impostazioni
+Cancella completamente tutte le impostazioni, ad eccezione dei database della libreria degli scenari e dei punti utente.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/navapp.cpp" line="1405"/>
+        <source>&lt;p&gt;&lt;b&gt;You pressed the Ctrl key during startup of %1 to enter the safe mode.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Select options to skip for a safe start or select &quot;Continue normal Start&quot; to continue normally.&lt;/b&gt;&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;Hai premuto il tasto Ctrl durante l&apos;avvio di %1 per accedere alla modalità provvisoria.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Seleziona le opzioni da ignorare per un avvio in modalità provvisoria oppure seleziona “Continua avvio normale” per procedere normalmente.&lt;/b&gt;&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/app/navapp.cpp" line="1409"/>
+        <source>&lt;p&gt;&lt;b&gt;%1 did not exit cleanly the last time.&lt;/b&gt;&lt;br/&gt;This was most likely caused by a crash.&lt;/p&gt;&lt;p&gt;A crash report has been generated and saved with all related files in a Zip archive.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(click to show file in your file manager)&lt;/p&gt;&lt;p&gt;You might want to send this file to the author of %1 to investigate the crash.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Please make sure to use the latest version of %1 before reporting a crash and describe all steps to reproduce the problem.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;%3&lt;/p&gt;&lt;p&gt;&lt;b&gt;Select options to skip for a safe start or select &quot;Continue normal Start&quot; to continue normally.&lt;/b&gt;&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;L&apos;ultima volta %1 non si è chiuso correttamente.&lt;/b&gt;&lt;br/&gt;Probabilmente ciò è stato causato da un arresto anomalo.&lt;/p&gt;&lt;p&gt;È stato generato un rapporto sull&apos;arresto anomalo, salvato insieme a tutti i file correlati in un archivio Zip.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(clicca per visualizzare il file nel tuo gestore di file)&lt;/p&gt;&lt;p&gt;Potresti voler inviare questo file all&apos;autore di %1 affinché possa indagare sull&apos;arresto anomalo. &lt;/p&gt;&lt;p&gt;&lt;b&gt;Assicurati di utilizzare l’ultima versione di %1 prima di segnalare un arresto anomalo e descrivi tutti i passaggi necessari per riprodurre il problema.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;%3&lt;/p&gt;&lt;p&gt;&lt;b&gt;Seleziona le opzioni da ignorare per un avvio sicuro oppure seleziona “Continua avvio normale” per procedere normalmente.&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/app/navapp.cpp" line="1428"/>
         <source>&amp;Reset all Settings
 Completely clears all settings except scenery library databases, the logbook and the userpoints.</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ripristina tutte le Impostazioni
+Cancella completamente tutte le impostazioni, ad eccezione dei database della libreria degli scenari, del diario di bordo e dei punti utente.</translation>
     </message>
     <message>
         <location filename="../src/app/navapp.cpp" line="1432"/>
         <source>Window &amp;Layout
 Resets the layout of all dock windows and the main window back to default.</source>
-        <translation type="unfinished"></translation>
+        <translation>Finestre e &amp;Layout
+Ripristina il layout predefinito di tutte le finestre bloccate e della finestra principale.</translation>
     </message>
     <message>
         <location filename="../src/app/navapp.cpp" line="1436"/>
         <source>&amp;Flight Plan, Aircraft Performance, KML and User Aircraft Trail
 Skips loading of the current files and clears the current user aircraft trail.</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Piano di Volo, Prestazioni dell&apos;Aeromobile, KML e Traccia dell&apos;Aeromobile dell&apos;Utente
+Salta il caricamento dei file correnti e cancella la traccia dell&apos;aeromobile dell&apos;utente corrente.</translation>
     </message>
     <message>
         <location filename="../src/app/navapp.cpp" line="1440"/>
         <source>&amp;Map Display Settings and Map Markers
 Resets all map display settings in menu &quot;View&quot; and clears all map markers.</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Impostazioni di Visualizzazione della Mappa e Indicatori sulla Mappa
+Ripristina tutte le impostazioni di visualizzazione della mappa presenti nel menu “Visualizza” e cancella tutti gli indicatori sulla mappa.</translation>
     </message>
     <message>
         <location filename="../src/app/navapp.cpp" line="1444"/>
         <source>&amp;Information and Search
 Skips loading of search parameters and content in the information window.</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Informazioni e Ricerca
+Salta il caricamento dei parametri di ricerca e dei contenuti nella finestra delle informazioni.</translation>
     </message>
     <message>
         <location filename="../src/app/navapp.cpp" line="1465"/>
         <source>&amp;Apply and Start</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Applica e Avvia</translation>
     </message>
     <message>
         <location filename="../src/app/navapp.cpp" line="1466"/>
         <source>&amp;Continue normal Start</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Continua l&apos;Avvio normale</translation>
     </message>
     <message>
         <source> 64-bit</source>
@@ -26699,7 +26855,7 @@ Skips loading of search parameters and content in the information window.</sourc
     <message>
         <location filename="../src/search/navsearch.cpp" line="51"/>
         <source>&lt;p&gt;All set search conditions have to match.&lt;/p&gt;&lt;p&gt;Search tips for text fields: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Default is search for navaids that contain the entered text.&lt;/li&gt;&lt;li&gt;Use &amp;quot;*&amp;quot; as a placeholder for any text. &lt;/li&gt;&lt;li&gt;Prefix with &amp;quot;-&amp;quot; as first character to negate search.&lt;/li&gt;&lt;li&gt;Only ident field: Use double quotes like &amp;quot;TAU&amp;quot; or &amp;quot;BOMBI&amp;quot; to force exact search.&lt;/li&gt;&lt;li&gt;Only ident field: Enter a space separated list of idents to look for more than one navaid.&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Tutte le condizioni di ricerca impostate devono corrispondere.&lt;/p&gt;&lt;p&gt;Suggerimenti per la ricerca nei campi di testo: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Per impostazione predefinita, vengono cercati gli radioassistenze che contengono il testo inserito.&lt;/li&gt;&lt;li&gt;Utilizzare &amp;quot;*&amp;quot; come carattere jolly per qualsiasi testo. &lt;/li&gt;&lt;li&gt;Aggiungi &amp;quot;-&amp;quot; come primo carattere per escluderne la ricerca.&lt;/li&gt;&lt;li&gt;Solo per il campo Identificativi: Usa le virgolette doppie come &amp;quot;TAU&amp;quot; o &amp;quot;BOMBI&amp;quot; per forzare la ricerca esatta.&lt;/li&gt;&lt;li&gt;Solo campo Identificativi: Inserisci un elenco di identificativi separati da spazi per cercare più di un punto utente.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <location filename="../src/search/navsearch.cpp" line="162"/>
@@ -26796,7 +26952,7 @@ Mag.°</translation>
     <message>
         <location filename="../src/search/onlinecentersearch.cpp" line="45"/>
         <source>&lt;p&gt;All set search conditions have to match.&lt;/p&gt;&lt;p&gt;Search tips for text fields: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Default is search for online centers that contain the entered text.&lt;/li&gt;&lt;li&gt;Use &amp;quot;*&amp;quot; as a placeholder for any text. &lt;/li&gt;&lt;li&gt;Prefix with &amp;quot;-&amp;quot; as first character to negate search.&lt;/li&gt;&lt;li&gt;Only callsign field: Use double quotes like &amp;quot;EGGB_TWR&amp;quot; to force exact search.&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Tutte le condizioni di ricerca impostate devono corrispondere.&lt;/p&gt;&lt;p&gt;Suggerimenti per la ricerca nei campi di testo: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Per impostazione predefinita, vengono cercati i centri online che contengono il testo inserito.&lt;/li&gt;&lt;li&gt;Utilizzare &amp;quot;*&amp;quot; come carattere jolly per qualsiasi testo. &lt;/li&gt;&lt;li&gt;Aggiungere &amp;quot;-&amp;quot; come primo carattere per negare la ricerca.&lt;/li&gt;&lt;li&gt;Solo per il campo del nominativo: utilizzare le virgolette doppie, ad esempio &amp;quot;EGGB_TWR&amp;quot;, per forzare la ricerca esatta.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <location filename="../src/search/onlinecentersearch.cpp" line="73"/>
@@ -26911,7 +27067,7 @@ Durata</translation>
     <message>
         <location filename="../src/search/onlineclientsearch.cpp" line="41"/>
         <source>&lt;p&gt;All set search conditions have to match.&lt;/p&gt;&lt;p&gt;Search tips for text fields: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Default is search for online clients that contain the entered text.&lt;/li&gt;&lt;li&gt;Use &amp;quot;*&amp;quot; as a placeholder for any text. &lt;/li&gt;&lt;li&gt;Prefix with &amp;quot;-&amp;quot; as first character to negate search.&lt;/li&gt;&lt;li&gt;Only callsign field: Use double quotes like &amp;quot;TAU&amp;quot; to force exact search.&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Tutte le condizioni di ricerca impostate devono corrispondere.&lt;/p&gt;&lt;p&gt;Suggerimenti per la ricerca nei campi di testo: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Per impostazione predefinita, la ricerca viene effettuata tra i client online che contengono il testo inserito.&lt;/li&gt;&lt;li&gt;Utilizzare &amp;quot;*&amp;quot; come carattere jolly per qualsiasi testo. &lt;/li&gt;&lt;li&gt;Aggiungere &amp;quot;-&amp;quot; come primo carattere per escluderne la ricerca.&lt;/li&gt;&lt;li&gt;Solo per il campo del nominativo: utilizzare le virgolette doppie, ad esempio &amp;quot;TAU&amp;quot;, per forzare la ricerca esatta.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <location filename="../src/search/onlineclientsearch.cpp" line="70"/>
@@ -27051,7 +27207,8 @@ Classificazione</translation>
         <location filename="../src/search/onlineserversearch.cpp" line="41"/>
         <source>Hostname or
 IP Address</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome host o
+Indirizzo IP</translation>
     </message>
     <message>
         <source>Hostname or
@@ -28699,7 +28856,7 @@ Il valore 0 è opaco e 90 è il più trasparente.</translation>
         <source>Color for distance measurement lines.
 Does not apply to lines originating from airports or navaids.</source>
         <translation type="vanished">Colore per le linee di misurazione della distanza.
-Non si applica alle linee che partono da aeroporti o da aiuti alla navigazione.</translation>
+Non si applica alle linee che partono da aeroporti o da radioassistenze.</translation>
     </message>
     <message>
         <source>Distance &amp;Measurement Line Color</source>
@@ -28786,12 +28943,12 @@ Il valore 0 è opaco e 90 è il più trasparente.</translation>
         <source>You can still use the default click and drag method to scroll and the mouse wheel to zoom in this mode.
 Enable &quot;Navigation Aids&quot;, &quot;Screen Areas&quot; on options page &quot;Map Labels&quot; to display hints on the map.</source>
         <translation type="vanished">In questa modalità è ancora possibile utilizzare il metodo predefinito di clic e trascinamento per lo scorrimento e la rotellina del mouse per lo zoom.
-Attivare &quot;Aiuti alla Navigazione&quot;, &quot;Area dello schermo&quot; nella pagina delle opzioni &quot;Etichette di Visualizzazione della Mappa&quot; per visualizzare i suggerimenti sulla mappa.</translation>
+Attivare &quot;radioassistenze&quot;, &quot;Area dello schermo&quot; nella pagina delle opzioni &quot;Etichette di Visualizzazione della Mappa&quot; per visualizzare i suggerimenti sulla mappa.</translation>
     </message>
     <message>
         <source>Enable &quot;Navigation Aids&quot;, &quot;Center Cross&quot; on
 options page &quot;Map Labels&quot; to display a screen center hint.</source>
-        <translation type="vanished">Attivare &quot;Aiuti alla navigazione&quot;, &quot;Croce centrale&quot; nella
+        <translation type="vanished">Attivare &quot;radioassistenze&quot;, &quot;Croce centrale&quot; nella
 pagina delle opzioni &quot;Etichette di Visualizzazione della Mappa&quot; per visualizzare un suggerimento per il centro dello schermo.</translation>
     </message>
     <message>
@@ -28805,7 +28962,7 @@ pagina delle opzioni &quot;Etichette di Visualizzazione della Mappa&quot; per vi
     <message>
         <source>Draw white background for navaid labels.
 For VOR, NDB, ILS, waypoints and holdings. Not for flight plan labels.</source>
-        <translation type="vanished">Disegnare uno sfondo bianco per le etichette degli aiuti alla navigazione.
+        <translation type="vanished">Disegnare uno sfondo bianco per le etichette degli radioassistenze.
 Per VOR, NDB, ILS, punti rotta e circuiti di attesa. Non per le etichette dei piani di volo.</translation>
     </message>
     <message>
@@ -28873,7 +29030,7 @@ Non utilizzato nel profilo altimetrico.</translation>
     <message>
         <source>Label size for flight plan navaids as well as labels along flight plan lines.
 Not used in the elevation profile.</source>
-        <translation type="vanished">Dimensione dell&apos;etichetta per gli aiuti alla navigazione e per le etichette lungo le linee del piano di volo
+        <translation type="vanished">Dimensione dell&apos;etichetta per gli radioassistenze e per le etichette lungo le linee del piano di volo
 Non utilizzato nel profilo altimetrico.</translation>
     </message>
     <message>
@@ -28976,7 +29133,7 @@ Non utilizzato nel profilo altimetrico.</translation>
     </message>
     <message>
         <source>Label and symbol size for flight plan navaids and airports in the elevation profile.</source>
-        <translation type="vanished">Etichetta e dimensione del simbolo per gli aiuti alla navigazione del piano di volo e gli aeroporti nel profilo altimetrico.</translation>
+        <translation type="vanished">Etichetta e dimensione del simbolo per gli radioassistenze del piano di volo e gli aeroporti nel profilo altimetrico.</translation>
     </message>
     <message>
         <source>Text and Symbols </source>
@@ -30071,7 +30228,7 @@ database is loaded, regardless of whether they are included the simulator or not
 These paths apply to all Flight Simulators like MSFS (extending the directory &quot;Community&quot;) and 
 X-Plane (extending the directory &quot;Custom Scenery&quot;). Note that these entries are always read last.
 You have to reload the scenery library so that the changes take effect.</source>
-        <translation type="vanished">Tutti i componenti aggiuntivi di questo elenco saranno inclusi nella cartella scenari quando viene caricato il database
+        <translation type="vanished">Tutti i componenti aggiuntivi di questo elenco saranno inclusi nella Libreria Scenari quando viene caricato il database
  di Little Navmap indipendentemente dal fatto che siano inclusi o meno nel simulatore.
 Questi percorsi si applicano a tutti i simulatori di volo come MSFS (estendendo la directory &quot;Community&quot;) e
 X-Plane (estendendo la directory &quot;Custom Scenery&quot;). Si noti che queste voci vengono sempre lette per ultime.
@@ -30581,7 +30738,7 @@ Little Navmap GIT repository.
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Load airspaces and select &amp;quot;Online&amp;quot; for &amp;quot;Airspace Libraries&amp;quot; in menu &amp;quot;Scenery Library&amp;quot; to see online centers. Click the help button for more information.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Caricare gli spazi aerei e selezionare &amp;quot;Online&amp;quot; per &amp;quot;Librerie Spazi Aerei&amp;quot; nel menu &amp;quot;Cartella Scenari&amp;quot; per vedere i centri online. Per ulteriori informazioni, fare clic sul pulsante di aiuto.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Caricare gli spazi aerei e selezionare &amp;quot;Online&amp;quot; per &amp;quot;Librerie Spazi Aerei&amp;quot; nel menu &amp;quot;Libreria Scenari&amp;quot; per vedere i centri online. Per ulteriori informazioni, fare clic sul pulsante di aiuto.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;See in the main menu &amp;quot;Weather&amp;quot; for more options to display winds aloft and weather at airports.&lt;br/&gt;The page &lt;/span&gt;&lt;a href=&quot;lnm://18&quot;&gt;&lt;span style=&quot; font-style:italic; text-decoration: underline; color:#0057ae;&quot;&gt;Weather Files&lt;/span&gt;&lt;/a&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; allows to select paths if non-standard simulator installations are used.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Disable unneeded options to improve performance.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The source for selection &amp;quot;Flight Simulator&amp;quot; depends on the simulator connection and the selected scenery library.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -30948,48 +31105,49 @@ Cambia solo le impostazioni che possono essere fatte con questa finestra di dial
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="136"/>
         <source>&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;You can temporarily change the text size for information and progress pages using Command+Mouse Wheel.&lt;/span&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;È possibile modificare temporaneamente la dimensione del testo nelle pagine informative e di avanzamento utilizzando il comando Command+Rotellina del Mouse.&lt;/span&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="140"/>
         <source>Reverses mouse wheel function for map zoom (Wheel and Ctrl+Mouse Wheel), map details (Command+Mouse Wheel), map label details (Command+Ctrl+Mouse Wheel) and elevation profile (Wheel and Ctrl+Wheel).</source>
-        <translation type="unfinished"></translation>
+        <translation>Inverte la funzione della rotellina del mouse per lo zoom sulla mappa (Rotellina del Mouse e Ctrl+Rotellina del Mouse), i dettagli della mappa (Command+Rotellina del Mouse), i dettagli delle etichette sulla mappa (Command+Ctrl+Rotellina del Mouse) e il profilo altimetrico (Rotellina del Mouse e Ctrl+Rotellina del Mouse).</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="145"/>
         <source>&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;You can temporarily change the text size for information and progress pages using Ctrl+Mouse Wheel.&lt;/span&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;È possibile modificare temporaneamente la dimensione del testo nelle pagine informative e di avanzamento utilizzando Ctrl+Rotellina del Mouse.&lt;/span&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="149"/>
         <source>Reverses mouse wheel function for map zoom (Wheel and Shift+Mouse Wheel), map details (Ctrl+Mouse Wheel), map label details (Ctrl+Shift+Mouse Wheel) and elevation profile (Wheel and Shift+Wheel).</source>
-        <translation type="unfinished"></translation>
+        <translation>Inverte la funzione della rotellina del mouse per lo zoom sulla mappa (Rotellina del Mouse e Shift+Rotellina del Mouse), i dettagli della mappa (Ctrl+Rotellina del Mouse), i dettagli delle etichette sulla mappa (Ctrl+Shift+Rotellina del Mouse) e il profilo altimetrico (Rotellina del Mouse e Shift+Rotellina del Mouse).</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="497"/>
         <source>Close dialog. You will likely be prompted to apply the changes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Chiudi la finestra di dialogo. Probabilmente ti verrà chiesto di confermare le modifiche.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="498"/>
         <source>Apply changes immediately.
 Move the dialog window aside to see changes in the main window or the map.</source>
-        <translation type="unfinished"></translation>
+        <translation>Applica subito le modifiche.
+Sposta la finestra di dialogo da parte per vedere le modifiche nella finestra principale o sulla mappa.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="502"/>
         <source>Reset all changes done since opening the options dialog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Annulla tutte le modifiche apportate dall&apos;apertura della finestra di dialogo delle opzioni.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="503"/>
         <source>Reset Changes</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripristina Modifiche</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="508"/>
         <source>Restore Defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripristina impostazioni predefinite</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="575"/>
@@ -31028,22 +31186,22 @@ Move the dialog window aside to see changes in the main window or the map.</sour
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="604"/>
         <source>Map Display Airports</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizzazione sulla mappa degli aeroporti</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="605"/>
         <source>Change colors, symbols and texts for airports.</source>
-        <translation type="unfinished"></translation>
+        <translation>Modifica i colori, i simboli e i testi relativi agli aeroporti.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="609"/>
         <source>Map Display Features</source>
-        <translation type="unfinished"></translation>
+        <translation>Funzionalità di visualizzazione delle mappe</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="610"/>
         <source>Change colors, symbols, texts  for map display and elevation profile objects.</source>
-        <translation type="unfinished"></translation>
+        <translation>Modifica colori, simboli e testi relativi agli oggetti della mappa e del profilo altimetrico.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="614"/>
@@ -31198,7 +31356,7 @@ L&apos;etichetta è fissa. Non viene visualizzata nelle tratte delle procedure.<
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="819"/>
         <source>User Aircraft Options and Labels</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni e Etichette dell&apos;Aero Utente</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="825"/>
@@ -31267,12 +31425,13 @@ L&apos;etichetta è fissa. Non viene visualizzata nelle tratte delle procedure.<
         <location filename="../src/options/optionsdialog.cpp" line="860"/>
         <source>Show the aircraft track as a black pin
 in front of the user aircraft.</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizza la rotta dell&apos;aereo sotto forma di puntino nero
+davanti all&apos;aereo utente.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="873"/>
         <source>AI, Multiplayer and Online Client Aircraft Labels</source>
-        <translation type="unfinished"></translation>
+        <translation>Etichette Aereo AI, Multigiocatore e Client Online</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="888"/>
@@ -31288,91 +31447,95 @@ in front of the user aircraft.</source>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="600"/>
         <source>Change the map display font, overall scale for symbols and labels and shading.</source>
-        <translation type="unfinished"></translation>
+        <translation>Modifica il carattere di visualizzazione della mappa, la scala generale dei simboli e delle etichette e l&apos;ombreggiatura.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="625"/>
         <source>Change colors, symbols and texts for highlights, measurement lines and other map markers for map and elevation profile.</source>
-        <translation type="unfinished"></translation>
+        <translation>Modifica i colori, i simboli e i testi relativi alle indicazioni, alle linee di misurazione e ad altri indicatori presenti sulla mappa e sul profilo altimetrico.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="631"/>
         <source>Change label and other display options for map objects on the map and the elevation profile.</source>
-        <translation type="unfinished"></translation>
+        <translation>Modifica l&apos;etichetta e altre opzioni di visualizzazione degli oggetti presenti sulla mappa e sul profilo altimetrico.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="635"/>
         <source>Map Themes</source>
-        <translation type="unfinished">Temi della mappa</translation>
+        <translation>Temi della mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="636"/>
         <source>Change path to additional background map themes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Modifica il percorso dei temi aggiuntivi per le mappe di sfondo.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="640"/>
         <source>Map Theme Keys</source>
-        <translation type="unfinished"></translation>
+        <translation>Chiavi dei Temi delle Mappe</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="646"/>
         <source>Map display online center and airspace options.</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni di visualizzazione online della mappa del centro e dello spazio aereo.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="651"/>
         <source>Change font and other settings for the elevation profile.</source>
-        <translation type="unfinished"></translation>
+        <translation>Modifica il carattere e altre impostazioni del profilo altimetrico.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="655"/>
         <source>Elevation Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Dati Altimetrici</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="656"/>
         <source>Install and select elevation data.</source>
-        <translation type="unfinished"></translation>
+        <translation>Installa e seleziona i dati altimetrici.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="696"/>
         <source>Change cache parameters and connection parameters.</source>
-        <translation type="unfinished"></translation>
+        <translation>Modificare i parametri della cache e quelli di connessione.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="701"/>
         <source>Airport Labels</source>
-        <translation type="unfinished"></translation>
+        <translation>Etichette Aeroporto</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="716"/>
         <source>Airport Diagram Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni per lo Schema dell&apos;Aeroporto</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="755"/>
         <source>Highlight click- or touchable areas on screen.
 Only shown if &quot;Use map areas&quot;
 on page &quot;Map Navigation&quot; is enabled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Evidenzia le aree dello schermo su cui è possibile cliccare o toccare.
+Viene visualizzato solo se l&apos;opzione “Usa le aree della mappa...”
+è abilitata nella pagina “Navigazione Mappa”.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="759"/>
         <source>Shows icons for the screen areas.
 Useful if map areas are used for touchscreen navigation.
 Only shown if &quot;Use map areas&quot; on page &quot;Map Navigation&quot; is enabled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra le icone relative alle aree dello schermo.
+Utile se le aree della mappa vengono utilizzate per la navigazione tramite touchscreen.
+Viene visualizzato solo se l&apos;opzione “Usa le aree della mappa...”è abilitata  nella pagina “NavigazioneMappa”.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="765"/>
         <source>Flight Plan Labels</source>
-        <translation type="unfinished"></translation>
+        <translation>Etichette del Piano di Volo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="800"/>
         <source>Airspace Labels</source>
-        <translation type="unfinished"></translation>
+        <translation>Etichette Spazio aereo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="891"/>
@@ -31540,213 +31703,213 @@ e altri funzionamenti dell&apos;interfaccia utente.</translation>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="14"/>
         <source>Little Navmap - Options</source>
-        <translation type="unfinished">Little Navmap - Opzioni</translation>
+        <translation>Little Navmap - Opzioni</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="30"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Search for texts in all option pages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ricerca testo in tutte le pagine delle opzioni.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ricerca testo in tutte le pagine delle opzioni.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="33"/>
         <source>Search for Options</source>
-        <translation type="unfinished">Ricerca Opzioni</translation>
+        <translation>Ricerca Opzioni</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="83"/>
         <source>Startup</source>
-        <translation type="unfinished">Avvio</translation>
+        <translation>Avvio</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="164"/>
         <source>Load last used &amp;aircraft performance</source>
-        <translation type="unfinished">Carica l&apos;ultimo file &amp;Prestazioni Aereo utilizzato</translation>
+        <translation>Carica l&apos;ultimo file &amp;Prestazioni Aereo utilizzato</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="154"/>
         <source>Load all last used Google Earth &amp;KML files</source>
-        <translation type="unfinished">Carica tutti gli ultimi files &amp;KML Google Earth utilizzati</translation>
+        <translation>Carica tutti gli ultimi files &amp;KML Google Earth utilizzati</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="144"/>
         <source>Load last used &amp;flight plan</source>
-        <translation type="unfinished">Carica l&apos;ultimo &amp;Piano di volo utilizzato</translation>
+        <translation>Carica l&apos;ultimo &amp;Piano di volo utilizzato</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="187"/>
         <source>Restore all information window tabs with airport, navaid and other information</source>
-        <translation type="unfinished">Ripristina tutte le schede della finestra delle informazioni con aeroporto, radioassistenza e altre informazioni</translation>
+        <translation>Ripristina tutte le schede della finestra delle informazioni con aeroporto, radioassistenza e altre informazioni</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="190"/>
         <source>Restore &amp;information window content</source>
-        <translation type="unfinished">Ripristina contenuto della finestra &amp;informazioni</translation>
+        <translation>Ripristina contenuto della finestra &amp;informazioni</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="117"/>
         <source>Restore the search settings in airport, navaid, procedure, userpoint,
 logbook and other search tabs</source>
-        <translation type="unfinished">Ripristina le impostazioni di ricerca su aeroporto, radioassistenza, procedura, puntoutente,
+        <translation>Ripristina le impostazioni di ricerca su aeroporto, radioassistenza, procedura, puntoutente,
 diario di bordo e altre schede di ricerca</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="121"/>
         <source>Restore &amp;search parameters</source>
-        <translation type="unfinished">Ripristina parametri di &amp;ricerca</translation>
+        <translation>Ripristina parametri di &amp;ricerca</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="200"/>
         <source>Loads the window layout from the last opened window layout file on startup.
 This is the file on top of the list &quot;Recent Window Layouts&quot;.</source>
-        <translation type="unfinished">Carica il layout della finestra dall&apos;ultimo file di layout della finestra aperto all&apos;avvio.
+        <translation>Carica il layout della finestra dall&apos;ultimo file di layout della finestra aperto all&apos;avvio.
 Questo è il file in cima alla lista &quot;Layout finestre recenti&quot;.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="204"/>
         <source>Load &amp;window layout from last used file</source>
-        <translation type="unfinished">Carica il layout della &amp;finestra dall&apos;ultimo file utilizzato</translation>
+        <translation>Carica il layout della &amp;finestra dall&apos;ultimo file utilizzato</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="174"/>
         <source>Load the last flight trail flown</source>
-        <translation type="unfinished">Carica l&apos;ultima traccia di volo volata</translation>
+        <translation>Carica l&apos;ultima traccia di volo volata</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="177"/>
         <source>Restore aircraft &amp;trail</source>
-        <translation type="unfinished">Ripristina &amp;traccia</translation>
+        <translation>Ripristina &amp;traccia dell&apos;aereo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="131"/>
         <source>Load the last used map display settings (airport, VOR, etc.) at startup. Otherwise goes back to default settings on startup.</source>
-        <translation type="unfinished">Carica le ultime impostazioni di visualizzazione della mappa utilizzate (aeroporto, VOR, ecc.) all&apos;avvio. Altrimenti torna alle impostazioni predefinite all&apos;avvio.</translation>
+        <translation>Carica le ultime impostazioni di visualizzazione della mappa utilizzate (aeroporto, VOR, ecc.) all&apos;avvio. Altrimenti torna alle impostazioni predefinite all&apos;avvio.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="134"/>
         <source>Load the &amp;map display saved settings</source>
-        <translation type="unfinished">Carica le impostazioni visualizzazione &amp;mappa salvate</translation>
+        <translation>Carica le impostazioni visualizzazione &amp;mappa salvate</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="104"/>
         <source>Show the startup image screen if enabled</source>
-        <translation type="unfinished">Mostra la schermata dell&apos;immagine di avvio, se abilitata</translation>
+        <translation>Mostra la schermata dell&apos;immagine di avvio, se abilitata</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="107"/>
         <source>&amp;Show the startup image screen</source>
-        <translation type="unfinished">&amp;Mostra la schermata dell&apos;immagine di avvio</translation>
+        <translation>&amp;Mostra la schermata dell&apos;immagine di avvio</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="233"/>
         <source>On startup show on map:</source>
-        <translation type="unfinished">All&apos;avvio mostra sulla mappa:</translation>
+        <translation>All&apos;avvio mostra sulla mappa:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="257"/>
         <source>Show last used map position on startup.</source>
-        <translation type="unfinished">All&apos;avvio mostra l&apos;ultima posizione della mappa.</translation>
+        <translation>All&apos;avvio mostra l&apos;ultima posizione della mappa.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="260"/>
         <source>Show &amp;last position</source>
-        <translation type="unfinished">Mostra l&apos;&amp;ultima posizione</translation>
+        <translation>Mostra l&apos;&amp;ultima posizione</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="270"/>
         <source>Show the map home position after startup.</source>
-        <translation type="unfinished">Mostra la posizione iniziale della mappa dopo l&apos;avvio.</translation>
+        <translation>Mostra la posizione iniziale della mappa dopo l&apos;avvio.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="273"/>
         <source>Show &amp;home position</source>
-        <translation type="unfinished">Mostra la posizione di &amp;origine</translation>
+        <translation>Mostra la posizione di &amp;origine</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="280"/>
         <source>Center the last used flight plan on the map on startup.</source>
-        <translation type="unfinished">Centra l&apos;ultimo piano di volo utilizzato sulla mappa all&apos;avvio.</translation>
+        <translation>Centra l&apos;ultimo piano di volo utilizzato sulla mappa all&apos;avvio.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="283"/>
         <source>Show and center &amp;flight plan</source>
-        <translation type="unfinished">Mostra e centra &amp;piano di volo</translation>
+        <translation>Mostra e centra &amp;piano di volo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="293"/>
         <source>Updates</source>
-        <translation type="unfinished">Aggiornamenti</translation>
+        <translation>Aggiornamenti</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="314"/>
         <source>How often to check for updates on startup.</source>
-        <translation type="unfinished">Quanto spesso controllare gli aggiornamenti all&apos;avvio.</translation>
+        <translation>Quanto spesso controllare gli aggiornamenti all&apos;avvio.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="321"/>
         <source>Daily</source>
-        <translation type="unfinished">Giornalmente</translation>
+        <translation>Giornalmente</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="326"/>
         <source>Weekly</source>
-        <translation type="unfinished">Settimanalmente</translation>
+        <translation>Settimanalmente</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="331"/>
         <source>Never / Manual</source>
-        <translation type="unfinished">Mai / Manuale</translation>
+        <translation>Mai / Manuale</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="339"/>
         <source>Check for Updates &amp;now</source>
-        <translation type="unfinished">Controlla Aggiornamenti &amp;Adesso</translation>
+        <translation>Controlla Aggiornamenti &amp;Adesso</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="346"/>
         <source>Update &amp;Channels:</source>
-        <translation type="unfinished">&amp;Canali di Aggiornamento:</translation>
+        <translation>&amp;Canali di Aggiornamento:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="356"/>
         <source>Select the update channels to check.</source>
-        <translation type="unfinished">Seleziona i canali di aggiornamento da verificare.</translation>
+        <translation>Seleziona i canali di aggiornamento da verificare.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="360"/>
         <source>Stable Versions only</source>
-        <translation type="unfinished">Solo Versioni stabili</translation>
+        <translation>Solo Versioni stabili</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="365"/>
         <source>Stable and Beta Versions</source>
-        <translation type="unfinished">Versioni Stabili e Beta</translation>
+        <translation>Versioni Stabili e Beta</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="370"/>
         <source>Stable, Beta and Development Versions</source>
-        <translation type="unfinished">Versioni Stabili, Beta e in Sviluppo</translation>
+        <translation>Versioni Stabili, Beta e in Sviluppo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="378"/>
         <source>Check for &amp;Updates:</source>
-        <translation type="unfinished">Controlla &amp;Aggiornamenti:</translation>
+        <translation>Controlla &amp;Aggiornamenti:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="401"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Little Navmap automatically changes the channel to &amp;quot;Beta&amp;quot; if you are using a beta version to avoid missing important updates. The same applies for development versions.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Little Navmap cambia automaticamente il canale su &amp;quot;Beta&amp;quot; se si utilizza una versione beta per evitare di perdere aggiornamenti importanti. Lo stesso vale per le versioni di sviluppo.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Little Navmap cambia automaticamente il canale su &amp;quot;Beta&amp;quot; se si utilizza una versione beta per evitare di perdere aggiornamenti importanti. Lo stesso vale per le versioni di sviluppo.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="448"/>
         <source>Language</source>
-        <translation type="unfinished">Lingua</translation>
+        <translation>Lingua</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="488"/>
         <source>Overrides local settings like number and date formats and forces English formats
 which implies &quot;.&quot; as decimal separator, &quot;,&quot; as thousands separator, am/pm time and other changes.
 A restart is required for the settings to take effect.</source>
-        <translation type="unfinished">Esegue l&apos;override delle impostazioni locali come i formati numerici e di data e impone i formati inglesi
+        <translation>Sovrascrivi le impostazioni locali come i formati numerici e di data e impone i formati inglesi
 il che implica &quot;.&quot; come separatore decimale, &quot;,&quot; come separatore di migliaia, am / pm per l&apos;orario e altre modifiche.
 È necessario un riavvio per rendere effettive le impostazioni.</translation>
     </message>
@@ -31754,57 +31917,57 @@ il che implica &quot;.&quot; come separatore decimale, &quot;,&quot; come separa
         <location filename="../src/options/optionsdialog.ui" line="493"/>
         <source>Use English &amp;number and date formats
 independent of current computer settings and language selection</source>
-        <translation type="unfinished">Usa formato Inglese per &amp;numeri e date
+        <translation>Usa formato Inglese per &amp;numeri e date
 indipendentemente dalle impostazioni correnti del computer e dalla selezione della lingua</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="501"/>
         <source>&lt;b&gt;A restart is required after changing language or format settings.&lt;/b&gt;&lt;br/&gt;
 Note that some translations might be incomplete.</source>
-        <translation type="unfinished">&lt;b&gt;È necessario riavviare dopo aver modificato la lingua o le impostazioni del formato.&lt;/b&gt;&lt;br/&gt;
+        <translation>&lt;b&gt;È necessario riavviare dopo aver modificato la lingua o le impostazioni del formato.&lt;/b&gt;&lt;br/&gt;
 Nota che alcune traduzioni potrebbero essere incomplete.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="518"/>
         <source>&amp;User interface language:</source>
-        <translation type="unfinished">Lingua dell&apos;interfaccia &amp;utente:</translation>
+        <translation>Lingua dell&apos;interfaccia &amp;utente:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="541"/>
         <source>Windows</source>
-        <translation type="unfinished">Finestre</translation>
+        <translation>Finestre</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="562"/>
         <source>This will open related windows and raise tabs on actions like
 opening files, modifying the flight plan and other operations.</source>
-        <translation type="unfinished">Questo aprirà finestre correlate e porterà in primo piano le schede su azioni come
+        <translation>Questo aprirà finestre correlate e porterà in primo piano le schede su azioni come
 apertura dei file, modifica del piano di volo e altre operazioni.</translation>
     </message>
     <message>
         <source>&amp;Raise related windows on actions. Show flight plan after opening file, for example.</source>
-        <translation type="obsolete">&amp;Porta in primo piano le finestre relative alle azioni (.es. Mostra il piano di volo dopo l&apos;apertura del file).</translation>
+        <translation type="vanished">&amp;Porta in primo piano le finestre relative alle azioni (.es. Mostra il piano di volo dopo l&apos;apertura del file).</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="579"/>
         <source>Raise and activate &amp;docking windows when moving the mouse over it</source>
-        <translation type="unfinished">Porta in primo piano e attiva il &amp;fissaggio delle finestre quando ci passi il mouse sopra</translation>
+        <translation>Porta in primo piano e attiva il &amp;fissaggio delle finestre quando ci passi il mouse sopra</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="592"/>
         <source>Raise and activate the &amp;main program window when moving the mouse over it</source>
-        <translation type="unfinished">Porta in primo piano e attiva la finestra &amp;principale quando si passa sopra il mouse</translation>
+        <translation>Porta in primo piano e attiva la finestra &amp;principale quando si passa sopra il mouse</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="633"/>
         <source>User Interface Font</source>
-        <translation type="unfinished">Carattere dell&apos;Interfaccia Utente</translation>
+        <translation>Carattere dell&apos;Interfaccia Utente</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="719"/>
         <source>Reset font for user interface back to system default.
 Changes are applied immediately. </source>
-        <translation type="unfinished">Ripristina il carattere dell&apos;l&apos;interfaccia utente all&apos;impostazione predefinita del sistema.
+        <translation>Ripristina il carattere dell&apos;l&apos;interfaccia utente all&apos;impostazione predefinita del sistema.
 Le modifiche vengono applicate immediatamente. </translation>
     </message>
     <message>
@@ -31812,7 +31975,7 @@ Le modifiche vengono applicate immediatamente. </translation>
         <location filename="../src/options/optionsdialog.ui" line="2682"/>
         <location filename="../src/options/optionsdialog.ui" line="6296"/>
         <source>&amp;Reset Font to Default</source>
-        <translation type="unfinished">&amp;Ripristina il Carattere Predefinito</translation>
+        <translation>&amp;Ripristina il Carattere Predefinito</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="683"/>
@@ -31820,7 +31983,7 @@ Le modifiche vengono applicate immediatamente. </translation>
 Changes are applied immediately. 
 Cancel the dialog to revert back to the old font.
 Font size is limited to 30 points/pixels.</source>
-        <translation type="unfinished">Seleziona un carattere per l&apos;interfaccia utente.
+        <translation>Seleziona un carattere per l&apos;interfaccia utente.
 Le modifiche vengono applicate immediatamente.
 Chiudi la finestra di dialogo per tornare al vecchio carattere.
 La dimensione del carattere è limitata a 30 punti/pixel.</translation>
@@ -31830,7 +31993,7 @@ La dimensione del carattere è limitata a 30 punti/pixel.</translation>
         <location filename="../src/options/optionsdialog.ui" line="2672"/>
         <location filename="../src/options/optionsdialog.ui" line="6286"/>
         <source>Select &amp;Font ...</source>
-        <translation type="unfinished">Seleziona &amp;Carattere ...</translation>
+        <translation>Seleziona &amp;Carattere ...</translation>
     </message>
     <message>
         <source>Enable this if you use scaled fonts in you system settings and/or a monitor with high resolution.
@@ -31841,80 +32004,80 @@ Questo ridimensionerà la grafica e le icone della mappa Little Navmap per una m
     <message>
         <location filename="../src/options/optionsdialog.ui" line="657"/>
         <source>&amp;Use FreeType font engine on Windows</source>
-        <translation type="unfinished">&amp;Utilizzare il motore di caratteri FreeType su Windows</translation>
+        <translation>&amp;Utilizzare il motore di caratteri FreeType su Windows</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;A restart is required after changing the font engine.&lt;/span&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Enabling this option results in better and faster text display on the map, especially for rotated labels. &lt;br/&gt;As a result, the text will appear slightly blurred throughout the whole application. Deselect this to avoid the slightly blurred text in menus and application windows.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="obsolete">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Dopo aver cambiato il motore del font è necessario un riavvio.&lt;/span&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Abilitando questa opzione si ottiene una migliore e più rapida visualizzazione del testo sulla mappa, soprattutto per le etichette ruotate. &lt;br/&gt;Di conseguenza, il testo apparirà leggermente sfocato in tutta l&apos;applicazione. Deselezionare questa opzione per evitare il testo leggermente sfocato nei menu e nelle finestre dell&apos;applicazione.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Dopo aver cambiato il motore del font è necessario un riavvio.&lt;/span&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Abilitando questa opzione si ottiene una migliore e più rapida visualizzazione del testo sulla mappa, soprattutto per le etichette ruotate. &lt;br/&gt;Di conseguenza, il testo apparirà leggermente sfocato in tutta l&apos;applicazione. Deselezionare questa opzione per evitare il testo leggermente sfocato nei menu e nelle finestre dell&apos;applicazione.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="740"/>
         <source>Tooltips</source>
-        <translation type="unfinished">Suggerimenti</translation>
+        <translation>Suggerimenti</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="761"/>
         <source>Enables display of tooltips for the whole application.
 Tooltips are small help windows which pop up when hovering the mouse above an object.
 This does not affect the map window which can be changed separately on the options page &quot;Map&quot;. </source>
-        <translation type="unfinished">Abilita la visualizzazione dei suggerimenti per l&apos;intera applicazione.
+        <translation>Abilita la visualizzazione dei suggerimenti per l&apos;intera applicazione.
 I suggerimenti sono piccole finestre di aiuto che compaiono quando si passa il mouse sopra un oggetto.
 Questo non si applica alla finestra della mappa che può essere modificata separatamente nella pagina delle opzioni &quot;Mappa&quot;. </translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="766"/>
         <source>Show &amp;tooltips in whole application</source>
-        <translation type="unfinished">Abilita &amp;suggerimenti per l&apos;intera applicazione</translation>
+        <translation>Abilita &amp;suggerimenti per l&apos;intera applicazione</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="789"/>
         <source>Enables tooltips in main menu and context menus.</source>
-        <translation type="unfinished">Abilita i suggerimenti nel menu principale e nei menu contestuali.</translation>
+        <translation>Abilita i suggerimenti nel menu principale e nei menu contestuali.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="792"/>
         <source>Show tooltips in &amp;menus</source>
-        <translation type="unfinished">Mostra suggerimenti nei &amp;menu</translation>
+        <translation>Mostra suggerimenti nei &amp;menu</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="821"/>
         <source>Toolbars</source>
-        <translation type="unfinished">Barra degli strumenti</translation>
+        <translation>Barra degli strumenti</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="848"/>
         <source> Pixel</source>
-        <translation type="unfinished"> Pixel</translation>
+        <translation> Pixel</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="867"/>
         <source>Allows to change the size of the toolbar icons from system default if checked.</source>
-        <translation type="unfinished">Consente di modificare la dimensione delle icone della barra degli strumenti rispetto a quella predefinita dal sistema, se selezionata.</translation>
+        <translation>Consente di modificare la dimensione delle icone della barra degli strumenti rispetto a quella predefinita dal sistema, se selezionata.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="870"/>
         <source>&amp;Override Icon size for toolbars:</source>
-        <translation type="unfinished">&amp;Sovrascrivi le dimensioni delle icone per le barre degli strumenti:</translation>
+        <translation>&amp;Sovrascrivi le dimensioni delle icone per le barre degli strumenti:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="880"/>
         <source>&lt;b&gt;A restart is required after changing the toolbar size.&lt;/b&gt;</source>
-        <translation type="unfinished">&lt;b&gt;È necessario un riavvio dopo aver modificato le dimensioni della barra degli strumenti.&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;È necessario un riavvio dopo aver modificato le dimensioni della barra degli strumenti.&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="899"/>
         <source>Text Size</source>
-        <translation type="unfinished">Dimensione Testo</translation>
+        <translation>Dimensione Testo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="920"/>
         <source>Text size for &amp;flight plan fuel report:</source>
-        <translation type="unfinished">Dimensione del testo per rapporto sul carburante del &amp;piano di volo:</translation>
+        <translation>Dimensione del testo per rapporto sul carburante del &amp;piano di volo:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="930"/>
         <source>Text size for &amp;information dock window:</source>
-        <translation type="unfinished">Dimensione del testo per la finestra di &amp;informazioni:</translation>
+        <translation>Dimensione del testo per la finestra di &amp;informazioni:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="949"/>
@@ -31951,30 +32114,30 @@ Questo non si applica alla finestra della mappa che può essere modificata separ
         <location filename="../src/options/optionsdialog.ui" line="4230"/>
         <location filename="../src/options/optionsdialog.ui" line="4334"/>
         <location filename="../src/options/optionsdialog.ui" line="4359"/>
-        <location filename="../src/options/optionsdialog.ui" line="4542"/>
+        <location filename="../src/options/optionsdialog.ui" line="4527"/>
         <location filename="../src/options/optionsdialog.ui" line="4663"/>
         <location filename="../src/options/optionsdialog.ui" line="4916"/>
         <location filename="../src/options/optionsdialog.ui" line="4941"/>
         <location filename="../src/options/optionsdialog.ui" line="4966"/>
         <location filename="../src/options/optionsdialog.ui" line="4991"/>
-        <location filename="../src/options/optionsdialog.ui" line="5049"/>
-        <location filename="../src/options/optionsdialog.ui" line="5100"/>
-        <location filename="../src/options/optionsdialog.ui" line="5141"/>
-        <location filename="../src/options/optionsdialog.ui" line="5183"/>
-        <location filename="../src/options/optionsdialog.ui" line="5273"/>
-        <location filename="../src/options/optionsdialog.ui" line="5298"/>
+        <location filename="../src/options/optionsdialog.ui" line="5030"/>
+        <location filename="../src/options/optionsdialog.ui" line="5081"/>
+        <location filename="../src/options/optionsdialog.ui" line="5122"/>
+        <location filename="../src/options/optionsdialog.ui" line="5164"/>
+        <location filename="../src/options/optionsdialog.ui" line="5219"/>
+        <location filename="../src/options/optionsdialog.ui" line="5244"/>
         <location filename="../src/options/optionsdialog.ui" line="5370"/>
         <location filename="../src/options/optionsdialog.ui" line="5396"/>
         <location filename="../src/options/optionsdialog.ui" line="6680"/>
         <location filename="../src/options/optionsdialog.ui" line="6703"/>
         <location filename="../src/options/optionsdialog.ui" line="8368"/>
         <source> %</source>
-        <translation type="unfinished"> %</translation>
+        <translation> %</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="968"/>
         <source>Text size for &amp;search result tables and procedure view:</source>
-        <translation type="unfinished">Dimensione del testo per le tabelle dei risultati di &amp;ricerca e la visualizzazione delle procedure:</translation>
+        <translation>Dimensione del testo per le tabelle dei risultati di &amp;ricerca e la visualizzazione delle procedure:</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;You can temporarily change the text size for information and progress pages using Ctrl+Mouse Wheel.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -31983,168 +32146,168 @@ Questo non si applica alla finestra della mappa che può essere modificata separ
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1035"/>
         <source>Text size for &amp;simulator aircraft information dock window:</source>
-        <translation type="unfinished">Dimensione del testo per la finestra di informazioni sull&apos;aeromobile del &amp;simulatore:</translation>
+        <translation>Dimensione del testo per la finestra di informazioni sull&apos;aeromobile del &amp;simulatore:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1067"/>
         <source>Text size for &amp;flight plan table:</source>
-        <translation type="unfinished">Dimensione del testo per la tabella del &amp;piano di volo:</translation>
+        <translation>Dimensione del testo per la tabella del &amp;piano di volo:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1143"/>
         <source>Text size for flight plan &amp;remarks:</source>
-        <translation type="unfinished">Dimensione del testo per il piano di volo e le &amp;note:</translation>
+        <translation>Dimensione del testo per il piano di volo e le &amp;note:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1153"/>
         <source>Text size for flight plan &amp;header:</source>
-        <translation type="unfinished">Dimensione del testo per il piano di volo e l&apos;&amp;intestazione:</translation>
+        <translation>Dimensione del testo per il piano di volo e l&apos;&amp;intestazione:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1375"/>
         <source>&amp;Distance:</source>
-        <translation type="unfinished">&amp;Distanza:</translation>
+        <translation>&amp;Distanza:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1326"/>
         <source>Nautical Miles (NM)</source>
-        <translation type="unfinished">Miglia Nautiche (NM)</translation>
+        <translation>Miglia Nautiche (NM)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1331"/>
         <source>Kilometers (km)</source>
-        <translation type="unfinished">Kilometri (km)</translation>
+        <translation>Kilometri (km)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1336"/>
         <source>Statute Miles (mi)</source>
-        <translation type="unfinished">Miglio Terrestre (mi)</translation>
+        <translation>Miglio Terrestre (mi)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1315"/>
         <source>&amp;Short Distance:</source>
-        <translation type="unfinished">Distanza &amp;Breve:</translation>
+        <translation>Distanza &amp;Breve:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1345"/>
         <location filename="../src/options/optionsdialog.ui" line="1386"/>
         <source>Feet (ft)</source>
-        <translation type="unfinished">Piede (ft)</translation>
+        <translation>Piede (ft)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1350"/>
         <location filename="../src/options/optionsdialog.ui" line="1391"/>
         <source>Meter (m)</source>
-        <translation type="unfinished">Metro (m)</translation>
+        <translation>Metro (m)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1437"/>
         <source>&amp;Altitude and elevation:</source>
-        <translation type="unfinished">&amp;Altitudine e elevazione:</translation>
+        <translation>&amp;Altitudine e elevazione:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1365"/>
         <source>&amp;Speed:</source>
-        <translation type="unfinished">&amp;Velocità:</translation>
+        <translation>&amp;Velocità:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1283"/>
         <source>Knots (kts)</source>
-        <translation type="unfinished">Nodi (kts)</translation>
+        <translation>Nodi (kts)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1288"/>
         <source>Kilometer per Hour (km/h)</source>
-        <translation type="unfinished">Kilometri orari (km/h)</translation>
+        <translation>Kilometri orari (km/h)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1293"/>
         <source>Statute Miles per Hour (mph)</source>
-        <translation type="unfinished">Miglia Terrestri orari (mph)</translation>
+        <translation>Miglia Terrestri orari (mph)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1485"/>
         <source>&amp;Vertical Speed:</source>
-        <translation type="unfinished">Velocità &amp;Verticale:</translation>
+        <translation>Velocità &amp;Verticale:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1448"/>
         <source>Feet per Minute (fpm)</source>
-        <translation type="unfinished">Piedi al Minuto (fpm)</translation>
+        <translation>Piedi al Minuto (fpm)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1453"/>
         <source>Meter per Second (m/s)</source>
-        <translation type="unfinished">Metri al Secondo (m/s)</translation>
+        <translation>Metri al Secondo (m/s)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1272"/>
         <source>&amp;Fuel and Weight:</source>
-        <translation type="unfinished">&amp;Carburante e Peso:</translation>
+        <translation>&amp;Carburante e Peso:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1302"/>
         <source>US Gallon / Pound (gal / lbs)</source>
-        <translation type="unfinished">Gallone USA / Libbra (gal / lbs)</translation>
+        <translation>Gallone USA / Libbra (gal / lbs)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1307"/>
         <source>Liter / Kilogram (l, kg)</source>
-        <translation type="unfinished">Litro / Kilogrammo (l, kg)</translation>
+        <translation>Litro / Kilogrammo (l, kg)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1471"/>
         <source>Shows values for other fuel units (lbs/gal or kg/liter) as small text in
 information displays and tooltips besides selected units.</source>
-        <translation type="unfinished">Mostra i valori di altre unità di carburante (lbs/gal o kg/litro) come testo piccolo in
+        <translation>Mostra i valori di altre unità di carburante (lbs/gal o kg/litro) come testo piccolo in
 riquadri informativi e suggerimenti oltre alle unità selezionate.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1475"/>
         <source>&amp;Show other fuel units too</source>
-        <translation type="unfinished">&amp;Mostra anche altre unità di carburante</translation>
+        <translation>&amp;Mostra anche altre unità di carburante</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1461"/>
         <source>&amp;Coordinates:</source>
-        <translation type="unfinished">&amp;Coordinate:</translation>
+        <translation>&amp;Coordinate:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1399"/>
         <source>The formats latitude/longitude and longitude/latitude with sign
 also define the order when reading coordinates in the user interface if enabled.</source>
-        <translation type="unfinished">I formati latitudine/longitudine e longitudine/latitudine con segno
+        <translation>I formati latitudine/longitudine e longitudine/latitudine con segno
 definisce anche l&apos;ordine quando si leggono le coordinate nell&apos;interfaccia utente se abilitato.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1404"/>
         <source>Degree, Minutes, Seconds</source>
-        <translation type="unfinished">Gradi, Minuti, Secondi</translation>
+        <translation>Gradi, Minuti, Secondi</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1409"/>
         <source>Decimal Degree</source>
-        <translation type="unfinished">Gradi Decimali</translation>
+        <translation>Gradi Decimali</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1414"/>
         <source>Degree, Decimal Minutes</source>
-        <translation type="unfinished">Gradi, Minuti Decimali</translation>
+        <translation>Gradi, Minuti Decimali</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1419"/>
         <source>Latitude and Longitude with sign</source>
-        <translation type="unfinished">Latitudine e Longitudine con il segno</translation>
+        <translation>Latitudine e Longitudine con il segno</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1424"/>
         <source>Longitude and Latitude with sign</source>
-        <translation type="unfinished">Longitudine e Latitudine con il segno</translation>
+        <translation>Longitudine e Latitudine con il segno</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1429"/>
         <source>Degree, Decimal Minutes for Google</source>
-        <translation type="unfinished">Gradi, Minuti Decimali per Google</translation>
+        <translation>Gradi, Minuti Decimali per Google</translation>
     </message>
     <message>
         <source>&lt;b&gt;A restart is recommended after changing units.&lt;/b&gt;</source>
@@ -32156,7 +32319,7 @@ definisce anche l&apos;ordine quando si leggono le coordinate nell&apos;interfac
 in information displays and tooltips .
 Only magnetic course is shown if both values are equal.
 Also affects labels at holds and traffic patterns.</source>
-        <translation type="unfinished">Mostra i valori di rotta reale o prua come testo piccolo oltre alla prua magnetica
+        <translation>Mostra i valori di rotta reale o prua come testo piccolo oltre alla prua magnetica
 nelle schermate informative e nei suggerimenti.
 Viene visualizzato solo la prua magnetica se entrambi i valori sono uguali.
 Influisce anche sulle etichette dei circuiti di attesa e di traffico.</translation>
@@ -32164,24 +32327,24 @@ Influisce anche sulle etichette dei circuiti di attesa e di traffico.</translati
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1262"/>
         <source>Show &amp;true course and heading besides magnetic course in information displays</source>
-        <translation type="unfinished">Mostra rotta &amp;reale e prua oltre alla prua magnetica nei display delle informazioni</translation>
+        <translation>Mostra rotta &amp;reale e prua oltre alla prua magnetica nei display delle informazioni</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1569"/>
         <source>Loading, Saving and Export</source>
-        <translation type="unfinished">Caricamento, Salvataggio e Esportazione</translation>
+        <translation>Caricamento, Salvataggio e Esportazione</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1675"/>
         <source>Set flight plan file pattern to long name &quot;PLANTYPE DEPARTNAME (DEPARTIDENT) to DESTNAME (DESTIDENT)&quot;
 Example: &quot;IFR Frankfurt Am Main (EDDF) to Fiumicino (LIRF).lnmpln&quot;</source>
-        <translation type="unfinished">Imposta il formato del file del piano di volo con nome lungo &quot;PLANTYPE DEPARTNAME (DEPARTIDENT) a DESTNAME (DESTIDENT)&quot;
+        <translation>Imposta il formato del file del piano di volo con nome lungo &quot;PLANTYPE DEPARTNAME (DEPARTIDENT) a DESTNAME (DESTIDENT)&quot;
 Esempio: &quot;IFR Francoforte (EDDF) per Fiumicino (LIRF) .lnmpln&quot;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1679"/>
         <source>&amp;Long Pattern</source>
-        <translation type="unfinished">Circuito &amp;Lungo</translation>
+        <translation>Circuito &amp;Lungo</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;You can set more file patterns and export locations in the &amp;quot;Multiexport Flight Plan Options&amp;quot; in the main menu &amp;quot;File&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -32192,26 +32355,26 @@ Esempio: &quot;IFR Francoforte (EDDF) per Fiumicino (LIRF) .lnmpln&quot;</transl
         <source>Centers a loaded flight plan or a loaded GPX trail.
 Does not apply to the flight plan loaded after startup.
 </source>
-        <translation type="unfinished">Centra un piano di volo caricato o una traccia GPX caricata.
+        <translation>Centra un piano di volo caricato o una traccia GPX caricata.
 Non si applica al piano di volo caricato dopo l&apos;avvio.
 </translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1595"/>
         <source>Center &amp;flight plan or aircraft trail on map after loading</source>
-        <translation type="unfinished">Centra il &amp;piano di volo o la traccia dell&apos;aereo sulla mappa dopo il caricamento</translation>
+        <translation>Centra il &amp;piano di volo o la traccia dell&apos;aereo sulla mappa dopo il caricamento</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1664"/>
         <source>Set flight plan file pattern to short name &quot;DEPARTIDENT DESTIDENT&quot;.
 Example: &quot;EDDF LIRF.lnmpln&quot;</source>
-        <translation type="unfinished">Imposta il formato del file del piano di volo con il nome breve &quot;DEPARTIDENT DESTIDENT&quot;.
+        <translation>Imposta il formato del file del piano di volo con il nome breve &quot;DEPARTIDENT DESTIDENT&quot;.
 Esempio: &quot;EDDF_LIRF.lnmpln&quot;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1668"/>
         <source>&amp;Short Pattern</source>
-        <translation type="unfinished">Circuito &amp;Breve</translation>
+        <translation>Circuito &amp;Breve</translation>
     </message>
     <message>
         <source>Applies to new filenames when saving LNMPLN flight plans.
@@ -32240,13 +32403,13 @@ CRUISEALT: Altitudine di crociera</translation>
         <location filename="../src/options/optionsdialog.ui" line="1605"/>
         <source>Check this option to avoid overwriting flight plans with a new departure or destination after changing these.
 The &quot;Save as&quot; dialog will show up instead of overwriting the current flight plan when you reverse the route for example.</source>
-        <translation type="unfinished">Seleziona questa opzione per evitare di sovrascrivere i piani di volo con una nuova partenza o destinazione dopo averli modificati.
+        <translation>Seleziona questa opzione per evitare di sovrascrivere i piani di volo con una nuova partenza o destinazione dopo averli modificati.
 Il messaggio &quot;Salva come&quot; verrà visualizzata invece di sovrascrivere il piano di volo corrente quando, ad esempio, si inverte il percorso.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1609"/>
         <source>&amp;Avoid overwriting Flight Plan with not matching departure and destination</source>
-        <translation type="unfinished">&amp;Evita di sovrascrivere il piano di volo senza corrispondenza di partenza e destinazione</translation>
+        <translation>&amp;Evita di sovrascrivere il piano di volo senza corrispondenza di partenza e destinazione</translation>
     </message>
     <message>
         <source>&amp;Pattern for default flight plan file names used when saving LNMPLN:</source>
@@ -32255,7 +32418,7 @@ Il messaggio &quot;Salva come&quot; verrà visualizzata invece di sovrascrivere 
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6880"/>
         <source>Add departure parking, runway or airport to an empty flight plan after connecting to simulator.</source>
-        <translation type="unfinished">Aggiungere un parcheggio di partenza, una pista o un aeroporto a un piano di volo vuoto dopo il collegamento al simulatore.</translation>
+        <translation>Aggiungere un parcheggio di partenza, una pista o un aeroporto a un piano di volo vuoto dopo il collegamento al simulatore.</translation>
     </message>
     <message>
         <source>Add &amp;departure position to flight plan after connecting to simulator</source>
@@ -32264,17 +32427,17 @@ Il messaggio &quot;Salva come&quot; verrà visualizzata invece di sovrascrivere 
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1733"/>
         <source>KML Files</source>
-        <translation type="unfinished">Files KML</translation>
+        <translation>Files KML</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1754"/>
         <source>Does not apply to the KML files loaded after startup.</source>
-        <translation type="unfinished">Non si applica al file KML caricato dopo l&apos;avvio.</translation>
+        <translation>Non si applica al file KML caricato dopo l&apos;avvio.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1757"/>
         <source>Center Google Earth &amp;KML after loading</source>
-        <translation type="unfinished">Centra Google Earth &amp;KML dopo il caricamento</translation>
+        <translation>Centra Google Earth &amp;KML dopo il caricamento</translation>
     </message>
     <message>
         <source>Map Window</source>
@@ -32305,47 +32468,47 @@ Riavvia il programma dopo aver cambiato questa opzione. Potrebbe anche essere ne
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2811"/>
         <source>&amp;Sun shading darkness:</source>
-        <translation type="unfinished">&amp;Oscurità dell&apos;ombra solare:</translation>
+        <translation>&amp;Oscurità dell&apos;ombra solare:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2821"/>
         <source>Sun shading level. Lower values result in a darker display.</source>
-        <translation type="unfinished">Livello di ombreggiatura. Valori più bassi producono una visualizzazione più scura.</translation>
+        <translation>Livello di ombreggiatura. Valori più bassi producono una visualizzazione più scura.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2824"/>
         <location filename="../src/options/optionsdialog.ui" line="2862"/>
         <source> % Brightness</source>
-        <translation type="unfinished"> % Luminosità</translation>
+        <translation> % Luminosità</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2846"/>
         <source>Map &amp;dimming in dark style:</source>
-        <translation type="unfinished">&amp;Regolazione mappa in stile scuro:</translation>
+        <translation>&amp;Regolazione mappa in stile scuro:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2856"/>
         <source>Darken the map and the flight plan elevation profile for the user interface style &quot;Dark&quot;. Lower values result in a darker display.</source>
-        <translation type="unfinished">Scurisce la mappa e il profilo altimetrico del piano di volo per lo stile dell&apos;interfaccia utente &quot;Scuro&quot;. I valori più bassi producono una visualizzazione più scura.</translation>
+        <translation>Scurisce la mappa e il profilo altimetrico del piano di volo per lo stile dell&apos;interfaccia utente &quot;Scuro&quot;. I valori più bassi producono una visualizzazione più scura.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3240"/>
         <source>Empty Airports</source>
-        <translation type="unfinished">Aeroporti Vuoti</translation>
+        <translation>Aeroporti Vuoti</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3261"/>
         <source>Empty airports are not add-ons, have no taxiways, no parking and no aprons.
 These airports are drawn underneath all other airports and use a gray symbol.
 The airports toolbar button can be used to hide empty airports if this box is checked.</source>
-        <translation type="unfinished">Gli aeroporti vuoti non sono componenti aggiuntivi, non hanno vie di rullaggio, né parcheggi né piazzali.
+        <translation>Gli aeroporti vuoti non sono componenti aggiuntivi, non hanno vie di rullaggio, né parcheggi né piazzali.
 Vengono visualizzati sotto tutti gli altri aeroporti e utilizzano un simbolo grigio.
 Il pulsante della barra degli strumenti aeroporti può essere utilizzato per disabilitarli se questa casella di controllo è attivata.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3266"/>
         <source>&amp;Treat empty airports special</source>
-        <translation type="unfinished">&amp;Tratta gli aeroporti vuoti come speciali</translation>
+        <translation>&amp;Tratta gli aeroporti vuoti come speciali</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3276"/>
@@ -32354,7 +32517,7 @@ are drawn underneath all other airports and use a gray symbol.
 The airports toolbar button can be used to hide empty airports if this box is checked.
 
 Note that this function is disabled for X-Plane 12 since the 3D flag is unreliable there.</source>
-        <translation type="unfinished">Tutti gli aeroporti di X-Plane 11 che sono 2D e gli aeroporti stock
+        <translation>Tutti gli aeroporti di X-Plane 11 che sono 2D e gli aeroporti stock
 sono disegnati sotto tutti gli altri aeroporti e utilizzano un simbolo grigio.
 Il pulsante della barra degli strumenti degli aeroporti può essere utilizzato per nascondere gli aeroporti vuoti se questa casella è selezionata.
 
@@ -32363,185 +32526,185 @@ Si noti che questa funzione è disabilitata per X-Plane 12 poiché il flag 3D no
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3283"/>
         <source>&amp;X-Plane 11 2D airports are shown as empty</source>
-        <translation type="unfinished">Gli aeroporti 2D di &amp;X-Plane vengono visualizzati come vuoti</translation>
+        <translation>Gli aeroporti 2D di &amp;X-Plane vengono visualizzati come vuoti</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3293"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;You can hide empty airports in the map display by deselecting the menu item &amp;quot;Empty&amp;quot; in menu &amp;quot;View&amp;quot; -&amp;gt; &amp;quot;Airports&amp;quot; or using the related toolbar button.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2243"/>
         <source>Map Information Clicks</source>
-        <translation type="unfinished">Clicks Informazioni Mappa</translation>
+        <translation>Clicks Informazioni Mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2264"/>
         <source>Show information for the user aircraft when clicking on the map</source>
-        <translation type="unfinished">Mostra le informazioni per l&apos;aereo utente quando fai clic sulla mappa</translation>
+        <translation>Mostra le informazioni per l&apos;aereo utente quando fai clic sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2267"/>
         <location filename="../src/options/optionsdialog.ui" line="2517"/>
         <source>&amp;User aircraft</source>
-        <translation type="unfinished">Aereo &amp;utente</translation>
+        <translation>Aereo &amp;utente</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2277"/>
         <source>Show information for AI or multiplayer aircraft / ship when clicking on the map</source>
-        <translation type="unfinished">Mostra informazioni per gli aerei / navi AI o multigiocatore quando passi il cursore sulla mappa</translation>
+        <translation>Mostra informazioni per gli aerei / navi AI o multigiocatore quando passi il cursore sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2280"/>
         <location filename="../src/options/optionsdialog.ui" line="2543"/>
         <source>AI / multiplayer vehicles</source>
-        <translation type="unfinished">Veicoli AI / Multigiocatore</translation>
+        <translation>Veicoli AI / Multigiocatore</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2297"/>
         <source>Show information for airports when clicking on the map</source>
-        <translation type="unfinished">Mostra le informazioni per gli aeroporti quando fai clic sulla mappa</translation>
+        <translation>Mostra le informazioni per gli aeroporti quando fai clic sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2300"/>
         <location filename="../src/options/optionsdialog.ui" line="2556"/>
         <source>&amp;Airports</source>
-        <translation type="unfinished">&amp;Aeroporti</translation>
+        <translation>&amp;Aeroporti</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2310"/>
         <source>Show information for waypoints, VOR, NDB, airways,
 userpoints and logbook entries when clicking on the map</source>
-        <translation type="unfinished">Mostra informazioni per punti rotta, VOR, NDB, aerovie,
+        <translation>Mostra informazioni per punti rotta, VOR, NDB, aerovie,
 punti utente e voci del diario di bordo quando si fa clic sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2314"/>
         <location filename="../src/options/optionsdialog.ui" line="2570"/>
         <source>&amp;Navaids, airways, userpoints and logbook</source>
-        <translation type="unfinished">&amp;Radioassistenze, aerovie, punti utente e diario di bordo</translation>
+        <translation>&amp;Radioassistenze, aerovie, punti utente e diario di bordo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2324"/>
         <source>Show information for airspaces when clicking on the map</source>
-        <translation type="unfinished">Mostra informazioni per gli spazi aerei quando fai clic sulla mappa</translation>
+        <translation>Mostra informazioni per gli spazi aerei quando fai clic sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2327"/>
         <source>&amp;Airspaces</source>
-        <translation type="unfinished">&amp;Spazi aerei</translation>
+        <translation>&amp;Spazi aerei</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2193"/>
         <source>Other Click Actions </source>
-        <translation type="unfinished">Altre Azioni del Clic </translation>
+        <translation>Altre Azioni del Clic </translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2214"/>
         <source>Show procedures in procedure search tab on airport click</source>
-        <translation type="unfinished">Mostra le procedure nella scheda di ricerca delle procedure se click sull&apos;aeroporto</translation>
+        <translation>Mostra le procedure nella scheda di ricerca delle procedure se click sull&apos;aeroporto</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2217"/>
         <source>Show &amp;procedures on airport click</source>
-        <translation type="unfinished">Aggiorna le &amp;procedure con il click sull&apos;aeroporto</translation>
+        <translation>Aggiorna le &amp;procedure con il click sull&apos;aeroporto</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2227"/>
         <source>Select flight plan leg clicked on the map</source>
-        <translation type="unfinished">Selezionare la tratta del piano di volo cliccata sulla mappa</translation>
+        <translation>Selezionare la tratta del piano di volo cliccata sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2230"/>
         <source>&amp;Select Flight Plan legs on navaid or airport click</source>
-        <translation type="unfinished">&amp;Selezionare le tratte del piano di volo per click su aiuto alla navigazione o aeroporto</translation>
+        <translation>&amp;Selezionare le tratte del piano di volo per click su aiuto alla navigazione o aeroporto</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2440"/>
         <source>Map Tooltips</source>
-        <translation type="unfinished">Suggerimenti Mappa</translation>
+        <translation>Suggerimenti Mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2461"/>
         <source>Show detailed information about map objects if checked</source>
-        <translation type="unfinished">Mostra informazioni dettagliate sugli oggetti della mappa, se selezionato</translation>
+        <translation>Mostra informazioni dettagliate sugli oggetti della mappa, se selezionato</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2464"/>
         <source>&amp;Verbose tooltips</source>
-        <translation type="unfinished">Suggerimenti &amp;dettagliati</translation>
+        <translation>Suggerimenti &amp;dettagliati</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2481"/>
         <source>Show distance and bearing to last flight plan leg on top of tooltip</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2484"/>
         <source>Distance and bearing to &amp;last flight plan leg</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2494"/>
         <source>Show distance and bearing to user aircraft on top of tooltip</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra la distanza e il rilevamento rispetto all&apos;aeromobile dell&apos;utente sopra il testo di spiegazione</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2497"/>
         <source>Distance and bearing to &amp;user aircraft</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza e direzione rispetto all&apos;aeromobile dell&apos;&amp;utente</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2514"/>
         <source>Show tooltips for the user aircraft when hovering the cursor over the map</source>
-        <translation type="unfinished">Mostra i suggerimenti per l&apos;aereo dell&apos;utente quando si posiziona il cursore sulla mappa</translation>
+        <translation>Mostra i suggerimenti per l&apos;aereo dell&apos;utente quando si posiziona il cursore sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2527"/>
         <source>Show tooltips for points on the user aircraft trail</source>
-        <translation type="unfinished">Mostra i suggerimenti per i punti del percorso dell&apos;aeromobile dell&apos;utente</translation>
+        <translation>Mostra i suggerimenti per i punti del percorso dell&apos;aeromobile dell&apos;utente</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2530"/>
         <source>User aircraft &amp;trail</source>
-        <translation type="unfinished">&amp;Traccia aereo utente</translation>
+        <translation>&amp;Traccia aereo utente</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2540"/>
         <source>Show tooltips for AI or multiplayer aircraft / ship when hovering the cursor over the map</source>
-        <translation type="unfinished">Mostra i suggerimenti per gli aerei / navi AI o multigiacatore quando passi il cursore sulla mappa</translation>
+        <translation>Mostra i suggerimenti per gli aerei / navi AI o multigiacatore quando passi il cursore sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2553"/>
         <source>Show tooltips for airports, parking, towers and helipads when hovering the cursor over the map</source>
-        <translation type="unfinished">Mostra suggerimenti per aeroporti, parcheggi torri e eliporti quando si posizione il cursore sulla mappa</translation>
+        <translation>Mostra suggerimenti per aeroporti, parcheggi torri e eliporti quando si posizione il cursore sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2566"/>
         <source>Show tooltips for waypoints, VOR, NDB, ILS, airways,
 userpoints and logbook entries when hovering the cursor over the map</source>
-        <translation type="unfinished">Mostra suggerimenti per punti rotta, VOR, NDB, ILS, aerovie,
+        <translation>Mostra suggerimenti per punti rotta, VOR, NDB, ILS, aerovie,
 punti utente e voci del diario di bordo quando si sposta il cursore sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2580"/>
         <source>Show tooltips for airspaces when hovering the cursor over the map</source>
-        <translation type="unfinished">Mostra suggerimenti per spazi aerei quando si posizione il cursore sulla mappa</translation>
+        <translation>Mostra suggerimenti per spazi aerei quando si posizione il cursore sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2583"/>
         <source>Air&amp;spaces</source>
-        <translation type="unfinished">&amp;Spazi Aerei</translation>
+        <translation>&amp;Spazi Aerei</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2593"/>
         <source>Show a tooltip for high altitude winds when hovering the cursor over a wind barb.</source>
-        <translation type="unfinished">Mostra un suggerimento per i venti ad alta quota quando si sposta il cursore su una barra del vento.</translation>
+        <translation>Mostra un suggerimento per i venti ad alta quota quando si sposta il cursore su una barra del vento.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2596"/>
         <source>High altitude &amp;wind barbs</source>
-        <translation type="unfinished">Simboli intensità del &amp;vento d&apos;alta quota</translation>
+        <translation>Simboli intensità del &amp;vento d&apos;alta quota</translation>
     </message>
     <message>
         <source>Show tooltip at the hotspot of user features like range rings, measurement lines, MSA diagrams, user holdings or traffic patterns.</source>
@@ -32554,76 +32717,76 @@ punti utente e voci del diario di bordo quando si sposta il cursore sulla mappa<
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2397"/>
         <source>Tooltip Click Sensitivity</source>
-        <translation type="unfinished">Sensibilità del Clic per Suggerimenti</translation>
+        <translation>Sensibilità del Clic per Suggerimenti</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2415"/>
         <source>Larger values will list more objects in the tooltip.</source>
-        <translation type="unfinished">Valori più grandi elencheranno più oggetti nel suggerimento.</translation>
+        <translation>Valori più grandi elencheranno più oggetti nel suggerimento.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2375"/>
         <location filename="../src/options/optionsdialog.ui" line="2418"/>
         <source> pixels</source>
-        <translation type="unfinished"> pixels</translation>
+        <translation> pixels</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2353"/>
         <source>&amp;Click Sensitivity for Map Objects</source>
-        <translation type="unfinished">Sensibilità del &amp;Clock per gli Oggetti della Mappa</translation>
+        <translation>Sensibilità del &amp;Clock per gli Oggetti della Mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2371"/>
         <source>Larger values will catch more objects.
 Smaller values will allow a finer selection.</source>
-        <translation type="unfinished">Valori più grandi comprenderanno più oggetti.
+        <translation>Valori più grandi comprenderanno più oggetti.
 Valori più piccoli permetteranno una selezione più accurata.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1872"/>
         <source>Navigation</source>
-        <translation type="unfinished">Navigazione</translation>
+        <translation>Navigazione</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1897"/>
         <source>Use map &amp;areas for navigation. Useful when using touchscreens.</source>
-        <translation type="unfinished">Usa le &amp;aree della mappa per la navigazione. Utile quando si usano i touchscreen.</translation>
+        <translation>Usa le &amp;aree della mappa per la navigazione. Utile quando si usano i touchscreen.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1904"/>
         <source>&amp;Screen click area size:</source>
-        <translation type="unfinished">Dimensione area click sullo &amp;schermo:</translation>
+        <translation>Dimensione area click sullo &amp;schermo:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1914"/>
         <source>&amp;Click and drag map to move. Mouse wheel zooms to cursor position.</source>
-        <translation type="unfinished">Fai &amp;clic e trascina la mappa per spostarti. La rotellina del mouse esegue lo zoom sulla posizione del cursore.</translation>
+        <translation>Fai &amp;clic e trascina la mappa per spostarti. La rotellina del mouse esegue lo zoom sulla posizione del cursore.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1928"/>
         <source>Click &amp;map to center position. Mouse wheel zooms to the map center position.</source>
-        <translation type="unfinished">Fai clic sulla &amp;mappa per centrare la posizione. La rotellina del mouse esegue lo zoom sulla posizione centrale della mappa.</translation>
+        <translation>Fai clic sulla &amp;mappa per centrare la posizione. La rotellina del mouse esegue lo zoom sulla posizione centrale della mappa.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1935"/>
         <source>Size of a screen area (virtual button) in percent of screen size.</source>
-        <translation type="unfinished">Dimensione di un&apos;area dello schermo (pulsante virtuale) in percentuale della dimensione dello schermo.</translation>
+        <translation>Dimensione di un&apos;area dello schermo (pulsante virtuale) in percentuale della dimensione dello schermo.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1976"/>
         <source>Zoom and Click</source>
-        <translation type="unfinished">Zoom e Clicca</translation>
+        <translation>Zoom e Clicca</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1997"/>
         <source>&amp;Zoom distance for double click on object:</source>
-        <translation type="unfinished">Distanza dello &amp;zoom per doppio clic sull&apos;oggetto:</translation>
+        <translation>Distanza dello &amp;zoom per doppio clic sull&apos;oggetto:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2007"/>
         <source>Viewpoint distance above earth surface when zooming after double clicking on an object in a table or in the map..
 Smaller values will zoom in closer to an airport or navaid. </source>
-        <translation type="unfinished">Distanza vista sopra la superficie terrestre durante lo zoom dopo un doppio clic su un oggetto in una tabella o nella mappa ..
+        <translation>Distanza vista sopra la superficie terrestre durante lo zoom dopo un doppio clic su un oggetto in una tabella o nella mappa ..
 Valori più piccoli ingrandiranno maggiormente su un aeroporto o radioassistenza. </translation>
     </message>
     <message>
@@ -32641,19 +32804,19 @@ Valori più piccoli ingrandiranno maggiormente su un aeroporto o radioassistenza
         <location filename="../src/options/optionsdialog.ui" line="6757"/>
         <location filename="../src/options/optionsdialog.ui" line="6840"/>
         <source> %dist%</source>
-        <translation type="unfinished"> %dist%</translation>
+        <translation> %dist%</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2030"/>
         <source>&amp;Zoom distance for &quot;Show on Map&quot; menu item:</source>
-        <translation type="unfinished">Distanza dello &amp;zoom per voce di menu &quot;Mostra sulla Mappa&quot;:</translation>
+        <translation>Distanza dello &amp;zoom per voce di menu &quot;Mostra sulla Mappa&quot;:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2040"/>
         <source>Viewpoint distance above earth surface when zooming after selecting &quot;Show on map&quot; or clicking the map links in the information windows.
 Smaller values will zoom in closer to an airport or navaid.
 </source>
-        <translation type="unfinished">Distanza vista sopra la superficie terrestre durante lo zoom dopo aver selezionato &quot;Mostra sulla mappa&quot; o facendo clic sui collegamenti della mappa nelle finestre di informazioni.
+        <translation>Distanza vista sopra la superficie terrestre durante lo zoom dopo aver selezionato &quot;Mostra sulla mappa&quot; o facendo clic sui collegamenti della mappa nelle finestre di informazioni.
 Valori più piccoli ingrandiranno maggiormente su un aeroporto o radioassistenza.
 </translation>
     </message>
@@ -32662,39 +32825,39 @@ Valori più piccoli ingrandiranno maggiormente su un aeroporto o radioassistenza
         <source>Zooms the map one step out for actions like center flight plan or double click to achieve a sharp map display.
 This works best with the Mercator projection and online maps.
 Map views might be shown with a larger zoom distance than expected if this option is selected.</source>
-        <translation type="unfinished">Ingrandisce la mappa di un passo per azioni come il piano di volo centrale o doppio clic per ottenere una visualizzazione nitida della mappa.
+        <translation>Ingrandisce la mappa di un passo per azioni come il piano di volo centrale o doppio clic per ottenere una visualizzazione nitida della mappa.
 Funziona meglio con la proiezione di Mercator e le mappe online.
 Le viste delle mappe potrebbero essere visualizzate con una distanza di zoom maggiore del previsto se questa opzione è selezionata.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2069"/>
         <source>&amp;Avoid blurred map display by zooming out to next best step</source>
-        <translation type="unfinished">&amp;Evita la visualizzazione sfocata della mappa diminuendo lo zoom sul miglior gradino più vicino</translation>
+        <translation>&amp;Evita la visualizzazione sfocata della mappa diminuendo lo zoom sul miglior gradino più vicino</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2082"/>
         <source>Details while scrolling the map (click and drag, zoom in and out)</source>
-        <translation type="unfinished">Dettagli durante lo scorrimento della mappa (clic e trascinamento, zoom avanti e indietro)</translation>
+        <translation>Dettagli durante lo scorrimento della mappa (clic e trascinamento, zoom avanti e indietro)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2107"/>
         <source>High - Full details and reload all data while scrolling or zooming</source>
-        <translation type="unfinished">Alto - Dettagli completi e ricarica tutti i dati durante lo scorrimento o lo zoom</translation>
+        <translation>Alto - Dettagli completi e ricarica tutti i dati durante lo scorrimento o lo zoom</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2112"/>
         <source>Normal - Full details while scrolling or zooming. Loading of map objects delayed.</source>
-        <translation type="unfinished">Normale - Dettagli completi durante lo scorrimento o lo zoom. Il caricamento degli oggetti della mappa è ritardato.</translation>
+        <translation>Normale - Dettagli completi durante lo scorrimento o lo zoom. Il caricamento degli oggetti della mappa è ritardato.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2117"/>
         <source>Low - Low details while scrolling or zooming. Loading of map objects delayed.</source>
-        <translation type="unfinished">Basso - Dettagli ridotti durante lo scorrimento o lo zoom. Il caricamento degli oggetti della mappa è ritardato.</translation>
+        <translation>Basso - Dettagli ridotti durante lo scorrimento o lo zoom. Il caricamento degli oggetti della mappa è ritardato.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2128"/>
         <source>Mouse Wheel</source>
-        <translation type="unfinished">Rotella del Mouse</translation>
+        <translation>Rotella del Mouse</translation>
     </message>
     <message>
         <source>Reverses mouse wheel function for map zoom (Wheel and Shift+Wheel), map details (Ctrl+Wheel) and elevation profile (Wheel and Shift+Wheel).</source>
@@ -32703,7 +32866,7 @@ Le viste delle mappe potrebbero essere visualizzate con una distanza di zoom mag
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2152"/>
         <source>Reverse mouse &amp;wheel direction in map and elevation profile</source>
-        <translation type="unfinished">Invertire la direzione del mouse e della &amp;rotella nella mappa e nel profilo altimetrico</translation>
+        <translation>Invertire la direzione del mouse e della &amp;rotella nella mappa e nel profilo altimetrico</translation>
     </message>
     <message>
         <source>Map Display and Elevation Profile Font</source>
@@ -32714,25 +32877,25 @@ Le viste delle mappe potrebbero essere visualizzate con una distanza di zoom mag
         <location filename="../src/options/optionsdialog.ui" line="6282"/>
         <source>Select a font for the map and the elevation profile.
 Note that some fonts, especially large fonts, can result in display errors on the map.</source>
-        <translation type="unfinished">Seleziona un carattere per la mappa e il profilo altimetrico.
+        <translation>Seleziona un carattere per la mappa e il profilo altimetrico.
 Tieni presente che alcuni caratteri, soprattutto quelli grandi, possono causare errori di visualizzazione sulla mappa.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2679"/>
         <location filename="../src/options/optionsdialog.ui" line="6293"/>
         <source>Reset font for the map and the elevation profile back to default</source>
-        <translation type="unfinished">Ripristina i caratteri predefiniti per la mappa e il profilo altimetrico</translation>
+        <translation>Ripristina i caratteri predefiniti per la mappa e il profilo altimetrico</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2715"/>
         <source>Map Display Scaling</source>
-        <translation type="unfinished"></translation>
+        <translation>Scala di visualizzazione della mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2774"/>
         <location filename="../src/options/optionsdialog.ui" line="8352"/>
         <source>&amp;Scale factor for all map display features, labels and symbols:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Fattore di scala per tutti gli elementi di visualizzazione della mappa, le etichette e i simboli:</translation>
     </message>
     <message>
         <source>Symbol, Text Sizes and Colors for Map Display</source>
@@ -32748,28 +32911,28 @@ Tieni presente che alcuni caratteri, soprattutto quelli grandi, possono causare 
         <location filename="../src/options/optionsdialog.ui" line="4233"/>
         <location filename="../src/options/optionsdialog.ui" line="4944"/>
         <source>Symbol </source>
-        <translation type="unfinished">Simbolo </translation>
+        <translation>Simbolo </translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2971"/>
         <source>Draw yellow circle around add-on airport symbols</source>
-        <translation type="unfinished">Disegna un cerchio giallo intorno ai simboli degli aeroporti aggiuntivi</translation>
+        <translation>Disegna un cerchio giallo intorno ai simboli degli aeroporti aggiuntivi</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2974"/>
         <source>&amp;Highlight add-on airports</source>
-        <translation type="unfinished">&amp;Evidenziare gli aeroporti aggiuntivi</translation>
+        <translation>&amp;Evidenziare gli aeroporti aggiuntivi</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3839"/>
         <source>Size of high altitude wind barbs</source>
-        <translation type="unfinished">Dimensione simboli intensità del vento d&apos;alta quota</translation>
+        <translation>Dimensione simboli intensità del vento d&apos;alta quota</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3385"/>
         <location filename="../src/options/optionsdialog.ui" line="3600"/>
         <source>Draw white background for airway text labels</source>
-        <translation type="unfinished">Inserisci uno sfondo bianco per le etichette di testo delle aerovie</translation>
+        <translation>Inserisci uno sfondo bianco per le etichette di testo delle aerovie</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2961"/>
@@ -32781,9 +32944,9 @@ Tieni presente che alcuni caratteri, soprattutto quelli grandi, possono causare 
         <location filename="../src/options/optionsdialog.ui" line="4006"/>
         <location filename="../src/options/optionsdialog.ui" line="4076"/>
         <location filename="../src/options/optionsdialog.ui" line="4255"/>
-        <location filename="../src/options/optionsdialog.ui" line="5074"/>
+        <location filename="../src/options/optionsdialog.ui" line="5055"/>
         <source>Text &amp;Background</source>
-        <translation type="unfinished">Testo &amp;Sfondo</translation>
+        <translation>Testo &amp;Sfondo</translation>
     </message>
     <message>
         <source>Wind &amp;Barbs:</source>
@@ -32796,7 +32959,7 @@ Tieni presente che alcuni caratteri, soprattutto quelli grandi, possono causare 
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2958"/>
         <source>Draw white background for airport labels</source>
-        <translation type="unfinished">Inserisci sfondo bianco per le etichette degli aeroporti</translation>
+        <translation>Inserisci sfondo bianco per le etichette degli aeroporti</translation>
     </message>
     <message>
         <source>Runway Text </source>
@@ -32805,7 +32968,7 @@ Tieni presente che alcuni caratteri, soprattutto quelli grandi, possono causare 
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3440"/>
         <source>Airspace contour line width</source>
-        <translation type="unfinished">Larghezza della linea di contorno dello spazio aereo</translation>
+        <translation>Larghezza della linea di contorno dello spazio aereo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3446"/>
@@ -32815,16 +32978,16 @@ Tieni presente che alcuni caratteri, soprattutto quelli grandi, possono causare 
         <location filename="../src/options/optionsdialog.ui" line="4337"/>
         <location filename="../src/options/optionsdialog.ui" line="4666"/>
         <location filename="../src/options/optionsdialog.ui" line="4919"/>
-        <location filename="../src/options/optionsdialog.ui" line="5144"/>
-        <location filename="../src/options/optionsdialog.ui" line="5276"/>
+        <location filename="../src/options/optionsdialog.ui" line="5125"/>
+        <location filename="../src/options/optionsdialog.ui" line="5222"/>
         <source>Line Width </source>
-        <translation type="unfinished">Larghezza Linea </translation>
+        <translation>Larghezza Linea </translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3361"/>
         <source>Draw white background for navaid labels.
 For VOR, NDB, ILS, waypoints and holdings. Not for flight plan labels.</source>
-        <translation type="unfinished">Disegnare uno sfondo bianco per le etichette degli aiuti alla navigazione.
+        <translation>Disegnare uno sfondo bianco per le etichette degli radioassistenze.
 Per VOR, NDB, ILS, punti rotta e circuiti di attesa. Non per le etichette dei piani di volo.</translation>
     </message>
     <message>
@@ -32834,12 +32997,12 @@ Per VOR, NDB, ILS, punti rotta e circuiti di attesa. Non per le etichette dei pi
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3372"/>
         <source>Hide flight buffer zones (FBZ) and redundant airspaces having a multiple code of &quot;Z&quot;.</source>
-        <translation type="unfinished">Nascondere le zone cuscinetto di volo (FBZ) e gli spazi aerei ridondanti con codice multiplo &quot;Z&quot;.</translation>
+        <translation>Nascondere le zone cuscinetto di volo (FBZ) e gli spazi aerei ridondanti con codice multiplo &quot;Z&quot;.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3375"/>
         <source>Hide Multiple Code &amp;Z airspaces and FBZ areas</source>
-        <translation type="unfinished">Nascondi gli spazi aerei con Codice Multiplo &amp;Z e le aree FBZ</translation>
+        <translation>Nascondi gli spazi aerei con Codice Multiplo &amp;Z e le aree FBZ</translation>
     </message>
     <message>
         <source>For VOR, NDB, ILS,waypoints, holdings, airways, top of climb and top of descent. Not for flight plan labels.</source>
@@ -32857,70 +33020,70 @@ Per VOR, NDB, ILS, punti rotta e circuiti di attesa. Non per le etichette dei pi
         <location filename="../src/options/optionsdialog.ui" line="4195"/>
         <location filename="../src/options/optionsdialog.ui" line="4969"/>
         <location filename="../src/options/optionsdialog.ui" line="4994"/>
-        <location filename="../src/options/optionsdialog.ui" line="5052"/>
-        <location filename="../src/options/optionsdialog.ui" line="5103"/>
-        <location filename="../src/options/optionsdialog.ui" line="5301"/>
+        <location filename="../src/options/optionsdialog.ui" line="5033"/>
+        <location filename="../src/options/optionsdialog.ui" line="5084"/>
+        <location filename="../src/options/optionsdialog.ui" line="5247"/>
         <source>Text </source>
-        <translation type="unfinished">Testo </translation>
+        <translation>Testo </translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3479"/>
         <source>Airway line width</source>
-        <translation type="unfinished">Larghezza linea aerovia</translation>
+        <translation>Larghezza linea aerovia</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3613"/>
         <source>Text size for labels along airway lines</source>
-        <translation type="unfinished">Dimensioni del testo per le etichette lungo le linee delle aerovie</translation>
+        <translation>Dimensioni del testo per le etichette lungo le linee delle aerovie</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4073"/>
         <source>Draw white background for AI and multiplayer aircraft labels</source>
-        <translation type="unfinished">Inserisci uno sfondo bianco per le etichette degli aerei AI e multigiocatori</translation>
+        <translation>Inserisci uno sfondo bianco per le etichette degli aerei AI e multigiocatori</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3575"/>
         <source>Text size for airspaces.</source>
-        <translation type="unfinished">Dimensione del testo per gli spazi aerei.</translation>
+        <translation>Dimensione del testo per gli spazi aerei.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4003"/>
         <source>Draw white background for user aircraft text labels</source>
-        <translation type="unfinished">Inserisci uno sfondo bianco per le etichette di testo dell&apos;aereo utente</translation>
+        <translation>Inserisci uno sfondo bianco per le etichette di testo dell&apos;aereo utente</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3964"/>
         <source>Hide on ground AI/multiplayer aircraft at higher zoom distances
 to avoid a cluttered up airports</source>
-        <translation type="unfinished">Nascondere a terra gli aerei AI/multiplayer a distanze di zoom più elevate
+        <translation>Nascondere a terra gli aerei AI/multiplayer a distanze di zoom più elevate
 per evitare l&apos;ingombro degli aeroporti</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3968"/>
         <source>&amp;Hide aircraft on ground</source>
-        <translation type="unfinished">&amp;Nascondere gli aerei a terra</translation>
+        <translation>&amp;Nascondere gli aerei a terra</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3804"/>
         <source>Size of airport weather symbols</source>
-        <translation type="unfinished">Dimensioni dei simboli meteo dell&apos;aeroporto</translation>
+        <translation>Dimensioni dei simboli meteo dell&apos;aeroporto</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3549"/>
         <source>Transparency of the airspace fill area.
 Lower values make the airspace more opaque and higher values more transparent.</source>
-        <translation type="unfinished">Trasparenza dell&apos;area di riempimento dello spazio aereo.
+        <translation>Trasparenza dell&apos;area di riempimento dello spazio aereo.
 I valori più bassi rendono lo spazio aereo più opaco e quelli più alti più trasparente.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3556"/>
         <source>Fill Transparency </source>
-        <translation type="unfinished">Riempimento Trasparenza </translation>
+        <translation>Riempimento Trasparenza </translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2990"/>
         <source>Label Text </source>
-        <translation type="unfinished">Etichetta della Pista </translation>
+        <translation>Etichetta della Pista </translation>
     </message>
     <message>
         <source>Taxiway Text </source>
@@ -32933,42 +33096,42 @@ I valori più bassi rendono lo spazio aereo più opaco e quelli più alti più t
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3348"/>
         <source>Air&amp;ways:</source>
-        <translation type="unfinished">Aero&amp;vie:</translation>
+        <translation>Aero&amp;vie:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3504"/>
         <source>Air&amp;spaces:</source>
-        <translation type="unfinished">&amp;Spazi aerei:</translation>
+        <translation>&amp;Spazi aerei:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3888"/>
         <source>&amp;User aircraft:</source>
-        <translation type="unfinished">Aereo &amp;Utente:</translation>
+        <translation>Aereo &amp;Utente:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3926"/>
         <source>AI or &amp;multiplayer aircraft:</source>
-        <translation type="unfinished">Aerei AI o &amp;multigiocatore:</translation>
+        <translation>Aerei AI o &amp;multigiocatore:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3009"/>
         <source>&amp;Airports:</source>
-        <translation type="unfinished">&amp;Aeroporti:</translation>
+        <translation>&amp;Aeroporti:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4099"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;More label options for the elevation profile can be found in menu &amp;quot;Tools&amp;quot; -&amp;gt; &amp;quot;Elevation Profile Display Options&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Altre opzioni di etichetta per il profilo altimetrico sono disponibili nel menu &amp;quot;Tools&amp;quot; -&amp;gt; &amp;quot;Opzioni di Visualizzazione del Profilo Altimetrico&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Altre opzioni di etichetta per il profilo altimetrico sono disponibili nel menu &amp;quot;Tools&amp;quot; -&amp;gt; &amp;quot;Opzioni di Visualizzazione del Profilo Altimetrico&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4143"/>
         <source>Flight Plan for the Map Display</source>
-        <translation type="unfinished">Piano di Volo per la Visualizzazione della Mappa</translation>
+        <translation>Piano di Volo per la Visualizzazione della Mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4164"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flight plan line width on the map.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Larghezza della linea del piano di volo sulla mappa.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Larghezza della linea del piano di volo sulla mappa.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Label size for flight plan navaids as well as labels along flight plan lines.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -32977,37 +33140,37 @@ I valori più bassi rendono lo spazio aereo più opaco e quelli più alti più t
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4252"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Draw bright yellow background for flight plan labels.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disegnare uno sfondo giallo brillante per le etichette dei piani di volo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disegnare uno sfondo giallo brillante per le etichette dei piani di volo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4214"/>
         <source>&amp;Flight plan:</source>
-        <translation type="unfinished">&amp;Piano di volo:</translation>
+        <translation>&amp;Piano di volo:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4284"/>
         <source>Flight Plan for the Elevation Profile</source>
-        <translation type="unfinished">Piano di Volo per il Profilo Altimetrico</translation>
+        <translation>Piano di Volo per il Profilo Altimetrico</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4305"/>
         <source>&amp;Flight plan line:</source>
-        <translation type="unfinished">Linea del piano di &amp;volo:</translation>
+        <translation>Linea del piano di &amp;volo:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4331"/>
         <source>Flight plan and aircraft trail line width in the elevation profile</source>
-        <translation type="unfinished">Piano di volo e larghezza della traccia dell&apos;aereo nel profilo altimetrico</translation>
+        <translation>Piano di volo e larghezza della traccia dell&apos;aereo nel profilo altimetrico</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4356"/>
         <source>Label and symbol size for flight plan navaids and airports in the elevation profile.</source>
-        <translation type="unfinished">Etichetta e dimensione del simbolo per gli aiuti alla navigazione del piano di volo e gli aeroporti nel profilo altimetrico.</translation>
+        <translation>Etichetta e dimensione del simbolo per gli radioassistenze del piano di volo e gli aeroporti nel profilo altimetrico.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4362"/>
         <source>Text and Symbols </source>
-        <translation type="unfinished">Testo e Simboli </translation>
+        <translation>Testo e Simboli </translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Label options for the elevation profile can be found in menu &amp;quot;Tools&amp;quot; -&amp;gt; &amp;quot;Elevation Profile Display Options&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -33016,203 +33179,203 @@ I valori più bassi rendono lo spazio aereo più opaco e quelli più alti più t
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4384"/>
         <source>Flight Plan Colors for both the Map Display and the Elevation Profile</source>
-        <translation type="unfinished">Colori del Piano di Volo per la Visualizzazione della Mappa e del Profilo Altimetrico</translation>
+        <translation>Colori del Piano di Volo per la Visualizzazione della Mappa e del Profilo Altimetrico</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4411"/>
         <source>Color for flight plan line.
 Also used in the elevation profile.</source>
-        <translation type="unfinished">Colore della linea del piano di volo.
+        <translation>Colore della linea del piano di volo.
 Utilizzato anche nel profilo altimetrico.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4415"/>
         <source>&amp;Flight Plan Color</source>
-        <translation type="unfinished">Colore del Piano di &amp;Volo</translation>
+        <translation>Colore del Piano di &amp;Volo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4422"/>
         <source>Draw the flight plan line using a transparent line without outline.
 Not used in the elevation profile.</source>
-        <translation type="unfinished">Disegnare la linea del piano di volo utilizzando una linea trasparente senza contorno.
+        <translation>Disegnare la linea del piano di volo utilizzando una linea trasparente senza contorno.
 Non utilizzato nel profilo altimetrico.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4426"/>
         <source>&amp;Transparent line</source>
-        <translation type="unfinished">Linea &amp;trasparente</translation>
+        <translation>Linea &amp;trasparente</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4436"/>
+        <location filename="../src/options/optionsdialog.ui" line="4564"/>
         <source>Draw already flown legs in a different color and hide waypoint texts to unclutter the map.
 Change the color of these legs with the &quot;Passed Leg Color&quot;.
 Also used in the elevation profile.</source>
-        <translation type="unfinished">Disegnare le tratte già percorse con un colore diverso e nascondere i testi dei punti rotta per non ingombrare la mappa.
+        <translation>Disegnare le tratte già percorse con un colore diverso e nascondere i testi dei punti rotta per non ingombrare la mappa.
 Cambiare il colore di queste tratte con il &quot;Colore tratte superate&quot;.
 Utilizzato anche nel profilo altimetrico.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4441"/>
+        <location filename="../src/options/optionsdialog.ui" line="4569"/>
         <source>&amp;Dim passed legs</source>
-        <translation type="unfinished">&amp;Oscura le tratte superate</translation>
+        <translation>&amp;Oscura le tratte superate</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4457"/>
+        <location filename="../src/options/optionsdialog.ui" line="4442"/>
         <source>Color for the procedure legs of a flight plan.
 Also used in the elevation profile.</source>
-        <translation type="unfinished">Colore per le tratte della procedura di un piano di volo.
+        <translation>Colore per le tratte della procedura di un piano di volo.
 Utilizzato anche nel profilo altimetrico.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4461"/>
+        <location filename="../src/options/optionsdialog.ui" line="4446"/>
         <source>&amp;Procedure Leg Color</source>
-        <translation type="unfinished">Colore Tratta della &amp;Procedura</translation>
+        <translation>Colore Tratta della &amp;Procedura</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4490"/>
+        <location filename="../src/options/optionsdialog.ui" line="4475"/>
         <source>Color for flight plan outline. 
 Only used if &quot;Transparent Line&quot; is not selected.
 Not used in the elevation profile.</source>
-        <translation type="unfinished">Colore per il contorno del piano di volo. 
+        <translation>Colore per il contorno del piano di volo. 
 Utilizzato solo se non si seleziona &quot;Linea Trasparente&quot;.
 Non utilizzato nel profilo altimetrico.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4495"/>
+        <location filename="../src/options/optionsdialog.ui" line="4480"/>
         <source>&amp;Outline Color</source>
-        <translation type="unfinished">Colore del &amp;Contorno</translation>
+        <translation>Colore del &amp;Contorno</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4508"/>
+        <location filename="../src/options/optionsdialog.ui" line="4493"/>
         <source>Color for the active flight plan leg.
 Also used in the elevation profile.</source>
-        <translation type="unfinished">Colore della tratta attiva del piano di volo.
+        <translation>Colore della tratta attiva del piano di volo.
 Utilizzato anche nel profilo altimetrico.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4512"/>
+        <location filename="../src/options/optionsdialog.ui" line="4497"/>
         <source>&amp;Active Leg Color</source>
-        <translation type="unfinished">Colore della Tratta &amp;Attiva</translation>
+        <translation>Colore della Tratta &amp;Attiva</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4525"/>
+        <location filename="../src/options/optionsdialog.ui" line="4510"/>
         <source>Color for passed flight plan legs.
 Enable &quot;Dim passed Legs&quot; to see his color.
 Also used in the elevation profile.</source>
-        <translation type="unfinished">Colore delle tratte del piano di volo passate.
+        <translation>Colore delle tratte del piano di volo passate.
 Attivare l&apos;opzione &quot;Oscura le tratte superate&quot; per vedere il suo colore.
 Utilizzato anche nel profilo di elevazione.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4530"/>
+        <location filename="../src/options/optionsdialog.ui" line="4515"/>
         <source>&amp;Passed Leg Color</source>
-        <translation type="unfinished">Colore del segmento &amp;superato</translation>
+        <translation>Colore del segmento &amp;superato</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4537"/>
+        <location filename="../src/options/optionsdialog.ui" line="4522"/>
         <source>Transparency of the flight plan line. Only used if &quot;Transparent Line&quot; is checked.
 Value 0 is opaque and 90 is most transparent.
 Not used in the elevation profile.</source>
-        <translation type="unfinished">Trasparenza della linea del piano di volo. Si usa solo se è selezionata l&apos;opzione &quot;Linea Trasparente&quot;.
+        <translation>Trasparenza della linea del piano di volo. Si usa solo se è selezionata l&apos;opzione &quot;Linea Trasparente&quot;.
 Il valore 0 è opaco e 90 è il più trasparente.
 Non utilizzato nel profilo altimetrico.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3685"/>
-        <location filename="../src/options/optionsdialog.ui" line="4545"/>
-        <location filename="../src/options/optionsdialog.ui" line="5186"/>
+        <location filename="../src/options/optionsdialog.ui" line="4530"/>
+        <location filename="../src/options/optionsdialog.ui" line="5167"/>
         <location filename="../src/options/optionsdialog.ui" line="5399"/>
         <source>Transparency </source>
-        <translation type="unfinished">Trasparenza </translation>
+        <translation>Trasparenza </translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1957"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Enable &amp;quot;Map Navigation Aids&amp;quot; -&gt; &amp;quot;Center Cross&amp;quot; on options page &lt;a href=&quot;lnm://mapoptions&quot;&gt;Map Options and Labels&lt;/a&gt; to display a screen center hint.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Abilita &amp;quot;radioassistenze sulla mappa&amp;quot; -&gt; &amp;quot;Croce al centro&amp;quot; nella pagina delle opzioni &lt;a href=&quot;lnm://mapoptions&quot;&gt;Opzioni e Etichette della Mappa&lt;/a&gt; per visualizzare un indicatore al centro dello schermo.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4564"/>
+        <location filename="../src/options/optionsdialog.ui" line="4549"/>
         <source>Draw the active flight plan leg in a different color.
 Change the color of this leg with the &quot;Active Leg Color&quot;.
 Also used in the elevation profile.</source>
-        <translation type="unfinished">Disegna la tratta attiva del piano di volo con un colore diverso.
-Cambia il colore di questa tratta con il &quot;Colore della tratta attiva&quot;.
+        <translation>Disegna la tratta attiva del piano di volo con un colore diverso.
+Cambia il colore di questa tratta con il &quot;Colore della Tratta Attiva&quot;.
 Utilizzato anche nel profilo altimetrico.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4569"/>
+        <location filename="../src/options/optionsdialog.ui" line="4554"/>
         <source>&amp;Highlight active leg</source>
-        <translation type="unfinished">&amp;Evidenzia la tratta attiva</translation>
+        <translation>&amp;Evidenzia la tratta attiva</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4610"/>
         <source>User Aircraft Trail Style on Map Display and Elevation Profile</source>
-        <translation type="unfinished">Stile del Percorso dell&apos;Aereo Utente sulla Visualizzazione della Mappa e del Profilo Altimetrico</translation>
+        <translation>Stile del Percorso dell&apos;Aereo Utente sulla Visualizzazione della Mappa e del Profilo Altimetrico</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Line style&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stile linea&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stile linea&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4642"/>
         <source>Dashed</source>
-        <translation type="unfinished">Tratteggiata</translation>
+        <translation>Tratteggiata</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4647"/>
         <source>Dotted</source>
-        <translation type="unfinished">Punteggiata</translation>
+        <translation>Punteggiata</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4652"/>
         <source>Solid</source>
-        <translation type="unfinished">Solida</translation>
+        <translation>Solida</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4691"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set color for aircraft trail in map and elevation profile.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Impostare il colore della traccia dell&apos;aereo nella mappa e nel profilo altimetrico.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Impostare il colore della traccia dell&apos;aereo nella mappa e nel profilo altimetrico.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4694"/>
         <source>&amp;Color</source>
-        <translation type="unfinished">&amp;Colore</translation>
+        <translation>&amp;Colore</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4701"/>
         <source>User aircraft &amp;trail:</source>
-        <translation type="unfinished">&amp;Traccia aereo utente:</translation>
+        <translation>&amp;Traccia aereo utente:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4714"/>
         <source>&amp;Use gradient to indicate flown altitude.</source>
-        <translation type="unfinished">&amp;Utilizzare il gradiente per indicare l&apos;altitudine volata.</translation>
+        <translation>&amp;Utilizzare il gradiente per indicare l&apos;altitudine volata.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4724"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Shows a color gradient indicating the flown actual altitude between minimum and maximum altitude in the trail. Always uses a solid line.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mostra un gradiente di colore che indica l&apos;altitudine effettiva volata tra l&apos;altitudine minima e massima nella traccia. Utilizza sempre una linea continua.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mostra un gradiente di colore che indica l&apos;altitudine effettiva volata tra l&apos;altitudine minima e massima nella traccia. Utilizza sempre una linea continua.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4728"/>
         <source>Yellow, Green Cyan to Blue</source>
-        <translation type="unfinished">Giallo, Verde Ciano Blu</translation>
+        <translation>Giallo, Verde Ciano Blu</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4737"/>
         <source>Red, Yellow, Green Cyan, Blue to Magenta</source>
-        <translation type="unfinished">Rosso, Giallo, Verde Ciano, Blu e Magenta</translation>
+        <translation>Rosso, Giallo, Verde Ciano, Blu e Magenta</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4746"/>
         <source>White to Black</source>
-        <translation type="unfinished">Da Bianco a Nero</translation>
+        <translation>Da Bianco a Nero</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4761"/>
         <source>Aircraft Trail Points</source>
-        <translation type="unfinished">Punti Traccia Aereo</translation>
+        <translation>Punti Traccia Aereo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1798"/>
@@ -33220,32 +33383,34 @@ Utilizzato anche nel profilo altimetrico.</translation>
         <source>The shown user aircraft trail will be pruned if it contains more than this number of points. 
 Lower this value to avoid too long tracks and avoid stutters in map display.
 Note that this does not affect the stored trail points.</source>
-        <translation type="unfinished"></translation>
+        <translation>La traccia di volo dell&apos;utente visualizzata verrà ridotta se contiene un numero di punti superiore a questo.
+Riduci questo valore per evitare tracce troppo lunghe e ritardi nella visualizzazione della mappa.
+Tieni presente che ciò non influisce sui punti della traccia già salvati.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4787"/>
         <source> points</source>
-        <translation type="unfinished"> punti</translation>
+        <translation> punti</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4806"/>
         <source>Maximum number of aircraft &amp;trail points shown:</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero massimo di aeromobili e punti di &amp;tracciamento visualizzati:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4816"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Note that high values can degrade map performance.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Si noti che valori elevati possono compromettere le prestazioni della mappa.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4832"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Changing this value does not affect the stored trail. You can raise and lower this value without losing your current trail. Note that the internal limit is %L1 points.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;La modifica di questo valore non influisce sul percorso salvato. È possibile aumentare o diminuire questo valore senza perdere il percorso corrente. Si noti che il limite interno è di %L1 punti.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1825"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Aircraft trails can be loaded and saved in the menu &amp;quot;File&amp;quot; -&amp;gt; &amp;quot;GPS Exchange Format (GPX)&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Le tracce degli aeromobili possono essere caricate e salvate nel menu &amp;quot;File&amp;quot; -&amp;gt; &amp;quot;GPS Exchange Format (GPX)&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Le tracce degli aeromobili possono essere caricate e salvate nel menu &amp;quot;File&amp;quot; -&amp;gt; &amp;quot;GPS Exchange Format (GPX)&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Map Display Options for User Features</source>
@@ -33254,27 +33419,27 @@ Note that this does not affect the stored trail points.</source>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5439"/>
         <source>Highlight color on the map for selected legs in the flight plan table.</source>
-        <translation type="unfinished">Colore di evidenziazione sulla mappa per le tratte selezionate nella tabella del piano di volo.</translation>
+        <translation>Colore di evidenziazione sulla mappa per le tratte selezionate nella tabella del piano di volo.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5442"/>
         <source>&amp;Flight Plan Highlight Color</source>
-        <translation type="unfinished">Colore delle Evidenziazioni del Piano di &amp;Volo</translation>
+        <translation>Colore delle Evidenziazioni del Piano di &amp;Volo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4938"/>
         <source>Symbol size for userpoints</source>
-        <translation type="unfinished">Dimensione del simbolo per i punti utente</translation>
+        <translation>Dimensione del simbolo per i punti utente</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5367"/>
         <source>Symbol size for selection highlight circles</source>
-        <translation type="unfinished">Dimensione del simbolo per i cerchi di evidenziazione della selezione</translation>
+        <translation>Dimensione del simbolo per i cerchi di evidenziazione della selezione</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5373"/>
         <source>Circle Size </source>
-        <translation type="unfinished">Dimensione Cerchio </translation>
+        <translation>Dimensione Cerchio </translation>
     </message>
     <message>
         <source>Line width for these user features</source>
@@ -33284,80 +33449,80 @@ Note that this does not affect the stored trail points.</source>
         <location filename="../src/options/optionsdialog.ui" line="3678"/>
         <source>Transparency of the MORA text and grid.
 Value 0 is opaque and 90 is most transparent.</source>
-        <translation type="unfinished">Dimensione del testo e della griglia MORA.
+        <translation>Dimensione del testo e della griglia MORA.
 Il valore 0 è opaco e 90 è il più trasparente.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5179"/>
+        <location filename="../src/options/optionsdialog.ui" line="5160"/>
         <source>Transparency of the MSA sector diagram text and lines.
 Value 0 is opaque and 90 is most transparent.</source>
-        <translation type="unfinished">Trasparenza del testo e delle linee del settore MSA.
+        <translation>Trasparenza del testo e delle linee del settore MSA.
 Il valore 0 è opaco e 90 è il più trasparente.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5030"/>
+        <location filename="../src/options/optionsdialog.ui" line="5323"/>
         <source>&amp;MSA sector diagram:</source>
-        <translation type="unfinished">Diagramma del settore &amp;MSA:</translation>
+        <translation>Diagramma del settore &amp;MSA:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5455"/>
         <source>Highlight color on the map for selected entries in the search result tables.</source>
-        <translation type="unfinished">Colore di evidenziazione sulla mappa per le voci selezionate nelle tabelle dei risultati della ricerca.</translation>
+        <translation>Colore di evidenziazione sulla mappa per le voci selezionate nelle tabelle dei risultati della ricerca.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5458"/>
         <source>&amp;Search Highlight Color</source>
-        <translation type="unfinished">Colore &amp;Ricerca Evidenziazione</translation>
+        <translation>Colore &amp;Ricerca Evidenziazione</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5418"/>
         <source>Change the display of circles highlighting selected features on the map.
 These are shown when a flight plan leg is selected, an entry in a search result table is selected or 
 if you hover over the elevation profile.</source>
-        <translation type="unfinished">Cambia la visualizzazione dei cerchi che evidenziano le caratteristiche selezionate sulla mappa.
+        <translation>Cambia la visualizzazione dei cerchi che evidenziano le caratteristiche selezionate sulla mappa.
 Vengono visualizzati quando si seleziona una tratta di un piano di volo, una voce in una tabella di risultati di ricerca oppure 
 se si passa il mouse sul profilo altimetrico.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5423"/>
         <source>&amp;Transparent Circles</source>
-        <translation type="unfinished">Cerchi &amp;Trasparenti</translation>
+        <translation>Cerchi &amp;Trasparenti</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4963"/>
         <source>Text size of the MSA sector diagram altitude labels</source>
-        <translation type="unfinished">Dimensione del testo delle etichette di altitudine del diagramma settore MSA</translation>
+        <translation>Dimensione del testo delle etichette di altitudine del diagramma settore MSA</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5471"/>
         <source>Color for highlighted flight plan position for cursor in the elevation profile.</source>
-        <translation type="unfinished">Colore per la posizione evidenziata del piano di volo per il cursore nel profilo altimetrico.</translation>
+        <translation>Colore per la posizione evidenziata del piano di volo per il cursore nel profilo altimetrico.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5474"/>
         <source>Elevation &amp;Profile Highlight Color</source>
-        <translation type="unfinished">Colore dell&apos;Evidenziazione &amp;Profilo Altimetrico</translation>
+        <translation>Colore dell&apos;Evidenziazione &amp;Profilo Altimetrico</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5138"/>
+        <location filename="../src/options/optionsdialog.ui" line="5119"/>
         <source>Thickness of the compass rose lines</source>
-        <translation type="unfinished">Spessore delle linee della rosa della bussola</translation>
+        <translation>Spessore delle linee della rosa della bussola</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5270"/>
+        <location filename="../src/options/optionsdialog.ui" line="5216"/>
         <source>Line width for measurement lines</source>
-        <translation type="unfinished">Spessore della linea per le linee di misurazione</translation>
+        <translation>Spessore della linea per le linee di misurazione</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3745"/>
         <source>Text size of the MORA altitude labels</source>
-        <translation type="unfinished">Dimensione del testo delle etichette di altitudine MORA</translation>
+        <translation>Dimensione del testo delle etichette di altitudine MORA</translation>
     </message>
     <message>
         <source>Color for distance measurement lines.
 Does not apply to lines originating from airports or navaids.</source>
         <translation type="obsolete">Colore per le linee di misurazione della distanza.
-Non si applica alle linee che partono da aeroporti o da aiuti alla navigazione.</translation>
+Non si applica alle linee che partono da aeroporti o da radioassistenze.</translation>
     </message>
     <message>
         <source>Distance &amp;Measurement Line Color</source>
@@ -33367,66 +33532,66 @@ Non si applica alle linee che partono da aeroporti o da aiuti alla navigazione.<
         <location filename="../src/options/optionsdialog.ui" line="5392"/>
         <source>Transparency of the selection highlight circles.
 Value 0 is opaque and 90 is most transparent.</source>
-        <translation type="unfinished">Trasparenza dei cerchi di evidenziazione della selezione.
+        <translation>Trasparenza dei cerchi di evidenziazione della selezione.
 Il valore 0 è opaco e 90 è il più trasparente.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4988"/>
         <source>Text size of the compass rose line labels</source>
-        <translation type="unfinished">Dimensione del testo delle etichette delle linee della rosa dei venti</translation>
+        <translation>Dimensione del testo delle etichette delle linee della rosa dei venti</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3732"/>
         <source>&amp;Minimum altitude grid (MORA):</source>
-        <translation type="unfinished">Griglia altitudine &amp;minima (MORA):</translation>
+        <translation>Griglia altitudine &amp;minima (MORA):</translation>
     </message>
     <message>
         <source>&amp;Range rings, traffic patterns, user holdings, airway highlights and logbook entries:</source>
-        <translation type="obsolete">Anelli di &amp;distanza, circuiti di traffico, circuiti di attesa utente, evidenziazione delle vie aeree e voci del diario di bordo:</translation>
+        <translation type="vanished">Anelli di &amp;distanza, circuiti di traffico, circuiti di attesa utente, evidenziazione delle vie aeree e voci del diario di bordo:</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5097"/>
+        <location filename="../src/options/optionsdialog.ui" line="5078"/>
         <source>Label text size for userpoints</source>
-        <translation type="unfinished">Dimensione del testo dell&apos;etichetta per i punti utente</translation>
+        <translation>Dimensione del testo dell&apos;etichetta per i punti utente</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5071"/>
+        <location filename="../src/options/optionsdialog.ui" line="5052"/>
         <source>Draw white background for userpoint text labels</source>
-        <translation type="unfinished">Inserisci uno sfondo bianco per le etichette di testo dei punti utente</translation>
+        <translation>Inserisci uno sfondo bianco per le etichette di testo dei punti utente</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5046"/>
+        <location filename="../src/options/optionsdialog.ui" line="5027"/>
         <source>Text size for labels</source>
-        <translation type="unfinished">Dimensione del testo per le etichette</translation>
+        <translation>Dimensione del testo per le etichette</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5295"/>
+        <location filename="../src/options/optionsdialog.ui" line="5241"/>
         <source>Text size for measurement labels</source>
-        <translation type="unfinished">Dimensione del testo per le etichette di misurazione</translation>
+        <translation>Dimensione del testo per le etichette di misurazione</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5166"/>
+        <location filename="../src/options/optionsdialog.ui" line="5147"/>
         <source>&amp;Compass rose:</source>
-        <translation type="unfinished">&amp;Rosa dei venti:</translation>
+        <translation>&amp;Rosa dei venti:</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Right click on a MSA symbol and select &amp;quot;Add MSA diagram at ...&amp;quot; to get a true-to-scale MSA sector.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="obsolete">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Fare clic con il tasto destro del mouse su un simbolo MSA e selezionare &amp;quot;Aggiungi diagramma MSA a ...&amp;quot; per ottenere un settore MSA in scala reale.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Fare clic con il tasto destro del mouse su un simbolo MSA e selezionare &amp;quot;Aggiungi diagramma MSA a ...&amp;quot; per ottenere un settore MSA in scala reale.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5348"/>
         <source>&amp;Highlights for selection in search tables, flight plan table or elevation profile hover:</source>
-        <translation type="unfinished">&amp;Evidenziazioni per la selezione nelle tabelle di ricerca, nella tabella del piano di volo o nel profilo altimetrico:</translation>
+        <translation>&amp;Evidenziazioni per la selezione nelle tabelle di ricerca, nella tabella del piano di volo o nel profilo altimetrico:</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5320"/>
+        <location filename="../src/options/optionsdialog.ui" line="5266"/>
         <source>&amp;Distance measurements:</source>
-        <translation type="unfinished">Misurazione &amp;Distanza:</translation>
+        <translation>Misurazione &amp;Distanza:</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5212"/>
+        <location filename="../src/options/optionsdialog.ui" line="5304"/>
         <source>&amp;Userpoints:</source>
-        <translation type="unfinished">&amp;Punti utente:</translation>
+        <translation>&amp;Punti utente:</translation>
     </message>
     <message>
         <source>Map Options</source>
@@ -33436,83 +33601,83 @@ Il valore 0 è opaco e 90 è il più trasparente.</translation>
         <location filename="../src/options/optionsdialog.ui" line="3208"/>
         <location filename="../src/options/optionsdialog.ui" line="5533"/>
         <source>Option</source>
-        <translation type="unfinished">Opzione</translation>
+        <translation>Opzione</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3213"/>
         <location filename="../src/options/optionsdialog.ui" line="5538"/>
         <source>Description</source>
-        <translation type="unfinished">Descrizione</translation>
+        <translation>Descrizione</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3221"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note that you cannot interact with hidden objects. This means that related items in the context menu are disabled if an airport object is hidden.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Si noti che non è possibile interagire con gli oggetti nascosti. Ciò significa che le voci correlate nel menu contestuale risultano disabilitate se un oggetto aeroporto è nascosto.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3327"/>
         <source>Navaid, Airway and Airspace Display Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni di Visualizzazione delle Radioassistenze, Aerovie e Spazi aerei</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3395"/>
         <source>For VOR, NDB, ILS,waypoints, holdings, airways, top of climb and top of descent.</source>
-        <translation type="unfinished"></translation>
+        <translation>Per VOR, NDB, ILS, puntirotta, circuiti attesa, aerovie, fine della salita e inizio della discesa.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3517"/>
         <source>For VOR, NDB, waypoints, holdings, top of climb and top of descent.</source>
-        <translation type="unfinished"></translation>
+        <translation>Per VOR, NDB, puntirotta, circuiti di attesa, fine salita e inizio discesa.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3657"/>
         <source>MORA Grid Display Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni di Visualizzazione della Griglia MORA</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3704"/>
         <source>MORA grid line width</source>
-        <translation type="unfinished"></translation>
+        <translation>Larghezza delle linee della griglia MORA</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3773"/>
         <source>Weather Display Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni di Visualizzazione delle condizioni Meteo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3794"/>
         <source>Airport &amp;Weather (METAR):</source>
-        <translation type="unfinished"></translation>
+        <translation>Aeroporto e &amp;Meteo (METAR):</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3867"/>
         <source>Aircraft Display Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni Visualizzazione dell&apos;Aereo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4315"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;More options for the elevation profile can be found in menu &amp;quot;Tools&amp;quot; -&amp;gt; &amp;quot;Elevation Profile Display Options&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Ulteriori opzioni relative al profilo altimetrico sono disponibili nel menu &amp;quot;Strumenti&amp;quot;Opzioni di Visualizzazione del Profilo Altimetrico&amp;quot;&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1770"/>
         <source>Aircraft Trail Autosave</source>
-        <translation type="unfinished"></translation>
+        <translation>Salvataggio automatico delle tracce degli aerei</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1806"/>
         <source> Minutes</source>
-        <translation type="unfinished"></translation>
+        <translation> Minuti</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1788"/>
         <source>&amp;Save trail automatically every:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Salva automaticamente la traccia ogni:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5675"/>
         <source>API Keys, Usernames or Tokens for Map Services</source>
-        <translation type="unfinished">Chiavi API, Nomi utente o Tokens per i Servizi Mappa</translation>
+        <translation>Chiavi API, Nomi utente o Tokens per i Servizi Mappa</translation>
     </message>
     <message>
         <source>&lt;p&gt;You can enter login information, tokens or API keys for map services which need an user account. The required keys shown below are extracted from the installed map themes. &lt;/p&gt;&lt;p&gt;Click one of the following links to go directly to the account pages of the respective map services. You may need to sign in or create an account.&lt;br/&gt;- &lt;a href=&quot;https://account.mapbox.com/&quot;&gt;&lt;b&gt;Mapbox Account page&lt;/b&gt;&lt;/a&gt;&lt;br/&gt;- &lt;a href=&quot;https://manage.thunderforest.com/dashboard&quot;&gt;&lt;b&gt;Thunderforest Console&lt;/b&gt;&lt;/a&gt;&lt;br/&gt;- &lt;a href=&quot;https://cloud.maptiler.com/account/keys/&quot;&gt;&lt;b&gt;Maptiler Cloud Account API key page&lt;/b&gt;&lt;/a&gt;&lt;br/&gt;- &lt;a href=&quot;https://stadiamaps.com/stamen/onboarding/create-account/&quot;&gt;&lt;b&gt;Stadia Maps / StamenTerrain&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;A restart might be needed after changing keys. Note that all accounts are free. You do not have to enter any payment information there. Click the help button for details.&lt;br/&gt;Do not show this information publicly in forums on screenshots.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Double click a value to edit.&lt;/p&gt;</source>
@@ -33521,71 +33686,71 @@ Il valore 0 è opaco e 90 è il più trasparente.</translation>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5731"/>
         <source>Key</source>
-        <translation type="unfinished">Chiave</translation>
+        <translation>Chiave</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5736"/>
         <source>Value</source>
-        <translation type="unfinished">Valore</translation>
+        <translation>Valore</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5759"/>
         <source>Add MapBox &amp;User Map</source>
-        <translation type="unfinished">Aggiungi una Mappa &amp;Utente MapBox</translation>
+        <translation>Aggiungi una Mappa &amp;Utente MapBox</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5802"/>
         <source>Online Center Boundary Lookup in User Airspaces</source>
-        <translation type="unfinished">Ricerca dei Confini del Centro Online negli Spazi Aerei dell&apos;Utente</translation>
+        <translation>Ricerca dei Confini del Centro Online negli Spazi Aerei dell&apos;Utente</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5823"/>
         <source>Look in the user airspaces for a boundary where the
 airspace name has to match the callsign of the online center.</source>
-        <translation type="unfinished">Cerca negli spazi aerei dell&apos;utente un limite dove
+        <translation>Cerca negli spazi aerei dell&apos;utente un limite dove
 il nome dello spazio aereo deve corrispondere al nominativo del centro online.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5827"/>
         <source>By airspace &amp;name vs. callsign</source>
-        <translation type="unfinished">Per &amp;nome spario aereo vs nominativo</translation>
+        <translation>Per &amp;nome spario aereo vs nominativo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5837"/>
         <source>Look in the user airspaces for a boundary where the
 airspace filename has to match the callsign of the online center.</source>
-        <translation type="unfinished">Cerca negli spazi aerei dell&apos;utente un limite dove
+        <translation>Cerca negli spazi aerei dell&apos;utente un limite dove
 il nome file dello spazio aereo deve corrispondere al nominativo del centro online.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5841"/>
         <source>By airspace &amp;file name vs. callsign</source>
-        <translation type="unfinished">Per &amp;nome file spazio aereo vs nominativo</translation>
+        <translation>Per &amp;nome file spazio aereo vs nominativo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5851"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Load airspaces and select &amp;quot;Online&amp;quot; for &amp;quot;Airspace Libraries&amp;quot; in menu &amp;quot;Scenery Library&amp;quot; to see online centers. Click the help button for more information.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Caricare gli spazi aerei e selezionare &amp;quot;Online&amp;quot; per &amp;quot;Librerie Spazi Aerei&amp;quot; nel menu &amp;quot;Cartella Scenari&amp;quot; per vedere i centri online. Per ulteriori informazioni, fare clic sul pulsante di aiuto.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Caricare gli spazi aerei e selezionare &amp;quot;Online&amp;quot; per &amp;quot;Librerie Spazi Aerei&amp;quot; nel menu &amp;quot;Libreria Scenari&amp;quot; per vedere i centri online. Per ulteriori informazioni, fare clic sul pulsante di aiuto.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5883"/>
         <source>Display Size for Online Airspaces / Centers</source>
-        <translation type="unfinished">Dimensione Visualizzazione per Spazi aerei / Centri Online</translation>
+        <translation>Dimensione Visualizzazione per Spazi aerei / Centri Online</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5904"/>
         <source>Range Circle Size</source>
-        <translation type="unfinished">Dimensione Cerchio di Portata</translation>
+        <translation>Dimensione Cerchio di Portata</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5911"/>
         <source>&amp;Ground Control:</source>
-        <translation type="unfinished">Controllo di &amp;Terra:</translation>
+        <translation>Controllo di &amp;Terra:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5921"/>
         <source>Use Size</source>
-        <translation type="unfinished">Usa Dimensione</translation>
+        <translation>Usa Dimensione</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5928"/>
@@ -33597,42 +33762,42 @@ il nome file dello spazio aereo deve corrispondere al nominativo del centro onli
         <location filename="../src/options/optionsdialog.ui" line="6110"/>
         <location filename="../src/options/optionsdialog.ui" line="6197"/>
         <source>Use visual range provided from online network</source>
-        <translation type="unfinished">Usa l&apos;intervallo visivo fornito dalla rete online</translation>
+        <translation>Usa l&apos;intervallo visivo fornito dalla rete online</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5983"/>
         <source>&amp;Online Observer:</source>
-        <translation type="unfinished">&amp;Osservatore Online:</translation>
+        <translation>&amp;Osservatore Online:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5993"/>
         <source>&amp;Area Control Center:</source>
-        <translation type="unfinished">Centro Controllo d&apos;&amp;Area ACC:</translation>
+        <translation>Centro Controllo d&apos;&amp;Area ACC:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6045"/>
         <source>&amp;Departure Control:</source>
-        <translation type="unfinished">Controllo &amp;Partenze:</translation>
+        <translation>Controllo &amp;Partenze:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6055"/>
         <source>&amp;Center:</source>
-        <translation type="unfinished">&amp;Centro:</translation>
+        <translation>&amp;Centro:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6171"/>
         <source>&amp;Clearance Delivery:</source>
-        <translation type="unfinished">Consegna &amp;Autorizzazione:</translation>
+        <translation>Consegna &amp;Autorizzazione:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6210"/>
         <source>&amp;Tower:</source>
-        <translation type="unfinished">&amp;Torre:</translation>
+        <translation>&amp;Torre:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6220"/>
         <source>&amp;Approach Control:</source>
-        <translation type="unfinished">Controllo &amp;Avvicinamento:</translation>
+        <translation>Controllo &amp;Avvicinamento:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6482"/>
@@ -33640,64 +33805,67 @@ il nome file dello spazio aereo deve corrispondere al nominativo del centro onli
 Download the file &lt;b&gt;&lt;i&gt;All Tiles in One .zip (all10g.zip)&lt;/i&gt;&lt;/b&gt; from the page and extract the archive to an arbitrary place, e.g in &lt;i&gt;Documents&lt;/i&gt;. Then click &lt;i&gt;Select Directory ...&lt;/i&gt; above and select the directory with the extracted files.&lt;/p&gt;
 
 &lt;p&gt;&lt;a href=&quot;%1&quot;&gt;&lt;b&gt;Show more information in the &lt;i&gt;Little Navmap&lt;/i&gt; online manual&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;&lt;a href=&quot;https://www.ngdc.noaa.gov/mgg/topo/gltiles.html&quot;&gt;&lt;b&gt;Apri nel browser la pagina di download dei dati GLOBE&lt;/b&gt;&lt;/a&gt;&lt;br/&gt;
+Scarica il file &lt;b&gt;&lt;i&gt;All Tiles in One .zip (all10g.zip)&lt;/i&gt;&lt;/b&gt; dalla pagina ed estrai l&apos;archivio in una posizione a tua scelta, ad esempio in &lt;i&gt;Documenti&lt;/i&gt;. Quindi fai clic su &lt;i&gt;Seleziona directory ...&lt;/i&gt; in alto e seleziona la directory contenente i file estratti.&lt;/p&gt;
+
+&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;&lt;b&gt;Visualizza ulteriori informazioni nel manuale online &lt;i&gt;Little Navmap&lt;/i&gt;&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6555"/>
         <source>Simulator Aircraft Updates</source>
-        <translation type="unfinished">Aggiornamenti Aereo del Simulatore</translation>
+        <translation>Aggiornamenti Aereo del Simulatore</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6576"/>
         <source>&amp;Low - Aircraft position and label is updated rarely, only for large course or altitude changes.</source>
-        <translation type="unfinished">&amp;Basso - Posizione aereo e etichette sono aggiornate raramente, solamente per grandi variazioni di rotta o altitudine.</translation>
+        <translation>&amp;Basso - Posizione aereo e etichette sono aggiornate raramente, solamente per grandi variazioni di rotta o altitudine.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6583"/>
         <source>&amp;Medium</source>
-        <translation type="unfinished">&amp;Medio</translation>
+        <translation>&amp;Medio</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6593"/>
         <source>&amp;High - Aircraft position and label is updated often, even for small course or altitude changes.</source>
-        <translation type="unfinished">&amp;Alto - Posizione aereo e etichette sono aggiornate raramente, anche per piccole variazioni di rotta o altitudine.</translation>
+        <translation>&amp;Alto - Posizione aereo e etichette sono aggiornate raramente, anche per piccole variazioni di rotta o altitudine.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6603"/>
         <source>Map Movement</source>
-        <translation type="unfinished">Movimento della mappa</translation>
+        <translation>Movimento della mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6624"/>
         <source>Map will follow the aircraft constantly when checked.
 This is also used for &quot;Center map on aircraft and next flight plan waypoint&quot;.</source>
-        <translation type="unfinished">La mappa seguirà costantemente l&apos;aereo se spuntato.
+        <translation>La mappa seguirà costantemente l&apos;aereo se spuntato.
 Questo è anche usato per &quot;Centra la mappa sull&apos;aereo e il prossimo punto rotta del piano di volo&quot;.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6628"/>
         <source>&amp;Do not use box mode for following the aircraft. Move the map constantly.</source>
-        <translation type="unfinished">&amp;Non utilizzare la modalità di movimento a blocchi per seguire l&apos;aereo. Muovi costantemente la mappa.</translation>
+        <translation>&amp;Non utilizzare la modalità di movimento a blocchi per seguire l&apos;aereo. Muovi costantemente la mappa.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6635"/>
         <source>&amp;Simulator aircraft scroll box size (percent of map window size):</source>
-        <translation type="unfinished">Dimensioni della casella di scorrimento dell&apos;aereo del &amp;simulatore (percentuale dimensione della finestra della mappa):</translation>
+        <translation>Dimensioni della casella di scorrimento dell&apos;aereo del &amp;simulatore (percentuale dimensione della finestra della mappa):</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6651"/>
         <source>Keeps the aircraft and the next flight plan waypoint visible on the map instead of simply centering the aircraft</source>
-        <translation type="unfinished">Mantiene l&apos;aereo e il prossimo punto rotta del piano di volo visibili sulla mappa invece di centrare semplicemente l&apos;aereo</translation>
+        <translation>Mantiene l&apos;aereo e il prossimo punto rotta del piano di volo visibili sulla mappa invece di centrare semplicemente l&apos;aereo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6654"/>
         <source>&amp;Center map on aircraft and next flight plan waypoint</source>
-        <translation type="unfinished">&amp;Centra la mappa sugll&apos;aereo e il prossimo punto rotta del piano di volo</translation>
+        <translation>&amp;Centra la mappa sugll&apos;aereo e il prossimo punto rotta del piano di volo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6664"/>
         <source>Zoom &amp;distance:</source>
-        <translation type="unfinished">&amp;Distanza zoom:</translation>
+        <translation>&amp;Distanza zoom:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6674"/>
@@ -33705,7 +33873,7 @@ Questo è anche usato per &quot;Centra la mappa sull&apos;aereo e il prossimo pu
 A small value keeps the aircraft centered and will move the map often. 
 A large value will update the map only when aircraft reaches the map boundary.
 Ignored when &quot;Center map on aircraft and next flight plan waypoint&quot; is checked and a flight plan with an active leg is detected.</source>
-        <translation type="unfinished">Definisce una percentuale della dimensione della mappa.
+        <translation>Definisce una percentuale della dimensione della mappa.
 Valori più piccoli mantengono centrato l&apos;aereo e spostano spesso la mappa.
 Valori più grandi muoveranno la mappa solo quando l&apos;aereo raggiunge il bordo della mappa.
 Ignorato quando viene selezionata la &quot;Centra la mappa sugll&apos;aereo e il prossimo punto rotta del piano di volo&quot; e viene rilevato un piano di volo con un segmento attivo.</translation>
@@ -33714,50 +33882,50 @@ Ignorato quando viene selezionata la &quot;Centra la mappa sugll&apos;aereo e il
         <location filename="../src/options/optionsdialog.ui" line="6699"/>
         <source>Adjust zoom distance when flying with &quot;Center map on aircraft and next flight plan waypoint&quot; checked.
 Smaller values zoom closer.</source>
-        <translation type="unfinished">Regola la distanza dello zoom quando si vola con &quot;Centra la mappa sull&apos;aereo e sul punto rotta successivo del piano di volo&quot; selezionato.
+        <translation>Regola la distanza dello zoom quando si vola con &quot;Centra la mappa sull&apos;aereo e sul punto rotta successivo del piano di volo&quot; selezionato.
 I valori più piccoli avvicinano lo zoom.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6732"/>
         <source>While flying - Map</source>
-        <translation type="unfinished">Durante il volo - Mappa</translation>
+        <translation>Durante il volo - Mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6753"/>
         <source>Zoom distance that should be applied after touchdown.
 Smaller means closer.</source>
-        <translation type="unfinished">Distanza di zoom da applicare dopo l&apos;atterraggio.
+        <translation>Distanza di zoom da applicare dopo l&apos;atterraggio.
 Minore significa più vicino.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6779"/>
         <source>Zoom in to see airport details after touchdown</source>
-        <translation type="unfinished">Zoom per vedere i dettagli dell&apos;aeroporto dopo l&apos;atterraggio</translation>
+        <translation>Zoom per vedere i dettagli dell&apos;aeroporto dopo l&apos;atterraggio</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6782"/>
         <source>&amp;Zoom in on touchdown:</source>
-        <translation type="unfinished">Aumenta &amp;Zoom al touchdown:</translation>
+        <translation>Aumenta &amp;Zoom al touchdown:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6789"/>
         <source>The map will stop following the aircraft for the given time if the user does any interaction with the map like scrolling or zooming.
 This setting is also used in the elevation profile.
 See notes in the manual for details of this setting and how to move around in the map.</source>
-        <translation type="unfinished">La mappa smetterà di seguire l&apos;aeromobile per il tempo specificato se l&apos;utente interagisce con la mappa con lo scorrimento o lo zoom.
+        <translation>La mappa smetterà di seguire l&apos;aeromobile per il tempo specificato se l&apos;utente interagisce con la mappa con lo scorrimento o lo zoom.
 Questa impostazione viene anche utilizzata nel profilo altimetrico.
 Vedere le note nel manuale per i dettagli di questa impostazione e come spostarsi sulla mappa.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6794"/>
         <source>&amp;Allow scrolling and zooming in the map and jump back to aircraft after:</source>
-        <translation type="unfinished">&amp;Consenti lo scorrimento e lo zoom nella mappa e torna al velivolo dopo:</translation>
+        <translation>&amp;Consenti lo scorrimento e lo zoom nella mappa e torna al velivolo dopo:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6804"/>
         <source>Time until aircraft following is activated again after any map interaction like scrolling or zooming.
 This setting is also used in the elevation profile.</source>
-        <translation type="unfinished">Tempo fino al riavvio dell&apos;inseguimento dell&apos;aeromobile dopo qualsiasi interazione con la mappa come lo scorrimento o lo zoom.
+        <translation>Tempo fino al riavvio dell&apos;inseguimento dell&apos;aeromobile dopo qualsiasi interazione con la mappa come lo scorrimento o lo zoom.
 Questa impostazione viene anche utilizzata nel profilo altimetrico.</translation>
     </message>
     <message>
@@ -33765,312 +33933,332 @@ Questa impostazione viene anche utilizzata nel profilo altimetrico.</translation
         <location filename="../src/options/optionsdialog.ui" line="6944"/>
         <location filename="../src/options/optionsdialog.ui" line="8019"/>
         <source> seconds</source>
-        <translation type="unfinished"> secondi</translation>
+        <translation> secondi</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6824"/>
         <source>Zoom out after takeoff.
 Not applicable if &quot;Center map on aircraft and next flight plan waypoint&quot; is selected.</source>
-        <translation type="unfinished">Diminuisci lo Zoom dopo il decollo.
+        <translation>Diminuisci lo Zoom dopo il decollo.
 Non si applica se è selezionato &quot;Centra la mappa sull&apos;aereo e sul punto rotta successivo del piano di volo&quot;.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6828"/>
         <source>&amp;Zoom out on takeoff:</source>
-        <translation type="unfinished">Diminuzione &amp;Zoom al decollo:</translation>
+        <translation>Diminuzione &amp;Zoom al decollo:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6835"/>
         <source>Zoom distance to be applied after takeoff.
 Not applicable if &quot;Center map on aircraft and next flight plan waypoint&quot; is selected.
 Smaller means closer.</source>
-        <translation type="unfinished">Distanza di zoom da applicare dopo il decollo.
+        <translation>Distanza di zoom da applicare dopo il decollo.
 Non si applica se è selezionato &quot;Centra la mappa sull&apos;aeromobile e sul waypoint del piano di volo successivo&quot;.
 Minore significa più vicino.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6859"/>
         <source>While flying - Flight Plan table</source>
-        <translation type="unfinished">In volo - tabella Piano di Volo</translation>
+        <translation>In volo - tabella Piano di Volo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6941"/>
         <source>Time until the selection is cleared and/or the active leg is put back on top of the flight plan table after user actions like scrolling or selecting.</source>
-        <translation type="unfinished">Tempo che intercorre prima che la selezione venga cancellata e/o che la tratta attiva venga rimessa in cima alla tabella dei piani di volo dopo azioni dell&apos;utente come lo scorrimento o la selezione.</translation>
+        <translation>Tempo che intercorre prima che la selezione venga cancellata e/o che la tratta attiva venga rimessa in cima alla tabella dei piani di volo dopo azioni dell&apos;utente come lo scorrimento o la selezione.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6893"/>
         <source>Clears selected (blue) rows in the flight plan table and the related map highlights
 after the given timeout while flying.</source>
-        <translation type="unfinished">Cancella le righe selezionate (blu) nella tabella del piano di volo e le relative evidenziazioni della mappa
+        <translation>Cancella le righe selezionate (blu) nella tabella del piano di volo e le relative evidenziazioni della mappa
 dopo uno specifico lasso di tempo durante il volo.</translation>
+    </message>
+    <message>
+        <location filename="../src/options/optionsdialog.ui" line="214"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Press the &amp;quot;Ctrl&amp;quot; key when starting up Little Navmap to select the safe mode settings. This will allow you to skip the loading of default files and the resetting of settings if you see problems.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Premi il tasto &amp;quot;Ctrl&amp;quot; all’avvio di Little Navmap per selezionare le impostazioni della modalità sicura. In questo modo potrai saltare il caricamento dei file predefiniti e il ripristino delle impostazioni in caso di problemi.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="472"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Other numeric units can be changed on page &lt;a href=&quot;lnm://units&quot;&gt;Units&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;È possibile modificare altre unità numeriche alla pagina &lt;a href=&quot;lnm://units&quot;&gt;Unità&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/options/optionsdialog.ui" line="566"/>
+        <source>&amp;Open and raise related windows on actions. Show flight plan after opening file, for example.</source>
+        <translation>&amp;Aprire e visualizzare le finestre correlate in base alle azioni. Ad esempio, mostrare il piano di volo dopo l&apos;apertura del file.</translation>
+    </message>
+    <message>
+        <location filename="../src/options/optionsdialog.ui" line="667"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Note that not all fonts are suitable for the user interface. Some might break the user interface layout and others can reduce performance.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The map font can be changed on the page &lt;a href=&quot;lnm://mapdisplay&quot;&gt;Map Display&lt;/a&gt; and the elevation profile font on the page &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Elevation Profile&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Si noti che non tutti i caratteri sono adatti all&apos;interfaccia utente. Alcuni potrebbero compromettere il layout dell&apos;interfaccia, mentre altri potrebbero ridurre le prestazioni.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot; &gt;Il font della mappa può essere modificato nella pagina &lt;a href=&quot;lnm://mapdisplay&quot;&gt;Visualizzazione Mappa&lt;/a&gt; e il font del profilo altimetrico nella pagina &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Profilo Altimetrico&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/options/optionsdialog.ui" line="703"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;A restart is required after changing the font engine.&lt;/span&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Enabling this option results in better and faster text display on the map, especially for rotated labels. &lt;br/&gt;As a result, the text will appear slightly blurred throughout the whole application. Deselect this to avoid the slightly blurred text in menus and application windows. Also try to toggle this options if you see performance issues in the user interface.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Dopo aver modificato il motore dei caratteri è necessario riavviare l&apos;applicazione.&lt;/span&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;L&apos;attivazione di questa opzione garantisce una visualizzazione del testo migliore e più veloce sulla mappa, specialmente per le etichette ruotate. &lt;br/&gt;Di conseguenza, il testo apparirà leggermente sfocato in tutta l’applicazione. Deseleziona questa opzione per evitare che il testo nei menu e nelle finestre dell’applicazione risulti leggermente sfocato. Prova anche ad attivare e disattivare questa opzione se riscontri problemi di prestazioni nell’interfaccia utente.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="802"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;You can define tooltip actions separately for each map feature on page &lt;a href=&quot;lnm://maptooltipsandclicks&quot;&gt;Map Tooltips and Clicks&lt;/a&gt;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;È possibile definire le azioni dei suggerimenti separatamente per ogni elemento della mappa alla pagina &lt;a href=&quot;lnm://maptooltipsandclicks&quot;&gt;Suggerimenti Mappa e Clicks&lt;/a&gt;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2689"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Change the font for the whole application on page &lt;a href=&quot;lnm://displayandtext&quot;&gt;Display and Text&lt;/a&gt;. The elevation profile font can be changed on the page &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Elevation Profile&lt;/a&gt;. You can change the text and symbole sizes for all map features on the option pages starting with &amp;quot;Map&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Modifica il carattere per l&apos;intera applicazione alla pagina &lt;a href=&quot;lnm://displayandtext&quot;&gt;Visualizzazione e Testo&lt;/a&gt;. Il carattere del profilo altimetrico può essere modificato nella pagina &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Profilo Altimetrico&lt;/a&gt;. È possibile modificare le dimensioni del testo e dei simboli per tutti gli elementi della mappa nelle pagine delle opzioni che iniziano con &amp;quot;Mappa&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2758"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; You can further fine tune the size of individual features below and on the next pages.&lt;br/&gt;Change the scale for the Web Server map on page &lt;a href=&quot;lnm://webserver&quot;&gt;Web Server&lt;/a&gt; separately.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;You can further fine tune the size of individual features on the next option pages.&lt;br/&gt;Change the scale for the Web Server map on page &lt;a href=&quot;lnm://webserver&quot;&gt;Web Server&lt;/a&gt; separately.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; È possibile regolare con maggiore precisione le dimensioni dei singoli elementi qui sotto e nelle pagine successive. &lt;br/&gt;Modifica separatamente la scala della mappa del server Web nella pagina &lt;a href=&quot;lnm://webserver&quot;&gt;Server Web&lt;/a&gt;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3022"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Exclude add-on directories on page &lt;a href=&quot;lnm://scenerylibrarydatabase&quot;&gt;Scenery Library Database&lt;/a&gt; if add-on airports are detected wrongly for certain scenery.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Escludi le cartelle dei componenti aggiuntivi nella pagina &lt;a href=&quot;lnm://scenerylibrarydatabase&quot;&gt;Database delle Librerie Scenari&lt;/a&gt; se vengono rilevati erroneamente aeroporti aggiuntivi per determinati scenari. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Airspace label settings can be found on page &lt;a href=&quot;lnm://mapoptions&quot;&gt;Map Options and Labels&lt;/a&gt; in branch &amp;quot;Airspace Labels&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Le impostazioni relative alle etichette dello spazio aereo sono disponibili alla pagina &lt;a href=&quot;lnm://mapoptions&quot;&gt;Opzioni e Etichette della Mappa&lt;/a&gt; nel ramo &amp;quot; Etichette Spazio aereo&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4016"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Label settings for the AI or multiplayer aircraft can be found on page &lt;a href=&quot;lnm://mapoptions&quot;&gt;Map Options and Labels&lt;/a&gt; in branch &amp;quot;AI, Multiplayer and Online Client Aircraft Labels&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Le impostazioni delle etichette per gli aerei IA o multigiocatore sono disponibili alla pagina &lt;a href=&quot;lnm://mapoptions&quot;&gt;Opzioni e Etichette della Mappa&lt;/a&gt; nel ramo &amp;quot; Etichette Aereo IA, Multigiocatore e Client Online&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4032"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Label settings for the user aircraft can be found on page &lt;a href=&quot;lnm://mapoptions&quot;&gt;Map Options and Labels&lt;/a&gt; in branch &amp;quot;User Aircraft Options and Labels&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Le impostazioni delle etichette per l&apos;aeromobile dell&apos;utente sono disponibili alla pagina &lt;a href=&quot;lnm://mapoptions&quot;&gt;Opzioni e Etichette della Mappa&lt;/a&gt; nella sezione &amp;quot;Opzioni e Etichette dell&apos;Aereo Utente&amp;quot;. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4468"/>
+        <location filename="../src/options/optionsdialog.ui" line="4453"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Flight plan label settings can be found on page &lt;a href=&quot;lnm://mapoptions&quot;&gt;Map Options and Labels&lt;/a&gt; in branch &amp;quot;Flight Plan Labels&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Le impostazioni relative alle etichette del piano di volo sono disponibili alla pagina &lt;a href=&quot;lnm://mapoptions&quot;&gt;Opzioni e Etichette della Mappa&lt;/a&gt; nella sezione &amp;quot;Etichette del Piano di Volo&amp;quot;. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5081"/>
+        <location filename="../src/options/optionsdialog.ui" line="5062"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Label settings for distance measurement lines can be found on page &lt;a href=&quot;lnm://mapoptions&quot;&gt;Map Options and Labels&lt;/a&gt; in branch &amp;quot;Measurement Line Labels&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Le impostazioni delle etichette per le linee di misurazione della distanza sono disponibili alla pagina &lt;a href=&quot;lnm://mapoptions&quot;&gt;Opzioni e Etichette della Mappa&lt;/a&gt; nella sezione &amp;quot;Etichette delle Linee di Misurazione&amp;quot;. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5122"/>
+        <location filename="../src/options/optionsdialog.ui" line="5103"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Compass rose label settings can be found on page &lt;a href=&quot;lnm://mapoptions&quot;&gt;Map Options and Labels&lt;/a&gt; in branch &amp;quot;Compass Rose Options and Labels&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Le impostazioni relative alle etichette della rosa dei venti sono disponibili alla pagina &lt;a href=&quot;lnm://mapoptions&quot;&gt;Opzioni e Etichette della Mappa&lt;/a&gt; nella sezione &amp;quot;Opzioni e Etichette della Rosa dei Venti&amp;quot;. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6897"/>
         <source>&amp;Clear selection in flight plan table after:</source>
-        <translation type="unfinished">&amp;Cancella la selezione nella tabella del piano di volo dopo:</translation>
+        <translation>&amp;Cancella la selezione nella tabella del piano di volo dopo:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6907"/>
         <source>User can scroll in the flight plan table but the program will  
 put the active leg back on top after the given timeout while flying.</source>
-        <translation type="unfinished">L&apos;utente può scorrere la tabella del piano di volo ma il programma  
+        <translation>L&apos;utente può scorrere la tabella del piano di volo ma il programma  
 rimetterà il segmento attivo in alto dopo il timeout dato durante il volo.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6911"/>
         <source>&amp;Scroll flight plan table back to active leg after:</source>
-        <translation type="unfinished">&amp;Scorri la tabella del piano di volo indietro al segmento attivo dopo:</translation>
+        <translation>&amp;Scorri la tabella del piano di volo indietro al segmento attivo dopo:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6921"/>
         <source>Active flight plan legs are highlighted with magenta color</source>
-        <translation type="unfinished">Le tratte del piano di volo attive sono evidenziate con il colore magenta</translation>
+        <translation>Le tratte del piano di volo attive sono evidenziate con il colore magenta</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6924"/>
         <source>&amp;Highlight active flight plan legs</source>
-        <translation type="unfinished">&amp;Evidenzia le tratte attive del piano di volo</translation>
+        <translation>&amp;Evidenzia le tratte attive del piano di volo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6963"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Click the Help button to read more about aircraft movement in the user manual. The options on this page are intended to minimize interactions with Little Navmap during flight, but may be confusing to new users.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Fare clic sul pulsante Aiuto per leggere ulteriori informazioni sul movimento dell&apos;aeromobile nel manuale dell&apos;utente. Le opzioni di questa pagina hanno lo scopo di ridurre al minimo le interazioni con Little Navmap durante il volo, ma possono confondere i nuovi utenti.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Fare clic sul pulsante Aiuto per leggere ulteriori informazioni sul movimento dell&apos;aeromobile nel manuale dell&apos;utente. Le opzioni di questa pagina hanno lo scopo di ridurre al minimo le interazioni con Little Navmap durante il volo, ma possono confondere i nuovi utenti.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7007"/>
         <source>Flight Plan Calculation</source>
-        <translation type="unfinished">Calcolo Piano di Volo</translation>
+        <translation>Calcolo Piano di Volo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7028"/>
         <source>East / West: Rounds up  cruise altitude to the nearest odd thousand feet for eastward flight plans and nearest even thousand feet for westward flight plans.
 North / South: Rounds up  cruise altitude to the nearest odd thousand feet for southward flight plans and nearest even thousand feet for northward flight plans.
 South / North: Same as North / South but reverses odd and even.</source>
-        <translation type="unfinished">Est / Ovest: Arrotonda  l&apos;altitudine di crociera a più/meno 1000 piedi dispari per i piani di volo verso est e più/meno 1000 piedi pari per i piani di volo verso ovest.
+        <translation>Est / Ovest: Arrotonda  l&apos;altitudine di crociera a più/meno 1000 piedi dispari per i piani di volo verso est e più/meno 1000 piedi pari per i piani di volo verso ovest.
 Nord / Sud: Arrotonda  l&apos;altitudine di crociera a più/meno 1000 piedi dispari per i piani di volo verso sud e più/meno 1000 piedi pari per i piani di volo verso nord.
 Sud / Nord: come Nord / Sud ma inverte pari e dispari.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7034"/>
         <source>East / West</source>
-        <translation type="unfinished">Est / Ovest</translation>
+        <translation>Est / Ovest</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7039"/>
         <source>North / South (e.g. Italy, France and Portugal)</source>
-        <translation type="unfinished">Nord / Sud (es. Italia, Francia e Portogallo)</translation>
+        <translation>Nord / Sud (es. Italia, Francia e Portogallo)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7044"/>
         <source>South / North (e.g. New Zealand)</source>
-        <translation type="unfinished">Sud / Nord (es. Nuova Zelanda)</translation>
+        <translation>Sud / Nord (es. Nuova Zelanda)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7052"/>
         <source>Rounds up flight plan cruise altitude according to selected rule.</source>
-        <translation type="unfinished">Arrotonda l&apos;altitudine di crociera del piano di volo in base alla regola selezionata.</translation>
+        <translation>Arrotonda l&apos;altitudine di crociera del piano di volo in base alla regola selezionata.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7055"/>
         <source>&amp;Use simplified rule to determine cruise altitude</source>
-        <translation type="unfinished">&amp;Usa la regola semplificata per determinare l&apos;altitudine di crociera</translation>
+        <translation>&amp;Usa la regola semplificata per determinare l&apos;altitudine di crociera</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7089"/>
         <source>&amp;Minimum altitude buffer to ground in elevation profile (red line):</source>
-        <translation type="unfinished">Cuscinetto di altitudine &amp;minimo a terra nel profilo altimetrico (linea rossa):</translation>
+        <translation>Cuscinetto di altitudine &amp;minimo a terra nel profilo altimetrico (linea rossa):</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7105"/>
         <source>The red line value is always rounded up to the next 500 ft.
 Note that this value does not affect flight plan calculation or saving of flight plans.</source>
-        <translation type="unfinished">Il valore della linea rossa viene sempre arrotondato ai successivi 500 piedi.
+        <translation>Il valore della linea rossa viene sempre arrotondato ai successivi 500 piedi.
 Si noti che questo valore non influisce sul calcolo del piano di volo o sul salvataggio dei piani di volo.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7112"/>
         <source> %alt%</source>
-        <translation type="unfinished"> %alt%</translation>
+        <translation> %alt%</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7162"/>
         <source>Weather Display in Information Panels</source>
-        <translation type="unfinished">Visualizzazione Meteo nei Pannelli Informazioni</translation>
+        <translation>Visualizzazione Meteo nei Pannelli Informazioni</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7183"/>
         <location filename="../src/options/optionsdialog.ui" line="7401"/>
         <source>Show interpolated METAR if airport has no station</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il METAR interpolato se l&apos;aeroporto non dispone di una stazione</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7186"/>
         <location filename="../src/options/optionsdialog.ui" line="7404"/>
         <source>&amp;Show interpolated METARs</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Mostra i METAR interpolati</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7216"/>
         <location filename="../src/options/optionsdialog.ui" line="7372"/>
         <source>Show nearest METAR if airport has no station</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il METAR più vicino se l&apos;aeroporto non dispone di una stazione</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7219"/>
         <location filename="../src/options/optionsdialog.ui" line="7375"/>
         <source>Show &amp;nearest METARs</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra i METAR più &amp;vicini</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7269"/>
         <source>Define which weather service METARs are to be shown in the information dock window for an airport.</source>
-        <translation type="unfinished">Definire quali METAR del servizio meteo devono essere visualizzati nella finestra informazioni di un aeroporto.</translation>
+        <translation>Definire quali METAR del servizio meteo devono essere visualizzati nella finestra informazioni di un aeroporto.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7229"/>
         <location filename="../src/options/optionsdialog.ui" line="7359"/>
         <source>Display current weather from the flight simulator when connected. </source>
-        <translation type="unfinished">Visualizza il meteo attuale dal simulatore di volo quando è collegato. </translation>
+        <translation>Visualizza il meteo attuale dal simulatore di volo quando è collegato. </translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7232"/>
         <location filename="../src/options/optionsdialog.ui" line="7362"/>
         <source>&amp;Flight Simulator (FSX, P3D and X-Plane)</source>
-        <translation type="unfinished">&amp;Simulatore di Volo (FSX, P3D e X-Plane)</translation>
+        <translation>&amp;Simulatore di Volo (FSX, P3D e X-Plane)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7252"/>
         <location filename="../src/options/optionsdialog.ui" line="7349"/>
         <source>&amp;Active Sky</source>
-        <translation type="unfinished">&amp;Active Sky</translation>
+        <translation>&amp;Active Sky</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7242"/>
         <location filename="../src/options/optionsdialog.ui" line="7319"/>
         <source>&amp;NOAA</source>
-        <translation type="unfinished">&amp;NOAA</translation>
+        <translation>&amp;NOAA</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7206"/>
         <location filename="../src/options/optionsdialog.ui" line="7329"/>
         <location filename="../src/options/optionsdialog.ui" line="7853"/>
         <source>&amp;VATSIM</source>
-        <translation type="unfinished">&amp;VATSIM</translation>
+        <translation>&amp;VATSIM</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7196"/>
         <location filename="../src/options/optionsdialog.ui" line="7339"/>
         <location filename="../src/options/optionsdialog.ui" line="7863"/>
         <source>&amp;IVAO</source>
-        <translation type="unfinished">&amp;IVAO</translation>
+        <translation>&amp;IVAO</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7291"/>
         <source>Weather Display in Tooltip</source>
-        <translation type="unfinished">Visualizzazione del Meteo nel Suggerimento</translation>
+        <translation>Visualizzazione del Meteo nel Suggerimento</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7385"/>
         <source>Define which weather service METARs are to be shown in the map tooltip of an airport.</source>
-        <translation type="unfinished">Definire quali METAR del servizio meteo devono essere visualizzati nella descrizione della mappa di un aeroporto.</translation>
+        <translation>Definire quali METAR del servizio meteo devono essere visualizzati nella descrizione della mappa di un aeroporto.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7458"/>
         <source>X-Plane 11 Weather and Wind Files</source>
-        <translation type="unfinished">File meteo e vento di X-Plane 11</translation>
+        <translation>File meteo e vento di X-Plane 11</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7479"/>
         <source>This file &quot;global_winds.grib&quot; will be used to get wind aloft data if X-Plane is selected.
 The default X-Plane wind file in the X-Plane base path will be used if this field is empty.</source>
-        <translation type="unfinished">Questo file &quot;global_winds.grib&quot; verrà utilizzato per il vento in quota solo se è selezionato X-Plane.
+        <translation>Questo file &quot;global_winds.grib&quot; verrà utilizzato per il vento in quota solo se è selezionato X-Plane.
 Se questo campo è vuoto, verrà utilizzato il file vento di default di X-Plane nel percorso di base di X-Plane.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7483"/>
         <source>No &quot;global_winds.grib&quot; selected. Using default.</source>
-        <translation type="unfinished">Nessun &quot;global_winds.grib&quot; selezionato. Utilizzo il predefinito.</translation>
+        <translation>Nessun &quot;global_winds.grib&quot; selezionato. Utilizzo il predefinito.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7493"/>
         <source>Wind &amp;File:</source>
-        <translation type="unfinished">&amp;File del Vento:</translation>
+        <translation>&amp;File del Vento:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9232"/>
         <source>User Agent for Online Map Tile Services</source>
-        <translation type="unfinished"></translation>
+        <translation>User Agent per i Servizi di Mappe Online a Tessere</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9253"/>
         <source>User agent sent to online web tile services.</source>
-        <translation type="unfinished"></translation>
+        <translation>User agent inviato ai servizi web online.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9262"/>
         <source>Not set. Using default.</source>
-        <translation type="unfinished"></translation>
+        <translation>Non impostato. Si utilizza il valore predefinito.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9288"/>
         <source>Using default.</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilizzo delle impostazioni predefinite.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5605"/>
@@ -34081,22 +34269,22 @@ Se questo campo è vuoto, verrà utilizzato il file vento di default di X-Plane 
         <location filename="../src/options/optionsdialog.ui" line="7726"/>
         <location filename="../src/options/optionsdialog.ui" line="8199"/>
         <source>Valid</source>
-        <translation type="unfinished">Valido</translation>
+        <translation>Valido</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="776"/>
         <source>Enables additional hints in tooltips and also adds tooltips for the blue links in the flight plan header, procedure search and information window</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva suggerimenti aggiuntivi nei tooltip e aggiunge inoltre dei tooltip ai link blu presenti nell&apos;intestazione del piano di volo, nella ricerca delle procedure e nella finestra delle informazioni</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="779"/>
         <source>Add &amp;hints to tooltips and show tooltips for links</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi &amp;suggerimenti ai tooltip e mostra i tooltip per i link</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1514"/>
         <source>Enhanced Accuracy for Developers</source>
-        <translation type="unfinished"></translation>
+        <translation>Maggiore Precisione per gli Sviluppatori</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1535"/>
@@ -34107,238 +34295,252 @@ flight plan line labels.
 
 Note that the enhanced accuracy does not apply to the flight plan table, 
 aircraft progress, tooltips and information window.</source>
-        <translation type="unfinished"></translation>
+        <translation>Questa funzione non è necessaria per il volo, ma è destinata agli sviluppatori.
+La precisione migliorata consente di visualizzare un maggior numero di cifre decimali per coordinate, direzioni,
+rotte e distanze. Ciò vale per le linee di misurazione, gli anelli di distanza e
+le etichette delle linee del piano di volo.
+
+Si noti che la precisione migliorata non si applica alla tabella del piano di volo,
+all&apos;avanzamento dell&apos;aeromobile, ai suggerimenti e alla finestra informativa.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1544"/>
         <source>&amp;Enable enhanced accuracy for coordinates, headings, courses and distances</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Attiva la precisione avanzata per coordinate, direzioni, rotte e distanze</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6883"/>
         <source>Add &amp;departure and start position to flight plan after connecting to simulator</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungere la posizione di &amp;partenza e quella iniziale al piano di volo dopo essersi collegati al simulatore</translation>
+    </message>
+    <message>
+        <source>Show tooltip at the hotspot of map markers like range rings, measurement lines, MSA diagrams, user holdings or traffic patterns.</source>
+        <translation type="vanished">Mostra il suggerimento al passaggio del mouse sui punti di interesse degli indicatori della mappa, come gli anelli di portata, le linee di misurazione, i diagrammi MSA, le proprietà degli utenti o i modelli di traffico.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2609"/>
         <source>&amp;Map Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>Indicatori della &amp;Mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1893"/>
         <source>You can still use the default click and drag method to scroll and the mouse wheel to zoom in this mode.
 Enable &quot;Navigation Aids&quot;, &quot;Screen Areas&quot; on options page &quot;Map Options and Labels&quot; to display hints on the map.</source>
-        <translation type="unfinished"></translation>
+        <translation>In questa modalità è comunque possibile utilizzare il metodo predefinito di clic e trascinamento per scorrere la mappa e la rotellina del mouse per ingrandirla.
+Abilita le opzioni “Radioassistenze nella Mappa” e “Area dello Schermo” nella pagina “Opzioni e Etichette della Mappa” per visualizzare i suggerimenti sulla mappa.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1924"/>
         <source>Enable &quot;Navigation Aids&quot;, &quot;Center Cross&quot; on
 options page &quot;Map Options and Labels&quot; to display a screen center hint.</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva le opzioni “Radioassistenze nella Mappa” e “Croce Centrale”
+nella pagina “Opzioni e Etichette della Mappa” per visualizzare un indicatore al centro dello schermo.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2650"/>
         <source>Map Display Font</source>
-        <translation type="unfinished"></translation>
+        <translation>Carattere di visualizzazione della mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3420"/>
         <source>&amp;Navaids, VOR, NDB, waypoints and more:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Radioassistenze, VOR, NDB, punti rotta e altro ancora:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3829"/>
         <source>High altitude wind &amp;Barbs:</source>
-        <translation type="unfinished"></translation>
+        <translation>Simboli intensità del &amp;vento d&apos;alta quota:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3465"/>
         <source>Fill symbols or symbol centers for navaids white.
 For VOR, NDB and waypoints. Not for flight plan labels.</source>
-        <translation type="unfinished"></translation>
+        <translation>Colorare di bianco i simboli o i centri dei simboli delle radioassistenze.
+Per VOR, NDB e punti rotta. Non per le etichette del piano di volo.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3469"/>
         <source>Fill &amp;Symbol</source>
-        <translation type="unfinished"></translation>
+        <translation>Riempi &amp;Simbolo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4189"/>
         <source>Label size for flight plan navaids as well as labels along flight plan lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensioni delle etichette relative alle radioassistenze del piano di volo e delle etichette lungo le linee del piano di volo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4227"/>
         <source>Symbol size for flight plan navaids and airports</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensioni dei simboli per le radioassistenze e gli aeroporti indicati nel piano di volo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4892"/>
         <source>Map Display Options for Map Markers</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni di visualizzazione delle mappe per gli indicatori sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4913"/>
         <source>Line width for these map markers</source>
-        <translation type="unfinished"></translation>
+        <translation>Spessore della linea per questi indicatori sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5342"/>
         <source>Selection Highlights</source>
-        <translation type="unfinished"></translation>
+        <translation>Punti salienti della selezione</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5499"/>
         <location filename="../src/options/optionsdialog.cpp" line="630"/>
         <source>Map Options and Labels</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni e Etichette della Mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8791"/>
         <source>Map Display Cache for Background Map Tiles</source>
-        <translation type="unfinished"></translation>
+        <translation>Cache di visualizzazione della mappa per le tessere della mappa di sfondo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6264"/>
         <source>Elevation Profile Font</source>
-        <translation type="unfinished"></translation>
+        <translation>Carattere del Profilo Altimetrico</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6329"/>
         <source>Elevation buffer for Surrounding shown when using GLOBE elevation data</source>
-        <translation type="unfinished"></translation>
+        <translation>Buffer altimetrico dell’area circostante visualizzato quando si utilizzano i dati altimetrici di GLOBE</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6350"/>
         <source>&amp;Buffer radius:</source>
-        <translation type="unfinished"></translation>
+        <translation>Raggio del &amp;buffer:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6363"/>
         <source>The elevation profile shows light green ground which displays the surrounding maximum elevation around the flight plan.
 The buffer radius defines the surrounding from where the maximum elevation is calculated.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il profilo altimetrico mostra un&apos;area di colore verde chiaro che indica l&apos;altitudine massima circostante lungo il piano di volo.
+Il raggio della zona cuscinetto definisce l&apos;area circostante a partire dalla quale viene calcolata l&apos;altitudine massima.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8968"/>
         <source>&amp;Maximum size of elevation memory cache:</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensione &amp;massima della cache di memoria delle quote:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7528"/>
         <source>The file &quot;METAR.rwx&quot; will be used to get airport weather if X-Plane is selected.
 The default X-Plane weather file in the X-Plane base path will be used if this field is empty.</source>
-        <translation type="unfinished">Questo file &quot;METAR.rwx&quot; verrà utilizzato per il meteo dell&apos;aeroporto solo se è selezionato X-Plane.
+        <translation>Questo file &quot;METAR.rwx&quot; verrà utilizzato per il meteo dell&apos;aeroporto solo se è selezionato X-Plane.
 Se questo campo è vuoto, verrà utilizzato il file meteo di default di X-Plane nel percorso di base di X-Plane.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7532"/>
         <source>No &quot;METAR.rwx&quot; selected. Using default.</source>
-        <translation type="unfinished">Nessun &quot;METAR.rwx&quot; selezionato. Utilizzo il predefinito.</translation>
+        <translation>Nessun &quot;METAR.rwx&quot; selezionato. Utilizzo il predefinito.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7542"/>
         <source>&amp;Weather file:</source>
-        <translation type="unfinished">File &amp;Meteo:</translation>
+        <translation>File &amp;Meteo:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7552"/>
         <location filename="../src/options/optionsdialog.ui" line="7759"/>
         <source>Select the &quot;current_wx_snapshot.txt&quot; file.</source>
-        <translation type="unfinished">Seleziona il file &quot;current_wx_snapshot.txt&quot;.</translation>
+        <translation>Seleziona il file &quot;current_wx_snapshot.txt&quot;.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7555"/>
         <location filename="../src/options/optionsdialog.ui" line="7565"/>
         <location filename="../src/options/optionsdialog.ui" line="7762"/>
         <source>&amp;Select File ...</source>
-        <translation type="unfinished">&amp;Seleziona File ...</translation>
+        <translation>&amp;Seleziona File ...</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7562"/>
         <source>Select the &quot;global_winds.grib&quot; file from the X-Plane base directory.</source>
-        <translation type="unfinished">Seleziona il file &quot;global_winds.grib&quot;dalla cartella base di X-Plane.</translation>
+        <translation>Seleziona il file &quot;global_winds.grib&quot;dalla cartella base di X-Plane.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7600"/>
         <source>X-Plane 12 Weather and Wind Path</source>
-        <translation type="unfinished">Meteo e Direzione del Vento di X-Plane 12</translation>
+        <translation>Meteo e Direzione del Vento di X-Plane 12</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7621"/>
         <source>Select the &quot;X-Plane 12/Output/real weather&quot; directory from the X-Plane base directory.</source>
-        <translation type="unfinished">Selezionare la cartella &quot;X-Plane 12/Output/real weather&quot; dalla cartella di base di X-Plane.</translation>
+        <translation>Selezionare la cartella &quot;X-Plane 12/Output/real weather&quot; dalla cartella di base di X-Plane.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6504"/>
         <location filename="../src/options/optionsdialog.ui" line="7624"/>
         <location filename="../src/options/optionsdialog.ui" line="8263"/>
         <source>&amp;Select Directory ...</source>
-        <translation type="unfinished">&amp;Seleziona Cartella ...</translation>
+        <translation>&amp;Seleziona Cartella ...</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7631"/>
         <source>This directory &quot;X-Plane 12/Output/real weather&quot; will be used to get METAR and winds aloft data if X-Plane 12 is selected.
 The default X-Plane 12 weather directory in the X-Plane base path will be used if this field is empty.</source>
-        <translation type="unfinished">Questa directory &quot;X-Plane 12/Output/real weather&quot; verrà utilizzata per ottenere i dati METAR e i venti in quota se si seleziona X-Plane 12.
+        <translation>Questa directory &quot;X-Plane 12/Output/real weather&quot; verrà utilizzata per ottenere i dati METAR e i venti in quota se si seleziona X-Plane 12.
 Se questo campo è vuoto, verrà utilizzata la cartella meteo predefinita di X-Plane 12 nel percorso base di X-Plane.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7635"/>
         <source>No &quot;Output/real weather&quot; selected. Using default.</source>
-        <translation type="unfinished">Nessun &quot;Output/real weather&quot; selezionato. Utilizzo il predefinito.</translation>
+        <translation>Nessun &quot;Output/real weather&quot; selezionato. Utilizzo il predefinito.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7645"/>
         <source>&amp;Weather Directory:</source>
-        <translation type="unfinished">Cartella &amp;Meteo:</translation>
+        <translation>Cartella &amp;Meteo:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7683"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note that the X-Plane default weather location is determined by the flight simulator base path in the dialog &amp;quot;Load Scenery Library&amp;quot;. The simulator selection in the &amp;quot;Scenery Library&amp;quot; menu also determines which weather files are loaded. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Si noti che la posizione meteo predefinita di X-Plane è determinata dal percorso di base del simulatore di volo nella finestra di dialogo &amp;quot;Carica Libreria Scenari&amp;quot;. La selezione del simulatore nel menu &amp;quot;Libreria Scenari&amp;quot; determina anche quali file meteo vengono caricati. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Si noti che la posizione meteo predefinita di X-Plane è determinata dal percorso di base del simulatore di volo nella finestra di dialogo &amp;quot;Carica Libreria Scenari&amp;quot;. La selezione del simulatore nel menu &amp;quot;Libreria Scenari&amp;quot; determina anche quali file meteo vengono caricati. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7699"/>
         <source>Active Sky Weather File</source>
-        <translation type="unfinished">File Meteo di Active Sky</translation>
+        <translation>File Meteo di Active Sky</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7745"/>
         <source>This file (usually &quot;current_wx_snapshot.txt&quot;) will be used for all simulators if set here.
 If this field is empty, the default Active Sky weather file path will be used which is different for each flight simulator.</source>
-        <translation type="unfinished">Questo file (generalmente &quot;current_wx_snapshot.txt&quot;) verrà utilizzato per tutti i simulatori se settato qui.
+        <translation>Questo file (generalmente &quot;current_wx_snapshot.txt&quot;) verrà utilizzato per tutti i simulatori se settato qui.
 Se questo campo è vuoto, sarà usato il file di Active Sky di default che è diverso per ogni simulatore di volo.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7749"/>
         <source>No &quot;current_wx_snapshot.txt&quot; selected. Using default.</source>
-        <translation type="unfinished">Nessun &quot;current_wx_snapshot.txt&quot; selezionato. Utilizzo il predefinito.</translation>
+        <translation>Nessun &quot;current_wx_snapshot.txt&quot; selezionato. Utilizzo il predefinito.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8305"/>
         <source>Show &amp;QR Code</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il &amp;QR Code</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8775"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;This page contains advanced internal settings that you normally do not have to change.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Questa pagina contiene impostazioni interne avanzate che normalmente non è necessario modificare.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8918"/>
         <source>Cache for Offline GLOBE Elevation Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Cache per i dati di altitudine GLOBE offline</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8984"/>
         <source>Online Weather and Wind Forecast Web Addresses</source>
-        <translation type="unfinished">Indirizzi Web per le Previsioni Meteo e del Vento Online</translation>
+        <translation>Indirizzi Web per le Previsioni Meteo e del Vento Online</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9018"/>
         <source>Send a test request to the NOAA wind service.</source>
-        <translation type="unfinished">Invia una richiesta di test al servizio del vento NOAA.</translation>
+        <translation>Invia una richiesta di test al servizio del vento NOAA.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7960"/>
@@ -34348,28 +34550,28 @@ Se questo campo è vuoto, sarà usato il file di Active Sky di default che è di
         <location filename="../src/options/optionsdialog.ui" line="9154"/>
         <location filename="../src/options/optionsdialog.ui" line="9206"/>
         <source>&amp;Test</source>
-        <translation type="unfinished">&amp;Test</translation>
+        <translation>&amp;Test</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9130"/>
         <source>Complete URL of the VATSIM network weather download service.
 There is usually no need to change this URL.
 Entering a wrong value will cause errors when downloading weather reports.</source>
-        <translation type="unfinished">URL completo del servizio di download del meteo della rete VATSIM.
+        <translation>URL completo del servizio di download del meteo della rete VATSIM.
 Di solito non è necessario modificare questo URL.
 L&apos;inserimento di un valore errato causerà errori durante il download dei bollettini meteo.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9141"/>
         <source>No URL set. VATSIM weather reports are disabled.</source>
-        <translation type="unfinished">Nessuna URL settata. I report meteo VATSIM sono disabilitati.</translation>
+        <translation>Nessuna URL settata. I report meteo VATSIM sono disabilitati.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9028"/>
         <source>Base URL of the NOAA wind service.
 There is usually no need to change this URL.
 Entering a wrong value will cause errors when downloading wind reports.</source>
-        <translation type="unfinished">URL di base del servizio del vento NOAA.
+        <translation>URL di base del servizio del vento NOAA.
 Di solito non è necessario modificare questo URL.
 L&apos;immissione di un valore errato causerà errori durante il download dei rapporti sul vento.</translation>
     </message>
@@ -34377,17 +34579,17 @@ L&apos;immissione di un valore errato causerà errori durante il download dei ra
         <location filename="../src/options/optionsdialog.ui" line="9039"/>
         <location filename="../src/options/optionsdialog.ui" line="9173"/>
         <source>No URL set. NOAA weather reports are disabled.</source>
-        <translation type="unfinished">Nessuna URL settata. I report meteo NOAA sono disabilitati.</translation>
+        <translation>Nessuna URL settata. I report meteo NOAA sono disabilitati.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9008"/>
         <source>&amp;NOAA Weather Service URL:</source>
-        <translation type="unfinished">URL del Servizio Meteo &amp;NOAA:</translation>
+        <translation>URL del Servizio Meteo &amp;NOAA:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9110"/>
         <source>&amp;VATSIM Weather Service URL:</source>
-        <translation type="unfinished">URL del Servizio Meteo &amp;VATSIM:</translation>
+        <translation>URL del Servizio Meteo &amp;VATSIM:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9049"/>
@@ -34395,7 +34597,7 @@ L&apos;immissione di un valore errato causerà errori durante il download dei ra
         <location filename="../src/options/optionsdialog.ui" line="9100"/>
         <location filename="../src/options/optionsdialog.ui" line="9183"/>
         <source>Reset the URL back to default</source>
-        <translation type="unfinished">Ripristinare l&apos;URL predefinito</translation>
+        <translation>Ripristinare l&apos;URL predefinito</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9052"/>
@@ -34403,7 +34605,7 @@ L&apos;immissione di un valore errato causerà errori durante il download dei ra
         <location filename="../src/options/optionsdialog.ui" line="9103"/>
         <location filename="../src/options/optionsdialog.ui" line="9186"/>
         <source>&amp;Reset</source>
-        <translation type="unfinished">&amp;Ripristina</translation>
+        <translation>&amp;Ripristina</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9161"/>
@@ -34411,7 +34613,7 @@ L&apos;immissione di un valore errato causerà errori durante il download dei ra
 &quot;%1&quot; is a placeholder that will be substituted with the current two-digit UTC hour.
 There is usually no need to change this URL.
 Entering a wrong value will cause errors when downloading weather reports.</source>
-        <translation type="unfinished">URL completo del file del servizio meteo NOAA.
+        <translation>URL completo del file del servizio meteo NOAA.
 &quot;%1&quot; è un segnaposto che verrà sostituito con l&apos;ora UTC corrente a due cifre.
 Di solito non è necessario modificare questo URL.
 L&apos;inserimento di un valore errato causerà errori durante il download dei bollettini meteo.</translation>
@@ -34419,87 +34621,71 @@ L&apos;inserimento di un valore errato causerà errori durante il download dei b
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9120"/>
         <source>NOAA &amp;Wind Service Base URL:</source>
-        <translation type="unfinished">URL Base Servizio &amp;Vento NOAA:</translation>
+        <translation>URL Base Servizio &amp;Vento NOAA:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9090"/>
         <source>Send a test request to a IVAO weather service.</source>
-        <translation type="unfinished">Invia una richiesta di test al servizio meteo IVAO.</translation>
+        <translation>Invia una richiesta di test al servizio meteo IVAO.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9203"/>
         <source>Send a test request to a VATSIM weather service.</source>
-        <translation type="unfinished">Invia una richiesta di test al servizio meteo VATSIM.</translation>
+        <translation>Invia una richiesta di test al servizio meteo VATSIM.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9151"/>
         <source>Send a test request to the NOAA weather service.</source>
-        <translation type="unfinished">Invia una richiesta di test al servizio meteo NOAA.</translation>
+        <translation>Invia una richiesta di test al servizio meteo NOAA.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9069"/>
         <source>Download URL for the IVAO weather file.
 There is usually no need to change this URL.
 Entering a wrong value will cause errors when downloading weather reports.</source>
-        <translation type="unfinished">URL di download del file meteo IVAO.
+        <translation>URL di download del file meteo IVAO.
 Di solito non è necessario modificare questo URL.
 L&apos;inserimento di un valore errato causerà errori durante il download dei bollettini meteo.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9080"/>
         <source>No URL set. IVAO weather reports are disabled.</source>
-        <translation type="unfinished">Nessun URL impostato. I bollettini meteo IVAO sono disabilitati.</translation>
+        <translation>Nessun URL impostato. I bollettini meteo IVAO sono disabilitati.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9193"/>
         <source>&amp;IVAO Weather Download URL:</source>
-        <translation type="unfinished">URL Download Meteo &amp;IVAO:</translation>
+        <translation>URL Download Meteo &amp;IVAO:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7772"/>
         <location filename="../src/options/optionsdialog.ui" line="9213"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Leave these options at default or empty (press &amp;quot;Reset&amp;quot;) if you are not running special setups such as networked connections where weather needs to be loaded from network shares, for example.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Lasciare queste opzioni ai valori predefiniti o vuote (premere &amp;quot;Reimposta&amp;quot;) se non si eseguono configurazioni speciali, come ad esempio connessioni in rete in cui il meteo deve essere caricato da condivisioni di rete.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <location filename="../src/options/optionsdialog.ui" line="214"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Press the &amp;quot;Ctrl&amp;quot; key when starting up Little Navmap to select the safe mode settings. This will allow you to skip the loading of default files and the resetting of settings if you see problems.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/options/optionsdialog.ui" line="566"/>
-        <source>&amp;Open and raise related windows on actions. Show flight plan after opening file, for example.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Lasciare queste opzioni ai valori predefiniti o vuote (premere &amp;quot;Reimposta&amp;quot;) se non si eseguono configurazioni speciali, come ad esempio connessioni in rete in cui il meteo deve essere caricato da condivisioni di rete.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="654"/>
         <source>Enabling this option results in better and faster text display on the map, especially for rotated labels.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;attivazione di questa opzione garantisce una visualizzazione del testo migliore e più veloce sulla mappa, in particolare per le etichette ruotate.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="667"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Note that not all fonts are suitable for the user interface. Some might break the user interface layout and others can reduce performance.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The map font can be changed on the page &lt;a href=&quot;lnm://mapdisplay&quot;&gt;Map Display&lt;/a&gt; and the elevation profile font on the page &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Elevation Profile&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/options/optionsdialog.ui" line="703"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;A restart is required after changing the font engine.&lt;/span&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Enabling this option results in better and faster text display on the map, especially for rotated labels. &lt;br/&gt;As a result, the text will appear slightly blurred throughout the whole application. Deselect this to avoid the slightly blurred text in menus and application windows. Also try to toggle this options if you see performance issues in the user interface.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Note that not all fonts are suitable for the user interface.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The map font can be changed on the page &lt;a href=&quot;lnm://mapdisplayfont&quot;&gt;Map Display&lt;/a&gt; and the elevation profile font on the page &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Elevation Profile&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Si noti che non tutti i caratteri sono adatti all&apos;interfaccia utente.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot; &gt;Il font della mappa può essere modificato nella pagina &lt;a href=&quot;lnm://mapdisplayfont&quot;&gt;Visualizzazione Mappa&lt;/a&gt; e il font del profilo altimetrico nella pagina &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Profilo Altimetrico&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1019"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;You can temporarily change the text size for information and progress pages using %1+Mouse Wheel.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;È possibile modificare temporaneamente la dimensione del testo nelle pagine informative e di avanzamento utilizzando %1+Rotellina del Mouse.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1495"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Note that any parameters like &amp;quot;Flight Plan&amp;quot; -&amp;gt; &amp;quot;Minimum Altitude Buffer&amp;quot;, &amp;quot;Map Navigation&amp;quot; -&amp;gt; &amp;quot;Zoom distances&amp;quot;, &amp;quot;Map Online&amp;quot; -&amp;gt; &amp;quot;Display sizes&amp;quot;, &amp;quot;Elevation Profile&amp;quot; -&amp;gt; &amp;quot;Buffer radius&amp;quot; and more are not changed when changing units. &lt;br/&gt;Adjust these manually to the new units.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;A restart is recommended after changing units.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Si noti che alcuni parametri come &amp;quot;Piano di volo&amp;quot; -&amp;gt; &amp;quot;Raggio di sicurezza minimo&amp;quot;, &amp;quot;Navigazione sulla mappa&amp;quot; -&amp;gt; &amp;quot;Distanze di zoom&amp;quot;, &amp;quot;Mappa online&amp;quot; -&amp;gt; &amp;quot;Dimensioni di visualizzazione&amp;quot;, &amp;quot;Profilo altimetrico&amp;quot; -&amp;gt; &amp;quot;Raggio del buffer&amp;quot; e altri non vengono modificati quando si cambiano le unità di misura. &lt;br/&gt;Regolarli manualmente in base alle nuove unità.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Si consiglia di riavviare il sistema dopo aver cambiato le unità di misura.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1626"/>
         <source>&amp;Pattern for default flight plan file names used when saving LNMPLN. Hover the mouse above the input field for help:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Modello per i nomi predefiniti dei file dei piani di volo utilizzati al momento del salvataggio di LNMPLN. Passa il mouse sopra il campo di immissione per visualizzare le istruzioni:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1639"/>
@@ -34515,97 +34701,106 @@ DESTNAME: Destination airport name
 AIRCRAFTTYPE: Aircraft ICAO type designator
 CRUISEALT: Cruise altitude</source>
         <extracomment>Do not translate the keywords</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Si applica ai nuovi nomi di file quando si salvano i piani di volo LNMPLN.
+I tipi di file per altri piani di volo sono definiti nella finestra di dialogo delle opzioni di esportazione multipla.
+Il suffisso &quot;.lnmpln&quot; viene aggiunto automaticamente.
+
+PLANTYPE: IFR o VFR
+DEPARTIDENT: Codice ICAO aeroporto di partenza
+DEPARTNAME: Nome aeroporto di partenza
+DESTIDENT: Codice ICAO aeroporto di destinazione
+DESTNAME: Nome aeroporto di destinazione
+CRUISEALT: Altitudine di crociera</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1686"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set flight plan file pattern to full name &amp;quot;PLANTYPE DEPARTNAME (DEPARTIDENT) to DESTNAME (DESTIDENT) AIRCRAFTTYPE CRUISEALT&amp;quot;&lt;/p&gt;&lt;p&gt;Example: &amp;quot;IFR Frankfurt Am Main (EDDF) to Fiumicino (LIRF) BE58 10000.lnmpln&amp;quot;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Imposta il modello del file del piano di volo con il nome completo &amp;quot;PLANTYPE DEPARTNAME (DEPARTIDENT) to DESTNAME (DESTIDENT) AIRCRAFTTYPE CRUISEALT&amp;quot; &lt;/p&gt;&lt;p&gt;Esempio: &amp;quot;IFR da Francoforte sul Meno (EDDF) a Fiumicino (LIRF) BE58 10000.lnmpln&amp;quot;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1689"/>
         <source>&amp;Full Pattern</source>
-        <translation type="unfinished"></translation>
+        <translation>Circuito &amp;Completo</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1714"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;You can set more file patterns and export locations by selecting the menu item &amp;quot;Multiexport Flight Plan Options&amp;quot; in the main menu &amp;quot;File&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;È possibile impostare ulteriori modelli di file e posizioni di esportazione selezionando la voce di menu &amp;quot;Opzioni di esportazione multipla del piano di volo&amp;quot; nel menu principale &amp;quot;File&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2149"/>
         <source>Reverses mouse wheel function for map zoom (Wheel and %1+Mouse Wheel), map details (%1+Mouse Wheel) and elevation profile (Wheel and Shift+Wheel).</source>
-        <translation type="unfinished"></translation>
+        <translation>Inverte la funzione della rotellina del mouse per lo zoom sulla mappa (Rotellina e %1+Rotellina del Mouse), i dettagli della mappa (%1+Rotellina del Mouse) e il profilo altimetrico (Rotellina e Shift+Rotellina).</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2606"/>
         <source>Show tooltip at the hotspot of map markers like range rings, measurement lines, MSA diagrams, holding markers or traffic patterns.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il suggerimento sul punto attivo degli indicatori della mappa, come gli anelli di portata, le linee di misurazione, i diagrammi MSA, gli indicatori dei circuiti di attesa o i circuiti di traffico.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2790"/>
         <source>Map Shading Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni di ombreggiatura della mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2912"/>
         <source>Airport Display Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni di visualizzazione aeroporto</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3041"/>
         <source>Airport Diagram Display Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni di visualizzazione dello schema dell&apos;aeroporto</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3062"/>
         <source>&amp;Runways:</source>
-        <translation type="unfinished">&amp;Piste:</translation>
+        <translation>&amp;Piste:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3125"/>
         <source>&amp;Taxiways:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Vie di rullaggio:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3138"/>
         <source>Draw yellow background for taxiway labels</source>
-        <translation type="unfinished"></translation>
+        <translation>Disegna uno sfondo giallo per le indicazioni delle vie di rullaggio</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3151"/>
         <source>Draw white background for runway labels</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserisci sfondo bianco per le etichette delle vie di rullaggio</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3174"/>
         <source>Airport Options and Labels</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni e Etichette Aeroporto</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4265"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The symbol and text sizes are combined with the settings for airports on page &lt;a href=&quot;lnm://mapdisplayairports&quot;&gt;Map Display Airports&lt;/a&gt; and for navaids on page &lt;a href=&quot;lnm://mapdisplayfeatures&quot;&gt;Map Display Features&lt;/a&gt;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot; &gt;Le dimensioni dei simboli e del testo si combinano con le impostazioni relative agli aeroporti nella pagina &lt;a href=&quot;lnm://mapdisplayairports&quot;&gt;Visualizzazione sulla mappa degli aeroporti&lt;/a&gt; e relative alle radioassistenze nella pagina &lt;a href=&quot;lnm://mapdisplayfeatures&quot;&gt;Visualizzazione Mappa&lt;/a&gt;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5228"/>
+        <location filename="../src/options/optionsdialog.ui" line="5285"/>
         <source>&amp;Range rings, traffic patterns, holding markers, airway highlights and logbook entries:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Anelli di portata, circuiti di traffico, punti di attesa, punti salienti delle aerovie e annotazioni nel diario di bordo:</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5247"/>
+        <location filename="../src/options/optionsdialog.ui" line="5193"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Right-click on a MSA symbol and select &amp;quot;Add MSA diagram at ...&amp;quot; to get a true-to-scale MSA sector.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Fare clic con il tasto destro del mouse su un simbolo MSA e selezionare &amp;quot;Aggiungi diagramma MSA in ...&amp;quot; per ottenere un settore MSA in scala reale.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5598"/>
         <source>Select &amp;Directory ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona &amp;Cartella ...</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5618"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;A restart is required to detect new map themes after changing the path or after installing new map themes.&lt;br/&gt;&lt;/span&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Map theme API keys for themes requiring an account can be entered on page &lt;a href=&quot;lnm://mapkeys&quot;&gt;Map Theme Keys&lt;/a&gt;.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;lnm://openmapcache&quot;&gt;Click here&lt;/a&gt; to open the tile cache directory in your file manager. If needed, simply delete the directory of the respective map theme from there.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;È necessario riavviare il sistema per rilevare i nuovi temi delle mappe dopo aver modificato il percorso o dopo aver installato nuovi temi delle mappe. &lt;br/&gt;&lt;/span&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Le chiavi API dei temi cartografici che richiedono un account possono essere inserite alla pagina &lt;a href=&quot;lnm://mapkeys&quot;&gt;Chiavi dei Temi delle Mappe&lt;/a&gt;. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;lnm://openmapcache&quot;&gt;Clicca qui&lt;/a&gt; per aprire la directory della cache delle tessere nel tuo file manager. Se necessario, elimina semplicemente da lì la directory del rispettivo tema della mappa.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5681"/>
@@ -34619,201 +34814,210 @@ CRUISEALT: Cruise altitude</source>
 - &lt;a href=&quot;https://top-o-map.com/&quot;&gt;&lt;b&gt;Top-O-Map&lt;/b&gt;&lt;/a&gt;
 &lt;br/&gt;&lt;br/&gt;
 &lt;span style=&quot; font-weight:700;&quot;&gt;A restart might be needed after changing keys. Most of these services offer a free plan, while others require a small fee. Click the help button for details.&lt;br/&gt;&lt;br/&gt;►► Do not show these keys publicly in forums on screenshots. ◄◄&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Double click a value to edit.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;È possibile inserire le credenziali di accesso, i token o le chiavi API per i servizi di mappe che richiedono un account utente.&lt;/p&gt;
+&lt;p&gt;Fare clic su uno dei seguenti link per accedere direttamente alle pagine relative agli account dei rispettivi servizi di mappe. Potrebbe essere necessario effettuare l&apos;accesso o creare un account.&lt;br/&gt;
+- &lt;a href=&quot;https://carto.com/basemaps/apikey/&quot;&gt;&lt;b&gt;Richiesta chiave API CARTO&lt;/b&gt;&lt;/a&gt;&lt;br/&gt;
+- &lt;a href=&quot;https://account.mapbox.com/&quot;&gt;&lt;b&gt;Pagina dell’account Mapbox&lt;/b&gt;&lt;/a&gt;&lt;br/&gt;
+- &lt;a href=&quot;https://cloud.maptiler.com/account/keys/&quot;&gt;&lt;b&gt;Pagina della chiave API dell’account Maptiler Cloud&lt;/b&gt;&lt;/a&gt;&lt;br/&gt;
+- &lt;a href=&quot;https://stadiamaps.com/stamen/onboarding/create-account/&quot;&gt;&lt;b&gt;Stadia Maps / StamenTerrain&lt;/b&gt;&lt;/a&gt;&lt;br/&gt;
+- &lt;a href=&quot;https://manage.thunderforest.com/dashboard&quot;&gt;&lt;b&gt;Console Thunderforest&lt;/b&gt;&lt;br/&gt;&lt;/a&gt;
+- &lt;a href=&quot;https://top-o-map.com/&quot;&gt;&lt;b&gt;Top-O-Map&lt;/b&gt;&lt;/a&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;span style=&quot; font-weight:700;&quot;&gt;Potrebbe essere necessario riavviare il sistema dopo aver modificato le chiavi. La maggior parte di questi servizi offre un piano gratuito, mentre altri richiedono una piccola quota. Clicca sul pulsante “Aiuto” per i dettagli.&lt;br/&gt;&lt;br/&gt;►► Non mostrare pubblicamente queste chiavi nei forum o negli screenshot. ◄◄&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Fai doppio clic su un valore per modificarlo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5768"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Change the path to additional map themes on page &lt;a href=&quot;lnm://mapthemes&quot;&gt;Map Themes&lt;/a&gt;. Click the help button for installation instructions.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;&lt;a href=&quot;lnm://openmapcache&quot;&gt;Click here&lt;/a&gt; to open the tile cache directory in your file manager&lt;/span&gt;.&lt;span style=&quot; font-style:italic;&quot;&gt; If needed, simply delete the directory of the respective map theme from there.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Modifica il percorso dei temi aggiuntivi per le mappe alla pagina &lt;a href=&quot;lnm://mapthemes&quot;&gt;Temi della mappa&lt;/a&gt;. Fare clic sul pulsante di aiuto per le istruzioni di installazione.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;&lt;a href=&quot;lnm://openmapcache&quot;&gt;Fare clic qui&lt;/a&gt; per aprire la directory della cache delle tessere nel proprio file manager&lt;/span&gt;.&lt;span style=&quot; font-style:italic;&quot;&gt; Se necessario, è sufficiente eliminare da lì la directory del tema della mappa corrispondente.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6230"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Enable online networks on page &lt;a href=&quot;lnm://onlineflying&quot;&gt;Online Flying&lt;/span&gt;&lt;/a&gt;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Abilita le reti online alla pagina &lt;a href=&quot;lnm://onlineflying&quot;&gt;Volo Online&lt;/span&gt;&lt;/a&gt;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6303"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Change the font for the whole application on page &lt;a href=&quot;lnm://displayandtext&quot;&gt;Display and Text&lt;/a&gt;. You can change text and symbole sizes for the elevation profile on some of the option pages starting with &amp;quot;Map&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Enable or disable shown features in main menu &amp;quot;Tools&amp;quot; -&amp;gt; &amp;quot;Elevation Profile Display Options&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Modifica il carattere per l&apos;intera applicazione alla pagina &lt;a href=&quot;lnm://displayandtext&quot;&gt;Visualizzazione e Testo&lt;/a&gt;. È possibile modificare le dimensioni del testo e dei simboli del profilo altimetrico in alcune delle pagine delle opzioni che iniziano con &amp;quot;Mappa&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Attivare o disattivare le funzionalità visualizzate nel menu principale &amp;quot;Strumenti&amp;quot; -&amp;gt; &amp;quot;Profilo Altimetrico&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7417"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;See in the main menu &amp;quot;Weather&amp;quot; for more options to display winds aloft and weather at airports.&lt;br/&gt;The page &lt;a href=&quot;lnm://weatherfiles&quot;&gt;Weather Files&lt;/a&gt; allows to select paths if non-standard simulator installations are used.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Disable unneeded options to improve performance.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The source for selection &amp;quot;Flight Simulator&amp;quot; depends on the simulator connection and the selected scenery library.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Vedi la voce &amp;quot;Meteo&amp;quot; nel menu principale per ulteriori opzioni relative alla visualizzazione dei venti in quota e delle condizioni meteorologiche negli aeroporti. &lt;br/&gt;La pagina &lt;a href=&quot;lnm://weatherfiles&quot;&gt;Meteo&lt;/a&gt; consente di selezionare i percorsi nel caso in cui si utilizzino installazioni del simulatore non standard.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Disattivare le opzioni non necessarie per migliorare le prestazioni. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;La fonte per la selezione &amp;quot;Simulatore di Volo&amp;quot; dipende dalla connessione del simulatore e dalla libreria di scenari selezionata.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7816"/>
         <source>Online Service</source>
-        <translation type="unfinished">Servizio Online</translation>
+        <translation>Servizio Online</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7837"/>
         <source>Do not use any online flying services</source>
-        <translation type="unfinished">Non utilizzare alcun servizio di volo online</translation>
+        <translation>Non utilizzare alcun servizio di volo online</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7840"/>
         <source>&amp;None</source>
-        <translation type="unfinished">&amp;Nessuno</translation>
+        <translation>&amp;Nessuno</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7850"/>
         <source>Use the VATSIM network predefined configuration for online flying</source>
-        <translation type="unfinished">Utilizza la configurazione predefinita della rete VATSIM per il volo online</translation>
+        <translation>Utilizza la configurazione predefinita della rete VATSIM per il volo online</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7860"/>
         <source>Use the IVAO network predefined configuration for online flying</source>
-        <translation type="unfinished">Utilizza la configurazione predefinita della rete IVAO per il volo online</translation>
+        <translation>Utilizza la configurazione predefinita della rete IVAO per il volo online</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7870"/>
         <source>Use the PilotEdge network predefined configuration for online flying</source>
-        <translation type="unfinished">Utilizzare la configurazione predefinita della rete PilotEdge per il volo online</translation>
+        <translation>Utilizzare la configurazione predefinita della rete PilotEdge per il volo online</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7873"/>
         <source>&amp;PilotEdge</source>
-        <translation type="unfinished">&amp;PilotEdge</translation>
+        <translation>&amp;PilotEdge</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7880"/>
         <source>Use a custom web address for the &quot;status.txt&quot; file</source>
-        <translation type="unfinished">Utilizzare un indirizzo web personalizzato per il file &quot;status.txt&quot;</translation>
+        <translation>Utilizzare un indirizzo web personalizzato per il file &quot;status.txt&quot;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7883"/>
         <source>Custom with &amp;Status File</source>
-        <translation type="unfinished">Personalizzato con file di &amp;Stato</translation>
+        <translation>Personalizzato con file di &amp;Stato</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7890"/>
         <source>Use a custom web address for the &quot;whazzup.txt&quot; file</source>
-        <translation type="unfinished">Utilizzare un indirizzo web personalizzato per il file &quot;whazzup.txt&quot;</translation>
+        <translation>Utilizzare un indirizzo web personalizzato per il file &quot;whazzup.txt&quot;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7893"/>
         <source>&amp;Custom</source>
-        <translation type="unfinished">&amp;Personalizzato</translation>
+        <translation>&amp;Personalizzato</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7907"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Little Navmap fetches data from online networks using an interval of 15 to 180 seconds depending on settings and network.&lt;/p&gt;&lt;p&gt;The program also fetches AI or multiplayer aircraft from the simulator which are updated several times a second. These aircraft are injected into the simulator by the various online clients so they are visible there. Therefore, the user aircraft and other multiplayer aircraft can appear duplicated on the map.&lt;/p&gt;&lt;p&gt;Little Navmap tries to remove these duplicates by matching the aircraft position, altitude and more parameters if this option is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Little Navmap recupera i dati dalle reti online con un intervallo compreso tra 15 e 180 secondi, a seconda delle impostazioni e della rete.&lt;/p&gt;&lt;p&gt;Il programma recupera anche gli aerei AI o multiplayer dal simulatore, che vengono aggiornati diverse volte al secondo. Questi velivoli vengono iniettati nel simulatore dai vari client online e sono quindi visibili. Pertanto, l&apos;aereo dell&apos;utente e gli altri aerei multigiocatore possono apparire duplicati sulla mappa.&lt;/p&gt;&lt;p&gt;Little Navmap cerca di rimuovere questi duplicati facendo corrispondere la posizione dell&apos;aereo, l&apos;altitudine e altri parametri se questa opzione è abilitata.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Little Navmap recupera i dati dalle reti online con un intervallo compreso tra 15 e 180 secondi, a seconda delle impostazioni e della rete.&lt;/p&gt;&lt;p&gt;Il programma recupera anche gli aerei AI o multiplayer dal simulatore, che vengono aggiornati diverse volte al secondo. Questi velivoli vengono iniettati nel simulatore dai vari client online e sono quindi visibili. Pertanto, l&apos;aereo dell&apos;utente e gli altri aerei multigiocatore possono apparire duplicati sulla mappa.&lt;/p&gt;&lt;p&gt;Little Navmap cerca di rimuovere questi duplicati facendo corrispondere la posizione dell&apos;aereo, l&apos;altitudine e altri parametri se questa opzione è abilitata.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7910"/>
         <source>&amp;Remove duplicate aircraft from online service and simulator</source>
-        <translation type="unfinished">&amp;Rimuovere gli aeromobili duplicati dal servizio online e dal simulatore</translation>
+        <translation>&amp;Rimuovere gli aeromobili duplicati dal servizio online e dal simulatore</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7923"/>
         <source>Web Addresses</source>
-        <translation type="unfinished">Indirizzo Web</translation>
+        <translation>Indirizzo Web</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7944"/>
         <source>Web address of the &quot;whazzup.txt&quot; file</source>
-        <translation type="unfinished">Indirizzo web per il file &quot;whazzup.txt&quot;</translation>
+        <translation>Indirizzo web per il file &quot;whazzup.txt&quot;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7947"/>
         <source>No web address for &quot;whazzup.txt&quot; entered.</source>
-        <translation type="unfinished">Nessun indirizzo web per &quot;whazzup.txt&quot; inserito.</translation>
+        <translation>Nessun indirizzo web per &quot;whazzup.txt&quot; inserito.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7957"/>
         <source>Download &quot;whazzup.txt&quot; file from given URL and check validity</source>
-        <translation type="unfinished">Scarica il file &quot;whazzup.txt&quot; dall&apos;URL specificato e verifica la validità</translation>
+        <translation>Scarica il file &quot;whazzup.txt&quot; dall&apos;URL specificato e verifica la validità</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7967"/>
         <source>&amp;Whazzup File URL:</source>
-        <translation type="unfinished">URL del file &amp;Whazzup:</translation>
+        <translation>URL del file &amp;Whazzup:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7977"/>
         <source>Web address of the &quot;status.txt&quot; file</source>
-        <translation type="unfinished">Indirizzo web per il file &quot;status.txt&quot;</translation>
+        <translation>Indirizzo web per il file &quot;status.txt&quot;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7980"/>
         <source>No web address for &quot;status.txt&quot; entered.</source>
-        <translation type="unfinished">Nessun indirizzo web per &quot;status.txt&quot; inserito.</translation>
+        <translation>Nessun indirizzo web per &quot;status.txt&quot; inserito.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7990"/>
         <source>&amp;Status File URL:</source>
-        <translation type="unfinished">URL del file &amp;Status:</translation>
+        <translation>URL del file &amp;Status:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8000"/>
         <source>Download &quot;status.txt&quot; file from given URL and check validity</source>
-        <translation type="unfinished">Scarica il file &quot;status.txt&quot; dall&apos;URL specificato e verifica la validità</translation>
+        <translation>Scarica il file &quot;status.txt&quot; dall&apos;URL specificato e verifica la validità</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8016"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Download the &amp;quot;whazzup.txt&amp;quot; or &amp;quot;status.txt&amp;quot; file periodically.&lt;/p&gt;&lt;p&gt;Use low values only for private servers.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scarica periodicamente il file &amp;quot;whazzup.txt&amp;quot; o &amp;quot;status.txt&amp;quot; .&lt;/p&gt;&lt;p&gt;Utilizza valori bassi solo per i server privati.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scarica periodicamente il file &amp;quot;whazzup.txt&amp;quot; o &amp;quot;status.txt&amp;quot; .&lt;/p&gt;&lt;p&gt;Utilizza valori bassi solo per i server privati.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8035"/>
         <source>&amp;Update every:</source>
-        <translation type="unfinished">&amp;Aggiorna ogni:</translation>
+        <translation>&amp;Aggiorna ogni:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8052"/>
         <source>VATSIM</source>
-        <translation type="unfinished">VATSIM</translation>
+        <translation>VATSIM</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8057"/>
         <source>IVAO</source>
-        <translation type="unfinished">IVAO</translation>
+        <translation>IVAO</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8062"/>
         <source>JSON (VATSIM)</source>
-        <translation type="unfinished">JSON (VATSIM)</translation>
+        <translation>JSON (VATSIM)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8067"/>
         <source>JSON (IVAO)</source>
-        <translation type="unfinished">JSON (IVAO)</translation>
+        <translation>JSON (IVAO)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8075"/>
         <source>&amp;Format:</source>
-        <translation type="unfinished">&amp;Formato:</translation>
+        <translation>&amp;Formato:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8166"/>
         <source>Port number for the web server.  Default is 8965.
 Change this if you get an error message like &quot;Bound address already in use&quot; when running the server.</source>
-        <translation type="unfinished">Numero di porta per il server Web. L&apos;impostazione predefinita è 8965.
+        <translation>Numero di porta per il server Web. L&apos;impostazione predefinita è 8965.
 Modificarlo se viene visualizzato un messaggio di errore come &quot;Indirizzo associato già in uso&quot; durante l&apos;esecuzione del server.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8292"/>
         <source>&amp;Port number:</source>
-        <translation type="unfinished">Numero &amp;porta:</translation>
+        <translation>Numero &amp;porta:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9272"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The user agent is a code which is sent to a map web server for client identification. It includes operating system information, preferred languages, program name and version. You can change it here for more privacy.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;&lt;a href=&quot;lnm://openmapcache&quot;&gt;Click here&lt;/a&gt; to open the tile cache directory in your file manager. If needed, simply delete the directory of the respective map theme from there.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;A restart is required after changing the user agent.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;L&apos;user agent è un codice inviato a un server web di mappe per l&apos;identificazione del client. Include informazioni sul sistema operativo, le lingue preferite, il nome e la versione del programma. È possibile modificarlo qui per una maggiore privacy.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;&lt;a href=&quot;lnm://openmapcache&quot;&gt;Clicca qui&lt;/a&gt; per aprire la directory della cache delle tessere nel tuo file manager. Se necessario, è sufficiente eliminare da lì la directory del tema cartografico corrispondente.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Dopo aver modificato l&apos;user agent, è necessario riavviare il sistema.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8244"/>
         <source>Server is running.</source>
-        <translation type="unfinished">Server avviato.</translation>
+        <translation>Server avviato.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8280"/>
         <source>Base directory of the web server. This is the directory containing the &quot;index.html&quot; file.
 There is usually no need to change this value.
 Use this to serve your own modified Little Navmap web page.</source>
-        <translation type="unfinished">Cartella base del server Web. Questa è la cartella che contiene il file &quot;index.html&quot;.
+        <translation>Cartella base del server Web. Questa è la cartella che contiene il file &quot;index.html&quot;.
 Di solito non è necessario modificare questo valore.
 Usalo per usare la tua pagina web Little Navmap modificata.</translation>
     </message>
@@ -34821,17 +35025,17 @@ Usalo per usare la tua pagina web Little Navmap modificata.</translation>
         <location filename="../src/options/optionsdialog.ui" line="8270"/>
         <location filename="../src/options/optionsdialog.ui" line="8302"/>
         <source>Start or stop the server to test the values above.</source>
-        <translation type="unfinished">Avvia o arresta il server per testare i valori sopra.</translation>
+        <translation>Avvia o arresta il server per testare i valori sopra.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8273"/>
         <source>&amp;Start Server</source>
-        <translation type="unfinished">&amp;Avvia Server</translation>
+        <translation>&amp;Avvia Server</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8183"/>
         <source>&amp;Document root directory:</source>
-        <translation type="unfinished">Cartella origine &amp;documenti:</translation>
+        <translation>Cartella origine &amp;documenti:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8215"/>
@@ -34841,7 +35045,7 @@ You have to use &quot;https//...&quot; instead of &quot;http://...&quot; when ac
 Be aware that the used example certificate does not provide security since the private key is available publicly in the
 Little Navmap GIT repository.
 </source>
-        <translation type="unfinished">Utilizzare un cosiddetto certificato di esempio autofirmato per una connessione crittografata.
+        <translation>Utilizzare un cosiddetto certificato di esempio autofirmato per una connessione crittografata.
 I browser mostreranno un avviso quando si utilizza tale connessione e si deve aggiungere un&apos;eccezione di sicurezza nel browser.
 Devi usare &quot;https // ...&quot; invece di &quot;http: // ...&quot; quando accedi alla pagina. In caso contrario, verrà visualizzato un errore nel browser.
 Tenere presente che il certificato di esempio utilizzato non fornisce sicurezza poiché la chiave privata è disponibile pubblicamente in
@@ -34851,12 +35055,12 @@ Little Navmap GIT repository.
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8223"/>
         <source>&amp;Use encrypted connection (HTTPS / SSL)</source>
-        <translation type="unfinished">&amp;Usa connessione crittografata (HTTPS / SSL)</translation>
+        <translation>&amp;Usa connessione crittografata (HTTPS / SSL)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8150"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;A restart is required after changing the document root directory.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;È necessario un riavvio dopo aver cambiato la cartella principale del documento.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;È necessario un riavvio dopo aver cambiato la cartella principale del documento.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8315"/>
@@ -34870,7 +35074,7 @@ Little Navmap GIT repository.
 if you use the web server with high resolution monitors.
 This is the default behavior but can cause issues when using certain web interfaces. 
 Uncheck if you use such an add-on or see issues like a corruped map display.</source>
-        <translation type="unfinished">Se questa opzione è selezionata, le immagini delle mappe saranno ridimensionate in base al livello di scala dell&apos;interfaccia utente e
+        <translation>Se questa opzione è selezionata, le immagini delle mappe saranno ridimensionate in base al livello di scala dell&apos;interfaccia utente e
 se si utilizza il server web con monitor ad alta risoluzione. 
 Questo è il comportamento predefinito, ma può causare problemi quando si utilizzano alcune interfacce web. 
 Deselezionare se si utilizza un componente aggiuntivo di questo tipo o se si riscontrano problemi come la visualizzazione corrotta delle mappe.</translation>
@@ -34878,7 +35082,7 @@ Deselezionare se si utilizza un componente aggiuntivo di questo tipo o se si ris
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8342"/>
         <source>&amp;Scale delivered images according to system user interface scale level (125%, 150%, etc.)</source>
-        <translation type="unfinished">&amp;Scalare le immagini rese in base al livello di scala dell&apos;interfaccia utente del sistema (125%, 150%, ecc.)</translation>
+        <translation>&amp;Scalare le immagini rese in base al livello di scala dell&apos;interfaccia utente del sistema (125%, 150%, ecc.)</translation>
     </message>
     <message>
         <source>Map Display Cache</source>
@@ -34888,59 +35092,59 @@ Deselezionare se si utilizza un componente aggiuntivo di questo tipo o se si ris
         <location filename="../src/options/optionsdialog.ui" line="8812"/>
         <location filename="../src/options/optionsdialog.ui" line="8961"/>
         <source>&amp;Clear Memory Cache</source>
-        <translation type="unfinished">&amp;Cancella Memoria Cache</translation>
+        <translation>&amp;Cancella Memoria Cache</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8822"/>
         <location filename="../src/options/optionsdialog.ui" line="8857"/>
         <location filename="../src/options/optionsdialog.ui" line="8942"/>
         <source> MB</source>
-        <translation type="unfinished"> MB</translation>
+        <translation> MB</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8841"/>
         <source>Maximum size of &amp;disk cache:</source>
-        <translation type="unfinished">Dimensione massima della cache del &amp;disco:</translation>
+        <translation>Dimensione massima della cache del &amp;disco:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8876"/>
         <source>&amp;Maximum size of memory cache:</source>
-        <translation type="unfinished">Dimensione &amp;Massima della memoria cache:</translation>
+        <translation>Dimensione &amp;Massima della memoria cache:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8889"/>
         <source>Opens the cache directory in a file manager.</source>
-        <translation type="unfinished">Apre la cartella della cache con il file manager.</translation>
+        <translation>Apre la cartella della cache con il file manager.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8892"/>
         <source>&amp;Show Disk Cache in File Manager</source>
-        <translation type="unfinished">&amp;Mostra la Cache del Disco con il File Manager</translation>
+        <translation>&amp;Mostra la Cache del Disco con il File Manager</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8899"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Items in the disk cache expire after two weeks as a standard. The actual time depends on the used map theme.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Gli elementi nella cache del disco scadono di norma dopo due settimane. Il tempo effettivo dipende dal tema di mappa utilizzato.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Gli elementi nella cache del disco scadono di norma dopo due settimane. Il tempo effettivo dipende dal tema di mappa utilizzato.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5564"/>
         <source>Map Display Themes</source>
-        <translation type="unfinished">Temi di Visualizzazione della Mappa</translation>
+        <translation>Temi di Visualizzazione della Mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5585"/>
         <source>Select a directory to search for additional map themes.</source>
-        <translation type="unfinished">Selezionare una cartella per cercare altri temi di mappe.</translation>
+        <translation>Selezionare una cartella per cercare altri temi di mappe.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5588"/>
         <source>No map theme directory selected.</source>
-        <translation type="unfinished">Nessuna cartella temi selezionata.</translation>
+        <translation>Nessuna cartella temi selezionata.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5634"/>
         <source>Directory for additional &amp;map themes:</source>
-        <translation type="unfinished">Cartelle per i temi delle &amp;mappe aggiuntive:</translation>
+        <translation>Cartelle per i temi delle &amp;mappe aggiuntive:</translation>
     </message>
     <message>
         <source>Select &amp;Themes Directory ...</source>
@@ -34949,7 +35153,7 @@ Deselezionare se si utilizza un componente aggiuntivo di questo tipo o se si ris
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6420"/>
         <source>Flight Plan Elevation Profile</source>
-        <translation type="unfinished"></translation>
+        <translation>Profilo Altimetrico del Piano di Volo</translation>
     </message>
     <message>
         <source>&amp;Select GLOBE Directory ...</source>
@@ -34958,12 +35162,12 @@ Deselezionare se si utilizza un componente aggiuntivo di questo tipo o se si ris
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6511"/>
         <source>Select the directory that contains the files &quot;a10g&quot; to &quot;p10g&quot;.</source>
-        <translation type="unfinished">Seleziona la cartella che contiene i files &quot;a10g&quot; to &quot;p10g&quot;.</translation>
+        <translation>Seleziona la cartella che contiene i files &quot;a10g&quot; to &quot;p10g&quot;.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6514"/>
         <source>No elevation data directory selected.</source>
-        <translation type="unfinished">Nessuna cartella di dati di elevazione selezionata.</translation>
+        <translation>Nessuna cartella di dati di elevazione selezionata.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6469"/>
@@ -34971,7 +35175,7 @@ Deselezionare se si utilizza un componente aggiuntivo di questo tipo o se si ris
 Use Offline GLOBE Elevation Data. Can be downloaded for free.
 Resolution is lower than the online source but updates are very fast.
 Has a 30 arc second grid (approximately 900 meter near the equator).</source>
-        <translation type="unfinished">Consigliato.
+        <translation>Consigliato.
 Utilizza Dati di Elevazione GLOBE Offline. Possono essere scaricati gratuitamente.
 La risoluzione è inferiore alla fonte online ma gli aggiornamenti sono molto veloci.
 Ha una griglia di 30 secondi d&apos;arco (circa 900 metri vicino all&apos;equatore).</translation>
@@ -34979,7 +35183,7 @@ Ha una griglia di 30 secondi d&apos;arco (circa 900 metri vicino all&apos;equato
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6475"/>
         <source>Use Offline &amp;GLOBE Elevation Data</source>
-        <translation type="unfinished">Utilizza Dati di Elevazione &amp;GLOBE Offline</translation>
+        <translation>Utilizza Dati di Elevazione &amp;GLOBE Offline</translation>
     </message>
     <message>
         <source>&lt;p&gt;&lt;a href=&quot;https://www.ngdc.noaa.gov/mgg/topo/gltiles.html&quot;&gt;&lt;b&gt;Click here to open the download page for the GLOBE data in your browser&lt;/b&gt;&lt;/a&gt;&lt;br/&gt;
@@ -34996,24 +35200,24 @@ Scarica il file &lt;b&gt;&lt;i&gt; Tutti i Riquadri in Uno .zip (all10g.zip)&lt;
         <source>Use online elevation data to display ground in flight plan elevation profile.
 Has a higher resolution than the offline data source but updates are slow.
 Source data has many errors.</source>
-        <translation type="unfinished">Utilizzare i dati di elevazione online per visualizzare il terreno nel profilo di elevazione del piano di volo.
+        <translation>Utilizzare i dati di elevazione online per visualizzare il terreno nel profilo di elevazione del piano di volo.
 Ha una risoluzione maggiore rispetto ai dati offline ma gli aggiornamenti sono lenti.
 I dati di origine hanno molti errori.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6459"/>
         <source>Use &amp;Online Elevation Data</source>
-        <translation type="unfinished">Utilizza i Dati di Elevazione &amp;Online</translation>
+        <translation>Utilizza i Dati di Elevazione &amp;Online</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8417"/>
         <source>&lt;p&gt;&lt;b&gt;You have to reload the scenery library for the changes to take effect.&lt;br/&gt;Note that these changes do not affect MSFS 2024.&lt;/b&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;&lt;b&gt;È necessario ricaricare la libreria degli scenari affinché le modifiche abbiano effetto.&lt;br/&gt;Si noti che queste modifiche non riguardano MSFS 2024.&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8433"/>
         <source>Scenery library directories or files to exclude from loading</source>
-        <translation type="unfinished">Cartelle o file della cibreria scenari da escludere dal caricamento</translation>
+        <translation>Cartelle o file della cibreria scenari da escludere dal caricamento</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8460"/>
@@ -35021,7 +35225,7 @@ I dati di origine hanno molti errori.</translation>
 You can also use this list to speed up database loading if you exclude directories that do not contain airports or navaids.
 These paths apply to all Flight Simulators (FSX, Prepar3D, MSFS and X-Plane).
 You have to reload the scenery library so that the changes take effect.</source>
-        <translation type="unfinished">Tutte le cartelle comprese le sottocartelle e i file in questo elenco verranno omesse quando si carica la libreria degli scenari nel database di Little Navmap.
+        <translation>Tutte le cartelle comprese le sottocartelle e i file in questo elenco verranno omesse quando si carica la libreria degli scenari nel database di Little Navmap.
 È inoltre possibile utilizzare questo elenco per accelerare il caricamento del database se si escludono le cartelle che non contengono aeroporti o radioassistenze.
 Questi percorsi si applicano a tutti i simulatori di volo (FSX, Prepar3D, MSFS and X-Plane).
 Devi ricaricare la libreria degli scenari in modo che le modifiche abbiano effetto.</translation>
@@ -35030,23 +35234,23 @@ Devi ricaricare la libreria degli scenari in modo che le modifiche abbiano effet
         <location filename="../src/options/optionsdialog.ui" line="8506"/>
         <location filename="../src/options/optionsdialog.ui" line="8724"/>
         <source>&amp;Add Directory ...</source>
-        <translation type="unfinished">&amp;Aggiungi Cartella ...</translation>
+        <translation>&amp;Aggiungi Cartella ...</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8513"/>
         <source>&amp;Add Files ...</source>
-        <translation type="unfinished">&amp;Aggiungi Files ...</translation>
+        <translation>&amp;Aggiungi Files ...</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8520"/>
         <location filename="../src/options/optionsdialog.ui" line="8731"/>
         <source>&amp;Remove Selected</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Rimuovi Selezionati</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8543"/>
         <source>Scenery library directories to exclude from add-on recognition</source>
-        <translation type="unfinished">Cartella di librerie scenari da escludere dal riconoscimento dei componenti aggiuntivi</translation>
+        <translation>Cartella di librerie scenari da escludere dal riconoscimento dei componenti aggiuntivi</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8570"/>
@@ -35055,7 +35259,7 @@ You can use this list to modify this behavior.
 Any airports found in these directories and their sub-directories will not be considered add-ons.
 These paths apply to all Flight Simulators  (FSX, Prepar3D, MSFS and X-Plane).
 You have to reload the scenery library so that the changes take effect.</source>
-        <translation type="unfinished">Tutti gli aeroporti trovati al di fuori della cartella predefinita &quot;scenari&quot; saranno considerati componenti aggiuntivi.
+        <translation>Tutti gli aeroporti trovati al di fuori della cartella predefinita &quot;scenari&quot; saranno considerati componenti aggiuntivi.
 È possibile utilizzare questo elenco per modificare questo comportamento.
 Gli aeroporti trovati in queste cartelle e le loro sottocartelle non saranno considerati come componenti aggiuntivi.
 Questi percorsi si applicano a tutti i simulatori di volo (FSX, Prepar3D, MSFS and X-Plane).
@@ -35064,17 +35268,17 @@ Devi ricaricare la libreria degli scenari in modo che le modifiche abbiano effet
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8617"/>
         <source>A&amp;dd Directory ...</source>
-        <translation type="unfinished">A&amp;ggiungi Cartella ...</translation>
+        <translation>A&amp;ggiungi Cartella ...</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8624"/>
         <source>R&amp;emove Selected</source>
-        <translation type="unfinished">R&amp;imuovi Selezionati</translation>
+        <translation>R&amp;imuovi Selezionati</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8647"/>
         <source>Scenery library directories to include when loading</source>
-        <translation type="unfinished">Cartelle o file della cibreria scenari da includere dal caricamento</translation>
+        <translation>Cartelle o file della cibreria scenari da includere dal caricamento</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8677"/>
@@ -35083,7 +35287,7 @@ database is loaded, regardless of whether they are included the simulator or not
 These paths apply to all Flight Simulators like MSFS (extending the directory &quot;Community&quot;) and 
 X-Plane (extending the directory &quot;Custom Scenery&quot;). Note that these entries are always read last.
 You have to reload the scenery library so that the changes take effect.</source>
-        <translation type="unfinished">Tutti i componenti aggiuntivi di questo elenco saranno inclusi nella cartella scenari quando viene caricato il database
+        <translation>Tutti i componenti aggiuntivi di questo elenco saranno inclusi nella Libreria Scenari quando viene caricato il database
  di Little Navmap indipendentemente dal fatto che siano inclusi o meno nel simulatore.
 Questi percorsi si applicano a tutti i simulatori di volo come MSFS (estendendo la directory &quot;Community&quot;) e
 X-Plane (estendendo la directory &quot;Custom Scenery&quot;). Si noti che queste voci vengono sempre lette per ultime.
@@ -35099,7 +35303,7 @@ X-Plane (estendendo la directory &quot;Custom Scenery&quot;). Si noti che queste
     </message>
     <message>
         <source>Change colors, symbols and texts for marks, user aircraft and more.</source>
-        <translation type="vanished">Cambia colori, simboli e testi per marcatori, aereo utente e altro ancora.</translation>
+        <translation type="vanished">Cambia colori, simboli e testi per indicatori, aereo utente e altro ancora.</translation>
     </message>
     <message>
         <source>Map Display Online</source>
@@ -35218,7 +35422,7 @@ riconoscimento componenti aggiuntivi.</translation>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="749"/>
         <source>Map Navigation Aids</source>
-        <translation>Aiuti alla Navigazione nella Mappa</translation>
+        <translation>Radioassistenze nella Mappa</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="750"/>
@@ -35242,12 +35446,12 @@ Viene visualizzato solo se è abilitato anche &quot;Usa aree della mappa&quot; n
     </message>
     <message>
         <source>Screen Areas Marks</source>
-        <translation type="vanished">Marcatori Aree dello Schermo</translation>
+        <translation type="vanished">indicatori Aree dello Schermo</translation>
     </message>
     <message>
         <source>Shows corner marks to highlight the screen areas. Helps if map areas are used for touchscreen navigation.
 Only shown if &quot;Use map areas&quot; on page &quot;Map Navigation&quot; is enabled as well.</source>
-        <translation type="vanished">Mostra i marcatori degli angoli per evidenziare le aree dello schermo. Aiuta se le aree della mappa vengono utilizzate per la navigazione touchscreen.
+        <translation type="vanished">Mostra gli indicatori degli angoli per evidenziare le aree dello schermo. Aiuta se le aree della mappa vengono utilizzate per la navigazione touchscreen.
 Viene visualizzato solo se è abilitato anche &quot;Usa aree della mappa&quot; nella pagina &quot;Navigazione della mappa&quot;.</translation>
     </message>
     <message>
@@ -35497,48 +35701,53 @@ VORTAC, TACAN o NDB.</translation>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="1411"/>
         <source>Open options page &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Apri la pagina delle opzioni “%1”</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="1617"/>
         <source>Apply option changes?</source>
-        <translation type="unfinished"></translation>
+        <translation>Applicare le modifiche alle opzioni?</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="1653"/>
         <source>Reset all option changes?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripristinare tutte le modifiche alle opzioni?</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="1674"/>
         <source>Reset all options back to default?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripristinare tutte le impostazioni predefinite?</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="1808"/>
         <source>You changed options that require a restart.
 Restart %1 now?</source>
-        <translation type="unfinished"></translation>
+        <translation>Hai modificato alcune impostazioni che richiedono il riavvio del sistema.
+Vuoi riavviare %1 adesso?</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="1820"/>
         <source>You changed options that need to reload the scenery library.
 
 Reload the scenery library later after restarting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hai modificato alcune opzioni che richiedono il ricaricamento della libreria degli scenarii.
+
+Ricarica la libreria degli scenary dopo aver riavviato il programma.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="1822"/>
         <location filename="../src/options/optionsdialog.cpp" line="1828"/>
         <source>Do not &amp;show this dialog again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Non &amp;mostrare più questo messaggio.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="1826"/>
         <source>You changed options that need to reload the scenery library.
 
 Open the dialog window &quot;Load Scenery Library&quot; now?</source>
-        <translation type="unfinished"></translation>
+        <translation>Hai modificato alcune opzioni che richiedono il ricaricamento della libreria degli scenari.
+
+Vuoi aprire ora la finestra di dialogo “Carica libreria degli scenari”?</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="2590"/>
@@ -35559,13 +35768,15 @@ Open the dialog window &quot;Load Scenery Library&quot; now?</source>
         <location filename="../src/options/optionsdialog.cpp" line="3497"/>
         <source>Using default user agent:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilizzo dell&apos;user agent predefinito:
+“%1”</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="3499"/>
         <source>User agent:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Agente utente:
+“%1”</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="3567"/>
@@ -35901,7 +36112,7 @@ nella pagina delle opzioni &quot;Unità&quot;.</translation>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="695"/>
         <source>Advanced</source>
-        <translation type="unfinished"></translation>
+        <translation>Avanzato</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="868"/>
@@ -35937,7 +36148,7 @@ Il valore è preceduto da &quot;ID&quot; e dipende dal simulatore.</translation>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="927"/>
         <source>Compass Rose Options and Labels</source>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni e Etichette della Rosa dei Venti</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="955"/>
@@ -35949,7 +36160,7 @@ come una piccola linea magenta.</translation>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="963"/>
         <source>Measurement Line Labels</source>
-        <translation type="unfinished"></translation>
+        <translation>Etichette delle Linee di Misurazione</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="972"/>
@@ -35981,7 +36192,7 @@ Mostra anche la frequenza se collegata a radioassistenza. </translation>
         <location filename="../src/options/optionsdialog.ui" line="7068"/>
         <location filename="../src/options/optionsdialog.cpp" line="650"/>
         <source>Elevation Profile</source>
-        <translation type="unfinished">Profilo Altimetrico</translation>
+        <translation>Profilo Altimetrico</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="1880"/>
@@ -36128,14 +36339,14 @@ Reimpostazione del tempo di aggiornamento a %1 secondi.</translation>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="3844"/>
         <source>Web Server is running at addresses:&lt;br/&gt;%1&lt;br/&gt;Click an address to open page.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il Server Web è attivo agli indirizzi: &lt;br/&gt;%1&lt;br/&gt;Clicca su un indirizzo per aprire la pagina.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="4037"/>
         <location filename="../src/options/optionsdialog.cpp" line="4048"/>
         <location filename="../src/options/optionsdialog.cpp" line="4059"/>
         <source>Selected font: </source>
-        <translation type="unfinished"></translation>
+        <translation>Carattere selezionato: </translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="4178"/>
@@ -36479,7 +36690,9 @@ Questo processo verrà eseguito in background e può richiedere un po &apos;di t
         <source>Select departure start position.
 This is the position where your aircraft is placed before startup.
 Aircraft is automatically placed in MSFS simulators. You have to select the start position manually in X-Plane.</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona la posizione di partenza.
+Si tratta della posizione in cui viene posizionato il tuo velivolo prima dell&apos;avvio.
+Nei simulatori MSFS il velivolo viene posizionato automaticamente. In X-Plane devi selezionare manualmente la posizione di partenza.</translation>
     </message>
     <message>
         <location filename="../src/route/parkingdialog.ui" line="54"/>
@@ -36606,101 +36819,101 @@ Lunghezza, Larghezza e Orientamento</translation>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="103"/>
         <source>Traffic Pattern %1 RW %2</source>
-        <translation type="unfinished">Circuito di Traffico %1 RW %2</translation>
+        <translation>Circuito di Traffico %1 RW %2</translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="103"/>
         <location filename="../src/common/mapmarkertypes.cpp" line="105"/>
         <source>R</source>
         <comment>Pattern direction</comment>
-        <translation type="unfinished">R</translation>
+        <translation>R</translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="103"/>
         <location filename="../src/common/mapmarkertypes.cpp" line="106"/>
         <source>L</source>
         <comment>Pattern direction</comment>
-        <translation type="unfinished"></translation>
+        <translation>L</translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="105"/>
         <source>Traffic Pattern %1 %2 RW %3</source>
-        <translation type="unfinished">Circuito di Traffico %1 %2 RW %3</translation>
+        <translation>Circuito di Traffico %1 %2 RW %3</translation>
     </message>
     <message>
         <source>User Holding %1 %2</source>
-        <translation type="obsolete">Circuito di attesa Utente a %1 %2</translation>
+        <translation type="vanished">Circuito di Attesa Utente %1 %2</translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="175"/>
         <location filename="../src/common/mapmarkertypes.cpp" line="179"/>
         <source>L</source>
         <comment>Holding direction</comment>
-        <translation type="unfinished"></translation>
+        <translation>L</translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="175"/>
         <location filename="../src/common/mapmarkertypes.cpp" line="179"/>
         <source>R</source>
         <comment>Holding direction</comment>
-        <translation type="unfinished">R</translation>
+        <translation>R</translation>
     </message>
     <message>
         <source>User Holding %1 %2 %3</source>
-        <translation type="obsolete">Circuito di attesa Utente %1 %2 %3</translation>
+        <translation type="vanished">Circuito di Attesa Utente %1 %2 %3</translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="175"/>
         <source>Holding Marker %1 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Indicatori del Circuito di Attesa %1 %2</translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="178"/>
         <source>Holding Marker %1 %2 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Indicatori del Circuito di Attesa %1 %2 %3</translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="336"/>
         <location filename="../src/common/mapmarkertypes.cpp" line="346"/>
         <source>, </source>
-        <translation type="unfinished">, </translation>
+        <translation>, </translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="336"/>
         <source> and </source>
-        <translation type="unfinished"> e </translation>
+        <translation> e </translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="336"/>
         <source> %1</source>
-        <translation type="unfinished"> %1</translation>
+        <translation> %1</translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="352"/>
         <source>Range Rings %1</source>
-        <translation type="unfinished">Anelli di Distanza %1</translation>
+        <translation>Anelli di Distanza %1</translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="354"/>
         <source>Range Rings %1 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Anelli di Distanza %1 %2</translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="409"/>
         <source>Measurement %1</source>
-        <translation type="unfinished">Misurazione %1</translation>
+        <translation>Misurazione %1</translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="411"/>
         <source>Measurement %1 %2</source>
-        <translation type="unfinished">Misurazione %1 %2</translation>
+        <translation>Misurazione %1 %2</translation>
     </message>
 </context>
 <context>
     <name>PatternMarkerDialog</name>
     <message>
         <source>Little Navmap - Add Airport Traffic Pattern</source>
-        <translation type="obsolete">Little Navmap - Aggiungi Circuito di Traffico Aeroportuale</translation>
+        <translation type="vanished">Little Navmap - Aggiungi Circuito di Traffico Aeroportuale</translation>
     </message>
     <message>
         <source>&amp;Line Color</source>
@@ -36709,78 +36922,78 @@ Lunghezza, Larghezza e Orientamento</translation>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="303"/>
         <source>Left</source>
-        <translation type="unfinished">Sinistra</translation>
+        <translation>Sinistra</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="308"/>
         <source>Right</source>
-        <translation type="unfinished">Destra</translation>
+        <translation>Destra</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="292"/>
         <source>&amp;Downwind to runway:</source>
-        <translation type="unfinished">&amp;Sottovento pista:</translation>
+        <translation>&amp;Sottovento pista:</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="14"/>
         <source>Little Navmap - Add Traffic Pattern</source>
-        <translation type="unfinished"></translation>
+        <translation>Little Navmap - Aggiungi Circuito di Traffico</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="49"/>
         <source>Ignore base leg to runway distance and calculate it using 45° from runway end to downwind leg</source>
-        <translation type="unfinished">Ignora la distanza della base dalla pista e calcola usando 45 ° dalla fine della pista al sottovento</translation>
+        <translation>Ignora la distanza della base dalla pista e calcola usando 45° dalla fine pista al sottovento</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="52"/>
         <source>&amp;Base 45° after threshold</source>
-        <translation type="unfinished">&amp;Base 45° dopo soglia pista</translation>
+        <translation>&amp;Base 45° dopo soglia pista</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="62"/>
         <source>&amp;Color</source>
-        <translation type="unfinished">&amp;Colore</translation>
+        <translation>&amp;Colore</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="107"/>
         <source>&amp;Base leg to runway threshold:</source>
-        <translation type="unfinished">Segmento &amp;Base alla soglia pista:</translation>
+        <translation>Segmento &amp;Base alla soglia pista:</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="250"/>
         <source>&amp;Turn direction:</source>
-        <translation type="unfinished">Direzione di &amp;Virata:</translation>
+        <translation>Direzione di &amp;Virata:</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="225"/>
         <source>Pattern altitude above airport elevation</source>
-        <translation type="unfinished">Altitudine del circuito sopra l&apos;altezza dell&apos;aeroporto</translation>
+        <translation>Altitudine del circuito sopra l&apos;altezza dell&apos;aeroporto</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="231"/>
         <source> %alt%</source>
-        <translation type="unfinished"> %alt%</translation>
+        <translation> %alt%</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="134"/>
         <source>&amp;Runways:</source>
-        <translation type="unfinished">&amp;Piste:</translation>
+        <translation>&amp;Piste:</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="316"/>
         <source>Show arrows indicating recommended entry end exit paths</source>
-        <translation type="unfinished">Mostra le frecce che indicano i percorsi di entrata e uscita consigliati</translation>
+        <translation>Mostra le frecce che indicano i percorsi di entrata e uscita consigliati</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="319"/>
         <source>&amp;Entry and exit indicators</source>
-        <translation type="unfinished">Indicatori di &amp;Entrata e Uscita</translation>
+        <translation>Indicatori di &amp;Entrata e Uscita</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="196"/>
         <source>Distance from turn to final to runway end, 
 i.e. length of the final segment</source>
-        <translation type="unfinished">Distanza dalla virata verso il finale dal fine pista, 
+        <translation>Distanza dalla virata verso il finale dal fine pista, 
 cioè lunghezza del segmento finale</translation>
     </message>
     <message>
@@ -36788,34 +37001,34 @@ cioè lunghezza del segmento finale</translation>
         <location filename="../src/marker/patternmarkerdialog.ui" line="75"/>
         <location filename="../src/marker/patternmarkerdialog.ui" line="203"/>
         <source> %dist%</source>
-        <translation type="unfinished"> %dist%</translation>
+        <translation> %dist%</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="260"/>
         <source>Pattern &amp;altitude:</source>
-        <translation type="unfinished">&amp;Altitudine Circuito:</translation>
+        <translation>&amp;Altitudine Circuito:</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="69"/>
         <source>Distance from runway to downwind leg</source>
-        <translation type="unfinished">Distanza dalla pista del sottovento</translation>
+        <translation>Distanza dalla pista del sottovento</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="97"/>
         <source>&amp;Departure from threshold:</source>
-        <translation type="unfinished">&amp;Partenza dalla soglia pista:</translation>
+        <translation>&amp;Partenza dalla soglia pista:</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="20"/>
         <source>Distance from runway threshold to turn to crosswind. 
 Measured from the start of the runway, i.e. the end of the final leg.</source>
-        <translation type="unfinished">Distanza dalla soglia pista alla virata della controbase. 
+        <translation>Distanza dalla soglia pista alla virata della controbase. 
 Misurata dall&apos;inizio della pista, cioè dalla fine dell&apos;ultimo tratto.</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.cpp" line="40"/>
         <source>Traffic Pattern</source>
-        <translation type="unfinished">Circuiti di Traffico</translation>
+        <translation>Circuiti di Traffico</translation>
     </message>
 </context>
 <context>
@@ -36921,12 +37134,12 @@ Misurata dall&apos;inizio della pista, cioè dalla fine dell&apos;ultimo tratto.
     <message>
         <location filename="../src/perf/perfmergedialog.ui" line="1538"/>
         <source>Operations</source>
-        <translation type="unfinished">Operazioni</translation>
+        <translation>Operazioni</translation>
     </message>
     <message>
         <location filename="../src/perf/perfmergedialog.ui" line="1559"/>
         <source>Set all to:</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta tutto a:</translation>
     </message>
     <message>
         <location filename="../src/perf/perfmergedialog.ui" line="1566"/>
@@ -36956,12 +37169,12 @@ Misurata dall&apos;inizio della pista, cioè dalla fine dell&apos;ultimo tratto.
     <message>
         <location filename="../src/perf/perfmergedialog.ui" line="69"/>
         <source>Fuel and Aircraft Values</source>
-        <translation type="unfinished"></translation>
+        <translation>Valori Carburante e Aereo</translation>
     </message>
     <message>
         <location filename="../src/perf/perfmergedialog.ui" line="95"/>
         <source>Value Collected from Flight</source>
-        <translation type="unfinished"></translation>
+        <translation>Dati raccolti durante il volo</translation>
     </message>
     <message>
         <location filename="../src/perf/perfmergedialog.ui" line="390"/>
@@ -37037,7 +37250,7 @@ Misurata dall&apos;inizio della pista, cioè dalla fine dell&apos;ultimo tratto.
     <message>
         <location filename="../src/perf/perfmergedialog.cpp" line="46"/>
         <source>Ok and &amp;Save</source>
-        <translation type="unfinished"></translation>
+        <translation>OK e &amp;Salva</translation>
     </message>
     <message>
         <location filename="../src/perf/perfmergedialog.cpp" line="197"/>
@@ -37047,7 +37260,7 @@ Misurata dall&apos;inizio della pista, cioè dalla fine dell&apos;ultimo tratto.
     <message>
         <location filename="../src/perf/perfmergedialog.cpp" line="198"/>
         <source> Go to main menu &quot;Aircraft&quot;, select &quot;Edit Aircraft Performance&quot; and correct this in the edit dialog window.</source>
-        <translation type="unfinished"></translation>
+        <translation> Vai al menu principale “Aereo”, seleziona “Modifica le Prestazioni dell&apos;Aereo” e correggi questo dato nella finestra di dialogo di modifica.</translation>
     </message>
     <message>
         <location filename="../src/perf/perfmergedialog.cpp" line="201"/>
@@ -37097,37 +37310,37 @@ Misurata dall&apos;inizio della pista, cioè dalla fine dell&apos;ultimo tratto.
         <translation>Opzioni</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="41"/>
+        <location filename="../src/print/printdialog.ui" line="98"/>
         <source>Include estimated fuel consumption, trip and block fuel if aircraft performance is loaded.</source>
         <translation>Include il consumo stimato di carburante, viaggio e carburante ai blocchi se vengono caricate le prestazione dell&apos;aeromobile.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="44"/>
+        <location filename="../src/print/printdialog.ui" line="101"/>
         <source>Print fuel &amp;report</source>
         <translation>Stampa &amp;report carburante</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="54"/>
+        <location filename="../src/print/printdialog.ui" line="72"/>
         <source>Start a new page after each chapter.</source>
         <translation>Inizia una nuova pagina dopo ogni capitolo.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="57"/>
+        <location filename="../src/print/printdialog.ui" line="75"/>
         <source>&amp;New page after each chapter</source>
         <translation>&amp;Nuova pagina dopo ogni capitolo</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="67"/>
+        <location filename="../src/print/printdialog.ui" line="85"/>
         <source>Include a header which shows total distance, flight time and procedures.</source>
         <translation>Include un&apos;intestazione che mostra la distanza totale, il tempo di volo e le procedure.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="70"/>
+        <location filename="../src/print/printdialog.ui" line="88"/>
         <source>Print table &amp;header</source>
         <translation>Stampa &amp;intestazione tabella</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="86"/>
+        <location filename="../src/print/printdialog.ui" line="47"/>
         <source>Overall text size in the document</source>
         <translation>Dimensione complessiva del testo nel documento</translation>
     </message>
@@ -37137,22 +37350,22 @@ Misurata dall&apos;inizio della pista, cioè dalla fine dell&apos;ultimo tratto.
         <translation>Piano di volo</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="159"/>
+        <location filename="../src/print/printdialog.ui" line="164"/>
         <source>Include the flight plan</source>
         <translation>Include il piano di volo</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="178"/>
+        <location filename="../src/print/printdialog.ui" line="215"/>
         <source>Text size for the flight plan</source>
         <translation>Dimensione del testo per il piano di volo</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="223"/>
+        <location filename="../src/print/printdialog.ui" line="154"/>
         <source>Select Flight Plan &amp;Columns to Print:</source>
         <translation>Seleziona le &amp;Colonne del Piano di Volo da Stampare:</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="233"/>
+        <location filename="../src/print/printdialog.ui" line="177"/>
         <source>Select columns from the flight plan table to include in the printout.
 Note that the order of columns is as selected in the flight plan table.</source>
         <oldsource>Select columns from the flight plan table to include in the print</oldsource>
@@ -37160,114 +37373,114 @@ Note that the order of columns is as selected in the flight plan table.</source>
 Notare che l&apos;ordine delle colonne è quello selezionato nella tabella del piano di volo.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="272"/>
+        <location filename="../src/print/printdialog.ui" line="245"/>
         <source>Departure Airport</source>
         <translation>Aeroporto di Partenza</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="293"/>
+        <location filename="../src/print/printdialog.ui" line="266"/>
         <source>Print the departure airport information as shown in the dock window &quot;Information&quot; on tab &quot;Airport&quot;.</source>
         <translation>Stampa le informazioni dell&apos;aeroporto di partenza come mostrato nella finestra &quot;Informazioni&quot; nella scheda &quot;Aeroporto&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="296"/>
-        <location filename="../src/print/printdialog.ui" line="416"/>
+        <location filename="../src/print/printdialog.ui" line="269"/>
+        <location filename="../src/print/printdialog.ui" line="389"/>
         <source>&amp;Overview</source>
         <translation>&amp;Panoramica</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="306"/>
+        <location filename="../src/print/printdialog.ui" line="279"/>
         <source>Print runway information for the departure airport as shown in the dock window &quot;Information&quot; on tab &quot;Runways&quot;.</source>
         <translation>Stampa le informazioni della pista dell&apos;aeroporto di partenza come mostrato nella finestra &quot;Informazioni&quot; nella scheda &quot;Piste&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="309"/>
-        <location filename="../src/print/printdialog.ui" line="429"/>
+        <location filename="../src/print/printdialog.ui" line="282"/>
+        <location filename="../src/print/printdialog.ui" line="402"/>
         <source>&amp;Runways / Helipads</source>
         <translation>&amp;Piste / Helipads</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="327"/>
-        <location filename="../src/print/printdialog.ui" line="447"/>
+        <location filename="../src/print/printdialog.ui" line="300"/>
+        <location filename="../src/print/printdialog.ui" line="420"/>
         <source>&amp;Include runways with soft surface</source>
         <translation>&amp;Includi piste con superficie morbida</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="344"/>
-        <location filename="../src/print/printdialog.ui" line="464"/>
+        <location filename="../src/print/printdialog.ui" line="317"/>
+        <location filename="../src/print/printdialog.ui" line="437"/>
         <source>&amp;Detailed runway information</source>
         <translation>&amp;Informazioni dettagliate sulla pista</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="353"/>
-        <location filename="../src/print/printdialog.ui" line="473"/>
+        <location filename="../src/print/printdialog.ui" line="326"/>
+        <location filename="../src/print/printdialog.ui" line="446"/>
         <source>Print airport communication frequencies as shown in the dock window &quot;Information&quot; on tab &quot;Com&quot;.</source>
         <translation>Stampa le frequenze di comunicazione dell&apos;aeroporto come mostrato nella finestra &quot;Informazioni&quot; nella scheda &quot;Com&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="356"/>
-        <location filename="../src/print/printdialog.ui" line="476"/>
+        <location filename="../src/print/printdialog.ui" line="329"/>
+        <location filename="../src/print/printdialog.ui" line="449"/>
         <source>&amp;COM frequencies</source>
         <translation>Frequenze &amp;COM</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="366"/>
-        <location filename="../src/print/printdialog.ui" line="486"/>
+        <location filename="../src/print/printdialog.ui" line="339"/>
+        <location filename="../src/print/printdialog.ui" line="459"/>
         <source>Include procedure information as shown in the dock window &quot;Information&quot; on tab &quot;Procedures&quot;.</source>
         <translation>Include informazioni sulla procedura come mostrato nella finestra &quot;Informazioni&quot; nella scheda &quot;Procedure&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="369"/>
-        <location filename="../src/print/printdialog.ui" line="489"/>
+        <location filename="../src/print/printdialog.ui" line="342"/>
+        <location filename="../src/print/printdialog.ui" line="462"/>
         <source>&amp;Procedures</source>
         <oldsource>&amp;Approaches</oldsource>
         <translation>&amp;Procedure</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="376"/>
+        <location filename="../src/print/printdialog.ui" line="349"/>
         <source>Print decoded weather information for the departure airport as shown in the dock window &quot;Information&quot; on tab &quot;Weather&quot;. This will include the same weather stations as the tab &quot;Weather&quot;.</source>
         <translation>Stampa le informazioni meteo decodificate per l&apos;aeroporto di partenza come mostrato nella finestra &quot;Informazioni&quot; nella scheda &quot;Meteo&quot;. Questo includerà le stesse stazioni meteorologiche della scheda &quot;Meteo&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="379"/>
-        <location filename="../src/print/printdialog.ui" line="499"/>
+        <location filename="../src/print/printdialog.ui" line="352"/>
+        <location filename="../src/print/printdialog.ui" line="472"/>
         <source>&amp;Weather</source>
         <translation>&amp;Meteo</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="392"/>
+        <location filename="../src/print/printdialog.ui" line="365"/>
         <source>Destination Airport</source>
         <translation>Aeroporto Destinazione</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="413"/>
+        <location filename="../src/print/printdialog.ui" line="386"/>
         <source>Print the destination airport information as shown in the dock window &quot;Information&quot; on tab &quot;Airport&quot;.</source>
         <translation>Stampa le informazioni dell&apos;aeroporto di arrivo come mostrato nella finestra &quot;Informazioni&quot; nella scheda &quot;Aeroporto&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="426"/>
+        <location filename="../src/print/printdialog.ui" line="399"/>
         <source>Print runway information for the destination airport as shown in the dock window &quot;Information&quot; on tab &quot;Runways&quot;.</source>
         <translation>Stampa le informazioni della pista dell&apos;aeroporto di arrivo come mostrato nella finestra &quot;Informazioni&quot; nella scheda &quot;Piste&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="496"/>
+        <location filename="../src/print/printdialog.ui" line="469"/>
         <source>Print decoded weather information for the destination airport as shown in the dock window &quot;Information&quot; on tab &quot;Weather&quot;. This will include the same weather stations as the tab &quot;Weather&quot;.</source>
         <translation>Stampa le informazioni meteo decodificate per l&apos;aeroporto di arrivo come mostrato nella finestra &quot;Informazioni&quot; nella scheda &quot;Meteo&quot;. Questo includerà le stesse stazioni meteorologiche della scheda &quot;Meteo&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="162"/>
+        <location filename="../src/print/printdialog.ui" line="167"/>
         <source>Print &amp;flight plan table</source>
         <translation>Stampa tabella &amp;Piano di Volo</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="89"/>
-        <location filename="../src/print/printdialog.ui" line="181"/>
+        <location filename="../src/print/printdialog.ui" line="50"/>
+        <location filename="../src/print/printdialog.ui" line="218"/>
         <source> %</source>
         <translation> %</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="92"/>
-        <location filename="../src/print/printdialog.ui" line="184"/>
+        <location filename="../src/print/printdialog.ui" line="53"/>
+        <location filename="../src/print/printdialog.ui" line="221"/>
         <source>Text size </source>
         <translation>Dimensione testo </translation>
     </message>
@@ -37620,7 +37833,7 @@ Notare che l&apos;ordine delle colonne è quello selezionato nella tabella del p
     <message>
         <location filename="../src/search/proceduresearch.cpp" line="264"/>
         <source>Click here to show airport on the map and in information.</source>
-        <translation type="unfinished"></translation>
+        <translation>Clicca qui per visualizzare l&apos;aeroporto sulla mappa e nelle informazioni.</translation>
     </message>
     <message>
         <location filename="../src/search/proceduresearch.cpp" line="599"/>
@@ -37875,23 +38088,25 @@ Usare veramente?</translation>
         <location filename="../src/search/proceduresearch.cpp" line="1152"/>
         <source>Ident /
 ARINC Approach Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Identificativo /
+Tipo di Avvicinamento ARINC</translation>
     </message>
     <message>
         <location filename="../src/search/proceduresearch.cpp" line="1154"/>
         <source>ICAO ident of the navaid and
 ARINC Approach Type for approaches.</source>
-        <translation type="unfinished"></translation>
+        <translation>Codice ICAO dell&apos;aiuto alla navigazione e
+tipo di avvicinamento ARINC per gli avvicinamenti.</translation>
     </message>
     <message>
         <location filename="../src/search/proceduresearch.cpp" line="1489"/>
         <source>&amp;Select %1 and %2 as Destination</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Seleziona %1 e %2 come Destinazione</translation>
     </message>
     <message>
         <location filename="../src/search/proceduresearch.cpp" line="1492"/>
         <source>&amp;Select %1 and %2 as Departure</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Seleziona %1 e %2 come Partenza</translation>
     </message>
     <message>
         <location filename="../src/search/proceduresearch.cpp" line="1669"/>
@@ -38146,7 +38361,9 @@ Mostrato in discesa solo in corrispondenza del simbolo dell&apos;aeromobile uten
         <source>Light green ground display showing the maximum elevation
 within the buffer radius given in options page &quot;Elevation Data&quot;.
 Needs GLOBE offline elevation data installed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizzazione su sfondo verde chiaro che mostra l&apos;elevazione massima
+all&apos;interno del raggio di buffer specificato nella pagina delle opzioni “Dati di elevazione”.
+È necessario che siano installati i dati di elevazione offline di GLOBE.</translation>
     </message>
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="104"/>
@@ -38185,13 +38402,14 @@ Needs GLOBE offline elevation data installed.</source>
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="37"/>
         <source> - Elevation Profile Display Options</source>
-        <translation type="unfinished"></translation>
+        <translation> - Opzioni di Visualizzazione del Profilo Altimetrico</translation>
     </message>
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="38"/>
         <source>Select options for Elevation Profile.
 More settings in options on pages &quot;Elevation Profile&quot; and &quot;Elevation Data&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona le opzioni relative al Profilo Altimetrico.
+Ulteriori impostazioni sono disponibili nelle Opzioni delle pagine “Profilo altimetrico” e “Dati altimetrici”.</translation>
     </message>
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="60"/>
@@ -38258,7 +38476,7 @@ More settings in options on pages &quot;Elevation Profile&quot; and &quot;Elevat
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="93"/>
         <source>Ground maximum</source>
-        <translation type="unfinished"></translation>
+        <translation>Valore massimo al suolo</translation>
     </message>
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="97"/>
@@ -38341,12 +38559,12 @@ More settings in options on pages &quot;Elevation Profile&quot; and &quot;Elevat
     <message>
         <location filename="../src/profile/profilescrollarea.cpp" line="59"/>
         <source>Zoom vertically into the elevation profile (Ctrl+Mouse Wheel)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingrandisci verticalmente il profilo altimetrico (Ctrl + Rotellina del Mouse)</translation>
     </message>
     <message>
         <location filename="../src/profile/profilescrollarea.cpp" line="61"/>
         <source>Zoom vertically into the elevation profile (Shift+Mouse Wheel)</source>
-        <translation type="unfinished">Zoom verticalmente nel profilo altimetrico (Shift+Mouse Wheel)</translation>
+        <translation>Ingrandisci verticalmente il profilo altimetrico (Ctrl + Rotellina del Mouse)</translation>
     </message>
     <message>
         <location filename="../src/profile/profilescrollarea.cpp" line="84"/>
@@ -38498,30 +38716,33 @@ More settings in options on pages &quot;Elevation Profile&quot; and &quot;Elevat
     <message>
         <location filename="../src/profile/profilewidget.cpp" line="1878"/>
         <source> Initializing ... </source>
-        <translation type="unfinished"></translation>
+        <translation> Inizializzazione in corso ... </translation>
     </message>
     <message>
         <location filename="../src/profile/profilewidget.cpp" line="1896"/>
         <source>No Flight Plan.
 A departure and destination, as well as a valid elevation profile, are needed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nessun Piano di Volo.
+Sono necessari un punto di partenza e una destinazione, oltre a un profilo altimetrico valido.</translation>
     </message>
     <message>
         <location filename="../src/profile/profilewidget.cpp" line="1917"/>
         <source>The flight plan is not valid.
 A departure and destination, as well as a valid elevation profile, are needed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il Piano di Volo.non è valido
+Sono necessari un punto di partenza e una destinazione, oltre a un profilo altimetrico valido.</translation>
     </message>
     <message>
         <location filename="../src/profile/profilewidget.cpp" line="1921"/>
         <source>
 Flight plan legs should not be longer than %1 NM when using the online elevation data.</source>
-        <translation type="unfinished"></translation>
+        <translation>
+Le tratte del piano di volo non devono superare il %1 NM quando si utilizzano i dati altimetrici online.</translation>
     </message>
     <message>
         <location filename="../src/profile/profilewidget.cpp" line="1939"/>
         <source> Calculating elevation profile ... </source>
-        <translation type="unfinished"></translation>
+        <translation> Calcolo del profilo altimetrico ... </translation>
     </message>
     <message>
         <location filename="../src/profile/profilewidget.cpp" line="2612"/>
@@ -38570,7 +38791,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/profile/profilewidget.cpp" line="2674"/>
         <source>Ground max. in %1 radius: </source>
-        <translation type="unfinished"></translation>
+        <translation>Max. al suolo nel raggio di %1: </translation>
     </message>
     <message>
         <location filename="../src/profile/profilewidget.cpp" line="2679"/>
@@ -38727,17 +38948,17 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/formatter.cpp" line="72"/>
         <source>Invalid time zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuso orario non valido</translation>
     </message>
     <message>
         <location filename="../src/common/formatter.cpp" line="86"/>
         <source>%1%L2:%L3</source>
-        <translation type="unfinished"></translation>
+        <translation>%1%L2:%L3</translation>
     </message>
     <message>
         <location filename="../src/common/formatter.cpp" line="87"/>
         <source>+</source>
-        <translation type="unfinished">+</translation>
+        <translation>+</translation>
     </message>
     <message>
         <location filename="../src/common/formatter.cpp" line="102"/>
@@ -38847,27 +39068,27 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/formatter.cpp" line="174"/>
         <source>Valid: %1 (%2).</source>
-        <translation type="unfinished"></translation>
+        <translation>Valido: %1 (%2).</translation>
     </message>
     <message>
         <location filename="../src/common/formatter.cpp" line="176"/>
         <source>Valid: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Valido: %1.</translation>
     </message>
     <message>
         <location filename="../src/common/formatter.cpp" line="180"/>
         <source>Valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Valido.</translation>
     </message>
     <message>
         <location filename="../src/common/formatter.cpp" line="186"/>
         <source> Country: %1</source>
-        <translation type="unfinished"></translation>
+        <translation> Paese: %1</translation>
     </message>
     <message>
         <location filename="../src/common/formatter.cpp" line="188"/>
         <source> Not inside a country.</source>
-        <translation type="unfinished"></translation>
+        <translation> Non all’interno di un paese.</translation>
     </message>
     <message>
         <source>Coordinates are valid: %1 (%2)</source>
@@ -40540,7 +40761,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="826"/>
         <source>Middle marker as waypoint</source>
-        <translation>Marcatore centrale come punto rotta</translation>
+        <translation>indicatore centrale come punto rotta</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="828"/>
@@ -40550,7 +40771,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="830"/>
         <source>Outer marker as waypoint</source>
-        <translation>Marcatore esterno come punto rotta</translation>
+        <translation>indicatore esterno come punto rotta</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="832"/>
@@ -42238,25 +42459,25 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="902"/>
         <source>H</source>
         <comment>Helipad type</comment>
-        <translation type="unfinished"></translation>
+        <translation>H</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="904"/>
         <source>Square</source>
         <comment>Helipad type</comment>
-        <translation type="unfinished"></translation>
+        <translation>Quadrato</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="906"/>
         <source>Circle</source>
         <comment>Helipad type</comment>
-        <translation type="unfinished"></translation>
+        <translation>Circolare</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="908"/>
         <source>Medical</source>
         <comment>Helipad type</comment>
-        <translation type="unfinished"></translation>
+        <translation>Medicale</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1179"/>
@@ -42321,22 +42542,22 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="1808"/>
         <source>Holding marker at %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Indicatori del Circuito di Attesa a %1</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="2652"/>
         <source>Runway %1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Pista %1/%2</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="2657"/>
         <source>%1/%2</source>
-        <translation type="unfinished">%1/%2</translation>
+        <translation>%1/%2</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="2662"/>
         <source>Runway %1</source>
-        <translation type="unfinished">Pista %1</translation>
+        <translation>Pista %1</translation>
     </message>
     <message>
         <source>L</source>
@@ -42427,7 +42648,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="1452"/>
         <source>%1 to %2</source>
-        <translation type="unfinished">%1 a %2</translation>
+        <translation>%1 a %2</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1615"/>
@@ -42910,7 +43131,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/proctypes.cpp" line="1265"/>
         <source> (behind active)</source>
-        <translation type="unfinished"></translation>
+        <translation> (dietro quello attivo)</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="1398"/>
@@ -43130,7 +43351,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     </message>
     <message>
         <source>&lt;table&gt;&lt;tbody&gt;&lt;tr&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;Files:&lt;/b&gt;&lt;/td&gt;    &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L6&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;VOR:&lt;/b&gt;&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L8&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;Markers:&lt;/b&gt;&lt;/td&gt;     &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L11&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;Airports:&lt;/b&gt;&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L7&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;ILS:&lt;/b&gt;&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L9&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;Waypoints:&lt;/b&gt;&lt;/td&gt;  &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L12&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt; &lt;td width=&quot;60&quot;&gt;&lt;/td&gt;&lt;td width=&quot;60&quot;&gt;&lt;/td&gt;&lt;td width=&quot;60&quot;&gt;&lt;b&gt;NDB:&lt;/b&gt;&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L10&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;Airspaces:&lt;/b&gt;&lt;/td&gt;  &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L13&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</source>
-        <translation type="vanished">&lt;table&gt;&lt;tbody&gt;&lt;tr&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;Files:&lt;/b&gt;&lt;/td&gt;    &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L6&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;VOR:&lt;/b&gt;&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L8&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;Marcatori:&lt;/b&gt;&lt;/td&gt;     &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L11&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;Aeroporti:&lt;/b&gt;&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L7&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;ILS:&lt;/b&gt;&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L9&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;Punti rotta:&lt;/b&gt;&lt;/td&gt;  &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L12&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt; &lt;td width=&quot;60&quot;&gt;&lt;/td&gt;&lt;td width=&quot;60&quot;&gt;&lt;/td&gt;&lt;td width=&quot;60&quot;&gt;&lt;b&gt;NDB:&lt;/b&gt;&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L10&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;Spazi aerei:&lt;/b&gt;&lt;/td&gt;  &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L13&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</translation>
+        <translation type="vanished">&lt;table&gt;&lt;tbody&gt;&lt;tr&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;Files:&lt;/b&gt;&lt;/td&gt;    &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L6&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;VOR:&lt;/b&gt;&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L8&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;indicatori:&lt;/b&gt;&lt;/td&gt;     &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L11&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;Aeroporti:&lt;/b&gt;&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L7&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;ILS:&lt;/b&gt;&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L9&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;Punti rotta:&lt;/b&gt;&lt;/td&gt;  &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L12&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt; &lt;td width=&quot;60&quot;&gt;&lt;/td&gt;&lt;td width=&quot;60&quot;&gt;&lt;/td&gt;&lt;td width=&quot;60&quot;&gt;&lt;b&gt;NDB:&lt;/b&gt;&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L10&lt;/td&gt; &lt;td width=&quot;60&quot;&gt;&lt;b&gt;Spazi aerei:&lt;/b&gt;&lt;/td&gt;  &lt;td width=&quot;60&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;%L13&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</translation>
     </message>
     <message>
         <source>&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Time:&lt;/b&gt; %2&lt;br/&gt;%3%4&lt;b&gt;Errors:&lt;/b&gt; %5&lt;br/&gt;&lt;br/&gt;&lt;big&gt;Found:&lt;/big&gt;&lt;/br&gt;</source>
@@ -43216,7 +43437,7 @@ Spaces are replaced with underscores.</oldsource>
     <message>
         <location filename="../src/main.cpp" line="252"/>
         <source>Initializing ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Inizializzazione in corso ... </translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="314"/>
@@ -43236,12 +43457,12 @@ Spaces are replaced with underscores.</oldsource>
     <message>
         <location filename="../src/main.cpp" line="401"/>
         <source>Checking navdata ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Verifica dei dati di navigazione ... </translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="404"/>
         <source>Checking databases ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Verifica del database ... </translation>
     </message>
     <message>
         <source>%1 - Error</source>
@@ -43797,7 +44018,7 @@ I formati sopra indicati devono essere inseriti esattamente come mostrato negli 
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="157"/>
         <source>&amp;Color</source>
-        <translation type="unfinished">&amp;Colore</translation>
+        <translation>&amp;Colore</translation>
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="164"/>
@@ -43815,12 +44036,13 @@ Se vuoto o non valido, ritorna al valore predefinito.</translation>
         <location filename="../src/marker/rangemarkerdialog.ui" line="217"/>
         <source>&amp;Do not show this dialog when using &quot;Shift+Click&quot; in the map
 and use settings as above.</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Non visualizzare questa finestra di dialogo quando si utilizza &quot;Maiusc+Click&quot; nella mappa
+e utilizzare le impostazioni indicate sopra.</translation>
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="235"/>
         <source>Leave the label field blank so that the name is automatically assigned based on airports or navigation aids at the range ring center.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lascia vuoto il campo “Etichetta” in modo che il nome venga assegnato automaticamente in base agli aeroporti o agli radioassistenze presenti al centro dell&apos;anello di portata.</translation>
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="214"/>
@@ -43858,7 +44080,7 @@ e utilizzare i raggi dell&apos;anello come sopra.</translation>
     <message>
         <location filename="../src/marker/rangemarkerdialog.cpp" line="85"/>
         <source>Range Rings</source>
-        <translation type="unfinished"></translation>
+        <translation>Anelli di Distanza</translation>
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.cpp" line="131"/>
@@ -44001,7 +44223,7 @@ Fai clic o ricarica per continuare.</translation>
     <message>
         <location filename="../src/route/route.cpp" line="3973"/>
         <source>FLIGHTPLAN</source>
-        <translation type="unfinished"></translation>
+        <translation>PIANO DI VOLO</translation>
     </message>
     <message>
         <source>, above ▼</source>
@@ -44319,23 +44541,24 @@ La rotta migliore verrà selezionata automaticamente.</translation>
         <location filename="../src/route/routecalcdialog.ui" line="345"/>
         <location filename="../src/route/routecalcdialog.ui" line="348"/>
         <source>Download NAT tracks now</source>
-        <translation type="unfinished"></translation>
+        <translation>Scarica subito i percorsi NAT</translation>
     </message>
     <message>
         <location filename="../src/route/routecalcdialog.ui" line="364"/>
         <source>Use downloaded NAT tracks.
 Best track will be selected automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilizza le tracce NAT scaricate.
+Verrà selezionata automaticamente la traccia migliore.</translation>
     </message>
     <message>
         <location filename="../src/route/routecalcdialog.ui" line="368"/>
         <source>Use downloaded NAT tracks.</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilizza le tracce NAT scaricate.</translation>
     </message>
     <message>
         <location filename="../src/route/routecalcdialog.ui" line="371"/>
         <source>&amp;Use NAT tracks</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Usa rotte NAT</translation>
     </message>
     <message>
         <location filename="../src/route/routecalcdialog.ui" line="378"/>
@@ -44525,7 +44748,7 @@ In caso contrario, le tracce non verranno utilizzate.</translation>
     <message>
         <location filename="../src/route/routecalcdialog.cpp" line="56"/>
         <source>Airways and tracks only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Solo aerovie e rotte.</translation>
     </message>
     <message>
         <location filename="../src/route/routecalcdialog.cpp" line="208"/>
@@ -44533,7 +44756,10 @@ In caso contrario, le tracce non verranno utilizzate.</translation>
 Best track will be selected automatically.
 Ensure to use the correct flight level.
 Otherwise, tracks will not be used.</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilizza le rotte NAT scaricate.
+Verrà selezionata automaticamente la rotta migliore.
+Assicurati di utilizzare il livello di volo corretto.
+In caso contrario, le rotte non verranno utilizzate.</translation>
     </message>
     <message>
         <location filename="../src/route/routecalcdialog.cpp" line="212"/>
@@ -45442,21 +45668,22 @@ o osservazioni inserite dall&apos;utente.</translation>
         <source>-
 </source>
         <comment>Replaces dash linefeed in table headers when printing</comment>
-        <translation type="unfinished"></translation>
+        <translation>-
+</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="600"/>
         <source>
 </source>
         <comment>Replaces linefeed in table headers when printing</comment>
-        <translation type="unfinished">
+        <translation>
 </translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="601"/>
         <source> </source>
         <comment>Linefeed replacement in table headers when printing</comment>
-        <translation type="unfinished"></translation>
+        <translation> </translation>
     </message>
     <message>
         <source>Set Departure and Destination</source>
@@ -45474,7 +45701,7 @@ o osservazioni inserite dall&apos;utente.</translation>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="2689"/>
         <source> - Flight Plan Table Display Options</source>
-        <translation type="unfinished"></translation>
+        <translation> - Opzioni di visualizzazione della tabella del piano di volo</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="2711"/>
@@ -45524,7 +45751,7 @@ Se non è disponibile, il vento viene preso dall&apos;aeroporto più vicino.</tr
     <message>
         <location filename="../src/route/routecontroller.cpp" line="3074"/>
         <source> (no range)</source>
-        <translation type="unfinished"> (nessuna distanza)</translation>
+        <translation> (nessuna distanza)</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="3080"/>
@@ -45534,17 +45761,17 @@ Se non è disponibile, il vento viene preso dall&apos;aeroporto più vicino.</tr
     <message>
         <location filename="../src/route/routecontroller.cpp" line="3090"/>
         <source> (not an airport)</source>
-        <translation type="unfinished"></translation>
+        <translation> (non è un aeroporto)</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="3124"/>
         <source>&amp;Files</source>
-        <translation type="unfinished">&amp;Files</translation>
+        <translation>&amp;Files</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="3155"/>
         <source>&amp;More</source>
-        <translation type="unfinished">&amp;Più</translation>
+        <translation>&amp;Più</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="3935"/>
@@ -45564,32 +45791,32 @@ Se non è disponibile, il vento viene preso dall&apos;aeroporto più vicino.</tr
     <message>
         <location filename="../src/route/routecontroller.cpp" line="4453"/>
         <source>Select destination runway.</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona pista di arrivo.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="4453"/>
         <source>Select destination airport and runway.</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona l&apos;aeroporto di destinazione e la pista.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="4490"/>
         <source>Destination changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Destinazione modificata</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="4545"/>
         <source>Select departure runway.</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona pista di partenza.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="4545"/>
         <source>Select departure airport and runway.</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona l&apos;aeroporto di partenza e la pista.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="4586"/>
         <source>Departure changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Partenza modificata</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="4877"/>
@@ -46072,26 +46299,31 @@ Ident/Freq./Dist./Posizionamento</translation>
         <location filename="../src/route/routecontroller.cpp" line="599"/>
         <source></source>
         <comment>Dash linefeed replacement in table headers when printing</comment>
-        <translation type="unfinished"></translation>
+        <translatorcomment>Sostituzione del carattere di avanzamento riga tratteggiato nelle intestazioni delle tabelle durante la stampa</translatorcomment>
+        <translation></translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="4454"/>
         <source>
 Select the airport to clear approach procedures or runway assignments.
 Selecting a runway from the list will insert additional waypoints for approach guidance in the flight plan.</source>
-        <translation type="unfinished"></translation>
+        <translation>
+Selezionare l&apos;aeroporto per definire le procedure di avvicinamento o l&apos;assegnazione delle piste.
+Selezionando una pista dall&apos;elenco, nel piano di volo verranno inseriti ulteriori punti rotta per la guida all&apos;avvicinamento.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="4546"/>
         <source>
 Select the airport to clear departure procedures or runway assignments.
 Selecting a runway from the list will insert additional waypoints for departure guidance in the flight plan.</source>
-        <translation type="unfinished"></translation>
+        <translation>
+Selezionare l&apos;aeroporto per espletare le procedure di partenza o per l&apos;assegnazione delle piste.
+Selezionando una pista dall&apos;elenco, nel piano di volo verranno inseriti ulteriori punti rotta per la guida alla partenza.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="5459"/>
         <source>Press &quot;Ctrl+E&quot; or double click to edit remarks.</source>
-        <translation type="unfinished"></translation>
+        <translation>Premere “Ctrl+E” o fare doppio clic per modificare gli indicatori.</translation>
     </message>
     <message>
         <source>Two letter region code of a navaid.</source>
@@ -46495,7 +46727,9 @@ Si raccomanda vivamente di mantenere abilitata l&apos;etichetta di errore.</tran
         <source>Turn instructions, flyover, related navaid for procedure legs or
 or remarks entered by user.
 Double click to edit remarks in table. Press &quot;Ctrl+E&quot; to open edit dialog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Istruzioni di virata, sorvolo, radioassistenze correlati per le tratte della procedura
+oppure note inserite dall&apos;utente.
+Fare doppio clic per modificare le note nella tabella. Premere “Ctrl+E” per aprire la finestra di dialogo di modifica.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="3034"/>
@@ -46939,13 +47173,16 @@ Continuare davvero?</translation>
         <source>One or more of the selected export formats are for X-Plane and
 &quot;Use Navigraph for all Features&quot; is selected in the menu &quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot;.
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Uno o più dei formati di esportazione selezionati sono destinati a X-Plane e
+l&apos;opzione “Utilizza Navigraph per tutte le funzionalità” è selezionata nel menu “Libreria Scenari” -&gt; “Navigraph”.
+</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="1475"/>
         <source>&quot;Use Navigraph for all Features&quot; is selected in the menu &quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot;.
 </source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;opzione “Usa Navigraph per tutte le funzionalità” è selezionata nel menu “Libreria Scenari” -&gt; “Navigraph”.
+</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="1542"/>
@@ -47065,7 +47302,7 @@ Continuare davvero?</translation>
         <location filename="../src/routeexport/routeexport.cpp" line="1334"/>
         <location filename="../src/routeexport/routeexport.cpp" line="1362"/>
         <source>Flight Plan</source>
-        <translation type="unfinished">Piano di volo</translation>
+        <translation>Piano di volo</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="418"/>
@@ -47091,12 +47328,12 @@ Continuare davvero?</translation>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="1308"/>
         <source>Aircraft Trail</source>
-        <translation type="unfinished">Traccia Aereo</translation>
+        <translation>Traccia Aereo</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="1372"/>
         <source>Flight plan saved as CSV.</source>
-        <translation type="unfinished"></translation>
+        <translation>Piano di volo salvato come CSV.</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="1419"/>
@@ -47108,12 +47345,12 @@ Continuare davvero?</translation>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="1428"/>
         <source>Flight plan has a zero cruise altitude which can cause issues with the selected export formats.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il piano di volo presenta un&apos;altitudine di crociera pari a zero, il che può causare problemi con i formati di esportazione selezionati.</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="1431"/>
         <source>Flight plan has a zero cruise altitude which can cause issues with the simulator.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il piano di volo prevede un&apos;altitudine di crociera pari a zero, il che può causare problemi con il simulatore.</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="1450"/>
@@ -47130,13 +47367,13 @@ Continuare davvero?</translation>
 &quot;Use Navigraph for Navaids and Procedures&quot; is selected in the menu &quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot;.
 </source>
         <translation type="vanished">Uno o più dei formati di esportazione selezionati sono per X-Plane e
-Nel menu &quot;Cartella Scenari&quot; -&gt; &quot;Navigraph&quot; è selezionato &quot;Utilizza Navigraph per Aiuti alla Navigazione e Procedure&quot;.
+Nel menu &quot;Libreria Scenari&quot; -&gt; &quot;Navigraph&quot; è selezionato &quot;Utilizza Navigraph per radioassistenze e Procedure&quot;.
 </translation>
     </message>
     <message>
         <source>&quot;Use Navigraph for Navaids and Procedures&quot; is selected in the menu &quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot;.
 </source>
-        <translation type="vanished">&quot;Utilizza Navigraph per Aiuti alla Navigazione e Procedure&quot; è selezionato nel menu &quot;Cartella Scenarti&quot; -&gt; &quot;Navigraph&quot;.
+        <translation type="vanished">&quot;Utilizza Navigraph per radioassistenze e Procedure&quot; è selezionato nel menu &quot;Cartella Scenarti&quot; -&gt; &quot;Navigraph&quot;.
 </translation>
     </message>
     <message>
@@ -47801,7 +48038,7 @@ Vecchio formato limitato.</translation>
     <message>
         <location filename="../src/routeexport/routeexportformat.cpp" line="348"/>
         <source>CSV format</source>
-        <translation type="unfinished"></translation>
+        <translation>Formato CSV</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexportformat.cpp" line="378"/>
@@ -48155,17 +48392,17 @@ Vecchio formato limitato.</translation>
     <message>
         <location filename="../src/route/routelabel.cpp" line="130"/>
         <source>Click here to show the departure airport on the map and in information.</source>
-        <translation type="unfinished"></translation>
+        <translation>Clicca qui per visualizzare l&apos;aeroporto di partenza sulla mappa e nelle informazioni.</translation>
     </message>
     <message>
         <location filename="../src/route/routelabel.cpp" line="135"/>
         <source>Click here to show the destination airport on the map and in information.</source>
-        <translation type="unfinished"></translation>
+        <translation>Clicca qui per visualizzare l&apos;aeroporto di destinazione sulla mappa e nelle informazioni.</translation>
     </message>
     <message>
         <location filename="../src/route/routelabel.cpp" line="145"/>
         <source>Click here to show the start position on the map.</source>
-        <translation type="unfinished"></translation>
+        <translation>Clicca qui per visualizzare la posizione di partenza sulla mappa.</translation>
     </message>
     <message>
         <location filename="../src/route/routelabel.cpp" line="474"/>
@@ -48281,7 +48518,7 @@ Vecchio formato limitato.</translation>
     <message>
         <location filename="../src/route/routelabel.cpp" line="712"/>
         <source>Flight Plan is not complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>Piano di Volo incompleto.</translation>
     </message>
     <message>
         <location filename="../src/route/routelabel.cpp" line="713"/>
@@ -48550,27 +48787,27 @@ Vecchio formato limitato.</translation>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.ui" line="167"/>
         <source>Ctrl+O</source>
-        <translation type="unfinished">Ctrl+O</translation>
+        <translation>Ctrl+O</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.ui" line="176"/>
         <source>&amp;Reset</source>
-        <translation type="unfinished">&amp;Ripristina</translation>
+        <translation>&amp;Ripristina</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.ui" line="179"/>
         <source>Reset Field to defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Ripristina i valori predefiniti del campo</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.ui" line="221"/>
         <source>&amp;Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Modifica</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.ui" line="224"/>
         <source>Edit field contents</source>
-        <translation type="unfinished"></translation>
+        <translation>Modifica il contenuto del campo</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.ui" line="227"/>
@@ -48839,7 +49076,16 @@ DESTNAME: Destination airport name
 AIRCRAFTTYPE: Aircraft ICAO type designator
 CRUISEALT: Cruise altitude</source>
         <comment>Do not translate the keywords</comment>
-        <translation type="unfinished"></translation>
+        <translation>Il modello viene utilizzato per generare i nomi dei file durante l&apos;esportazione dei piani di volo.
+L&apos;estensione del file, come “.lnmpln”, “.pln” o “.fgfp”, fa parte del modello.
+
+PLANTYPE: &quot;IFR&quot; o &quot;VFR&quot;
+DEPARTIDENT: Identificativo aeroporto di Partenza
+DEPARTNAME: Nome aeroporto di Partenza
+DESTIDENT: Identificativo aeroporto di Destinazione
+DESTNAME: Nome aeroporto di Destinazione
+AIRCRAFTTYPE: Codice identificativo ICAO del velivolo
+CRUISEALT: Altitudine di crociera</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.cpp" line="415"/>
@@ -48847,7 +49093,10 @@ CRUISEALT: Cruise altitude</source>
 Press &quot;Ctrl+E&quot; or double click to edit filename pattern.
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Errore: %1
+Premere “Ctrl+E” o fare doppio clic per modificare il modello del nome del file.
+
+%2</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.cpp" line="419"/>
@@ -48855,32 +49104,39 @@ Press &quot;Ctrl+E&quot; or double click to edit filename pattern.
 Press &quot;Ctrl+E&quot; or double click to edit filename pattern.
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Formato selezionato per l&apos;esportazione.
+Premere “Ctrl+E” o fare doppio clic per modificare il modello del nome file.
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.cpp" line="422"/>
         <source>Press &quot;Ctrl+E&quot; or double click to edit filename pattern.
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Premere “Ctrl+E” o fare doppio clic per modificare il modello del nome del file.
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.cpp" line="429"/>
         <source>Error: %1.
 Press &quot;Ctrl+E&quot; or double click to edit path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Errore: %1.
+Premere “Ctrl+E” o fare doppio clic per modificare il percorso.</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.cpp" line="431"/>
         <source>Format selected for export.
 Press &quot;Ctrl+E&quot; or double click to edit path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Formato selezionato per l&apos;esportazione.
+Premere “Ctrl+E” o fare doppio clic per modificare il percorso.</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.cpp" line="434"/>
         <location filename="../src/routeexport/routemultiexportdialog.cpp" line="564"/>
         <source>Press &quot;Ctrl+E&quot; or double click to edit path</source>
-        <translation type="unfinished"></translation>
+        <translation>Premere “Ctrl+E” o fare doppio clic per modificare il percorso</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.cpp" line="461"/>
@@ -48944,37 +49200,37 @@ ed Estensione</translation>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.cpp" line="894"/>
         <source>Path</source>
-        <translation type="unfinished"></translation>
+        <translation>Percorso</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.cpp" line="896"/>
         <source>Filename Pattern</source>
-        <translation type="unfinished"></translation>
+        <translation>Modello di nome del file</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.cpp" line="900"/>
         <source>&amp;Enable Export for &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Abilita Esportazione per &quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.cpp" line="901"/>
         <source>&amp;Select Export Path for &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Seleziona File di Esportazione per &quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.cpp" line="902"/>
         <source>&amp;Export Flight Plan for &quot;%1&quot; Now ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Esporta Piano di Volo per &quot;%1&quot; adesso ...</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.cpp" line="904"/>
         <source>&amp;Edit %1 for &quot;%2&quot; ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Modifica %1 per &quot;%2&quot; ...</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.cpp" line="905"/>
         <source>&amp;Reset %1 for &quot;%2&quot; ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ripristina %1 per &quot;%2&quot; ...</translation>
     </message>
     <message>
         <source>Select a %1 that will be used to export the flight plan</source>
@@ -49511,7 +49767,14 @@ li.unchecked::marker { content: &quot;\2610&quot;; }
 li.checked::marker { content: &quot;\2612&quot;; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Noto Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;meta charset=&quot;utf-8&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+hr { height: 1px; border-width: 0; }
+li.unchecked::marker { content: &quot;\2610&quot;; }
+li.checked::marker { content: &quot;\2612&quot;; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Noto Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/routestring/routestringdialog.ui" line="58"/>
@@ -49811,12 +50074,12 @@ durante la lettura di una descrizione in un piano di volo.</translation>
     <message>
         <location filename="../src/routestring/routestringdialog.cpp" line="355"/>
         <source>&amp;More</source>
-        <translation type="unfinished">&amp;Più</translation>
+        <translation>&amp;Più</translation>
     </message>
     <message>
         <location filename="../src/routestring/routestringdialog.cpp" line="381"/>
         <source>Use userpoints of type &quot;DME&quot;, &quot;NDB&quot;, &quot;Radio Range&quot;, &quot;TACAN&quot;, &quot;VORDME&quot;, &quot;VORTAC&quot;, &quot;VOR&quot;, &quot;VRP&quot; and &quot;Waypoint&quot; like navaids.</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilizza i punti utente di tipo “DME”, “NDB”, “Radio Range”, “TACAN”, “VORDME”, “VORTAC”, “VOR”, ‘VRP’ e “Punti rotta” come aiuti alla navigazione.</translation>
     </message>
     <message>
         <source>&amp;Advanced</source>
@@ -49840,7 +50103,11 @@ durante la lettura di una descrizione in un piano di volo.</translation>
     <message>
         <location filename="../src/routestring/routestringdialog.cpp" line="379"/>
         <source>Read and Write &amp;Userpoints</source>
-        <translation type="unfinished"></translation>
+        <translation>Lettura e Scrittura &amp;Punti utente</translation>
+    </message>
+    <message>
+        <source>Use userpoints of type &quot;Waypoint&quot;, &quot;VOR&quot;, &quot;NDB&quot; as &quot;VRP&quot; like navaids.</source>
+        <translation type="vanished">Utilizzare i punti utente di tipo “Punto rotta”, “VOR” e ‘NDB’ come “VRP”, alla stregua degli radioassistenze.</translation>
     </message>
     <message>
         <location filename="../src/routestring/routestringdialog.cpp" line="390"/>
@@ -50028,12 +50295,12 @@ Altrimenti gli aeroporti vengono aggiunti come puntirotta.</translation>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="14"/>
         <source>Little Navmap - Edit Position</source>
-        <translation type="unfinished">Little Navmap - Modifica Posizione</translation>
+        <translation>Little Navmap - Modifica Posizione</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="142"/>
         <source>Waypoint name</source>
-        <translation type="unfinished">Nome del punto rotta</translation>
+        <translation>Nome del punto rotta</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="169"/>
@@ -50042,27 +50309,31 @@ A short all upper case ident without spaces is recommended.
 
 Idents starting with &quot;WP&quot; followed by a number are automatically renamed to reflect flying order.
 Examples: &quot;WP0&quot;, &quot;WP2&quot; or &quot;WP10&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>ID richiesto per il punto rotta.
+Si consiglia di utilizzare un ID breve, tutto in maiuscolo e senza spazi.
+
+Gli ID che iniziano con “WP” seguito da un numero vengono rinominati automaticamente in base all&apos;ordine di volo.
+Esempi: “WP0”, ‘WP2’ o “WP10”.</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="197"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;An ident that begins with “WP” followed by a number is automatically renumbered according to the order in the flight plan. For example: “WP0” or “WP99.”&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Un identificativo che inizia con “WP” seguito da un numero viene automaticamente rinumerato in base all’ordine indicato nel piano di volo. Ad esempio: “WP0” o “WP99”.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="94"/>
         <source>&amp;Name:</source>
-        <translation type="unfinished">&amp;Nome:</translation>
+        <translation>&amp;Nome:</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="52"/>
         <source>&amp;Ident:</source>
-        <translation type="unfinished">&amp;Identificazione:</translation>
+        <translation>&amp;Identificativo:</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="23"/>
         <source>Optional two letter ICAO region of the waypoint.</source>
-        <translation type="unfinished">Regione ICAO di due lettere opzionale del punto rotta.</translation>
+        <translation>Regione ICAO di due lettere opzionale del punto rotta.</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="120"/>
@@ -50082,18 +50353,33 @@ Other formats:
 - Degrees and minutes in pair &quot;N6500 W08000&quot; or &quot;N6500/W08000&quot;
 - NAT type 5020N
 Formats above have to be given exactly as shown in the examples.</source>
-        <translation type="unfinished"></translation>
+        <translation>Formati di coordinate riconosciuti:
+- Gradi, minuti e secondi: N49° 26&apos; 41,57“ E9° 12&apos; 5,49” oppure 49° 26&apos; 41,57“ N 9° 12&apos; 5,49” E
+- Gradi e minuti: N54* 16,82&apos; W008* 35,95&apos;, N 52 33,58 E 13 17,26 oppure 49° 26,69&apos; N 9° 12,09&apos; E
+- Solo gradi: 49,4449° N 9,2015° E oppure N 49,4449° E 9,2015°
+- Gradi con segno: 49,4449 9,2015. Il valore negativo indica ovest o sud. L’ordine di latitudine e longitudine dipende dalle impostazioni delle opzioni.
+I segni di gradi, minuti e secondi possono essere omessi nei formati sopra indicati.
+La latitudine deve essere indicata per prima e sono obbligatori i designatori N/S ed E/O.
+È necessario inserire uno spazio solo per separare latitudine e longitudine o gradi/minuti/secondi se non vengono utilizzati i segni.
+Altri formati:
+- Gradi e minuti: N44124W122451, N14544W017479 o S31240E136502
+- Solo gradi: 46N078W
+- Gradi e minuti: 4620N07805W
+- Gradi, minuti e secondi: 481200N0112842E (SkyVector)
+- Gradi e minuti in coppia: “N6500 W08000” o “N6500/W08000”
+- Tipo NAT: 5020N
+I formati sopra indicati devono essere riportati esattamente come mostrato negli esempi.</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="84"/>
         <location filename="../src/route/routewaypointeditdialog.cpp" line="353"/>
         <source>&amp;Latitude and Longitude:</source>
-        <translation type="unfinished">&amp;Latitudine e Longitudine:</translation>
+        <translation>&amp;Latitudine e Longitudine:</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="187"/>
         <source>&amp;Region:</source>
-        <translation type="unfinished">&amp;Regione:</translation>
+        <translation>&amp;Regione:</translation>
     </message>
     <message>
         <source>Required ident of the waypoint.
@@ -50101,7 +50387,7 @@ A short all upper case ident without spaces is recommended.
 
 Idents starting with &quot;WP&quot; followed by a number are automatically renamed to reflect flying order.
 Examples: &quot;WP1&quot;, &quot;WP2&quot; or &quot;WP10&quot;.</source>
-        <translation type="obsolete">Identificazione richiesta del puntorotta.
+        <translation type="vanished">Identificazione richiesta del puntorotta.
 Si consiglia un nome breve tutto maiuscolo senza spazi.
 
 Gli ID che iniziano con &quot;WP&quot; seguito da un numero vengono automaticamente rinominati per riflettere l&apos;ordine di volo.
@@ -50110,37 +50396,37 @@ Esempi: &quot;WP1&quot;, &quot;WP2&quot; o &quot;WP10&quot;.</translation>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="159"/>
         <source>&amp;Remarks:</source>
-        <translation type="unfinished">&amp;Note:</translation>
+        <translation>&amp;Note:</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.ui" line="36"/>
         <source>Click on a leg in the flight plan table and select &quot;Edit Remarks&quot; or &quot;Edit Userpoint&quot; from the context menu or press &quot;Ctrl+E&quot; to edit.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fai clic su una tratta nella tabella del piano di volo e seleziona “Modifica Note” o “Modifica Punto utente” dal menu contestuale oppure premi “Ctrl+E” per apportare le modifiche.</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.cpp" line="241"/>
         <source> - Edit Flight Plan Position Remarks</source>
-        <translation type="unfinished"> - Modifica Note Posizione Piano di Volo</translation>
+        <translation> - Modifica Note Posizione Piano di Volo</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.cpp" line="251"/>
         <source> - Edit Flight Plan Position</source>
-        <translation type="unfinished"> - Modifica Posizione Piano di Volo</translation>
+        <translation> - Modifica Posizione Piano di Volo</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.cpp" line="351"/>
         <source>&amp;Longitude and Latitude:</source>
-        <translation type="unfinished">&amp;Longitudine e Latitudine:</translation>
+        <translation>&amp;Longitudine e Latitudine:</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.cpp" line="401"/>
         <source>&lt;b&gt;%1 %2 region %3&lt;/b&gt;</source>
-        <translation type="unfinished">&lt;b&gt;%1 %2 regione %3&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;%1 %2 regione %3&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../src/route/routewaypointeditdialog.cpp" line="410"/>
         <source>Coordinates not set.</source>
-        <translation type="unfinished"></translation>
+        <translation>Le coordinate non sono state impostate.</translation>
     </message>
 </context>
 <context>
@@ -50273,54 +50559,55 @@ I venti di coda sono omessi.</translation>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="140"/>
         <source>Found more than one runway end matching name &quot;%1&quot; for airport &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Sono state trovate più di una estremità di pista corrispondente al nome “%1” per l&apos;aeroporto “%2”</translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="143"/>
         <source>Found no runway end matching name &quot;%1&quot; for airport &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Non è stata trovata alcuna estremità di pista corrispondente al nome “%1” per l&apos;aeroporto “%2”</translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="209"/>
         <source>&lt;p&gt;&lt;b&gt;%1, elevation %2&lt;/b&gt;&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;p&gt;&lt;b&gt;%1, elevazione %2&lt;/b&gt;&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;&lt;b&gt;%1, elevazione %2&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="214"/>
         <source>&lt;p&gt;%1&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;p&gt;%1&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;%1&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="214"/>
         <source> </source>
-        <translation type="unfinished"></translation>
+        <translation> </translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="261"/>
         <source>Airport Name and Ident</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome Aeroporto e Identificativo</translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="271"/>
         <source>Airport has no runway.</source>
-        <translation type="unfinished">L&apos;Aeroporto non ha pista.</translation>
+        <translation>L&apos;Aeroporto non ha pista.</translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="278"/>
         <source> Runway Number or
 Airport Name and Ident</source>
-        <translation type="unfinished"></translation>
+        <translation> Numero Pista o
+Nome Aeroporto e Identificativo</translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="278"/>
         <source> Runway Number</source>
-        <translation type="unfinished"></translation>
+        <translation> Numero Pista</translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="279"/>
         <source> Length and Width
 %1</source>
-        <translation type="unfinished"> Lunghezza e Larghezza
+        <translation> Lunghezza e Larghezza
 %1</translation>
     </message>
     <message>
@@ -50328,75 +50615,75 @@ Airport Name and Ident</source>
         <source> Heading
 °M</source>
         <comment>Runway heading</comment>
-        <translation type="unfinished"> Orientamento
+        <translation> Orientamento
 °M</translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="281"/>
         <source> Surface </source>
-        <translation type="unfinished"> Superficie </translation>
+        <translation> Superficie </translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="282"/>
         <source> Facilities </source>
-        <translation type="unfinished"> Strutture </translation>
+        <translation> Strutture </translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="283"/>
         <source> Head- and Crosswind
 %1</source>
-        <translation type="unfinished"> Vento Contrario e vento Laterale
+        <translation> Vento Contrario e vento Laterale
 %1</translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="286"/>
         <source> Runway Number or Airport Name and Ident. </source>
-        <translation type="unfinished"></translation>
+        <translation> Numero Pista o Nome Aeroporto e Identificativo. </translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="286"/>
         <source> Runway Number.</source>
-        <translation type="unfinished"></translation>
+        <translation> Numero Pista.</translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="287"/>
         <source>Length and width of runway in %1.</source>
-        <translation type="unfinished">Lunghezza e larghezza della pista in %1.</translation>
+        <translation>Lunghezza e larghezza della pista in %1.</translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="288"/>
         <source>Runway heading in degree magnetic.</source>
-        <translation type="unfinished">Direzione pista in gradi magnetici.</translation>
+        <translation>Direzione pista in gradi magnetici.</translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="291"/>
         <source>Head- and crosswind components for runway in %1.
 Weather source is selected in menu &quot;Weather&quot; -&gt; &quot;Airport Weather Source&quot;.
 Tailwinds are omitted.</source>
-        <translation type="unfinished">Componenti del vento contrario e del vento laterale per la pista in %1.
+        <translation>Componenti del vento contrario e del vento laterale per la pista in %1.
 La fonte meteo è selezionata nel menu &quot;Meteo&quot; -&gt; &quot;Fonte Meteo Aeroporto&quot;.
 I venti di coda sono omessi.</translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="359"/>
         <source>Lighted</source>
-        <translation type="unfinished">Illuminato</translation>
+        <translation>Illuminato</translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="362"/>
         <location filename="../src/gui/runwaytable.cpp" line="365"/>
         <source>Closed</source>
-        <translation type="unfinished">Chiuso</translation>
+        <translation>Chiuso</translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="374"/>
         <source>Pattern at %1</source>
-        <translation type="unfinished">Circuito a %1</translation>
+        <translation>Circuito a %1</translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="393"/>
         <source>%1 x %2</source>
-        <translation type="unfinished">%1 x %2</translation>
+        <translation>%1 x %2</translation>
     </message>
 </context>
 <context>
@@ -50746,72 +51033,72 @@ Fai clic con il tasto destro sulla mappa e seleziona
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="167"/>
         <source> - Export Options for %1</source>
-        <translation type="unfinished"></translation>
+        <translation> - Opzioni per l&apos;Esportazione per %1</translation>
     </message>
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="168"/>
         <source>Select export options for %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Seleziona le opzioni di esportazione per %1.</translation>
     </message>
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="172"/>
         <source>&amp;Append to an existing file</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Accoda a un file già presente</translation>
     </message>
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="173"/>
         <source>File header will be ignored if this is enabled.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;intestazione del file verrà ignorata se abilitata.</translation>
     </message>
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="174"/>
         <source>Export &amp;selected entries only</source>
-        <translation type="unfinished"></translation>
+        <translation>Esporta solo i valori &amp;selezionati</translation>
     </message>
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="176"/>
         <source>Add a &amp;header to the first line</source>
-        <translation type="unfinished">Aggiungi &amp;intestazione nella prima linea</translation>
+        <translation>Aggiungi &amp;intestazione nella prima linea</translation>
     </message>
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="210"/>
         <source>Export %1 to a CSV File</source>
-        <translation type="unfinished"></translation>
+        <translation>Esporta %1 a File CSV</translation>
     </message>
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="211"/>
         <source>CSV Files %1;;All Files (*)</source>
-        <translation type="unfinished">Files CSV %1;;Tutti i Files (*)</translation>
+        <translation>Files CSV %1;;Tutti i Files (*)</translation>
     </message>
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="260"/>
         <source>Saved %1 %2 to CSV file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Salvato %1 %2 a File CSV.</translation>
     </message>
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="1227"/>
         <source> (no range)</source>
-        <translation type="unfinished"> (nessuna distanza)</translation>
+        <translation> (nessuna distanza)</translation>
     </message>
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="1245"/>
         <source>no destination</source>
-        <translation type="unfinished"></translation>
+        <translation>nessuna destinazione</translation>
     </message>
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="1306"/>
         <source> (%1 not found)</source>
-        <translation type="unfinished"></translation>
+        <translation> (%1 non trovato)</translation>
     </message>
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="1308"/>
         <source> (no airport)</source>
-        <translation type="unfinished"></translation>
+        <translation> (nessun aeroporto)</translation>
     </message>
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="1346"/>
         <source> (not an airport)</source>
-        <translation type="unfinished"></translation>
+        <translation> (non è un aeroporto)</translation>
     </message>
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="1370"/>
@@ -50826,17 +51113,17 @@ Fai clic con il tasto destro sulla mappa e seleziona
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="1625"/>
         <source>&amp;More</source>
-        <translation type="unfinished">&amp;Più</translation>
+        <translation>&amp;Più</translation>
     </message>
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="1640"/>
         <source>Export Userpoints as &amp;CSV ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Esporta Punti utente a File &amp;CSV ...</translation>
     </message>
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="1645"/>
         <source>Export Logbook Entries as &amp;CSV ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Esporta Voci Diario di bordo su File &amp;CSV ...</translation>
     </message>
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="1719"/>
@@ -50924,43 +51211,44 @@ Fai clic con il tasto destro sulla mappa e seleziona
     <message>
         <location filename="../src/search/searchcontroller.cpp" line="494"/>
         <source>Online Clients</source>
-        <translation type="unfinished">Clients Online</translation>
+        <translation>Clients Online</translation>
     </message>
     <message>
         <location filename="../src/search/searchcontroller.cpp" line="499"/>
         <source>Online Centers</source>
-        <translation type="unfinished">Centri Online</translation>
+        <translation>Centri Online</translation>
     </message>
     <message>
         <location filename="../src/search/searchcontroller.cpp" line="474"/>
         <source>real %1</source>
-        <translation type="unfinished"></translation>
+        <translation>reale %1</translation>
     </message>
     <message>
         <location filename="../src/search/searchcontroller.cpp" line="477"/>
         <source>sim. %1</source>
-        <translation type="unfinished"></translation>
+        <translation>sim. %1</translation>
     </message>
     <message>
         <location filename="../src/search/searchcontroller.cpp" line="480"/>
         <source>%1 plan</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 pianificato</translation>
     </message>
     <message>
         <location filename="../src/search/searchcontroller.cpp" line="483"/>
         <source>%1 flown</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 volato</translation>
     </message>
     <message>
         <location filename="../src/search/searchcontroller.cpp" line="487"/>
         <source>
 Totals: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>
+Totali: %1.</translation>
     </message>
     <message>
         <location filename="../src/search/searchcontroller.cpp" line="487"/>
         <source>, </source>
-        <translation type="unfinished">, </translation>
+        <translation>, </translation>
     </message>
     <message>
         <source>Real time %1</source>
@@ -50998,67 +51286,67 @@ Totale Viaggi: %1.</translation>
     <message>
         <location filename="../src/routeexport/simbriefexportdialog.ui" line="14"/>
         <source>Little Navmap - Export Flight Plan to SimBrief</source>
-        <translation type="unfinished"></translation>
+        <translation>Little Navmap - Esporta Piano di Volo su SimBrief</translation>
     </message>
     <message>
         <location filename="../src/routeexport/simbriefexportdialog.ui" line="26"/>
         <source>Review the information below, enter the optional airline and flight number. This will open &lt;a href=&quot;https://www.simbrief.com&quot;&gt;&lt;b&gt;SimBrief&lt;/b&gt;&lt;/a&gt; in a web browser when exporting the flight plan.</source>
-        <translation type="unfinished"></translation>
+        <translation>Controlla le informazioni riportate di seguito e inserisci, se lo desideri, il nome della compagnia aerea e il numero del volo. In questo modo, al momento dell’esportazione del piano di volo, si apriranno le pagine &lt;a href=&quot;https://www.simbrief.com&quot;&gt;&lt;b&gt;SimBrief&lt;/b&gt;&lt;/a&gt; in un browser web.</translation>
     </message>
     <message>
         <location filename="../src/routeexport/simbriefexportdialog.ui" line="59"/>
         <source>Aircraft type:</source>
-        <translation type="unfinished">Tipo aereo:</translation>
+        <translation>Tipo aereo:</translation>
     </message>
     <message>
         <location filename="../src/routeexport/simbriefexportdialog.ui" line="76"/>
         <source>Cruise altitude:</source>
-        <translation type="unfinished"></translation>
+        <translation>Quota di crociera:</translation>
     </message>
     <message>
         <location filename="../src/routeexport/simbriefexportdialog.ui" line="93"/>
         <source>Route description:</source>
-        <translation type="unfinished"></translation>
+        <translation>Descrizione Percorso:</translation>
     </message>
     <message>
         <location filename="../src/routeexport/simbriefexportdialog.ui" line="138"/>
         <source>&amp;Airline:</source>
-        <translation type="unfinished">&amp;Linea aerea:</translation>
+        <translation>&amp;Linea aerea:</translation>
     </message>
     <message>
         <location filename="../src/routeexport/simbriefexportdialog.ui" line="148"/>
         <source>Optional airline code, e.g. KFY</source>
-        <translation type="unfinished"></translation>
+        <translation>Codice compagnia aerea facoltativo, ad es. KFY</translation>
     </message>
     <message>
         <location filename="../src/routeexport/simbriefexportdialog.ui" line="155"/>
         <source>&amp;Flight number:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Volo numero:</translation>
     </message>
     <message>
         <location filename="../src/routeexport/simbriefexportdialog.ui" line="165"/>
         <source>Optional flight number, e.g. 1052</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero di volo facoltativo, ad es. 1052</translation>
     </message>
     <message>
         <location filename="../src/routeexport/simbriefexportdialog.cpp" line="41"/>
         <source>&amp;Export</source>
-        <translation type="unfinished">&amp;Esporta</translation>
+        <translation>&amp;Esporta</translation>
     </message>
     <message>
         <location filename="../src/routeexport/simbriefexportdialog.cpp" line="42"/>
         <source>Send the flight plan to SimBrief and open it in a web browser</source>
-        <translation type="unfinished"></translation>
+        <translation>Invia il piano di volo a SimBrief e aprilo nel browser web</translation>
     </message>
     <message>
         <location filename="../src/routeexport/simbriefexportdialog.cpp" line="44"/>
         <source>&amp;Copy Web Address to Clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Copia l&apos;Indirizzo Web negli Appunti</translation>
     </message>
     <message>
         <location filename="../src/routeexport/simbriefexportdialog.cpp" line="45"/>
         <source>Copy the generated SimBrief web address to the clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>Copia negli appunti l&apos;indirizzo web di SimBrief generato</translation>
     </message>
 </context>
 <context>
@@ -51100,19 +51388,19 @@ Totale Viaggi: %1.</translation>
         <location filename="../src/gui/statusbar.cpp" line="60"/>
         <source>GMT</source>
         <comment>Replaces wrong GMT indication in statusbar with UTC</comment>
-        <translation type="unfinished"></translation>
+        <translation>GMT</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="61"/>
         <source>UTC</source>
         <comment>Replaces wrong GMT indication in statusbar with UTC</comment>
-        <translation type="unfinished">UTC</translation>
+        <translation>UTC</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="140"/>
         <source>UTC real time</source>
         <comment>Status bar time tooltip head</comment>
-        <translation type="unfinished"></translation>
+        <translation>Tempo reale UTC</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="166"/>
@@ -51127,261 +51415,277 @@ Totale Viaggi: %1.</translation>
         <location filename="../src/gui/statusbar.cpp" line="722"/>
         <location filename="../src/gui/statusbar.cpp" line="723"/>
         <source> — </source>
-        <translation type="unfinished"> — </translation>
+        <translation> — </translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="144"/>
         <source>local real time</source>
         <comment>Status bar time tooltip head</comment>
-        <translation type="unfinished"></translation>
+        <translation>tempo reale locale</translation>
+    </message>
+    <message>
+        <source>Not connected to simulator</source>
+        <translation type="vanished">Non connesso al simulatore</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="169"/>
         <source> </source>
-        <translation type="unfinished"></translation>
+        <translation> </translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="148"/>
         <source>UTC simulator time</source>
         <comment>Status bar time tooltip head</comment>
-        <translation type="unfinished"></translation>
+        <translation>Ora UTC del simulatore</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="152"/>
         <source>local simulator time</source>
         <comment>Status bar time tooltip head</comment>
-        <translation type="unfinished"></translation>
+        <translation>ora locale del simulatore</translation>
+    </message>
+    <message>
+        <source>Right click to change time.</source>
+        <translation type="vanished">Clicca con il tasto destro del mouse per modificare l&apos;ora.</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="185"/>
         <source>Statusbar shows day of month and %1.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/gui/statusbar.cpp" line="188"/>
-        <source> Not connected to simulator.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/gui/statusbar.cpp" line="210"/>
-        <source>UTC real: </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/gui/statusbar.cpp" line="214"/>
-        <source>Local real: </source>
-        <translation type="unfinished"></translation>
+        <translation>La barra di stato mostra il giorno del mese e %1.</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="222"/>
         <source>Local simulator: </source>
-        <translation type="unfinished"></translation>
+        <translation>Simulatore locale: </translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="218"/>
-        <source>UTC simulator: </source>
-        <translation type="unfinished"></translation>
+        <source>Real simulator: </source>
+        <translation type="vanished">Simulatore reale: </translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="183"/>
         <source>Right-click to change time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Clicca con il tasto destro del mouse per modificare l&apos;ora.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/statusbar.cpp" line="188"/>
+        <source> Not connected to simulator.</source>
+        <translation> Non connesso al simulatore.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/statusbar.cpp" line="210"/>
+        <source>UTC real: </source>
+        <translation>UTC reale: </translation>
+    </message>
+    <message>
+        <location filename="../src/gui/statusbar.cpp" line="214"/>
+        <source>Local real: </source>
+        <translation>Locale reale: </translation>
+    </message>
+    <message>
+        <location filename="../src/gui/statusbar.cpp" line="218"/>
+        <source>UTC simulator: </source>
+        <translation>Simulatore UTC: </translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="227"/>
         <source>%1%2 (%3)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1%2 (%3)</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="250"/>
         <source>Not connected.</source>
-        <translation type="unfinished">Non connesso.</translation>
+        <translation>Non connesso.</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="250"/>
         <source>Simulator connection status.</source>
-        <translation type="unfinished">Stato della connessione del simulatore.</translation>
+        <translation>Stato della connessione del simulatore.</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="252"/>
         <location filename="../src/gui/statusbar.cpp" line="796"/>
         <source>Map detail level / text label level.</source>
-        <translation type="unfinished">Livello di dettaglio della mappa / livello dell&apos;etichetta di testo.</translation>
+        <translation>Livello di dettaglio della mappa / livello dell&apos;etichetta di testo.</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="253"/>
         <source>Map rendering and download status.</source>
-        <translation type="unfinished">Stato del rendering della mappa e di download.</translation>
+        <translation>Stato del rendering della mappa e di download.</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="254"/>
         <source>Map view distance to ground.</source>
-        <translation type="unfinished">Mappa vista distanza da terra.</translation>
+        <translation>Visualizza sulla mappa la distanza dal suolo.</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="255"/>
         <source>Coordinates and elevation at cursor position.</source>
-        <translation type="unfinished">Coordinate e elevazione alla posizione del cursore.</translation>
+        <translation>Coordinate e elevazione alla posizione del cursore.</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="256"/>
         <source>Magnetic declination at cursor position.</source>
-        <translation type="unfinished">Declinazione magnetica alla posizione del cursore.</translation>
+        <translation>Declinazione magnetica alla posizione del cursore.</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="258"/>
         <source>Time Zone, country and offset from UTC at cursor position.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fuso orario, paese e differenza rispetto all&apos;UTC nella posizione del cursore.</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="284"/>
         <source>You can show the status bar again by enabling &quot;Show Statusbar&quot; in main menu &quot;Window&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>È possibile visualizzare nuovamente la barra di stato attivando l&apos;opzione “Mostra la Barra di Stato” nel menu principale “Finestra”.</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="286"/>
         <source>Do not &amp;show this dialog again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Non &amp;mostrare più questo messaggio.</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="300"/>
         <source>&amp;Show Statusbar</source>
-        <translation type="unfinished">&amp;Mostra la Barra di Stato</translation>
+        <translation>&amp;Mostra la Barra di Stato</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="301"/>
         <source>Deselect to hide the status bar</source>
-        <translation type="unfinished"></translation>
+        <translation>Deseleziona per nascondere la barra di stato</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="310"/>
         <source>&amp;Simulator connection status</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Stato della connessione del simulatore</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="311"/>
         <source>Shows if Little Navmap is connected to the simulator</source>
-        <translation type="unfinished"></translation>
+        <translation>Indica se Little Navmap è collegato al simulatore</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="312"/>
         <source>Map &amp;content indicator</source>
-        <translation type="unfinished"></translation>
+        <translation>Indicatore del &amp;contenuto della mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="313"/>
         <source>Shows visible features on the map</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra gli elementi visibili sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="314"/>
         <source>Map &amp;detail level and map label level</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello di &amp;dettaglio della mappa e livello delle etichette sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="315"/>
         <source>Shows map detail levels as set in menu &quot;View&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra i livelli di dettaglio della mappa impostati nel menu “Visualizzazione”</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="316"/>
         <source>&amp;Online map download progress indicator</source>
-        <translation type="unfinished"></translation>
+        <translation>Indicatore di avanzamento del download della mappa &amp;online</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="317"/>
         <source>Show the download status for the background map</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra lo stato del download della mappa di sfondo</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="318"/>
         <source>&amp;Zoom Distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanza &amp;Zoom</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="319"/>
         <source>Zoom distance to map surface</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingrandisci la distanza dalla superficie della mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="320"/>
         <source>&amp;Cursor Coordinates</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinate del &amp;cursore</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="321"/>
         <source>Map coordinates and altitude at cursor position</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinate cartografiche e altitudine nella posizione del cursore</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="322"/>
         <source>&amp;Magnetic Declination</source>
-        <translation type="unfinished"></translation>
+        <translation>Declinazione &amp;Magnetica</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="323"/>
         <source>Magnetic declination at map cursor position</source>
-        <translation type="unfinished"></translation>
+        <translation>Declinazione magnetica nella posizione del cursore sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="324"/>
         <source>&amp;Country and Time Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Paese e Fuso Orario</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="325"/>
         <source>Country and time zone at map cursor position</source>
-        <translation type="unfinished"></translation>
+        <translation>Paese e fuso orario nella posizione del cursore sulla mappa</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="328"/>
         <source>&amp;Time</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ora</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="329"/>
         <source>Current or simulator time</source>
-        <translation type="unfinished"></translation>
+        <translation>Ora reale o ora del simulatore</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="335"/>
         <source>&amp;UTC Real Time</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;UTC in tempo reale</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="343"/>
         <source>&amp;Local Real Time</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC in tempo &amp;locale</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="351"/>
         <source>&amp;UTC Simulator Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Ora &amp;UTC del simulatore</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="359"/>
         <source>&amp;Local Simulator Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Ora &amp;locale del simulatore</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="500"/>
         <source>%1/%2</source>
-        <translation type="unfinished">%1/%2</translation>
+        <translation>%1/%2</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="504"/>
         <source>&lt;small&gt;Connect to flight simulator or change connection settings in menu &quot;Tools&quot;&lt;/small&gt;&lt;hr/&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;small&gt;&lt;b&gt;Connettiti al simulatore di volo o modifica le impostazioni di connessione nel menu “Strumenti”&lt;/b&gt;&lt;/small&gt;&lt;hr/&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="790"/>
         <source>&lt;small&gt;Adjust detail levels in menu &quot;View&quot; or using &quot;Command+Mouse Wheel&quot; and &quot;Command+Ctrl+Mouse Wheel&quot;.&lt;/small&gt;&lt;hr/&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;small&gt;&lt;b&gt;Regola i livelli di dettaglio dal menu “Visualizzazione” oppure utilizzando “Command+Rotellina del Mouse” e “Command+Ctrl+Rotellina del Mouse”.&lt;/b&gt;&lt;/small&gt;&lt;hr/&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="793"/>
         <source>&lt;small&gt;Adjust detail levels in menu &quot;View&quot; or using &quot;Ctrl+Mouse Wheel&quot; and &quot;Ctrl+Shift+Mouse Wheel&quot;.&lt;/small&gt;&lt;hr/&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;small&gt;&lt;b&gt;Regola i livelli di dettaglio dal menu “Visualizzazione” oppure utilizzando “Ctrl+Rotellina del Mouse” e “Ctrl+Maiusc+Rotellina del Mouse”.&lt;/b&gt;&lt;/small&gt;&lt;hr/&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;&lt;b&gt;Connect to flight simulator or change connection settings in menu &quot;Tools&quot;&lt;/b&gt;&lt;/small&gt;&lt;hr/&gt;</source>
+        <translation type="vanished">&lt;small&gt;&lt;b&gt;Connettiti al simulatore di volo o modifica le impostazioni di connessione nel menu “Strumenti”&lt;/b&gt;&lt;/small&gt;&lt;hr/&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="509"/>
@@ -51390,7 +51694,7 @@ Totale Viaggi: %1.</translation>
 
 Online Network:
 %2</source>
-        <translation type="unfinished">Simulatore:
+        <translation>Simulatore:
 %1
 
 Rete Online:
@@ -51399,7 +51703,7 @@ Rete Online:
     <message>
         <location filename="../src/gui/statusbar.cpp" line="535"/>
         <source>Too many objects</source>
-        <translation type="unfinished">Troppi oggetti</translation>
+        <translation>Troppi oggetti</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="536"/>
@@ -51407,40 +51711,44 @@ Rete Online:
 Display might be incomplete.
 Reduce map details in the &quot;View&quot; menu.</source>
         <comment>Keep menu item in sync with menu translation</comment>
-        <translation type="unfinished">Troppi oggetti da mostrare sulla mappa.
+        <translation>Troppi oggetti da mostrare sulla mappa.
 La visualizzazione potrebbe essere incompleta.
-Riduci i dettagli della mappa nel menu &quot;Visualizza&quot;.</translation>
+Riduci i dettagli della mappa nel menu &quot;Visualizzazione&quot;.</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="578"/>
         <source>Done</source>
-        <translation type="unfinished">Fatto</translation>
+        <translation>Fatto</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="582"/>
         <source>Updating</source>
-        <translation type="unfinished">In aggiornamento</translation>
+        <translation>In aggiornamento</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="586"/>
         <source>Loading</source>
-        <translation type="unfinished">In caricamento</translation>
+        <translation>In caricamento</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="590"/>
         <source>Incomplete</source>
-        <translation type="unfinished">Incompleto</translation>
+        <translation>Incompleto</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="593"/>
         <source>Unknown</source>
-        <translation type="unfinished">Sconosciuto</translation>
+        <translation>Sconosciuto</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="675"/>
         <location filename="../src/gui/statusbar.cpp" line="704"/>
         <source> / </source>
-        <translation type="unfinished"> / </translation>
+        <translation> / </translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;&lt;b&gt;Adjust detail levels in menu &quot;View&quot; or using &quot;Ctrl+Mouse Wheel&quot; and &quot;Ctrl+Shift+Mouse Wheel&quot;.&lt;/b&gt;&lt;/small&gt;&lt;hr/&gt;</source>
+        <translation type="vanished">&lt;small&gt;&lt;b&gt;Regola i livelli di dettaglio dal menu “Visualizzazione” oppure utilizzando “Ctrl+Rotellina del Mouse” e “Ctrl+Maiusc+Rotellina del Mouse”.&lt;/b&gt;&lt;/small&gt;&lt;hr/&gt;</translation>
     </message>
     <message>
         <source>%1 / %2</source>
@@ -51453,52 +51761,56 @@ Riduci i dettagli della mappa nel menu &quot;Visualizza&quot;.</translation>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="746"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;&lt;b&gt;Messages:&lt;/b&gt;</source>
-        <translation type="unfinished">&lt;p style=&apos;white-space:pre&apos;&gt;&lt;b&gt;Messaggi:&lt;/b&gt;</translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;&lt;b&gt;Messaggi:&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="750"/>
         <source>...</source>
-        <translation type="unfinished">...</translation>
+        <translation>...</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="753"/>
         <source>%1: %2</source>
-        <translation type="unfinished">%1: %2</translation>
+        <translation>%1: %2</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="754"/>
         <source>hh:mm:ss</source>
-        <translation type="unfinished">hh:mm:ss</translation>
+        <translation>hh:mm:ss</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="756"/>
         <source>&lt;br/&gt;</source>
-        <translation type="unfinished">&lt;br/&gt;</translation>
+        <translation>&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="756"/>
         <source>&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="776"/>
         <source>No Messages</source>
-        <translation type="unfinished">Nessun Messaggio</translation>
+        <translation>Nessun Messaggio</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="778"/>
         <source>%1 %2</source>
-        <translation type="unfinished">%1 %2</translation>
+        <translation>%1 %2</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="780"/>
         <source>Messages</source>
-        <translation type="unfinished">Messaggi</translation>
+        <translation>Messaggi</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="780"/>
         <source>Message</source>
-        <translation type="unfinished">Messaggio</translation>
+        <translation>Messaggio</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;&lt;b&gt;Adjust detail levels in menu &quot;View&quot; or using &quot;Command+Mouse Wheel&quot; and &quot;Command+Ctrl+Mouse Wheel&quot;.&lt;/b&gt;&lt;/small&gt;&lt;hr/&gt;</source>
+        <translation type="vanished">&lt;small&gt;&lt;b&gt;Regola i livelli di dettaglio dal menu “Visualizzazione” oppure utilizzando “Command+Rotellina del Mouse” e “Command+Ctrl+Rotellina del Mouse”.&lt;/b&gt;&lt;/small&gt;&lt;hr/&gt;</translation>
     </message>
 </context>
 <context>
@@ -51506,12 +51818,12 @@ Riduci i dettagli della mappa nel menu &quot;Visualizza&quot;.</translation>
     <message>
         <location filename="../src/gui/stylehandler.cpp" line="437"/>
         <source>&amp;Select automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Seleziona Automaticamente</translation>
     </message>
     <message>
         <location filename="../src/gui/stylehandler.cpp" line="440"/>
         <source>Switch user interface style based on system settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Cambia lo stile dell&apos;interfaccia utente in base alle impostazioni di sistema</translation>
     </message>
     <message>
         <location filename="../src/gui/stylehandler.cpp" line="454"/>
@@ -51531,12 +51843,12 @@ Riduci i dettagli della mappa nel menu &quot;Visualizza&quot;.</translation>
     <message>
         <location filename="../src/gui/stylehandler.cpp" line="510"/>
         <source>Applying style ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Applicazione dello stile ...</translation>
     </message>
     <message>
         <location filename="../src/gui/stylehandler.cpp" line="531"/>
         <source>Applying style ... </source>
-        <translation type="unfinished"></translation>
+        <translation>Applicazione dello stile ... </translation>
     </message>
 </context>
 <context>
@@ -51612,13 +51924,13 @@ Riduci i dettagli della mappa nel menu &quot;Visualizza&quot;.</translation>
         <location filename="../src/common/symbolpainter.cpp" line="1306"/>
         <source>L </source>
         <comment>Airport lighted sign</comment>
-        <translation type="unfinished"></translation>
+        <translation>L </translation>
     </message>
     <message>
         <location filename="../src/common/symbolpainter.cpp" line="1306"/>
         <source>- </source>
         <comment>Airport not lighted sign</comment>
-        <translation type="unfinished"></translation>
+        <translation>- </translation>
     </message>
 </context>
 <context>
@@ -52655,7 +52967,7 @@ Questo non può essere annullato.</translation>
         <location filename="../src/userdata/userdatacontroller.cpp" line="242"/>
         <location filename="../src/userdata/userdatacontroller.cpp" line="250"/>
         <source>&amp;More ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Più ...</translation>
     </message>
     <message>
         <location filename="../src/userdata/userdatacontroller.cpp" line="259"/>
@@ -52674,17 +52986,17 @@ Questo non può essere annullato.</translation>
     <message>
         <location filename="../src/userdata/userdatacontroller.cpp" line="727"/>
         <source>&lt;p&gt;Delete %1 %2?&lt;/p&gt;&lt;ul&gt;&lt;li&gt;%3&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Note that you can undo this action in menu &quot;Userpoints&quot;.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Elimina %1 %2?&lt;/p&gt;&lt;ul&gt;&lt;li&gt;%3&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Si noti che è possibile annullare questa azione dal menu “Punti utente”.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/userdata/userdatacontroller.cpp" line="731"/>
         <source>&lt;/li&gt;&lt;li&gt;</source>
-        <translation type="unfinished">&lt;/li&gt;&lt;li&gt;</translation>
+        <translation>&lt;/li&gt;&lt;li&gt;</translation>
     </message>
     <message>
         <location filename="../src/userdata/userdatacontroller.cpp" line="732"/>
         <source>Do not &amp;show this dialog again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Non &amp;mostrare più questo messaggio.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/userdata/userdatacontroller.cpp" line="743"/>
@@ -52729,7 +53041,7 @@ Questo non può essere annullato.</translation>
     <message>
         <location filename="../src/userdata/userdatacontroller.cpp" line="868"/>
         <source>Userpoints.csv</source>
-        <translation type="unfinished"></translation>
+        <translation>Userpoints.csv</translation>
     </message>
     <message>
         <location filename="../src/userdata/userdatacontroller.cpp" line="1038"/>
@@ -52745,7 +53057,7 @@ Per ulteriori informazioni, fare clic su &quot;Aiuto&quot;.</translation>
     <message>
         <location filename="../src/userdata/userdatacontroller.cpp" line="1047"/>
         <source>&amp;Append to an existing file</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Accoda a un file già presente</translation>
     </message>
     <message>
         <location filename="../src/userdata/userdatacontroller.cpp" line="1062"/>
@@ -53509,7 +53821,7 @@ Obbligatorio per l&apos;esportazione su X-Plane &quot;user_fix.dat&quot;.</trans
         <location filename="../src/search/userdatasearch.cpp" line="47"/>
         <source>&lt;p&gt;All set search conditions have to match.&lt;/p&gt;&lt;p&gt;Search tips for text fields: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Default is search for userpoints that contain the entered text.&lt;/li&gt;&lt;li&gt;Use &amp;quot;*&amp;quot; as a placeholder for any text. &lt;/li&gt;&lt;li&gt;Prefix with &amp;quot;-&amp;quot; as first character to negate search.&lt;/li&gt;&lt;li&gt;Use double quotes like &amp;quot;TAU&amp;quot; or &amp;quot;Sindal&amp;quot; to force exact search.&lt;/li&gt;&lt;li&gt;Only ident field: Enter a space separated list of idents to look for more than one userpoint.&lt;/li&gt;&lt;/ul&gt;</source>
         <oldsource>&lt;p&gt;All set search conditions have to match.&lt;/p&gt;&lt;p&gt;Search tips for text fields: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Default is search for userpoints that contain the entered text.&lt;/li&gt;&lt;li&gt;Use &amp;quot;*&amp;quot; as a placeholder for any text. &lt;/li&gt;&lt;li&gt;Prefix with &amp;quot;-&amp;quot; as first character to negate search.&lt;/li&gt;&lt;li&gt;Use double quotes like &amp;quot;TAU&amp;quot; or &amp;quot;Sindal&amp;quot; to force exact search.&lt;/li&gt;&lt;li&gt;Only ident field: Enter a space separated list of idents to look for more than one navaid.&lt;/li&gt;&lt;/ul&gt;</oldsource>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Tutte le condizioni di ricerca impostate devono corrispondere.&lt;/p&gt;&lt;p&gt;Suggerimenti per la ricerca nei campi di testo: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Per impostazione predefinita, vengono cercati punti utente che contengono il testo inserito.&lt;/li&gt;&lt;li&gt;Utilizzare &amp;quot;*&amp;quot; come carattere jolly per qualsiasi testo. &lt;/li&gt;&lt;li&gt;Aggiungi &amp;quot;-&amp;quot; come primo carattere per escluderne la ricerca.&lt;/li&gt;&lt;li&gt;Usa le virgolette doppie come &amp;quot;TAU&amp;quot; o &amp;quot;Sindal&amp;quot; per forzare la ricerca esatta.&lt;/li&gt;&lt;li&gt;Solo campo identificativi: Inserisci un elenco di identificativi separati da spazi per cercare più di un punto utente.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <location filename="../src/search/userdatasearch.cpp" line="82"/>
@@ -53941,7 +54253,7 @@ adattare il percorso meteo di X-Plane nelle opzioni a pagina &quot;Files meteo&q
     <message>
         <location filename="../src/weather/windreporter.cpp" line="320"/>
         <source>Winds aloft updated from simulator.%1 [%2]</source>
-        <translation type="unfinished"></translation>
+        <translation>Venti in quota aggiornati dal simulatore.%1 [%2]</translation>
     </message>
     <message>
         <location filename="../src/weather/windreporter.cpp" line="322"/>
@@ -54127,12 +54439,13 @@ La lunghezza della pista può essere influenzata anche dalla distanza di zoom.</
         <location filename="../src/mapgui/mapairporthandler.cpp" line="129"/>
         <source>Set minimum runway length for airports to display.
 Airport visibility might also be affected by zoom distance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la lunghezza minima della pista per gli aeroporti da visualizzare.
+La visibilità dell&apos;aeroporto potrebbe essere influenzata anche dal livello di zoom.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapairporthandler.cpp" line="132"/>
         <source>Set maximum runway length for airports to display.</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la lunghezza massima della pista per gli aeroporti da visualizzare.</translation>
     </message>
 </context>
 <context>

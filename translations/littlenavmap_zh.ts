@@ -22890,8 +22890,8 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
     </message>
     <message>
         <location filename="../src/mappainter/mappainterairport.cpp" line="993"/>
-        <location filename="../src/mappainter/mappainternav.cpp" line="284"/>
-        <location filename="../src/mappainter/mappainternav.cpp" line="294"/>
+        <location filename="../src/mappainter/mappainternav.cpp" line="280"/>
+        <location filename="../src/mappainter/mappainternav.cpp" line="290"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="200"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="217"/>
         <source> / </source>
@@ -22900,8 +22900,8 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
     <message>
         <location filename="../src/mappainter/mappainterairport.cpp" line="1037"/>
         <location filename="../src/mappainter/mappainterairport.cpp" line="1048"/>
-        <location filename="../src/mappainter/mappainternav.cpp" line="378"/>
-        <location filename="../src/mappainter/mappainternav.cpp" line="378"/>
+        <location filename="../src/mappainter/mappainternav.cpp" line="374"/>
+        <location filename="../src/mappainter/mappainternav.cpp" line="374"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1412"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1422"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1446"/>
@@ -22921,8 +22921,8 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
         <translation type="vanished"> ◄</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainternav.cpp" line="362"/>
-        <location filename="../src/mappainter/mappainternav.cpp" line="385"/>
+        <location filename="../src/mappainter/mappainternav.cpp" line="358"/>
+        <location filename="../src/mappainter/mappainternav.cpp" line="381"/>
         <location filename="../src/mappainter/mappaintervehicle.cpp" line="320"/>
         <location filename="../src/mappainter/mappaintervehicle.cpp" line="413"/>
         <location filename="../src/mappainter/mappaintervehicle.cpp" line="516"/>
@@ -23290,12 +23290,12 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
         <translation type="vanished">%1/%2/%3</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappaintermark.cpp" line="1650"/>
+        <location filename="../src/mappainter/mappaintermark.cpp" line="1652"/>
         <source>%1/%2</source>
         <translation>%1/%2</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappaintermark.cpp" line="1659"/>
+        <location filename="../src/mappainter/mappaintermark.cpp" line="1661"/>
         <source>RW%1/%2</source>
         <translation>跑道 %1/%2</translation>
     </message>
@@ -29126,18 +29126,18 @@ This does not affect the map window which can be changed separately on the optio
         <location filename="../src/options/optionsdialog.ui" line="4230"/>
         <location filename="../src/options/optionsdialog.ui" line="4334"/>
         <location filename="../src/options/optionsdialog.ui" line="4359"/>
-        <location filename="../src/options/optionsdialog.ui" line="4542"/>
+        <location filename="../src/options/optionsdialog.ui" line="4527"/>
         <location filename="../src/options/optionsdialog.ui" line="4663"/>
         <location filename="../src/options/optionsdialog.ui" line="4916"/>
         <location filename="../src/options/optionsdialog.ui" line="4941"/>
         <location filename="../src/options/optionsdialog.ui" line="4966"/>
         <location filename="../src/options/optionsdialog.ui" line="4991"/>
-        <location filename="../src/options/optionsdialog.ui" line="5049"/>
-        <location filename="../src/options/optionsdialog.ui" line="5100"/>
-        <location filename="../src/options/optionsdialog.ui" line="5141"/>
-        <location filename="../src/options/optionsdialog.ui" line="5183"/>
-        <location filename="../src/options/optionsdialog.ui" line="5273"/>
-        <location filename="../src/options/optionsdialog.ui" line="5298"/>
+        <location filename="../src/options/optionsdialog.ui" line="5030"/>
+        <location filename="../src/options/optionsdialog.ui" line="5081"/>
+        <location filename="../src/options/optionsdialog.ui" line="5122"/>
+        <location filename="../src/options/optionsdialog.ui" line="5164"/>
+        <location filename="../src/options/optionsdialog.ui" line="5219"/>
+        <location filename="../src/options/optionsdialog.ui" line="5244"/>
         <location filename="../src/options/optionsdialog.ui" line="5370"/>
         <location filename="../src/options/optionsdialog.ui" line="5396"/>
         <location filename="../src/options/optionsdialog.ui" line="6680"/>
@@ -29955,7 +29955,7 @@ Note that some fonts, especially large fonts, can result in display errors on th
         <location filename="../src/options/optionsdialog.ui" line="4006"/>
         <location filename="../src/options/optionsdialog.ui" line="4076"/>
         <location filename="../src/options/optionsdialog.ui" line="4255"/>
-        <location filename="../src/options/optionsdialog.ui" line="5074"/>
+        <location filename="../src/options/optionsdialog.ui" line="5055"/>
         <source>Text &amp;Background</source>
         <translation type="unfinished">文字背景(&amp;B)</translation>
     </message>
@@ -29989,8 +29989,8 @@ Note that some fonts, especially large fonts, can result in display errors on th
         <location filename="../src/options/optionsdialog.ui" line="4337"/>
         <location filename="../src/options/optionsdialog.ui" line="4666"/>
         <location filename="../src/options/optionsdialog.ui" line="4919"/>
-        <location filename="../src/options/optionsdialog.ui" line="5144"/>
-        <location filename="../src/options/optionsdialog.ui" line="5276"/>
+        <location filename="../src/options/optionsdialog.ui" line="5125"/>
+        <location filename="../src/options/optionsdialog.ui" line="5222"/>
         <source>Line Width </source>
         <translation type="unfinished">线宽 </translation>
     </message>
@@ -30031,9 +30031,9 @@ VOR、NDB、ILS、航点、等待、航线和爬升/下降顶点。不包含飞�
         <location filename="../src/options/optionsdialog.ui" line="4195"/>
         <location filename="../src/options/optionsdialog.ui" line="4969"/>
         <location filename="../src/options/optionsdialog.ui" line="4994"/>
-        <location filename="../src/options/optionsdialog.ui" line="5052"/>
-        <location filename="../src/options/optionsdialog.ui" line="5103"/>
-        <location filename="../src/options/optionsdialog.ui" line="5301"/>
+        <location filename="../src/options/optionsdialog.ui" line="5033"/>
+        <location filename="../src/options/optionsdialog.ui" line="5084"/>
+        <location filename="../src/options/optionsdialog.ui" line="5247"/>
         <source>Text </source>
         <translation type="unfinished">文本 </translation>
     </message>
@@ -30217,7 +30217,7 @@ Not used in the elevation profile.</source>
         <translation type="unfinished">透明线(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4436"/>
+        <location filename="../src/options/optionsdialog.ui" line="4564"/>
         <source>Draw already flown legs in a different color and hide waypoint texts to unclutter the map.
 Change the color of these legs with the &quot;Passed Leg Color&quot;.
 Also used in the elevation profile.</source>
@@ -30226,24 +30226,24 @@ Also used in the elevation profile.</source>
 同样适用于纵剖图。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4441"/>
+        <location filename="../src/options/optionsdialog.ui" line="4569"/>
         <source>&amp;Dim passed legs</source>
         <translation type="unfinished">调暗已经过的航段(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4457"/>
+        <location filename="../src/options/optionsdialog.ui" line="4442"/>
         <source>Color for the procedure legs of a flight plan.
 Also used in the elevation profile.</source>
         <translation type="unfinished">飞行计划程序航段的颜色。
 同样适用于纵剖图。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4461"/>
+        <location filename="../src/options/optionsdialog.ui" line="4446"/>
         <source>&amp;Procedure Leg Color</source>
         <translation type="unfinished">程序航段颜色(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4490"/>
+        <location filename="../src/options/optionsdialog.ui" line="4475"/>
         <source>Color for flight plan outline. 
 Only used if &quot;Transparent Line&quot; is not selected.
 Not used in the elevation profile.</source>
@@ -30252,24 +30252,24 @@ Not used in the elevation profile.</source>
 纵剖图不可用。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4495"/>
+        <location filename="../src/options/optionsdialog.ui" line="4480"/>
         <source>&amp;Outline Color</source>
         <translation type="unfinished">轮廓线颜色(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4508"/>
+        <location filename="../src/options/optionsdialog.ui" line="4493"/>
         <source>Color for the active flight plan leg.
 Also used in the elevation profile.</source>
         <translation type="unfinished">生效飞行计划航段颜色，
 同样适用于纵剖图。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4512"/>
+        <location filename="../src/options/optionsdialog.ui" line="4497"/>
         <source>&amp;Active Leg Color</source>
         <translation type="unfinished">激活航段颜色(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4525"/>
+        <location filename="../src/options/optionsdialog.ui" line="4510"/>
         <source>Color for passed flight plan legs.
 Enable &quot;Dim passed Legs&quot; to see his color.
 Also used in the elevation profile.</source>
@@ -30278,12 +30278,12 @@ Also used in the elevation profile.</source>
 同样适用于纵剖图。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4530"/>
+        <location filename="../src/options/optionsdialog.ui" line="4515"/>
         <source>&amp;Passed Leg Color</source>
         <translation type="unfinished">已经过航段颜色(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4537"/>
+        <location filename="../src/options/optionsdialog.ui" line="4522"/>
         <source>Transparency of the flight plan line. Only used if &quot;Transparent Line&quot; is checked.
 Value 0 is opaque and 90 is most transparent.
 Not used in the elevation profile.</source>
@@ -30293,8 +30293,8 @@ Not used in the elevation profile.</source>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3685"/>
-        <location filename="../src/options/optionsdialog.ui" line="4545"/>
-        <location filename="../src/options/optionsdialog.ui" line="5186"/>
+        <location filename="../src/options/optionsdialog.ui" line="4530"/>
+        <location filename="../src/options/optionsdialog.ui" line="5167"/>
         <location filename="../src/options/optionsdialog.ui" line="5399"/>
         <source>Transparency </source>
         <translation type="unfinished">透明度 </translation>
@@ -30305,7 +30305,7 @@ Not used in the elevation profile.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4564"/>
+        <location filename="../src/options/optionsdialog.ui" line="4549"/>
         <source>Draw the active flight plan leg in a different color.
 Change the color of this leg with the &quot;Active Leg Color&quot;.
 Also used in the elevation profile.</source>
@@ -30314,7 +30314,7 @@ Also used in the elevation profile.</source>
 同样使用于纵剖图。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4569"/>
+        <location filename="../src/options/optionsdialog.ui" line="4554"/>
         <source>&amp;Highlight active leg</source>
         <translation type="unfinished">高亮激活的航段(&amp;H)</translation>
     </message>
@@ -30464,14 +30464,14 @@ Value 0 is opaque and 90 is most transparent.</source>
 0 是不透明的，90 是完全透明。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5179"/>
+        <location filename="../src/options/optionsdialog.ui" line="5160"/>
         <source>Transparency of the MSA sector diagram text and lines.
 Value 0 is opaque and 90 is most transparent.</source>
         <translation type="unfinished">MSA扇区图表 文字和线条透明度。
 0 是不透明的，90 是完全透明。</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5030"/>
+        <location filename="../src/options/optionsdialog.ui" line="5323"/>
         <source>&amp;MSA sector diagram:</source>
         <translation type="unfinished">MSA扇区图表(&amp;M):</translation>
     </message>
@@ -30515,12 +30515,12 @@ if you hover over the elevation profile.</source>
         <translation type="unfinished">纵剖图高亮颜色(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5138"/>
+        <location filename="../src/options/optionsdialog.ui" line="5119"/>
         <source>Thickness of the compass rose lines</source>
         <translation type="unfinished">罗盘刻度盘的线粗</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5270"/>
+        <location filename="../src/options/optionsdialog.ui" line="5216"/>
         <source>Line width for measurement lines</source>
         <translation type="unfinished">测距线宽度</translation>
     </message>
@@ -30561,27 +30561,27 @@ Value 0 is opaque and 90 is most transparent.</source>
         <translation type="obsolete">距离环、起落航线、用户等待航线、高亮的空域和日志本条目(&amp;R):</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5097"/>
+        <location filename="../src/options/optionsdialog.ui" line="5078"/>
         <source>Label text size for userpoints</source>
         <translation type="unfinished">用户航路点标签文字大小</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5071"/>
+        <location filename="../src/options/optionsdialog.ui" line="5052"/>
         <source>Draw white background for userpoint text labels</source>
         <translation type="unfinished">为用户航路点文本标签绘制白色背景</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5046"/>
+        <location filename="../src/options/optionsdialog.ui" line="5027"/>
         <source>Text size for labels</source>
         <translation type="unfinished">标签文字大小</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5295"/>
+        <location filename="../src/options/optionsdialog.ui" line="5241"/>
         <source>Text size for measurement labels</source>
         <translation type="unfinished">测量标签的文字大小</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5166"/>
+        <location filename="../src/options/optionsdialog.ui" line="5147"/>
         <source>&amp;Compass rose:</source>
         <translation type="unfinished">罗盘刻度盘(&amp;C)：</translation>
     </message>
@@ -30595,12 +30595,12 @@ Value 0 is opaque and 90 is most transparent.</source>
         <translation type="unfinished">在搜索表格、飞行计划表格或纵剖图中悬停选择的高亮(&amp;H):</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5320"/>
+        <location filename="../src/options/optionsdialog.ui" line="5266"/>
         <source>&amp;Distance measurements:</source>
         <translation type="unfinished">距离测量(&amp;D):</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5212"/>
+        <location filename="../src/options/optionsdialog.ui" line="5304"/>
         <source>&amp;Userpoints:</source>
         <translation type="unfinished">用户航路点(&amp;U):</translation>
     </message>
@@ -30998,7 +30998,7 @@ after the given timeout while flying.</source>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2758"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; You can further fine tune the size of individual features below and on the next pages.&lt;br/&gt;Change the scale for the Web Server map on page &lt;a href=&quot;lnm://webserver&quot;&gt;Web Server&lt;/a&gt; separately.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;You can further fine tune the size of individual features on the next option pages.&lt;br/&gt;Change the scale for the Web Server map on page &lt;a href=&quot;lnm://webserver&quot;&gt;Web Server&lt;/a&gt; separately.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -31022,17 +31022,17 @@ after the given timeout while flying.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4468"/>
+        <location filename="../src/options/optionsdialog.ui" line="4453"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Flight plan label settings can be found on page &lt;a href=&quot;lnm://mapoptions&quot;&gt;Map Options and Labels&lt;/a&gt; in branch &amp;quot;Flight Plan Labels&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5081"/>
+        <location filename="../src/options/optionsdialog.ui" line="5062"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Label settings for distance measurement lines can be found on page &lt;a href=&quot;lnm://mapoptions&quot;&gt;Map Options and Labels&lt;/a&gt; in branch &amp;quot;Measurement Line Labels&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5122"/>
+        <location filename="../src/options/optionsdialog.ui" line="5103"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Compass rose label settings can be found on page &lt;a href=&quot;lnm://mapoptions&quot;&gt;Map Options and Labels&lt;/a&gt; in branch &amp;quot;Compass Rose Options and Labels&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
@@ -31764,12 +31764,12 @@ CRUISEALT: Cruise altitude</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5228"/>
+        <location filename="../src/options/optionsdialog.ui" line="5285"/>
         <source>&amp;Range rings, traffic patterns, holding markers, airway highlights and logbook entries:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5247"/>
+        <location filename="../src/options/optionsdialog.ui" line="5193"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Right-click on a MSA symbol and select &amp;quot;Add MSA diagram at ...&amp;quot; to get a true-to-scale MSA sector.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
@@ -34816,49 +34816,49 @@ Measured from the start of the runway, i.e. the end of the final leg.</source>
         <translation>选项</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="41"/>
+        <location filename="../src/print/printdialog.ui" line="98"/>
         <source>Include estimated fuel consumption, trip and block fuel if aircraft performance is loaded.</source>
         <translation>如果飞行器性能已经加载会包括预计的燃油消耗、航路油量、轮档油量。</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="44"/>
+        <location filename="../src/print/printdialog.ui" line="101"/>
         <source>Print fuel &amp;report</source>
         <translation>打印燃油报告(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="54"/>
+        <location filename="../src/print/printdialog.ui" line="72"/>
         <source>Start a new page after each chapter.</source>
         <translation>每章创建一个新页面。</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="57"/>
+        <location filename="../src/print/printdialog.ui" line="75"/>
         <source>&amp;New page after each chapter</source>
         <translation>每章创建一个新页面(&amp;N)</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="67"/>
+        <location filename="../src/print/printdialog.ui" line="85"/>
         <source>Include a header which shows total distance, flight time and procedures.</source>
         <translation>包含表头可以显示总距离、飞行时间和飞行程序。</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="70"/>
+        <location filename="../src/print/printdialog.ui" line="88"/>
         <source>Print table &amp;header</source>
         <translation>打印表头(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="86"/>
+        <location filename="../src/print/printdialog.ui" line="47"/>
         <source>Overall text size in the document</source>
         <translation>文档使用的全局文本尺寸</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="89"/>
-        <location filename="../src/print/printdialog.ui" line="181"/>
+        <location filename="../src/print/printdialog.ui" line="50"/>
+        <location filename="../src/print/printdialog.ui" line="218"/>
         <source> %</source>
         <translation> %</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="92"/>
-        <location filename="../src/print/printdialog.ui" line="184"/>
+        <location filename="../src/print/printdialog.ui" line="53"/>
+        <location filename="../src/print/printdialog.ui" line="221"/>
         <source>Text size </source>
         <translation>文字大小 </translation>
     </message>
@@ -34868,27 +34868,27 @@ Measured from the start of the runway, i.e. the end of the final leg.</source>
         <translation>飞行计划</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="159"/>
+        <location filename="../src/print/printdialog.ui" line="164"/>
         <source>Include the flight plan</source>
         <translation>包括飞行计划</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="162"/>
+        <location filename="../src/print/printdialog.ui" line="167"/>
         <source>Print &amp;flight plan table</source>
         <translation>打印飞行计划表格(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="178"/>
+        <location filename="../src/print/printdialog.ui" line="215"/>
         <source>Text size for the flight plan</source>
         <translation>飞行计划的文字大小</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="223"/>
+        <location filename="../src/print/printdialog.ui" line="154"/>
         <source>Select Flight Plan &amp;Columns to Print:</source>
         <translation>选择需要打印的列(&amp;C)：</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="233"/>
+        <location filename="../src/print/printdialog.ui" line="177"/>
         <source>Select columns from the flight plan table to include in the printout.
 Note that the order of columns is as selected in the flight plan table.</source>
         <oldsource>Select columns from the flight plan table to include in the print</oldsource>
@@ -34896,96 +34896,96 @@ Note that the order of columns is as selected in the flight plan table.</source>
 注意，列的顺序和飞行计划表格中是一致的。</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="272"/>
+        <location filename="../src/print/printdialog.ui" line="245"/>
         <source>Departure Airport</source>
         <translation>离场机场</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="293"/>
+        <location filename="../src/print/printdialog.ui" line="266"/>
         <source>Print the departure airport information as shown in the dock window &quot;Information&quot; on tab &quot;Airport&quot;.</source>
         <translation>打印“信息”窗口里“机场”标签页里出现的离场机场信息。</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="296"/>
-        <location filename="../src/print/printdialog.ui" line="416"/>
+        <location filename="../src/print/printdialog.ui" line="269"/>
+        <location filename="../src/print/printdialog.ui" line="389"/>
         <source>&amp;Overview</source>
         <translation>概述(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="306"/>
+        <location filename="../src/print/printdialog.ui" line="279"/>
         <source>Print runway information for the departure airport as shown in the dock window &quot;Information&quot; on tab &quot;Runways&quot;.</source>
         <translation>打印“信息”窗口里“跑道”标签页里出现的离场机场跑道信息。</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="309"/>
-        <location filename="../src/print/printdialog.ui" line="429"/>
+        <location filename="../src/print/printdialog.ui" line="282"/>
+        <location filename="../src/print/printdialog.ui" line="402"/>
         <source>&amp;Runways / Helipads</source>
         <translation>跑道或直升机坪(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="327"/>
-        <location filename="../src/print/printdialog.ui" line="447"/>
+        <location filename="../src/print/printdialog.ui" line="300"/>
+        <location filename="../src/print/printdialog.ui" line="420"/>
         <source>&amp;Include runways with soft surface</source>
         <translation>包括软质道面跑道(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="344"/>
-        <location filename="../src/print/printdialog.ui" line="464"/>
+        <location filename="../src/print/printdialog.ui" line="317"/>
+        <location filename="../src/print/printdialog.ui" line="437"/>
         <source>&amp;Detailed runway information</source>
         <translation>详细的跑道信息(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="353"/>
-        <location filename="../src/print/printdialog.ui" line="473"/>
+        <location filename="../src/print/printdialog.ui" line="326"/>
+        <location filename="../src/print/printdialog.ui" line="446"/>
         <source>Print airport communication frequencies as shown in the dock window &quot;Information&quot; on tab &quot;Com&quot;.</source>
         <translation>打印“信息”窗口里“通讯”标签页里出现的机场频率信息。</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="356"/>
-        <location filename="../src/print/printdialog.ui" line="476"/>
+        <location filename="../src/print/printdialog.ui" line="329"/>
+        <location filename="../src/print/printdialog.ui" line="449"/>
         <source>&amp;COM frequencies</source>
         <translation>通信频率(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="366"/>
-        <location filename="../src/print/printdialog.ui" line="486"/>
+        <location filename="../src/print/printdialog.ui" line="339"/>
+        <location filename="../src/print/printdialog.ui" line="459"/>
         <source>Include procedure information as shown in the dock window &quot;Information&quot; on tab &quot;Procedures&quot;.</source>
         <translation>打印“信息”窗口里“程序”标签页里出现的机场程序信息。</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="369"/>
-        <location filename="../src/print/printdialog.ui" line="489"/>
+        <location filename="../src/print/printdialog.ui" line="342"/>
+        <location filename="../src/print/printdialog.ui" line="462"/>
         <source>&amp;Procedures</source>
         <translation>进离场程序(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="376"/>
+        <location filename="../src/print/printdialog.ui" line="349"/>
         <source>Print decoded weather information for the departure airport as shown in the dock window &quot;Information&quot; on tab &quot;Weather&quot;. This will include the same weather stations as the tab &quot;Weather&quot;.</source>
         <translation>打印“信息”窗口里“天气”标签页里出现的解码的天气信息。也包括“天气”标签页里相同的气象站。</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="379"/>
-        <location filename="../src/print/printdialog.ui" line="499"/>
+        <location filename="../src/print/printdialog.ui" line="352"/>
+        <location filename="../src/print/printdialog.ui" line="472"/>
         <source>&amp;Weather</source>
         <translation>天气(&amp;W)</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="392"/>
+        <location filename="../src/print/printdialog.ui" line="365"/>
         <source>Destination Airport</source>
         <translation>目的地机场</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="413"/>
+        <location filename="../src/print/printdialog.ui" line="386"/>
         <source>Print the destination airport information as shown in the dock window &quot;Information&quot; on tab &quot;Airport&quot;.</source>
         <translation>打印“信息”窗口里“机场”标签页里出现的目的地机场信息。</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="426"/>
+        <location filename="../src/print/printdialog.ui" line="399"/>
         <source>Print runway information for the destination airport as shown in the dock window &quot;Information&quot; on tab &quot;Runways&quot;.</source>
         <translation>打印“信息”窗口里“跑道”标签页里出现的目的地机场跑道信息。</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="496"/>
+        <location filename="../src/print/printdialog.ui" line="469"/>
         <source>Print decoded weather information for the destination airport as shown in the dock window &quot;Information&quot; on tab &quot;Weather&quot;. This will include the same weather stations as the tab &quot;Weather&quot;.</source>
         <translation>打印“信息”窗口里“天气”标签页里出现的解码的天气信息。也包括“天气”标签页里相同的气象站。</translation>
     </message>

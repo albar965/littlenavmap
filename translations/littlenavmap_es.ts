@@ -20977,8 +20977,8 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
         <translation>%2</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappainternav.cpp" line="362"/>
-        <location filename="../src/mappainter/mappainternav.cpp" line="385"/>
+        <location filename="../src/mappainter/mappainternav.cpp" line="358"/>
+        <location filename="../src/mappainter/mappainternav.cpp" line="381"/>
         <location filename="../src/mappainter/mappaintervehicle.cpp" line="320"/>
         <location filename="../src/mappainter/mappaintervehicle.cpp" line="413"/>
         <location filename="../src/mappainter/mappaintervehicle.cpp" line="516"/>
@@ -20993,8 +20993,8 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
     </message>
     <message>
         <location filename="../src/mappainter/mappainterairport.cpp" line="993"/>
-        <location filename="../src/mappainter/mappainternav.cpp" line="284"/>
-        <location filename="../src/mappainter/mappainternav.cpp" line="294"/>
+        <location filename="../src/mappainter/mappainternav.cpp" line="280"/>
+        <location filename="../src/mappainter/mappainternav.cpp" line="290"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="200"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="217"/>
         <source> / </source>
@@ -21003,8 +21003,8 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
     <message>
         <location filename="../src/mappainter/mappainterairport.cpp" line="1037"/>
         <location filename="../src/mappainter/mappainterairport.cpp" line="1048"/>
-        <location filename="../src/mappainter/mappainternav.cpp" line="378"/>
-        <location filename="../src/mappainter/mappainternav.cpp" line="378"/>
+        <location filename="../src/mappainter/mappainternav.cpp" line="374"/>
+        <location filename="../src/mappainter/mappainternav.cpp" line="374"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1412"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1422"/>
         <location filename="../src/mappainter/mappainterroute.cpp" line="1446"/>
@@ -21331,12 +21331,12 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
         <translation type="vanished">°V </translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappaintermark.cpp" line="1650"/>
+        <location filename="../src/mappainter/mappaintermark.cpp" line="1652"/>
         <source>%1/%2</source>
         <translation>%1/%2</translation>
     </message>
     <message>
-        <location filename="../src/mappainter/mappaintermark.cpp" line="1659"/>
+        <location filename="../src/mappainter/mappaintermark.cpp" line="1661"/>
         <source>RW%1/%2</source>
         <translation>RW%1/%2</translation>
     </message>
@@ -26477,18 +26477,18 @@ Esto no afecta a la ventana del mapa, que puede cambiarse por separado en la pá
         <location filename="../src/options/optionsdialog.ui" line="4230"/>
         <location filename="../src/options/optionsdialog.ui" line="4334"/>
         <location filename="../src/options/optionsdialog.ui" line="4359"/>
-        <location filename="../src/options/optionsdialog.ui" line="4542"/>
+        <location filename="../src/options/optionsdialog.ui" line="4527"/>
         <location filename="../src/options/optionsdialog.ui" line="4663"/>
         <location filename="../src/options/optionsdialog.ui" line="4916"/>
         <location filename="../src/options/optionsdialog.ui" line="4941"/>
         <location filename="../src/options/optionsdialog.ui" line="4966"/>
         <location filename="../src/options/optionsdialog.ui" line="4991"/>
-        <location filename="../src/options/optionsdialog.ui" line="5049"/>
-        <location filename="../src/options/optionsdialog.ui" line="5100"/>
-        <location filename="../src/options/optionsdialog.ui" line="5141"/>
-        <location filename="../src/options/optionsdialog.ui" line="5183"/>
-        <location filename="../src/options/optionsdialog.ui" line="5273"/>
-        <location filename="../src/options/optionsdialog.ui" line="5298"/>
+        <location filename="../src/options/optionsdialog.ui" line="5030"/>
+        <location filename="../src/options/optionsdialog.ui" line="5081"/>
+        <location filename="../src/options/optionsdialog.ui" line="5122"/>
+        <location filename="../src/options/optionsdialog.ui" line="5164"/>
+        <location filename="../src/options/optionsdialog.ui" line="5219"/>
+        <location filename="../src/options/optionsdialog.ui" line="5244"/>
         <location filename="../src/options/optionsdialog.ui" line="5370"/>
         <location filename="../src/options/optionsdialog.ui" line="5396"/>
         <location filename="../src/options/optionsdialog.ui" line="6680"/>
@@ -27233,7 +27233,7 @@ Tenga en cuenta que algunas fuentes, especialmente las grandes, pueden provocar 
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2758"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; You can further fine tune the size of individual features below and on the next pages.&lt;br/&gt;Change the scale for the Web Server map on page &lt;a href=&quot;lnm://webserver&quot;&gt;Web Server&lt;/a&gt; separately.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;You can further fine tune the size of individual features on the next option pages.&lt;br/&gt;Change the scale for the Web Server map on page &lt;a href=&quot;lnm://webserver&quot;&gt;Web Server&lt;/a&gt; separately.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27305,7 +27305,7 @@ Tenga en cuenta que algunas fuentes, especialmente las grandes, pueden provocar 
         <location filename="../src/options/optionsdialog.ui" line="4006"/>
         <location filename="../src/options/optionsdialog.ui" line="4076"/>
         <location filename="../src/options/optionsdialog.ui" line="4255"/>
-        <location filename="../src/options/optionsdialog.ui" line="5074"/>
+        <location filename="../src/options/optionsdialog.ui" line="5055"/>
         <source>Text &amp;Background</source>
         <translation type="unfinished">Texto y Fondo &amp;B</translation>
     </message>
@@ -27356,9 +27356,9 @@ Tenga en cuenta que algunas fuentes, especialmente las grandes, pueden provocar 
         <location filename="../src/options/optionsdialog.ui" line="4195"/>
         <location filename="../src/options/optionsdialog.ui" line="4969"/>
         <location filename="../src/options/optionsdialog.ui" line="4994"/>
-        <location filename="../src/options/optionsdialog.ui" line="5052"/>
-        <location filename="../src/options/optionsdialog.ui" line="5103"/>
-        <location filename="../src/options/optionsdialog.ui" line="5301"/>
+        <location filename="../src/options/optionsdialog.ui" line="5033"/>
+        <location filename="../src/options/optionsdialog.ui" line="5084"/>
+        <location filename="../src/options/optionsdialog.ui" line="5247"/>
         <source>Text </source>
         <translation type="unfinished">Texto </translation>
     </message>
@@ -27491,8 +27491,8 @@ Para VOR, NDB, ILS, puntos de ruta y esperas. No para etiquetas del plan de vuel
         <location filename="../src/options/optionsdialog.ui" line="4337"/>
         <location filename="../src/options/optionsdialog.ui" line="4666"/>
         <location filename="../src/options/optionsdialog.ui" line="4919"/>
-        <location filename="../src/options/optionsdialog.ui" line="5144"/>
-        <location filename="../src/options/optionsdialog.ui" line="5276"/>
+        <location filename="../src/options/optionsdialog.ui" line="5125"/>
+        <location filename="../src/options/optionsdialog.ui" line="5222"/>
         <source>Line Width </source>
         <translation type="unfinished">Grosor de línea </translation>
     </message>
@@ -27562,8 +27562,8 @@ El valor 0 es opaco y 90 es el más transparente.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3685"/>
-        <location filename="../src/options/optionsdialog.ui" line="4545"/>
-        <location filename="../src/options/optionsdialog.ui" line="5186"/>
+        <location filename="../src/options/optionsdialog.ui" line="4530"/>
+        <location filename="../src/options/optionsdialog.ui" line="5167"/>
         <location filename="../src/options/optionsdialog.ui" line="5399"/>
         <source>Transparency </source>
         <translation type="unfinished">Transparencia </translation>
@@ -27754,7 +27754,7 @@ No se usa en el perfil de elevación.</translation>
         <translation type="unfinished">Línea &amp;transparente</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4436"/>
+        <location filename="../src/options/optionsdialog.ui" line="4564"/>
         <source>Draw already flown legs in a different color and hide waypoint texts to unclutter the map.
 Change the color of these legs with the &quot;Passed Leg Color&quot;.
 Also used in the elevation profile.</source>
@@ -27763,29 +27763,29 @@ Cambie el color de estos tramos con &quot;Color de tramo pasado&quot;.
 También se usa en el perfil de elevación.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4441"/>
+        <location filename="../src/options/optionsdialog.ui" line="4569"/>
         <source>&amp;Dim passed legs</source>
         <translation type="unfinished">&amp;Atenuar tramos pasados</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4457"/>
+        <location filename="../src/options/optionsdialog.ui" line="4442"/>
         <source>Color for the procedure legs of a flight plan.
 Also used in the elevation profile.</source>
         <translation type="unfinished">Color para los tramos de procedimiento de un plan de vuelo.
 También se usa en el perfil de elevación.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4461"/>
+        <location filename="../src/options/optionsdialog.ui" line="4446"/>
         <source>&amp;Procedure Leg Color</source>
         <translation type="unfinished">Color de tramo de &amp;procedimiento</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4468"/>
+        <location filename="../src/options/optionsdialog.ui" line="4453"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Flight plan label settings can be found on page &lt;a href=&quot;lnm://mapoptions&quot;&gt;Map Options and Labels&lt;/a&gt; in branch &amp;quot;Flight Plan Labels&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4490"/>
+        <location filename="../src/options/optionsdialog.ui" line="4475"/>
         <source>Color for flight plan outline. 
 Only used if &quot;Transparent Line&quot; is not selected.
 Not used in the elevation profile.</source>
@@ -27794,24 +27794,24 @@ Solo se usa si no está seleccionado &quot;Línea transparente&quot;.
 No se usa en el perfil de elevación.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4495"/>
+        <location filename="../src/options/optionsdialog.ui" line="4480"/>
         <source>&amp;Outline Color</source>
         <translation type="unfinished">Color de &amp;contorno</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4508"/>
+        <location filename="../src/options/optionsdialog.ui" line="4493"/>
         <source>Color for the active flight plan leg.
 Also used in the elevation profile.</source>
         <translation type="unfinished">Color para el tramo activo del plan de vuelo.
 También se usa en el perfil de elevación.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4512"/>
+        <location filename="../src/options/optionsdialog.ui" line="4497"/>
         <source>&amp;Active Leg Color</source>
         <translation type="unfinished">Color de tramo &amp;activo</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4525"/>
+        <location filename="../src/options/optionsdialog.ui" line="4510"/>
         <source>Color for passed flight plan legs.
 Enable &quot;Dim passed Legs&quot; to see his color.
 Also used in the elevation profile.</source>
@@ -27820,12 +27820,12 @@ Active &quot;Atenuar tramos pasados&quot; para ver este color.
 También se usa en el perfil de elevación.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4530"/>
+        <location filename="../src/options/optionsdialog.ui" line="4515"/>
         <source>&amp;Passed Leg Color</source>
         <translation type="unfinished">Color de tramo &amp;pasado</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4537"/>
+        <location filename="../src/options/optionsdialog.ui" line="4522"/>
         <source>Transparency of the flight plan line. Only used if &quot;Transparent Line&quot; is checked.
 Value 0 is opaque and 90 is most transparent.
 Not used in the elevation profile.</source>
@@ -27834,7 +27834,7 @@ El valor 0 es opaco y 90 es el más transparente.
 No se usa en el perfil de elevación.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4564"/>
+        <location filename="../src/options/optionsdialog.ui" line="4549"/>
         <source>Draw the active flight plan leg in a different color.
 Change the color of this leg with the &quot;Active Leg Color&quot;.
 Also used in the elevation profile.</source>
@@ -27843,7 +27843,7 @@ Cambie el color de este tramo con &quot;Color de tramo activo&quot;.
 También se usa en el perfil de elevación.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="4569"/>
+        <location filename="../src/options/optionsdialog.ui" line="4554"/>
         <source>&amp;Highlight active leg</source>
         <translation type="unfinished">&amp;Resaltar tramo activo</translation>
     </message>
@@ -27963,79 +27963,79 @@ También se usa en el perfil de elevación.</translation>
         <translation type="unfinished">Tamaño de texto de las etiquetas de línea de la rosa de los vientos</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5030"/>
+        <location filename="../src/options/optionsdialog.ui" line="5323"/>
         <source>&amp;MSA sector diagram:</source>
         <translation type="unfinished">Diagrama de sectores &amp;MSA:</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5046"/>
+        <location filename="../src/options/optionsdialog.ui" line="5027"/>
         <source>Text size for labels</source>
         <translation type="unfinished">Tamaño de texto para etiquetas</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5071"/>
+        <location filename="../src/options/optionsdialog.ui" line="5052"/>
         <source>Draw white background for userpoint text labels</source>
         <translation type="unfinished">Dibujar fondo blanco para etiquetas de texto de puntos de usuario</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5081"/>
+        <location filename="../src/options/optionsdialog.ui" line="5062"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Label settings for distance measurement lines can be found on page &lt;a href=&quot;lnm://mapoptions&quot;&gt;Map Options and Labels&lt;/a&gt; in branch &amp;quot;Measurement Line Labels&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5097"/>
+        <location filename="../src/options/optionsdialog.ui" line="5078"/>
         <source>Label text size for userpoints</source>
         <translation type="unfinished">Tamaño de texto de etiqueta para puntos de usuario</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5122"/>
+        <location filename="../src/options/optionsdialog.ui" line="5103"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Compass rose label settings can be found on page &lt;a href=&quot;lnm://mapoptions&quot;&gt;Map Options and Labels&lt;/a&gt; in branch &amp;quot;Compass Rose Options and Labels&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5138"/>
+        <location filename="../src/options/optionsdialog.ui" line="5119"/>
         <source>Thickness of the compass rose lines</source>
         <translation type="unfinished">Espesor de líneas Rosa de los Vientos</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5166"/>
+        <location filename="../src/options/optionsdialog.ui" line="5147"/>
         <source>&amp;Compass rose:</source>
         <translation type="unfinished">&amp;Rosa de los vientos:</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5179"/>
+        <location filename="../src/options/optionsdialog.ui" line="5160"/>
         <source>Transparency of the MSA sector diagram text and lines.
 Value 0 is opaque and 90 is most transparent.</source>
         <translation type="unfinished">Transparencia del texto y líneas del diagrama de sectores MSA.
 El valor 0 es opaco y 90 es el más transparente.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5212"/>
+        <location filename="../src/options/optionsdialog.ui" line="5304"/>
         <source>&amp;Userpoints:</source>
         <translation type="unfinished">Puntos de &amp;usuario:</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5228"/>
+        <location filename="../src/options/optionsdialog.ui" line="5285"/>
         <source>&amp;Range rings, traffic patterns, holding markers, airway highlights and logbook entries:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5247"/>
+        <location filename="../src/options/optionsdialog.ui" line="5193"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Right-click on a MSA symbol and select &amp;quot;Add MSA diagram at ...&amp;quot; to get a true-to-scale MSA sector.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5270"/>
+        <location filename="../src/options/optionsdialog.ui" line="5216"/>
         <source>Line width for measurement lines</source>
         <translation type="unfinished">Grosor de línea para líneas de medición</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5295"/>
+        <location filename="../src/options/optionsdialog.ui" line="5241"/>
         <source>Text size for measurement labels</source>
         <translation type="unfinished">Tamaño de texto para etiquetas de medición</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="5320"/>
+        <location filename="../src/options/optionsdialog.ui" line="5266"/>
         <source>&amp;Distance measurements:</source>
         <translation type="unfinished">Mediciones de &amp;distancia:</translation>
     </message>
@@ -31279,14 +31279,14 @@ i.e. length of the final segment</source>
 <context>
     <name>PrintDialog</name>
     <message>
-        <location filename="../src/print/printdialog.ui" line="89"/>
-        <location filename="../src/print/printdialog.ui" line="181"/>
+        <location filename="../src/print/printdialog.ui" line="50"/>
+        <location filename="../src/print/printdialog.ui" line="218"/>
         <source> %</source>
         <translation> %</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="309"/>
-        <location filename="../src/print/printdialog.ui" line="429"/>
+        <location filename="../src/print/printdialog.ui" line="282"/>
+        <location filename="../src/print/printdialog.ui" line="402"/>
         <source>&amp;Runways / Helipads</source>
         <translation>Pistas / Heli&amp;puertos</translation>
     </message>
@@ -31296,8 +31296,8 @@ i.e. length of the final segment</source>
         <translation>Im&amp;primir</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="356"/>
-        <location filename="../src/print/printdialog.ui" line="476"/>
+        <location filename="../src/print/printdialog.ui" line="329"/>
+        <location filename="../src/print/printdialog.ui" line="449"/>
         <source>&amp;COM frequencies</source>
         <translation>Frecuencias &amp;COM</translation>
     </message>
@@ -31307,47 +31307,47 @@ i.e. length of the final segment</source>
         <translation>Little Navmap - Imprimir Plan de Vuelo</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="392"/>
+        <location filename="../src/print/printdialog.ui" line="365"/>
         <source>Destination Airport</source>
         <translation>Aeropuerto de destino</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="92"/>
-        <location filename="../src/print/printdialog.ui" line="184"/>
+        <location filename="../src/print/printdialog.ui" line="53"/>
+        <location filename="../src/print/printdialog.ui" line="221"/>
         <source>Text size </source>
         <translation>Tamaño del texto </translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="162"/>
+        <location filename="../src/print/printdialog.ui" line="167"/>
         <source>Print &amp;flight plan table</source>
         <translation>Imprime Tabla del Plan de vuelo &amp;F</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="327"/>
-        <location filename="../src/print/printdialog.ui" line="447"/>
+        <location filename="../src/print/printdialog.ui" line="300"/>
+        <location filename="../src/print/printdialog.ui" line="420"/>
         <source>&amp;Include runways with soft surface</source>
         <translation>&amp;Incluir pistas con superficie suave</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="296"/>
-        <location filename="../src/print/printdialog.ui" line="416"/>
+        <location filename="../src/print/printdialog.ui" line="269"/>
+        <location filename="../src/print/printdialog.ui" line="389"/>
         <source>&amp;Overview</source>
         <translation>&amp;Mapamundi</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="379"/>
-        <location filename="../src/print/printdialog.ui" line="499"/>
+        <location filename="../src/print/printdialog.ui" line="352"/>
+        <location filename="../src/print/printdialog.ui" line="472"/>
         <source>&amp;Weather</source>
         <translation>&amp;Clima</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="344"/>
-        <location filename="../src/print/printdialog.ui" line="464"/>
+        <location filename="../src/print/printdialog.ui" line="317"/>
+        <location filename="../src/print/printdialog.ui" line="437"/>
         <source>&amp;Detailed runway information</source>
         <translation>&amp;Información detallada de la pista</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="272"/>
+        <location filename="../src/print/printdialog.ui" line="245"/>
         <source>Departure Airport</source>
         <translation>Aeropuerto de partida</translation>
     </message>
@@ -31357,37 +31357,37 @@ i.e. length of the final segment</source>
         <translation>Opciones</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="41"/>
+        <location filename="../src/print/printdialog.ui" line="98"/>
         <source>Include estimated fuel consumption, trip and block fuel if aircraft performance is loaded.</source>
         <translation>Incluir consumo estimado de combustible, combustible de viaje y total (Block) si hay rendimiento de aeronave cargado.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="44"/>
+        <location filename="../src/print/printdialog.ui" line="101"/>
         <source>Print fuel &amp;report</source>
         <translation>Imprimir &amp;informe de combustible</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="54"/>
+        <location filename="../src/print/printdialog.ui" line="72"/>
         <source>Start a new page after each chapter.</source>
         <translation>Iniciar una nueva página después de cada capítulo.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="57"/>
+        <location filename="../src/print/printdialog.ui" line="75"/>
         <source>&amp;New page after each chapter</source>
         <translation>&amp;Nueva página después de cada capítulo</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="67"/>
+        <location filename="../src/print/printdialog.ui" line="85"/>
         <source>Include a header which shows total distance, flight time and procedures.</source>
         <translation>Incluir una cabecera que muestre distancia total, tiempo de vuelo y procedimientos.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="70"/>
+        <location filename="../src/print/printdialog.ui" line="88"/>
         <source>Print table &amp;header</source>
         <translation>Imprimir &amp;cabecera de tabla</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="86"/>
+        <location filename="../src/print/printdialog.ui" line="47"/>
         <source>Overall text size in the document</source>
         <translation>Tamaño general del texto en el documento</translation>
     </message>
@@ -31397,22 +31397,22 @@ i.e. length of the final segment</source>
         <translation>Plan de Vuelo</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="159"/>
+        <location filename="../src/print/printdialog.ui" line="164"/>
         <source>Include the flight plan</source>
         <translation>Incluir el plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="178"/>
+        <location filename="../src/print/printdialog.ui" line="215"/>
         <source>Text size for the flight plan</source>
         <translation>Tamaño de texto para el plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="223"/>
+        <location filename="../src/print/printdialog.ui" line="154"/>
         <source>Select Flight Plan &amp;Columns to Print:</source>
         <translation>Seleccionar &amp;columnas del plan de vuelo a imprimir:</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="233"/>
+        <location filename="../src/print/printdialog.ui" line="177"/>
         <source>Select columns from the flight plan table to include in the printout.
 Note that the order of columns is as selected in the flight plan table.</source>
         <oldsource>Select columns from the flight plan table to include in the print</oldsource>
@@ -31420,44 +31420,44 @@ Note that the order of columns is as selected in the flight plan table.</source>
 Tenga en cuenta que el orden de las columnas es el seleccionado en la tabla del plan de vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="293"/>
+        <location filename="../src/print/printdialog.ui" line="266"/>
         <source>Print the departure airport information as shown in the dock window &quot;Information&quot; on tab &quot;Airport&quot;.</source>
         <translation>Imprimir la información del aeropuerto de salida tal como se muestra en la ventana acoplada &quot;Información&quot; en la pestaña &quot;Aeropuerto&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="306"/>
+        <location filename="../src/print/printdialog.ui" line="279"/>
         <source>Print runway information for the departure airport as shown in the dock window &quot;Information&quot; on tab &quot;Runways&quot;.</source>
         <translation>Imprimir información de pistas para el aeropuerto de salida tal como se muestra en la ventana acoplada &quot;Información&quot; en la pestaña &quot;Pistas&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="353"/>
-        <location filename="../src/print/printdialog.ui" line="473"/>
+        <location filename="../src/print/printdialog.ui" line="326"/>
+        <location filename="../src/print/printdialog.ui" line="446"/>
         <source>Print airport communication frequencies as shown in the dock window &quot;Information&quot; on tab &quot;Com&quot;.</source>
         <translation>Imprimir frecuencias de comunicación del aeropuerto tal como se muestra en la ventana acoplada &quot;Información&quot; en la pestaña &quot;Com&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="366"/>
-        <location filename="../src/print/printdialog.ui" line="486"/>
+        <location filename="../src/print/printdialog.ui" line="339"/>
+        <location filename="../src/print/printdialog.ui" line="459"/>
         <source>Include procedure information as shown in the dock window &quot;Information&quot; on tab &quot;Procedures&quot;.</source>
         <translation>Incluir información de procedimientos tal como se muestra en la ventana acoplada &quot;Información&quot; en la pestaña &quot;Procedimientos&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="376"/>
+        <location filename="../src/print/printdialog.ui" line="349"/>
         <source>Print decoded weather information for the departure airport as shown in the dock window &quot;Information&quot; on tab &quot;Weather&quot;. This will include the same weather stations as the tab &quot;Weather&quot;.</source>
         <translation>Imprimir información meteorológica decodificada para el aeropuerto de salida tal como se muestra en la ventana acoplada &quot;Información&quot; en la pestaña &quot;Meteorología&quot;. Incluirá las mismas estaciones meteorológicas que la pestaña &quot;Meteorología&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="413"/>
+        <location filename="../src/print/printdialog.ui" line="386"/>
         <source>Print the destination airport information as shown in the dock window &quot;Information&quot; on tab &quot;Airport&quot;.</source>
         <translation>Imprimir la información del aeropuerto de destino tal como se muestra en la ventana acoplada &quot;Información&quot; en la pestaña &quot;Aeropuerto&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="426"/>
+        <location filename="../src/print/printdialog.ui" line="399"/>
         <source>Print runway information for the destination airport as shown in the dock window &quot;Information&quot; on tab &quot;Runways&quot;.</source>
         <translation>Imprimir información de pistas para el aeropuerto de destino tal como se muestra en la ventana acoplada &quot;Información&quot; en la pestaña &quot;Pistas&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="496"/>
+        <location filename="../src/print/printdialog.ui" line="469"/>
         <source>Print decoded weather information for the destination airport as shown in the dock window &quot;Information&quot; on tab &quot;Weather&quot;. This will include the same weather stations as the tab &quot;Weather&quot;.</source>
         <translation>Imprimir información meteorológica decodificada para el aeropuerto de destino tal como se muestra en la ventana acoplada &quot;Información&quot; en la pestaña &quot;Meteorología&quot;. Incluirá las mismas estaciones meteorológicas que la pestaña &quot;Meteorología&quot;.</translation>
     </message>
@@ -31467,8 +31467,8 @@ Tenga en cuenta que el orden de las columnas es el seleccionado en la tabla del 
         <translation>&amp;Vista previa de impresión</translation>
     </message>
     <message>
-        <location filename="../src/print/printdialog.ui" line="369"/>
-        <location filename="../src/print/printdialog.ui" line="489"/>
+        <location filename="../src/print/printdialog.ui" line="342"/>
+        <location filename="../src/print/printdialog.ui" line="462"/>
         <source>&amp;Procedures</source>
         <translation>&amp;Procedimientos</translation>
     </message>
