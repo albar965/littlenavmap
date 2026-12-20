@@ -768,12 +768,10 @@ TRANSLATIONS = \
   translations/littlenavmap_fr.ts \
   translations/littlenavmap_it.ts \
   translations/littlenavmap_pt_BR.ts \
+  translations/littlenavmap_ru.ts \
   translations/littlenavmap_zh.ts
 
-TRANSLATION_LANGUAGES = fr it de zh zh_CN pt pt_BR
-
-# littlenavmap_nl.ts
-# littlenavmap_es.ts
+TRANSLATION_LANGUAGES = de es fr it pt_BR ru zh
 
 OTHER_FILES += \
   $$files(build/*, true) \
