@@ -37,6 +37,7 @@
 #include <QMimeData>
 #include <QClipboard>
 #include <QStringBuilder>
+#include <QTimer>
 
 // ============================================================================================
 
@@ -562,6 +563,7 @@ void LogStatisticsDialog::showEvent(QShowEvent *)
   setModel();
   updateWidgets();
   restoreState();
+  // QTimer::singleShot(10, this, &LogStatisticsDialog::restoreState);
 
   if(ui->tabWidget->currentIndex() == 0)
     ui->textBrowserLogStatsOverview->setFocus();

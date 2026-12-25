@@ -1544,6 +1544,7 @@ void OptionsDialog::showEvent(QShowEvent *)
   qDebug() << Q_FUNC_INFO;
 
   restoreDialogState();
+  // QTimer::singleShot(10, this, &OptionsDialog::restoreDialogState);
 
   // Fetch keys from handler
   OptionData::instanceInternal().mapThemeKeys = NavApp::getMapThemeHandler()->getMapThemeKeys();

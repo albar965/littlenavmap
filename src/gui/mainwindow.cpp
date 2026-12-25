@@ -3516,6 +3516,9 @@ void MainWindow::mainWindowShown()
 {
   qDebug() << Q_FUNC_INFO << "enter";
 
+  // Restore window state - will be set again in main event loop after constructor is finished
+  restoreMainWindowLayout();
+
   // Hide splash once main window is shown
   NavApp::finishSplashScreen(this);
 
@@ -3871,6 +3874,9 @@ void MainWindow::mainWindowShownDelayed()
   shutdownDelayTimer.setSingleShot(true);
   shutdownDelayTimer.setInterval(SHUTDOWN_DELAY_PERIOD_MS);
   shutdownDelayTimer.start();
+
+  // Restore window state in main event loop after constructor is finished
+  QTimer::singleShot(0, this, &MainWindow::restoreMainWindowLayout);
 
   Application::closeSplashScreen();
   statusBar->setStatusMessage(tr("Started."));
@@ -4416,7 +4422,7 @@ void MainWindow::resetTabLayout()
 
 void MainWindow::restoreMainWindowLayout()
 {
-  qDebug() << Q_FUNC_INFO << "Enter";
+  qDebug() << Q_FUNC_INFO << "Enter" << size() << pos();
 
   if(!NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_LAYOUT))
   {
@@ -4462,7 +4468,7 @@ void MainWindow::restoreMainWindowLayout()
   ui->actionShowStatusbar->setChecked(!ui->statusBar->isHidden());
   ui->actionShowStatusbar->blockSignals(false);
 
-  qDebug() << Q_FUNC_INFO << "Exit";
+  qDebug() << Q_FUNC_INFO << "Exit" << size() << pos();
 }
 
 void MainWindow::restoreStateMain()
@@ -4593,8 +4599,8 @@ void MainWindow::restoreStateMain()
   if(!files->getMarkersFile().isEmpty())
     loadMarkersFile(files->getMarkersFile(), files->isForceLoading());
 
-  // Restore window state in main event loop after constructor is finished
-  QTimer::singleShot(0, this, &MainWindow::restoreMainWindowLayout);
+  // Restore window state - will be set again in main event loop after constructor is finished
+  restoreMainWindowLayout();
 
   qDebug() << Q_FUNC_INFO << "leave";
 }

@@ -793,6 +793,7 @@ void RouteStringDialog::updateButtonState()
 void RouteStringDialog::showEvent(QShowEvent *)
 {
   restoreStateWidget();
+  // QTimer::singleShot(10, this, &RouteStringDialog::restoreStateWidget);
 }
 
 void RouteStringDialog::hideEvent(QHideEvent *)

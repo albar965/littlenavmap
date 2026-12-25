@@ -418,7 +418,8 @@ void RouteWaypointEditDialog::coordsEdited(const QString&)
 
 void RouteWaypointEditDialog::showEvent(QShowEvent *)
 {
-  QTimer::singleShot(10, this, &RouteWaypointEditDialog::restoreState);
+  restoreState();
+  // QTimer::singleShot(10, this, &RouteWaypointEditDialog::restoreState);
 }
 
 void RouteWaypointEditDialog::hideEvent(QHideEvent *)

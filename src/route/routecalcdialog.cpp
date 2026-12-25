@@ -405,6 +405,7 @@ void RouteCalcDialog::adjustAltitudePressed()
 void RouteCalcDialog::showEvent(QShowEvent *)
 {
   restoreState();
+  // QTimer::singleShot(10, this, &RouteCalcDialog::restoreState);
 }
 
 void RouteCalcDialog::hideEvent(QHideEvent *)
