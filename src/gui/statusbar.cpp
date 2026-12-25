@@ -22,6 +22,7 @@
 #include "common/formatter.h"
 #include "common/maptypes.h"
 #include "common/unit.h"
+#include "gui/clicktooltiphandler.h"
 #include "gui/dialog.h"
 #include "gui/statusbareventfilter.h"
 #include "gui/stylehandler.h"
@@ -88,6 +89,8 @@ void StatusBar::init()
 
   connect(NavApp::getMapPaintWidgetGui(), &MapPaintWidget::renderStateChanged, this, &StatusBar::renderStateChanged);
   connect(NavApp::getMapPaintWidgetGui(), &MapPaintWidget::distanceChanged, this, &StatusBar::distanceChanged);
+
+  mapVisibleLabel->installEventFilter(new atools::gui::ClickToolTipHandler(mapVisibleLabel));
 
   styleChanged();
 }

@@ -345,16 +345,16 @@ void NavApp::preDatabaseLoad()
   trackController->preDatabaseLoad();
   logdataController->preDatabaseLoad();
   QueryManager::instance()->deInitQueries();
-
-  ATOOLS_DELETE_LOG(databaseMetaSim);
-  ATOOLS_DELETE_LOG(databaseMetaNav);
 }
 
 void NavApp::postDatabaseLoad()
 {
   qDebug() << Q_FUNC_INFO;
 
+  ATOOLS_DELETE_LOG(databaseMetaSim);
   databaseMetaSim = new atools::fs::db::DatabaseMeta(getDatabaseSim());
+
+  ATOOLS_DELETE_LOG(databaseMetaNav);
   databaseMetaNav = new atools::fs::db::DatabaseMeta(getDatabaseNav());
 
   readMagDecFromDatabase();
@@ -566,9 +566,14 @@ bool NavApp::isAirportDatabaseXPlane(bool navdata)
   return getDatabaseManager()->isAirportDatabaseXPlane(navdata);
 }
 
-bool NavApp::isDatabaseXPlane()
+bool NavApp::isDatabaseAnyXPlane()
 {
-  return getDatabaseManager()->isDatabaseXPlane();
+  return getDatabaseManager()->isDatabaseAnyXPlane();
+}
+
+bool NavApp::isDatabaseAnyMsfs()
+{
+  return getDatabaseManager()->isDatabaseAnyMsfs();
 }
 
 QString NavApp::getCurrentSimulatorFilesPath()
@@ -679,12 +684,17 @@ bool NavApp::hasRouteTypeInDatabase()
 
 bool NavApp::hasDataInDatabase()
 {
-  return databaseMetaSim != nullptr ? databaseMetaSim->hasData() : false;
+  return databaseMetaSim != nullptr ? databaseMetaSim->hasAirports() : false;
 }
 
-bool NavApp::hasDataInSimDatabase()
+bool NavApp::hasAirportsInSimDatabase()
 {
-  return databaseManager->hasDataInSimDatabase();
+  return databaseManager->hasAirportsInSimDatabase();
+}
+
+bool NavApp::hasWaypointsInSimDatabase()
+{
+  return databaseManager->hasWaypointsInSimDatabase();
 }
 
 void NavApp::logDatabaseMeta()

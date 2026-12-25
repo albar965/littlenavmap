@@ -500,9 +500,14 @@ void DatabaseManager::checkCopyAndPrepareDatabases()
   }
 }
 
-bool DatabaseManager::isDatabaseXPlane() const
+bool DatabaseManager::isDatabaseAnyXPlane() const
 {
   return atools::fs::FsPaths::isAnyXplane(currentFsType);
+}
+
+bool DatabaseManager::isDatabaseAnyMsfs() const
+{
+  return atools::fs::FsPaths::isAnyMsfs(currentFsType);
 }
 
 bool DatabaseManager::isAirportDatabaseXPlane(bool navdata) const
@@ -680,7 +685,7 @@ void DatabaseManager::insertSimSwitchActions()
     else
       suffix = tr(" - No AIRAC Cycle");
 
-    if(!meta.hasData())
+    if(!meta.hasAirports())
       suffix += tr(" (database is empty)");
 
     QString dbname = FsPaths::typeToDisplayName(FsPaths::NAVIGRAPH);
@@ -758,7 +763,7 @@ void DatabaseManager::insertSimSwitchAction(atools::fs::FsPaths::SimulatorType t
     }
 
     // Built string for hint ===============
-    if(!meta.hasData())
+    if(!meta.hasAirports())
       atts.append(tr("empty"));
     else
     {
@@ -1249,7 +1254,7 @@ navdb::Correction DatabaseManager::getSceneryCorrection(const navdb::Status& nav
   const DatabaseMeta metaNav = databaseMetadataFromType(FsPaths::NAVIGRAPH);
   navdb::Correction correction = navdb::CORRECT_NONE;
 
-  if(metaSim.hasData())
+  if(metaSim.hasAirports())
   {
     if(simType == atools::fs::FsPaths::MSFS || simType == atools::fs::FsPaths::MSFS_2024)
     {
@@ -1350,6 +1355,18 @@ void DatabaseManager::checkSceneryOptions(bool manualCheck)
   const DatabaseMeta metaNav = databaseMetadataFromType(FsPaths::NAVIGRAPH);
 
   qDebug() << Q_FUNC_INFO << "manualCheck" << manualCheck << "correction" << correction;
+
+  if(manualCheck && metaSim.isIncludedAiracCycle() && NavApp::isDatabaseAnyMsfs())
+  {
+    // Found navdata update in scenery library but not installed in LNM  =============================
+    Dialog::information(parentWidget,
+                        tr("<p style='white-space:pre'>A navdata update was found in your MSFS scenery library but "
+                             "not installed in %1.<br/>"
+                             "Quit %1 and install the navdata update using the Navigraph FMS Data Manager in %1 to fix this.",
+                           "Keep instructions in sync with translated menus and shortcuts").arg(QApplication::applicationName()));
+
+    return;
+  }
 
   switch(correction)
   {
@@ -1518,7 +1535,7 @@ void DatabaseManager::checkSceneryOptions(bool manualCheck)
                                     QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes, QMessageBox::Yes) == QMessageBox::Yes)
         correctSceneryOptions(correction);
       break;
-  }
+  } // switch(correction)
 }
 
 bool DatabaseManager::checkValidBasePaths() const
@@ -1821,31 +1838,19 @@ void DatabaseManager::simulatorChangedFromComboBox(FsPaths::SimulatorType value)
   updateDialogInfo(selectedFsType);
 }
 
-bool DatabaseManager::hasDataInSimDatabase()
+bool DatabaseManager::hasAirportsInSimDatabase()
 {
-  return databaseMetadataFromType(currentFsType).hasData();
+  return databaseMetadataFromType(currentFsType).hasAirports();
+}
+
+bool DatabaseManager::hasWaypointsInSimDatabase()
+{
+  return databaseMetadataFromType(currentFsType).hasWaypoints();
 }
 
 void DatabaseManager::setCurrentDatabase(atools::fs::FsPaths::SimulatorType type)
 {
   switchSimInternal(type);
-}
-
-/* Checks if the current database contains data. Exits program if this fails */
-bool DatabaseManager::hasData(atools::sql::SqlDatabase *db) const
-{
-  try
-  {
-    return DatabaseMeta(db).hasData();
-  }
-  catch(atools::Exception& e)
-  {
-    ATOOLS_HANDLE_EXCEPTION(e);
-  }
-  catch(...)
-  {
-    ATOOLS_HANDLE_UNKNOWN_EXCEPTION;
-  }
 }
 
 void DatabaseManager::saveState() const
@@ -2045,7 +2050,7 @@ void DatabaseManager::correctSimulatorType()
 void DatabaseManager::checkDatabaseVersion()
 {
   const DatabaseMeta *databaseMetaSim = NavApp::getDatabaseMetaSim();
-  if(navDatabaseStatus != navdb::ALL && databaseMetaSim != nullptr && databaseMetaSim->hasData())
+  if(navDatabaseStatus != navdb::ALL && databaseMetaSim != nullptr && databaseMetaSim->hasAirports())
   {
     QStringList msg;
     if(databaseMetaSim->getDatabaseVersion() < DatabaseMeta::getApplicationVersion())

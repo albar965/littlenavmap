@@ -3980,7 +3980,6 @@ void MapWidget::updateMapVisibleUi() const
 
 void MapWidget::updateMapVisibleUiPostDatabaseLoad() const
 {
-  mapVisible->postDatabaseLoad();
   mapVisible->updateVisibleObjectsStatusBar();
 }
 

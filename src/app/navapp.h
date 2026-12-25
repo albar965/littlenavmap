@@ -243,7 +243,8 @@ public:
   /* Currently selected simulator database */
   static atools::fs::FsPaths::SimulatorType getCurrentSimulatorDb();
   static bool isAirportDatabaseXPlane(bool navdata);
-  static bool isDatabaseXPlane();
+  static bool isDatabaseAnyXPlane();
+  static bool isDatabaseAnyMsfs();
   static QString getCurrentSimulatorBasePath();
   static QString getSimulatorBasePath(atools::fs::FsPaths::SimulatorType type);
   static QString getSimulatorBasePathBest(const QList<atools::fs::FsPaths::SimulatorType>& types);
@@ -275,7 +276,8 @@ public:
   static bool hasSidStarInDatabase();
   static bool hasRouteTypeInDatabase();
   static bool hasDataInDatabase();
-  static bool hasDataInSimDatabase();
+  static bool hasAirportsInSimDatabase();
+  static bool hasWaypointsInSimDatabase();
 
   static void logDatabaseMeta();
 

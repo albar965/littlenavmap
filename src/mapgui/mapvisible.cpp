@@ -22,6 +22,7 @@
 #include "common/maptypes.h"
 #include "common/unit.h"
 #include "fs/common/morareader.h"
+#include "fs/db/databasemeta.h"
 #include "gui/statusbar.h"
 #include "mapgui/mapairporthandler.h"
 #include "mapgui/maplayer.h"
@@ -43,23 +44,29 @@ MapVisible::MapVisible(MapPaintLayer *paintLayerParam)
 
 }
 
-MapVisible::~MapVisible()
-{
-
-}
-
-/* Update the visible objects indication in the status bar. */
 void MapVisible::updateVisibleObjectsStatusBar()
 {
-  if(simDbEmpty)
+  const atools::fs::db::DatabaseMeta *metaSim = NavApp::getDatabaseMetaSim();
+
+  if(!metaSim->hasAirports())
   {
+    // No airports means that database is empty - falling back to included old database =============================
     NavApp::getStatusBar()->setMapObjectsShownMessageText(
-      atools::util::HtmlBuilder::errorMessage(tr("Database is empty")),
+      atools::util::HtmlBuilder::errorMessage(tr("Database problem. Click here for details.")),
       tr("<p style='white-space:pre'>The currently selected scenery database for the simulator is empty.<br/>"
          "Showing Navigraph database with AIRAC cycle %1.<br/>"
          "Go to: Main menu -&gt; \"Scenery Library\" -&gt; \"Load Scenery Library\" or press <code>Ctrl+Shift+L</code>.<br/>"
          "Then select a simulator and press \"Load\".</p>",
          "Keep instructions in sync with translated menus and shortcuts").arg(NavApp::getDatabaseAiracCycleNav()));
+  }
+  else if(metaSim->isIncludedAiracCycle() && NavApp::isDatabaseAnyMsfs())
+  {
+    // Found navdata update in scenery library but not installed in LNM  =============================
+    NavApp::getStatusBar()->setMapObjectsShownMessageText(
+      atools::util::HtmlBuilder::errorMessage(tr("Database problem. Click here for details.")),
+      tr("<p style='white-space:pre'>A navdata update was found in your MSFS scenery library but not installed in %1.<br/>"
+         "Quit the program and install the navdata update in %1 using the Navigraph FMS Data Manager to fix this.",
+         "Keep instructions in sync with translated menus and shortcuts").arg(QApplication::applicationName()));
   }
   else
   {
@@ -447,10 +454,4 @@ void MapVisible::updateVisibleObjectsStatusBar()
     else
       NavApp::getStatusBar()->setMapObjectsShownMessageText(tr(" — "), tr("Nothing shown. Zoom in to see map features."));
   } // if(!NavApp::hasDataInDatabase()) ... else
-}
-
-void MapVisible::postDatabaseLoad()
-{
-  // Remember value since call is expensive
-  simDbEmpty = !NavApp::hasDataInSimDatabase();
 }

@@ -30,15 +30,12 @@ class MapVisible
 
 public:
   MapVisible(MapPaintLayer *paintLayerParam);
-  ~MapVisible();
 
+  /* Update the visible objects indication in the status bar and probably show error messages. */
   void updateVisibleObjectsStatusBar();
-
-  void postDatabaseLoad();
 
 private:
   MapPaintLayer *paintLayer;
-  bool simDbEmpty = false;
 };
 
 #endif // MAPVISIBLEOBJECTSTATUS_H

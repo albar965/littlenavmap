@@ -196,7 +196,8 @@ public:
   /* Only true if airports come from X-Plane database as default */
   bool isAirportDatabaseXPlane(bool navdata) const;
 
-  bool isDatabaseXPlane() const;
+  bool isDatabaseAnyXPlane() const;
+  bool isDatabaseAnyMsfs() const;
 
   /* Base paths which might also be changed by the user */
   QString getCurrentSimulatorBasePath() const;
@@ -287,7 +288,8 @@ public:
   }
 
   /* Checks the simulator database independent of scenery library settings. Expensive since it opens the file */
-  bool hasDataInSimDatabase();
+  bool hasAirportsInSimDatabase();
+  bool hasWaypointsInSimDatabase();
 
   /* Switch to simulator database */
   void setCurrentDatabase(atools::fs::FsPaths::SimulatorType type);
@@ -308,9 +310,6 @@ signals:
 
 private:
   void restoreState();
-
-  /* Checks if the current database is compatible with this program. Exits program if this fails */
-  bool hasData(atools::sql::SqlDatabase *db) const;
 
   /* Correct navdata selection according to simulator, AIRAC cycle and other. Updates simulators and navDatabaseStatus */
   void assignSceneryCorrection();

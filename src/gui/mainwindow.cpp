@@ -4284,7 +4284,7 @@ void MainWindow::checkSceneryLibrary(const atools::fs::sc::SimConnectUserAircraf
 
 void MainWindow::updateXpconnectInstallOptions()
 {
-  ui->actionInstallXpconnect->setEnabled(NavApp::hasAnyXplaneSimulator() && NavApp::isDatabaseXPlane() &&
+  ui->actionInstallXpconnect->setEnabled(NavApp::hasAnyXplaneSimulator() && NavApp::isDatabaseAnyXPlane() &&
                                          XpconnectInstaller::isXpconnectAvailable());
 }
 
