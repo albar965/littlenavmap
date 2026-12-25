@@ -47,6 +47,7 @@ MapVisible::MapVisible(MapPaintLayer *paintLayerParam)
 void MapVisible::updateVisibleObjectsStatusBar()
 {
   const atools::fs::db::DatabaseMeta *metaSim = NavApp::getDatabaseMetaSim();
+  const atools::fs::db::DatabaseMeta *metaNav = NavApp::getDatabaseMetaNav();
 
   if(!metaSim->hasAirports())
   {
@@ -59,7 +60,8 @@ void MapVisible::updateVisibleObjectsStatusBar()
          "Then select a simulator and press \"Load\".</p>",
          "Keep instructions in sync with translated menus and shortcuts").arg(NavApp::getDatabaseAiracCycleNav()));
   }
-  else if(metaSim->isIncludedAiracCycle() && NavApp::isDatabaseAnyMsfs())
+  else if(metaNav->isIncludedAiracCycle() && metaSim->hasProperty(atools::fs::db::PROPERTYNAME_MSFS_NAVIGRAPH_FOUND) &&
+          NavApp::isDatabaseAnyMsfs())
   {
     // Found navdata update in scenery library but not installed in LNM  =============================
     NavApp::getStatusBar()->setMapObjectsShownMessageText(

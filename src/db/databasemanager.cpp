@@ -1356,7 +1356,8 @@ void DatabaseManager::checkSceneryOptions(bool manualCheck)
 
   qDebug() << Q_FUNC_INFO << "manualCheck" << manualCheck << "correction" << correction;
 
-  if(manualCheck && metaSim.isIncludedAiracCycle() && NavApp::isDatabaseAnyMsfs())
+  if(manualCheck && metaSim.isIncludedAiracCycle() && metaSim.hasProperty(atools::fs::db::PROPERTYNAME_MSFS_NAVIGRAPH_FOUND) &&
+     NavApp::isDatabaseAnyMsfs())
   {
     // Found navdata update in scenery library but not installed in LNM  =============================
     Dialog::information(parentWidget,
