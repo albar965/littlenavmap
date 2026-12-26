@@ -2608,7 +2608,7 @@ void ProfileWidget::buildTooltipText(int x, bool force)
   if(windReporter->hasAnyWindData() && leg != nullptr)
     wind = windReporter->getWindForPosRoute(lastTooltipPos.alt(altitude));
 
-  html.p(atools::util::html::NOBR_WHITESPACE);
+  html.p(atools::util::html::NOBR);
   html.b(Unit::distNm(distance, false) + tr(" %1 ").arg(TextPointer::getPointerRight()) + Unit::distNm(distanceToGo));
 
 #ifdef DEBUG_INFORMATION_PROFILE
