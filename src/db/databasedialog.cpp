@@ -208,19 +208,22 @@ int DatabaseDialog::exec()
 
 void DatabaseDialog::restoreState()
 {
-  atools::gui::WidgetState dialogState(lnm::DATABASE_DIALOG);
-  if(!dialogState.contains(this))
+  atools::gui::WidgetState state(lnm::DATABASE_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  if(!state.contains(this))
   {
     QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
     adjustSize();
   }
   else
-    dialogState.restore(this);
+    state.restore(this);
 }
 
 void DatabaseDialog::saveState() const
 {
-  atools::gui::WidgetState(lnm::DATABASE_DIALOG).save(this);
+  atools::gui::WidgetState state(lnm::DATABASE_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save(this);
 }
 
 void DatabaseDialog::updateComboBox()

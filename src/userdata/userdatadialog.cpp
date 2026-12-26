@@ -220,12 +220,16 @@ void UserdataDialog::setRecord(const atools::sql::SqlRecord& sqlRecord)
 
 void UserdataDialog::saveState() const
 {
-  atools::gui::WidgetState(lnm::USERDATA_EDIT_ADD_DIALOG).save(this);
+  atools::gui::WidgetState state(lnm::USERDATA_EDIT_ADD_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save(this);
 }
 
 void UserdataDialog::restoreState()
 {
-  atools::gui::WidgetState(lnm::USERDATA_EDIT_ADD_DIALOG).restore(this);
+  atools::gui::WidgetState state(lnm::USERDATA_EDIT_ADD_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore(this);
   updateWidgets();
 }
 

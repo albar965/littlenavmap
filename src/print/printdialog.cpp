@@ -160,14 +160,16 @@ const QBitArray& PrintDialog::getSelectedRouteTableColumns() const
 
 void PrintDialog::saveState()
 {
-  atools::gui::WidgetState(lnm::ROUTE_PRINT_DIALOG).save(QList<const QObject *>({
-    this, ui->checkBoxPrintDepartureOverview, ui->checkBoxPrintDepartureRunways, ui->checkBoxPrintDepartureDetailRunways,
-    ui->checkBoxPrintDepartureSoftRunways, ui->checkBoxPrintDepartureCom, ui->checkBoxPrintDepartureAppr, ui->checkBoxPrintDepartureWeather,
-    ui->checkBoxPrintDestinationOverview, ui->checkBoxPrintDestinationRunways, ui->checkBoxPrintDestinationDetailRunways,
-    ui->checkBoxPrintDestinationSoftRunways, ui->checkBoxPrintDestinationCom, ui->checkBoxPrintDestinationAppr,
-    ui->checkBoxPrintDestinationWeather, ui->checkBoxPrintFlightplan, ui->checkBoxPrintHeader, ui->checkBoxPrintFuel,
-    ui->checkBoxPrintNewPage, ui->spinBoxPrintTextSize, ui->spinBoxPrintTextSizeFlightplan}));
-
+  atools::gui::WidgetState state(lnm::ROUTE_PRINT_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save(QList<const QObject *>({this, ui->checkBoxPrintDepartureOverview, ui->checkBoxPrintDepartureRunways,
+                                     ui->checkBoxPrintDepartureDetailRunways, ui->checkBoxPrintDepartureSoftRunways,
+                                     ui->checkBoxPrintDepartureCom, ui->checkBoxPrintDepartureAppr, ui->checkBoxPrintDepartureWeather,
+                                     ui->checkBoxPrintDestinationOverview, ui->checkBoxPrintDestinationRunways,
+                                     ui->checkBoxPrintDestinationDetailRunways, ui->checkBoxPrintDestinationSoftRunways,
+                                     ui->checkBoxPrintDestinationCom, ui->checkBoxPrintDestinationAppr, ui->checkBoxPrintDestinationWeather,
+                                     ui->checkBoxPrintFlightplan, ui->checkBoxPrintHeader, ui->checkBoxPrintFuel, ui->checkBoxPrintNewPage,
+                                     ui->spinBoxPrintTextSize, ui->spinBoxPrintTextSizeFlightplan}));
   // Save selection to bitarray
   selectedRows = QBitArray(ui->tableWidgetPrintFlightplanCols->rowCount());
   for(int i = 0; i < ui->tableWidgetPrintFlightplanCols->rowCount(); i++)
@@ -177,31 +179,15 @@ void PrintDialog::saveState()
 
 void PrintDialog::restoreState()
 {
-  atools::gui::WidgetState(lnm::ROUTE_PRINT_DIALOG).restore(
-  {
-    this,
-    ui->checkBoxPrintDepartureOverview,
-    ui->checkBoxPrintDepartureRunways,
-    ui->checkBoxPrintDepartureDetailRunways,
-    ui->checkBoxPrintDepartureSoftRunways,
-    ui->checkBoxPrintDepartureCom,
-    ui->checkBoxPrintDepartureAppr,
-    ui->checkBoxPrintDepartureWeather,
-    ui->checkBoxPrintDestinationOverview,
-    ui->checkBoxPrintDestinationRunways,
-    ui->checkBoxPrintDestinationDetailRunways,
-    ui->checkBoxPrintDestinationSoftRunways,
-    ui->checkBoxPrintDestinationCom,
-    ui->checkBoxPrintDestinationAppr,
-    ui->checkBoxPrintDestinationWeather,
-    ui->checkBoxPrintFlightplan,
-    ui->checkBoxPrintHeader,
-    ui->checkBoxPrintFuel,
-    ui->checkBoxPrintNewPage,
-    ui->spinBoxPrintTextSize,
-    ui->spinBoxPrintTextSizeFlightplan
-  });
-
+  atools::gui::WidgetState state(lnm::ROUTE_PRINT_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore({this, ui->checkBoxPrintDepartureOverview, ui->checkBoxPrintDepartureRunways, ui->checkBoxPrintDepartureDetailRunways,
+                 ui->checkBoxPrintDepartureSoftRunways, ui->checkBoxPrintDepartureCom, ui->checkBoxPrintDepartureAppr,
+                 ui->checkBoxPrintDepartureWeather, ui->checkBoxPrintDestinationOverview, ui->checkBoxPrintDestinationRunways,
+                 ui->checkBoxPrintDestinationDetailRunways, ui->checkBoxPrintDestinationSoftRunways, ui->checkBoxPrintDestinationCom,
+                 ui->checkBoxPrintDestinationAppr, ui->checkBoxPrintDestinationWeather, ui->checkBoxPrintFlightplan,
+                 ui->checkBoxPrintHeader, ui->checkBoxPrintFuel, ui->checkBoxPrintNewPage, ui->spinBoxPrintTextSize,
+                 ui->spinBoxPrintTextSizeFlightplan});
   selectedRows = atools::settings::Settings::instance().valueVar(lnm::ROUTE_PRINT_DIALOG + "Selection").toBitArray();
   updateButtonStates();
 }

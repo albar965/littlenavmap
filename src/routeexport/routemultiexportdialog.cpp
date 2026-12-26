@@ -285,14 +285,16 @@ void RouteMultiExportDialog::fontChanged(const QFont&)
 
 void RouteMultiExportDialog::saveDialogState()
 {
-  atools::gui::WidgetState widgetState(lnm::ROUTE_EXPORT_DIALOG);
-  widgetState.save(this);
+  atools::gui::WidgetState state(lnm::ROUTE_EXPORT_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save(this);
 }
 
 void RouteMultiExportDialog::saveState() const
 {
-  atools::gui::WidgetState widgetState(lnm::ROUTE_EXPORT_DIALOG);
-  widgetState.save({this, ui->comboBoxRouteExportOptions});
+  atools::gui::WidgetState state(lnm::ROUTE_EXPORT_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save({this, ui->comboBoxRouteExportOptions});
 }
 
 void RouteMultiExportDialog::updateLabel()

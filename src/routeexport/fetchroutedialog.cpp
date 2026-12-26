@@ -153,15 +153,17 @@ void FetchRouteDialog::updateButtonStates()
 
 void FetchRouteDialog::restoreState()
 {
-  atools::gui::WidgetState widgetState(lnm::FETCH_SIMBRIEF_DIALOG);
-  widgetState.restore({this, ui->comboBoxLoginType, ui->lineEditLogin});
+  atools::gui::WidgetState state(lnm::FETCH_SIMBRIEF_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore({this, ui->comboBoxLoginType, ui->lineEditLogin});
   updateButtonStates();
 }
 
 void FetchRouteDialog::saveState() const
 {
-  atools::gui::WidgetState widgetState(lnm::FETCH_SIMBRIEF_DIALOG);
-  widgetState.save({this, ui->comboBoxLoginType, ui->lineEditLogin});
+  atools::gui::WidgetState state(lnm::FETCH_SIMBRIEF_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save({this, ui->comboBoxLoginType, ui->lineEditLogin});
 }
 
 void FetchRouteDialog::startDownload()

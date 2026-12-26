@@ -715,12 +715,16 @@ void LogdataDialog::updateAttachementWidgets()
 
 void LogdataDialog::saveState() const
 {
-  atools::gui::WidgetState(lnm::LOGDATA_EDIT_ADD_DIALOG).save({this, ui->tabWidgetLogbook});
+  atools::gui::WidgetState state(lnm::LOGDATA_EDIT_ADD_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save({this, ui->tabWidgetLogbook});
 }
 
 void LogdataDialog::restoreState()
 {
-  atools::gui::WidgetState(lnm::LOGDATA_EDIT_ADD_DIALOG).restore({this, ui->tabWidgetLogbook});
+  atools::gui::WidgetState state(lnm::LOGDATA_EDIT_ADD_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore({this, ui->tabWidgetLogbook});
 }
 
 void LogdataDialog::planOpenClicked()

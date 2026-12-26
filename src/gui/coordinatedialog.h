@@ -56,6 +56,9 @@ public:
   float getZoomDistanceKm() const;
 
 private:
+  void restoreState();
+  void saveState() const;
+
   void coordsEdited(const QString&);
   void buttonBoxClicked(QAbstractButton *button);
 

@@ -107,12 +107,13 @@ PerfMergeDialog::~PerfMergeDialog()
 
 void PerfMergeDialog::restoreState()
 {
-  atools::gui::WidgetState ws(lnm::AIRCRAFT_PERF_MERGE_DIALOG);
-  ws.restore({this, ui->comboBoxSimulator, ui->comboBoxName, ui->comboBoxType, ui->comboBoxClimbFuelFlow, ui->comboBoxClimbSpeed,
-              ui->comboBoxClimbVertSpeed, ui->comboBoxCruiseFuelFlow, ui->comboBoxCruiseSpeed, ui->comboBoxDescentFuelFlow,
-              ui->comboBoxDescentSpeed, ui->comboBoxDescentVertSpeed, ui->comboBoxTaxiFuel, ui->comboBoxAlternateFuelFlow,
-              ui->comboBoxAlternateSpeed, ui->comboBoxContingencyFuel, ui->comboBoxExtraFuel, ui->comboBoxReserveFuel,
-              ui->comboBoxUsableFuel});
+  atools::gui::WidgetState state(lnm::AIRCRAFT_PERF_MERGE_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore({this, ui->comboBoxSimulator, ui->comboBoxName, ui->comboBoxType, ui->comboBoxClimbFuelFlow, ui->comboBoxClimbSpeed,
+                 ui->comboBoxClimbVertSpeed, ui->comboBoxCruiseFuelFlow, ui->comboBoxCruiseSpeed, ui->comboBoxDescentFuelFlow,
+                 ui->comboBoxDescentSpeed, ui->comboBoxDescentVertSpeed, ui->comboBoxTaxiFuel, ui->comboBoxAlternateFuelFlow,
+                 ui->comboBoxAlternateSpeed, ui->comboBoxContingencyFuel, ui->comboBoxExtraFuel, ui->comboBoxReserveFuel,
+                 ui->comboBoxUsableFuel});
 
   // New in 2.7
   if(ui->comboBoxSimulator->currentIndex() < 0 || ui->comboBoxSimulator->currentIndex() > 1)
@@ -127,12 +128,13 @@ void PerfMergeDialog::restoreState()
 
 void PerfMergeDialog::saveState() const
 {
-  atools::gui::WidgetState ws(lnm::AIRCRAFT_PERF_MERGE_DIALOG);
-  ws.save({this, ui->comboBoxSimulator, ui->comboBoxName, ui->comboBoxType, ui->comboBoxClimbFuelFlow, ui->comboBoxClimbSpeed,
-           ui->comboBoxClimbVertSpeed, ui->comboBoxCruiseFuelFlow, ui->comboBoxCruiseSpeed, ui->comboBoxDescentFuelFlow,
-           ui->comboBoxDescentSpeed, ui->comboBoxDescentVertSpeed, ui->comboBoxTaxiFuel, ui->comboBoxAlternateFuelFlow,
-           ui->comboBoxAlternateSpeed, ui->comboBoxContingencyFuel, ui->comboBoxExtraFuel, ui->comboBoxReserveFuel,
-           ui->comboBoxUsableFuel});
+  atools::gui::WidgetState state(lnm::AIRCRAFT_PERF_MERGE_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save({this, ui->comboBoxSimulator, ui->comboBoxName, ui->comboBoxType, ui->comboBoxClimbFuelFlow, ui->comboBoxClimbSpeed,
+              ui->comboBoxClimbVertSpeed, ui->comboBoxCruiseFuelFlow, ui->comboBoxCruiseSpeed, ui->comboBoxDescentFuelFlow,
+              ui->comboBoxDescentSpeed, ui->comboBoxDescentVertSpeed, ui->comboBoxTaxiFuel, ui->comboBoxAlternateFuelFlow,
+              ui->comboBoxAlternateSpeed, ui->comboBoxContingencyFuel, ui->comboBoxExtraFuel, ui->comboBoxReserveFuel,
+              ui->comboBoxUsableFuel});
 }
 
 void PerfMergeDialog::buttonBoxClicked(QAbstractButton *button)

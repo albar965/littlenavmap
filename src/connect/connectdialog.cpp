@@ -311,7 +311,9 @@ void ConnectDialog::saveState() const
                                            ui->checkBoxConnectFetchAiAircraftFsx, ui->checkBoxConnectFetchAiShipFsx,
                                            ui->checkBoxConnectFetchAiShipXp}));
 
-  atools::gui::WidgetState(lnm::NAVCONNECT_DIALOG).save(this);
+  atools::gui::WidgetState state(lnm::NAVCONNECT_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save(this);
 
   comboBoxHandler->saveState();
 }
@@ -350,7 +352,10 @@ void ConnectDialog::restoreState()
     adjustSize();
   }
   else
+  {
+    dialogState.setDialogOptions(true /* position */, true /* size */);
     dialogState.restore(this);
+  }
 
   widgetState.restore({ui->comboBoxConnectHostname, ui->spinBoxConnectPort, ui->spinBoxConnectUpdateRateFsx,
                        ui->spinBoxConnectAiFetchRadius, ui->spinBoxConnectUpdateRateXp, ui->checkBoxConnectOnStartup,

@@ -166,8 +166,9 @@ atools::fs::perf::AircraftPerf AircraftPerfDialog::getAircraftPerf() const
 
 void AircraftPerfDialog::restoreState()
 {
-  atools::gui::WidgetState ws(lnm::AIRCRAFT_PERF_EDIT_DIALOG);
-  ws.restore({this, ui->tabWidget});
+  atools::gui::WidgetState state(lnm::AIRCRAFT_PERF_EDIT_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore({this, ui->tabWidget});
 
   switch(OptionData::instance().getUnitFuelAndWeight())
   {
@@ -182,8 +183,9 @@ void AircraftPerfDialog::restoreState()
 
 void AircraftPerfDialog::saveState() const
 {
-  atools::gui::WidgetState ws(lnm::AIRCRAFT_PERF_EDIT_DIALOG);
-  ws.save({this, ui->tabWidget});
+  atools::gui::WidgetState state(lnm::AIRCRAFT_PERF_EDIT_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save({this, ui->tabWidget});
 }
 
 void AircraftPerfDialog::buttonBoxClicked(QAbstractButton *button)

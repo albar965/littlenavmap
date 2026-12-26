@@ -82,14 +82,16 @@ void DatabaseProgressDialog::reject()
 
 void DatabaseProgressDialog::restoreState()
 {
-  atools::gui::WidgetState widgetState(lnm::OPTIONS_DIALOG_DB_PROGRESS_DLG);
-  widgetState.restore(this);
+  atools::gui::WidgetState state(lnm::OPTIONS_DIALOG_DB_PROGRESS_DLG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore(this);
 }
 
 void DatabaseProgressDialog::saveState() const
 {
-  atools::gui::WidgetState widgetState(lnm::OPTIONS_DIALOG_DB_PROGRESS_DLG);
-  widgetState.save(this);
+  atools::gui::WidgetState state(lnm::OPTIONS_DIALOG_DB_PROGRESS_DLG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save(this);
 }
 
 void DatabaseProgressDialog::setLabelText(const QString& text)

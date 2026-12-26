@@ -1260,7 +1260,7 @@ void MapWidget::mouseReleaseEvent(QMouseEvent *event)
 
       if(!canceled && mouseState.testFlag(ms::DRAG_DIST_NEW_TO))
       {
-        DistanceMarkerDialog dialog(this, markerRef, result, false /* editMode */);
+        DistanceMarkerDialog dialog(mainWindow, markerRef, result, false /* editMode */);
         dialog.restoreState();
 
         int retval = dialog.execMarkerDialog(distanceDragShowDialog, &contextMenuActive);
@@ -2463,7 +2463,7 @@ void MapWidget::editRangeMark(int id)
   map::MapResult result;
   queries->getMapQuery()->getMapObjectByIdent(result, markerRef.nav.type, markerRef.nav.ident, QString(),
                                               QString(), markerRef.position, 2000);
-  RangeMarkerDialog dialog(this, markerRef, result, true /* editMode */);
+  RangeMarkerDialog dialog(mainWindow, markerRef, result, true /* editMode */);
   dialog.restoreState();
 
   // Disable focus loss messages using contextMenuActive canceling dragging
@@ -2482,7 +2482,7 @@ void MapWidget::editDistanceMark(int id)
   map::MapResult result;
   queries->getMapQuery()->getMapObjectByIdent(result, markerRef.nav.type, markerRef.nav.ident, QString(),
                                               QString(), markerRef.from, 2000);
-  DistanceMarkerDialog dialog(this, markerRef, result, true /* editMode */);
+  DistanceMarkerDialog dialog(mainWindow, markerRef, result, true /* editMode */);
   dialog.restoreState();
 
   // Disable focus loss messages using contextMenuActive canceling dragging
@@ -2501,7 +2501,7 @@ void MapWidget::editHoldingMark(int id)
   map::MapResult result;
   queries->getMapQuery()->getMapObjectByIdent(result, markerRef.holding.nav.type, markerRef.holding.nav.ident,
                                               QString(), QString(), markerRef.position, 2000);
-  HoldingMarkerDialog dialog(this, markerRef, result, true /* editMode */);
+  HoldingMarkerDialog dialog(mainWindow, markerRef, result, true /* editMode */);
   dialog.restoreState();
 
   // Disable focus loss messages using contextMenuActive canceling dragging
@@ -2523,7 +2523,7 @@ void MapWidget::editPatternMark(int id)
 
   if(result.hasAirports())
   {
-    PatternMarkerDialog dialog(this, markerRef, result, true /* editMode */);
+    PatternMarkerDialog dialog(mainWindow, markerRef, result, true /* editMode */);
     dialog.restoreState();
 
     // Disable focus loss messages using contextMenuActive canceling dragging
@@ -4191,7 +4191,7 @@ void MapWidget::addPatternMarker(const map::MapAirport& airport)
   marker.id = NavApp::getMapMarkers()->getNextMapMarkerId();
   marker.position = airport.position;
 
-  PatternMarkerDialog dialog(this, marker, map::MapResult::createFromMapBase(&airport), false /* editMode */);
+  PatternMarkerDialog dialog(mainWindow, marker, map::MapResult::createFromMapBase(&airport), false /* editMode */);
   dialog.restoreState();
 
   if(dialog.execMarkerDialog(true /* forceShow */, &contextMenuActive) == QDialog::Accepted)
@@ -4227,7 +4227,7 @@ void MapWidget::addHoldingMarker(const map::MapResult& result, const atools::geo
   map::HoldingMarker marker;
   marker.id = NavApp::getMapMarkers()->getNextMapMarkerId();
   marker.position = marker.holding.position = position;
-  HoldingMarkerDialog dialog(this, marker, result, false /* editMode */);
+  HoldingMarkerDialog dialog(mainWindow, marker, result, false /* editMode */);
   dialog.restoreState();
 
   if(dialog.execMarkerDialog(true /* forceShow */, &contextMenuActive) == QDialog::Accepted)
@@ -4382,7 +4382,7 @@ void MapWidget::jumpToCoordinatesPos(const atools::geo::Pos& pos)
   // Disable any automatic scrolling and focus lost actions resulting in drag cancellation
   atools::util::ContextSaverBool saver(contextMenuActive);
 
-  CoordinateDialog dialog(this, pos);
+  CoordinateDialog dialog(mainWindow, pos);
   if(dialog.exec() == QDialog::Accepted)
   {
     showPos(dialog.getPosition(), dialog.getZoomDistanceKm(), false /* doubleClick */);
@@ -4482,7 +4482,7 @@ void MapWidget::addRangeMarkFromMap(const atools::geo::Pos& pos, bool showDialog
   map::MapResult result;
   queries->getMapQuery()->getMapObjectByIdent(result, marker.nav.type, marker.nav.ident, QString(),
                                               QString(), marker.position, 2000);
-  RangeMarkerDialog dialog(this, marker, result, false /* editMode */);
+  RangeMarkerDialog dialog(mainWindow, marker, result, false /* editMode */);
   dialog.restoreState();
 
   if(dialog.execMarkerDialog(showDialog, &contextMenuActive) != QDialog::Accepted)
@@ -4516,7 +4516,7 @@ void MapWidget::addRangeMark(const atools::geo::Pos& pos, const map::MapResult& 
 
   // Create dialog which also loads the defaults from settings
   // Use the determined position (may have been snapped to waypoint/navaid)
-  RangeMarkerDialog dialog(this, marker, result, false /* editMode */);
+  RangeMarkerDialog dialog(mainWindow, marker, result, false /* editMode */);
   dialog.restoreState();
 
   if(dialog.execMarkerDialog(showDialog, &contextMenuActive) != QDialog::Accepted)

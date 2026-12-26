@@ -366,9 +366,10 @@ void RouteExportDialog::clearDialog()
 
 void RouteExportDialog::restoreState()
 {
-  atools::gui::WidgetState ws(lnm::FLIGHTPLAN_ONLINE_EXPORT + getRouteTypeAsString(type));
-  ws.restore(this);
-  ws.restore(widgets);
+  atools::gui::WidgetState state(lnm::FLIGHTPLAN_ONLINE_EXPORT + getRouteTypeAsString(type));
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore(this);
+  state.restore(widgets);
 
   if(type == re::VFP)
     ui->lineEditVoiceType->setText("Full");
@@ -376,7 +377,8 @@ void RouteExportDialog::restoreState()
 
 void RouteExportDialog::saveState() const
 {
-  atools::gui::WidgetState ws(lnm::FLIGHTPLAN_ONLINE_EXPORT + getRouteTypeAsString(type));
-  ws.save(this);
-  ws.save(widgets);
+  atools::gui::WidgetState state(lnm::FLIGHTPLAN_ONLINE_EXPORT + getRouteTypeAsString(type));
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save(this);
+  state.save(widgets);
 }

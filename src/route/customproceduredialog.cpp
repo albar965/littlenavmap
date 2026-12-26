@@ -119,9 +119,10 @@ void CustomProcedureDialog::doubleClicked()
 
 void CustomProcedureDialog::restoreState()
 {
-  atools::gui::WidgetState widgetState(departure ? lnm::CUSTOM_DEPARTURE_DIALOG : lnm::CUSTOM_APPROACH_DIALOG);
+  atools::gui::WidgetState state(departure ? lnm::CUSTOM_DEPARTURE_DIALOG : lnm::CUSTOM_APPROACH_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
   // Angle not saved on purpose
-  widgetState.restore({this, ui->doubleSpinBoxCustomProcDist, ui->spinBoxCustomProcAlt});
+  state.restore({this, ui->doubleSpinBoxCustomProcDist, ui->spinBoxCustomProcAlt});
 
   runwayTable->init();
   updateWidgets();
@@ -129,8 +130,9 @@ void CustomProcedureDialog::restoreState()
 
 void CustomProcedureDialog::saveState() const
 {
-  atools::gui::WidgetState widgetState(departure ? lnm::CUSTOM_DEPARTURE_DIALOG : lnm::CUSTOM_APPROACH_DIALOG);
-  widgetState.save({this, ui->doubleSpinBoxCustomProcDist, ui->spinBoxCustomProcAlt});
+  atools::gui::WidgetState state(departure ? lnm::CUSTOM_DEPARTURE_DIALOG : lnm::CUSTOM_APPROACH_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save({this, ui->doubleSpinBoxCustomProcDist, ui->spinBoxCustomProcAlt});
 }
 
 void CustomProcedureDialog::getSelected(map::MapRunway& runway, map::MapRunwayEnd& end, bool& airportSelected) const

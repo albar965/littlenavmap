@@ -19,6 +19,7 @@
 #include "ui_updatedialog.h"
 
 #include "gui/desktopservices.h"
+#include "gui/tools.h"
 
 #include <QAbstractButton>
 #include <QDialogButtonBox>
@@ -57,6 +58,8 @@ UpdateDialog::UpdateDialog(QWidget *parent, bool manualCheck)
 
   connect(ui->buttonBoxUpdate, &QDialogButtonBox::clicked, this, &UpdateDialog::buttonBoxClicked);
   connect(ui->textBrowserUpdate, &QTextBrowser::anchorClicked, this, &UpdateDialog::anchorClicked);
+
+  atools::gui::centerWidgetOnParent(this);
 }
 
 UpdateDialog::~UpdateDialog()

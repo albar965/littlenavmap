@@ -36,7 +36,7 @@ using atools::geo::Pos;
 const QString PatternMarkerDialog::DEFAULT_COLOR_STR = QColor(Qt::darkRed).name(QColor::HexArgb);
 
 PatternMarkerDialog::PatternMarkerDialog(QWidget *parent, const map::PatternMarker& markerParam, const map::MapResult& result,
-                                           bool editMode)
+                                         bool editMode)
   : MarkerDialog(parent, tr("Traffic Pattern"), markerParam, result, editMode), ui(new Ui::PatternMarkerDialog)
 {
   setWindowFlag(Qt::WindowContextHelpButtonHint, false);
@@ -109,18 +109,19 @@ void PatternMarkerDialog::runwayTableDoubleClicked()
 
 void PatternMarkerDialog::restoreState()
 {
-  atools::gui::WidgetState widgetState(lnm::PATTERN_MARKER_DIALOG);
+  atools::gui::WidgetState state(lnm::PATTERN_MARKER_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
 
   // Load dialog position and size
-  widgetState.restore(this);
+  state.restore(this);
 
   if(isEditMode())
     markerToWidgets();
   else
   {
-    widgetState.restore({ui->doubleSpinBoxDownwindDistance, ui->spinBoxTrafficPatternAltitude,
-                         ui->doubleSpinBoxTrafficPatternBaseDistance, ui->doubleSpinBoxTrafficPatternDepartureDistance,
-                         ui->checkBoxTrafficPattern45Degree, ui->comboBoxTrafficPatternTurnDirection, ui->checkBoxTrafficPatternEntryExit});
+    state.restore({ui->doubleSpinBoxDownwindDistance, ui->spinBoxTrafficPatternAltitude,
+                   ui->doubleSpinBoxTrafficPatternBaseDistance, ui->doubleSpinBoxTrafficPatternDepartureDistance,
+                   ui->checkBoxTrafficPattern45Degree, ui->comboBoxTrafficPatternTurnDirection, ui->checkBoxTrafficPatternEntryExit});
     marker->color = atools::settings::Settings::instance().valueStr(lnm::PATTERN_MARKER_DIALOG_COLOR, DEFAULT_COLOR_STR);
     widgetsToMarker();
   }
@@ -132,10 +133,12 @@ void PatternMarkerDialog::restoreState()
 
 void PatternMarkerDialog::saveState() const
 {
-  atools::gui::WidgetState widgetState(lnm::PATTERN_MARKER_DIALOG);
-  widgetState.save({this, ui->doubleSpinBoxDownwindDistance, ui->spinBoxTrafficPatternAltitude, ui->doubleSpinBoxTrafficPatternBaseDistance,
-                    ui->doubleSpinBoxTrafficPatternDepartureDistance, ui->checkBoxTrafficPattern45Degree,
-                    ui->comboBoxTrafficPatternTurnDirection, ui->checkBoxTrafficPatternEntryExit});
+  atools::gui::WidgetState state(lnm::PATTERN_MARKER_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+
+  state.save({this, ui->doubleSpinBoxDownwindDistance, ui->spinBoxTrafficPatternAltitude, ui->doubleSpinBoxTrafficPatternBaseDistance,
+              ui->doubleSpinBoxTrafficPatternDepartureDistance, ui->checkBoxTrafficPattern45Degree,
+              ui->comboBoxTrafficPatternTurnDirection, ui->checkBoxTrafficPatternEntryExit});
   atools::settings::Settings::instance().setValue(lnm::PATTERN_MARKER_DIALOG_COLOR, marker->color.name(QColor::HexArgb));
 }
 

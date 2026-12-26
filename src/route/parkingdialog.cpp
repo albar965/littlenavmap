@@ -378,12 +378,16 @@ bool ParkingDialog::isAirportSelected() const
 
 void ParkingDialog::saveState() const
 {
-  atools::gui::WidgetState(lnm::ROUTE_PARKING_DIALOG).save({this, ui->tableWidgetSelectParking});
+  atools::gui::WidgetState state(lnm::ROUTE_PARKING_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save({this, ui->tableWidgetSelectParking});
 }
 
 void ParkingDialog::restoreState()
 {
-  atools::gui::WidgetState(lnm::ROUTE_PARKING_DIALOG).restore({this, ui->tableWidgetSelectParking});
+  atools::gui::WidgetState state(lnm::ROUTE_PARKING_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore({this, ui->tableWidgetSelectParking});
 }
 
 void ParkingDialog::updateButtonsAndHeader()
