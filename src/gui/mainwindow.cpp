@@ -3516,8 +3516,7 @@ void MainWindow::mainWindowShown()
 {
   qDebug() << Q_FUNC_INFO << "enter";
 
-  // Restore window state - will be set again in main event loop after constructor is finished
-  // restoreMainWindowLayout();
+  startupWaitDialog = new atools::gui::SimpleWaitDialogWidget(this, tr("Applying layout ..."));
 
   // Hide splash once main window is shown
   NavApp::finishSplashScreen(this);
@@ -3563,7 +3562,6 @@ void MainWindow::loadLayoutDelayed(const QString& filename)
 
   try
   {
-    // Load layout file delayed - does not apply state
     if(dockHandler->loadWindowState(filename, true /* allowUndockCentral */, layoutWarnText))
       dockHandler->currentStateToWindow();
   }
@@ -3602,6 +3600,13 @@ void MainWindow::mainWindowShownDelayed()
   qDebug() << Q_FUNC_INFO << "enter";
 
   atools::gui::setWidgetAndIconSize(widgetsToResize, NavApp::getMinButtonSize());
+  Settings& settings = Settings::instance();
+
+  // Restore window state in main event loop after constructor is finished
+  // This is the first shot to adjust the main window size
+  int timeout1 = settings.getAndStoreValue("Options/LoadLayoutTimeout1", 10).toInt();
+  if(timeout1 > 0)
+    QTimer::singleShot(timeout1, this, &MainWindow::restoreMainWindowLayoutInitial);
 
   // Center flight plan after loading - do this delayed to consider window size changes
   const OptionData& optionData = OptionData::instance();
@@ -3730,8 +3735,6 @@ void MainWindow::mainWindowShownDelayed()
 #endif
 
   // Version change actions ====================================================
-  Settings& settings = Settings::instance();
-
   // Show changelog if not done before ===========================
   QStringList versionsUsed = settings.valueStrList(lnm::OPTIONS_VERSIONS_USED);
   if(!versionsUsed.contains(QApplication::applicationVersion()))
@@ -3876,10 +3879,10 @@ void MainWindow::mainWindowShownDelayed()
   shutdownDelayTimer.start();
 
   // Restore window state in main event loop after constructor is finished
-  // QTimer::singleShot(0, this, &MainWindow::restoreMainWindowLayout);
-
-  Application::closeSplashScreen();
-  statusBar->setStatusMessage(tr("Started."));
+  // Second shot to arrange the dock window layout
+  int timeout2 = settings.getAndStoreValue("Options/LoadLayoutTimeout2", 500).toInt();
+  if(timeout2 > 0)
+    QTimer::singleShot(timeout2, this, &MainWindow::restoreMainWindowLayoutFinal);
 
   qDebug() << Q_FUNC_INFO << "leave";
 }
@@ -4420,6 +4423,28 @@ void MainWindow::resetTabLayout()
   routeController->resetTabLayout();
 }
 
+void MainWindow::restoreMainWindowLayoutInitial()
+{
+  qDebug() << Q_FUNC_INFO;
+  restoreMainWindowLayout();
+}
+
+void MainWindow::restoreMainWindowLayoutFinal()
+{
+  qDebug() << Q_FUNC_INFO;
+  restoreMainWindowLayout();
+  Application::closeSplashScreen();
+
+  if(!Settings::instance().valueBool(lnm::OPTIONS_MAP_OVERLAY_CORRECTED, false))
+  {
+    Settings::instance().setValue(lnm::OPTIONS_MAP_OVERLAY_CORRECTED, true);
+    QTimer::singleShot(100, mapWidget, &MapWidget::correctOverlayPositions);
+  }
+
+  ATOOLS_DELETE_LOG(startupWaitDialog);
+  statusBar->setStatusMessage(tr("Started."));
+}
+
 void MainWindow::restoreMainWindowLayout()
 {
   qDebug() << Q_FUNC_INFO << "Enter" << size() << pos();
@@ -4598,10 +4623,6 @@ void MainWindow::restoreStateMain()
 
   if(!files->getMarkersFile().isEmpty())
     loadMarkersFile(files->getMarkersFile(), files->isForceLoading());
-
-  // Restore window state - will be set again in main event loop after constructor is finished
-  // restoreMainWindowLayout();
-  QTimer::singleShot(10, this, &MainWindow::restoreMainWindowLayout);
 
   qDebug() << Q_FUNC_INFO << "leave";
 }

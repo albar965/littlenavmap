@@ -331,7 +331,6 @@ private:
   virtual void dragEnterEvent(QDragEnterEvent *event) override;
   virtual void dropEvent(QDropEvent *event) override;
 
-
   void connectAllSlots();
 
   /* Called by window shown event using a queued connection when the main window is visible the first time */
@@ -374,6 +373,12 @@ private:
 
   /* Called by QTimer::singleShot() in restoreStateMain() */
   void restoreMainWindowLayout();
+
+  /* First to restore window size */
+  void restoreMainWindowLayoutInitial();
+
+  /* Second call to restore dock windows */
+  void restoreMainWindowLayoutFinal();
 
   /* Enable or disable actions */
   void updateActionStates();
@@ -698,7 +703,7 @@ private:
   QList<QTabWidget *> tabbarsToResize;
   QList<QWidget *> widgetsToResize;
 
-  atools::gui::SimpleWaitDialogWidget *shutdownWaitDialog = nullptr;
+  atools::gui::SimpleWaitDialogWidget *shutdownWaitDialog = nullptr, *startupWaitDialog = nullptr;
 };
 
 #endif // LITTLENAVMAP_MAINWINDOW_H

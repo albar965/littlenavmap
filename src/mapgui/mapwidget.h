@@ -260,6 +260,10 @@ public:
 
   /* GUI style has changed */
   void styleChanged();
+
+  /* Adjust position of help label */
+  void correctOverlayPositions();
+
 signals:
   /* Emitted when connection is established and user aircraft turned from invalid to valid */
   void userAircraftValidChanged();

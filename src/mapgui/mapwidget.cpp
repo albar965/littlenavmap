@@ -77,6 +77,7 @@
 #include <QClipboard>
 #include <QPushButton>
 #include <QStringBuilder>
+#include <QPainterPath>
 
 #include <marble/AbstractFloatItem.h>
 #include <marble/MarbleWidgetInputHandler.h>
@@ -3624,6 +3625,61 @@ void MapWidget::overlayStateFromMenu()
           overlay->hide();
         }
         overlay->blockSignals(false);
+      }
+    }
+  }
+}
+
+void MapWidget::correctOverlayPositions()
+{
+  // These are used as anchor for alternative positions
+  QRect overviewRect, scaleRect;
+
+  // Collect a overlay rectangles in a path
+  QPainterPath overlayRectsPath;
+  for(auto it = mapOverlays.constBegin(); it != mapOverlays.constEnd(); ++it)
+  {
+    // Add all visible except the label ===================
+    const Marble::AbstractFloatItem *overlay = floatItem(it.key());
+    if(overlay->nameId() != QStringLiteral("label") && overlay->visible())
+    {
+      overlayRectsPath.addRect(QRect(overlay->positivePosition().toPoint(), overlay->size().toSize()));
+
+      if(overlay->nameId() == QStringLiteral("overviewmap"))
+        overviewRect = QRect(overlay->positivePosition().toPoint(), overlay->size().toSize());
+      else if(overlay->nameId() == QStringLiteral("scalebar"))
+        scaleRect = QRect(overlay->positivePosition().toPoint(), overlay->size().toSize());
+    }
+  }
+
+  // Try to find alternative positions for the overlay ==================
+  for(auto it = mapOverlays.constBegin(); it != mapOverlays.constEnd(); ++it)
+  {
+    Marble::AbstractFloatItem *labelOverlay = floatItem(it.key());
+    if(labelOverlay->nameId() == QStringLiteral("label") && labelOverlay->visible())
+    {
+      // Original rect ========================
+      const QSize labelOverlaySize = labelOverlay->size().toSize();
+      QRect labelOverlayRect(labelOverlay->positivePosition().toPoint(), labelOverlaySize);
+
+      if(overlayRectsPath.intersects(labelOverlayRect))
+      {
+        // Try right of overview ========================
+        labelOverlayRect = QRect(QPoint(overviewRect.right() + 5, overviewRect.top()), labelOverlaySize);
+
+        if(overlayRectsPath.intersects(labelOverlayRect))
+        {
+          // Try below overview ========================
+          labelOverlayRect = QRect(QPoint(overviewRect.left(), overviewRect.bottom() + 5), labelOverlaySize);
+
+          if(overlayRectsPath.intersects(labelOverlayRect))
+            // Above scale ========================
+            labelOverlayRect = QRect(QPoint(scaleRect.left(), scaleRect.top() - labelOverlaySize.height() - 5), labelOverlaySize);
+        }
+
+        // At least one position was not valid and corrected
+        labelOverlay->setPosition(labelOverlayRect.topLeft());
+        update();
       }
     }
   }
