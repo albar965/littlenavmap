@@ -1112,7 +1112,7 @@ void NavApp::applyStyleSheet(QWidget *parentWidget)
 void NavApp::applyStyleSheetMenu(QMenu *menu)
 {
   if(styleHandler != nullptr)
-    styleHandler->applyStyleSheet(menu);
+    styleHandler->applyMenuStyleSheet(menu);
 }
 
 void NavApp::registerDialogInDockHandler(QDialog *dialog)

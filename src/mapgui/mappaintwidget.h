@@ -204,9 +204,6 @@ public:
   /* Changes in options dialog */
   virtual void optionsChanged(const optc::OptionChangeFlags& changeFlags);
 
-  /* GUI style has changed */
-  void styleChanged();
-
   /* Update map */
   void postDatabaseLoad();
 

@@ -72,7 +72,7 @@ public:
 
   /* Style for toolbar and other buttons */
   void applyStyleSheet(QWidget *parentWidget) const;
-  void applyStyleSheet(QMenu *toolButtonMenu, QString menuStylesheet = QString()) const;
+  void applyMenuStyleSheet(QMenu *menu, QString menuStylesheet = QString()) const;
 
   static void logPalette(const QPalette& palette);
 

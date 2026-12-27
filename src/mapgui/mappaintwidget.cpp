@@ -329,11 +329,6 @@ void MapPaintWidget::optionsChanged(const optc::OptionChangeFlags& changeFlags)
   update();
 }
 
-void MapPaintWidget::styleChanged()
-{
-  update();
-}
-
 void MapPaintWidget::updateCacheSizes()
 {
   quint64 volCacheKb = OptionData::instance().getCacheSizeMemoryMapMb() * 1000L;

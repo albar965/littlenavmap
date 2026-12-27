@@ -2882,7 +2882,7 @@ int MapWidget::getCurrentRangeMarkerId() const
   return rangeMarkerBackup->id;
 }
 
-void MapWidget::updateHelpOverlayLabel()
+void MapWidget::updateHelpOverlayLabel(bool force)
 {
   if(!isOverlayVisible("label"))
     return;
@@ -2895,7 +2895,7 @@ void MapWidget::updateHelpOverlayLabel()
   const map::MapType type = base != nullptr ? base->type : map::NONE;
 
   // Check if any state has changed and update only if this is the case
-  if(type != mapTypeHelp || currentRouteLegIndex != routeLegIndexHelp ||
+  if(force || type != mapTypeHelp || currentRouteLegIndex != routeLegIndexHelp ||
      mouseState != mouseStateHelp ||
      routePointIndexHelpAll != currentRoutePointIndexAll ||
      routePointIndexHelpEditable != currentRoutePointIndexEditable ||
@@ -3004,7 +3004,7 @@ void MapWidget::updateHelpOverlayLabel()
     backgroundColor.setAlpha(140);
 
     // Set text into floating item / overlay
-    setLabelText(text, QString(), QApplication::palette().color(QPalette::Normal, QPalette::Text), backgroundColor);
+    setLabelText(text, QString(), QApplication::font(), QApplication::palette().color(QPalette::Normal, QPalette::Text), backgroundColor);
 
     update();
   }
@@ -3666,7 +3666,15 @@ void MapWidget::optionsChanged(const optc::OptionChangeFlags& changeFlags)
 
   // aircraftTrailLogbook uses AircraftTrail::MAX_TRACK_ENTRIES which is the maximum
 
+  updateHelpOverlayLabel(true /* force */);
+
   MapPaintWidget::optionsChanged(changeFlags);
+}
+
+void MapWidget::styleChanged()
+{
+  updateHelpOverlayLabel(true /* force */);
+  update();
 }
 
 void MapWidget::saveTrailState() const

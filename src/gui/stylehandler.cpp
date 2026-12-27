@@ -199,54 +199,6 @@ StyleHandler::StyleHandler(QMainWindow *mainWindowParam)
     PaletteSettings(lnm::DARKSTYLE_INI, STYLE_COLOR_GROUP).loadPalette(darkPalette);
   }
 
-#if 0
-  // Add stylesheet for better checkbox radio button and toolbutton visibility
-  QString darkStyleSheet(
-    // Menu item separator ===============
-    QStringLiteral("QMenu::separator { background-color: %1; }").arg(darkPalette.color(QPalette::Light).name()) %
-
-    // Toolbutton checked background ===============
-    QStringLiteral("QToolButton:checked { background-color: %1; }").arg(darkPalette.color(QPalette::Light).name()) %
-    QStringLiteral("QPushButton:checked { background-color: %1; }").arg(darkPalette.color(QPalette::Light).name()) %
-    QStringLiteral("QMenu::item:selected { border-color: lightgray; background: %1; }").arg(darkPalette.color(QPalette::Highlight).name()) %
-    QStringLiteral("QGroupBox {background-color: %2; }").arg(darkPalette.color(QPalette::Mid).name()) %
-
-    // Separator lines =================
-    // QStringLiteral("QFrame[frameShape=\"4\"], QFrame[frameShape=\"5\"] { color: #555555; }") %
-
-    // Menu padding ====================
-    "QMenu::item { padding: 2px 2px; }"
-
-    // Thicker frame for selected menu items with icons ====================
-    "QMenu::icon:checked:enabled { background: #808080; border: 2px solid darkgray; border-radius: 2px; }"
-    "QMenu::icon:checked:disabled { background: #808080; border: 2px solid dimgray; border-radius: 2px; }"
-
-    // Checkbox images ====================
-    // "QCheckBox::indicator:checked { image: url(:/littlenavmap/resources/icons/checkbox_dark_checked.png); }"
-    // "QCheckBox::indicator:checked:!enabled { image: url(:/littlenavmap/resources/icons/checkbox_dark_checked_disabled.png); }"
-    // "QCheckBox::indicator:unchecked { image: url(:/littlenavmap/resources/icons/checkbox_dark_unchecked.png); }"
-    // "QCheckBox::indicator:unchecked:!enabled { image: url(:/littlenavmap/resources/icons/checkbox_dark_unchecked_disabled.png); }"
-
-    // Tree view checkboxes ====================
-    // "QTreeView::indicator:checked {image: url(:/littlenavmap/resources/icons/checkbox_dark_checked.png);}"
-    // "QTreeView::indicator:checked:!enabled {image: url(:/littlenavmap/resources/icons/checkbox_dark_checked_disabled.png);}"
-    // "QTreeView::indicator:unchecked {image: url(:/littlenavmap/resources/icons/checkbox_dark_unchecked.png);}"
-    // "QTreeView::indicator:unchecked:!enabled {image: url(:/littlenavmap/resources/icons/checkbox_dark_unchecked_disabled.png);}"
-
-    // Radio button images ====================
-    // "QRadioButton::indicator:checked { image: url(:/littlenavmap/resources/icons/radiobutton_dark_checked.png); }"
-    // "QRadioButton::indicator:checked:!enabled { image: url(:/littlenavmap/resources/icons/radiobutton_dark_checked_disabled.png); }"
-    // "QRadioButton::indicator:unchecked { image: url(:/littlenavmap/resources/icons/radiobutton_dark_unchecked.png); }"
-    // "QRadioButton::indicator:unchecked:!enabled { image: url(:/littlenavmap/resources/icons/radiobutton_dark_unchecked_disabled.png); }"
-
-    // #if !defined(Q_OS_MACOS)
-    //// Night mode shows bright tab bars with this change in macOS
-    // "QTabBar::close-button { image: url(:/littlenavmap/resources/icons/close_dark.svg); }"
-    // "QTabBar::close-button:hover { image: url(:/littlenavmap/resources/icons/close_dark_hover.svg); }"
-    // #endif
-    );
-#endif
-
   styleDescriptions.append(StyleDescription(STYLE_DARK, STYLE_FUSION, QString(), darkPalette, true /* dark */));
   darkStyleIndex = styleDescriptions.size() - 1;
 }
@@ -334,15 +286,20 @@ bool StyleHandler::isGuiStyleAnyFusion() const
   return name == STYLE_FUSION || name == STYLE_DARK;
 }
 
-void StyleHandler::applyStyleSheet(QMenu *toolButtonMenu, QString menuStylesheet) const
+void StyleHandler::applyMenuStyleSheet(QMenu *menu, QString menuStylesheet) const
 {
-  if(toolButtonMenu != nullptr)
+  if(menu != nullptr)
   {
     if(menuStylesheet.isEmpty())
       menuStylesheet = buildMenuStyleSheet();
 
+#ifdef DEBUG_INFORMATION
+    qDebug() << Q_FUNC_INFO << menu->objectName() << menu->title();
+#endif
+
     // Tool bar menu button =====================================
-    toolButtonMenu->setStyleSheet(menuStylesheet);
+    menu->setStyleSheet(menuStylesheet);
+    menu->setPalette(QApplication::palette());
   }
 }
 
@@ -379,7 +336,7 @@ void StyleHandler::applyStyleSheet(QWidget *parentWidget) const
 #ifdef DEBUG_INFORMATION
           qDebug() << Q_FUNC_INFO << "...." << toolButton->objectName() << toolButton->text();
 #endif
-          applyStyleSheet(toolButton->menu(), menuStylesheet);
+          applyMenuStyleSheet(toolButton->menu(), menuStylesheet);
         }
       }
     }
@@ -387,7 +344,7 @@ void StyleHandler::applyStyleSheet(QWidget *parentWidget) const
     // Set style to all menus =================================================
     const QList<QMenu *> menus = parentWidget->findChildren<QMenu *>();
     for(QMenu *menu : menus)
-      applyStyleSheet(menu, menuStylesheet);
+      applyMenuStyleSheet(menu, menuStylesheet);
   }
 
 #ifdef DEBUG_INFORMATION

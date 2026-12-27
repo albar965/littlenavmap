@@ -251,13 +251,15 @@ public:
   void printMapTypesToLog();
 
   /* Updates the label floating item */
-  void updateHelpOverlayLabel();
+  void updateHelpOverlayLabel(bool force = false);
 
   void mapDragAndDropEditModeToggled();
 
   /* MapPaintWidget overrides for UI updates mostly ============================================================ */
   virtual void optionsChanged(const optc::OptionChangeFlags& changeFlags) override;
 
+  /* GUI style has changed */
+  void styleChanged();
 signals:
   /* Emitted when connection is established and user aircraft turned from invalid to valid */
   void userAircraftValidChanged();
