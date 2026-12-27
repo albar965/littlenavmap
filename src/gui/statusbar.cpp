@@ -180,26 +180,29 @@ void StatusBar::updateClock() const
       }
 
       // Tooltip text ===========================
-      atools::util::HtmlBuilder html(false /* backgroundColorUsed */, NavApp::isGuiStyleDark());
-
-      if(OptionData::instance().getFlags().testFlag(opts::ENABLE_TOOLTIPS_LINK))
-        html.small(tr("Right-click to change time.")).hr();
-
-      html.nobr(tr("Statusbar shows day of month and %1.").arg(statusBarTimeTypeStr), ahtml::BOLD);
-
-      if(!connected && (timeType == TIME_SIM_UTC || timeType == TIME_SIM_LOCAL))
-        html.nobr(tr(" Not connected to simulator."));
-
-      for(const std::pair<QDateTime, TimeType>& datetime : std::as_const(datetimes))
+      if(!atools::gui::Application::isTooltipsDisabled())
       {
-        QString str = dateTimeString(datetime.first, datetime.second, connected);
-        if(!str.isEmpty())
-          html.br().nobr(str, datetime.second == timeType ? ahtml::BOLD : ahtml::NONE);
-      }
+        atools::util::HtmlBuilder html(false /* backgroundColorUsed */, NavApp::isGuiStyleDark());
 
-      // Do not use setToolTip(). This allows to update time on the fly with seconds ticking
-      if(timeLabel->rect().contains(timeLabel->mapFromGlobal(QCursor::pos())))
-        QToolTip::showText(QCursor::pos(), html.getHtml());
+        if(OptionData::instance().getFlags().testFlag(opts::ENABLE_TOOLTIPS_LINK))
+          html.small(tr("Right-click to change time.")).hr();
+
+        html.nobr(tr("Statusbar shows day of month and %1.").arg(statusBarTimeTypeStr), ahtml::BOLD);
+
+        if(!connected && (timeType == TIME_SIM_UTC || timeType == TIME_SIM_LOCAL))
+          html.nobr(tr(" Not connected to simulator."));
+
+        for(const std::pair<QDateTime, TimeType>& datetime : std::as_const(datetimes))
+        {
+          QString str = dateTimeString(datetime.first, datetime.second, connected);
+          if(!str.isEmpty())
+            html.br().nobr(str, datetime.second == timeType ? ahtml::BOLD : ahtml::NONE);
+        }
+
+        // Do not use setToolTip(). This allows to update time on the fly with seconds ticking
+        if(timeLabel->rect().contains(timeLabel->mapFromGlobal(QCursor::pos())))
+          QToolTip::showText(QCursor::pos(), html.getHtml());
+      }
     }
   }
 }
@@ -733,7 +736,7 @@ void StatusBar::updateMapPositionLabel(const atools::geo::Pos& pos, const QPoint
 
 void StatusBar::setStatusMessage(const QString& message, bool addToLog, bool popup)
 {
-  if(addToLog && !message.isEmpty() && !NavApp::isShuttingDown())
+  if(!atools::gui::Application::isTooltipsDisabled() && addToLog && !message.isEmpty() && !NavApp::isShuttingDown())
   {
     qInfo() << Q_FUNC_INFO << "Message" << message;
 
