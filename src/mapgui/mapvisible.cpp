@@ -49,7 +49,7 @@ void MapVisible::updateVisibleObjectsStatusBar()
   const atools::fs::db::DatabaseMeta *metaSim = NavApp::getDatabaseMetaSim();
   const atools::fs::db::DatabaseMeta *metaNav = NavApp::getDatabaseMetaNav();
 
-  if(!metaSim->hasAirports())
+  if(!NavApp::hasAirportsInSimDatabase())
   {
     // No airports means that database is empty - falling back to included old database =============================
     NavApp::getStatusBar()->setMapObjectsShownMessageText(
