@@ -148,6 +148,8 @@ void messages::resetEssentialMessages()
   qDebug() << Q_FUNC_INFO;
   atools::settings::Settings& settings = atools::settings::Settings::instance();
 
+  settings.setValue(lnm::ACTIONS_SHOW_DATABASE_EMPTY, true);
+  settings.setValue(lnm::ACTIONS_SHOW_DATABASE_NO_UPDATE, true);
   settings.setValue(lnm::ACTIONS_SHOW_DATABASE_OLD, true);
   settings.setValue(lnm::ACTIONS_SHOW_INVALID_PROC_WARNING, true);
   settings.setValue(lnm::ACTIONS_SHOW_NAVDATA_WARNING, true);

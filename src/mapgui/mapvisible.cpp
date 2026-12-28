@@ -66,7 +66,7 @@ void MapVisible::updateVisibleObjectsStatusBar()
     // Found navdata update in scenery library but not installed in LNM  =============================
     NavApp::getStatusBar()->setMapObjectsShownMessageText(
       atools::util::HtmlBuilder::errorMessage(tr("Database problem. Click here for details.")),
-      tr("<p style='white-space:pre'>A navdata update was found in your MSFS scenery library but not installed in %1.<br/>"
+      tr("<p style='white-space:pre'>A navdata update was found in your MSFS scenery library but no update has been installed in %1.<br/>"
          "Quit the program and install the navdata update in %1 using the Navigraph FMS Data Manager to fix this.",
          "Keep instructions in sync with translated menus and shortcuts").arg(QApplication::applicationName()));
   }

@@ -128,6 +128,8 @@ const QLatin1String ACTIONS_SHOW_CONNECTION_SCENERYLIBRARY_HINT("Actions/SimScen
 const QLatin1String ACTIONS_SHOW_CONNECTION_SCENERYLIBRARY_HINT_NO_DB("Actions/SimSceneryLibraryWarnHintNoDb");
 const QLatin1String ACTIONS_SHOW_DATABASE_HINTS("Actions/DatabaseLoadShowHints");
 const QLatin1String ACTIONS_SHOW_DATABASE_OLD("Actions/DatabaseOld");
+const QLatin1String ACTIONS_SHOW_DATABASE_NO_UPDATE("Actions/DatabaseNoUpdate");
+const QLatin1String ACTIONS_SHOW_DATABASE_EMPTY("Actions/DatabaseEmpty");
 const QLatin1String ACTIONS_SHOW_DATABASE_SIMCONNECT("Actions/DatabaseSimConnect");
 const QLatin1String ACTIONS_SHOW_CORRECT_MSFS_HAS_NAVIGRAPH("Actions/DatabaseMsfsNavigraph");
 const QLatin1String ACTIONS_SHOW_CORRECT_MSFS_NO_NAVIGRAPH("Actions/DatabaseMsfsNavigraphOff");
@@ -444,7 +446,7 @@ const QLatin1String OPTIONS_WEATHER_UPDATE_RATE_SIM("Options/WeatherUpdateRateSi
 
 const QLatin1String OPTIONS_VERSION("Options/Version");
 const QLatin1String OPTIONS_VERSIONS_USED("Options/VersionsUsed");
-const QLatin1String OPTIONS_DONATION_TIMESTAMP("Options/DonationTimestamp");
+const QLatin1String OPTIONS_DONATION_TIMESTAMP_SEC("Options/DonationTimestamp");
 
 /* Track download URLs from track.cfg */
 const QLatin1String OPTIONS_TRACK_NAT_URL("Track/NatUrl");

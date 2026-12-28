@@ -279,7 +279,7 @@ public:
   void checkForChangedNavAndSimDatabases();
 
   /* Checks if version of database is smaller than application database version and shows a warning dialog if it is */
-  void checkDatabaseVersion();
+  void checkCurrentDatabase();
 
   /* Validate scenery library mode and show warning dialogs which allow to set the recommended mode */
   void checkSceneryOptionsManual()

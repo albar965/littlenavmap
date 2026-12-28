@@ -67,8 +67,8 @@ using atools::gui::Dialog;
 using atools::gui::HelpHandler;
 using atools::gui::SignalBlocker;
 
-// Maximum age of database before showing a warning dialog
-const static int MAX_AGE_DAYS = 60;
+// Maximum age of database before showing a warning dialog - 60 days
+const static int MAX_AGE_SECONDS = 60 * 24 * 3600;
 
 #ifdef Q_OS_WIN
 // Note dialog letting user know about loading time
@@ -769,7 +769,7 @@ void DatabaseManager::insertSimSwitchAction(atools::fs::FsPaths::SimulatorType t
     {
       if(meta.getDatabaseVersion() < DatabaseMeta::getApplicationVersion())
         atts.append(tr("prev. version - reload advised"));
-      else if(meta.getLastLoadTime() < QDateTime::currentDateTime().addDays(-MAX_AGE_DAYS))
+      else if(meta.getLastLoadTime() < QDateTime::currentDateTime().addSecs(-MAX_AGE_SECONDS))
       {
         qint64 days = meta.getLastLoadTime().date().daysTo(QDate::currentDate());
         atts.append(tr("%1 days old - reload advised").arg(days));
@@ -941,7 +941,7 @@ void DatabaseManager::switchSimInternal(atools::fs::FsPaths::SimulatorType type)
   NavApp::setStatusMessage(tr("Switched to %1.").arg(FsPaths::typeToDisplayName(currentFsType)));
 
   saveState();
-  checkDatabaseVersion();
+  checkCurrentDatabase();
 }
 
 void DatabaseManager::openWriteableDatabase(atools::sql::SqlDatabase *database, const QString& name, const QStringList& tables, bool backup)
@@ -1361,8 +1361,8 @@ void DatabaseManager::checkSceneryOptions(bool manualCheck)
   {
     // Found navdata update in scenery library but not installed in LNM  =============================
     Dialog::information(parentWidget,
-                        tr("<p style='white-space:pre'>A navdata update was found in your MSFS scenery library but "
-                             "not installed in %1.<br/>"
+                        tr("<p style='white-space:pre'>A navdata update was found in your MSFS scenery library but no update"
+                             "has been installed in %1.<br/>"
                              "Quit %1 and install the navdata update using the Navigraph FMS Data Manager in %1 to fix this.",
                            "Keep instructions in sync with translated menus and shortcuts").arg(QApplication::applicationName()));
 
@@ -2048,18 +2048,54 @@ void DatabaseManager::correctSimulatorType()
   }
 }
 
-void DatabaseManager::checkDatabaseVersion()
+void DatabaseManager::checkCurrentDatabase()
 {
-  const DatabaseMeta *databaseMetaSim = NavApp::getDatabaseMetaSim();
-  if(navDatabaseStatus != navdb::ALL && databaseMetaSim != nullptr && databaseMetaSim->hasAirports())
+  const DatabaseMeta *metaSim = NavApp::getDatabaseMetaSim();
+  const DatabaseMeta *metaNav = NavApp::getDatabaseMetaNav();
+
+  if(!NavApp::hasAirportsInSimDatabase())
   {
+    // Simulator database is empty ================================================================
+
+    // No airports means that database is empty - falling back to included old database =============================
+    int result = dialog->showQuestionMsgBox(lnm::ACTIONS_SHOW_DATABASE_EMPTY,
+                                            tr("<p>The currently selected scenery database for the simulator is empty.</p>"
+                                                 "<p>Showing Navigraph database with AIRAC cycle %1.</p>"
+                                                   "<p>Go to: Main menu -&gt; \"Scenery Library\" -&gt; \"Load Scenery Library\" or "
+                                                     "press <code>Ctrl+Shift+L</code>.<br/>"
+                                                     "Then select a simulator and press \"Load\".</p>"
+                                                     "<p>Open the \"Load Scenery Library\" dialog window now?</p>",
+                                               "Keep instructions in sync with translated menus and shortcuts").
+                                            arg(NavApp::getDatabaseAiracCycleNav()),
+                                            tr("Do not &show this dialog again."),
+                                            QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes, QMessageBox::No);
+
+    if(result == QMessageBox::Yes)
+      loadScenery();
+  }
+  else if(metaNav->isIncludedAiracCycle() && metaSim->hasProperty(atools::fs::db::PROPERTYNAME_MSFS_NAVIGRAPH_FOUND) &&
+          NavApp::isDatabaseAnyMsfs())
+  {
+    // No navdata update installed  ================================================================
+
+    // Found navdata update in scenery library but not installed in LNM  =============================
+    dialog->showInfoMsgBox(lnm::ACTIONS_SHOW_DATABASE_NO_UPDATE,
+                           tr("A navdata update was found in your MSFS scenery library but no update has been installed in %1.<br/>"
+                              "Quit the program and install the navdata update in %1 using the Navigraph FMS Data Manager to fix this.",
+                              "Keep instructions in sync with translated menus and shortcuts").arg(
+                             QApplication::applicationName()),
+                           tr("Do not &show this dialog again."));
+  }
+  else if(navDatabaseStatus != navdb::ALL && metaSim != nullptr && metaSim->hasAirports())
+  {
+    // Old databases =================================================================================
     QStringList msg;
-    if(databaseMetaSim->getDatabaseVersion() < DatabaseMeta::getApplicationVersion())
+    if(metaSim->getDatabaseVersion() < DatabaseMeta::getApplicationVersion())
       msg.append(tr("The scenery library database was created using a previous version of Little Navmap."));
 
-    if(databaseMetaSim->getLastLoadTime() < QDateTime::currentDateTime().addMonths(-MAX_AGE_DAYS))
+    if(metaSim->getLastLoadTime() < QDateTime::currentDateTime().addSecs(-MAX_AGE_SECONDS))
     {
-      qint64 days = databaseMetaSim->getLastLoadTime().date().daysTo(QDate::currentDate());
+      qint64 days = metaSim->getLastLoadTime().date().daysTo(QDate::currentDate());
       msg.append(tr("Scenery library database was not reloaded for more than %1 days.").arg(days));
     }
 
@@ -2077,8 +2113,8 @@ void DatabaseManager::checkDatabaseVersion()
                                                        "\"Load Scenery Library\".</p>"
                                                        "<p>Open the \"Load Scenery Library\" dialog window now?</p>").
                                               arg(msg.join(tr("<br/>"))),
-                                              tr("Do not &show this dialog again."), QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes,
-                                              QMessageBox::No);
+                                              tr("Do not &show this dialog again."),
+                                              QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes, QMessageBox::No);
 
       if(result == QMessageBox::Yes)
         loadScenery();
