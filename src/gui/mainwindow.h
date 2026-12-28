@@ -331,11 +331,30 @@ private:
   virtual void dragEnterEvent(QDragEnterEvent *event) override;
   virtual void dropEvent(QDropEvent *event) override;
 
-  void connectAllSlots();
+  /* Call hierarchy on startup =========================================================================
+   * 1. showEvent(QShowEvent *event) -> emit windowShown() -> Qt::QueuedConnection -> mainWindowShown()
+   * 2. mainWindowShown() -> QTimer::singleShot(timeout1, this, &restoreMainWindowLayoutInitial)
+   * 3. restoreMainWindowLayoutInitial() -> restoreMainWindowLayout() -> QTimer::singleShot(timeout2, this, &restoreMainWindowLayoutFinal)
+   * 4. restoreMainWindowLayoutFinal() -> restoreMainWindowLayout() -> QTimer::singleShot(1000, this, &mainWindowShownDelayed)
+   * 5. mainWindowShownDelayed() Does all checks and dialog windows */
+  virtual void showEvent(QShowEvent *event) override;
 
   /* Called by window shown event using a queued connection when the main window is visible the first time */
   void mainWindowShown();
+
+  /* First to restore window size */
+  void restoreMainWindowLayoutInitial();
+
+  /* Second call to restore dock windows */
+  void restoreMainWindowLayoutFinal();
+
+  /* Does all checks and dialog windows */
   void mainWindowShownDelayed();
+
+  /* Called by QTimer::singleShot() in restoreStateMain() */
+  void restoreMainWindowLayout();
+
+  void connectAllSlots();
 
   void loadWindowState();
 
@@ -370,15 +389,6 @@ private:
 
   /* Read settings for all windows, docks, controller and manager classes */
   void restoreStateMain();
-
-  /* Called by QTimer::singleShot() in restoreStateMain() */
-  void restoreMainWindowLayout();
-
-  /* First to restore window size */
-  void restoreMainWindowLayoutInitial();
-
-  /* Second call to restore dock windows */
-  void restoreMainWindowLayoutFinal();
 
   /* Enable or disable actions */
   void updateActionStates();
@@ -533,9 +543,6 @@ private:
 
   void openLogFile();
   void openConfigFile();
-
-  /* Emit a signal windowShown after first appearance */
-  virtual void showEvent(QShowEvent *event) override;
 
   /* Update the info weather */
   void weatherUpdateTimeout();

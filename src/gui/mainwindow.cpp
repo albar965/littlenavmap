@@ -123,7 +123,9 @@
 
 // Shutdown will be delayed if closing early to avoid deadlocks in Marble
 const static int SHUTDOWN_DELAY_PERIOD_MS = 3000;
-const static qint64 DONATION_TIMEOUT_DAYS = 90;
+
+// Reminder every half a year
+const static qint64 DONATION_TIMEOUT_SECONDS = 180 * 24 * 3600;
 
 using namespace Marble;
 using atools::settings::Settings;
@@ -3512,11 +3514,29 @@ void MainWindow::resetMessages()
     atools::gui::HelpHandler::openHelpUrlWeb(this, lnm::helpOnlineUrl % "MENUS.html#reset-all-messages", lnm::helpLanguageOnline());
 }
 
+void MainWindow::showEvent(QShowEvent *event)
+{
+  // Call hierarchy on startup =========================================================================
+  //
+  // 1. showEvent(QShowEvent *event) -> emit windowShown() -> Qt::QueuedConnection -> mainWindowShown()
+  // 2. mainWindowShown() -> QTimer::singleShot(timeout1, this, &restoreMainWindowLayoutInitial)
+  // 3. restoreMainWindowLayoutInitial() -> restoreMainWindowLayout() -> QTimer::singleShot(timeout2, this, &restoreMainWindowLayoutFinal)
+  // 4. restoreMainWindowLayoutFinal() -> restoreMainWindowLayout() -> QTimer::singleShot(1000, this, &mainWindowShownDelayed)
+  // 5. mainWindowShownDelayed() Does all checks and dialog windows
+
+  if(firstStart)
+  {
+    Application::showSplashScreenMessage(tr("Showing main window ... "));
+    emit windowShown(); // calls mainWindowShown() below via Qt::QueuedConnection
+    firstStart = false;
+  }
+
+  event->ignore();
+}
+
 void MainWindow::mainWindowShown()
 {
   qDebug() << Q_FUNC_INFO << "enter";
-
-  startupWaitDialog = new atools::gui::SimpleWaitDialogWidget(this, tr("Applying layout ..."));
 
   // Hide splash once main window is shown
   NavApp::finishSplashScreen(this);
@@ -3540,8 +3560,11 @@ void MainWindow::mainWindowShown()
 
   statusBar->renderStatusUpdateLabel(Marble::Complete, true /* forceUpdate */);
 
-  // Do delayed dock window formatting and fullscreen state after widget layout is done ================================
-  QTimer::singleShot(10, this, &MainWindow::mainWindowShownDelayed);
+  // Restore window state in main event loop after constructor is finished
+  // This is the first shot to adjust the main window size
+  int timeout1 = Settings::instance().getAndStoreValue("Options/LoadLayoutTimeout1", 10).toInt();
+  if(timeout1 > 0)
+    QTimer::singleShot(timeout1, this, &MainWindow::restoreMainWindowLayoutInitial);
 
   // Log screen information ==============
   const QList<QScreen *> screens = QGuiApplication::screens();
@@ -3555,63 +3578,52 @@ void MainWindow::mainWindowShown()
   qDebug() << Q_FUNC_INFO << "leave";
 }
 
-void MainWindow::loadLayoutDelayed(const QString& filename)
+void MainWindow::restoreMainWindowLayoutInitial()
 {
-  qDebug() << Q_FUNC_INFO << filename;
-  Application::showSplashScreenMessage(tr("Loading layout ... "));
+  qDebug() << Q_FUNC_INFO;
+  startupWaitDialog = new atools::gui::SimpleWaitDialogWidget(this, tr("Applying layout ..."));
+  restoreMainWindowLayout();
+  atools::gui::setWidgetAndIconSize(widgetsToResize, NavApp::getMinButtonSize());
 
-  try
-  {
-    if(dockHandler->loadWindowState(filename, true /* allowUndockCentral */, layoutWarnText))
-      dockHandler->currentStateToWindow();
-  }
-  catch(atools::Exception& e)
-  {
-    atools::gui::ErrorHandler(this).handleException(e);
-  }
+  // Restore window state in main event loop after constructor is finished
+  // Second shot to arrange the dock window layout
+  int timeout2 = Settings::instance().getAndStoreValue("Options/LoadLayoutTimeout2", 500).toInt();
+  if(timeout2 > 0)
+    QTimer::singleShot(timeout2, this, &MainWindow::restoreMainWindowLayoutFinal);
 }
 
-void MainWindow::loadWindowState()
+void MainWindow::restoreMainWindowLayoutFinal()
 {
-  // Apply layout again to avoid issues with formatting
-  if(!dockHandler->isFullScreen())
-    dockHandler->normalStateToWindow();
-  else
+  qDebug() << Q_FUNC_INFO;
+  restoreMainWindowLayout();
+  Application::closeSplashScreen();
+
+  if(!Settings::instance().valueBool(lnm::OPTIONS_MAP_OVERLAY_CORRECTED, false))
   {
-    // Started with normal screen layout but was saved as fullscreen - restore full now
-    // Switch to fullscreen now after applying normal layout to avoid a distorted layout
-    dockHandler->fullscreenStateToWindow();
-
-    // Hide the map window title bar
-    ui->dockWidgetMap->setTitleBarWidget(new QWidget(ui->dockWidgetMap));
-
-    // Update action
-    ui->actionShowFullscreenMap->blockSignals(true);
-    ui->actionShowFullscreenMap->setChecked(dockHandler->isFullScreen());
-    ui->actionShowFullscreenMap->blockSignals(false);
-
-    mapWidget->addFullScreenExitButton();
-    mapWidget->setFocus();
+    Settings::instance().setValue(lnm::OPTIONS_MAP_OVERLAY_CORRECTED, true);
+    QTimer::singleShot(100, mapWidget, &MapWidget::correctOverlayPositions);
   }
+
+  ATOOLS_DELETE_LOG(startupWaitDialog);
+
+  // Do delayed dock window formatting and fullscreen state after widget layout is done ================================
+  QTimer::singleShot(100, this, &MainWindow::mainWindowShownDelayed);
+
+  statusBar->setStatusMessage(tr("Started."));
 }
 
 void MainWindow::mainWindowShownDelayed()
 {
   qDebug() << Q_FUNC_INFO << "enter";
 
-  atools::gui::setWidgetAndIconSize(widgetsToResize, NavApp::getMinButtonSize());
   Settings& settings = Settings::instance();
-
-  // Restore window state in main event loop after constructor is finished
-  // This is the first shot to adjust the main window size
-  int timeout1 = settings.getAndStoreValue("Options/LoadLayoutTimeout1", 10).toInt();
-  if(timeout1 > 0)
-    QTimer::singleShot(timeout1, this, &MainWindow::restoreMainWindowLayoutInitial);
 
   // Center flight plan after loading - do this delayed to consider window size changes
   const OptionData& optionData = OptionData::instance();
   if(optionData.getFlags().testFlag(opts::STARTUP_SHOW_ROUTE) && !NavApp::isRouteEmpty())
     NavApp::getMapPaintWidgetGui()->showRect(routeController->getBoundingRect(), false);
+
+  bool firstStartup = settings.valueBool(lnm::MAINWINDOW_FIRSTAPPLICATIONSTART, true);
 
   // Set window flag
   stayOnTop();
@@ -3653,10 +3665,6 @@ void MainWindow::mainWindowShownDelayed()
   // Map widget draws gray rectangle until main window is visible
   mapWidget->update();
 
-  // ========================================================================================
-  // Initialize all late after reopening main window =======================================
-  NavApp::getConnectClient()->tryConnectOnStartup();
-
   // Start weather downloads
   weatherUpdateTimeout();
 
@@ -3695,9 +3703,6 @@ void MainWindow::mainWindowShownDelayed()
   // Show a warning if map theme folders do not exist
   MapThemeHandler::validateMapThemeDirectories(this);
   mapThemeHandler->showThemeLoadingErrors();
-
-  if(ui->actionRouteDownloadTracks->isChecked())
-    QTimer::singleShot(1000, NavApp::getTrackController(), &TrackController::startDownloadStartup);
 
   warnTrailPoints(0, true /* doNotShowAgain */);
 
@@ -3751,7 +3756,7 @@ void MainWindow::mainWindowShownDelayed()
 #ifdef DEBUG_INFORMATION_NO_STARTUP_MESSAGES
   if(false)
 #else
-  if(settings.valueBool(lnm::MAINWINDOW_FIRSTAPPLICATIONSTART, true))
+  if(firstStartup)
 #endif
   {
     settings.setValue(lnm::MAINWINDOW_FIRSTAPPLICATIONSTART, false);
@@ -3816,13 +3821,13 @@ void MainWindow::mainWindowShownDelayed()
   else
   {
     // Show donation dialog if not first start and if the version is neither beta nor development
-#ifndef DEBUG_INFORMATION
+#ifndef DEBUG_INFORMATION_NO_DONATION_REMINDER
     if(atools::util::Version(Application::applicationVersion()).isStable())
 #endif
     {
       // Check if it is time to show a new note
-      qint64 timestampDays = settings.valueLongLong(lnm::OPTIONS_DONATION_TIMESTAMP, 0LL) * 3600LL * 24LL;
-      if(QDateTime::currentSecsSinceEpoch() > timestampDays + DONATION_TIMEOUT_DAYS)
+      qint64 timestampSeconds = settings.valueLongLong(lnm::OPTIONS_DONATION_TIMESTAMP_SEC, 0LL);
+      if(QDateTime::currentSecsSinceEpoch() > timestampSeconds + DONATION_TIMEOUT_SECONDS)
       {
         QString text = tr("<p style=\"font-size: large; font-weight: 900;\">"
                             "Donate to keep Little Navmap running!</p>"
@@ -3847,8 +3852,8 @@ void MainWindow::mainWindowShownDelayed()
         box.exec();
 
         if(box.checkBox()->isChecked())
-          // Hide for three months
-          settings.setValue(lnm::OPTIONS_DONATION_TIMESTAMP, QDateTime::currentSecsSinceEpoch());
+          // Hide for half a year
+          settings.setValue(lnm::OPTIONS_DONATION_TIMESTAMP_SEC, QDateTime::currentSecsSinceEpoch());
       }
     }
 
@@ -3856,14 +3861,9 @@ void MainWindow::mainWindowShownDelayed()
     NavApp::getElevationProvider()->showOnlineNote();
   }
 
-  // Checks if version of database is smaller than application database version and shows a warning dialog if it is
-  databaseManager->checkDatabaseVersion();
-
-  // Check for updates once main window is visible
-  NavApp::checkForUpdates(optionData.getUpdateChannels(), false /* manual */, true /* startup */, false /* forceDebug */);
-
-  // Update the information display later delayed to avoid long loading times due to weather timeout
-  QTimer::singleShot(100, infoController, &InfoController::restoreInformation);
+  // Checks if version of current database is smaller than application database version and shows a warning dialog if it is
+  if(!firstStartup)
+    databaseManager->checkCurrentDatabase();
 
   statusBar->printDebugInformation();
 
@@ -3872,19 +3872,66 @@ void MainWindow::mainWindowShownDelayed()
 
   mapWidget->printMapTypesToLog();
 
+  // ========================================================================================
+  // Initialize all late after reopening main window =======================================
+  NavApp::getConnectClient()->tryConnectOnStartup();
+
+  // Update the information display later delayed to avoid long loading times due to weather timeout
+  QTimer::singleShot(100, infoController, &InfoController::restoreInformation);
+
+  if(ui->actionRouteDownloadTracks->isChecked())
+    QTimer::singleShot(1000, NavApp::getTrackController(), &TrackController::startDownloadStartup);
+
+  // Check for updates once main window is visible
+  NavApp::checkForUpdates(optionData.getUpdateChannels(), false /* manual */, true /* startup */, false /* forceDebug */);
+
   // Delay shutdown in closeEvent() if timer is still active to
   // avoid dead locks in Marble while it is still loading files
   shutdownDelayTimer.setSingleShot(true);
   shutdownDelayTimer.setInterval(SHUTDOWN_DELAY_PERIOD_MS);
   shutdownDelayTimer.start();
 
-  // Restore window state in main event loop after constructor is finished
-  // Second shot to arrange the dock window layout
-  int timeout2 = settings.getAndStoreValue("Options/LoadLayoutTimeout2", 500).toInt();
-  if(timeout2 > 0)
-    QTimer::singleShot(timeout2, this, &MainWindow::restoreMainWindowLayoutFinal);
-
   qDebug() << Q_FUNC_INFO << "leave";
+}
+
+void MainWindow::loadLayoutDelayed(const QString& filename)
+{
+  qDebug() << Q_FUNC_INFO << filename;
+  Application::showSplashScreenMessage(tr("Loading layout ... "));
+
+  try
+  {
+    if(dockHandler->loadWindowState(filename, true /* allowUndockCentral */, layoutWarnText))
+      dockHandler->currentStateToWindow();
+  }
+  catch(atools::Exception& e)
+  {
+    atools::gui::ErrorHandler(this).handleException(e);
+  }
+}
+
+void MainWindow::loadWindowState()
+{
+  // Apply layout again to avoid issues with formatting
+  if(!dockHandler->isFullScreen())
+    dockHandler->normalStateToWindow();
+  else
+  {
+    // Started with normal screen layout but was saved as fullscreen - restore full now
+    // Switch to fullscreen now after applying normal layout to avoid a distorted layout
+    dockHandler->fullscreenStateToWindow();
+
+    // Hide the map window title bar
+    ui->dockWidgetMap->setTitleBarWidget(new QWidget(ui->dockWidgetMap));
+
+    // Update action
+    ui->actionShowFullscreenMap->blockSignals(true);
+    ui->actionShowFullscreenMap->setChecked(dockHandler->isFullScreen());
+    ui->actionShowFullscreenMap->blockSignals(false);
+
+    mapWidget->addFullScreenExitButton();
+    mapWidget->setFocus();
+  }
 }
 
 void MainWindow::runDirToolManual()
@@ -4421,28 +4468,6 @@ void MainWindow::resetTabLayout()
   searchController->resetTabLayout();
   infoController->resetTabLayout();
   routeController->resetTabLayout();
-}
-
-void MainWindow::restoreMainWindowLayoutInitial()
-{
-  qDebug() << Q_FUNC_INFO;
-  restoreMainWindowLayout();
-}
-
-void MainWindow::restoreMainWindowLayoutFinal()
-{
-  qDebug() << Q_FUNC_INFO;
-  restoreMainWindowLayout();
-  Application::closeSplashScreen();
-
-  if(!Settings::instance().valueBool(lnm::OPTIONS_MAP_OVERLAY_CORRECTED, false))
-  {
-    Settings::instance().setValue(lnm::OPTIONS_MAP_OVERLAY_CORRECTED, true);
-    QTimer::singleShot(100, mapWidget, &MapWidget::correctOverlayPositions);
-  }
-
-  ATOOLS_DELETE_LOG(startupWaitDialog);
-  statusBar->setStatusMessage(tr("Started."));
 }
 
 void MainWindow::restoreMainWindowLayout()
@@ -5315,18 +5340,6 @@ void MainWindow::closeEvent(QCloseEvent *event)
     qWarning() << Q_FUNC_INFO << "close called after deInit";
 
   qDebug() << Q_FUNC_INFO << "Exit quit is" << quit;
-}
-
-void MainWindow::showEvent(QShowEvent *event)
-{
-  if(firstStart)
-  {
-    Application::showSplashScreenMessage(tr("Showing main window ... "));
-    emit windowShown();
-    firstStart = false;
-  }
-
-  event->ignore();
 }
 
 void MainWindow::preDatabaseLoad()
