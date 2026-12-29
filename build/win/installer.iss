@@ -122,6 +122,8 @@ Name: "it"; MessagesFile: "compiler:Languages\Italian.isl"
 Name: "pt_BR"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
 Name: "nl"; MessagesFile: "compiler:Languages\Dutch.isl"
 Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
+Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"; LicenseFile: {#LnmAppProjects}\littlenavmap\build\win\LICENSE_ru.rtf; \
+  InfoBeforeFile: {#LnmAppProjects}\littlenavmap\build\win\INFOBEFORE_{#LnmAppArch}_ru.txt
 
 ; ==========================================================================
 [CustomMessages]
@@ -131,33 +133,42 @@ Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
 OpenStartMessage=Open the user manual start page, which contains tips and tricks for first-time users.
 en.OpenStartMessage=Open the user manual start page, which contains tips and tricks for first-time users.
 de.OpenStartMessage=Startseite des Benutzerhandbuchs öffnen, die Tipps und Tricks für Erstbenutzer enthält.
+ru.OpenStartMessage=Открыть начальную страницу руководства с советами для новых пользователей.
 InstallingRedistMessage=Installing MSVC Redistributables ...
 en.InstallingRedistMessage=Installing MSVC Redistributables ...
 de.InstallingRedistMessage=Installiere MSVC Redistributables ...
+ru.InstallingRedistMessage=Установка библиотек Microsoft Visual C++ ...
 UserManualMessage=User Manual
 en.UserManualMessage=User Manual
 de.UserManualMessage=Benutzerhandbuch
+ru.UserManualMessage=Руководство пользователя
 ;ChangelogMessage=Changelog
 ;en.ChangelogMessage=Changelog
 ;de.ChangelogMessage=Liste der Änderungen
 ReadmeMessage=Readme
 en.ReadmeMessage=Readme
 de.ReadmeMessage=Liesmich
+ru.ReadmeMessage=Сведения о программе
 AssocLnmMessage=Associate {#LnmAppName} file types with program:
 en.AssocLnmMessage=Associate {#LnmAppName} file types with program:
 de.AssocLnmMessage=Dateitypen von {#LnmAppName} mit dem Programm verknüpfen:
+ru.AssocLnmMessage=Связать файлы {#LnmAppName} с программой:
 AssocOtherMessage=Associate other flight plan file extensions with {#LnmAppName}:
 en.AssocOtherMessage=Associate other flight plan file extensions with {#LnmAppName}:
 de.AssocOtherMessage=Weitere Flugplan-Dateitypen mit {#LnmAppName} verknüpfen:
+ru.AssocOtherMessage=Связать с {#LnmAppName} другие файлы планов полёта:
 DeleteSettingsMessage=Do you also want to remove all settings, databases and cached files?%n%nThis will remove the folders %n"%1"%nand%n"%2".
 en.DeleteSettingsMessage=Do you also want to remove all settings, databases and cached files?%n%nThis will remove the folders %n"%1"%nand%n"%2".
 de.DeleteSettingsMessage=Alle Einstellungen, Datenbanken und Dateien im Zwischenspeicher ebenfalls entfernen?%n%nDies wird die Verzeichnisse%n"%1"%nund%n"%2"%nlöschen.
+ru.DeleteSettingsMessage=Удалить также все настройки, базы данных и файлы кэша?%n%nБудут удалены папки%n"%1"%nи%n"%2".
 DeleteSettingsMessage2=This will delete all userpoints as well%nas the logbook and cannot be undone.%n%nAre your sure?
 en.DeleteSettingsMessage2=This will delete all userpoints as well%nas the logbook and cannot be undone.%n%nAre your sure?
 de.DeleteSettingsMessage2=Dies löscht alle Nutzerpunkte und das Logbuch und kann nicht rückgängig gemacht werden.%n%nWirklich löschen?
+ru.DeleteSettingsMessage2=Будут удалены все пользовательские точки%nи бортовой журнал. Отменить это нельзя.%n%nУдалить?
 QuitProgramMessage=Please quit Little Navmap and/or Little Navconnect if they are still running.%nOtherwise the uninstallation may be incomplete.%n%nTrying to quit the programs automatically now.
 en.QuitProgramMessage=Please quit Little Navmap and/or Little Navconnect if they are still running.%nOtherwise the uninstallation may be incomplete.%n%nTrying to quit the programs automatically now.
 de.QuitProgramMessage=Bitte beenden Sie Little Navmap bzw. Little Navconnect, falls sie noch laufen.%nAnsonsten kann die Deinstallation unvollständig sein.%n%nVersuche jetzt, die Programme automatisch zu beenden.
+ru.QuitProgramMessage=Закройте Little Navmap и Little Navconnect, если они ещё работают.%nИначе удаление может быть неполным.%n%nСейчас программа попробует закрыть их автоматически.
 
 ; ==========================================================================
 [Tasks]
