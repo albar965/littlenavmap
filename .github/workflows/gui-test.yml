@@ -30,7 +30,8 @@ env:
 jobs:
   test:
     name: ${{ matrix.name }}
-    runs-on: ${{ fromJSON('{"linux": "ubuntu-24.04", "windows": "windows-2022", "macos": "macos-15"}')[matrix.name] }}
+    runs-on: >-
+      ${{ fromJSON('{"linux": "ubuntu-24.04", "windows": "windows-2022", "macos": "macos-15"}')[matrix.name] }}
     timeout-minutes: 120
     strategy:
       fail-fast: false
