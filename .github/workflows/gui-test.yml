@@ -1,10 +1,16 @@
-# Builds the program and runs the GUI test on Linux, Windows and macOS. See tests/gui.
+# Builds the program and runs the GUI test on Linux and Windows. See tests/gui.
+# macOS can be added when starting manually. It is not tested yet since no macOS runner was available.
 name: GUI test
 
 on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      macos:
+        description: Run on macOS too
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -24,27 +30,12 @@ env:
 jobs:
   test:
     name: ${{ matrix.name }}
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ fromJSON('{"linux": "ubuntu-24.04", "windows": "windows-2022", "macos": "macos-15"}')[matrix.name] }}
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - name: linux
-            runner: ubuntu-24.04
-            qt_host: linux
-            qt_arch: linux_gcc_64
-            qt_dir: gcc_64
-          - name: windows
-            runner: windows-2022
-            qt_host: windows
-            qt_arch: win64_mingw
-            qt_dir: mingw_64
-          - name: macos
-            runner: macos-15
-            qt_host: mac
-            qt_arch: clang_64
-            qt_dir: macos
+        name: ${{ fromJSON(inputs.macos && '["linux", "windows", "macos"]' || '["linux", "windows"]') }}
     defaults:
       run:
         shell: bash
@@ -89,8 +80,15 @@ jobs:
 
       - name: Set paths
         run: |
+          case "$RUNNER_OS" in
+            Linux)   QT_HOST=linux   QT_ARCH=linux_gcc_64 QT_SUBDIR=gcc_64 ;;
+            Windows) QT_HOST=windows QT_ARCH=win64_mingw  QT_SUBDIR=mingw_64 ;;
+            macOS)   QT_HOST=mac     QT_ARCH=clang_64     QT_SUBDIR=macos ;;
+          esac
           {
-            echo "QT_DIR=$PWD/Qt/$QT_VERSION/${{ matrix.qt_dir }}"
+            echo "QT_HOST=$QT_HOST"
+            echo "QT_ARCH=$QT_ARCH"
+            echo "QT_DIR=$PWD/Qt/$QT_VERSION/$QT_SUBDIR"
             echo "MARBLE_REVISION=$(git -C marble rev-parse HEAD)"
             echo "JOBS=$(nproc 2>/dev/null || sysctl -n hw.ncpu)"
           } >> "$GITHUB_ENV"
@@ -116,7 +114,7 @@ jobs:
       - name: Install Qt
         if: steps.qt.outputs.cache-hit != 'true'
         run: |
-          pipx run aqtinstall==3.3.0 install-qt ${{ matrix.qt_host }} desktop "$QT_VERSION" ${{ matrix.qt_arch }} -m qt5compat -O Qt
+          pipx run aqtinstall==3.3.0 install-qt "$QT_HOST" desktop "$QT_VERSION" "$QT_ARCH" -m qt5compat -O Qt
           if [ "$RUNNER_OS" = Windows ]; then
             pipx run aqtinstall==3.3.0 install-tool windows desktop tools_mingw1310 qt.tools.win64_mingw1310 -O Qt
           fi
