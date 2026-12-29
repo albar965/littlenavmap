@@ -27,25 +27,25 @@
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="153"/>
         <source>Aircraft performance created.</source>
-        <translation>Характеристики ВС созданы.</translation>
+        <translation>Характеристики воздушного судна созданы.</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="180"/>
         <source>Aircraft performance changed.</source>
-        <translation>Характеристики ВС изменены.</translation>
+        <translation>Характеристики воздушного судна изменены.</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="212"/>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="247"/>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="382"/>
         <source>Aircraft performance loaded.</source>
-        <translation>Характеристики ВС загружены.</translation>
+        <translation>Характеристики воздушного судна загружены.</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="370"/>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="489"/>
         <source>Open Aircraft Performance File</source>
-        <translation>Открыть файл характеристик ВС</translation>
+        <translation>Открыть файл характеристик воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="275"/>
@@ -53,18 +53,18 @@
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="480"/>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="490"/>
         <source>Aircraft Performance Files %1;;All Files (*)</source>
-        <translation>Файлы характеристик ВС %1;;Все файлы (*)</translation>
+        <translation>Файлы характеристик воздушного судна %1;;Все файлы (*)</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="418"/>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="513"/>
         <source>Aircraft performance saved.</source>
-        <translation>Характеристики ВС сохранены.</translation>
+        <translation>Характеристики воздушного судна сохранены.</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="480"/>
         <source>Save Aircraft Performance File</source>
-        <translation>Сохранить файл характеристик ВС</translation>
+        <translation>Сохранить файл характеристик воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="554"/>
@@ -72,7 +72,7 @@
 
 Save changes?</source>
         <oldsource>Aircraft Performance has been changed.</oldsource>
-        <translation>Характеристики ВС изменены.
+        <translation>Характеристики воздушного судна изменены.
 
 Сохранить изменения?</translation>
     </message>
@@ -176,13 +176,13 @@ Save changes?</source>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="274"/>
         <source>Open Aircraft Performance File for merge</source>
-        <translation>Открыть файл характеристик ВС для объединения</translation>
+        <translation>Открыть файл характеристик воздушного судна для объединения</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="294"/>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="354"/>
         <source>Aircraft performance merged.</source>
-        <translation>Характеристики ВС объединены.</translation>
+        <translation>Характеристики воздушного судна объединены.</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="309"/>
@@ -203,7 +203,7 @@ Save changes?</source>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="1019"/>
         <source>Aircraft Performance %1 - %2</source>
-        <translation>Характеристики ВС %1 - %2</translation>
+        <translation>Характеристики воздушного судна %1 - %2</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="1031"/>
@@ -307,7 +307,7 @@ Save changes?</source>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="866"/>
         <source>Unknown Aircraft</source>
-        <translation>Неизвестное ВС</translation>
+        <translation>Неизвестное воздушное судно</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="886"/>
@@ -379,7 +379,7 @@ Save changes?</source>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="784"/>
         <source>Possible reasons:&lt;br/&gt;- The flight plan is too short or the cruise altitude is too high.&lt;br/&gt;- Climb and descent speeds in the aircraft performance data are too low.&lt;br/&gt;- Departure or destination airport elevation is above cruise altitude.&lt;br/&gt;- Cruise altitude violates one or more procedure altitude restrictions.</source>
         <oldsource>Possible reasons:&lt;br/&gt;- The flight plan is too short or the cruise altitude is too high.&lt;br/&gt;- Climb and descent speeds in the aircraft performance data are too low.&lt;br/&gt;- Departure or destination elevation is above cruise altitude.&lt;br/&gt;- Cruise altitude violates one or more procedure altitude restrictions.</oldsource>
-        <translation>Возможные причины:&lt;br/&gt;- План полёта слишком короткий или крейсерская высота слишком большая.&lt;br/&gt;- Скорости набора и снижения в характеристиках ВС слишком малы.&lt;br/&gt;- Превышение аэропорта вылета или назначения выше крейсерской высоты.&lt;br/&gt;- Крейсерская высота нарушает одно или несколько ограничений высоты схем.</translation>
+        <translation>Возможные причины:&lt;br/&gt;- План полёта слишком короткий или крейсерская высота слишком большая.&lt;br/&gt;- Скорости набора и снижения в характеристиках воздушного судна слишком малы.&lt;br/&gt;- Превышение аэропорта вылета или назначения выше крейсерской высоты.&lt;br/&gt;- Крейсерская высота нарушает одно или несколько ограничений высоты схем.</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="875"/>
@@ -389,7 +389,7 @@ Save changes?</source>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="883"/>
         <source>Performance collection done. You can now merge the current data and then restart the collection using the buttons above to record a new flight.</source>
-        <translation>Сбор характеристик завершён. Теперь можно объединить текущие данные и перезапустить сбор кнопками выше, чтобы записать новый полёт.</translation>
+        <translation>Сбор характеристик завершён. Кнопками выше можно перенести собранные данные в характеристики воздушного судна, а затем начать сбор заново для нового полёта.</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="888"/>
@@ -399,7 +399,7 @@ Save changes?</source>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="892"/>
         <source>Aircraft status:</source>
-        <translation>Состояние ВС:</translation>
+        <translation>Состояние воздушного судна:</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="907"/>
@@ -416,7 +416,7 @@ Save changes?</source>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="1029"/>
         <source>aircraft type</source>
-        <translation>тип ВС</translation>
+        <translation>тип воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="1060"/>
@@ -442,7 +442,7 @@ Save changes?</source>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="1076"/>
         <source>Aircraft type is empty. Use an official ICAO code like &quot;B738&quot;, &quot;BE9L&quot; or &quot;C172&quot;.</source>
-        <translation>Тип ВС не указан. Используйте официальный код ИКАО, например &quot;B738&quot;, &quot;BE9L&quot; или &quot;C172&quot;.</translation>
+        <translation>Тип воздушного судна не указан. Используйте официальный код ИКАО, например &quot;B738&quot;, &quot;BE9L&quot; или &quot;C172&quot;.</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="1084"/>
@@ -565,8 +565,8 @@ Save changes?</source>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="1119"/>
         <source>User aircraft type &quot;%1&quot; in simulator is not equal to type &quot;%2&quot; used in performance file.
 Load the matching aircraft performance file or adapt the field &quot;Aircraft type&quot; in the currently loaded file.</source>
-        <translation>Тип ВС пользователя &quot;%1&quot; в симуляторе не совпадает с типом &quot;%2&quot; в файле характеристик.
-Загрузите подходящий файл характеристик ВС или исправьте поле &quot;Тип ВС&quot; в загруженном файле.</translation>
+        <translation>Тип воздушного судна пользователя &quot;%1&quot; в симуляторе не совпадает с типом &quot;%2&quot; в файле характеристик.
+Загрузите подходящий файл характеристик воздушного судна или исправьте поле &quot;Тип воздушного судна&quot; в загруженном файле.</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="1213"/>
@@ -643,7 +643,7 @@ Load the matching aircraft performance file or adapt the field &quot;Aircraft ty
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="1268"/>
         <source>Descent Rule of Thumb:</source>
-        <translation>Эмпирическое правило снижения:</translation>
+        <translation>Примерное правило снижения:</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="1268"/>
@@ -662,7 +662,7 @@ Load the matching aircraft performance file or adapt the field &quot;Aircraft ty
         <location filename="../src/perf/aircraftperfdialog.ui" line="14"/>
         <source>Little Navmap - %1 Aircraft Performance</source>
         <oldsource>Little Navmap - Aircraft Performance</oldsource>
-        <translation>Little Navmap - %1 Характеристики ВС</translation>
+        <translation>Little Navmap - %1 характеристики воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfdialog.ui" line="395"/>
@@ -787,12 +787,12 @@ This will increase the trip fuel by the given percentage.</oldsource>
     <message>
         <location filename="../src/perf/aircraftperfdialog.ui" line="104"/>
         <source>&amp;Aircraft model:</source>
-        <translation>&amp;Модель ВС:</translation>
+        <translation>&amp;Модель воздушного судна:</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfdialog.ui" line="193"/>
         <source>Aircraft &amp;type:</source>
-        <translation>&amp;Тип ВС:</translation>
+        <translation>&amp;Тип воздушного судна:</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfdialog.ui" line="81"/>
@@ -817,14 +817,14 @@ A performance file can often be used for all simulators.
     <message>
         <location filename="../src/perf/aircraftperfdialog.ui" line="203"/>
         <source>Opens the official ICAO database in the web browser to look up aircraft type designators.</source>
-        <translation>Открывает официальную базу ИКАО в веб-браузере для поиска обозначений типов ВС.</translation>
+        <translation>Открывает официальную базу ИКАО в веб-браузере для поиска обозначений типов воздушных судов.</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfdialog.ui" line="180"/>
         <source>ICAO aircraft type designator like B732 or C172.
 The fuel report will show a warning if this does not match the simulator aircraft type.</source>
-        <translation>Обозначение типа ВС по ИКАО, например B732 или C172.
-Топливный отчёт покажет предупреждение, если оно не совпадает с типом ВС в симуляторе.</translation>
+        <translation>Обозначение типа воздушного судна по ИКАО, например B732 или C172.
+Топливный отчёт покажет предупреждение, если оно не совпадает с типом воздушного судна в симуляторе.</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfdialog.ui" line="225"/>
@@ -945,7 +945,7 @@ Default is cruise speed.</source>
         <location filename="../src/perf/aircraftperfdialog.ui" line="114"/>
         <source>Name of aircraft.
 This is for informational purposes only.</source>
-        <translation>Название ВС.
+        <translation>Название воздушного судна.
 Только для информации.</translation>
     </message>
     <message>
@@ -969,7 +969,7 @@ This is for informational purposes only.</source>
 &lt;b&gt;See &lt;a href=&quot;https://contentzone.eurocontrol.int/aircraftperformance/default.aspx?&quot;&gt;Aircraft Performance Database&lt;/a&gt; for a start.&lt;/b&gt;</source>
         <translation>Подписи минимально необходимых значений для расчёта топлива и профиля высот выделены &lt;b&gt;жирным&lt;/b&gt;.&lt;br/&gt;
 
-&lt;b&gt;Для начала см. &lt;a href=&quot;https://contentzone.eurocontrol.int/aircraftperformance/default.aspx?&quot;&gt;базу данных характеристик ВС&lt;/a&gt;.&lt;/b&gt;</translation>
+&lt;b&gt;Для начала см. &lt;a href=&quot;https://contentzone.eurocontrol.int/aircraftperformance/default.aspx?&quot;&gt;базу данных характеристик воздушных судов&lt;/a&gt;.&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfdialog.ui" line="644"/>
@@ -1033,7 +1033,7 @@ This is for informational purposes only.</source>
         <location filename="../src/perf/aircraftperfdialog.ui" line="1022"/>
         <source>Equivalent rule of thumb for
 the given descent speeds</source>
-        <translation>Эквивалентное эмпирическое правило
+        <translation>Эквивалентное примерное правило
 для заданных скоростей снижения</translation>
     </message>
     <message>
@@ -1044,7 +1044,7 @@ the given descent speeds</source>
     <message>
         <location filename="../src/perf/aircraftperfdialog.ui" line="206"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;The aircraft type is a required value.&lt;br/&gt;&lt;/span&gt;Click on the links below to look up aircraft types:&lt;br/&gt;&lt;a href=&quot;https://www.icao.int/operational-safety/doc-8643-aircraft-type-designators/search&quot;&gt;&lt;b&gt;ICAO - Aircraft Type Designators&lt;/b&gt;&lt;/a&gt; or &lt;a href=&quot;https://en.wikipedia.org/wiki/List_of_aircraft_type_designators&quot;&gt;&lt;b&gt;Wikipedia - List of ICAO aircraft type designators&lt;/b&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Тип ВС — обязательное значение.&lt;br/&gt;&lt;/span&gt;Найти типы ВС можно по ссылкам ниже:&lt;br/&gt;&lt;a href=&quot;https://www.icao.int/operational-safety/doc-8643-aircraft-type-designators/search&quot;&gt;&lt;b&gt;ИКАО - Указатели типов ВС&lt;/b&gt;&lt;/a&gt; или &lt;a href=&quot;https://en.wikipedia.org/wiki/List_of_aircraft_type_designators&quot;&gt;&lt;b&gt;Википедия - Список указателей типов ВС ИКАО&lt;/b&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Тип воздушного судна — обязательное значение.&lt;br/&gt;&lt;/span&gt;Найти типы воздушных судов можно по ссылкам ниже:&lt;br/&gt;&lt;a href=&quot;https://www.icao.int/operational-safety/doc-8643-aircraft-type-designators/search&quot;&gt;&lt;b&gt;ИКАО - Указатели типов воздушных судов&lt;/b&gt;&lt;/a&gt; или &lt;a href=&quot;https://en.wikipedia.org/wiki/List_of_aircraft_type_designators&quot;&gt;&lt;b&gt;Википедия - Список указателей типов воздушных судов ИКАО&lt;/b&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfdialog.ui" line="1045"/>
@@ -1073,45 +1073,45 @@ the given descent speeds</source>
         <translation> %vspeed% %1</translation>
     </message>
     <message>
-        <location filename="../src/perf/aircraftperfdialog.cpp" line="233"/>
+        <location filename="../src/perf/aircraftperfdialog.cpp" line="243"/>
         <source>Aircraft type is probably not valid. It is recommended to use official ICAO codes like &quot;B738&quot;, &quot;BE9L&quot; or &quot;C172&quot;.</source>
         <oldsource>Aircraft type seems to be invalid. Use official ICAO codes like &quot;B738&quot;, &quot;BE9L&quot; or &quot;C172&quot;.</oldsource>
-        <translation>Вероятно, тип ВС недопустим. Рекомендуется использовать официальные коды ИКАО, например &quot;B738&quot;, &quot;BE9L&quot; или &quot;C172&quot;.</translation>
+        <translation>Вероятно, тип воздушного судна недопустим. Рекомендуется использовать официальные коды ИКАО, например &quot;B738&quot;, &quot;BE9L&quot; или &quot;C172&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/perf/aircraftperfdialog.cpp" line="226"/>
+        <location filename="../src/perf/aircraftperfdialog.cpp" line="236"/>
         <source>Aircraft type is empty. It is recommended to use official ICAO codes like &quot;B738&quot;, &quot;BE9L&quot; or &quot;C172&quot;.</source>
-        <translation>Тип ВС не указан. Рекомендуется использовать официальные коды ИКАО, например &quot;B738&quot;, &quot;BE9L&quot; или &quot;C172&quot;.</translation>
+        <translation>Тип воздушного судна не указан. Рекомендуется использовать официальные коды ИКАО, например &quot;B738&quot;, &quot;BE9L&quot; или &quot;C172&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/perf/aircraftperfdialog.cpp" line="245"/>
+        <location filename="../src/perf/aircraftperfdialog.cpp" line="255"/>
         <source>Usable fuel not set.</source>
         <translation>Доступное топливо не задано.</translation>
     </message>
     <message>
-        <location filename="../src/perf/aircraftperfdialog.cpp" line="247"/>
+        <location filename="../src/perf/aircraftperfdialog.cpp" line="257"/>
         <source>Usable fuel smaller than reserve.</source>
         <translation>Доступное топливо меньше резерва.</translation>
     </message>
     <message>
-        <location filename="../src/perf/aircraftperfdialog.cpp" line="249"/>
+        <location filename="../src/perf/aircraftperfdialog.cpp" line="259"/>
         <source>Cruise speed not set.</source>
         <translation>Крейсерская скорость не задана.</translation>
     </message>
     <message>
-        <location filename="../src/perf/aircraftperfdialog.cpp" line="251"/>
+        <location filename="../src/perf/aircraftperfdialog.cpp" line="261"/>
         <source>Cruise fuel flow not set.</source>
         <translation>Крейсерский расход топлива не задан.</translation>
     </message>
     <message>
-        <location filename="../src/perf/aircraftperfdialog.cpp" line="262"/>
+        <location filename="../src/perf/aircraftperfdialog.cpp" line="272"/>
         <source>Estimated range with reserve %1, %2.</source>
         <translation>Расчётная дальность с резервом %1, %2.</translation>
     </message>
     <message>
-        <location filename="../src/perf/aircraftperfdialog.cpp" line="275"/>
+        <location filename="../src/perf/aircraftperfdialog.cpp" line="285"/>
         <source>Descent Rule of Thumb: %1 per %2 %3.</source>
-        <translation>Эмпирическое правило снижения: %1 на %2 %3.</translation>
+        <translation>Примерное правило снижения: %1 на %2 %3.</translation>
     </message>
 </context>
 <context>
@@ -1222,7 +1222,7 @@ Note that some fields are only shown if certain conditions apply.</source>
         <source>Estimated fuel at destination.
 Shows orange warning if below reserve and red error text if insufficient.</source>
         <translation>Расчётный остаток топлива в пункте назначения.
-Оранжевое предупреждение, если ниже резерва, и красный текст ошибки, если недостаточно.</translation>
+Оранжевый цвет – останется меньше резерва, красный – топлива не хватит.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="120"/>
@@ -1233,7 +1233,7 @@ Shows orange warning if below reserve and red error text if insufficient.</sourc
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="120"/>
         <source>Estimated aircraft gross weight at destination.</source>
-        <translation>Расчётная полная масса ВС в пункте назначения.</translation>
+        <translation>Расчётная полная масса воздушного судна в пункте назначения.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="121"/>
@@ -1398,18 +1398,18 @@ the fix position relative to the navaid.</source>
         <source>Distance to flight plan leg.
 %1 means aircraft is left of flight plan leg (fly right) and %2 means right of leg.</source>
         <translation>Расстояние до участка плана полёта.
-%1 означает, что ВС левее участка (доворот вправо), а %2 — правее.</translation>
+%1 означает, что воздушное судно левее участка (доворот вправо), а %2 — правее.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="211"/>
         <source>True Alternate</source>
-        <translation>Истинная (доп.)</translation>
+        <translation>Истинная, другие единицы</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="212"/>
         <source>Aircraft true speed additional display in other
 than selected default units (kts, km/h or mph).</source>
-        <translation>Дополнительное отображение истинной скорости ВС в единицах,
+        <translation>Дополнительное отображение истинной скорости воздушного судна в единицах,
 отличных от выбранных по умолчанию (уз, км/ч или миль/ч).</translation>
     </message>
     <message>
@@ -1429,7 +1429,7 @@ than selected default units (kts, km/h or mph).</source>
         <source>Outbound course from last VOR considering
 calibrated declination.</source>
         <translation>Курс удаления от последнего VOR с учётом
-калиброванного склонения.</translation>
+заданного для маяка склонения.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="160"/>
@@ -1441,7 +1441,7 @@ calibrated declination.</source>
         <source>Inbound course to next VOR considering
 calibrated declination.</source>
         <translation>Курс приближения к следующему VOR с учётом
-калиброванного склонения.</translation>
+заданного для маяка склонения.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="162"/>
@@ -1487,7 +1487,7 @@ calibrated declination.</source>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="172"/>
         <source>Aircraft heading.</source>
-        <translation>Курс ВС.</translation>
+        <translation>Курс воздушного судна.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="173"/>
@@ -1497,7 +1497,7 @@ calibrated declination.</source>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="173"/>
         <source>Flown aircraft track considering wind.</source>
-        <translation>Фактический путевой угол ВС с учётом ветра.</translation>
+        <translation>Фактический путевой угол воздушного судна с учётом ветра.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="174"/>
@@ -1517,12 +1517,12 @@ calibrated declination.</source>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="176"/>
         <source>Current aircraft gross weight.</source>
-        <translation>Текущая полная масса ВС.</translation>
+        <translation>Текущая полная масса воздушного судна.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="177"/>
         <source>Endurance</source>
-        <translation>Продолжительность полёта</translation>
+        <translation>На сколько хватит топлива</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="178"/>
@@ -1530,10 +1530,10 @@ calibrated declination.</source>
 considering reserves and contingency. Only shown if airborne.
 Shows orange warning if below reserve and red error text if insufficient
 when no flight plan is used.</source>
-        <translation>Расчётная продолжительность полёта по текущему расходу и путевой скорости
-с учётом резервов и непредвиденных расходов. Показывается только в воздухе.
-Оранжевое предупреждение, если ниже резерва, и красный текст ошибки,
-если недостаточно, когда план полёта не используется.</translation>
+        <translation>На сколько времени хватит топлива при текущем расходе и путевой скорости
+с учётом резерва и непредвиденных расходов. Показывается только в воздухе.
+Без плана полёта оранжевый цвет означает, что топлива меньше резерва,
+а красный – что его не хватит.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="182"/>
@@ -1543,7 +1543,7 @@ when no flight plan is used.</source>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="182"/>
         <source>Aircraft icing, if any.</source>
-        <translation>Обледенение ВС, если есть.</translation>
+        <translation>Обледенение воздушного судна, если есть.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="186"/>
@@ -1554,13 +1554,13 @@ when no flight plan is used.</source>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="186"/>
         <source>Indicated altitude considering aircraft barometer setting.</source>
-        <translation>Приборная высота с учётом установки барометра ВС.</translation>
+        <translation>Приборная высота с учётом установки барометра воздушного судна.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="187"/>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="203"/>
         <source>Indicated Alternate</source>
-        <translation>Приборная (доп.)</translation>
+        <translation>Приборная, другие единицы</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="188"/>
@@ -1582,7 +1582,7 @@ than selected default units (ft or m).</source>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="191"/>
         <source>Actual Alternate</source>
-        <translation>Фактическая (доп.)</translation>
+        <translation>Фактическая, другие единицы</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="191"/>
@@ -1630,36 +1630,36 @@ than selected default units (ft or m).</source>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="201"/>
         <source>Aircraft indicated airspeed.
 Shows orange and red if faster than %L1 kts below %L2 ft.</source>
-        <translation>Приборная скорость ВС.
+        <translation>Приборная скорость воздушного судна.
 Оранжевый и красный цвет, если быстрее %L1 уз ниже %L2 фут.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="204"/>
         <source>Aircraft indicated airspeed additional display in other
 than selected default units (kts, km/h or mph).</source>
-        <translation>Дополнительное отображение приборной скорости ВС в единицах,
+        <translation>Дополнительное отображение приборной скорости воздушного судна в единицах,
 отличных от выбранных по умолчанию (уз, км/ч или миль/ч).</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="206"/>
         <source>Ground</source>
-        <translation>Руление</translation>
+        <translation>Путевая</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="206"/>
         <source>Aircraft groundspeed.</source>
-        <translation>Путевая скорость ВС.</translation>
+        <translation>Путевая скорость воздушного судна.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="207"/>
         <source>Ground Alternate</source>
-        <translation>Путевая (доп.)</translation>
+        <translation>Путевая, другие единицы</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="208"/>
         <source>Aircraft groundspeed additional display in other
 than selected default units (kts, km/h or mph).</source>
-        <translation>Дополнительное отображение путевой скорости ВС в единицах,
+        <translation>Дополнительное отображение путевой скорости воздушного судна в единицах,
 отличных от выбранных по умолчанию (уз, км/ч или миль/ч).</translation>
     </message>
     <message>
@@ -1670,7 +1670,7 @@ than selected default units (kts, km/h or mph).</source>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="210"/>
         <source>Aircraft true airspeed.</source>
-        <translation>Истинная воздушная скорость ВС.</translation>
+        <translation>Истинная воздушная скорость воздушного судна.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="214"/>
@@ -1680,7 +1680,7 @@ than selected default units (kts, km/h or mph).</source>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="214"/>
         <source>Aircraft mach number.</source>
-        <translation>Число Маха ВС.</translation>
+        <translation>Число Маха воздушного судна.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="215"/>
@@ -1690,18 +1690,18 @@ than selected default units (kts, km/h or mph).</source>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="215"/>
         <source>Aircraft vertical speed.</source>
-        <translation>Вертикальная скорость ВС.</translation>
+        <translation>Вертикальная скорость воздушного судна.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="216"/>
         <source>Vertical Alternate</source>
-        <translation>Вертикальная (доп.)</translation>
+        <translation>Вертикальная, другие единицы</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="217"/>
         <source>Aircraft vertical speed additional display in other
 than selected default units (fpm or m/s).</source>
-        <translation>Дополнительное отображение вертикальной скорости ВС в единицах,
+        <translation>Дополнительное отображение вертикальной скорости воздушного судна в единицах,
 отличных от выбранных по умолчанию (фут/мин или м/с).</translation>
     </message>
     <message>
@@ -1723,8 +1723,8 @@ than selected default units (fpm or m/s).</source>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="227"/>
         <source>Vertical flight path angle needed to keep the vertical path angle.
 Changes to &quot;Required angle&quot; if mandatory in approach procedures.</source>
-        <translation>Угол вертикальной траектории, необходимый для выдерживания траектории.
-Меняется на &quot;Требуемый угол&quot;, если он обязателен в схемах захода.</translation>
+        <translation>Угол, с которым нужно лететь, чтобы выдержать вертикальную траекторию.
+Называется &quot;Требуемый угол&quot;, если он обязателен в схеме захода.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="229"/>
@@ -1753,7 +1753,7 @@ the calculated altitude at the next waypoint.</source>
         <source>Wind direction and speed at aircraft.
 Second line shows headwind indicated by %1 and tailwind by %2
 as well as crosswind (%3 or %4).</source>
-        <translation>Направление и скорость ветра у ВС.
+        <translation>Направление и скорость ветра у воздушного судна.
 Во второй строке встречный ветер обозначен %1, попутный — %2,
 а также боковой ветер (%3 или %4).</translation>
     </message>
@@ -1772,7 +1772,7 @@ Also indicated air temperature (IAT) or ram air temperature.</source>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="245"/>
         <source>Static Air Temperature</source>
-        <translation>Статическая температура воздуха</translation>
+        <translation>Температура наружного воздуха</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="246"/>
@@ -1831,7 +1831,7 @@ Only shown on ground.</source>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="253"/>
         <source>Horizontal visibility at aircraft.</source>
-        <translation>Горизонтальная видимость у ВС.</translation>
+        <translation>Горизонтальная видимость у воздушного судна.</translation>
     </message>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="256"/>
@@ -1841,7 +1841,7 @@ Only shown on ground.</source>
     <message>
         <location filename="../src/info/aircraftprogressconfig.cpp" line="256"/>
         <source>Aircraft coordinates.</source>
-        <translation>Координаты ВС.</translation>
+        <translation>Координаты воздушного судна.</translation>
     </message>
 </context>
 <context>
@@ -1878,7 +1878,7 @@ Only shown on ground.</source>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="204"/>
         <source>Ident</source>
-        <translation>Идент.</translation>
+        <translation>Код</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="205"/>
@@ -1934,21 +1934,21 @@ Area Code</source>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="74"/>
         <source>&lt;p&gt;All set search conditions have to match.&lt;/p&gt;&lt;p&gt;Search tips for text fields:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Default is to search for airports that contain entered text or words in all data fields like ident or city name, for example.&lt;/li&gt;&lt;li&gt;Use &amp;quot;*&amp;quot; as a placeholder for any text.&lt;/li&gt;&lt;li&gt;Use double quotes like &amp;quot;FRA&amp;quot; or &amp;quot;EDDF&amp;quot; to force exact search.&lt;/li&gt;&lt;li&gt;Only fields that search for idents: Enter a space separated list of words or idents to look for more than one airport.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Check boxes: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Gray means: Condition is ignored.&lt;/li&gt;&lt;li&gt;Checked means: Condition must match.&lt;/li&gt;&lt;li&gt;Unchecked means: Condition must not match.&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;p&gt;Должны совпадать все заданные условия поиска.&lt;/p&gt;&lt;p&gt;Советы по поиску в текстовых полях:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;По умолчанию ищутся аэропорты, содержащие введённый текст или слова во всех полях данных, например в идентификаторе или названии города.&lt;/li&gt;&lt;li&gt;Используйте &amp;quot;*&amp;quot; как заменитель любого текста.&lt;/li&gt;&lt;li&gt;Используйте двойные кавычки, например &amp;quot;FRA&amp;quot; или &amp;quot;EDDF&amp;quot;, для точного поиска.&lt;/li&gt;&lt;li&gt;Только для полей поиска идентификаторов: введите список слов или идентификаторов через пробел, чтобы найти несколько аэропортов.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Флажки: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Серый: условие игнорируется.&lt;/li&gt;&lt;li&gt;Отмечен: условие должно выполняться.&lt;/li&gt;&lt;li&gt;Не отмечен: условие не должно выполняться.&lt;/li&gt;&lt;/ul&gt;</translation>
+        <translation>&lt;p&gt;Находится только то, что подходит под все заданные условия.&lt;/p&gt;&lt;p&gt;Советы по поиску в текстовых полях:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;По умолчанию ищутся аэропорты, содержащие введённый текст или слова во всех полях данных, например в идентификаторе или названии города.&lt;/li&gt;&lt;li&gt;&amp;quot;*&amp;quot; заменяет любой текст.&lt;/li&gt;&lt;li&gt;Используйте двойные кавычки, например &amp;quot;FRA&amp;quot; или &amp;quot;EDDF&amp;quot;, для точного поиска.&lt;/li&gt;&lt;li&gt;Только для полей поиска идентификаторов: введите список слов или идентификаторов через пробел, чтобы найти несколько аэропортов.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Флажки: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Серый: условие игнорируется.&lt;/li&gt;&lt;li&gt;Отмечен: условие должно выполняться.&lt;/li&gt;&lt;li&gt;Не отмечен: условие не должно выполняться.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="217"/>
         <source>Elev.
 %alt%</source>
-        <translation>Прев.
+        <translation>Превышение
 %alt%</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="218"/>
         <source>Mag.
 Decl.°</source>
-        <translation>Магн.
-склон.°</translation>
+        <translation>Магнитное
+склонение°</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="219"/>
@@ -2083,7 +2083,7 @@ Gate</source>
         <source>Ramps
 GA</source>
         <translation>Стоянки
-АОН</translation>
+малой авиации</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="249"/>
@@ -2096,15 +2096,15 @@ Cargo</source>
         <location filename="../src/search/airportsearch.cpp" line="250"/>
         <source>Ramps
 Mil Cargo</source>
-        <translation>Стоянки
-воен. груз.</translation>
+        <translation>Военные
+грузовые</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="251"/>
         <source>Ramps
 Mil Combat</source>
-        <translation>Стоянки
-воен. боевые</translation>
+        <translation>Военные
+боевые</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="253"/>
@@ -2172,14 +2172,13 @@ Runway Surface</source>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="735"/>
         <source>&lt;p&gt;Create a new flight plan from a destination and departure airport chosen at random from the airport search result table.&lt;/p&gt;&lt;p&gt;Modify the selection criteria to your liking by setting the controls in the airport search result panel to values you like, for example runway length minimum to 1,000 ft.&lt;/p&gt;&lt;p&gt;Add an airport to the flight plan table to use it as a fixed departure or destination.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Создать новый план полёта с аэропортами вылета и назначения, выбранными случайно из таблицы результатов поиска аэропортов.&lt;/p&gt;&lt;p&gt;Настройте критерии выбора по своему вкусу, задав нужные значения элементов на панели результатов поиска аэропортов, например минимальную длину ВПП 1000 фут.&lt;/p&gt;&lt;p&gt;Добавьте аэропорт в таблицу плана полёта, чтобы использовать его как фиксированный аэропорт вылета или назначения.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Программа составит план полёта между случайными аэропортами. Она выбирает их из таблицы в окне поиска аэропортов.&lt;/p&gt;&lt;p&gt;Чтобы сузить выбор, задайте в этом окне условия поиска, например полосу не короче 1000 фут.&lt;/p&gt;&lt;p&gt;Чтобы вылет или назначение не менялись, сначала добавьте этот аэропорт в план полёта.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="755"/>
         <source>&amp;Let select departure and destination airport
 from airport search result table at random.</source>
-        <translation>&amp;Выбрать аэропорты вылета и назначения
-случайно из таблицы результатов поиска.</translation>
+        <translation>&amp;Выбрать случайно и вылет, и назначение.</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="764"/>
@@ -2188,11 +2187,9 @@ from airport search result table at random.</source>
 as fixed departure airport and let select a
 destination airport from airport search result
 table at random.</source>
-        <translation>&amp;Использовать аэропорт вылета текущего плана
-%1
-как фиксированный аэропорт вылета, а аэропорт
-назначения выбрать случайно из таблицы
-результатов поиска аэропортов.</translation>
+        <translation>&amp;Вылет взять из текущего плана:
+%1.
+Назначение выбрать случайно.</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="774"/>
@@ -2201,11 +2198,9 @@ table at random.</source>
 as fixed destination airport and let select a
 departure airport from airport search result
 table at random.</source>
-        <translation>Использовать аэропорт вылета &amp;текущего плана
+        <translation>Аэропорт вылета &amp;текущего плана
 %1
-как фиксированный аэропорт назначения, а аэропорт
-вылета выбрать случайно из таблицы
-результатов поиска аэропортов.</translation>
+сделать назначением. Вылет выбрать случайно.</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="785"/>
@@ -2214,11 +2209,9 @@ table at random.</source>
 as fixed departure airport and let select a
 destination airport from airport search result
 table at random.</source>
-        <translation>&amp;Сохранить аэропорт вылета текущего плана
-%1
-как фиксированный аэропорт вылета, а аэропорт
-назначения выбрать случайно из таблицы
-результатов поиска аэропортов.</translation>
+        <translation>&amp;Оставить вылет из текущего плана:
+%1.
+Назначение выбрать случайно.</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="795"/>
@@ -2227,25 +2220,21 @@ table at random.</source>
 as fixed destination airport and let select a
 departure airport from airport search result
 table at random.</source>
-        <translation>Сохранить аэропорт назначения &amp;текущего плана
-%1
-как фиксированный аэропорт назначения, а аэропорт
-вылета выбрать случайно из таблицы
-результатов поиска аэропортов.</translation>
+        <translation>Оставить назначение из &amp;текущего плана:
+%1.
+Вылет выбрать случайно.</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="806"/>
         <source>&amp;Let select only a destination airport from
 airport search result table at random.</source>
-        <translation>&amp;Выбрать случайно только аэропорт назначения
-из таблицы результатов поиска аэропортов.</translation>
+        <translation>Выбрать случайно только &amp;назначение.</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="812"/>
         <source>Let &amp;select only a departure airport from
 airport search result table at random.</source>
-        <translation>Выбрать &amp;случайно только аэропорт вылета
-из таблицы результатов поиска аэропортов.</translation>
+        <translation>Выбрать &amp;случайно только вылет.</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="742"/>
@@ -2257,7 +2246,7 @@ Add a departure or destination airport to your current flight plan if you wish t
 Pre-add a departure or destination airport to your current flight plan if you wish to have that fixed instead of random.</oldsource>
         <translation>
 
-Добавьте аэропорт вылета или назначения в текущий план полёта, если хотите зафиксировать его вместо случайного.</translation>
+Если вылет или назначение должны остаться постоянными, сначала добавьте этот аэропорт в план полёта.</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="746"/>
@@ -2284,8 +2273,8 @@ Pre-add a departure or destination airport to your current flight plan if you wi
         <location filename="../src/search/airportsearch.cpp" line="990"/>
         <source>No (further) airports satisfying your criteria
 found in the airport search result table.</source>
-        <translation>В таблице результатов поиска аэропортов не найдено
-(больше) аэропортов, удовлетворяющих критериям.</translation>
+        <translation>В таблице поиска больше нет аэропортов,
+подходящих под ваши условия.</translation>
     </message>
     <message>
         <location filename="../src/search/airportsearch.cpp" line="842"/>
@@ -2415,22 +2404,22 @@ Currently only OpenAir is supported (*.txt). </oldsource>
         <translation>&amp;Загрузить</translation>
     </message>
     <message>
-        <location filename="../src/db/airspacedialog.cpp" line="104"/>
+        <location filename="../src/db/airspacedialog.cpp" line="106"/>
         <source>Select Directory for User Airspaces</source>
         <translation>Выбор каталога пользовательских воздушных пространств</translation>
     </message>
     <message>
-        <location filename="../src/db/airspacedialog.cpp" line="120"/>
+        <location filename="../src/db/airspacedialog.cpp" line="122"/>
         <source>Directory does not exist.</source>
         <translation>Каталог не существует.</translation>
     </message>
     <message>
-        <location filename="../src/db/airspacedialog.cpp" line="126"/>
+        <location filename="../src/db/airspacedialog.cpp" line="128"/>
         <source>Directory is valid.</source>
         <translation>Каталог допустим.</translation>
     </message>
     <message>
-        <location filename="../src/db/airspacedialog.cpp" line="130"/>
+        <location filename="../src/db/airspacedialog.cpp" line="132"/>
         <source>No directory selected.</source>
         <translation>Каталог не выбран.</translation>
     </message>
@@ -2501,12 +2490,12 @@ Currently only OpenAir is supported (*.txt). </oldsource>
     <message>
         <location filename="../src/airspace/airspacetoolbarhandler.cpp" line="476"/>
         <source>Toggle all / current selection of airspaces</source>
-        <translation>Переключить все / текущий выбор воздушных пространств</translation>
+        <translation>Показать все воздушные пространства / вернуть текущий выбор</translation>
     </message>
     <message>
         <location filename="../src/airspace/airspacetoolbarhandler.cpp" line="487"/>
         <source>Toggle none / current selection of airspaces</source>
-        <translation>Переключить никаких / текущий выбор воздушных пространств</translation>
+        <translation>Скрыть все воздушные пространства / вернуть текущий выбор</translation>
     </message>
     <message>
         <location filename="../src/airspace/airspacetoolbarhandler.cpp" line="486"/>
@@ -2571,7 +2560,7 @@ compatible file types and are loaded if possible.</source>
     <message>
         <location filename="../src/app/commandline.cpp" line="71"/>
         <source>Load the given &lt;%1&gt; aircraft performance file &quot;.lnmperf&quot; on startup.</source>
-        <translation>Загрузить при запуске указанный файл характеристик ВС &lt;%1&gt; &quot;.lnmperf&quot;.</translation>
+        <translation>Загрузить при запуске указанный файл характеристик воздушного судна &lt;%1&gt; &quot;.lnmperf&quot;.</translation>
     </message>
     <message>
         <location filename="../src/app/commandline.cpp" line="77"/>
@@ -2704,7 +2693,7 @@ compatible file types and are loaded if possible.</source>
     <message>
         <location filename="../src/connect/connectclient.cpp" line="516"/>
         <source>The connection is not reliable.&lt;br/&gt;&lt;br/&gt;Check your network or installation.</source>
-        <translation>Подключение ненадёжно.&lt;br/&gt;&lt;br/&gt;Проверьте сеть или установку.</translation>
+        <translation>Связь с симулятором нестабильна.&lt;br/&gt;&lt;br/&gt;Проверьте сеть и правильно ли установлены программы.</translation>
     </message>
     <message>
         <location filename="../src/connect/connectclient.cpp" line="507"/>
@@ -2870,7 +2859,7 @@ Little Navmap fetches data from the flight simulator using this time interval.
 Lower values will result in a more fluid aircraft movement but can potentially induce stutters in the simulator.</source>
         <translation>Допустимый диапазон — от 50 до 5000 миллисекунд (5 секунд).
 Little Navmap получает данные от авиасимулятора с этим интервалом.
-Меньшие значения дают более плавное движение ВС, но могут вызывать подтормаживания в симуляторе.</translation>
+Меньшие значения дают более плавное движение воздушного судна, но могут вызывать подтормаживания в симуляторе.</translation>
     </message>
     <message>
         <location filename="../src/connect/connectdialog.ui" line="87"/>
@@ -2887,20 +2876,20 @@ FSX, Prepar3D and MSFS allow a maximum of 105 NM.</source>
 Using higher values with a lot of AI or multiplayer aircraft might induce stutters in the simulator.
 The unit is always nautical miles (1 NM equals to 1852 km).
 FSX, Prepar3D and MSFS allow a maximum of 105 NM.</oldsource>
-        <translation>Изменяет радиус вокруг ВС пользователя, в котором учитываются ВС ИИ или сетевой игры.
-Большие значения при большом числе ВС ИИ или сетевой игры могут вызывать подтормаживания в симуляторе.
-Единица всегда морская миля (1 NM = 1,852 км).
+        <translation>Изменяет радиус вокруг воздушного судна пользователя, в котором учитывается воздушное движение.
+При большом радиусе и плотном движении в симуляторе возможны рывки.
+Единица измерения — всегда морские мили (1 NM = 1,852 км).
 FSX, Prepar3D и MSFS допускают максимум 105 NM.</translation>
     </message>
     <message>
         <location filename="../src/connect/connectdialog.ui" line="146"/>
         <source> NM</source>
-        <translation> NM</translation>
+        <translation> м. миль</translation>
     </message>
     <message>
         <location filename="../src/connect/connectdialog.ui" line="43"/>
         <source>&amp;AI fetch radius:</source>
-        <translation>&amp;Радиус получения ИИ:</translation>
+        <translation>&amp;Радиус получения данных о воздушном движении:</translation>
     </message>
     <message>
         <location filename="../src/connect/connectdialog.ui" line="24"/>
@@ -2931,13 +2920,13 @@ FSX, Prepar3D и MSFS допускают максимум 105 NM.</translation>
         <location filename="../src/connect/connectdialog.ui" line="53"/>
         <location filename="../src/connect/connectdialog.ui" line="172"/>
         <source>Deselect to disable fetching and transmission of AI or multiplayer aircraft</source>
-        <translation>Снимите флажок, чтобы отключить получение и передачу ВС ИИ или сетевой игры</translation>
+        <translation>Снимите флажок, чтобы отключить получение и передачу данных о воздушном движении</translation>
     </message>
     <message>
         <location filename="../src/connect/connectdialog.ui" line="56"/>
         <location filename="../src/connect/connectdialog.ui" line="175"/>
         <source>Fetch AI or multiplayer &amp;aircraft</source>
-        <translation>Получать &amp;ВС ИИ или сетевой игры</translation>
+        <translation>Получать данные о &amp;воздушном движении</translation>
     </message>
     <message>
         <location filename="../src/connect/connectdialog.ui" line="338"/>
@@ -2994,13 +2983,13 @@ Use your X-Plane computer name if you are running the Little Xpconnect X-Plane p
         <location filename="../src/connect/connectdialog.ui" line="127"/>
         <location filename="../src/connect/connectdialog.ui" line="262"/>
         <source>Deselect to disable fetching and transmission of AI or multiplayer ships</source>
-        <translation>Снимите флажок, чтобы отключить получение и передачу судов ИИ или сетевой игры</translation>
+        <translation>Снимите флажок, чтобы отключить получение и передачу данных о морских судах</translation>
     </message>
     <message>
         <location filename="../src/connect/connectdialog.ui" line="130"/>
         <location filename="../src/connect/connectdialog.ui" line="265"/>
         <source>Fetch AI or multiplayer &amp;ships</source>
-        <translation>Получать &amp;суда ИИ или сетевой игры</translation>
+        <translation>Получать данные о &amp;морских судах</translation>
     </message>
     <message>
         <location filename="../src/connect/connectdialog.ui" line="448"/>
@@ -3117,7 +3106,7 @@ Will retry to connect if &quot;Connect automatically&quot; is checked.</source>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="53"/>
         <source>Show Departure &amp;Procedures for %1</source>
-        <translation>Показать схемы &amp;вылета для %1</translation>
+        <translation>Показать схемы &amp;вылета: %1</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="57"/>
@@ -3127,7 +3116,7 @@ Will retry to connect if &quot;Connect automatically&quot; is checked.</source>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="63"/>
         <source>Show Arrival and Approach &amp;Procedures for %1</source>
-        <translation>Показать схемы &amp;прибытия и захода для %1</translation>
+        <translation>Показать схемы &amp;прибытия и захода: %1</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="67"/>
@@ -3137,7 +3126,7 @@ Will retry to connect if &quot;Connect automatically&quot; is checked.</source>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="71"/>
         <source>Show &amp;Procedures for %1</source>
-        <translation>Показать &amp;схемы для %1</translation>
+        <translation>Показать &amp;схемы: %1</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="76"/>
@@ -3159,12 +3148,12 @@ Will retry to connect if &quot;Connect automatically&quot; is checked.</source>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="94"/>
         <source>&amp;Select Departure Runway for %1{hint}</source>
-        <translation>&amp;Выбрать ВПП вылета для %1{hint}</translation>
+        <translation>&amp;Выбрать ВПП вылета: %1{hint}</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="105"/>
         <source>Select &amp;Destination Runway for %1{hint}</source>
-        <translation>Выбрать ВПП &amp;назначения для %1{hint}</translation>
+        <translation>Выбрать ВПП &amp;назначения: %1{hint}</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="125"/>
@@ -3389,17 +3378,17 @@ You can still select a runway from the context menu after adding the departure o
         <translation>Расстояние от начала конечного участка до порога ВПП.</translation>
     </message>
     <message>
-        <location filename="../src/route/customproceduredialog.cpp" line="232"/>
+        <location filename="../src/route/customproceduredialog.cpp" line="234"/>
         <source>Approach slope %1°</source>
-        <translation>Наклон захода %1°</translation>
+        <translation>Угол захода %1°</translation>
     </message>
     <message>
-        <location filename="../src/route/customproceduredialog.cpp" line="240"/>
+        <location filename="../src/route/customproceduredialog.cpp" line="242"/>
         <source>Final course to runway %1 %2 is %3°M</source>
         <translation>Курс конечного участка на ВПП %1 %2: %3°М</translation>
     </message>
     <message>
-        <location filename="../src/route/customproceduredialog.cpp" line="242"/>
+        <location filename="../src/route/customproceduredialog.cpp" line="244"/>
         <source>with offset </source>
         <translation>со смещением </translation>
     </message>
@@ -3657,7 +3646,7 @@ Useful if you use tools to disable and enable certain scenery for each flight.</
     <message>
         <location filename="../src/db/databaseloader.cpp" line="483"/>
         <source>&amp;Do not show hints again and open this dialog only for errors.</source>
-        <translation>&amp;Больше не показывать подсказки и открывать этот диалог только при ошибках.</translation>
+        <translation>&amp;Показывать это окно, только если есть ошибки.</translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="559"/>
@@ -3705,7 +3694,7 @@ Useful if you use tools to disable and enable certain scenery for each flight.</
         <location filename="../src/db/databaseloader.cpp" line="582"/>
         <location filename="../src/db/databaseloader.cpp" line="617"/>
         <source>Airspaces:</source>
-        <translation>Возд. пространства:</translation>
+        <translation>Воздушные пространства:</translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="615"/>
@@ -3812,150 +3801,149 @@ Useful if you use tools to disable and enable certain scenery for each flight.</
         <translation>Не удалось скопировать базу данных&lt;br/&gt;&lt;br/&gt;&quot;%1&quot;&lt;br/&gt;&lt;br/&gt;в&lt;br/&gt;&lt;br/&gt;&quot;%2&quot;&lt;br/&gt;&lt;br/&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="646"/>
+        <location filename="../src/db/databasemanager.cpp" line="651"/>
         <source>&amp;Load Scenery Library ...</source>
         <translation>&amp;Загрузить библиотеку сцен ...</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="648"/>
+        <location filename="../src/db/databasemanager.cpp" line="653"/>
         <source>Load Scenery Library (no simulator)</source>
         <translation>Загрузить библиотеку сцен (нет симулятора)</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="676"/>
+        <location filename="../src/db/databasemanager.cpp" line="681"/>
         <source> - AIRAC Cycle %1, valid until %2</source>
         <translation> - Цикл AIRAC %1, действует до %2</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="678"/>
-        <location filename="../src/db/databasemanager.cpp" line="757"/>
+        <location filename="../src/db/databasemanager.cpp" line="683"/>
+        <location filename="../src/db/databasemanager.cpp" line="762"/>
         <source> - AIRAC Cycle %1</source>
         <translation> - Цикл AIRAC %1</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="681"/>
+        <location filename="../src/db/databasemanager.cpp" line="686"/>
         <source> - No AIRAC Cycle</source>
         <translation> - Нет цикла AIRAC</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="684"/>
+        <location filename="../src/db/databasemanager.cpp" line="689"/>
         <source> (database is empty)</source>
         <translation> (база данных пуста)</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="687"/>
+        <location filename="../src/db/databasemanager.cpp" line="692"/>
         <source>&amp;%1%2</source>
         <translation>&amp;%1%2</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="691"/>
+        <location filename="../src/db/databasemanager.cpp" line="696"/>
         <source>&amp;Select Automatically</source>
         <translation>&amp;Выбирать автоматически</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="694"/>
+        <location filename="../src/db/databasemanager.cpp" line="699"/>
         <source>Select best navdata mode for simulator</source>
         <translation>Выбрать лучший режим навданных для симулятора</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="700"/>
+        <location filename="../src/db/databasemanager.cpp" line="705"/>
         <source>Use %1 for &amp;all Features</source>
         <translation>Использовать %1 для &amp;всех объектов</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="703"/>
+        <location filename="../src/db/databasemanager.cpp" line="708"/>
         <source>Use all of %1 database features</source>
         <translation>Использовать все объекты базы данных %1</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="707"/>
+        <location filename="../src/db/databasemanager.cpp" line="712"/>
         <source>Use %1 for &amp;Navaids and Procedures</source>
         <translation>Использовать %1 для &amp;радионавигации и схем</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="710"/>
+        <location filename="../src/db/databasemanager.cpp" line="715"/>
         <source>Use only navaids, airways, airspaces and procedures from %1 database</source>
         <translation>Использовать только радионавигацию, воздушные трассы, воздушные пространства и схемы из базы данных %1</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="714"/>
+        <location filename="../src/db/databasemanager.cpp" line="719"/>
         <source>Do &amp;not use %1 database</source>
         <translation>&amp;Не использовать базу данных %1</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="717"/>
+        <location filename="../src/db/databasemanager.cpp" line="722"/>
         <source>Do not use %1 database</source>
         <translation>Не использовать базу данных %1</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="739"/>
+        <location filename="../src/db/databasemanager.cpp" line="744"/>
         <source>No Scenery Library and no Simulator found</source>
         <translation>Библиотека сцен и симулятор не найдены</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="740"/>
+        <location filename="../src/db/databasemanager.cpp" line="745"/>
         <source>No scenery library database and no simulator found</source>
         <translation>База библиотеки сцен и симулятор не найдены</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="762"/>
+        <location filename="../src/db/databasemanager.cpp" line="767"/>
         <source>empty</source>
         <translation>пусто</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="766"/>
+        <location filename="../src/db/databasemanager.cpp" line="771"/>
         <source>prev. version - reload advised</source>
-        <translation>пред. версия - рекомендуется перезагрузить</translation>
+        <translation>предыдущая версия - рекомендуется перезагрузить</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="770"/>
+        <location filename="../src/db/databasemanager.cpp" line="775"/>
         <source>%1 days old - reload advised</source>
         <translation>%1 дн. - рекомендуется перезагрузить</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="775"/>
+        <location filename="../src/db/databasemanager.cpp" line="780"/>
         <source>no simulator</source>
         <translation>нет симулятора</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="778"/>
+        <location filename="../src/db/databasemanager.cpp" line="783"/>
         <source> (%1)</source>
         <translation> (%1)</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="778"/>
-        <location filename="../src/db/databasemanager.cpp" line="1950"/>
+        <location filename="../src/db/databasemanager.cpp" line="783"/>
+        <location filename="../src/db/databasemanager.cpp" line="1956"/>
         <source>, </source>
         <translation>, </translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="780"/>
+        <location filename="../src/db/databasemanager.cpp" line="785"/>
         <source>&amp;%1 %2%3</source>
         <translation>&amp;%1 %2%3</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="781"/>
+        <location filename="../src/db/databasemanager.cpp" line="786"/>
         <source>Switch to %1 database</source>
         <translation>Переключиться на базу данных %1</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="821"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;The scenery mode &quot;%1&quot; ignores all airports of the simulator.&lt;p/&gt;&lt;p&gt;Airport information is limited in this mode.&lt;br/&gt;This means that aprons, taxiways, parking positions, runway surface information and other information is not available.&lt;br/&gt;Smaller airports might be missing and runway layout might not match the runway layout in the simulator.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Normally you should not use this mode.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Really switch to mode &quot;%1&quot; now?&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;Click here for more information in the Little Navmap online manual&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Режим сцен &quot;%1&quot; игнорирует все аэропорты симулятора.&lt;p/&gt;&lt;p&gt;Информация об аэропортах в этом режиме ограничена.&lt;br/&gt;Перроны, рулёжные дорожки, места стоянки, сведения о покрытии ВПП и прочее недоступны.&lt;br/&gt;Небольшие аэропорты могут отсутствовать, а схема ВПП может не совпадать со схемой в симуляторе.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Обычно этот режим использовать не следует.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Действительно переключиться в режим &quot;%1&quot; сейчас?&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;Нажмите здесь для подробностей в онлайн-руководстве Little Navmap&lt;/a&gt;&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p style=&apos;white-space:pre&apos;&gt;Режим сцен &quot;%1&quot; игнорирует все аэропорты симулятора.&lt;p/&gt;&lt;p&gt;Информация об аэропортах в этом режиме ограничена.&lt;br/&gt;Перроны, рулёжные дорожки, места стоянки, сведения о покрытии ВПП и прочее недоступны.&lt;br/&gt;Небольшие аэропорты могут отсутствовать, а схема ВПП может не совпадать со схемой в симуляторе.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Обычно этот режим использовать не следует.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Действительно переключиться в режим &quot;%1&quot; сейчас?&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;Нажмите здесь для подробностей в онлайн-руководстве Little Navmap&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="831"/>
+        <location filename="../src/db/databasemanager.cpp" line="836"/>
         <source>Do not &amp;show this dialog again and switch the mode.</source>
         <oldsource>Do &amp;not show this dialog again and switch the mode in the future.</oldsource>
-        <translation>Больше &amp;не показывать этот диалог и переключать режим.</translation>
+        <translation>Больше &amp;не спрашивать и сразу переключать режим.</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1368"/>
+        <location filename="../src/db/databasemanager.cpp" line="1386"/>
         <source>&lt;p&gt;Simulator database is empty.&lt;/p&gt;&lt;p&gt;Showing Navigraph airports and navaids.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can load the simulator scenery library database in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Load Scenery Library&quot;.&lt;/p&gt;</source>
         <translation>&lt;p&gt;База данных симулятора пуста.&lt;/p&gt;&lt;p&gt;Показываются аэропорты и радионавигация Navigraph.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Загрузить базу библиотеки сцен симулятора можно в меню&lt;br/&gt;&quot;Библиотека сцен&quot; -&gt; &quot;Загрузить библиотеку сцен&quot;.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1620"/>
+        <location filename="../src/db/databasemanager.cpp" line="1638"/>
         <source>Cannot connect to Microsoft Flight Simulator 2024, which is required for Little Navmap to load data.
 
 Start Microsoft Flight Simulator 2024, wait until the user interface of the simulator is visible showing the start button. Then press &quot;Ok&quot; to continue.
@@ -3973,52 +3961,63 @@ Note that the loading process can take a while. Expect %1 to %2 minutes.In the m
 Загрузка может занять некоторое время: от %1 до %2 минут. Тем временем можно продолжать работать с %3 как обычно.</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="2065"/>
+        <location filename="../src/db/databasemanager.cpp" line="2083"/>
+        <source>A navdata update was found in your MSFS scenery library but no update has been installed in %1.&lt;br/&gt;Quit the program and install the navdata update in %1 using the Navigraph FMS Data Manager to fix this.&lt;/p&gt;</source>
+        <comment>Keep instructions in sync with translated menus and shortcuts</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/db/databasemanager.cpp" line="2107"/>
         <source>&lt;p&gt;%1&lt;/p&gt;&lt;p&gt;It is advised to reload the scenery library database after each Little Navmap update, after installing new add-on scenery or after a flight simulator update to enable new features or benefit from bug fixes.&lt;/p&gt;&lt;p&gt;You can do this in menu &quot;Scenery Library&quot; -&gt; &quot;Load Scenery Library&quot;.&lt;/p&gt;&lt;p&gt;Open the &quot;Load Scenery Library&quot; dialog window now?&lt;/p&gt;</source>
         <translation>&lt;p&gt;%1&lt;/p&gt;&lt;p&gt;Рекомендуется перезагружать базу библиотеки сцен после каждого обновления Little Navmap, после установки новых сцен-дополнений или обновления авиасимулятора, чтобы получить новые возможности и исправления ошибок.&lt;/p&gt;&lt;p&gt;Это можно сделать через меню &quot;Библиотека сцен&quot; -&gt; &quot;Загрузить библиотеку сцен&quot;.&lt;/p&gt;&lt;p&gt;Открыть диалог &quot;Загрузить библиотеку сцен&quot; сейчас?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1504"/>
+        <location filename="../src/db/databasemanager.cpp" line="1522"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;Your current scenery library mode is &quot;Use Navigraph for all Features&quot;.&lt;/p&gt;&lt;p&gt;All information from the simulator scenery library is ignored in this mode.&lt;/p&gt;&lt;p&gt;Note that airport information is limited in this mode. This means that aprons, taxiways, parking positions, runway surfaces and more are not available, smaller airports will be missing and the runway layout might not match the one in the simulator.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for Navaids and Procedures&quot;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Normally you should not use this mode.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
         <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Текущий режим библиотеки сцен: &quot;Использовать Navigraph для всех объектов&quot;.&lt;/p&gt;&lt;p&gt;В этом режиме вся информация из библиотеки сцен симулятора игнорируется.&lt;/p&gt;&lt;p&gt;Информация об аэропортах в этом режиме ограничена: перроны, рулёжные дорожки, места стоянки, покрытия ВПП и прочее недоступны, небольшие аэропорты будут отсутствовать, а схема ВПП может не совпадать со схемой в симуляторе.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Это можно изменить вручную в меню&lt;br/&gt;&quot;Библиотека сцен&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Использовать Navigraph для радионавигации и схем&quot;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Обычно этот режим использовать не следует.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Исправить режим библиотеки сцен сейчас?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1423"/>
+        <location filename="../src/db/databasemanager.cpp" line="826"/>
+        <source>&lt;p style=&apos;white-space:pre&apos;&gt;The scenery mode &quot;%1&quot; ignores all airports of the simulator.&lt;p/&gt;&lt;p&gt;Airport information is limited in this mode.&lt;br/&gt;This means that aprons, taxiways, parking positions, runway surface information and other information is not available.&lt;br/&gt;Smaller airports might be missing and runway layout might not match the runway layout in the simulator.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Normally you should not use this mode.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Really switch to mode &quot;%1&quot; now?&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;Click here for more information in the Little Navmap online manual&lt;/a&gt;&lt;/p&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/db/databasemanager.cpp" line="1441"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;The AIRAC cycle %1 of your navigation data is equal to the simulator cycle.&lt;p&gt;&lt;p&gt;You should use the scenery library mode &quot;Use Navigraph for Navaids and Procedures&quot; to fetch airports from the simulator and navdata from the update.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for Navaids and Procedures&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
         <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Цикл AIRAC %1 ваших навданных совпадает с циклом симулятора.&lt;p&gt;&lt;p&gt;Следует использовать режим библиотеки сцен &quot;Использовать Navigraph для радионавигации и схем&quot;, чтобы брать аэропорты из симулятора, а навданные — из обновления.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Это можно изменить вручную в меню&lt;br/&gt;&quot;Библиотека сцен&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Использовать Navigraph для радионавигации и схем&quot;.&lt;/p&gt;&lt;p&gt;Исправить режим библиотеки сцен сейчас?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1455"/>
+        <location filename="../src/db/databasemanager.cpp" line="1473"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;The AIRAC cycle %1 of your navigation data is older than the simulator cycle %2.&lt;/p&gt;&lt;p&gt;This can result in warning messages when loading flight plans in X-Plane.&lt;/p&gt;&lt;p&gt;Update the Little Navmap navdata to use the same cycle as the X-Plane navdata with the Navigraph FMS Data Manager to fix this.&lt;/p&gt;&lt;p&gt;You can also use the scenery library mode &quot;Do not use Navigraph Database&quot; to fetch all data from the simulator.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Do not use Navigraph Database&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
         <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Цикл AIRAC %1 ваших навданных старше цикла симулятора %2.&lt;/p&gt;&lt;p&gt;Это может вызывать предупреждения при загрузке планов полёта в X-Plane.&lt;/p&gt;&lt;p&gt;Чтобы исправить, обновите навданные Little Navmap до того же цикла, что и навданные X-Plane, с помощью Navigraph FMS Data Manager.&lt;/p&gt;&lt;p&gt;Можно также использовать режим библиотеки сцен &quot;Не использовать базу данных Navigraph&quot;, чтобы брать все данные из симулятора.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Это можно изменить вручную в меню&lt;br/&gt;&quot;Библиотека сцен&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Не использовать базу данных Navigraph&quot;.&lt;/p&gt;&lt;p&gt;Исправить режим библиотеки сцен сейчас?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1474"/>
+        <location filename="../src/db/databasemanager.cpp" line="1492"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;Your navdata based on AIRAC cycle %1 is outdated.&lt;/p&gt;&lt;p&gt;This can result in warning messages when loading flight plans.&lt;/p&gt;&lt;p&gt;Update the Little Navmap navdata with the Navigraph FMS Data Manager to fix this.&lt;/p&gt;&lt;p&gt;You can also use the scenery library mode &quot;Do not use Navigraph Database&quot; to fetch all data from the simulator.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Do not use Navigraph Database&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
         <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Ваши навданные на основе цикла AIRAC %1 устарели.&lt;/p&gt;&lt;p&gt;Это может вызывать предупреждения при загрузке планов полёта.&lt;/p&gt;&lt;p&gt;Чтобы исправить, обновите навданные Little Navmap с помощью Navigraph FMS Data Manager.&lt;/p&gt;&lt;p&gt;Можно также использовать режим библиотеки сцен &quot;Не использовать базу данных Navigraph&quot;, чтобы брать все данные из симулятора.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Это можно изменить вручную в меню&lt;br/&gt;&quot;Библиотека сцен&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Не использовать базу данных Navigraph&quot;.&lt;/p&gt;&lt;p&gt;Исправить режим библиотеки сцен сейчас?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1491"/>
+        <location filename="../src/db/databasemanager.cpp" line="1509"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;&lt;p&gt;You are using an updated Navigraph database with a not optimal scenery library mode.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can fix this in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for Navaids and Procedures&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
         <translation>&lt;p style=&apos;white-space:pre&apos;&gt;&lt;p&gt;Вы используете обновлённую базу данных Navigraph с неоптимальным режимом библиотеки сцен.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Это можно исправить в меню&lt;br/&gt;&quot;Библиотека сцен&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Использовать Navigraph для радионавигации и схем&quot;.&lt;/p&gt;&lt;p&gt;Исправить режим библиотеки сцен сейчас?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1529"/>
+        <location filename="../src/db/databasemanager.cpp" line="1547"/>
         <source>You cannot load the MSFS 2024 scenery library using Little Navmap 32-bit.</source>
         <translation>Библиотеку сцен MSFS 2024 нельзя загрузить с помощью 32-битной Little Navmap.</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1554"/>
+        <location filename="../src/db/databasemanager.cpp" line="1572"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;Cannot read base path &quot;%1&quot;.&lt;br/&gt;&lt;br/&gt;Reason:&lt;br/&gt;%2&lt;br/&gt;&lt;/p&gt;%3</source>
         <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Не удалось прочитать базовый путь &quot;%1&quot;.&lt;br/&gt;&lt;br/&gt;Причина:&lt;br/&gt;%2&lt;br/&gt;&lt;/p&gt;%3</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1607"/>
+        <location filename="../src/db/databasemanager.cpp" line="1625"/>
         <source>Note that the connection to the flight simulator has to be paused while loading data from the simulator.
 You will not see user aircraft updates while loading.
 
@@ -4026,151 +4025,163 @@ Note that the loading process can take a while. Expect %1 to %2 minutes. In the 
         <oldsource>Note that the connection to the flight simulator has to be paused while loading data from the simulator.
 You will not see user aircraft updates while loading.</oldsource>
         <translation>На время загрузки данных из симулятора подключение к авиасимулятору приостанавливается.
-Обновления положения ВС пользователя во время загрузки видны не будут.
+Обновления положения воздушного судна пользователя во время загрузки видны не будут.
 
 Загрузка может занять некоторое время: от %1 до %2 минут. Тем временем можно продолжать работать с %3 как обычно.</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1934"/>
+        <location filename="../src/db/databasemanager.cpp" line="1940"/>
         <source>%1 %2 included for loading</source>
         <oldsource>%1 %2 included in loading</oldsource>
         <translation>%1 %2 включены для загрузки</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1936"/>
+        <location filename="../src/db/databasemanager.cpp" line="1942"/>
         <source>extra directories are</source>
-        <translation>доп. каталогов</translation>
+        <translation>дополнительных каталогов</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1936"/>
+        <location filename="../src/db/databasemanager.cpp" line="1942"/>
         <source>extra directory is</source>
-        <translation>доп. каталог</translation>
+        <translation>дополнительный каталог</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1939"/>
+        <location filename="../src/db/databasemanager.cpp" line="1945"/>
         <source>%1 %2 excluded from loading</source>
         <translation>%1 %2 исключены из загрузки</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1941"/>
-        <location filename="../src/db/databasemanager.cpp" line="1946"/>
+        <location filename="../src/db/databasemanager.cpp" line="1947"/>
+        <location filename="../src/db/databasemanager.cpp" line="1952"/>
         <source>directories are</source>
         <translation>каталогов</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1941"/>
-        <location filename="../src/db/databasemanager.cpp" line="1946"/>
+        <location filename="../src/db/databasemanager.cpp" line="1947"/>
+        <location filename="../src/db/databasemanager.cpp" line="1952"/>
         <source>directory is</source>
         <translation>каталог</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1944"/>
+        <location filename="../src/db/databasemanager.cpp" line="1950"/>
         <source>%1 %2 excluded from add-on detection</source>
         <translation>%1 %2 исключены из обнаружения дополнений</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1950"/>
+        <location filename="../src/db/databasemanager.cpp" line="1956"/>
         <source>&lt;b&gt;Note:&lt;/b&gt; </source>
         <translation>&lt;b&gt;Примечание:&lt;/b&gt; </translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1950"/>
+        <location filename="../src/db/databasemanager.cpp" line="1956"/>
         <source> and </source>
         <translation> и </translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1950"/>
+        <location filename="../src/db/databasemanager.cpp" line="1956"/>
         <source>.</source>
         <translation>.</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1954"/>
+        <location filename="../src/db/databasemanager.cpp" line="1960"/>
         <source>&lt;p&gt;</source>
         <translation>&lt;p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1954"/>
+        <location filename="../src/db/databasemanager.cpp" line="1960"/>
         <source>&lt;/p&gt;</source>
         <translation>&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1401"/>
-        <location filename="../src/db/databasemanager.cpp" line="1416"/>
-        <location filename="../src/db/databasemanager.cpp" line="1432"/>
-        <location filename="../src/db/databasemanager.cpp" line="1448"/>
-        <location filename="../src/db/databasemanager.cpp" line="1467"/>
-        <location filename="../src/db/databasemanager.cpp" line="1484"/>
-        <location filename="../src/db/databasemanager.cpp" line="1497"/>
-        <location filename="../src/db/databasemanager.cpp" line="1517"/>
+        <location filename="../src/db/databasemanager.cpp" line="1419"/>
+        <location filename="../src/db/databasemanager.cpp" line="1434"/>
+        <location filename="../src/db/databasemanager.cpp" line="1450"/>
+        <location filename="../src/db/databasemanager.cpp" line="1466"/>
+        <location filename="../src/db/databasemanager.cpp" line="1485"/>
+        <location filename="../src/db/databasemanager.cpp" line="1502"/>
+        <location filename="../src/db/databasemanager.cpp" line="1515"/>
+        <location filename="../src/db/databasemanager.cpp" line="1535"/>
         <source>Do not &amp;show this dialog again and always correct mode after loading.</source>
         <oldsource>Do &amp;not show this dialog again and always correct mode after loading.</oldsource>
-        <translation>Больше &amp;не показывать этот диалог и всегда исправлять режим после загрузки.</translation>
+        <translation>Больше &amp;не спрашивать и всегда исправлять режим после загрузки.</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1538"/>
+        <location filename="../src/db/databasemanager.cpp" line="1364"/>
+        <source>&lt;p style=&apos;white-space:pre&apos;&gt;A navdata update was found in your MSFS scenery library but no updatehas been installed in %1.&lt;br/&gt;Quit %1 and install the navdata update using the Navigraph FMS Data Manager in %1 to fix this.&lt;/p&gt;</source>
+        <comment>Keep instructions in sync with translated menus and shortcuts</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/db/databasemanager.cpp" line="1556"/>
         <source>&lt;p&gt;Click &quot;Reset paths&quot; in the dialog &quot;Load Scenery Library&quot; for a possible fix.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Попробуйте нажать &quot;Сбросить пути&quot; в диалоге &quot;Загрузить библиотеку сцен&quot;.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1543"/>
+        <location filename="../src/db/databasemanager.cpp" line="1561"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;Cannot read base path &quot;%1&quot;.&lt;br/&gt;&lt;br/&gt;Reason:&lt;br/&gt;%2&lt;br/&gt;&lt;br/&gt;Either the &quot;OneStore&quot; or the &quot;Steam&quot; paths have to exist.&lt;br/&gt;The path &quot;Community&quot; is always needed for add-ons.&lt;/p&gt;%3</source>
         <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Не удалось прочитать базовый путь &quot;%1&quot;.&lt;br/&gt;&lt;br/&gt;Причина:&lt;br/&gt;%2&lt;br/&gt;&lt;br/&gt;Должен существовать путь &quot;OneStore&quot; или &quot;Steam&quot;.&lt;br/&gt;Путь &quot;Community&quot; всегда нужен для дополнений.&lt;/p&gt;%3</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1562"/>
+        <location filename="../src/db/databasemanager.cpp" line="1580"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;Cannot read base path &quot;%1&quot;.&lt;br/&gt;&lt;br/&gt;Reason:&lt;br/&gt;%2&lt;/p&gt;%3</source>
         <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Не удалось прочитать базовый путь &quot;%1&quot;.&lt;br/&gt;&lt;br/&gt;Причина:&lt;br/&gt;%2&lt;/p&gt;%3</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1700"/>
+        <location filename="../src/db/databasemanager.cpp" line="1718"/>
         <source>Note that you can put the scenery library loading window into the background and continue working with Little Navmap while it is loading.</source>
         <translation>Окно загрузки библиотеки сцен можно убрать на задний план и продолжать работать с Little Navmap во время загрузки.</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1719"/>
+        <location filename="../src/db/databasemanager.cpp" line="1737"/>
         <source>&lt;b&gt;Caught exception while compiling scenery library.&lt;/b&gt;%3</source>
         <translation>&lt;b&gt;Перехвачено исключение при сборке библиотеки сцен.&lt;/b&gt;%3</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1725"/>
+        <location filename="../src/db/databasemanager.cpp" line="1743"/>
         <source>&lt;b&gt;Caught unknown exception while compiling scenery library.&lt;/b&gt;</source>
         <oldsource>&lt;b&gt;Caught unknown exception while compiling scenery library.&lt;/b&gt;%3</oldsource>
         <translation>&lt;b&gt;Перехвачено неизвестное исключение при сборке библиотеки сцен.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1918"/>
+        <location filename="../src/db/databasemanager.cpp" line="1924"/>
         <source>&lt;b&gt;Navigraph navdata update found in simulator. No navaids loaded.&lt;/b&gt;</source>
         <translation>&lt;b&gt;В симуляторе найдено обновление навданных Navigraph. Радионавигация не загружена.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1920"/>
+        <location filename="../src/db/databasemanager.cpp" line="1926"/>
         <source>&lt;b&gt;Navigraph navdata update found in simulator.&lt;/b&gt;</source>
         <translation>&lt;b&gt;В симуляторе найдено обновление навданных Navigraph.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1951"/>
+        <location filename="../src/db/databasemanager.cpp" line="1957"/>
         <source>Included and excluded directories can be changed in options on page &quot;Scenery Library Database&quot;.</source>
         <translation>Включённые и исключённые каталоги можно изменить в параметрах на странице &quot;База библиотеки сцен&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1955"/>
+        <location filename="../src/db/databasemanager.cpp" line="1961"/>
         <source>&lt;p&gt;&lt;b&gt;Currently Loaded:&lt;/b&gt;%1&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Сейчас загружено:&lt;/b&gt;%1&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="2052"/>
+        <location filename="../src/db/databasemanager.cpp" line="2062"/>
+        <source>&lt;p&gt;The currently selected scenery database for the simulator is empty.&lt;/p&gt;&lt;p&gt;Showing Navigraph database with AIRAC cycle %1.&lt;/p&gt;&lt;p&gt;Go to: Main menu -&amp;gt; &quot;Scenery Library&quot; -&amp;gt; &quot;Load Scenery Library&quot; or press &lt;code&gt;Ctrl+Shift+L&lt;/code&gt;.&lt;br/&gt;Then select a simulator and press &quot;Load&quot;.&lt;/p&gt;&lt;p&gt;Open the &quot;Load Scenery Library&quot; dialog window now?&lt;/p&gt;</source>
+        <comment>Keep instructions in sync with translated menus and shortcuts</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/db/databasemanager.cpp" line="2094"/>
         <source>The scenery library database was created using a previous version of Little Navmap.</source>
         <translation>База библиотеки сцен создана предыдущей версией Little Navmap.</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="2057"/>
+        <location filename="../src/db/databasemanager.cpp" line="2099"/>
         <source>Scenery library database was not reloaded for more than %1 days.</source>
         <translation>База библиотеки сцен не перезагружалась более %1 дней.</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1954"/>
-        <location filename="../src/db/databasemanager.cpp" line="1954"/>
-        <location filename="../src/db/databasemanager.cpp" line="2073"/>
+        <location filename="../src/db/databasemanager.cpp" line="1960"/>
+        <location filename="../src/db/databasemanager.cpp" line="1960"/>
+        <location filename="../src/db/databasemanager.cpp" line="2115"/>
         <source>&lt;br/&gt;</source>
         <translation>&lt;br/&gt;</translation>
     </message>
@@ -4185,99 +4196,101 @@ You will not see user aircraft updates while loading.</oldsource>
         <translation> &lt;b&gt;Цикл AIRAC:&lt;/b&gt; %1.</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="984"/>
+        <location filename="../src/db/databasemanager.cpp" line="989"/>
         <source>Cannot open database. Error message:&lt;br/&gt;&lt;br/&gt;%1&lt;br/&gt;&lt;br/&gt;File is either malformed or this is an internal error.&lt;br/&gt;&lt;br/&gt;You might want to report this to the developer.&lt;br/&gt;&lt;br/&gt;Exiting now.</source>
         <oldsource>Cannot open database. Error message:&lt;br/&gt;&lt;br/&gt;%1&lt;br/&gt;&lt;br/&gt;File is either malformed or this is an internal error.&lt;br/&gt;&lt;br/&gt;You might want to report this.&lt;br/&gt;&lt;br/&gt;Exiting now.</oldsource>
-        <translation>Не удалось открыть базу данных. Сообщение об ошибке:&lt;br/&gt;&lt;br/&gt;%1&lt;br/&gt;&lt;br/&gt;Файл повреждён, либо это внутренняя ошибка.&lt;br/&gt;&lt;br/&gt;Возможно, стоит сообщить об этом разработчику.&lt;br/&gt;&lt;br/&gt;Выход.</translation>
+        <translation>Не удалось открыть базу данных. Сообщение об ошибке:&lt;br/&gt;&lt;br/&gt;%1&lt;br/&gt;&lt;br/&gt;Файл повреждён, либо это внутренняя ошибка.&lt;br/&gt;&lt;br/&gt;Если ошибка повторится, сообщите о ней разработчику.&lt;br/&gt;&lt;br/&gt;Сейчас программа закроется.</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1360"/>
+        <location filename="../src/db/databasemanager.cpp" line="1378"/>
         <source>&lt;p&gt;Scenery library mode is correct. Mode is set automatically by Little Navmap.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Режим библиотеки сцен верный. Режим установлен Little Navmap автоматически.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1361"/>
+        <location filename="../src/db/databasemanager.cpp" line="1379"/>
         <source>&lt;p&gt;No issues found. Scenery library mode is correct and set manually in menu &quot;Scenery Library&quot;.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Проблем не найдено. Режим библиотеки сцен верный и задан вручную в меню &quot;Библиотека сцен&quot;.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1378"/>
+        <location filename="../src/db/databasemanager.cpp" line="1396"/>
         <source>&lt;p&gt;Simulator database is empty.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can load the simulator scenery library database in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Load Scenery Library&quot;.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Alternatively, you can switch to Navigraph only data in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for all Features&quot;.&lt;/p&gt;</source>
         <translation>&lt;p&gt;База данных симулятора пуста.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Базу библиотеки сцен симулятора можно загрузить в меню&lt;br/&gt;&quot;Библиотека сцен&quot; -&gt; &quot;Загрузить библиотеку сцен&quot;.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Либо можно переключиться только на данные Navigraph в меню&lt;br/&gt;&quot;Библиотека сцен&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Использовать Navigraph для всех объектов&quot;.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1391"/>
+        <location filename="../src/db/databasemanager.cpp" line="1409"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;You are using MSFS 2020 or 2024 with the Navigraph navdata update.&lt;/p&gt;&lt;p&gt;You should update the Little Navmap navdata with the Navigraph FMS Data Manager as well and use the right scenery library mode &quot;Use Navigraph for Navaids and Procedures&quot; to avoid issues with airport information in Little Navmap.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change the mode manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for Navaids and Procedures&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
         <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Вы используете MSFS 2020 или 2024 с обновлением навданных Navigraph.&lt;/p&gt;&lt;p&gt;Следует также обновить навданные Little Navmap с помощью Navigraph FMS Data Manager и использовать правильный режим библиотеки сцен &quot;Использовать Navigraph для радионавигации и схем&quot;, чтобы избежать проблем с информацией об аэропортах в Little Navmap.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Режим можно изменить вручную в меню&lt;br/&gt;&quot;Библиотека сцен&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Использовать Navigraph для радионавигации и схем&quot;.&lt;/p&gt;&lt;p&gt;Исправить режим библиотеки сцен сейчас?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1408"/>
+        <location filename="../src/db/databasemanager.cpp" line="1426"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;You are using MSFS 2020 or 2024 without the Navigraph navdata update.&lt;/p&gt;&lt;p&gt;You should use the scenery library mode &quot;Do not use Navigraph Database&quot; to avoid issues with airport information in Little Navmap.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change the mode manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Do not use Navigraph Database&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
         <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Вы используете MSFS 2020 или 2024 без обновления навданных Navigraph.&lt;/p&gt;&lt;p&gt;Следует использовать режим библиотеки сцен &quot;Не использовать базу данных Navigraph&quot;, чтобы избежать проблем с информацией об аэропортах в Little Navmap.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Режим можно изменить вручную в меню&lt;br/&gt;&quot;Библиотека сцен&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Не использовать базу данных Navigraph&quot;.&lt;/p&gt;&lt;p&gt;Исправить режим библиотеки сцен сейчас?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1439"/>
+        <location filename="../src/db/databasemanager.cpp" line="1457"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;The AIRAC cycle %1 of the Little Navmap navigation data is newer than the simulator cycle %2.&lt;/p&gt;&lt;p&gt;Update the X-Plane navdata to use the same cycle as the Little Navmap navdata. Reload the scenery library to fix this.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Do not use Navigraph Database&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
         <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Цикл AIRAC %1 навданных Little Navmap новее цикла симулятора %2.&lt;/p&gt;&lt;p&gt;Чтобы исправить, обновите навданные X-Plane до того же цикла, что и навданные Little Navmap, и перезагрузите библиотеку сцен.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Это можно изменить вручную в меню&lt;br/&gt;&quot;Библиотека сцен&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Не использовать базу данных Navigraph&quot;.&lt;/p&gt;&lt;p&gt;Исправить режим библиотеки сцен сейчас?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1614"/>
-        <location filename="../src/db/databasemanager.cpp" line="1702"/>
-        <location filename="../src/db/databasemanager.cpp" line="2074"/>
+        <location filename="../src/db/databasemanager.cpp" line="1632"/>
+        <location filename="../src/db/databasemanager.cpp" line="1720"/>
+        <location filename="../src/db/databasemanager.cpp" line="2070"/>
+        <location filename="../src/db/databasemanager.cpp" line="2087"/>
+        <location filename="../src/db/databasemanager.cpp" line="2116"/>
         <source>Do not &amp;show this dialog again.</source>
         <oldsource>Do &amp;not show this dialog again.</oldsource>
         <translation>Больше &amp;не показывать этот диалог.</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="859"/>
+        <location filename="../src/db/databasemanager.cpp" line="864"/>
         <source>Enabled all features for %1.</source>
         <translation>Включены все объекты для %1.</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="864"/>
+        <location filename="../src/db/databasemanager.cpp" line="869"/>
         <source>Enabled navaids, airways, airspaces and procedures for %1.</source>
         <translation>Включены радионавигация, воздушные трассы, воздушные пространства и схемы для %1.</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="869"/>
+        <location filename="../src/db/databasemanager.cpp" line="874"/>
         <source>Disabled %1.</source>
         <translation>%1 отключено.</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="936"/>
+        <location filename="../src/db/databasemanager.cpp" line="941"/>
         <source>Switched to %1.</source>
         <translation>Переключено на %1.</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1112"/>
+        <location filename="../src/db/databasemanager.cpp" line="1117"/>
         <source>&lt;p&gt;Detected a modification of one or more database files:&lt;br/&gt;&quot;%1&quot;&lt;br/&gt;&lt;br/&gt;Always close %2 before copying, overwriting or updating scenery library databases.&lt;/p&gt;</source>
         <oldsource>&lt;p style=&quot;white-space:pre&quot;&gt;Detected a modification of one or more database files:&lt;br/&gt;&lt;br/&gt;&amp;quot;%1&amp;quot;&lt;br/&gt;&lt;br/&gt;Always close &lt;i&gt;%2&lt;/i&gt; before copying, overwriting or updating scenery library databases.&lt;/p&gt;</oldsource>
         <translation>&lt;p&gt;Обнаружено изменение одного или нескольких файлов базы данных:&lt;br/&gt;&quot;%1&quot;&lt;br/&gt;&lt;br/&gt;Всегда закрывайте %2 перед копированием, перезаписью или обновлением баз библиотеки сцен.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1115"/>
+        <location filename="../src/db/databasemanager.cpp" line="1120"/>
         <source>&amp;quot;&lt;br/&gt;&amp;quot;</source>
         <translation>&amp;quot;&lt;br/&gt;&amp;quot;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1579"/>
+        <location filename="../src/db/databasemanager.cpp" line="1597"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;Cannot read scenery configuration &quot;%1&quot;.&lt;br/&gt;&lt;br/&gt;Reason:&lt;br/&gt;%2&lt;br/&gt;&lt;br/&gt;Enable the option &quot;Read inactive or disabled Scenery Entries&quot;&lt;br/&gt;or start X-Plane once to create the file.&lt;/p&gt;</source>
         <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Не удалось прочитать конфигурацию сцен &quot;%1&quot;.&lt;br/&gt;&lt;br/&gt;Причина:&lt;br/&gt;%2&lt;br/&gt;&lt;br/&gt;Включите параметр &quot;Читать неактивные или отключённые записи сцен&quot;&lt;br/&gt;или запустите X-Plane один раз, чтобы создать файл.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1596"/>
+        <location filename="../src/db/databasemanager.cpp" line="1614"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;Cannot read scenery configuration &quot;%1&quot;.&lt;br/&gt;&lt;br/&gt;Reason:&lt;br/&gt;%2&lt;/p&gt;</source>
         <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Не удалось прочитать конфигурацию сцен &quot;%1&quot;.&lt;br/&gt;&lt;br/&gt;Причина:&lt;br/&gt;%2&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databasemanager.cpp" line="1900"/>
-        <location filename="../src/db/databasemanager.cpp" line="1900"/>
-        <location filename="../src/db/databasemanager.cpp" line="1907"/>
-        <location filename="../src/db/databasemanager.cpp" line="1912"/>
-        <location filename="../src/db/databasemanager.cpp" line="1912"/>
+        <location filename="../src/db/databasemanager.cpp" line="1906"/>
+        <location filename="../src/db/databasemanager.cpp" line="1906"/>
+        <location filename="../src/db/databasemanager.cpp" line="1913"/>
+        <location filename="../src/db/databasemanager.cpp" line="1918"/>
+        <location filename="../src/db/databasemanager.cpp" line="1918"/>
         <source>None</source>
         <translation>Нет</translation>
     </message>
@@ -4295,12 +4308,12 @@ You will not see user aircraft updates while loading.</oldsource>
         <translation>%1 - Загрузка %2</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseprogressdialog.cpp" line="121"/>
+        <location filename="../src/db/databaseprogressdialog.cpp" line="123"/>
         <source>&amp;Use this database</source>
         <translation>&amp;Использовать эту базу данных</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseprogressdialog.cpp" line="126"/>
+        <location filename="../src/db/databaseprogressdialog.cpp" line="128"/>
         <source>&amp;Discard</source>
         <translation>&amp;Отбросить</translation>
     </message>
@@ -4323,7 +4336,7 @@ You will not see user aircraft updates while loading.</oldsource>
         <location filename="../src/common/dirtool.cpp" line="52"/>
         <source>Aircraft Performance</source>
         <extracomment>Default folder name which might be created initially by program. * Change only once. Otherwise program might suggest the user to create the new folders again</extracomment>
-        <translation>Характеристики ВС</translation>
+        <translation>Характеристики воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/common/dirtool.cpp" line="56"/>
@@ -4386,12 +4399,12 @@ You will not see user aircraft updates while loading.</oldsource>
     <message>
         <location filename="../src/common/dirtool.cpp" line="98"/>
         <source>&lt;li&gt;&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;Directory for aircraft performance files (&lt;code&gt;.lnmperf&lt;/code&gt;)&lt;/li&gt;</source>
-        <translation>&lt;li&gt;&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;Каталог для файлов характеристик ВС (&lt;code&gt;.lnmperf&lt;/code&gt;)&lt;/li&gt;</translation>
+        <translation>&lt;li&gt;&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;Каталог для файлов характеристик воздушного судна (&lt;code&gt;.lnmperf&lt;/code&gt;)&lt;/li&gt;</translation>
     </message>
     <message>
         <location filename="../src/common/dirtool.cpp" line="99"/>
         <source>&lt;li&gt;&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;Folder to store map markers like range rings and measurement lines (&lt;code&gt;.lnmmarker&lt;/code&gt;)&lt;/li&gt;</source>
-        <translation>&lt;li&gt;&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;Папка для меток карты, например колец дальности и линий измерения (&lt;code&gt;.lnmmarker&lt;/code&gt;)&lt;/li&gt;</translation>
+        <translation>&lt;li&gt;&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;Папка для меток карты, например радиусов дальности и линий измерения (&lt;code&gt;.lnmmarker&lt;/code&gt;)&lt;/li&gt;</translation>
     </message>
     <message>
         <location filename="../src/common/dirtool.cpp" line="101"/>
@@ -4472,7 +4485,7 @@ You will not see user aircraft updates while loading.</oldsource>
     <message>
         <location filename="../src/marker/distancemarkerdialog.ui" line="46"/>
         <source>Attaches a text to the range ring distance labels.</source>
-        <translation>Добавляет текст к подписям расстояний колец дальности.</translation>
+        <translation>Добавляет текст к подписям на радиусах дальности.</translation>
     </message>
     <message>
         <location filename="../src/marker/distancemarkerdialog.ui" line="69"/>
@@ -4482,7 +4495,7 @@ You will not see user aircraft updates while loading.</oldsource>
     <message>
         <location filename="../src/marker/distancemarkerdialog.ui" line="101"/>
         <source>Color for the range rings.</source>
-        <translation>Цвет колец дальности.</translation>
+        <translation>Цвет радиусов дальности.</translation>
     </message>
     <message>
         <location filename="../src/marker/distancemarkerdialog.ui" line="104"/>
@@ -4492,7 +4505,7 @@ You will not see user aircraft updates while loading.</oldsource>
     <message>
         <location filename="../src/marker/distancemarkerdialog.ui" line="118"/>
         <source>Places a range ring with the set radii and color when shift-clicking into the map without showing this dialog.</source>
-        <translation>Размещает кольцо дальности с заданными радиусами и цветом при щелчке с Shift на карте, не показывая этот диалог.</translation>
+        <translation>При щелчке с Shift на карте сразу добавляет радиусы дальности с этими значениями и цветом, не открывая это окно.</translation>
     </message>
     <message>
         <location filename="../src/marker/distancemarkerdialog.ui" line="121"/>
@@ -4527,7 +4540,7 @@ and use color and label as above.</source>
         <location filename="../src/common/elevationprovider.cpp" line="284"/>
         <source>&lt;p&gt;The online elevation data which is used by default for the elevation profile is limited and has issues.&lt;br/&gt;Therefore, it is strongly recommended to download and use the offline GLOBE elevation data which provides world wide coverage and significantly faster calculation.&lt;/p&gt;&lt;p&gt;Go to the main menu -&amp;gt; &quot;Tools&quot; -&amp;gt; &quot;Options&quot; and then to page &quot;Elevation Data&quot;. Follow the instructions on the options page to add the GLOBE data.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;Click here for more information in the Little Navmap online manual&lt;/a&gt;&lt;/p&gt;</source>
         <comment>Keep instructions in sync with translated menus</comment>
-        <translation>&lt;p&gt;Онлайн-данные рельефа, используемые по умолчанию для профиля высот, ограничены и имеют проблемы.&lt;br/&gt;Поэтому настоятельно рекомендуется загрузить и использовать офлайн-данные рельефа GLOBE: они покрывают весь мир и рассчитываются значительно быстрее.&lt;/p&gt;&lt;p&gt;Откройте главное меню -&amp;gt; &quot;Инструменты&quot; -&amp;gt; &quot;Параметры&quot;, затем страницу &quot;Данные рельефа&quot;. Следуйте инструкциям на этой странице, чтобы добавить данные GLOBE.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;Нажмите здесь, чтобы прочитать подробнее в онлайн-руководстве Little Navmap&lt;/a&gt;&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Сейчас профиль высот строится по данным о рельефе из интернета. Они неполные, и с ними бывают проблемы.&lt;br/&gt;Советуем установить на компьютер данные о рельефе GLOBE: они охватывают весь мир, и профиль высот рассчитывается намного быстрее.&lt;/p&gt;&lt;p&gt;Откройте в главном меню &quot;Инструменты&quot; -&amp;gt; &quot;Параметры&quot;, затем страницу &quot;Данные рельефа&quot;. Дальше следуйте инструкциям на этой странице.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;Подробнее в онлайн-руководстве Little Navmap&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/common/elevationprovider.cpp" line="294"/>
@@ -4579,90 +4592,90 @@ and use color and label as above.</source>
         <translation>План полёта не загружен.</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/fetchroutedialog.cpp" line="72"/>
+        <location filename="../src/routeexport/fetchroutedialog.cpp" line="74"/>
         <source>&amp;Download Flight Plan</source>
         <translation>&amp;Загрузить план полёта</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/fetchroutedialog.cpp" line="73"/>
+        <location filename="../src/routeexport/fetchroutedialog.cpp" line="75"/>
         <source>Connect to SimBrief and download flight plan information</source>
         <translation>Подключиться к SimBrief и загрузить информацию о плане полёта</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/fetchroutedialog.cpp" line="75"/>
+        <location filename="../src/routeexport/fetchroutedialog.cpp" line="77"/>
         <source>Create &amp;Flight Plan</source>
         <translation>Создать &amp;план полёта</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/fetchroutedialog.cpp" line="76"/>
+        <location filename="../src/routeexport/fetchroutedialog.cpp" line="78"/>
         <source>Create flight plan from downloaded information</source>
         <translation>Создать план полёта из загруженной информации</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/fetchroutedialog.cpp" line="78"/>
+        <location filename="../src/routeexport/fetchroutedialog.cpp" line="80"/>
         <source>Open in &amp;Route Description</source>
         <translation>Открыть в &amp;описании маршрута</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/fetchroutedialog.cpp" line="79"/>
+        <location filename="../src/routeexport/fetchroutedialog.cpp" line="81"/>
         <source>Open flight plan in route description dialog for
 refinement or corrections.</source>
         <translation>Открыть план полёта в диалоге описания маршрута
 для уточнения или исправлений.</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/fetchroutedialog.cpp" line="169"/>
+        <location filename="../src/routeexport/fetchroutedialog.cpp" line="173"/>
         <source>Downloading flight plan ...</source>
         <translation>Загрузка плана полёта ...</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/fetchroutedialog.cpp" line="331"/>
+        <location filename="../src/routeexport/fetchroutedialog.cpp" line="337"/>
         <source>&lt;p&gt;Flight successfully downloaded. Reading of route description %1.</source>
         <oldsource>&lt;p&gt;Flight successfully downloaded.&lt;br/&gt;</oldsource>
         <translation>&lt;p&gt;Полёт успешно загружен. Чтение описания маршрута: %1.</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/fetchroutedialog.cpp" line="334"/>
+        <location filename="../src/routeexport/fetchroutedialog.cpp" line="340"/>
         <source>&lt;p&gt;</source>
         <translation>&lt;p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/fetchroutedialog.cpp" line="361"/>
+        <location filename="../src/routeexport/fetchroutedialog.cpp" line="376"/>
         <source>Download of SimBrief flight plan failed.</source>
         <translation>Не удалось загрузить план полёта SimBrief.</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/fetchroutedialog.cpp" line="363"/>
+        <location filename="../src/routeexport/fetchroutedialog.cpp" line="378"/>
         <source>&lt;p&gt;%1&lt;/p&gt;&lt;p&gt;URL: &amp;quot;%2&amp;quot;&lt;/p&gt;&lt;p&gt;Error: %3 (%4)&lt;/p&gt;&lt;p&gt;Did you log into SimBrief and generate a flight plan?&lt;/p&gt;&lt;p&gt;Is your Pilot ID or Username correct?&lt;/p&gt;</source>
         <translation>&lt;p&gt;%1&lt;/p&gt;&lt;p&gt;URL: &amp;quot;%2&amp;quot;&lt;/p&gt;&lt;p&gt;Ошибка: %3 (%4)&lt;/p&gt;&lt;p&gt;Вы вошли в SimBrief и сгенерировали план полёта?&lt;/p&gt;&lt;p&gt;Правильно ли указаны Pilot ID или имя пользователя?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/fetchroutedialog.cpp" line="331"/>
+        <location filename="../src/routeexport/fetchroutedialog.cpp" line="337"/>
         <source>successful</source>
         <translation>успешно</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/fetchroutedialog.cpp" line="331"/>
+        <location filename="../src/routeexport/fetchroutedialog.cpp" line="337"/>
         <source>failed</source>
         <translation>с ошибкой</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/fetchroutedialog.cpp" line="338"/>
+        <location filename="../src/routeexport/fetchroutedialog.cpp" line="344"/>
         <source>&lt;/p&gt;</source>
         <translation>&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/fetchroutedialog.cpp" line="380"/>
+        <location filename="../src/routeexport/fetchroutedialog.cpp" line="395"/>
         <source>&lt;p&gt;Errors while trying to establish an encrypted connection to SimBrief:&lt;/p&gt;&lt;p&gt;URL: %1&lt;/p&gt;&lt;p&gt;Error messages:&lt;br/&gt;%2&lt;/p&gt;&lt;p&gt;Continue?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Ошибки при попытке установить зашифрованное подключение к SimBrief:&lt;/p&gt;&lt;p&gt;URL: %1&lt;/p&gt;&lt;p&gt;Сообщения об ошибках:&lt;br/&gt;%2&lt;/p&gt;&lt;p&gt;Продолжить?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/fetchroutedialog.cpp" line="384"/>
+        <location filename="../src/routeexport/fetchroutedialog.cpp" line="399"/>
         <source>&lt;br/&gt;</source>
         <translation>&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/fetchroutedialog.cpp" line="385"/>
+        <location filename="../src/routeexport/fetchroutedialog.cpp" line="400"/>
         <source>Do not &amp;show this again and ignore errors.</source>
         <oldsource>Do not &amp;show this again and ignore errors in the future</oldsource>
         <translation>Больше &amp;не показывать и игнорировать ошибки.</translation>
@@ -4781,7 +4794,7 @@ refinement or corrections.</source>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="45"/>
         <source>Aircraft speed in the holding</source>
-        <translation>Скорость ВС в зоне ожидания</translation>
+        <translation>Скорость воздушного судна в зоне ожидания</translation>
     </message>
     <message>
         <location filename="../src/marker/holdingmarkerdialog.ui" line="51"/>
@@ -4799,7 +4812,7 @@ refinement or corrections.</source>
         <translation>Зона ожидания</translation>
     </message>
     <message>
-        <location filename="../src/marker/holdingmarkerdialog.cpp" line="121"/>
+        <location filename="../src/marker/holdingmarkerdialog.cpp" line="123"/>
         <source>Straight section length %1.&lt;br/&gt;Total time to complete is %2 minutes.</source>
         <translation>Длина прямого участка %1.&lt;br/&gt;Общее время на круг — %2 мин.</translation>
     </message>
@@ -4933,7 +4946,7 @@ This will change the shown map region and might change details.</oldsource>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="91"/>
         <source>Show the aircraft on the map</source>
-        <translation>Показать ВС на карте</translation>
+        <translation>Показать воздушное судно на карте</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="92"/>
@@ -5061,7 +5074,7 @@ This will change the shown map region and might change details.</oldsource>
         <location filename="../src/info/infocontroller.cpp" line="148"/>
         <location filename="../src/info/infocontroller.cpp" line="149"/>
         <source>Show help for the aircraft window</source>
-        <translation>Показать справку по окну ВС</translation>
+        <translation>Показать справку по окну воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="178"/>
@@ -5070,7 +5083,7 @@ This will change the shown map region and might change details.</oldsource>
 Prepare the flight and load your aircraft in the simulator to see progress updates.</source>
         <translation>Little Navmap подключён к %1.
 
-Подготовьте полёт и загрузите ВС в симуляторе, чтобы видеть ход полёта.</translation>
+Подготовьте полёт и загрузите воздушное судно в симуляторе, чтобы видеть ход полёта.</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="181"/>
@@ -5132,62 +5145,62 @@ Then choose the simulator and click &quot;Connect&quot;.
         <translation>Убрать выделение центров</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1124"/>
+        <location filename="../src/info/infocontroller.cpp" line="1122"/>
         <source>airport</source>
         <translation>аэропорт</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1127"/>
+        <location filename="../src/info/infocontroller.cpp" line="1125"/>
         <source>navaid</source>
         <translation>радионавигация</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1130"/>
+        <location filename="../src/info/infocontroller.cpp" line="1128"/>
         <source>userpoint</source>
         <translation>пользовательская точка</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1133"/>
+        <location filename="../src/info/infocontroller.cpp" line="1131"/>
         <source>airspace</source>
         <translation>воздушное пространство</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1136"/>
+        <location filename="../src/info/infocontroller.cpp" line="1134"/>
         <source>logbook entry</source>
         <translation>запись бортового журнала</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1139"/>
+        <location filename="../src/info/infocontroller.cpp" line="1137"/>
         <source>online clients</source>
         <translation>онлайн-клиенты</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1142"/>
+        <location filename="../src/info/infocontroller.cpp" line="1140"/>
         <source>online center</source>
         <translation>онлайн-центр</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1145"/>
+        <location filename="../src/info/infocontroller.cpp" line="1143"/>
         <source>Showing information for %1.</source>
         <translation>Показана информация: %1.</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1199"/>
+        <location filename="../src/info/infocontroller.cpp" line="1197"/>
         <source>Remove Airway and Track Highlights</source>
         <translation>Убрать выделение воздушных трасс и треков</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1466"/>
+        <location filename="../src/info/infocontroller.cpp" line="1464"/>
         <source>&lt;b&gt;AI and multiplayer aircraft are not shown on map.&lt;/b&gt;&lt;br/&gt;</source>
-        <translation>&lt;b&gt;ВС ИИ и сетевой игры не показываются на карте.&lt;/b&gt;&lt;br/&gt;</translation>
+        <translation>&lt;b&gt;Воздушное движение не отображается на карте.&lt;/b&gt;&lt;br/&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/info/infocontroller.cpp" line="1466"/>
+        <source>No AI or multiplayer aircraft selected.&lt;br/&gt;Found %1 AI or multiplayer aircraft.</source>
+        <translation>Другие воздушные суда не выбраны.&lt;br/&gt;Найдено других воздушных судов: %1.</translation>
     </message>
     <message>
         <location filename="../src/info/infocontroller.cpp" line="1468"/>
-        <source>No AI or multiplayer aircraft selected.&lt;br/&gt;Found %1 AI or multiplayer aircraft.</source>
-        <translation>ВС ИИ или сетевой игры не выбраны.&lt;br/&gt;Найдено ВС ИИ или сетевой игры: %1.</translation>
-    </message>
-    <message>
-        <location filename="../src/info/infocontroller.cpp" line="1470"/>
         <source>no</source>
         <translation>нет</translation>
     </message>
@@ -5311,454 +5324,454 @@ Then choose the simulator and click &quot;Connect&quot;.
     <message>
         <location filename="../src/logbook/logstatisticsdialog.ui" line="53"/>
         <source>Grouped Queries</source>
-        <translation>Сгруппированные запросы</translation>
+        <translation>Подробная статистика</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="176"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="177"/>
         <source>Copies overview as formatted text or table as CSV to clipboard</source>
         <translation>Копирует обзор как форматированный текст или таблицу как CSV в буфер обмена</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="270"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="271"/>
         <source>Copied text to clipboard.</source>
         <translation>Текст скопирован в буфер обмена.</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="284"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="285"/>
         <source>Copied %1 rows from table as CSV to clipboard.</source>
         <translation>Скопировано строк таблицы в буфер обмена как CSV: %1.</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="432"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="433"/>
         <source>Departure Times</source>
         <translation>Время вылета</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="436"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="437"/>
         <source>Earliest:</source>
         <translation>Самое раннее:</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="436"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="438"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="440"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="442"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="437"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="439"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="441"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="443"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="438"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="439"/>
         <source>Earliest in Simulator:</source>
         <translation>Самое раннее в симуляторе:</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="440"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="441"/>
         <source>Latest:</source>
         <translation>Самое позднее:</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="442"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="443"/>
         <source>Latest in Simulator:</source>
         <translation>Самое позднее в симуляторе:</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="394"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="395"/>
         <source>Flight Plan Distances</source>
         <translation>Расстояния по плану полёта</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="381"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="388"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="398"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="382"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="389"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="399"/>
         <source>Total:</source>
         <translation>Всего:</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="383"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="390"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="399"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="384"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="391"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="400"/>
         <source>Maximum:</source>
         <translation>Максимум:</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="382"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="389"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="400"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="383"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="390"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="401"/>
         <source>Average:</source>
         <translation>Среднее:</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="175"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="176"/>
         <source>&amp;Copy as CSV to Clipboard</source>
         <translation>&amp;Копировать в буфер как CSV</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="379"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="380"/>
         <source>Flight Time Real</source>
         <translation>Реальное время полёта</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="386"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="387"/>
         <source>Flight Time Simulator</source>
         <translation>Время полёта в симуляторе</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="403"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="404"/>
         <source>Simulators</source>
         <translation>Симуляторы</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="408"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="409"/>
         <source>%1:</source>
         <translation>%1:</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="408"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="409"/>
         <source>Unknown</source>
         <translation>Неизвестно</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="409"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="410"/>
         <source>%1 flights</source>
         <translation>Полётов: %1</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="413"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="414"/>
         <source>Used Aircraft</source>
-        <translation>Использованные ВС</translation>
+        <translation>Использованные воздушные суда</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="417"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="418"/>
         <source>Number of distinct types:</source>
         <translation>Число различных типов:</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="418"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="419"/>
         <source>Number of distinct registrations:</source>
         <translation>Число различных регистраций:</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="419"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="420"/>
         <source>Number of distinct names:</source>
         <translation>Число различных названий:</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="423"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="424"/>
         <source>Visited Airports</source>
         <translation>Посещённые аэропорты</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="427"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="428"/>
         <source>Distinct departures:</source>
         <translation>Различных пунктов вылета:</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="428"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="429"/>
         <source>Distinct destinations:</source>
         <translation>Различных пунктов назначения:</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="457"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="458"/>
         <source>Top airports</source>
         <translation>Популярные аэропорты</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="458"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="459"/>
         <source>Number of
 visits</source>
         <translation>Число
 посещений</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="458"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="459"/>
         <source>ICAO</source>
         <translation>ИКАО</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="458"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="469"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="475"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="459"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="470"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="476"/>
         <source>Name</source>
         <translation>Название</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="468"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="469"/>
         <source>Top departure airports</source>
         <translation>Популярные аэропорты вылета</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="469"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="470"/>
         <source>Number of
 departures</source>
         <translation>Число
 вылетов</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="469"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="475"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="470"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="476"/>
         <source>Ident</source>
-        <translation>Идент.</translation>
+        <translation>Код</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="474"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="475"/>
         <source>Top destination airports</source>
         <translation>Популярные аэропорты назначения</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="475"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="476"/>
         <source>Number of
 destinations</source>
         <translation>Число
 прибытий</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="480"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="481"/>
         <source>Longest flights by distance</source>
         <translation>Самые длинные полёты по расстоянию</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="481"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="482"/>
         <source>Flight Plan
 Distance %dist%</source>
         <translation>Расстояние по
 плану %dist%</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="481"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="482"/>
         <source>From ICAO</source>
         <translation>Откуда ИКАО</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="481"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="482"/>
         <source>From Name</source>
         <translation>Откуда название</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="481"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="482"/>
         <source>To ICAO</source>
         <translation>Куда ИКАО</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="481"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="482"/>
         <source>To Name</source>
         <translation>Куда название</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="482"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="491"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="502"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="511"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="524"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="534"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="483"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="492"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="503"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="512"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="525"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="535"/>
         <source>Simulator</source>
         <translation>Симулятор</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="482"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="491"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="502"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="483"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="492"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="503"/>
         <source>Aircraft
 Model</source>
         <translation>Модель
-ВС</translation>
+судна</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="482"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="491"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="502"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="483"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="492"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="503"/>
         <source>Aircraft
 Type</source>
         <translation>Тип
-ВС</translation>
+судна</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="482"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="491"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="502"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="483"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="492"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="503"/>
         <source>Aircraft
 Registration</source>
         <translation>Регистрация
-ВС</translation>
+судна</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="489"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="490"/>
         <source>Longest flights by simulator time</source>
         <translation>Самые длинные полёты по времени симулятора</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="490"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="491"/>
         <source>Simulator time
 hours</source>
         <translation>Время симулятора
 часов</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="490"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="500"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="491"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="501"/>
         <source>From Airport
 ICAO</source>
         <translation>Аэропорт вылета
 ИКАО</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="490"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="500"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="491"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="501"/>
         <source>From Airport
 Name</source>
         <translation>Аэропорт вылета
 название</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="490"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="501"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="491"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="502"/>
         <source>To Airport
 ICAO</source>
         <translation>Аэропорт назначения
 ИКАО</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="490"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="501"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="491"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="502"/>
         <source>To Airport
 Name</source>
         <translation>Аэропорт назначения
 название</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="499"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="500"/>
         <source>Longest flights by real time</source>
         <translation>Самые длинные полёты по реальному времени</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="500"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="501"/>
         <source>Real time
 hours</source>
         <translation>Реальное время
 часов</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="510"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="511"/>
         <source>Aircraft usage</source>
-        <translation>Использование ВС</translation>
+        <translation>Использование воздушных судов</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="511"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="524"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="534"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="512"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="525"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="535"/>
         <source>Number of
 flights</source>
         <translation>Число
 полётов</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="511"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="524"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="534"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="512"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="525"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="535"/>
         <source>Total flight
 plan distance %dist%</source>
         <translation>Общее расстояние
 по планам %dist%</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="512"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="525"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="535"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="513"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="526"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="536"/>
         <source>Total simulator time
 hours</source>
         <translation>Общее время симулятора
 часов</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="512"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="513"/>
         <source>Model</source>
         <translation>Модель</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="512"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="525"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="535"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="513"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="526"/>
         <source>Type</source>
         <translation>Тип</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="512"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="513"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="536"/>
         <source>Registration</source>
         <translation>Регистрация</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="512"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="524"/>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="534"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="513"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="525"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="535"/>
         <source>Total real time
 hours</source>
         <translation>Общее реальное время
 часов</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="523"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="524"/>
         <source>Aircraft usage by type</source>
-        <translation>Использование ВС по типам</translation>
+        <translation>Использование воздушных судов по типам</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="533"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="534"/>
         <source>Aircraft usage by registration</source>
-        <translation>Использование ВС по регистрациям</translation>
-    </message>
-    <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="543"/>
-        <source>Aircraft hours, distance, number of flights flown and more</source>
-        <translation>Налёт ВС, расстояние, число полётов и др.</translation>
+        <translation>Использование воздушных судов по регистрациям</translation>
     </message>
     <message>
         <location filename="../src/logbook/logstatisticsdialog.cpp" line="544"/>
+        <source>Aircraft hours, distance, number of flights flown and more</source>
+        <translation>Налёт воздушного судна, расстояние, число полётов и др.</translation>
+    </message>
+    <message>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="545"/>
         <source>Total flights</source>
         <translation>Всего полётов</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="544"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="545"/>
         <source>Average hours flown</source>
         <translation>Средний налёт, ч</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="545"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="546"/>
         <source>Total distance</source>
         <translation>Общее расстояние</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="545"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="546"/>
         <source>Average distance</source>
         <translation>Среднее расстояние</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="545"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="546"/>
         <source>First flight</source>
         <translation>Первый полёт</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="545"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="546"/>
         <source>Last flight</source>
         <translation>Последний полёт</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="544"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="545"/>
         <source>Hours flown</source>
         <translation>Налёт, ч</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="544"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="545"/>
         <source>Aircraft name</source>
-        <translation>Название ВС</translation>
+        <translation>Название воздушного судна</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="544"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="545"/>
         <source>Aircraft type</source>
-        <translation>Тип ВС</translation>
+        <translation>Тип воздушного судна</translation>
     </message>
 </context>
 <context>
     <name>LogdataController</name>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="860"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="862"/>
         <source>Departure</source>
         <translation>Вылет</translation>
     </message>
@@ -5775,21 +5788,21 @@ hours</source>
     </message>
     <message>
         <location filename="../src/logbook/logdatacontroller.cpp" line="684"/>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="937"/>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="967"/>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1007"/>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1052"/>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1129"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="936"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="966"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1006"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1051"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1128"/>
         <source>entry</source>
         <translation>запись</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatacontroller.cpp" line="684"/>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="937"/>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="967"/>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1007"/>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1052"/>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1129"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="936"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="966"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1006"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1051"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1128"/>
         <source>entries</source>
         <translation>записей</translation>
     </message>
@@ -5833,7 +5846,7 @@ hours</source>
     <message>
         <location filename="../src/logbook/logdatacontroller.cpp" line="322"/>
         <source>No airport found near aircraft after detecting %1.</source>
-        <translation>После обнаружения события (%1) рядом с ВС не найден аэропорт.</translation>
+        <translation>После обнаружения события (%1) рядом с воздушным судном не найден аэропорт.</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatacontroller.cpp" line="322"/>
@@ -5938,288 +5951,288 @@ Note that you can undo this change.</source>
         <translation>Перед удалением показывает окно со всеми записями бортового журнала, которые будут удалены.</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="854"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="856"/>
         <source>Departure
 Real Time</source>
         <translation>Вылет
 реальное время</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="855"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="857"/>
         <source>Aircraft
 Model</source>
         <translation>Модель
-ВС</translation>
-    </message>
-    <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="856"/>
-        <source>Aircraft
-Type</source>
-        <translation>Тип
-ВС</translation>
-    </message>
-    <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="857"/>
-        <source>Aircraft
-Registration</source>
-        <translation>Регистрация
-ВС</translation>
+судна</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatacontroller.cpp" line="858"/>
+        <source>Aircraft
+Type</source>
+        <translation>Тип
+судна</translation>
+    </message>
+    <message>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="859"/>
+        <source>Aircraft
+Registration</source>
+        <translation>Регистрация
+судна</translation>
+    </message>
+    <message>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="860"/>
         <source>Simulator</source>
         <translation>Симулятор</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="859"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="861"/>
         <source>Departure
 Ident</source>
         <translation>Вылет
-идент.</translation>
+код</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="861"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="863"/>
         <source>Destination
 Ident</source>
         <translation>Назначение
-идент.</translation>
+код</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="862"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="864"/>
         <source>Destination</source>
         <translation>Пункт назначения</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="863"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="865"/>
         <source>Distance
 Flown %dist%</source>
         <translation>Пройденное
 расстояние %dist%</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="864"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="866"/>
         <source>Flight Plan
 attached</source>
         <translation>План полёта
 приложен</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="865"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="867"/>
         <source>Aircraft Performance
 attached</source>
-        <translation>Характеристики ВС
+        <translation>Характеристики воздушного судна
 приложены</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="866"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="868"/>
         <source>Aircraft Trail
 attached</source>
-        <translation>След ВС
+        <translation>След воздушного судна
 приложен</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="867"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="869"/>
         <source>Remarks</source>
         <translation>Примечания</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="895"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="894"/>
         <source>-</source>
         <translation>-</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="895"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="894"/>
         <source>✓</source>
         <translation>✓</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="902"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="901"/>
         <source> - Cleanup Preview</source>
         <translation> - Предпросмотр очистки</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="903"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="902"/>
         <source>These logbook entries will be deleted.
 Note that you can undo this change.</source>
         <translation>Эти записи бортового журнала будут удалены.
 Это изменение можно отменить.</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="905"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="904"/>
         <source>&amp;Delete Logbook entries</source>
         <translation>&amp;Удалить записи бортового журнала</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="937"/>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="974"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="936"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="973"/>
         <source>%1 logbook %2 deleted.</source>
         <translation>%1 %2 бортового журнала удалено.</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="957"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="956"/>
         <source>&lt;p&gt;Delete %1 %2?&lt;/p&gt;&lt;ul&gt;&lt;li&gt;%3&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Note that you can undo this action in menu &quot;Logbook&quot;.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Удалить %1 %2?&lt;/p&gt;&lt;ul&gt;&lt;li&gt;%3&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Это действие можно отменить в меню &quot;Бортовой журнал&quot;.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="961"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="960"/>
         <source>logbook entry</source>
         <translation>запись бортового журнала</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="961"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="960"/>
         <source>logbook entries</source>
         <translation>записи бортового журнала</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="961"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="960"/>
         <source>&lt;/li&gt;&lt;li&gt;</source>
         <translation>&lt;/li&gt;&lt;li&gt;</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="962"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="961"/>
         <source>Do not &amp;show this dialog again.</source>
         <translation>Больше &amp;не показывать этот диалог.</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="993"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="992"/>
         <source>Open X-Plane Logbook File</source>
         <translation>Открыть файл бортового журнала X-Plane</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="994"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="993"/>
         <source>X-Plane Logbook Files %1;;All Files (*)</source>
         <translation>Файлы бортового журнала X-Plane %1;;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1006"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1005"/>
         <source>Imported %1 %2 X-Plane logbook.</source>
         <translation>Импортировано из бортового журнала X-Plane: %1 %2.</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1017"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1016"/>
         <source>*Imported from X-Plane logbook*</source>
         <extracomment>The text &quot;Imported from X-Plane logbook&quot; has to match the one in atools::fs::userdata::LogdataManager::importXplane</extracomment>
         <translation>*Импортировано из бортового журнала X-Plane*</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1039"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1038"/>
         <source>Open Logbook CSV File</source>
         <translation>Открыть CSV-файл бортового журнала</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1040"/>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1113"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1039"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1112"/>
         <source>CSV Files %1;;All Files (*)</source>
         <translation>Файлы CSV %1;;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1051"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1050"/>
         <source>Imported %1 %2 from CSV file.</source>
         <translation>Импортировано из CSV-файла: %1 %2.</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1078"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1077"/>
         <source> - Logbook Export</source>
         <translation> - Экспорт бортового журнала</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1079"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1078"/>
         <source>Select export options for logbook</source>
         <translation>Выберите параметры экспорта бортового журнала</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1084"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1083"/>
         <source>Content of attached file will be added to the exported CSV if selected.
 Note that not all programs will be able to read this.
 Columns will be empty on export if disabled.</source>
-        <translation>Если отмечено, содержимое приложенного файла будет добавлено в экспортируемый CSV.
-Не все программы смогут это прочитать.
-Если отключено, столбцы при экспорте будут пустыми.</translation>
+        <translation>Добавить в CSV содержимое приложенного файла.
+Не все программы смогут его прочитать.
+Без этого флажка столбцы останутся пустыми.</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1089"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1088"/>
         <source>&amp;Append to an existing file</source>
         <translation>&amp;Дописать в существующий файл</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1219"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1220"/>
         <source>Flight Plan</source>
         <translation>План полёта</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1340"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1341"/>
         <source>Aircraft Trail</source>
-        <translation>След ВС</translation>
+        <translation>След воздушного судна</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1090"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1089"/>
         <source>File header will be ignored if this is enabled.</source>
         <oldsource>File header will be ignore if this is enabled.</oldsource>
         <translation>Если включено, заголовок файла игнорируется.</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1091"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1090"/>
         <source>Export &amp;selected entries only</source>
         <translation>Экспортировать только &amp;выбранные записи</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1095"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1094"/>
         <source>&amp;Flight plan in LNMPLN format</source>
         <translation>&amp;План полёта в формате LNMPLN</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1096"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1095"/>
         <source>&amp;Aircraft performance</source>
-        <translation>&amp;Характеристики ВС</translation>
+        <translation>&amp;Характеристики воздушного судна</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1097"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1096"/>
         <source>&amp;GPX file containing flight plan points and trail</source>
         <translation>Файл &amp;GPX с точками плана полёта и следом</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1093"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1092"/>
         <source>Add a &amp;header to the first line</source>
         <translation>Добавить &amp;заголовок в первую строку</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1112"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1111"/>
         <source>Export Logbook Entry CSV File</source>
         <translation>Экспорт записей бортового журнала в CSV-файл</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1114"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1113"/>
         <source>Logbook.csv</source>
         <translation>Logbook.csv</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1128"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1127"/>
         <source>%1 logbook %2 exported.</source>
         <translation>%1 %2 бортового журнала экспортировано.</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1266"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1267"/>
         <source>Open GPX</source>
         <translation>Открыть GPX</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1267"/>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1344"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1268"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1345"/>
         <source>GPX Files %1;;All Files (*)</source>
         <translation>Файлы GPX %1;;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1283"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1284"/>
         <source>Cannot load file.</source>
         <translation>Не удалось загрузить файл.</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1343"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1344"/>
         <source>Save GPX</source>
         <translation>Сохранить GPX</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logdatacontroller.cpp" line="1358"/>
+        <location filename="../src/logbook/logdatacontroller.cpp" line="1359"/>
         <source>Cannot save file.</source>
         <translation>Не удалось сохранить файл.</translation>
     </message>
@@ -6244,7 +6257,7 @@ Columns will be empty on export if disabled.</source>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="109"/>
         <source>Name of aircraft</source>
-        <translation>Название ВС</translation>
+        <translation>Название воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="112"/>
@@ -6281,7 +6294,7 @@ Columns will be empty on export if disabled.</source>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="177"/>
         <source>ICAO aircraft type like B732 or C172</source>
-        <translation>Тип ВС по ИКАО, например B732 или C172</translation>
+        <translation>Тип воздушного судна по ИКАО, например B732 или C172</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="305"/>
@@ -6454,7 +6467,7 @@ This updates only the path and does not attach the flight plan to the logbook en
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="27"/>
         <source>Aircraft, Departure and Destination</source>
-        <translation>ВС, вылет и назначение</translation>
+        <translation>Воздушное судно, вылет и назначение</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="523"/>
@@ -6528,7 +6541,7 @@ This is only a file path reference and does not attach the file to the logbook e
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1163"/>
         <source>Aircraft Trail</source>
-        <translation>След ВС</translation>
+        <translation>След воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1225"/>
@@ -6539,49 +6552,49 @@ This is only a file path reference and does not attach the file to the logbook e
         <location filename="../src/logbook/logdatadialog.ui" line="1208"/>
         <source>Attach a GPX aircraft trail file to the logbook entry.
 GPX files contain flight plan points and the flown trail.</source>
-        <translation>Прикрепить файл GPX со следом ВС к записи журнала.
+        <translation>Прикрепить файл GPX со следом воздушного судна к записи журнала.
 Файлы GPX содержат точки плана полёта и пройденный след.</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1184"/>
         <source>Save the attached GPX aircraft trail to a new file.
 GPX files contain flight plan points and the flown trail.</source>
-        <translation>Сохранить прикреплённый след ВС GPX в новый файл.
+        <translation>Сохранить прикреплённый след воздушного судна GPX в новый файл.
 Файлы GPX содержат точки плана полёта и пройденный след.</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="987"/>
         <source>Aircraft Performance</source>
-        <translation>Характеристики ВС</translation>
+        <translation>Характеристики воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1008"/>
         <source>Used aircraft performance file for trip.
 This is only a file path reference and does not attach the file to the logbook entry.</source>
-        <translation>Файл характеристик ВС, использованный в рейсе.
+        <translation>Файл характеристик воздушного судна, использованный в рейсе.
 Это только ссылка на путь к файлу, файл к записи журнала не прикрепляется.</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1061"/>
         <source>Select a new aircraft performance file for reference.
 This updates only the path and does not attach the file to the logbook entry.</source>
-        <translation>Выберите новый файл характеристик ВС для ссылки.
+        <translation>Выберите новый файл характеристик воздушного судна для ссылки.
 Обновляется только путь, файл к записи журнала не прикрепляется.</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1105"/>
         <source>Attach an aircraft performance to the logbook entry</source>
-        <translation>Прикрепить характеристики ВС к записи журнала</translation>
+        <translation>Прикрепить характеристики воздушного судна к записи журнала</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1115"/>
         <source>Open the aircraft performance</source>
-        <translation>Открыть характеристики ВС</translation>
+        <translation>Открыть характеристики воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1125"/>
         <source>Save the attached aircraft performance into a new file</source>
-        <translation>Сохранить прикреплённые характеристики ВС в новый файл</translation>
+        <translation>Сохранить прикреплённые характеристики воздушного судна в новый файл</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1263"/>
@@ -6596,7 +6609,7 @@ This updates only the path and does not attach the file to the logbook entry.</s
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1467"/>
         <source>Fuel to be loaded into aircraft as calculated by aircraft performance</source>
-        <translation>Топливо для заправки ВС по расчёту характеристик ВС</translation>
+        <translation>Топливо для заправки воздушного судна по расчёту характеристик воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1341"/>
@@ -6638,7 +6651,7 @@ This updates only the path and does not attach the file to the logbook entry.</s
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1335"/>
         <source>Fuel needed for trip without reserves as calculated by aircraft performance</source>
-        <translation>Топливо на рейс без резервов по расчёту характеристик ВС</translation>
+        <translation>Топливо на рейс без резервов по расчёту характеристик воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.ui" line="1390"/>
@@ -6733,12 +6746,12 @@ This updates only the path and does not attach the file to the logbook entry.</s
     <message>
         <location filename="../src/logbook/logdatadialog.cpp" line="385"/>
         <source>Open Aircraft Performance File</source>
-        <translation>Открыть файл характеристик ВС</translation>
+        <translation>Открыть файл характеристик воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.cpp" line="386"/>
         <source>Aircraft Performance Files %1;;All Files (*)</source>
-        <translation>Файлы характеристик ВС %1;;Все файлы (*)</translation>
+        <translation>Файлы характеристик воздушного судна %1;;Все файлы (*)</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.cpp" line="403"/>
@@ -6753,12 +6766,12 @@ This updates only the path and does not attach the file to the logbook entry.</s
     <message>
         <location filename="../src/logbook/logdatadialog.cpp" line="416"/>
         <source>Valid aircraft performance file.</source>
-        <translation>Допустимый файл характеристик ВС.</translation>
+        <translation>Допустимый файл характеристик воздушного судна.</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.cpp" line="418"/>
         <source>File is not an aircraft performance file.</source>
-        <translation>Файл не является файлом характеристик ВС.</translation>
+        <translation>Файл не является файлом характеристик воздушного судна.</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatadialog.cpp" line="423"/>
@@ -6785,7 +6798,7 @@ Ident</source>
         <oldsource>Departure
 ICAO</oldsource>
         <translation>Вылет
-идент.</translation>
+код</translation>
     </message>
     <message>
         <location filename="../src/search/logdatasearch.cpp" line="85"/>
@@ -6804,28 +6817,28 @@ Real Time</source>
         <source>Travel
 Sim. Time</source>
         <translation>В пути
-время сим.</translation>
+в симуляторе</translation>
     </message>
     <message>
         <location filename="../src/search/logdatasearch.cpp" line="82"/>
         <source>Departure
 Real Local Time</source>
         <translation>Вылет
-реальное местное</translation>
+местное время</translation>
     </message>
     <message>
         <location filename="../src/search/logdatasearch.cpp" line="94"/>
         <source>Destination
 Real Local Time</source>
         <translation>Назначение
-реальное местное</translation>
+местное время</translation>
     </message>
     <message>
         <location filename="../src/search/logdatasearch.cpp" line="95"/>
         <source>Destination
 Sim. Time UTC</source>
         <translation>Назначение
-время сим. UTC</translation>
+симулятор UTC</translation>
     </message>
     <message>
         <location filename="../src/search/logdatasearch.cpp" line="96"/>
@@ -6834,33 +6847,33 @@ Ident</source>
         <oldsource>Destination
 ICAO</oldsource>
         <translation>Назначение
-идент.</translation>
+код</translation>
     </message>
     <message>
         <location filename="../src/search/logdatasearch.cpp" line="97"/>
         <source>Destination</source>
-        <translation>Пункт назначения</translation>
+        <translation>Назначение</translation>
     </message>
     <message>
         <location filename="../src/search/logdatasearch.cpp" line="100"/>
         <source>Aircraft
 Model</source>
         <translation>Модель
-ВС</translation>
+судна</translation>
     </message>
     <message>
         <location filename="../src/search/logdatasearch.cpp" line="102"/>
         <source>Aircraft
 Registration</source>
         <translation>Регистрация
-ВС</translation>
+судна</translation>
     </message>
     <message>
         <location filename="../src/search/logdatasearch.cpp" line="103"/>
         <source>Aircraft
 Type</source>
         <translation>Тип
-ВС</translation>
+судна</translation>
     </message>
     <message>
         <location filename="../src/search/logdatasearch.cpp" line="104"/>
@@ -6872,7 +6885,7 @@ Type</source>
         <source>Departure
 Sim. Time UTC</source>
         <translation>Вылет
-время сим. UTC</translation>
+симулятор UTC</translation>
     </message>
     <message>
         <location filename="../src/search/logdatasearch.cpp" line="107"/>
@@ -6885,8 +6898,8 @@ Plan %dist%</source>
         <location filename="../src/search/logdatasearch.cpp" line="108"/>
         <source>Distance
 Flown %dist%</source>
-        <translation>Пройденное
-расстояние %dist%</translation>
+        <translation>Пройдено
+%dist%</translation>
     </message>
     <message>
         <location filename="../src/search/logdatasearch.cpp" line="109"/>
@@ -7091,7 +7104,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="999"/>
         <source>&amp;Closed</source>
-        <translation>&amp;Закрыт</translation>
+        <translation>&amp;Закрытые</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1089"/>
@@ -7147,13 +7160,13 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="1057"/>
         <location filename="../src/gui/mainwindow.ui" line="1060"/>
         <source>Airports with procedures</source>
-        <translation>Аэропорты с схемами</translation>
+        <translation>Аэропорты со схемами</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1063"/>
         <source>&amp;Proc.</source>
         <oldsource>&amp;Procedures</oldsource>
-        <translation>&amp;Проц.</translation>
+        <translation>С&amp;хемы</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1121"/>
@@ -7175,7 +7188,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1047"/>
         <source>Add&amp;on</source>
-        <translation>&amp;Дополн.</translation>
+        <translation>&amp;Дополнения</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1137"/>
@@ -7212,17 +7225,17 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1275"/>
         <source>At least Ramp GA Small</source>
-        <translation>Не менее стоянки АОН малой</translation>
+        <translation>Стоянка малой авиации: от малой</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1280"/>
         <source>At least Ramp GA Medium</source>
-        <translation>Не менее стоянки АОН средней</translation>
+        <translation>Стоянка малой авиации: от средней</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1285"/>
         <source>At least Ramp GA Large</source>
-        <translation>Не менее стоянки АОН большой</translation>
+        <translation>Стоянка малой авиации: от большой</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1290"/>
@@ -7253,17 +7266,17 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1245"/>
         <source>At least Gate Small</source>
-        <translation>Не менее малого гейта</translation>
+        <translation>Гейт: от малого</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1250"/>
         <source>At least Gate Medium</source>
-        <translation>Не менее среднего гейта</translation>
+        <translation>Гейт: от среднего</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1255"/>
         <source>At least Gate Heavy</source>
-        <translation>Не менее тяжёлого гейта</translation>
+        <translation>Гейт: от большого</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1208"/>
@@ -7463,7 +7476,7 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="2023"/>
         <location filename="../src/gui/mainwindow.ui" line="2944"/>
         <source>Ident</source>
-        <translation>Идент.</translation>
+        <translation>Код</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="2039"/>
@@ -7573,7 +7586,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="2309"/>
         <source>NDB - Compass Locator</source>
-        <translation>NDB - приводной (локатор)</translation>
+        <translation>NDB - приводной маяк</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="2314"/>
@@ -7776,7 +7789,7 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="3602"/>
         <location filename="../src/gui/mainwindow.ui" line="3605"/>
         <source>Aircraft model name</source>
-        <translation>Название модели ВС</translation>
+        <translation>Название модели воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="3719"/>
@@ -7799,7 +7812,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="3842"/>
         <source>Search for online network clients/aircraft</source>
-        <translation>Поиск клиентов/ВС онлайн-сети</translation>
+        <translation>Поиск клиентов/воздушных судов онлайн-сети</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="3874"/>
@@ -7921,7 +7934,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="4357"/>
         <source>Online Server</source>
-        <translation>Онлайн-сервер</translation>
+        <translation>Онлайн-серверы</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="4360"/>
@@ -7931,8 +7944,8 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="4486"/>
         <location filename="../src/gui/mainwindow.ui" line="6628"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2683"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2837"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2685"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2839"/>
         <source>Flight Plan</source>
         <translation>План полёта</translation>
     </message>
@@ -7956,12 +7969,12 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="4565"/>
         <source>IFR</source>
-        <translation>ППП</translation>
+        <translation>По приборам (ППП)</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="4570"/>
         <source>VFR</source>
-        <translation>ПВП</translation>
+        <translation>Визуально (ПВП)</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="5358"/>
@@ -8038,12 +8051,12 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="418"/>
         <source>Sun &amp;Shading Time</source>
         <oldsource>Sun Shading</oldsource>
-        <translation>Время для &amp;освещения солнцем</translation>
+        <translation>Время для &amp;дня и ночи</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="5896"/>
         <source>No online client/aircraft selected.</source>
-        <translation>Онлайн-клиент/ВС не выбран.</translation>
+        <translation>Онлайн-клиент или воздушное судно не выбраны.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="5957"/>
@@ -8053,7 +8066,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6329"/>
         <source>Simulator Aircraft</source>
-        <translation>ВС в симуляторе</translation>
+        <translation>Воздушное судно в симуляторе</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6370"/>
@@ -8086,7 +8099,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="509"/>
         <source>&amp;Aircraft</source>
-        <translation>&amp;ВС</translation>
+        <translation>&amp;Воздушное судно</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="4489"/>
@@ -8102,7 +8115,7 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="5098"/>
         <source>Average wind at flight plan cruise level. Wind speed will be interpolated for climb and descent phases.</source>
         <oldsource>Average wind at flight plan cruise level.  Wind speed will be interpolated for climb and descent phases.</oldsource>
-        <translation>Средний ветер на крейсерском эшелоне плана полёта. Скорость ветра на этапах набора и снижения интерполируется.</translation>
+        <translation>Средний ветер на крейсерском эшелоне плана полёта. Скорость ветра на этапах набора и снижения меняется плавно.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="5101"/>
@@ -8115,7 +8128,7 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="9827"/>
         <location filename="../src/gui/mainwindow.ui" line="9830"/>
         <source>Edit Aircraft Performance</source>
-        <translation>Изменить характеристики ВС</translation>
+        <translation>Изменить характеристики воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="4936"/>
@@ -8123,7 +8136,7 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="9895"/>
         <location filename="../src/gui/mainwindow.ui" line="9898"/>
         <source>Add new aircraft performance data</source>
-        <translation>Добавить новые характеристики ВС</translation>
+        <translation>Добавить новые характеристики воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="4959"/>
@@ -8132,7 +8145,7 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="9815"/>
         <source>Open Aircraft Performance File</source>
         <oldsource>Load Aircraft Performance File</oldsource>
-        <translation>Открыть файл характеристик ВС</translation>
+        <translation>Открыть файл характеристик воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="4989"/>
@@ -8140,7 +8153,7 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="9859"/>
         <location filename="../src/gui/mainwindow.ui" line="9862"/>
         <source>Save Aircraft Performance File</source>
-        <translation>Сохранить файл характеристик ВС</translation>
+        <translation>Сохранить файл характеристик воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="5012"/>
@@ -8148,7 +8161,7 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="9880"/>
         <location filename="../src/gui/mainwindow.ui" line="9883"/>
         <source>Save Aircraft Performance File as</source>
-        <translation>Сохранить файл характеристик ВС как</translation>
+        <translation>Сохранить файл характеристик воздушного судна как</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="5035"/>
@@ -8156,12 +8169,12 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="5281"/>
         <location filename="../src/gui/mainwindow.ui" line="5284"/>
         <source>Show help for aircraft performance</source>
-        <translation>Показать справку по характеристикам ВС</translation>
+        <translation>Показать справку по характеристикам воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="5173"/>
         <source>No aircraft performance report available.</source>
-        <translation>Отчёт о характеристиках ВС недоступен.</translation>
+        <translation>Отчёт о характеристиках воздушного судна недоступен.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6256"/>
@@ -8222,22 +8235,22 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="3363"/>
         <location filename="../src/gui/mainwindow.ui" line="3366"/>
         <source>ICAO aircraft type like B732 or C172</source>
-        <translation>Тип ВС по ИКАО, например B732 или C172</translation>
+        <translation>Тип воздушного судна по ИКАО, например B732 или C172</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="3369"/>
         <source>Aircraft Type</source>
-        <translation>Тип ВС</translation>
+        <translation>Тип воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="3608"/>
         <source>Aircraft Model</source>
-        <translation>Модель ВС</translation>
+        <translation>Модель воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="3630"/>
         <source>Aircraft Registration</source>
-        <translation>Регистрация ВС</translation>
+        <translation>Регистрация воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="3652"/>
@@ -8265,7 +8278,7 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="10359"/>
         <location filename="../src/gui/mainwindow.ui" line="10362"/>
         <source>Restart Aircraft Performance Collection</source>
-        <translation>Перезапустить сбор характеристик ВС</translation>
+        <translation>Перезапустить сбор характеристик воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="5258"/>
@@ -8288,7 +8301,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="5869"/>
         <source>Online network client/aircraft</source>
-        <translation>Клиент/ВС онлайн-сети</translation>
+        <translation>Клиент/воздушное судно онлайн-сети</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="5910"/>
@@ -8317,7 +8330,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6373"/>
         <source>General user aircraft information</source>
-        <translation>Общая информация о ВС пользователя</translation>
+        <translation>Общая информация о воздушном судне пользователя</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6403"/>
@@ -8334,17 +8347,17 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6417"/>
         <source>User aircraft progress and environment information</source>
-        <translation>Ход полёта ВС пользователя и информация об окружающей среде</translation>
+        <translation>Ход полёта пользователя и информация об окружающей среде</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6461"/>
         <source>AI / Multiplayer</source>
-        <translation>ИИ / сетевая игра</translation>
+        <translation>Другие суда</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6464"/>
         <source>Information about AI or multiplayer aircraft or ships</source>
-        <translation>Информация о ВС или судах ИИ или сетевой игры</translation>
+        <translation>Информация о других воздушных и морских судах</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6510"/>
@@ -8435,7 +8448,7 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="4779"/>
         <location filename="../src/gui/mainwindow.ui" line="4782"/>
         <source>Shows aircraft performance and navigation data used when creating the flight plan.</source>
-        <translation>Показывает характеристики ВС и навигационные данные, использованные при создании плана полёта.</translation>
+        <translation>Показывает характеристики воздушного судна и навигационные данные, использованные при создании плана полёта.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6761"/>
@@ -8738,7 +8751,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7583"/>
         <source>Add Range &amp;Rings at %1 ...</source>
-        <translation>Добавить &amp;кольца дальности в %1 ...</translation>
+        <translation>Добавить радиус &amp;дальности: %1 ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7982"/>
@@ -8748,7 +8761,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8075"/>
         <source>Delete User Aircraft &amp;Trail</source>
-        <translation>Удалить &amp;след ВС пользователя</translation>
+        <translation>Удалить &amp;след воздушного судна пользователя</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8298"/>
@@ -8774,14 +8787,14 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="8369"/>
         <source>Show &amp;AI and Multiplayer Aircraft</source>
         <oldsource>Show &amp;AI and &amp;Multiplayer Aircraft</oldsource>
-        <translation>Показать ВС &amp;ИИ и сетевой игры</translation>
+        <translation>Показать воздушное &amp;движение</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8372"/>
         <location filename="../src/gui/mainwindow.ui" line="8375"/>
         <source>Show simulator AI and multiplayer aircraft on the map</source>
         <oldsource>Show simulator AI and multiplayer aircraft position and data on map</oldsource>
-        <translation>Показать на карте ВС ИИ и сетевой игры из симулятора</translation>
+        <translation>Показать на карте воздушное движение (суда симулятора и других игроков)</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8450"/>
@@ -8884,7 +8897,7 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="11531"/>
         <location filename="../src/gui/mainwindow.ui" line="11534"/>
         <source>Jump to the user aircraft</source>
-        <translation>Перейти к ВС пользователя</translation>
+        <translation>Перейти к воздушному судну пользователя</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12060"/>
@@ -8949,13 +8962,13 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12181"/>
         <source>&amp;Warning for Aircraft Type Mismatch</source>
-        <translation>&amp;Предупреждение о несовпадении типа ВС</translation>
+        <translation>&amp;Предупреждение о несовпадении типа воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12184"/>
         <location filename="../src/gui/mainwindow.ui" line="12187"/>
         <source>Show a warning if the loaded performance file does not match the simulator aircraft</source>
-        <translation>Показывать предупреждение, если загруженный файл характеристик не соответствует ВС в симуляторе</translation>
+        <translation>Показывать предупреждение, если загруженный файл характеристик не соответствует воздушному судну в симуляторе</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12192"/>
@@ -9019,7 +9032,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11528"/>
         <source>Go to &amp;User Aircraft</source>
-        <translation>Перейти к &amp;ВС пользователя</translation>
+        <translation>Перейти к &amp;воздушному судну пользователя</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11537"/>
@@ -9040,7 +9053,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11567"/>
         <source>Add &amp;MSA Diagram at %1</source>
-        <translation>Добавить диаграмму &amp;MSA в %1</translation>
+        <translation>Добавить диаграмму &amp;MSA: %1</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11570"/>
@@ -9083,17 +9096,17 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11693"/>
         <source>Show Aircraft &amp;Endurance</source>
-        <translation>Показать &amp;продолжительность полёта ВС</translation>
+        <translation>Показать, &amp;докуда хватит топлива</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11696"/>
         <source>Show a range ring for the aircraft endurance based on current fuel flow and amount</source>
-        <translation>Показать кольцо дальности для продолжительности полёта ВС по текущему расходу и количеству топлива</translation>
+        <translation>Показать кольцо, до которого хватит топлива при текущем расходе</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11699"/>
         <source>Show aircraft endurance based on current fuel flow and amount</source>
-        <translation>Показать продолжительность полёта ВС по текущему расходу и количеству топлива</translation>
+        <translation>Показать, докуда воздушное судно долетит при текущем расходе и остатке топлива</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11702"/>
@@ -9131,14 +9144,14 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12024"/>
         <source>Show &amp;Online Aircraft</source>
-        <translation>Показать &amp;онлайн-ВС</translation>
+        <translation>Показать &amp;воздушные суда онлайн-сети</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12027"/>
         <location filename="../src/gui/mainwindow.ui" line="12030"/>
         <source>Show online client aircraft on the map</source>
         <oldsource>Show online client aircraft position and data on map</oldsource>
-        <translation>Показать на карте ВС онлайн-клиентов</translation>
+        <translation>Показать на карте воздушные суда онлайн-клиентов</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12035"/>
@@ -9205,24 +9218,24 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7613"/>
         <source>&amp;Delete all Range Rings</source>
-        <translation>&amp;Удалить все кольца дальности</translation>
+        <translation>&amp;Удалить все радиусы дальности</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7616"/>
         <location filename="../src/gui/mainwindow.ui" line="7619"/>
         <source>Delete all range rings from the map</source>
-        <translation>Удалить все кольца дальности с карты</translation>
+        <translation>Удалить с карты все радиусы дальности</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7628"/>
         <source>&amp;Delete Range Ring</source>
-        <translation>&amp;Удалить кольца дальности</translation>
+        <translation>&amp;Удалить радиус дальности</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7631"/>
         <location filename="../src/gui/mainwindow.ui" line="7634"/>
         <source>Delete this range ring</source>
-        <translation>Удалить эти кольца дальности</translation>
+        <translation>Удалить этот радиус дальности</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7643"/>
@@ -9313,52 +9326,52 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="9841"/>
         <location filename="../src/gui/mainwindow.ui" line="9844"/>
         <source>Delete all recent aircraft performance files from the menu</source>
-        <translation>Удалить все последние файлы характеристик ВС из меню</translation>
+        <translation>Удалить все последние файлы характеристик воздушного судна из меню</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10001"/>
         <source>Toggle &amp;Airport Search</source>
-        <translation>Переключить &amp;поиск аэропортов</translation>
+        <translation>Показать/скрыть &amp;поиск аэропортов</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10018"/>
         <source>Toggle &amp;Navaid Search</source>
-        <translation>Переключить поиск &amp;радионавигации</translation>
+        <translation>Показать/скрыть поиск &amp;радионавигации</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10035"/>
         <source>Toggle &amp;Userpoint Search</source>
-        <translation>Переключить поиск &amp;пользовательских точек</translation>
+        <translation>Показать/скрыть поиск &amp;пользовательских точек</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10052"/>
         <source>Toggle &amp;Flight Plan</source>
-        <translation>Переключить &amp;план полёта</translation>
+        <translation>Показать/скрыть &amp;план полёта</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10069"/>
         <source>Toggle Airport &amp;Information</source>
-        <translation>Переключить &amp;информацию об аэропорте</translation>
+        <translation>Показать/скрыть &amp;информацию об аэропорте</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10086"/>
         <source>Toggle Airport &amp;Weather Information</source>
-        <translation>Переключить информацию о &amp;погоде в аэропорту</translation>
+        <translation>Показать/скрыть информацию о &amp;погоде в аэропорту</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10103"/>
         <source>Toggle Navaid &amp;Information</source>
-        <translation>Переключить &amp;информацию о радионавигации</translation>
+        <translation>Показать/скрыть &amp;информацию о радионавигации</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10120"/>
         <source>Toggle &amp;Fuel Report</source>
-        <translation>Переключить &amp;топливный отчёт</translation>
+        <translation>Показать/скрыть &amp;топливный отчёт</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10137"/>
         <source>Toggle &amp;Simulator Aircraft Progress</source>
-        <translation>Переключить &amp;ход полёта ВС в симуляторе</translation>
+        <translation>Показать/скрыть &amp;ход полёта в симуляторе</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10194"/>
@@ -9368,7 +9381,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10211"/>
         <source>Toggle &amp;Elevation Profile</source>
-        <translation>Переключить &amp;профиль высот</translation>
+        <translation>Показать/скрыть &amp;профиль высот</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10311"/>
@@ -9380,7 +9393,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10485"/>
         <source>Toggle &amp;Logbook Search</source>
-        <translation>Переключить поиск в &amp;бортовом журнале</translation>
+        <translation>Показать/скрыть поиск в &amp;бортовом журнале</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10651"/>
@@ -9407,7 +9420,7 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="11219"/>
         <location filename="../src/gui/mainwindow.ui" line="11222"/>
         <source>Delete all recent window layouts from the menu</source>
-        <translation>Удалить все последние раскладки окон из меню</translation>
+        <translation>Удалить все последние расположения окон из меню</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11426"/>
@@ -9460,7 +9473,7 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="11753"/>
         <source>Show Selected &amp;Altitude Range Arc</source>
         <oldsource>Show Selected &amp;Altitude Range</oldsource>
-        <translation>Показать дугу &amp;заданной высоты</translation>
+        <translation>Показать, &amp;где будет достигнута заданная высота</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11756"/>
@@ -9476,19 +9489,19 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11777"/>
         <source>Show &amp;Vertical Aircraft Trail</source>
-        <translation>Показать &amp;вертикальный след ВС</translation>
+        <translation>Показать &amp;вертикальный след воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11780"/>
         <location filename="../src/gui/mainwindow.ui" line="11783"/>
         <source>Show vertical aircraft trail</source>
-        <translation>Показать вертикальный след ВС</translation>
+        <translation>Показать вертикальный след воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11792"/>
         <location filename="../src/gui/mainwindow.ui" line="11852"/>
         <source>&amp;Undo Userpoint</source>
-        <translation>&amp;Отменить (польз. точки)</translation>
+        <translation>&amp;Отменить изменение точки</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11795"/>
@@ -9506,7 +9519,7 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="11807"/>
         <location filename="../src/gui/mainwindow.ui" line="11870"/>
         <source>&amp;Redo Userpoint</source>
-        <translation>&amp;Повторить (польз. точки)</translation>
+        <translation>&amp;Повторить изменение точки</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11810"/>
@@ -9524,13 +9537,13 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="11822"/>
         <location filename="../src/gui/mainwindow.ui" line="11888"/>
         <source>&amp;Undo Logbook Entry</source>
-        <translation>&amp;Отменить (бортовой журнал)</translation>
+        <translation>&amp;Отменить изменение журнала</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11837"/>
         <location filename="../src/gui/mainwindow.ui" line="11906"/>
         <source>&amp;Redo Logbook Entry</source>
-        <translation>&amp;Повторить (бортовой журнал)</translation>
+        <translation>&amp;Повторить изменение журнала</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11920"/>
@@ -9557,7 +9570,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12537"/>
         <source>Toggle &amp;Procedure Search</source>
-        <translation>Переключить поиск &amp;схем</translation>
+        <translation>Показать/скрыть поиск &amp;схем</translation>
     </message>
     <message>
         <source>Delete &amp;all Map Markers</source>
@@ -9570,22 +9583,22 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12753"/>
         <source>Show Map Help &amp;Overlay Configuration ...</source>
-        <translation>Показать настройку &amp;наложения справки на карте ...</translation>
+        <translation>Показать настройку &amp;подсказки на карте ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12756"/>
         <source>Show the configuration for the map help overlay</source>
-        <translation>Показать настройку наложения справки на карте</translation>
+        <translation>Показать настройку подсказки на карте</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12771"/>
         <source>Show &amp;Overview Map Overlay Configuration ...</source>
-        <translation>Показать настройку наложения &amp;обзорной карты ...</translation>
+        <translation>Показать настройку &amp;обзорной карты ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12774"/>
         <source>Show the configuration for the overview map overlay</source>
-        <translation>Показать настройку наложения обзорной карты</translation>
+        <translation>Показать настройку обзорной карты</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12785"/>
@@ -9617,7 +9630,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12836"/>
         <source>Go to &amp;last User Aircraft Trail Position</source>
-        <translation>Перейти к &amp;последней позиции следа ВС пользователя</translation>
+        <translation>Перейти к &amp;последней позиции следа воздушного судна пользователя</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12845"/>
@@ -9628,7 +9641,7 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="12839"/>
         <location filename="../src/gui/mainwindow.ui" line="12842"/>
         <source>Go to the last position of the flown aircraft trail</source>
-        <translation>Перейти к последней позиции следа полёта ВС</translation>
+        <translation>Перейти к последней позиции следа полёта</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11931"/>
@@ -9645,13 +9658,13 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="11949"/>
         <source>&amp;Center on Aircraft and Destination</source>
         <oldsource>&amp;Zoom to Aircraft and Destination</oldsource>
-        <translation>&amp;Центрировать на ВС и пункте назначения</translation>
+        <translation>&amp;Центрировать на воздушном судне и пункте назначения</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11952"/>
         <location filename="../src/gui/mainwindow.ui" line="11955"/>
         <source>Zoom elevation profile to aircraft and destination</source>
-        <translation>Масштабировать профиль высот до ВС и пункта назначения</translation>
+        <translation>Масштабировать профиль высот до воздушного судна и пункта назначения</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11960"/>
@@ -9680,12 +9693,12 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7586"/>
         <source>Add range rings at this position to map</source>
-        <translation>Добавить на карту кольца дальности в этой позиции</translation>
+        <translation>Добавить на карту радиус дальности в этой позиции</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7598"/>
         <source>Add &amp;Navaid Range Ring for %1</source>
-        <translation>Добавить кольцо дальности &amp;радионавигации для %1</translation>
+        <translation>Добавить радиус дальности &amp;радионавигации: %1</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8015"/>
@@ -9713,7 +9726,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10636"/>
         <source>Add &amp;Holding at %1 ...</source>
-        <translation>Добавить &amp;зону ожидания в %1 ...</translation>
+        <translation>Добавить &amp;зону ожидания: %1 ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10679"/>
@@ -9750,7 +9763,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11360"/>
         <source>&amp;Toggle Flight Simulator Connection</source>
-        <translation>&amp;Переключить подключение к авиасимулятору</translation>
+        <translation>&amp;Подключить/отключить авиасимулятор</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11377"/>
@@ -10004,13 +10017,13 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11020"/>
         <source>Show aircraft &amp;trail</source>
-        <translation>Показать &amp;след ВС</translation>
+        <translation>Показать &amp;след воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11023"/>
         <location filename="../src/gui/mainwindow.ui" line="11026"/>
         <source>Show the aircraft trail of selected entries on the map</source>
-        <translation>Показать на карте след ВС выбранных записей</translation>
+        <translation>Показать на карте след воздушного судна выбранных записей</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11031"/>
@@ -10048,36 +10061,36 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="11059"/>
         <source>Save attached Aircraft &amp;Performance as ...</source>
         <oldsource>Save attached Aircraft &amp;Performance as ...</oldsource>
-        <translation>Сохранить прикреплённые &amp;характеристики ВС как ...</translation>
+        <translation>Сохранить прикреплённые &amp;характеристики воздушного судна как ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11062"/>
         <source>Save aircraft performance as a new file</source>
         <oldsource>Save aircraft performance as a new file</oldsource>
-        <translation>Сохранить характеристики ВС в новый файл</translation>
+        <translation>Сохранить характеристики воздушного судна в новый файл</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11065"/>
         <location filename="../src/gui/mainwindow.ui" line="11068"/>
         <source>Save attached aircraft performance as a new file</source>
         <oldsource>Save attached aircraft performance as a new file</oldsource>
-        <translation>Сохранить прикреплённые характеристики ВС в новый файл</translation>
+        <translation>Сохранить прикреплённые характеристики воздушного судна в новый файл</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11073"/>
         <source>Open attached &amp;Aircraft Performance</source>
-        <translation>Открыть прикреплённые &amp;характеристики ВС</translation>
+        <translation>Открыть прикреплённые &amp;характеристики воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11076"/>
         <source>Open aircraft performance as current</source>
-        <translation>Открыть характеристики ВС как текущие</translation>
+        <translation>Открыть характеристики воздушного судна как текущие</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11079"/>
         <location filename="../src/gui/mainwindow.ui" line="11082"/>
         <source>Open attached Aircraft Performance as current</source>
-        <translation>Открыть прикреплённые характеристики ВС как текущие</translation>
+        <translation>Открыть прикреплённые характеристики воздушного судна как текущие</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11087"/>
@@ -10087,24 +10100,24 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11090"/>
         <source>Save aircraft trail into GPX file</source>
-        <translation>Сохранить след ВС в файл GPX</translation>
+        <translation>Сохранить след воздушного судна в файл GPX</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11093"/>
         <location filename="../src/gui/mainwindow.ui" line="11096"/>
         <source>Save attached aircraft trail into GPX file</source>
-        <translation>Сохранить прикреплённый след ВС в файл GPX</translation>
+        <translation>Сохранить прикреплённый след воздушного судна в файл GPX</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11111"/>
         <source>&amp;Attach Compass Rose to Aircraft</source>
-        <translation>&amp;Привязать розу компаса к ВС</translation>
+        <translation>&amp;Привязать розу компаса к воздушному судну</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11114"/>
         <location filename="../src/gui/mainwindow.ui" line="11117"/>
         <source>Compass rose follows user aircraft if checked</source>
-        <translation>Если отмечено, роза компаса следует за ВС пользователя</translation>
+        <translation>Если отмечено, роза компаса следует за воздушным судном пользователя</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7187"/>
@@ -10271,7 +10284,7 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="9922"/>
         <location filename="../src/gui/mainwindow.ui" line="10960"/>
         <source>Show &amp;Information for %1</source>
-        <translation>Показать &amp;информацию о %1</translation>
+        <translation>Показать &amp;информацию: %1</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="233"/>
@@ -10331,7 +10344,7 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9892"/>
         <source>&amp;New Aircraft Performance ...</source>
-        <translation>&amp;Новые характеристики ВС ...</translation>
+        <translation>&amp;Новые характеристики воздушного судна ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9940"/>
@@ -10375,12 +10388,12 @@ Altitude %alt%</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="459"/>
         <source>&amp;AI and Online Aircraft</source>
-        <translation>ВС &amp;ИИ и онлайн</translation>
+        <translation>&amp;Другие воздушные суда</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="513"/>
         <source>&amp;Recent Aircraft Performance Files</source>
-        <translation>&amp;Последние файлы характеристик ВС</translation>
+        <translation>&amp;Последние файлы характеристик воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="579"/>
@@ -10407,12 +10420,12 @@ Searches for partial text in all fields. Note that not all fields are available 
     <message>
         <location filename="../src/gui/mainwindow.ui" line="733"/>
         <source>Airport ident (ICAO, IATA, FAA or local), name, city, state, province, country or area code.\nSearches for partial text in all fields.</source>
-        <translation>Идентификатор аэропорта (ИКАО, ИАТА, FAA или местный), название, город, штат, область, страна или код региона.\nИщется часть текста во всех полях.</translation>
+        <translation>Идентификатор аэропорта (ИКАО, ИАТА, FAA или местный), название, город, штат, область, страна или код региона. Ищется часть текста во всех полях.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="748"/>
         <source>Ident, name, city, state, province, country or area code</source>
-        <translation>Идент., название, город, штат, область, страна или код региона</translation>
+        <translation>Код, название, город, штат, область, страна или код региона</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="775"/>
@@ -10456,7 +10469,7 @@ Not available for all simulators.</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1015"/>
         <source>&amp;Mil.</source>
-        <translation>&amp;Воен.</translation>
+        <translation>&amp;Военные</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1152"/>
@@ -10496,12 +10509,12 @@ Not available for all simulators.</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1485"/>
         <source>&amp;Elev:</source>
-        <translation>&amp;Прев.:</translation>
+        <translation>&amp;Превышение:</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1589"/>
         <source>&amp;Dist:</source>
-        <translation>&amp;Расст.:</translation>
+        <translation>&amp;Расстояние:</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="2089"/>
@@ -10559,7 +10572,7 @@ Hides all items not beginning with the specified search term.</source>
         <source>Average wind at selected altitude.
 Wind speed will be interpolated for climb and descent phases.</source>
         <translation>Средний ветер на выбранной высоте.
-Скорость ветра на этапах набора и снижения интерполируется.</translation>
+Скорость ветра на этапах набора и снижения меняется плавно.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="5120"/>
@@ -10571,12 +10584,12 @@ Wind speed will be interpolated for climb and descent phases.</source>
         <source>Altitude for average wind value.
 Wind speed will be interpolated between this altitude and ground level.</source>
         <translation>Высота для среднего значения ветра.
-Скорость ветра интерполируется между этой высотой и уровнем земли.</translation>
+Скорость ветра плавно меняется между этой высотой и уровнем земли.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="5134"/>
         <source>Altitude for average wind value.\nWind speed will be interpolated between this altitude and ground level.</source>
-        <translation>Высота для среднего значения ветра.\nСкорость ветра интерполируется между этой высотой и уровнем земли.</translation>
+        <translation>Высота для среднего значения ветра.\nСкорость ветра плавно меняется между этой высотой и уровнем земли.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6284"/>
@@ -10601,7 +10614,7 @@ Wind speed will be interpolated between this altitude and ground level.</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6650"/>
         <source>Map Options Flight Plan and Aircraft</source>
-        <translation>Параметры карты: план полёта и ВС</translation>
+        <translation>Параметры карты: план полёта и воздушное судно</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="6672"/>
@@ -10697,25 +10710,25 @@ Wind speed will be interpolated between this altitude and ground level.</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8006"/>
         <source>Show User &amp;Aircraft</source>
-        <translation>Показать &amp;ВС пользователя</translation>
+        <translation>Показать &amp;воздушное судно пользователя</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8030"/>
         <source>Map follows &amp;User Aircraft</source>
         <oldsource>Keep &amp;User Aircraft centered</oldsource>
-        <translation>Карта следует за &amp;ВС пользователя</translation>
+        <translation>Карта следует за &amp;воздушным судном пользователя</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8033"/>
         <location filename="../src/gui/mainwindow.ui" line="8036"/>
         <source>Keep the user aircraft visible on the map</source>
         <oldsource>Keep the user aircraft centered on the map</oldsource>
-        <translation>Удерживать ВС пользователя в пределах карты</translation>
+        <translation>Удерживать воздушное судно пользователя в пределах карты</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8054"/>
         <source>Show User Aircraft &amp;Trail</source>
-        <translation>Показать &amp;след ВС пользователя</translation>
+        <translation>Показать &amp;след воздушного судна пользователя</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8128"/>
@@ -10786,7 +10799,7 @@ Wind speed will be interpolated between this altitude and ground level.</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9610"/>
         <source>Add &amp;Traffic Pattern at %1 ...</source>
-        <translation>Добавить &amp;схему полёта по кругу в %1 ...</translation>
+        <translation>Добавить &amp;схему полёта по кругу: %1 ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9613"/>
@@ -10892,24 +10905,24 @@ Wind speed will be interpolated between this altitude and ground level.</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10326"/>
         <source>&amp;Open Aircraft Performance and Merge ...</source>
-        <translation>&amp;Открыть характеристики ВС и объединить ...</translation>
+        <translation>&amp;Открыть характеристики воздушного судна и объединить ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10329"/>
         <location filename="../src/gui/mainwindow.ui" line="10332"/>
         <source>Open Aircraft Performance File and merge into current</source>
-        <translation>Открыть файл характеристик ВС и объединить с текущими</translation>
+        <translation>Открыть файл характеристик воздушного судна и объединить с текущими</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10341"/>
         <source>&amp;Merge collected Aircraft Performance ...</source>
         <oldsource>Merge collected Aircraft Performance ...</oldsource>
-        <translation>&amp;Объединить собранные характеристики ВС ...</translation>
+        <translation>&amp;Объединить собранные характеристики воздушного судна ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10356"/>
         <source>&amp;Restart Aircraft Performance Collection</source>
-        <translation>&amp;Перезапустить сбор характеристик ВС</translation>
+        <translation>&amp;Перезапустить сбор характеристик воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10388"/>
@@ -10924,7 +10937,7 @@ Wind speed will be interpolated between this altitude and ground level.</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10521"/>
         <source>&amp;Open Aircraft Performance from %1</source>
-        <translation>&amp;Открыть характеристики ВС из %1</translation>
+        <translation>&amp;Открыть характеристики воздушного судна из %1</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10552"/>
@@ -11113,7 +11126,7 @@ Wind speed will be interpolated between this altitude and ground level.</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12367"/>
         <source>Load and &amp;Append Aircraft Trail from GPX ...</source>
-        <translation>Загрузить и &amp;дописать след ВС из GPX ...</translation>
+        <translation>Загрузить и &amp;дописать след воздушного судна из GPX ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12500"/>
@@ -11201,7 +11214,7 @@ let them appear in the task list</source>
         <source>Shows a dashed line with arrows pointing directly to the departure runway position
 from either the departure parking or the user aircraft while taxiing.</source>
         <translation>Показывает пунктирную линию со стрелками, указывающими прямо на позицию ВПП вылета
-от стоянки вылета или от ВС пользователя во время руления.</translation>
+от стоянки вылета или от воздушного судна пользователя во время руления.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12615"/>
@@ -11319,7 +11332,7 @@ from either the departure parking or the user aircraft while taxiing.</source>
         <location filename="../src/gui/mainwindow.ui" line="12733"/>
         <location filename="../src/gui/mainwindow.ui" line="12736"/>
         <source>Measure great circle distance on the map</source>
-        <translation>Измерить расстояние по ортодромии на карте</translation>
+        <translation>Измерить кратчайшее расстояние на карте</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12741"/>
@@ -11341,19 +11354,19 @@ from either the departure parking or the user aircraft while taxiing.</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12356"/>
         <source>&amp;Load Aircraft Trail from GPX ...</source>
-        <translation>&amp;Загрузить след ВС из GPX ...</translation>
+        <translation>&amp;Загрузить след воздушного судна из GPX ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12359"/>
         <location filename="../src/gui/mainwindow.ui" line="12362"/>
         <source>Load aircraft trail from a GPX file replacing the current user aircraft trail</source>
-        <translation>Загрузить след ВС из файла GPX, заменив текущий след ВС пользователя</translation>
+        <translation>Загрузить след воздушного судна из файла GPX, заменив текущий след воздушного судна пользователя</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12370"/>
         <location filename="../src/gui/mainwindow.ui" line="12373"/>
         <source>Load aircraft trail from a GPX file and append it to the current user aircraft trail</source>
-        <translation>Загрузить след ВС из файла GPX и дописать его к текущему следу ВС пользователя</translation>
+        <translation>Загрузить след воздушного судна из файла GPX и дописать его к текущему следу воздушного судна пользователя</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12384"/>
@@ -11445,17 +11458,17 @@ from either the departure parking or the user aircraft while taxiing.</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12474"/>
         <source>&amp;Aircraft Performance</source>
-        <translation>&amp;Характеристики ВС</translation>
+        <translation>&amp;Характеристики воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12477"/>
         <source>Show information about aircraft performance in a browser</source>
-        <translation>Показать сведения о характеристиках ВС в браузере</translation>
+        <translation>Показать сведения о характеристиках воздушного судна в браузере</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12480"/>
         <source>Show information about aircraft performance</source>
-        <translation>Показать сведения о характеристиках ВС</translation>
+        <translation>Показать сведения о характеристиках воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="12489"/>
@@ -11509,13 +11522,13 @@ from either the departure parking or the user aircraft while taxiing.</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10924"/>
         <source>&amp;Multiexport Flight Plan</source>
-        <translation>&amp;Мультиэкспорт плана полёта</translation>
+        <translation>&amp;Экспорт плана в несколько форматов</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10927"/>
         <location filename="../src/gui/mainwindow.ui" line="10930"/>
         <source>Multiexport Flight Plan into several formats</source>
-        <translation>Мультиэкспорт плана полёта в несколько форматов</translation>
+        <translation>Экспорт плана полёта сразу в несколько форматов</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10933"/>
@@ -11525,7 +11538,7 @@ from either the departure parking or the user aircraft while taxiing.</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10942"/>
         <source>Multiexport Flight Plan &amp;Options ...</source>
-        <translation>&amp;Параметры мультиэкспорта ...</translation>
+        <translation>&amp;Параметры экспорта в несколько форматов ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10945"/>
@@ -11542,7 +11555,7 @@ from either the departure parking or the user aircraft while taxiing.</source>
         <location filename="../src/gui/mainwindow.ui" line="10697"/>
         <location filename="../src/gui/mainwindow.ui" line="10700"/>
         <source>Reset flight plan, aircraft trail and more for a new flight</source>
-        <translation>Сбросить план полёта, след ВС и прочее для нового полёта</translation>
+        <translation>Сбросить план полёта, след воздушного судна и прочее для нового полёта</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10703"/>
@@ -11666,7 +11679,7 @@ from either the departure parking or the user aircraft while taxiing.</source>
         <location filename="../src/gui/mainwindow.ui" line="10524"/>
         <location filename="../src/gui/mainwindow.ui" line="10527"/>
         <source>Open aircraft performance file from logbook entry</source>
-        <translation>Открыть файл характеристик ВС из записи бортового журнала</translation>
+        <translation>Открыть файл характеристик воздушного судна из записи бортового журнала</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7412"/>
@@ -11770,7 +11783,7 @@ from either the departure parking or the user aircraft while taxiing.</source>
         <location filename="../src/gui/mainwindow.ui" line="7589"/>
         <source>Add range rings at this position map</source>
         <oldsource>Show range rings on map</oldsource>
-        <translation>Добавить на карту кольца дальности в этой позиции</translation>
+        <translation>Добавить на карту радиус дальности в этой позиции</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7601"/>
@@ -11782,7 +11795,7 @@ from either the departure parking or the user aircraft while taxiing.</source>
         <location filename="../src/gui/mainwindow.ui" line="8078"/>
         <location filename="../src/gui/mainwindow.ui" line="8081"/>
         <source>Delete simulator aircraft trail from map and elevation profile</source>
-        <translation>Удалить след ВС симулятора с карты и профиля высот</translation>
+        <translation>Удалить след воздушного судна симулятора с карты и профиля высот</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8084"/>
@@ -11804,7 +11817,7 @@ from either the departure parking or the user aircraft while taxiing.</source>
         <location filename="../src/gui/mainwindow.ui" line="9427"/>
         <location filename="../src/gui/mainwindow.ui" line="9430"/>
         <source>Show sun shading on the globe</source>
-        <translation>Показать освещение солнцем на глобусе</translation>
+        <translation>Показать день и ночь на глобусе</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9501"/>
@@ -11904,7 +11917,7 @@ from either the departure parking or the user aircraft while taxiing.</source>
         <location filename="../src/gui/mainwindow.ui" line="9705"/>
         <location filename="../src/gui/mainwindow.ui" line="9708"/>
         <source>Center the user aircraft on the elevation profile</source>
-        <translation>Центрировать ВС пользователя в профиле высот</translation>
+        <translation>Центрировать воздушное судно пользователя в профиле высот</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9734"/>
@@ -11966,12 +11979,12 @@ from either the departure parking or the user aircraft while taxiing.</source>
         <location filename="../src/gui/mainwindow.ui" line="9809"/>
         <source>&amp;Open Aircraft Performance ...</source>
         <oldsource>&amp;Load Aircraft Performance ...</oldsource>
-        <translation>&amp;Открыть характеристики ВС ...</translation>
+        <translation>&amp;Открыть характеристики воздушного судна ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9824"/>
         <source>&amp;Edit Aircraft Performance ...</source>
-        <translation>&amp;Изменить характеристики ВС ...</translation>
+        <translation>&amp;Изменить характеристики воздушного судна ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9833"/>
@@ -11981,12 +11994,12 @@ from either the departure parking or the user aircraft while taxiing.</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9853"/>
         <source>&amp;Save Aircraft Performance</source>
-        <translation>&amp;Сохранить характеристики ВС</translation>
+        <translation>&amp;Сохранить характеристики воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9856"/>
         <source>Save Aircraft Performance</source>
-        <translation>Сохранить характеристики ВС</translation>
+        <translation>Сохранить характеристики воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9865"/>
@@ -11996,12 +12009,12 @@ from either the departure parking or the user aircraft while taxiing.</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9874"/>
         <source>Save Aircraft Performance &amp;as ...</source>
-        <translation>Сохранить характеристики ВС &amp;как ...</translation>
+        <translation>Сохранить характеристики воздушного судна &amp;как ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9877"/>
         <source>Save Aircraft Performance as</source>
-        <translation>Сохранить характеристики ВС как</translation>
+        <translation>Сохранить характеристики воздушного судна как</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9907"/>
@@ -12037,7 +12050,7 @@ from either the departure parking or the user aircraft while taxiing.</source>
         <location filename="../src/gui/mainwindow.ui" line="9979"/>
         <location filename="../src/gui/mainwindow.ui" line="9982"/>
         <source>Delete simulator aircraft trail from elevation profile</source>
-        <translation>Удалить след ВС симулятора из профиля высот</translation>
+        <translation>Удалить след воздушного судна симулятора из профиля высот</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9987"/>
@@ -12191,7 +12204,7 @@ from either the departure parking or the user aircraft while taxiing.</source>
         <location filename="../src/gui/mainwindow.ui" line="10123"/>
         <location filename="../src/gui/mainwindow.ui" line="10126"/>
         <source>Show Aircraft Performance and Fuel Planning</source>
-        <translation>Показать характеристики ВС и планирование топлива</translation>
+        <translation>Показать характеристики воздушного судна и планирование топлива</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="10061"/>
@@ -12202,7 +12215,7 @@ from either the departure parking or the user aircraft while taxiing.</source>
         <location filename="../src/gui/mainwindow.ui" line="10140"/>
         <location filename="../src/gui/mainwindow.ui" line="10143"/>
         <source>Show Simulator Aircraft Progress</source>
-        <translation>Показать ход полёта ВС симулятора</translation>
+        <translation>Показать ход полёта симулятора</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="11182"/>
@@ -12386,13 +12399,13 @@ from either the departure parking or the user aircraft while taxiing.</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7892"/>
         <source>&amp;Reverse Flight Plan</source>
-        <translation>&amp;Развернуть план полёта</translation>
+        <translation>&amp;Обратный маршрут</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7895"/>
         <location filename="../src/gui/mainwindow.ui" line="7898"/>
         <source>Reverse flight plan</source>
-        <translation>Развернуть план полёта в обратном направлении</translation>
+        <translation>Построить план полёта в обратном направлении</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7910"/>
@@ -12474,13 +12487,13 @@ from either the departure parking or the user aircraft while taxiing.</source>
         <location filename="../src/gui/mainwindow.ui" line="8012"/>
         <source>Show simulator aircraft symbol on the map</source>
         <oldsource>Show simulator aircraft position and data on map</oldsource>
-        <translation>Показать символ ВС симулятора на карте</translation>
+        <translation>Показать символ воздушного судна симулятора на карте</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9702"/>
         <source>&amp;Elevation Profile follows User Aircraft</source>
         <oldsource>&amp;Keep User Aircraft Centered</oldsource>
-        <translation>&amp;Профиль высот следует за ВС пользователя</translation>
+        <translation>&amp;Профиль высот следует за воздушным судном пользователя</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7439"/>
@@ -12491,12 +12504,12 @@ from either the departure parking or the user aircraft while taxiing.</source>
         <location filename="../src/gui/mainwindow.ui" line="8057"/>
         <location filename="../src/gui/mainwindow.ui" line="8060"/>
         <source>Show simulator aircraft trail on map</source>
-        <translation>Показать след ВС симулятора на карте</translation>
+        <translation>Показать след воздушного судна симулятора на карте</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9976"/>
         <source>Delete Aircraft &amp;Trail</source>
-        <translation>Удалить &amp;след ВС</translation>
+        <translation>Удалить &amp;след воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8108"/>
@@ -12670,7 +12683,7 @@ from either the departure parking or the user aircraft while taxiing.</source>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9424"/>
         <source>Show Sun &amp;Shading</source>
-        <translation>Показать &amp;освещение солнцем</translation>
+        <translation>Показать &amp;день и ночь</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9438"/>
@@ -12681,7 +12694,7 @@ from either the departure parking or the user aircraft while taxiing.</source>
         <location filename="../src/gui/mainwindow.ui" line="9441"/>
         <location filename="../src/gui/mainwindow.ui" line="9444"/>
         <source>Draw sun shading based on UTC real time</source>
-        <translation>Рисовать освещение солнцем по реальному времени UTC</translation>
+        <translation>Рисовать день и ночь по реальному времени UTC</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9455"/>
@@ -12692,7 +12705,7 @@ from either the departure parking or the user aircraft while taxiing.</source>
         <location filename="../src/gui/mainwindow.ui" line="9458"/>
         <location filename="../src/gui/mainwindow.ui" line="9461"/>
         <source>Draw sun shading based on simulator time</source>
-        <translation>Рисовать освещение солнцем по времени симулятора</translation>
+        <translation>Рисовать день и ночь по времени симулятора</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9469"/>
@@ -12703,13 +12716,13 @@ from either the departure parking or the user aircraft while taxiing.</source>
         <location filename="../src/gui/mainwindow.ui" line="9472"/>
         <location filename="../src/gui/mainwindow.ui" line="9475"/>
         <source>Draw sun shading based on user defined time</source>
-        <translation>Рисовать освещение солнцем по пользовательскому времени</translation>
+        <translation>Рисовать день и ночь по пользовательскому времени</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9483"/>
         <location filename="../src/gui/mainwindow.ui" line="9486"/>
         <source>Set user defined time for sun shading</source>
-        <translation>Задать пользовательское время для освещения солнцем</translation>
+        <translation>Задать пользовательское время для дня и ночи</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8384"/>
@@ -12756,7 +12769,7 @@ from either the departure parking or the user aircraft while taxiing.</source>
         <location filename="../src/gui/mainwindow.ui" line="1665"/>
         <location filename="../src/gui/mainwindow.ui" line="2496"/>
         <source>Any Dir.</source>
-        <translation>Любое напр.</translation>
+        <translation>Любое направление</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="3099"/>
@@ -12782,7 +12795,7 @@ Matches any visited airport.</oldsource>
         <location filename="../src/gui/mainwindow.ui" line="3347"/>
         <source>Airport Ident</source>
         <oldsource>Airport ICAO</oldsource>
-        <translation>Идент. аэропорта</translation>
+        <translation>Код аэропорта</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="3181"/>
@@ -12819,12 +12832,12 @@ Matches any visited airport.</oldsource>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="4821"/>
         <source>Fuel Planning and Aircraft Performance</source>
-        <translation>Планирование топлива и характеристики ВС</translation>
+        <translation>Планирование топлива и характеристики воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="5187"/>
         <source>Collected aircraft performance for current flight</source>
-        <translation>Собранные характеристики ВС для текущего полёта</translation>
+        <translation>Собранные характеристики воздушного судна для текущего полёта</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="5436"/>
@@ -12958,7 +12971,7 @@ relation to shown airport</oldsource>
         <location filename="../src/gui/mainwindow.ui" line="9029"/>
         <location filename="../src/gui/mainwindow.ui" line="9032"/>
         <source>Show compass rose around user aircraft</source>
-        <translation>Показать розу компаса вокруг ВС пользователя</translation>
+        <translation>Показать розу компаса вокруг воздушного судна пользователя</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="9043"/>
@@ -13147,7 +13160,7 @@ relation to shown airport</oldsource>
         <location filename="../src/gui/mainwindow.ui" line="8471"/>
         <location filename="../src/gui/mainwindow.ui" line="8474"/>
         <source>Adjust flight plan altitude using simplified east/west and IFR/VFR rules</source>
-        <translation>Скорректировать высоту плана полёта по упрощённым правилам восток/запад и ППП/ПВП</translation>
+        <translation>Скорректировать высоту плана полёта по упрощённым правилам восток/запад для полётов по приборам и визуальных</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8477"/>
@@ -13271,7 +13284,7 @@ relation to shown airport</oldsource>
         <location filename="../src/gui/mainwindow.ui" line="8683"/>
         <location filename="../src/gui/mainwindow.ui" line="8701"/>
         <source>Show &amp;Procedures for %1</source>
-        <translation>Показать &amp;схемы для %1</translation>
+        <translation>Показать &amp;схемы: %1</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8656"/>
@@ -13398,14 +13411,14 @@ relation to shown airport</oldsource>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8911"/>
         <source>Show AI and &amp;Multiplayer Ships</source>
-        <translation>Показать &amp;суда ИИ и сетевой игры</translation>
+        <translation>Показать &amp;морские суда</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8914"/>
         <location filename="../src/gui/mainwindow.ui" line="8917"/>
         <source>Show simulator AI and multiplayer ships on the map</source>
         <oldsource>Show simulator AI and multiplayer ship position and data on map</oldsource>
-        <translation>Показать на карте суда ИИ и сетевой игры из симулятора</translation>
+        <translation>Показать на карте морские суда</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="8925"/>
@@ -13448,69 +13461,69 @@ relation to shown airport</oldsource>
         <translation>Ctrl+Shift+X</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="983"/>
+        <location filename="../src/gui/mainwindow.cpp" line="985"/>
         <source>Alt+1</source>
         <translation>Alt+1</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="984"/>
-        <location filename="../src/gui/mainwindow.cpp" line="991"/>
-        <location filename="../src/gui/mainwindow.cpp" line="998"/>
-        <location filename="../src/gui/mainwindow.cpp" line="1005"/>
-        <location filename="../src/gui/mainwindow.cpp" line="1012"/>
+        <location filename="../src/gui/mainwindow.cpp" line="986"/>
+        <location filename="../src/gui/mainwindow.cpp" line="993"/>
+        <location filename="../src/gui/mainwindow.cpp" line="1000"/>
+        <location filename="../src/gui/mainwindow.cpp" line="1007"/>
+        <location filename="../src/gui/mainwindow.cpp" line="1014"/>
         <source>Open or show the %1 dock window</source>
         <translation>Открыть или показать закрепляемое окно %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="990"/>
+        <location filename="../src/gui/mainwindow.cpp" line="992"/>
         <source>Alt+2</source>
         <translation>Alt+2</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="997"/>
+        <location filename="../src/gui/mainwindow.cpp" line="999"/>
         <source>Alt+3</source>
         <translation>Alt+3</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="1004"/>
+        <location filename="../src/gui/mainwindow.cpp" line="1006"/>
         <source>Alt+4</source>
         <translation>Alt+4</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="1011"/>
+        <location filename="../src/gui/mainwindow.cpp" line="1013"/>
         <source>Alt+5</source>
         <translation>Alt+5</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2092"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2094"/>
         <source> </source>
         <translation> </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2064"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2080"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2066"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2082"/>
         <source> %1</source>
         <translation> %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2066"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2068"/>
         <source> %1 (%2)</source>
         <translation> %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2085"/>
         <location filename="../src/gui/mainwindow.cpp" line="2087"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2089"/>
         <source> / N</source>
         <translation> / N</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2089"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2091"/>
         <source> / (N)</source>
         <translation> / (N)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2903"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2924"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2905"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2926"/>
         <source>Cannot load file. Reason:
 
 %1</source>
@@ -13519,33 +13532,33 @@ relation to shown airport</oldsource>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3114"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3116"/>
         <source>JPG Image Files (*.jpg *.jpeg);;PNG Image Files (*.png);;BMP Image Files (*.bmp);;All Files (*)</source>
         <translation>Изображения JPG (*.jpg *.jpeg);;Изображения PNG (*.png);;Изображения BMP (*.bmp);;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3466"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3468"/>
         <source>Close other dialog boxes before opening preferences</source>
         <translation>Закройте другие диалоги перед открытием параметров</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3116"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3118"/>
         <source>Little Navmap Map %1.jpg</source>
         <translation>Little Navmap Map %1.jpg</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2037"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2039"/>
         <source>Flight plan shown on map.</source>
         <translation>План полёта показан на карте.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2114"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2116"/>
         <source> *</source>
         <oldsource> as</oldsource>
         <translation> *</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2187"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2189"/>
         <source>Flight Plan has been changed.
 
 Save changes?</source>
@@ -13555,98 +13568,98 @@ Save changes?</source>
 Сохранить изменения?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2283"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2285"/>
         <source>Created new flight plan.</source>
         <translation>Создан новый план полёта.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2294"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2296"/>
         <source>Created new empty flight plan.</source>
         <translation>Создан новый пустой план полёта.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2317"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2319"/>
         <source>Open Flight Plan or File</source>
         <translation>Открыть план полёта или файл</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2318"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2320"/>
         <source>Little Navmap Files %1;;All Files (*)</source>
         <translation>Файлы Little Navmap %1;;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2356"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2386"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2402"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2750"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2358"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2388"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2404"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2752"/>
         <source>Flight plan opened.</source>
         <translation>План полёта открыт.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2448"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2450"/>
         <source>Showing %1 of %2 trail points due to limit set in options on page &quot;Map Aircraft Trail&quot;.</source>
-        <translation>Показано %1 из %2 точек следа из-за ограничения, заданного в параметрах на странице &quot;След ВС на карте&quot;.</translation>
+        <translation>Показано %1 из %2 точек следа из-за ограничения, заданного в параметрах на странице &quot;След воздушного судна на карте&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2494"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2496"/>
         <source>Truncated aircraft trail by %L1 points due to the
 maximum number of %L2 stored points.
 
 Note that too many trail points can cause performance issues in map display.</source>
-        <translation>След ВС сокращён на %L1 точек из-за
+        <translation>След воздушного судна сокращён на %L1 точек из-за
 максимального числа хранимых точек %L2.
 
 Слишком большое число точек следа может замедлять отображение карты.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2518"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2520"/>
         <source> - Map Marker types</source>
         <translation> - Типы меток карты</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2519"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2521"/>
         <source>Select map marker types to load from file.
 Selected features will %1.</source>
         <translation>Выберите типы меток карты для загрузки из файла.
 Выбранные объекты будут %1.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2520"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2522"/>
         <source>be added</source>
         <translation>добавлены</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2520"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2522"/>
         <source>replace current features</source>
         <translation>заменять текущие объекты</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2526"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2528"/>
         <source>&amp;Range Rings</source>
-        <translation>&amp;Кольца дальности</translation>
+        <translation>&amp;Радиус дальности</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2529"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2531"/>
         <source>&amp;Measurement Lines</source>
         <translation>&amp;Линии измерения</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2532"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2534"/>
         <source>&amp;Holdings</source>
         <translation>&amp;Зоны ожидания</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2535"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2537"/>
         <source>&amp;Traffic Patterns</source>
-        <translation>&amp;Схемы движения</translation>
+        <translation>&amp;Схемы полёта по кругу</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2538"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2540"/>
         <source>&amp;MSA Diagrams</source>
         <translation>Диаграммы &amp;MSA</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2566"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2568"/>
         <source>File is valid but empty.</source>
         <translation>Файл допустим, но пуст.</translation>
     </message>
@@ -13663,7 +13676,7 @@ Selected features will %1.</source>
         <translation type="vanished">Метки карты загружены.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2612"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2614"/>
         <source>The file &quot;%1&quot; is no valid map markers file.</source>
         <translation>Файл &quot;%1&quot; не является допустимым файлом меток карты.</translation>
     </message>
@@ -13688,282 +13701,282 @@ Selected features will %1.</source>
         <translation type="vanished">Метки карты сохранены.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2714"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2716"/>
         <source>Flight plan appended.</source>
         <translation>План полёта дописан.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2722"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2724"/>
         <source>Insert Flight Plan</source>
         <translation>Вставить план полёта</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2756"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2758"/>
         <source>File &quot;%1&quot; does not exist</source>
         <translation>Файл &quot;%1&quot; не существует</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2781"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2783"/>
         <source>Flight plan cruise altitude is zero.
 A simulator might not be able to load the flight plan.</source>
         <translation>Крейсерская высота плана полёта равна нулю.
 Симулятор может не загрузить этот план полёта.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2791"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2793"/>
         <source>Save &amp;as LNMPLN ...</source>
         <translation>Сохранить &amp;как LNMPLN ...</translation>
     </message>
     <message>
         <source>&lt;p style=&quot;font-size: xx-large; font-weight: 900; white-space: nowrap;&quot;&gt;Donate to keep Little Navmap running!&lt;/p&gt;&lt;p style=&quot;font-size: large; font-weight: 700;&quot;&gt;If Little Navmap has guided you through more flights than you can count, maybe it is time to return a small favor. Donate a bit and help Little Navmap stay airborne!&lt;/p&gt;&lt;p style=&quot;font-size: large; font-weight: 700; white-space: nowrap;&quot;&gt;Already donated?&lt;br/&gt;Just ignore this, feel proud and press &quot;Do not show this again for a while&quot;.&lt;/p&gt;&lt;p style=&quot;font-size: large; font-weight: 700; white-space: nowrap;&quot;&gt;&lt;a href=&quot;%1&quot;&gt;Click here to go to the donations page&lt;/a&gt;&lt;/p&gt;</source>
-        <translation type="vanished">&lt;p style=&quot;font-size: xx-large; font-weight: 900; white-space: nowrap;&quot;&gt;Поддержите Little Navmap пожертвованием!&lt;/p&gt;&lt;p style=&quot;font-size: large; font-weight: 700;&quot;&gt;Если Little Navmap провёл вас через бессчётное число полётов, может быть, пора ответить небольшой услугой. Пожертвуйте немного и помогите Little Navmap оставаться в воздухе!&lt;/p&gt;&lt;p style=&quot;font-size: large; font-weight: 700; white-space: nowrap;&quot;&gt;Уже пожертвовали?&lt;br/&gt;Просто не обращайте внимания, гордитесь собой и нажмите &quot;Не показывать это какое-то время&quot;.&lt;/p&gt;&lt;p style=&quot;font-size: large; font-weight: 700; white-space: nowrap;&quot;&gt;&lt;a href=&quot;%1&quot;&gt;Нажмите здесь, чтобы перейти на страницу пожертвований&lt;/a&gt;&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p style=&quot;font-size: xx-large; font-weight: 900; white-space: nowrap;&quot;&gt;Поддержите Little Navmap!&lt;/p&gt;&lt;p style=&quot;font-size: large; font-weight: 700;&quot;&gt;Если вы давно летаете с Little Navmap и программа вам нравится, поддержите её небольшим пожертвованием. Это поможет ей развиваться дальше!&lt;/p&gt;&lt;p style=&quot;font-size: large; font-weight: 700; white-space: nowrap;&quot;&gt;Уже поддержали? Спасибо!&lt;br/&gt;Просто поставьте флажок &quot;Пока не показывать&quot;.&lt;/p&gt;&lt;p style=&quot;font-size: large; font-weight: 700; white-space: nowrap;&quot;&gt;&lt;a href=&quot;%1&quot;&gt;Открыть страницу пожертвований&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3840"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3851"/>
         <source>&amp;Do not show this again for a while</source>
-        <translation>&amp;Не показывать это какое-то время</translation>
+        <translation>&amp;Пока не показывать</translation>
     </message>
     <message>
         <source>&lt;p&gt;&lt;b&gt;This will reset all options, window layout, dialog layout, aircraft trail, map position history and file histories back to default and will restart %1.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Map Markers like range rings or traffic patterns as well as scenery, logbook and userpoint databases are not affected.&lt;/p&gt;&lt;p&gt;A copy of the settings file&lt;/p&gt;%2&amp;nbsp;(click to open)&lt;p&gt;will be created in the folder&lt;/p&gt;%3&amp;nbsp;(click to open).&lt;p&gt;This allows you to undo this change.&lt;/p&gt;&lt;p&gt;Reset and restart now?&lt;/p&gt;</source>
-        <translation type="vanished">&lt;p&gt;&lt;b&gt;Все параметры, раскладка окон и диалогов, след ВС, история позиций карты и история файлов будут сброшены по умолчанию, а %1 будет перезапущен.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Метки карты, например кольца дальности или схемы полёта по кругу, а также базы сцен, бортового журнала и пользовательских точек не затрагиваются.&lt;/p&gt;&lt;p&gt;Копия файла настроек&lt;/p&gt;%2&amp;nbsp;(щёлкните, чтобы открыть)&lt;p&gt;будет создана в папке&lt;/p&gt;%3&amp;nbsp;(щёлкните, чтобы открыть).&lt;p&gt;Это позволит отменить изменение.&lt;/p&gt;&lt;p&gt;Сбросить и перезапустить сейчас?&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p&gt;&lt;b&gt;Все параметры, раскладка окон и диалогов, след ВС, история позиций карты и история файлов будут сброшены, а %1 перезапустится.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Метки карты, например кольца дальности или схемы полёта по кругу, а также базы сцен, бортового журнала и пользовательских точек не затрагиваются.&lt;/p&gt;&lt;p&gt;Копия файла настроек&lt;/p&gt;%2&amp;nbsp;(щёлкните, чтобы открыть)&lt;p&gt;будет создана в папке&lt;/p&gt;%3&amp;nbsp;(щёлкните, чтобы открыть).&lt;p&gt;Это позволит отменить изменение.&lt;/p&gt;&lt;p&gt;Сбросить и перезапустить сейчас?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5564"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5605"/>
         <source>Computer Name</source>
         <translation>Имя компьютера</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5564"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5605"/>
         <source>IP Address</source>
         <translation>IP-адрес</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5567"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5608"/>
         <source>Scan QR code to open web address&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.&lt;br/&gt;Note that the IP Address can change between reboots.</source>
         <translation>Отсканируйте QR-код, чтобы открыть веб-адрес&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.&lt;br/&gt;IP-адрес может меняться после перезагрузки.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5565"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5606"/>
         <source>Scan the QR code to open the web address&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.</source>
         <translation>Отсканируйте QR-код, чтобы открыть веб-адрес&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5570"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5611"/>
         <source> - QR code for Web Server</source>
         <translation> - QR-код для веб-сервера</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2691"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2824"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2851"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2693"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2826"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2853"/>
         <source>Flight plan saved.</source>
         <translation>План полёта сохранён.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2324"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2326"/>
         <source>Open Flight Plan</source>
         <translation>Открыть план полёта</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2325"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2702"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2723"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2836"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2327"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2704"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2725"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2838"/>
         <source>Flight Plan Files %1;;All Files (*)</source>
         <translation>Файлы планов полёта %1;;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2701"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2703"/>
         <source>Append Flight Plan</source>
         <translation>Дописать план полёта</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2733"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2735"/>
         <source>Flight plan inserted.</source>
         <translation>План полёта вставлен.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2879"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2881"/>
         <source>Google Earth KML files removed from map.</source>
         <translation>Файлы Google Earth KML убраны с карты.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2884"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2886"/>
         <source>Google Earth KML</source>
         <translation>Google Earth KML</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2884"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2886"/>
         <source>Google Earth KML %1;;All Files (*)</source>
         <translation>Google Earth KML %1;;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2896"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2915"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2898"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2917"/>
         <source>Google Earth KML file opened.</source>
         <translation>Файл Google Earth KML открыт.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2899"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2920"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2901"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2922"/>
         <source>Opening Google Earth KML file failed.</source>
         <translation>Не удалось открыть файл Google Earth KML.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2929"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2946"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2931"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2948"/>
         <source>Window Layout</source>
         <translation>Расположение окон</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2930"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2947"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2932"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2949"/>
         <source>Window Layout Files %1;;All Files (*)</source>
         <translation>Файлы расположения окон %1;;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2956"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2958"/>
         <source>Window layout saved.</source>
         <translation>Расположение окон сохранено.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2987"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2989"/>
         <source>Window layout loaded and restored.</source>
         <translation>Расположение окон загружено и восстановлено.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3058"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3060"/>
         <source>Waiting up to %1 seconds for map download ...
 </source>
         <translation>Ожидание загрузки карты до %1 с ...
 </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3059"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3061"/>
         <source>&amp;Ignore Downloads and Continue</source>
         <translation>&amp;Игнорировать загрузки и продолжить</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3070"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3072"/>
         <source>%1 downloads active and %2 downloads queued.</source>
         <translation>Активных загрузок: %1, в очереди: %2.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3108"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3110"/>
         <source> - Save Map as Image</source>
         <translation> - Сохранить карту как изображение</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3113"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3115"/>
         <source>Save Map as Image</source>
         <translation>Сохранить карту как изображение</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4336"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4392"/>
         <source>&lt;p&gt;&lt;b&gt;This will reset all options, window layout, dialog layout, aircraft trail, map position history and file histories back to default and will restart %1.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Markers like range rings or traffic patterns as well as scenery, logbook and userpoint databases are not affected.&lt;/p&gt;&lt;p&gt;A copy of the settings file&lt;/p&gt;%2&amp;nbsp;(click to open)&lt;p&gt;will be created in the folder&lt;/p&gt;%3&amp;nbsp;(click to open).&lt;p&gt;This allows you to undo this change.&lt;/p&gt;&lt;p&gt;Reset and restart now?&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;Все параметры, раскладка окон и диалогов, след ВС, история позиций карты и история файлов будут сброшены по умолчанию, а %1 будет перезапущен.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Метки, например кольца дальности или схемы полёта по кругу, а также базы сцен, бортового журнала и пользовательских точек не затрагиваются.&lt;/p&gt;&lt;p&gt;Копия файла настроек&lt;/p&gt;%2&amp;nbsp;(щёлкните, чтобы открыть)&lt;p&gt;будет создана в папке&lt;/p&gt;%3&amp;nbsp;(щёлкните, чтобы открыть).&lt;p&gt;Это позволит отменить изменение.&lt;/p&gt;&lt;p&gt;Сбросить и перезапустить сейчас?&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;&lt;b&gt;Все параметры, расположение окон и диалогов, след воздушного судна, история позиций карты и история файлов будут сброшены, а %1 перезапустится.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Метки, например радиусы дальности или схемы полёта по кругу, а также базы сцен, бортового журнала и пользовательских точек не затрагиваются.&lt;/p&gt;&lt;p&gt;Копия файла настроек&lt;/p&gt;%2&amp;nbsp;(щёлкните, чтобы открыть)&lt;p&gt;будет создана в папке&lt;/p&gt;%3&amp;nbsp;(щёлкните, чтобы открыть).&lt;p&gt;Это позволит отменить изменение.&lt;/p&gt;&lt;p&gt;Сбросить и перезапустить сейчас?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4369"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4425"/>
         <source>This will restore the size, position and state (maximized, floating or docked) of the main window and all dock windows back to the default layout
 Reset the layout now?</source>
-        <translation>Размер, положение и состояние (развёрнуто, плавающее или закреплено) главного окна и всех закрепляемых окон будут возвращены к раскладке по умолчанию.
-Сбросить раскладку сейчас?</translation>
+        <translation>Размер, положение и состояние (развёрнуто, плавающее или закреплено) главного окна и всех закрепляемых окон будут возвращены к расположению по умолчанию.
+Сбросить расположение сейчас?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5296"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3529"/>
         <source>Showing main window ... </source>
         <translation>Показ главного окна ... </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3559"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3900"/>
         <source>Loading layout ... </source>
         <translation>Загрузка расположения ... </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3909"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3965"/>
         <source>&lt;p&gt;Directory structure for Little Navmap files is already complete.&lt;/p&gt;The base directory is&lt;br/&gt;%1&lt;br/&gt;(click to open)&lt;br/&gt;</source>
         <translation>&lt;p&gt;Структура каталогов для файлов Little Navmap уже полная.&lt;/p&gt;Базовый каталог:&lt;br/&gt;%1&lt;br/&gt;(нажмите, чтобы открыть)&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5171"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5224"/>
         <source>Closing ...</source>
         <translation>Закрытие ...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3147"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3149"/>
         <source>Error saving image.
 Only JPG, PNG and BMP are allowed.</source>
         <translation>Ошибка сохранения изображения.
 Допустимы только JPG, PNG и BMP.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3149"/>
-        <location filename="../src/gui/mainwindow.cpp" line="3211"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3151"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3213"/>
         <source>Map image saved.</source>
         <translation>Изображение карты сохранено.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3160"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3162"/>
         <source> - Save Map as Image for AviTab</source>
         <translation> - Сохранить карту как изображение для AviTab</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3167"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3169"/>
         <source>LittleNavmap_%1.png</source>
         <translation>LittleNavmap_%1.png</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3176"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3178"/>
         <source>Save Map as Image for AviTab</source>
         <translation>Сохранить карту как изображение для AviTab</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3202"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3204"/>
         <source>Error saving image.
 Only JPG and PNG are allowed.</source>
         <translation>Ошибка сохранения изображения.
 Допустимы только JPG и PNG.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3214"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3216"/>
         <source>Error saving JSON.</source>
         <translation>Ошибка сохранения JSON.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3219"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3221"/>
         <source>Map does not cover window.
 Ensure that the map fills the window completely.</source>
         <translation>Карта не заполняет окно.
 Убедитесь, что карта полностью заполняет окно.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3224"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3226"/>
         <source>You have to switch to the Mercator map projection before saving the image.</source>
         <translation>Перед сохранением изображения нужно переключиться на проекцию Меркатора.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3230"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3232"/>
         <source> - Copy Map Image to Clipboard</source>
         <translation> - Копировать изображение карты в буфер обмена</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3236"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3238"/>
         <source>Map image copied to clipboard.</source>
         <translation>Изображение карты скопировано в буфер обмена.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3509"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3511"/>
         <source>All message dialogs reset.</source>
         <translation>Все диалоги сообщений сброшены.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="297"/>
+        <location filename="../src/gui/mainwindow.cpp" line="299"/>
         <source>Options changed.</source>
         <translation>Параметры изменены.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="169"/>
+        <location filename="../src/gui/mainwindow.cpp" line="171"/>
         <source>The option &quot;Allow to undock map window&quot; in the layout file is different than the currently set option.
 The layout might not be restored properly.
 
@@ -13974,135 +13987,135 @@ Apply the loaded window layout anyway?</source>
 Всё равно применить загруженное расположение окон?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3876"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3612"/>
         <source>Started.</source>
         <translation>Запущено.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2055"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2057"/>
         <source> 64-bit</source>
         <translation> 64-бит</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2057"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2059"/>
         <source> 32-bit</source>
         <translation> 32-бит</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2071"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2073"/>
         <source>Empty</source>
         <translation>Пусто</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2074"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2076"/>
         <source> — (%1)</source>
         <translation> — (%1)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2077"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2105"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2119"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2079"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2107"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2121"/>
         <source> — %1</source>
         <translation> — %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2112"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2114"/>
         <source> — %1%2</source>
         <translation> — %1%2</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2108"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2116"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2110"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2118"/>
         <source> — *</source>
         <translation> — *</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="144"/>
+        <location filename="../src/gui/mainwindow.cpp" line="146"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;is a free open source flight planner, navigation tool, moving map,&lt;br/&gt;airport search and airport information system&lt;br/&gt;for X-Plane 11, X-Plane 12, Flight Simulator X, Prepar3D, Microsoft Flight Simulator 2020 and Microsoft Flight Simulator 2024.&lt;/p&gt;&lt;p&gt;&lt;b&gt;&lt;a href=&quot;%1&quot;&gt;Donate here to support the development of %2&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This software is licensed under &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; or any later version.&lt;/p&gt;&lt;p&gt;The source code for this application is available at &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;More about my projects at &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2026 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</source>
-        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;— бесплатный планировщик полётов с открытым исходным кодом, навигационный инструмент, движущаяся карта,&lt;br/&gt;поиск и информационная система аэропортов&lt;br/&gt;для X-Plane 11, X-Plane 12, Flight Simulator X, Prepar3D, Microsoft Flight Simulator 2020 и Microsoft Flight Simulator 2024.&lt;/p&gt;&lt;p&gt;&lt;b&gt;&lt;a href=&quot;%1&quot;&gt;Поддержите разработку %2 пожертвованием здесь&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Программа распространяется по лицензии &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; или любой более поздней версии.&lt;/p&gt;&lt;p&gt;Исходный код приложения доступен на &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Подробнее о моих проектах на &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2026 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;— бесплатная программа с открытым исходным кодом: планирование полётов, навигация,&lt;br/&gt;движущаяся карта, поиск аэропортов и сведения о них. Подходит для X-Plane 11, X-Plane 12, Flight Simulator X, Prepar3D, Microsoft Flight Simulator 2020 и Microsoft Flight Simulator 2024.&lt;/p&gt;&lt;p&gt;&lt;b&gt;&lt;a href=&quot;%1&quot;&gt;Поддержать разработку %2 пожертвованием&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Программа распространяется по лицензии &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; или любой более поздней версии.&lt;/p&gt;&lt;p&gt;Исходный код приложения доступен на &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Подробнее о моих проектах на &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2026 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="285"/>
+        <location filename="../src/gui/mainwindow.cpp" line="287"/>
         <source>Loading options ... </source>
         <translation>Загрузка параметров ... </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="307"/>
+        <location filename="../src/gui/mainwindow.cpp" line="309"/>
         <source>Loading colors ... </source>
         <translation>Загрузка цветов ... </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="310"/>
+        <location filename="../src/gui/mainwindow.cpp" line="312"/>
         <source>Initializing units ... </source>
         <translation>Инициализация единиц ... </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="320"/>
+        <location filename="../src/gui/mainwindow.cpp" line="322"/>
         <source>Opening databases ... </source>
         <translation>Открытие баз данных ... </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="338"/>
+        <location filename="../src/gui/mainwindow.cpp" line="340"/>
         <source>Initalizing weather ... </source>
         <translation>Инициализация погоды ... </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="362"/>
+        <location filename="../src/gui/mainwindow.cpp" line="364"/>
         <source>Loading map themes ... </source>
         <translation>Загрузка тем карты ... </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="367"/>
+        <location filename="../src/gui/mainwindow.cpp" line="369"/>
         <source>Creating map ... </source>
         <translation>Создание карты ... </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="399"/>
+        <location filename="../src/gui/mainwindow.cpp" line="401"/>
         <source>Initializing database queries ... </source>
         <translation>Инициализация запросов к базе данных ... </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="403"/>
+        <location filename="../src/gui/mainwindow.cpp" line="405"/>
         <source>Creating elevation profile ... </source>
         <translation>Создание профиля высот ... </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="411"/>
+        <location filename="../src/gui/mainwindow.cpp" line="413"/>
         <source>Creating search ... </source>
         <translation>Создание поиска ... </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="423"/>
+        <location filename="../src/gui/mainwindow.cpp" line="425"/>
         <source>Creating information ... </source>
         <translation>Создание информации ... </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="453"/>
+        <location filename="../src/gui/mainwindow.cpp" line="455"/>
         <source>Reading settings ... </source>
         <translation>Чтение настроек ... </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="493"/>
+        <location filename="../src/gui/mainwindow.cpp" line="495"/>
         <source>Applying menu styles ... </source>
         <translation>Применение стилей меню ... </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="602"/>
+        <location filename="../src/gui/mainwindow.cpp" line="604"/>
         <source>Setting user interface font ... </source>
         <translation>Установка шрифта интерфейса ... </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="619"/>
+        <location filename="../src/gui/mainwindow.cpp" line="621"/>
         <source>Initializing pointers ... </source>
         <translation>Инициализация указателей ... </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="644"/>
+        <location filename="../src/gui/mainwindow.cpp" line="646"/>
         <source>Restarting ...</source>
         <translation>Перезапуск ...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2013"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2015"/>
         <source>
 
 Set the path to additional map themes in options on page &quot;Map Themes&quot;</source>
@@ -14111,7 +14124,7 @@ Set the path to additional map themes in options on page &quot;Map Themes&quot;<
 Задайте путь к дополнительным темам карты в параметрах на странице &quot;Темы карты&quot;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2024"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2026"/>
         <source>
 
 Set the path to the offline elevation data in options on page &quot;Elevation Data&quot;</source>
@@ -14120,40 +14133,40 @@ Set the path to the offline elevation data in options on page &quot;Elevation Da
 Задайте путь к офлайн-данным рельефа в параметрах на странице &quot;Данные рельефа&quot;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2095"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2097"/>
         <source> / A</source>
         <translation> / A</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2103"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2105"/>
         <source> — %1 *</source>
         <translation> — %1 *</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2165"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2451"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2502"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2783"/>
-        <location filename="../src/gui/mainwindow.cpp" line="3681"/>
-        <location filename="../src/gui/mainwindow.cpp" line="3708"/>
-        <location filename="../src/gui/mainwindow.cpp" line="3725"/>
-        <location filename="../src/gui/mainwindow.cpp" line="4248"/>
-        <location filename="../src/gui/mainwindow.cpp" line="4260"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2167"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2453"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2504"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2785"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3697"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3721"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3738"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4304"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4316"/>
         <source>Do not &amp;show this dialog again.</source>
         <translation>Больше &amp;не показывать этот диалог.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2165"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2167"/>
         <source>Delete user aircraft trail?</source>
-        <translation>Удалить след ВС пользователя?</translation>
+        <translation>Удалить след воздушного судна пользователя?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2173"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2175"/>
         <source>Aircraft trail removed from map.</source>
-        <translation>След ВС убран с карты.</translation>
+        <translation>След воздушного судна убран с карты.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2185"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2187"/>
         <source>Flight Plan has been changed.
 The plan is empty but there are changes which can be restored by using undo.
 
@@ -14161,112 +14174,112 @@ Save changes?</source>
         <oldsource>Flight Plan has been changed.
 There are changes which can be restored by using undo.</oldsource>
         <translation>План полёта изменён.
-План пуст, но есть изменения, которые можно восстановить отменой.
+Сейчас он пуст, но удалённое ещё можно вернуть командой отмены.
 
 Сохранить изменения?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2338"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2340"/>
         <source>Flight plan opened from route description.</source>
         <translation>План полёта открыт из описания маршрута.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2409"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2411"/>
         <source>Open and Replace GPX Trail</source>
         <translation>Открыть и заменить след GPX</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2409"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2460"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2411"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2462"/>
         <source>GPX Files %1;;All Files (*)</source>
         <translation>Файлы GPX %1;;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2428"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2430"/>
         <source>Replace the current user aircraft trail?</source>
-        <translation>Заменить текущий след ВС пользователя?</translation>
+        <translation>Заменить текущий след воздушного судна пользователя?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2429"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2431"/>
         <source>Do not &amp;show this dialog again and replace trail.</source>
-        <translation>Больше &amp;не показывать этот диалог и заменять след.</translation>
+        <translation>Больше &amp;не спрашивать и всегда заменять след.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2441"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2475"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2443"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2477"/>
         <source>The file &quot;%1&quot; does not contain track points.</source>
         <translation>Файл &quot;%1&quot; не содержит точек трека.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2454"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2480"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2456"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2482"/>
         <source>The file &quot;%1&quot; is no valid GPX file.</source>
         <translation>Файл &quot;%1&quot; не является допустимым файлом GPX.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2460"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2462"/>
         <source>Open and Append GPX Trail</source>
         <translation>Открыть и дописать след GPX</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2576"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2578"/>
         <source>Open and Replace Markers</source>
         <translation>Открыть и заменить метки</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2577"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2620"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2579"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2622"/>
         <source>Marker Files %1;;All Files (*)</source>
         <translation>Файлы меток %1;;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2607"/>
-        <location filename="../src/gui/mainwindow.cpp" line="2644"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2609"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2646"/>
         <source>Markers loaded.</source>
         <translation>Метки загружены.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2619"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2621"/>
         <source>Open and Append Markers</source>
         <translation>Открыть и дописать метки</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2649"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2651"/>
         <source>The file &quot;%1&quot; is no valid markers file.</source>
         <translation>Файл &quot;%1&quot; не является допустимым файлом меток.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2658"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2660"/>
         <source>Markers.lnmmarker</source>
         <translation>Markers.lnmmarker</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2661"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2663"/>
         <source>Save Markers</source>
         <translation>Сохранить метки</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2662"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2664"/>
         <source>Markers Files %1;;All Files (*)</source>
         <translation>Файлы меток %1;;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2674"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2676"/>
         <source>Markers saved.</source>
         <translation>Метки сохранены.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2797"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2799"/>
         <source>&lt;p&gt;You cannot save this file directly.&lt;br/&gt;Use the export or multiexport functions in menu &quot;File&quot; instead.&lt;/p&gt;&lt;p&gt;Save using the LNMPLN format now?&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Этот файл нельзя сохранить напрямую.&lt;br/&gt;Используйте функции экспорта или мультиэкспорта в меню &quot;Файл&quot;.&lt;/p&gt;&lt;p&gt;Сохранить сейчас в формате LNMPLN?&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Этот файл нельзя сохранить напрямую.&lt;br/&gt;Используйте функции экспорта в один или несколько форматов в меню &quot;Файл&quot;.&lt;/p&gt;&lt;p&gt;Сохранить сейчас в формате LNMPLN?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3177"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3179"/>
         <source>PNG Image Files (*.png);;JPG Image Files (*.jpg *.jpeg);;All Files (*)</source>
         <translation>Изображения PNG (*.png);;Изображения JPG (*.jpg *.jpeg);;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3501"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3503"/>
         <source>This causes all message dialogs that were deactivated with the
 &quot;Do not show again&quot;
 button to be displayed again.
@@ -14279,57 +14292,62 @@ Reset all messages to show up again now?</source>
 Сбросить все сообщения сейчас?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3716"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3584"/>
+        <source>Applying layout ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/gui/mainwindow.cpp" line="3729"/>
         <source>&lt;p&gt;&lt;b&gt;Little Navmap seems to be running in the Apple translocation sandbox.&lt;br/&gt;This severely limits the program&apos;s functionality.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Download Little Navmap again, extract it &lt;i&gt;outside&lt;/i&gt; the folder &quot;Downloads&quot; and run it again.&lt;/p&gt;&lt;p&gt;Also have a look at the link below for more information how to remove the Apple quarantine flag.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Похоже, Little Navmap запущен в изолированной среде Apple translocation.&lt;br/&gt;Это сильно ограничивает возможности программы.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Загрузите Little Navmap заново, распакуйте &lt;i&gt;вне&lt;/i&gt; папки &quot;Загрузки&quot; и запустите снова.&lt;/p&gt;&lt;p&gt;По ссылке ниже также есть информация о том, как снять флаг карантина Apple.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3753"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3764"/>
         <source>&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Welcome to Little Navmap&lt;/h2&gt;&lt;p&gt;This seems to be the first time you are installing the program.&lt;/p&gt;&lt;p&gt;In the following several dialog windows and a web page will&lt;br/&gt;open to guide you through the first steps:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Web page in the online user manual showing&lt;br/&gt;important information for first time users.&lt;/li&gt;&lt;li&gt;A dialog window which allows to create a&lt;br/&gt;directory structure to save your files.&lt;br/&gt;You can do this later in menu &quot;Tools&quot; -&gt; &quot;Create Directory Structure&quot;.&lt;br/&gt;This step is optional.&lt;/li&gt;&lt;li&gt;The dialog window &quot;Load Scenery Library&quot; opens to load the&lt;br/&gt;simulator scenery into the Little Navmap database.&lt;br/&gt;This process runs in the background.&lt;br/&gt;You can start this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Load Scenery Library&quot;.&lt;/li&gt;&lt;li&gt;The connection dialog window opens allowing to attach Little Navmap&lt;br/&gt;to a simulator while flying.&lt;br/&gt;Do this manually in menu &quot;Tools&quot; -&gt; &quot;Connect to Flight Simulator&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;You can also skip all these steps and run them later.&lt;/p&gt;&lt;p&gt;See the help menu to access the online user manual and tutorials.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Добро пожаловать в Little Navmap&lt;/h2&gt;&lt;p&gt;Похоже, вы устанавливаете программу впервые.&lt;/p&gt;&lt;p&gt;Далее откроются несколько диалоговых окон и веб-страница,&lt;br/&gt;которые проведут вас через первые шаги:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Веб-страница онлайн-руководства с&lt;br/&gt;важной информацией для новых пользователей.&lt;/li&gt;&lt;li&gt;Диалог, позволяющий создать&lt;br/&gt;структуру каталогов для ваших файлов.&lt;br/&gt;Это можно сделать позже в меню &quot;Инструменты&quot; -&gt; &quot;Создать структуру каталогов&quot;.&lt;br/&gt;Этот шаг необязателен.&lt;/li&gt;&lt;li&gt;Откроется диалог &quot;Загрузить библиотеку сцен&quot; для загрузки&lt;br/&gt;сцен симулятора в базу данных Little Navmap.&lt;br/&gt;Этот процесс выполняется в фоне.&lt;br/&gt;Его можно запустить вручную в меню&lt;br/&gt;&quot;Библиотека сцен&quot; -&gt; &quot;Загрузить библиотеку сцен&quot;.&lt;/li&gt;&lt;li&gt;Откроется диалог подключения, позволяющий связать Little Navmap&lt;br/&gt;с симулятором во время полёта.&lt;br/&gt;Вручную это делается в меню &quot;Инструменты&quot; -&gt; &quot;Подключиться к авиасимулятору&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Можно также пропустить все эти шаги и выполнить их позже.&lt;/p&gt;&lt;p&gt;Онлайн-руководство и обучающие материалы доступны в меню справки.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Добро пожаловать в Little Navmap&lt;/h2&gt;&lt;p&gt;Похоже, вы устанавливаете программу впервые.&lt;/p&gt;&lt;p&gt;Далее откроются несколько диалоговых окон и веб-страница,&lt;br/&gt;которые проведут вас через первые шаги:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Веб-страница онлайн-руководства с&lt;br/&gt;важной информацией для новых пользователей.&lt;/li&gt;&lt;li&gt;Окно, в котором можно создать&lt;br/&gt;папки для ваших файлов.&lt;br/&gt;Это можно сделать и позже в меню &quot;Инструменты&quot; -&gt; &quot;Создать структуру каталогов&quot;.&lt;br/&gt;Этот шаг необязателен.&lt;/li&gt;&lt;li&gt;Окно &quot;Загрузить библиотеку сцен&quot;. Оно загружает&lt;br/&gt;сцены симулятора в базу данных Little Navmap.&lt;br/&gt;Во время загрузки программой можно пользоваться.&lt;br/&gt;Запустить загрузку вручную можно в меню&lt;br/&gt;&quot;Библиотека сцен&quot; -&gt; &quot;Загрузить библиотеку сцен&quot;.&lt;/li&gt;&lt;li&gt;Окно подключения. Оно связывает Little Navmap&lt;br/&gt;с симулятором во время полёта.&lt;br/&gt;Открыть его вручную можно в меню &quot;Инструменты&quot; -&gt; &quot;Подключиться к авиасимулятору&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Все эти шаги можно пропустить и выполнить позже.&lt;/p&gt;&lt;p&gt;Руководство и уроки есть в меню &quot;Справка&quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3821"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3832"/>
         <source>&lt;p style=&quot;font-size: large; font-weight: 900;&quot;&gt;Donate to keep Little Navmap running!&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;If Little Navmap has guided you through more flights than you can count, maybe it is time to return a small favor. Donate a bit and help Little Navmap stay airborne!&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;Already donated?&lt;br/&gt;Just ignore this, feel proud and press &quot;Do not show this again for a while&quot;.&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;&lt;a href=&quot;%1&quot;&gt;Click here to go to the donations page&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;p style=&quot;font-size: large; font-weight: 900;&quot;&gt;Поддержите Little Navmap пожертвованием!&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;Если Little Navmap провёл вас через бессчётное число полётов, может быть, пора ответить небольшой услугой. Пожертвуйте немного и помогите Little Navmap оставаться в воздухе!&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;Уже пожертвовали?&lt;br/&gt;Просто не обращайте внимания, гордитесь собой и нажмите &quot;Не показывать это какое-то время&quot;.&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;&lt;a href=&quot;%1&quot;&gt;Нажмите здесь, чтобы перейти на страницу пожертвований&lt;/a&gt;&lt;/p&gt;</translation>
+        <translation>&lt;p style=&quot;font-size: large; font-weight: 900;&quot;&gt;Поддержите Little Navmap!&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;Если вы давно летаете с Little Navmap и программа вам нравится, поддержите её небольшим пожертвованием. Это поможет ей развиваться дальше!&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;Уже поддержали? Спасибо!&lt;br/&gt;Просто поставьте флажок &quot;Пока не показывать&quot;.&lt;/p&gt;&lt;p style=&quot;font-size: medium; font-weight: 700;&quot;&gt;&lt;a href=&quot;%1&quot;&gt;Открыть страницу пожертвований&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3891"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3947"/>
         <source>Little Xpconnect successfully installed.</source>
         <translation>Little Xpconnect успешно установлен.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3892"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3948"/>
         <source>Little Xpconnect installed.</source>
         <translation>Little Xpconnect установлен.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4213"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4269"/>
         <source>X-Plane 11</source>
         <translation>X-Plane 11</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4219"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4275"/>
         <source>X-Plane 12</source>
         <translation>X-Plane 12</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4225"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4281"/>
         <source>MSFS 2020</source>
         <translation>MSFS 2020</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4231"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4287"/>
         <source>MSFS 2024</source>
         <translation>MSFS 2024</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4237"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4293"/>
         <source>FSX or Prepar3D</source>
         <translation>FSX или Prepar3D</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4245"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4301"/>
         <source>You are connected to %1 but use the scenery library database of %2.
 Switch to the correct scenery library database in menu &quot;Scenery Library&quot; now or before flying.</source>
         <oldsource>You are connected to %1 but use the scenery library database of %2.
@@ -14338,84 +14356,84 @@ Switch to the correct scenery library database in menu &quot;Scenery Library&quo
 Переключитесь на правильную базу библиотеки сцен в меню &quot;Библиотека сцен&quot; сейчас или перед полётом.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4257"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4313"/>
         <source>You are connected to %1 but no scenery library database was found for this simulator.
 Either install the related simulator and load the scenery library database from menu &quot;Scenery Library&quot; or copy a scenery library database file from another computer.</source>
         <translation>Вы подключены к %1, но для этого симулятора не найдена база библиотеки сцен.
 Установите соответствующий симулятор и загрузите базу библиотеки сцен из меню &quot;Библиотека сцен&quot; или скопируйте файл базы с другого компьютера.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4266"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4322"/>
         <source>You are connected to %1 but use the scenery library database of %2.
 Switch to the correct scenery library database for %1 now?</source>
         <translation>Вы подключены к %1, но используете базу библиотеки сцен %2.
 Переключиться на правильную базу библиотеки сцен для %1 сейчас?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="4269"/>
+        <location filename="../src/gui/mainwindow.cpp" line="4325"/>
         <source>Do not &amp;show this dialog again and correct the mode automatically.</source>
-        <translation>Больше &amp;не показывать этот диалог и исправлять режим автоматически.</translation>
+        <translation>Больше &amp;не спрашивать и исправлять режим автоматически.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2800"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2802"/>
         <source>Do not &amp;show this dialog again and save as LNMPLN.</source>
         <oldsource>Do &amp;not show this dialog again and save as LNMPLN.</oldsource>
-        <translation>Больше &amp;не показывать этот диалог и сохранять как LNMPLN.</translation>
+        <translation>Больше &amp;не спрашивать и всегда сохранять как LNMPLN.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="2835"/>
+        <location filename="../src/gui/mainwindow.cpp" line="2837"/>
         <source>Save Flight Plan as LNMPLN Format</source>
         <translation>Сохранить план полёта в формате LNMPLN</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3439"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3441"/>
         <source>Map settings reset.</source>
         <translation>Настройки карты сброшены.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3677"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3693"/>
         <source>&lt;p&gt;Error initializing SSL subsystem.&lt;/p&gt;&lt;p&gt;The program will not be able to use encrypted network connections&lt;br/&gt;(i.e. HTTPS) that are needed to check for updates or&lt;br/&gt;to load online maps.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Ошибка инициализации подсистемы SSL.&lt;/p&gt;&lt;p&gt;Программа не сможет использовать зашифрованные сетевые подключения&lt;br/&gt;(HTTPS), необходимые для проверки обновлений или&lt;br/&gt;загрузки онлайн-карт.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3706"/>
-        <location filename="../src/gui/mainwindow.cpp" line="3723"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3719"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3736"/>
         <source>&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;Click here for more information in the Little Navmap online manual&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;Нажмите здесь для подробностей в онлайн-руководстве Little Navmap&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="3701"/>
+        <location filename="../src/gui/mainwindow.cpp" line="3714"/>
         <source>&lt;p&gt;Could not find a simulator installation on this computer. Also, no scenery library databases were found.&lt;/p&gt;&lt;p&gt;You can copy a Little Navmap scenery library database from another computer if you wish to run this Little Navmap instance on a remote across a network.&lt;/p&gt;</source>
         <translation>&lt;p&gt;На этом компьютере не найдена установка симулятора. Базы библиотеки сцен также не найдены.&lt;/p&gt;&lt;p&gt;Можно скопировать базу библиотеки сцен Little Navmap с другого компьютера, если хотите запускать этот экземпляр Little Navmap удалённо по сети.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; white-space: pre; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Welcome to Little Navmap&lt;/h2&gt;&lt;p&gt;This seems to be the first time you are installing the program.&lt;/p&gt;&lt;p&gt;In the following several dialog windows and a web page will&lt;br/&gt;open to guide you through the first steps:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Web page in the online user manual showing&lt;br/&gt;important information for first time users.&lt;/li&gt;&lt;li&gt;A dialog window which allows to create a&lt;br/&gt;directory structure to save your files.&lt;br/&gt;You can do this later in menu &quot;Tools&quot; -&gt; &quot;Create Directory Structure&quot;.&lt;br/&gt;This step is optional.&lt;/li&gt;&lt;li&gt;The dialog window &quot;Load Scenery Library&quot; opens to load the&lt;br/&gt;simulator scenery into the Little Navmap database.&lt;br/&gt;This process runs in the background.&lt;br/&gt;You can start this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Load Scenery Library&quot;.&lt;/li&gt;&lt;li&gt;The connection dialog window opens allowing to attach Little Navmap&lt;br/&gt;to a simulator while flying.&lt;br/&gt;Do this manually in menu &quot;Tools&quot; -&gt; &quot;Connect to Flight Simulator&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;You can also skip all these steps and run them later.&lt;/p&gt;&lt;p&gt;See the help menu to access the online user manual and tutorials.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <oldsource>&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; white-space: pre; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Welcome to Little Navmap&lt;/h2&gt;&lt;p&gt;This seems to be the first time you are installing the program.&lt;/p&gt;&lt;p&gt;In the following several dialog windows and a web page will&lt;br/&gt;open to guide you through the first steps:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Web page in the online user manual showing&lt;br/&gt;important information for first time users.&lt;/li&gt;&lt;li&gt;A dialog window which allows to create a&lt;br/&gt;directory structure to save your files.&lt;br/&gt;You can do this later in menu &quot;Tools&quot; -&gt; &quot;Create Directory Structure&quot;.&lt;br/&gt;This step is optional.&lt;/li&gt;&lt;li&gt;The dialog window &quot;Load Scenery Library&quot; opens to load the&lt;br/&gt;simulator scenery into the Little Navmap database.&lt;br/&gt;This process runs in the background.&lt;br/&gt;You can start this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Reload Scenery Library&quot;.&lt;/li&gt;&lt;li&gt;The connection dialog window opens allowing to attach Little Navmap&lt;br/&gt;to a simulator while flying.&lt;br/&gt;Do this manually in menu &quot;Tools&quot; -&gt; &quot;Connect to Flight Simulator&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;You can also skip all these steps and run them later.&lt;/p&gt;&lt;p&gt;See the help menu to access the online user manual and tutorials.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</oldsource>
-        <translation type="vanished">&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; white-space: pre; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Добро пожаловать в Little Navmap&lt;/h2&gt;&lt;p&gt;Похоже, вы устанавливаете программу впервые.&lt;/p&gt;&lt;p&gt;Далее откроются несколько диалоговых окон и веб-страница,&lt;br/&gt;которые проведут вас через первые шаги:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Веб-страница онлайн-руководства с&lt;br/&gt;важной информацией для новых пользователей.&lt;/li&gt;&lt;li&gt;Диалог, позволяющий создать&lt;br/&gt;структуру каталогов для ваших файлов.&lt;br/&gt;Это можно сделать позже в меню &quot;Инструменты&quot; -&gt; &quot;Создать структуру каталогов&quot;.&lt;br/&gt;Этот шаг необязателен.&lt;/li&gt;&lt;li&gt;Откроется диалог &quot;Загрузить библиотеку сцен&quot; для загрузки&lt;br/&gt;сцен симулятора в базу данных Little Navmap.&lt;br/&gt;Этот процесс выполняется в фоне.&lt;br/&gt;Его можно запустить вручную в меню&lt;br/&gt;&quot;Библиотека сцен&quot; -&gt; &quot;Загрузить библиотеку сцен&quot;.&lt;/li&gt;&lt;li&gt;Откроется диалог подключения, позволяющий связать Little Navmap&lt;br/&gt;с симулятором во время полёта.&lt;br/&gt;Вручную это делается в меню &quot;Инструменты&quot; -&gt; &quot;Подключиться к авиасимулятору&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Можно также пропустить все эти шаги и выполнить их позже.&lt;/p&gt;&lt;p&gt;Онлайн-руководство и обучающие материалы доступны в меню справки.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; white-space: pre; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Добро пожаловать в Little Navmap&lt;/h2&gt;&lt;p&gt;Похоже, вы устанавливаете программу впервые.&lt;/p&gt;&lt;p&gt;Далее откроются несколько диалоговых окон и веб-страница,&lt;br/&gt;которые проведут вас через первые шаги:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Веб-страница онлайн-руководства с&lt;br/&gt;важной информацией для новых пользователей.&lt;/li&gt;&lt;li&gt;Окно, в котором можно создать&lt;br/&gt;папки для ваших файлов.&lt;br/&gt;Это можно сделать и позже в меню &quot;Инструменты&quot; -&gt; &quot;Создать структуру каталогов&quot;.&lt;br/&gt;Этот шаг необязателен.&lt;/li&gt;&lt;li&gt;Окно &quot;Загрузить библиотеку сцен&quot;. Оно загружает&lt;br/&gt;сцены симулятора в базу данных Little Navmap.&lt;br/&gt;Во время загрузки программой можно пользоваться.&lt;br/&gt;Запустить загрузку вручную можно в меню&lt;br/&gt;&quot;Библиотека сцен&quot; -&gt; &quot;Загрузить библиотеку сцен&quot;.&lt;/li&gt;&lt;li&gt;Окно подключения. Оно связывает Little Navmap&lt;br/&gt;с симулятором во время полёта.&lt;br/&gt;Открыть его вручную можно в меню &quot;Инструменты&quot; -&gt; &quot;Подключиться к авиасимулятору&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Все эти шаги можно пропустить и выполнить позже.&lt;/p&gt;&lt;p&gt;Руководство и уроки есть в меню &quot;Справка&quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5234"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5287"/>
         <source>%1 is loading the scenery library database in the background.
 Really quit and cancel the loading process?</source>
         <translation>%1 загружает базу библиотеки сцен в фоне.
 Действительно выйти и отменить загрузку?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5236"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5289"/>
         <source>Do not &amp;show this dialog again and cancel loading.</source>
         <oldsource>Do &amp;not show this dialog again and cancel loading in the future.</oldsource>
-        <translation>Больше &amp;не показывать этот диалог и отменять загрузку.</translation>
+        <translation>Больше &amp;не спрашивать и всегда отменять загрузку.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5252"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5305"/>
         <source>Really quit?</source>
-        <translation>Действительно выйти?</translation>
+        <translation>Выйти из программы?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5253"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5306"/>
         <source>Do not &amp;show this dialog again and quit.</source>
         <oldsource>Do &amp;not show this dialog again and quit in the future.</oldsource>
-        <translation>Больше &amp;не показывать этот диалог и выходить.</translation>
+        <translation>Больше &amp;не спрашивать и выйти</translation>
     </message>
 </context>
 <context>
@@ -14554,7 +14572,7 @@ Button is highlighted if any filter is selected.</source>
     <message>
         <location filename="../src/mapgui/mapairporthandler.cpp" line="395"/>
         <source>&amp;Closed</source>
-        <translation>&amp;Закрыт</translation>
+        <translation>&amp;Закрытые</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapairporthandler.cpp" line="395"/>
@@ -14687,7 +14705,7 @@ Button is highlighted if any filter is selected.</source>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="447"/>
         <source>&amp;Show Information for %1</source>
-        <translation>&amp;Показать информацию о %1</translation>
+        <translation>&amp;Показать информацию: %1</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="447"/>
@@ -14724,7 +14742,7 @@ Button is highlighted if any filter is selected.</source>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="489"/>
         <source>Show Departure &amp;Procedures for %1</source>
-        <translation>Показать схемы &amp;вылета для %1</translation>
+        <translation>Показать схемы &amp;вылета: %1</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="493"/>
@@ -14734,12 +14752,12 @@ Button is highlighted if any filter is selected.</source>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="493"/>
         <source>Show Departure &amp;Procedures for %1 (no departure)</source>
-        <translation>Показать &amp;схемы вылета для %1 (нет вылета)</translation>
+        <translation>Показать &amp;схемы вылета: %1 (нет вылета)</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="510"/>
         <source>Show &amp;Procedures for %1</source>
-        <translation>Показать &amp;схемы для %1</translation>
+        <translation>Показать &amp;схемы: %1</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="510"/>
@@ -14826,7 +14844,7 @@ Button is highlighted if any filter is selected.</source>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="680"/>
         <source>&amp;Select Departure Runway for %1</source>
-        <translation>&amp;Выбрать ВПП вылета для %1</translation>
+        <translation>&amp;Выбрать ВПП вылета: %1</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="683"/>
@@ -14857,7 +14875,7 @@ Button is highlighted if any filter is selected.</source>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="748"/>
         <source>Select &amp;Destination Runway for %1</source>
-        <translation>Выбрать ВПП &amp;назначения для %1</translation>
+        <translation>Выбрать ВПП &amp;назначения: %1</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="775"/>
@@ -14932,12 +14950,12 @@ Button is highlighted if any filter is selected.</source>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="987"/>
         <source>Add Range &amp;Rings at %1 ...</source>
-        <translation>Добавить &amp;кольца дальности в %1 ...</translation>
+        <translation>Добавить радиус &amp;дальности: %1 ...</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1017"/>
         <source>Add a range ring for the radio navaid on the map</source>
-        <translation>Добавить на карту кольцо дальности радионавигации</translation>
+        <translation>Добавить на карту радиус дальности радионавигации</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1033"/>
@@ -14973,7 +14991,7 @@ Button is highlighted if any filter is selected.</source>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1017"/>
         <source>Add &amp;Navaid Range Ring for %1</source>
         <oldsource>Show &amp;Navaid Range for %1</oldsource>
-        <translation>Добавить кольцо дальности &amp;радионавигации для %1</translation>
+        <translation>Добавить радиус дальности &amp;радионавигации: %1</translation>
     </message>
     <message>
         <source>Show a ring for the radio navaid range on the map</source>
@@ -15011,7 +15029,7 @@ Button is highlighted if any filter is selected.</source>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1056"/>
         <source>Add &amp;Traffic Pattern at %1 ...</source>
         <oldsource>Display &amp;Traffic Pattern at %1 ...</oldsource>
-        <translation>Добавить &amp;схему полёта по кругу в %1 ...</translation>
+        <translation>Добавить &amp;схему полёта по кругу: %1 ...</translation>
     </message>
     <message>
         <source>Show a traffic pattern to a runway for this airport</source>
@@ -15021,7 +15039,7 @@ Button is highlighted if any filter is selected.</source>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1073"/>
         <source>Add &amp;Holding at %1 ...</source>
         <oldsource>Display &amp;Holding at %1 ...</oldsource>
-        <translation>Добавить &amp;зону ожидания в %1 ...</translation>
+        <translation>Добавить &amp;зону ожидания: %1 ...</translation>
     </message>
     <message>
         <source>Show a holding pattern on the map at a position or a navaid</source>
@@ -15030,12 +15048,12 @@ Button is highlighted if any filter is selected.</source>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="476"/>
         <source>Show Arrival/Approach &amp;Procedures for %1</source>
-        <translation>Показать &amp;схемы прибытия/захода для %1</translation>
+        <translation>Показать &amp;схемы прибытия/захода: %1</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="480"/>
         <source>Show Arrival/Approach &amp;Procedures for %1 (no arrival/approach)</source>
-        <translation>Показать &amp;схемы прибытия/захода для %1 (нет прибытия/захода)</translation>
+        <translation>Показать &amp;схемы прибытия/захода: %1 (нет прибытия/захода)</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="834"/>
@@ -15050,12 +15068,12 @@ Button is highlighted if any filter is selected.</source>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="987"/>
         <source>Add range rings at this position to map</source>
-        <translation>Добавить на карту кольца дальности в этой позиции</translation>
+        <translation>Добавить на карту радиус дальности в этой позиции</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapcontextmenu.cpp" line="1087"/>
         <source>Add &amp;MSA Diagram at %1</source>
-        <translation>Добавить диаграмму &amp;MSA в %1</translation>
+        <translation>Добавить диаграмму &amp;MSA: %1</translation>
     </message>
     <message>
         <source>Show a MSA sector diagram on the map at an airport or a navaid</source>
@@ -15677,12 +15695,12 @@ Button is highlighted if detail level is not default.</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5692"/>
         <source>NOAA Interpolated</source>
-        <translation>NOAA интерполированная</translation>
+        <translation>Расчётная погода NOAA</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5696"/>
         <source>VATSIM Station</source>
-        <translation>VATSIM станция</translation>
+        <translation>Станция VATSIM</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5700"/>
@@ -15692,12 +15710,12 @@ Button is highlighted if detail level is not default.</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="620"/>
         <source>Nearest Airports with Procedures</source>
-        <translation>Ближайшие аэропорты с схемами</translation>
+        <translation>Ближайшие аэропорты со схемами</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="622"/>
         <source>No airports with procedures within a radius of %1.</source>
-        <translation>Нет аэропортов с схемами в радиусе %1.</translation>
+        <translation>Нет аэропортов со схемами в радиусе %1.</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="629"/>
@@ -15776,7 +15794,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1265"/>
         <source>Offset localizer.</source>
-        <translation>Смещённый курсовой маяк.</translation>
+        <translation>Смещённый курсовой радиомаяк.</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1266"/>
@@ -15801,12 +15819,12 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1503"/>
         <source>Ground</source>
-        <translation>Руление</translation>
+        <translation>У земли</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1851"/>
         <source>%1Station Weather</source>
-        <translation>%1Погода на станции</translation>
+        <translation>Погода на станции %1</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1860"/>
@@ -15816,7 +15834,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1876"/>
         <source>%2Interpolated Weather - %1</source>
-        <translation>%2Интерполированная погода - %1</translation>
+        <translation>%2Расчётная погода - %1</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1940"/>
@@ -15826,7 +15844,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2063"/>
         <source>%1 Station Weather</source>
-        <translation>%1 погода на станции</translation>
+        <translation>Погода на станции %1</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2070"/>
@@ -15868,7 +15886,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2770"/>
         <source>Traffic Pattern</source>
-        <translation>Схема движения</translation>
+        <translation>Схема полёта по кругу</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2812"/>
@@ -15883,7 +15901,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2836"/>
         <source>Ident:</source>
-        <translation>Идент.:</translation>
+        <translation>Код:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2593"/>
@@ -15946,17 +15964,17 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="235"/>
         <source>simulator date</source>
-        <translation>дата симулятора</translation>
+        <translation>на дату в симуляторе</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="235"/>
         <source>real date</source>
-        <translation>реальная дата</translation>
+        <translation>на сегодня</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="331"/>
         <source>Sunrise and sunset:</source>
-        <translation>Восход и заход солнца:</translation>
+        <translation>Начало и конец светлого времени:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="262"/>
@@ -16008,12 +16026,12 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5678"/>
         <source>%1Interpolated</source>
-        <translation>%1Интерполированная</translation>
+        <translation>%1Расчётная погода</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5686"/>
         <source>NOAA Station</source>
-        <translation>NOAA станция</translation>
+        <translation>Станция NOAA</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5689"/>
@@ -16023,12 +16041,12 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5704"/>
         <source>VATSIM Interpolated</source>
-        <translation>VATSIM интерполированная</translation>
+        <translation>Расчётная погода VATSIM</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5708"/>
         <source>IVAO Station</source>
-        <translation>IVAO станция</translation>
+        <translation>Станция IVAO</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5711"/>
@@ -16183,7 +16201,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="561"/>
         <source>GA Ramp:</source>
-        <translation>Стоянка АОН:</translation>
+        <translation>Стоянка малой авиации:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="563"/>
@@ -16315,23 +16333,23 @@ kHz/MHz</source>
         <location filename="../src/common/htmlinfobuilder.cpp" line="685"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="936"/>
         <source>Ident</source>
-        <translation>Идент.</translation>
+        <translation>Код</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="188"/>
         <source>Arrival/Appr. Proc.</source>
         <oldsource>Arrival Proc.</oldsource>
-        <translation>Проц. прибытия/захода</translation>
+        <translation>Схемы прибытия/захода</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="194"/>
         <source>Departure Proc.</source>
-        <translation>Проц. вылета</translation>
+        <translation>Схемы вылета</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="233"/>
         <source>%1, %2 UTC (civil twilight, %3)</source>
-        <translation>%1, %2 UTC (гражданские сумерки, %3)</translation>
+        <translation>%1, %2 UTC (с учётом сумерек, %3)</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="504"/>
@@ -16447,7 +16465,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1085"/>
         <source>Blast Pad:</source>
-        <translation>Концевая полоса безопасности:</translation>
+        <translation>Защитный участок перед порогом:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1089"/>
@@ -16551,7 +16569,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1239"/>
         <source>Localizer Heading:</source>
-        <translation>Курс курсового маяка:</translation>
+        <translation>Курсовой радиомаяк:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1247"/>
@@ -16603,17 +16621,17 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1668"/>
         <source>Transition </source>
-        <translation>Переход </translation>
+        <translation>Схема подхода </translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1674"/>
         <source>DME Ident and Region:</source>
-        <translation>Идент. и регион DME:</translation>
+        <translation>Код и регион DME:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1680"/>
         <source>DME Distance:</source>
-        <translation>Расстояние DME:</translation>
+        <translation>Дальность по DME:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1687"/>
@@ -16834,7 +16852,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2235"/>
         <source>Dew point:</source>
-        <translation>Точка росы:</translation>
+        <translation>Температура точки росы:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2242"/>
@@ -17022,17 +17040,17 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2944"/>
         <source>Aircraft type:</source>
-        <translation>Тип ВС:</translation>
+        <translation>Тип воздушного судна:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2946"/>
         <source>Aircraft model:</source>
-        <translation>Модель ВС:</translation>
+        <translation>Модель воздушного судна:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2948"/>
         <source>Aircraft model and type:</source>
-        <translation>Модель и тип ВС:</translation>
+        <translation>Модель и тип воздушного судна:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1212"/>
@@ -17044,7 +17062,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2953"/>
         <source>Aircraft registration:</source>
-        <translation>Регистрация ВС:</translation>
+        <translation>Регистрация воздушного судна:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2954"/>
@@ -17074,7 +17092,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2986"/>
         <source>Great circle distance:</source>
-        <translation>Расстояние по ортодромии:</translation>
+        <translation>Кратчайшее расстояние:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2994"/>
@@ -17119,7 +17137,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3080"/>
         <source>Aircraft performance:</source>
-        <translation>Характеристики ВС:</translation>
+        <translation>Характеристики воздушного судна:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1210"/>
@@ -17338,12 +17356,12 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5290"/>
         <source>User Vehicle / Online Client (%1)</source>
-        <translation>ТС пользователя / онлайн-клиент (%1)</translation>
+        <translation>Воздушное или морское судно пользователя / онлайн-клиент (%1)</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5295"/>
         <source>AI / Multiplayer / Online Client (%1)</source>
-        <translation>ИИ / сетевая игра / онлайн-клиент (%1)</translation>
+        <translation>Другое судно / онлайн-клиент (%1)</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5311"/>
@@ -17384,7 +17402,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3573"/>
         <source>Segment One-way:</source>
-        <translation>Сегмент в одну сторону:</translation>
+        <translation>Направление (одностороннее):</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="871"/>
@@ -17439,7 +17457,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1821"/>
         <source>Sunrise and sunset: </source>
-        <translation>Восход и закат: </translation>
+        <translation>Начало и конец светлого времени: </translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1828"/>
@@ -17505,7 +17523,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2088"/>
         <source>%1 Interpolated Weather</source>
-        <translation>%1 интерполированная погода</translation>
+        <translation>Расчётная погода %1</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2132"/>
@@ -17544,12 +17562,12 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2304"/>
         <source>No cloud below 5,000 ft (1,500 m), visibility of 10 km (6 NM) or more</source>
-        <translation>Нет облаков ниже 5000 фут (1500 м), видимость 10 км (6 NM) и более</translation>
+        <translation>Нет облаков ниже 5000 фут (1500 м), видимость 10 км (6 м. миль) и более</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2337"/>
         <source>Interpolated from:</source>
-        <translation>Интерполировано из:</translation>
+        <translation>Рассчитано по станциям:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2344"/>
@@ -17583,17 +17601,17 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3084"/>
         <source>Aircraft trail:</source>
-        <translation>След ВС:</translation>
+        <translation>След воздушного судна:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3578"/>
         <source>Altitude for this segment:</source>
-        <translation>Высота для этого сегмента:</translation>
+        <translation>Высота на этом участке:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3596"/>
         <source>Segment length:</source>
-        <translation>Длина сегмента:</translation>
+        <translation>Длина участка:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3611"/>
@@ -17608,7 +17626,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3642"/>
         <source>Waypoints Ident/Region:</source>
-        <translation>Идент./регион путевых точек:</translation>
+        <translation>Код/регион путевых точек:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3667"/>
@@ -17671,7 +17689,6 @@ kHz/MHz</source>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2146"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="2163"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2603"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3814"/>
         <source>Time:</source>
@@ -17729,7 +17746,7 @@ kHz/MHz</source>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3927"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4280"/>
         <source>User aircraft is not shown on map.</source>
-        <translation>ВС пользователя не показано на карте.</translation>
+        <translation>Воздушное судно пользователя не показано на карте.</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3947"/>
@@ -17868,7 +17885,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4518"/>
         <source> - Transition</source>
-        <translation> - Переход</translation>
+        <translation> - Схема подхода</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4520"/>
@@ -17913,7 +17930,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3575"/>
         <source>Segment:</source>
-        <translation>Сегмент:</translation>
+        <translation>Участок:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3724"/>
@@ -17983,7 +18000,7 @@ kHz/MHz</source>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4069"/>
         <source>Endurance hh:mm:</source>
         <oldsource>Endurance hh:mm</oldsource>
-        <translation>Запас топлива ч:мм:</translation>
+        <translation>Топлива хватит на, ч:мм:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4074"/>
@@ -18091,7 +18108,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="288"/>
         <source>X-Plane Ident:</source>
-        <translation>Идент. X-Plane:</translation>
+        <translation>Код X-Plane:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="404"/>
@@ -18102,12 +18119,12 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="822"/>
         <source>Best runway for wind</source>
-        <translation>Лучшая ВПП по ветру</translation>
+        <translation>Рекомендуемая полоса</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="822"/>
         <source>Best runways for wind</source>
-        <translation>Лучшие ВПП по ветру</translation>
+        <translation>Рекомендуемые полосы</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="881"/>
@@ -18117,17 +18134,17 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2405"/>
         <source>Calibrated declination:</source>
-        <translation>Калиброванное склонение:</translation>
+        <translation>Склонение, заданное для маяка:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2662"/>
         <source>Range Rings</source>
-        <translation>Кольца дальности</translation>
+        <translation>Радиус дальности</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2662"/>
         <source>Range Ring</source>
-        <translation>Кольцо дальности</translation>
+        <translation>Радиус дальности</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2904"/>
@@ -18177,17 +18194,17 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3266"/>
         <source>Track</source>
-        <translation>Путевой угол</translation>
+        <translation>Трек</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3281"/>
         <source>Connections:</source>
-        <translation>Соединения:</translation>
+        <translation>Трассы через эту точку:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3283"/>
         <source>Connections: </source>
-        <translation>Соединения: </translation>
+        <translation>Трассы через эту точку: </translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3416"/>
@@ -18253,22 +18270,22 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3913"/>
         <source>User %1 / Online Client</source>
-        <translation>Пользователь %1 / онлайн-клиент</translation>
+        <translation>%1 пользователя / онлайн-клиент</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3915"/>
         <source>User %1</source>
-        <translation>Пользователь %1</translation>
+        <translation>%1 пользователя</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3917"/>
         <source>AI / Multiplayer %1 / Online Client</source>
-        <translation>ИИ / сетевая игра %1 / онлайн-клиент</translation>
+        <translation>%1 (другой участник движения) / онлайн-клиент</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3921"/>
         <source>AI / Multiplayer %1</source>
-        <translation>ИИ / сетевая игра %1</translation>
+        <translation>%1 (другой участник движения)</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3932"/>
@@ -18323,17 +18340,17 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4321"/>
         <source>Aircraft performance not valid. Fuel and time estimated.</source>
-        <translation>Характеристики ВС недействительны. Топливо и время оценочные.</translation>
+        <translation>Характеристики воздушного судна недействительны. Топливо и время оценочные.</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4323"/>
         <source>Aircraft performance not valid. Fuel estimated.</source>
-        <translation>Характеристики ВС недействительны. Топливо оценочное.</translation>
+        <translation>Характеристики воздушного судна недействительны. Топливо оценочное.</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4325"/>
         <source>Aircraft performance not valid. Time estimated.</source>
-        <translation>Характеристики ВС недействительны. Время оценочное.</translation>
+        <translation>Характеристики воздушного судна недействительны. Время оценочное.</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4340"/>
@@ -18464,17 +18481,17 @@ kHz/MHz</source>
         <location filename="../src/common/htmlinfobuilder.cpp" line="485"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1807"/>
         <source>Source for airport weather symbols on the map: </source>
-        <translation>Источник символов погоды аэропортов на карте: </translation>
+        <translation>Источник погоды на карте: </translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="864"/>
         <source>, Wind prefers runway: </source>
-        <translation>, ветер благоприятен для ВПП: </translation>
+        <translation>, рекомендуемая полоса: </translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="864"/>
         <source>, Wind prefers runways: </source>
-        <translation>, ветер благоприятен для ВПП: </translation>
+        <translation>, рекомендуемые полосы: </translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1360"/>
@@ -18572,7 +18589,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3190"/>
         <source>Radial and dist. to related:</source>
-        <translation>Радиал и расст. до связанного:</translation>
+        <translation>Радиал и расстояние до связанного:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3245"/>
@@ -18592,7 +18609,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3330"/>
         <source>Bearing and distance from user aircraft:</source>
-        <translation>Пеленг и расстояние от ВС пользователя:</translation>
+        <translation>Пеленг и расстояние от воздушного судна пользователя:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3448"/>
@@ -18622,12 +18639,12 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3865"/>
         <source>Simulator aircraft for online client %1.</source>
-        <translation>ВС симулятора для онлайн-клиента %1.</translation>
+        <translation>Воздушное судно симулятора для онлайн-клиента %1.</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3871"/>
         <source>Online client related to simulator aircraft %1.</source>
-        <translation>Онлайн-клиент, связанный с ВС симулятора %1.</translation>
+        <translation>Онлайн-клиент, связанный с воздушным судном симулятора %1.</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3890"/>
@@ -18637,12 +18654,12 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3894"/>
         <source>&lt;b&gt;Act. Altitude&lt;/b&gt;&amp;nbsp;%1</source>
-        <translation>&lt;b&gt;Факт. высота&lt;/b&gt;&amp;nbsp;%1</translation>
+        <translation>&lt;b&gt;Фактическая высота&lt;/b&gt;&amp;nbsp;%1</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3896"/>
         <source>&lt;b&gt;Ind. Altitude&lt;/b&gt;&amp;nbsp;%1</source>
-        <translation>&lt;b&gt;Приб. высота&lt;/b&gt;&amp;nbsp;%1</translation>
+        <translation>&lt;b&gt;Приборная высота&lt;/b&gt;&amp;nbsp;%1</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3900"/>
@@ -18652,12 +18669,12 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3904"/>
         <source>&lt;b&gt;Ind. Speed&lt;/b&gt;&amp;nbsp;%1</source>
-        <translation>&lt;b&gt;Приб. скорость&lt;/b&gt;&amp;nbsp;%1</translation>
+        <translation>&lt;b&gt;Приборная скорость&lt;/b&gt;&amp;nbsp;%1</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3940"/>
         <source>No online aircraft shown on map.</source>
-        <translation>Онлайн-ВС на карте не показаны.</translation>
+        <translation>Воздушные суда онлайн-сети на карте не показаны.</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4121"/>
@@ -18667,12 +18684,12 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4179"/>
         <source>Logbook Aircraft Trail</source>
-        <translation>След ВС из бортового журнала</translation>
+        <translation>След воздушного судна из бортового журнала</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4181"/>
         <source>User Aircraft Trail</source>
-        <translation>След ВС пользователя</translation>
+        <translation>След воздушного судна пользователя</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4197"/>
@@ -18683,7 +18700,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4202"/>
         <source>Trail Segment Length (long jump):</source>
-        <translation>Длина сегмента следа (большой скачок):</translation>
+        <translation>Длина участка следа (большой скачок):</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4205"/>
@@ -18819,18 +18836,18 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4874"/>
         <source>Endurance (critical):</source>
-        <translation>Запас по времени (критически):</translation>
+        <translation>Топлива хватит на (критически мало):</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4876"/>
         <source>Endurance (low):</source>
-        <translation>Запас по времени (мало):</translation>
+        <translation>Топлива хватит на (мало):</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4878"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4881"/>
         <source>Endurance:</source>
-        <translation>Запас по времени:</translation>
+        <translation>Топлива хватит на:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4889"/>
@@ -18877,7 +18894,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5714"/>
         <source>IVAO Interpolated</source>
-        <translation>IVAO интерполированная</translation>
+        <translation>Расчётная погода IVAO</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5723"/>
@@ -19032,7 +19049,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5119"/>
         <source>Static Air Temperature:</source>
-        <translation>Статическая температура воздуха:</translation>
+        <translation>Температура наружного воздуха:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5138"/>
@@ -19086,7 +19103,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5293"/>
         <source>User Vehicle</source>
-        <translation>ТС пользователя</translation>
+        <translation>Воздушное или морское судно пользователя</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5298"/>
@@ -19096,7 +19113,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5300"/>
         <source>AI / Multiplayer Vehicle</source>
-        <translation>ТС ИИ / сетевой игры</translation>
+        <translation>Другое воздушное или морское судно</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3293"/>
@@ -19134,7 +19151,7 @@ kHz/MHz</source>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1511"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5514"/>
         <source>Pos:</source>
-        <translation>Поз.:</translation>
+        <translation>Позиция:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3075"/>
@@ -19192,7 +19209,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="77"/>
         <source>Range Rings</source>
-        <translation>Кольца дальности</translation>
+        <translation>Радиус дальности</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="79"/>
@@ -19207,12 +19224,12 @@ kHz/MHz</source>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="83"/>
         <source>Traffic Patterns</source>
-        <translation>Схемы движения</translation>
+        <translation>Схемы полёта по кругу</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="135"/>
         <source>Select map markers like range rings or holdings for display</source>
-        <translation>Выберите метки карты для отображения, например кольца дальности или зоны ожидания</translation>
+        <translation>Выберите метки карты для отображения, например радиусы дальности или зоны ожидания</translation>
     </message>
     <message>
         <source>&amp;All Map Markers</source>
@@ -19221,7 +19238,7 @@ kHz/MHz</source>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="149"/>
         <source>Toggle all / current selection of map markers</source>
-        <translation>Переключить все / текущий выбор меток карты</translation>
+        <translation>Показать все метки карты / вернуть текущий выбор</translation>
     </message>
     <message>
         <source>&amp;No Map Markers</source>
@@ -19230,17 +19247,17 @@ kHz/MHz</source>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="156"/>
         <source>Toggle none / current selection of map markers</source>
-        <translation>Переключить никаких / текущий выбор меток карты</translation>
+        <translation>Скрыть все метки карты / вернуть текущий выбор</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="165"/>
         <source>&amp;Range Rings</source>
-        <translation>&amp;Кольца дальности</translation>
+        <translation>&amp;Радиус дальности</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="165"/>
         <source>Show or hide range rings</source>
-        <translation>Показать или скрыть кольца дальности</translation>
+        <translation>Показать или скрыть радиусы дальности</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="166"/>
@@ -19276,52 +19293,52 @@ kHz/MHz</source>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="248"/>
         <source>one range ring</source>
-        <translation>одно кольцо дальности</translation>
+        <translation>один радиус дальности</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="248"/>
         <source>%1 range rings</source>
-        <translation>колец дальности: %1</translation>
+        <translation>радиусы дальности (%1)</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="252"/>
         <source>one measurement line</source>
-        <translation>одну линию измерения</translation>
+        <translation>одна линия измерения</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="252"/>
         <source>%1 measurement lines</source>
-        <translation>линий измерения: %1</translation>
+        <translation>линии измерения (%1)</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="256"/>
         <source>one traffic pattern</source>
-        <translation>одну схему полёта по кругу</translation>
+        <translation>одна схема полёта по кругу</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="256"/>
         <source>%1 traffic patterns</source>
-        <translation>схем полёта по кругу: %1</translation>
+        <translation>схемы полёта по кругу (%1)</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="260"/>
         <source>one holding</source>
-        <translation>одну зону ожидания</translation>
+        <translation>одна зона ожидания</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="260"/>
         <source>%1 holdings</source>
-        <translation>зон ожидания: %1</translation>
+        <translation>зоны ожидания (%1)</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="264"/>
         <source>one MSA diagram</source>
-        <translation>одну диаграмму MSA</translation>
+        <translation>одна диаграмма MSA</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="264"/>
         <source>%1 MSA diagrams</source>
-        <translation>диаграмм MSA: %1</translation>
+        <translation>диаграммы MSA (%1)</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="293"/>
@@ -19329,10 +19346,11 @@ kHz/MHz</source>
 
 Note that this cannot be undone.
 You can save your current map markers from menu &quot;Markers&quot; to a file.</source>
-        <translation>Удалить с карты %1?
+        <translation>Будет удалено с карты: %1.
 
-Это действие нельзя отменить.
-Текущие метки карты можно сохранить в файл через меню &quot;Метки&quot;.</translation>
+Вернуть удалённое нельзя, но метки можно заранее сохранить в файл через меню &quot;Метки&quot;.
+
+Удалить?</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="290"/>
@@ -19384,12 +19402,12 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="329"/>
         <source>&amp;Delete user aircraft trail</source>
         <oldsource>&amp;Delete aircraft trail</oldsource>
-        <translation>&amp;Удалить след ВС пользователя</translation>
+        <translation>&amp;Удалить след воздушного судна пользователя</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="330"/>
         <source>Delete simulator aircraft trail from map and elevation profile</source>
-        <translation>Удалить след ВС симулятора с карты и профиля высот</translation>
+        <translation>Удалить след воздушного судна симулятора с карты и профиля высот</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="331"/>
@@ -19405,12 +19423,12 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="333"/>
         <source>Restart the aircraft &amp;performance collection</source>
-        <translation>Перезапустить сбор &amp;характеристик ВС</translation>
+        <translation>Перезапустить сбор &amp;характеристик воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="334"/>
         <source>Restarts the background aircraft performance collection</source>
-        <translation>Перезапускает фоновый сбор характеристик ВС</translation>
+        <translation>Перезапускает фоновый сбор характеристик воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="335"/>
@@ -19425,7 +19443,7 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="340"/>
         <source>&amp;Range rings</source>
-        <translation>&amp;Кольца дальности</translation>
+        <translation>&amp;Радиус дальности</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="341"/>
@@ -19435,7 +19453,7 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="343"/>
         <source>&amp;Traffic patterns</source>
-        <translation>&amp;Схемы движения</translation>
+        <translation>&amp;Схемы полёта по кругу</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="344"/>
@@ -19445,7 +19463,7 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="168"/>
         <source>&amp;Traffic Patterns</source>
-        <translation>&amp;Схемы движения</translation>
+        <translation>&amp;Схемы полёта по кругу</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="85"/>
@@ -19822,47 +19840,47 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="119"/>
         <source>Duplicate map theme id &quot;%1&quot; in element &quot;&amp;lt;theme&amp;gt;&quot;. Theme with first occurrence&lt;br/&gt;%2&amp;nbsp;(click to show).&lt;br/&gt;Theme with second occurrence being ignored:&lt;br/&gt;%3&amp;nbsp;(click to show).&lt;br/&gt;Theme ids have to be unique across all map themes.&lt;br/&gt;&lt;b&gt;Remove one of these two map themes to avoid this message.&lt;br/&gt;Remove any themes you installed manually first.&lt;/b&gt;&lt;br/&gt;</source>
-        <translation>Повторяющийся id темы карты &quot;%1&quot; в элементе &quot;&amp;lt;theme&amp;gt;&quot;. Тема с первым вхождением&lt;br/&gt;%2&amp;nbsp;(нажмите, чтобы показать).&lt;br/&gt;Тема со вторым вхождением игнорируется:&lt;br/&gt;%3&amp;nbsp;(нажмите, чтобы показать).&lt;br/&gt;Id тем должны быть уникальными для всех тем карты.&lt;br/&gt;&lt;b&gt;Удалите одну из этих двух тем карты, чтобы избавиться от этого сообщения.&lt;br/&gt;Сначала удалите темы, установленные вручную.&lt;/b&gt;&lt;br/&gt;</translation>
+        <translation>Повторяющийся id темы карты &quot;%1&quot; в элементе &quot;&amp;lt;theme&amp;gt;&quot;. Тема с первым вхождением&lt;br/&gt;%2&amp;nbsp;(нажмите, чтобы показать).&lt;br/&gt;Тема со вторым вхождением игнорируется:&lt;br/&gt;%3&amp;nbsp;(нажмите, чтобы показать).&lt;br/&gt;Id тем должны быть уникальными для всех тем карты.&lt;br/&gt;&lt;b&gt;Удалите одну из этих двух тем карты, чтобы это сообщение больше не появлялось.&lt;br/&gt;Сначала удалите темы, установленные вручную.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="162"/>
         <source>Duplicate source directory or directories &quot;%1&quot; in element &quot;&amp;lt;sourcedir&amp;gt;&quot;.&lt;br/&gt;Map theme with first occurrence:&lt;br/&gt;%2&amp;nbsp;(click to show).&lt;br/&gt;Theme(s) with second occurrence being ignored:&lt;br/&gt;%3&amp;nbsp;(click to show).&lt;br/&gt;Source directories are used to cache map tiles and have to be unique across all map themes.&lt;br/&gt;&lt;b&gt;Remove one or more of these map themes to avoid this message.&lt;br/&gt;Remove any themes you installed manually first.&lt;/b&gt;&lt;br/&gt;</source>
-        <translation>Повторяющийся исходный каталог или каталоги &quot;%1&quot; в элементе &quot;&amp;lt;sourcedir&amp;gt;&quot;.&lt;br/&gt;Тема карты с первым вхождением:&lt;br/&gt;%2&amp;nbsp;(нажмите, чтобы показать).&lt;br/&gt;Темы со вторым вхождением игнорируются:&lt;br/&gt;%3&amp;nbsp;(нажмите, чтобы показать).&lt;br/&gt;Исходные каталоги используются для кэширования плиток карты и должны быть уникальными для всех тем.&lt;br/&gt;&lt;b&gt;Удалите одну или несколько из этих тем карты, чтобы избавиться от этого сообщения.&lt;br/&gt;Сначала удалите темы, установленные вручную.&lt;/b&gt;&lt;br/&gt;</translation>
+        <translation>Повторяющийся исходный каталог или каталоги &quot;%1&quot; в элементе &quot;&amp;lt;sourcedir&amp;gt;&quot;.&lt;br/&gt;Тема карты с первым вхождением:&lt;br/&gt;%2&amp;nbsp;(нажмите, чтобы показать).&lt;br/&gt;Темы со вторым вхождением игнорируются:&lt;br/&gt;%3&amp;nbsp;(нажмите, чтобы показать).&lt;br/&gt;Исходные каталоги используются для кэширования плиток карты и должны быть уникальными для всех тем.&lt;br/&gt;&lt;b&gt;Удалите одну или несколько из этих тем карты, чтобы это сообщение больше не появлялось.&lt;br/&gt;Сначала удалите темы, установленные вручную.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="177"/>
         <source>Empty id in in element &quot;&amp;lt;theme&amp;gt;&quot; in map theme:&lt;br/&gt;%1&amp;nbsp;(click to show).&lt;br/&gt;&lt;b&gt;Remove or repair this map theme to avoid this message.&lt;/b&gt;&lt;br/&gt;</source>
-        <translation>Пустой id в элементе &quot;&amp;lt;theme&amp;gt;&quot; в теме карты:&lt;br/&gt;%1&amp;nbsp;(нажмите, чтобы показать).&lt;br/&gt;&lt;b&gt;Удалите или исправьте эту тему карты, чтобы избавиться от этого сообщения.&lt;/b&gt;&lt;br/&gt;</translation>
+        <translation>Пустой id в элементе &quot;&amp;lt;theme&amp;gt;&quot; в теме карты:&lt;br/&gt;%1&amp;nbsp;(нажмите, чтобы показать).&lt;br/&gt;&lt;b&gt;Удалите или исправьте эту тему карты, чтобы это сообщение больше не появлялось.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="186"/>
         <source>Empty source directory in in element &quot;&amp;lt;sourcedir&amp;gt;&quot; in map theme:&lt;br/&gt;%1&amp;nbsp;(click to show).&lt;br/&gt;&lt;b&gt;Remove or repair this map theme to avoid this message.&lt;/b&gt;&lt;br/&gt;</source>
-        <translation>Пустой исходный каталог в элементе &quot;&amp;lt;sourcedir&amp;gt;&quot; в теме карты:&lt;br/&gt;%1&amp;nbsp;(нажмите, чтобы показать).&lt;br/&gt;&lt;b&gt;Удалите или исправьте эту тему карты, чтобы избавиться от этого сообщения.&lt;/b&gt;&lt;br/&gt;</translation>
+        <translation>Пустой исходный каталог в элементе &quot;&amp;lt;sourcedir&amp;gt;&quot; в теме карты:&lt;br/&gt;%1&amp;nbsp;(нажмите, чтобы показать).&lt;br/&gt;&lt;b&gt;Удалите или исправьте эту тему карты, чтобы это сообщение больше не появлялось.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="195"/>
         <source>Invalid target &quot;%1&quot; in element &quot;&amp;lt;target&amp;gt;&quot; in map theme:&lt;br/&gt;%2&amp;nbsp;(click to show).&lt;br/&gt;Element must contain text &quot;earth&quot;.&lt;br/&gt;&lt;b&gt;Remove or repair this map theme to avoid this message.&lt;/b&gt;&lt;br/&gt;</source>
-        <translation>Недопустимая цель &quot;%1&quot; в элементе &quot;&amp;lt;target&amp;gt;&quot; в теме карты:&lt;br/&gt;%2&amp;nbsp;(нажмите, чтобы показать).&lt;br/&gt;Элемент должен содержать текст &quot;earth&quot;.&lt;br/&gt;&lt;b&gt;Удалите или исправьте эту тему карты, чтобы избавиться от этого сообщения.&lt;/b&gt;&lt;br/&gt;</translation>
+        <translation>Недопустимая цель &quot;%1&quot; в элементе &quot;&amp;lt;target&amp;gt;&quot; в теме карты:&lt;br/&gt;%2&amp;nbsp;(нажмите, чтобы показать).&lt;br/&gt;Элемент должен содержать текст &quot;earth&quot;.&lt;br/&gt;&lt;b&gt;Удалите или исправьте эту тему карты, чтобы это сообщение больше не появлялось.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="218"/>
         <source>Map theme&lt;br/&gt;%1&amp;nbsp;(click to show)&lt;br/&gt;was rejected since the service is discontinued.&lt;br/&gt;&lt;b&gt;Remove this map theme to avoid this message.&lt;/b&gt;&lt;br/&gt;</source>
-        <translation>Тема карты&lt;br/&gt;%1&amp;nbsp;(нажмите, чтобы показать)&lt;br/&gt;отклонена, так как сервис прекратил работу.&lt;br/&gt;&lt;b&gt;Удалите эту тему карты, чтобы избавиться от этого сообщения.&lt;/b&gt;&lt;br/&gt;</translation>
+        <translation>Тема карты&lt;br/&gt;%1&amp;nbsp;(нажмите, чтобы показать)&lt;br/&gt;отклонена, так как сервис прекратил работу.&lt;br/&gt;&lt;b&gt;Удалите эту тему карты, чтобы это сообщение больше не появлялось.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="231"/>
         <source>Map theme&lt;br/&gt;%1&amp;nbsp;(click to show)&lt;br/&gt;has an invalid shortcut &quot;%2&quot;. Only &quot;Ctrl+Alt+NUMBER&quot; allowed.&lt;br/&gt;&lt;b&gt;Remove this map theme or adjust element &quot;&amp;lt;shortcut&amp;gt;&quot; avoid this message.&lt;/b&gt;&lt;br/&gt;</source>
-        <translation>У темы карты&lt;br/&gt;%1&amp;nbsp;(нажмите, чтобы показать)&lt;br/&gt;недопустимое сочетание клавиш &quot;%2&quot;. Разрешено только &quot;Ctrl+Alt+ЦИФРА&quot;.&lt;br/&gt;&lt;b&gt;Удалите эту тему карты или исправьте элемент &quot;&amp;lt;shortcut&amp;gt;&quot;, чтобы избавиться от этого сообщения.&lt;/b&gt;&lt;br/&gt;</translation>
+        <translation>У темы карты&lt;br/&gt;%1&amp;nbsp;(нажмите, чтобы показать)&lt;br/&gt;недопустимое сочетание клавиш &quot;%2&quot;. Разрешено только &quot;Ctrl+Alt+ЦИФРА&quot;.&lt;br/&gt;&lt;b&gt;Удалите эту тему карты или исправьте элемент &quot;&amp;lt;shortcut&amp;gt;&quot;, чтобы это сообщение больше не появлялось.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="242"/>
         <source>Map theme&lt;br/&gt;%1&amp;nbsp;(click to show)&lt;br/&gt;has a duplicate shortcut &quot;%2&quot;.&lt;br/&gt;&lt;b&gt;Remove this map theme or adjust element &quot;&amp;lt;shortcut&amp;gt;&quot; avoid this message.&lt;/b&gt;&lt;br/&gt;</source>
-        <translation>У темы карты&lt;br/&gt;%1&amp;nbsp;(нажмите, чтобы показать)&lt;br/&gt;повторяющееся сочетание клавиш &quot;%2&quot;.&lt;br/&gt;&lt;b&gt;Удалите эту тему карты или исправьте элемент &quot;&amp;lt;shortcut&amp;gt;&quot;, чтобы избавиться от этого сообщения.&lt;/b&gt;&lt;br/&gt;</translation>
+        <translation>У темы карты&lt;br/&gt;%1&amp;nbsp;(нажмите, чтобы показать)&lt;br/&gt;повторяющееся сочетание клавиш &quot;%2&quot;.&lt;br/&gt;&lt;b&gt;Удалите эту тему карты или исправьте элемент &quot;&amp;lt;shortcut&amp;gt;&quot;, чтобы это сообщение больше не появлялось.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="308"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;Found errors in map %2:&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;&lt;ul&gt;&lt;li&gt;%1&lt;/li&gt;&lt;/ul&gt;&lt;/p&gt;&lt;p&gt;Ignoring duplicate, incorrect or rejected %2.&lt;/p&gt;&lt;p&gt;Note that all other valid map themes are loaded and can be used despite this message.&lt;/p&gt;&lt;p&gt;Restart Little Navmap after fixing the issues.&lt;/p&gt;</source>
-        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Найдены ошибки в %2 карты:&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;&lt;ul&gt;&lt;li&gt;%1&lt;/li&gt;&lt;/ul&gt;&lt;/p&gt;&lt;p&gt;Повторяющиеся, неверные или отклонённые %2 игнорируются.&lt;/p&gt;&lt;p&gt;Все остальные допустимые темы карты загружены и могут использоваться, несмотря на это сообщение.&lt;/p&gt;&lt;p&gt;Перезапустите Little Navmap после исправления проблем.&lt;/p&gt;</translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Найдены ошибки (%2):&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;&lt;ul&gt;&lt;li&gt;%1&lt;/li&gt;&lt;/ul&gt;&lt;/p&gt;&lt;p&gt;Повторяющиеся, неверные или отклонённые (%2) игнорируются.&lt;/p&gt;&lt;p&gt;Все остальные допустимые темы карты загружены и могут использоваться, несмотря на это сообщение.&lt;/p&gt;&lt;p&gt;Перезапустите Little Navmap после исправления проблем.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="384"/>
@@ -19992,7 +20010,7 @@ Go to menu &quot;Tools&quot; -&gt; &quot;Options&quot; and then to page &quot;Ma
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="876"/>
         <source>&lt;p&gt;The map theme &quot;%1&quot; requires additional information.&lt;/p&gt;&lt;p&gt;You have to create an account at the related website and then create an username, an access key, API key or a token.&lt;br/&gt;Most of these services offer a free plan, while others require a small fee.&lt;/p&gt;&lt;p&gt;Then go to menu &quot;Tools&quot; -&gt; &quot;Options&quot; and to page &quot;Map Theme Keys&quot; in Little Navmap and enter the information for the key or keys below:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;%2&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;You cannot use the map until this is done.&lt;/p&gt;%3</source>
-        <translation>&lt;p&gt;Теме карты &quot;%1&quot; нужна дополнительная информация.&lt;/p&gt;&lt;p&gt;Создайте учётную запись на соответствующем сайте, а затем имя пользователя, ключ доступа, ключ API или токен.&lt;br/&gt;У большинства сервисов есть бесплатный тариф, другие требуют небольшую плату.&lt;/p&gt;&lt;p&gt;Затем откройте в Little Navmap меню &quot;Инструменты&quot; -&gt; &quot;Параметры&quot;, страницу &quot;Ключи тем карты&quot;, и введите данные для ключа или ключей ниже:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;%2&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Пока это не сделано, карту использовать нельзя.&lt;/p&gt;%3</translation>
+        <translation>&lt;p&gt;Теме карты &quot;%1&quot; нужна дополнительная информация.&lt;/p&gt;&lt;p&gt;Зарегистрируйтесь на сайте этого сервиса и получите там имя пользователя, ключ доступа, ключ API или токен.&lt;br/&gt;У большинства сервисов есть бесплатный тариф, некоторые берут небольшую плату.&lt;/p&gt;&lt;p&gt;Затем откройте в Little Navmap меню &quot;Инструменты&quot; -&gt; &quot;Параметры&quot;, страницу &quot;Ключи тем карты&quot;, и введите данные для ключа или ключей ниже:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;%2&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Пока это не сделано, карту использовать нельзя.&lt;/p&gt;%3</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="884"/>
@@ -20032,13 +20050,13 @@ Go to menu &quot;Tools&quot; -&gt; &quot;Options&quot; and then to page &quot;Ma
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="996"/>
         <source>Directory is valid. %1 %2 found.</source>
-        <translation>Каталог допустим. Найдено: %1 %2.</translation>
+        <translation>Каталог допустим. Найдено: %1 (%2).</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="313"/>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="996"/>
         <source>map themes</source>
-        <translation>тем карты</translation>
+        <translation>темы карты</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapthemehandler.cpp" line="170"/>
@@ -20070,211 +20088,217 @@ Go to menu &quot;Tools&quot; -&gt; &quot;Options&quot; and then to page &quot;Ma
 <context>
     <name>MapVisible</name>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="78"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="87"/>
         <source>Currently shown on map:</source>
         <translation>Сейчас на карте:</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="96"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="105"/>
         <source>hard (H)</source>
         <oldsource> hard runways (H)</oldsource>
         <translation>твёрдое (H)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="89"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="98"/>
         <source>AP</source>
         <translation>AP</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="196"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="205"/>
         <source>VOR (V)</source>
         <translation>VOR (V)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="202"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="211"/>
         <source>NDB (N)</source>
         <translation>NDB (N)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="214"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="223"/>
         <source>ILS (I)</source>
         <translation>ILS (I)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="58"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="57"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;The currently selected scenery database for the simulator is empty.&lt;br/&gt;Showing Navigraph database with AIRAC cycle %1.&lt;br/&gt;Go to: Main menu -&amp;gt; &quot;Scenery Library&quot; -&amp;gt; &quot;Load Scenery Library&quot; or press &lt;code&gt;Ctrl+Shift+L&lt;/code&gt;.&lt;br/&gt;Then select a simulator and press &quot;Load&quot;.&lt;/p&gt;</source>
         <comment>Keep instructions in sync with translated menus and shortcuts</comment>
         <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Выбранная база сцен симулятора пуста.&lt;br/&gt;Показывается база Navigraph с циклом AIRAC %1.&lt;br/&gt;Откройте: главное меню -&amp;gt; &quot;Библиотека сцен&quot; -&amp;gt; &quot;Загрузить библиотеку сцен&quot; или нажмите &lt;code&gt;Ctrl+Shift+L&lt;/code&gt;.&lt;br/&gt;Затем выберите симулятор и нажмите &quot;Загрузить&quot;.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="76"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="56"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="68"/>
+        <source>Database problem. Click here for details.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/mapgui/mapvisible.cpp" line="85"/>
         <source>Click &quot;Reset Display Settings&quot; in menu &quot;View&quot; to restore to defaults.</source>
         <translation>Нажмите &quot;Сбросить настройки отображения&quot; в меню &quot;Вид&quot;, чтобы вернуть значения по умолчанию.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="97"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="106"/>
         <source>H</source>
         <comment>Runway surface</comment>
         <translation>H</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="103"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="112"/>
         <source>S</source>
         <comment>Runway surface</comment>
         <translation>S</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="136"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="145"/>
         <source>E</source>
         <comment>Airport status</comment>
         <translation>E</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="142"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="151"/>
         <source>O</source>
         <comment>Airport status</comment>
         <translation>O</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="150"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="159"/>
         <source>L</source>
         <comment>Airport status</comment>
         <translation>L</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="158"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="167"/>
         <source>P</source>
         <comment>Airport status</comment>
         <translation>P</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="164"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="173"/>
         <source>C</source>
         <comment>Airport status</comment>
         <translation>C</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="170"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="179"/>
         <source>M</source>
         <comment>Airport status</comment>
         <translation>M</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="176"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="185"/>
         <source>AZ</source>
         <comment>Airport status</comment>
         <translation>AZ</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="181"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="190"/>
         <source>AF</source>
         <comment>Airport status</comment>
         <translation>AF</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="195"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="204"/>
         <source>V</source>
         <comment>Navaid short type</comment>
         <translation>V</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="201"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="210"/>
         <source>N</source>
         <comment>Navaid short type</comment>
         <translation>N</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="207"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="216"/>
         <source>W</source>
         <comment>Navaid short type</comment>
         <translation>W</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="213"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="222"/>
         <source>I</source>
         <comment>Navaid short type</comment>
         <translation>I</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="219"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="228"/>
         <source>G</source>
         <comment>Navaid short type</comment>
         <translation>G</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="225"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="234"/>
         <source>LA</source>
         <comment>Airway short type</comment>
         <translation>LA</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="231"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="240"/>
         <source>HA</source>
         <comment>Airway short type</comment>
         <translation>HA</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="237"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="246"/>
         <source>T</source>
         <comment>Track short indicator</comment>
         <translation>T</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="243"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="252"/>
         <source>H</source>
         <comment>Holding short indicator</comment>
         <translation>H</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="342"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="351"/>
         <source>A&gt;</source>
         <comment>Aircraft indicator</comment>
         <translation>A&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="347"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="356"/>
         <source>A</source>
         <comment>Aircraft indicator</comment>
         <translation>A</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="353"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="362"/>
         <source>G</source>
         <comment>Aircraft indicator</comment>
         <translation>G</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="363"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="372"/>
         <source>S&gt;</source>
         <comment>Ship indicator</comment>
         <translation>S&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="368"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="377"/>
         <source>S</source>
         <comment>Ship indicator</comment>
         <translation>S</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="387"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="396"/>
         <source>AW</source>
         <comment>Airport weather indicator</comment>
         <translation>AW</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="397"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="406"/>
         <source>W</source>
         <comment>Wind indicator</comment>
         <translation>W</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="405"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="414"/>
         <source>F</source>
         <comment>Flight plan indicator</comment>
         <translation>F</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="411"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="420"/>
         <source>T</source>
         <comment>Trail indicator</comment>
         <translation>T</translation>
@@ -20284,348 +20308,353 @@ Go to menu &quot;Tools&quot; -&gt; &quot;Options&quot; and then to page &quot;Ma
         <translation type="vanished">Метки карты: </translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="442"/>
-        <location filename="../src/mapgui/mapvisible.cpp" line="448"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="451"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="457"/>
         <source> — </source>
         <oldsource>—</oldsource>
         <translation> — </translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="88"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="97"/>
         <source>Airports (AP): </source>
         <translation>Аэропорты (AP): </translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="102"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="69"/>
+        <source>&lt;p style=&apos;white-space:pre&apos;&gt;A navdata update was found in your MSFS scenery library but no update has been installed in %1.&lt;br/&gt;Quit the program and install the navdata update in %1 using the Navigraph FMS Data Manager to fix this.&lt;/p&gt;</source>
+        <comment>Keep instructions in sync with translated menus and shortcuts</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/mapgui/mapvisible.cpp" line="111"/>
         <source>soft (S)</source>
         <translation>мягкое (S)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="108"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="117"/>
         <source>water (W)</source>
         <translation>водное (W)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="109"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="118"/>
         <source>W</source>
         <comment>Runway surface</comment>
         <translation>W</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="112"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="121"/>
         <source>With </source>
         <translation>С </translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="112"/>
-        <location filename="../src/mapgui/mapvisible.cpp" line="185"/>
-        <location filename="../src/mapgui/mapvisible.cpp" line="418"/>
-        <location filename="../src/mapgui/mapvisible.cpp" line="423"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="121"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="194"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="427"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="432"/>
         <source>, </source>
         <translation>, </translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="112"/>
-        <location filename="../src/mapgui/mapvisible.cpp" line="185"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="121"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="194"/>
         <source> and </source>
         <translation> и </translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="112"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="121"/>
         <source> runways.</source>
         <translation> ВПП.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="135"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="144"/>
         <source>empty with zero rating (E)</source>
         <translation>пустые с нулевым рейтингом (E)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="141"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="150"/>
         <source>heliports (O)</source>
         <translation>вертодромы (O)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="146"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="155"/>
         <source>unlighted</source>
         <translation>без освещения</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="149"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="158"/>
         <source>only lighted (L)</source>
         <translation>только с освещением (L)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="154"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="163"/>
         <source>without procedure</source>
         <oldsource>without approach procedure</oldsource>
         <translation>без схем</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="157"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="166"/>
         <source>only with procedure (P)</source>
         <oldsource>only with approach procedure (P)</oldsource>
-        <translation>только с схемами (P)</translation>
+        <translation>только со схемами (P)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="163"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="172"/>
         <source>closed (C)</source>
         <translation>закрытые (C)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="169"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="178"/>
         <source>military (M)</source>
         <translation>военные (M)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="175"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="184"/>
         <source>add-on overrides zoom (AZ)</source>
         <oldsource>add-on display forced (A)</oldsource>
         <translation>дополнения поверх масштаба (AZ)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="180"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="189"/>
         <source>add-on overrides zoom and filter (AF)</source>
         <translation>дополнения поверх масштаба и фильтра (AF)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="185"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="194"/>
         <source>Showing </source>
         <translation>Показаны </translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="185"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="194"/>
         <source>.</source>
         <translation>.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="208"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="217"/>
         <source>Waypoints (W)</source>
         <translation>Путевые точки (W)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="220"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="229"/>
         <source>GLS (G)</source>
         <translation>GLS (G)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="232"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="241"/>
         <source>High Airways (HA)</source>
         <oldsource>Jet Airways (JA)</oldsource>
         <translation>Верхние трассы (HA)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="238"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="247"/>
         <source>Tracks (T)</source>
         <translation>Треки (T)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="383"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="392"/>
         <source>Airport weather source (AW): </source>
         <translation>Источник погоды аэропортов (AW): </translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="393"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="402"/>
         <source>Wind shown (W): </source>
         <translation>Показан ветер (W): </translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="423"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="432"/>
         <source>Markers: </source>
         <translation>Метки: </translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="445"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="454"/>
         <source>/</source>
         <translation>/</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="448"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="457"/>
         <source>Nothing shown. Zoom in to see map features.</source>
         <translation>Ничего не показано. Увеличьте масштаб, чтобы увидеть объекты карты.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="226"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="235"/>
         <source>Low Airways (LA)</source>
         <oldsource>Victor Airways (VA)</oldsource>
         <translation>Нижние трассы (LA)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="244"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="253"/>
         <source>Holdings (H)</source>
         <translation>Зоны ожидания (H)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="249"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="258"/>
         <source>MSA</source>
         <translation>MSA</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="250"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="259"/>
         <source>MSA Sectors (MSA)</source>
         <oldsource>Airport MSA (MSA)</oldsource>
         <translation>Секторы MSA (MSA)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="255"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="264"/>
         <source>MORA</source>
         <translation>MORA</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="256"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="265"/>
         <source>MORA Grid (MORA)</source>
         <translation>Сетка MORA (MORA)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="275"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="284"/>
         <source>ICAO</source>
         <translation>ИКАО</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="276"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="285"/>
         <source>Class A-E (ICAO)</source>
         <translation>Класс A-E (ИКАО)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="281"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="290"/>
         <source>F,G</source>
         <oldsource>FIR</oldsource>
         <translation>F,G</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="293"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="302"/>
         <source>RSTR</source>
         <translation>RSTR</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="294"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="303"/>
         <source>Restricted (RSTR)</source>
         <translation>Ограничения (RSTR)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="299"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="308"/>
         <source>SPEC</source>
         <translation>SPEC</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="300"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="309"/>
         <source>Special (SPEC)</source>
         <translation>Особые (SPEC)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="305"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="314"/>
         <source>OTR</source>
         <translation>OTR</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="306"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="315"/>
         <source>Centers and others (OTR)</source>
         <translation>Центры и прочее (OTR)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="313"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="322"/>
         <source>Navaids: </source>
         <translation>Радионавигация: </translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="319"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="328"/>
         <source>Airspace Groups: </source>
         <translation>Группы воздушных пространств: </translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="374"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="383"/>
         <source>%1 Clients / Aircraft</source>
-        <translation>%1 клиенты / ВС</translation>
+        <translation>%1 клиенты / воздушные суда</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="377"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="386"/>
         <source>AI / Multiplayer / online client: </source>
         <oldsource>AI / multiplayer / online client: </oldsource>
-        <translation>ИИ / сетевая игра / онлайн-клиент: </translation>
+        <translation>Другие суда / онлайн-клиенты: </translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="318"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="327"/>
         <source>Airspaces: </source>
         <translation>Воздушные пространства: </translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="57"/>
         <source>Database is empty</source>
-        <translation>База данных пуста</translation>
+        <translation type="vanished">База данных пуста</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="282"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="291"/>
         <source>Class F and/or G</source>
         <translation>Класс F и/или G</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="287"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="296"/>
         <source>FIR,UIR</source>
         <translation>FIR,UIR</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="288"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="297"/>
         <source>Flight and/or Upper Information Regions</source>
         <translation>Районы полётной информации нижние и/или верхние</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="320"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="329"/>
         <source>Airspace Sources: </source>
         <translation>Источники воздушных пространств: </translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="341"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="350"/>
         <source>Aircraft &gt; %1 ft</source>
-        <translation>ВС &gt; %1 фут</translation>
+        <translation>Воздушное судно &gt; %1 фут</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="346"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="355"/>
         <source>Aircraft</source>
         <translation>Воздушное судно</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="352"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="361"/>
         <source> on ground</source>
         <translation> на земле</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="362"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="371"/>
         <source>Ships &gt; %1 ft</source>
-        <translation>Суда &gt; %1 фут</translation>
+        <translation>Морские суда &gt; %1 фут</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="367"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="376"/>
         <source>Ships</source>
-        <translation>Суда</translation>
+        <translation>Морские суда</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="394"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="403"/>
         <source> Wind source: </source>
         <translation> Источник ветра: </translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="404"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="413"/>
         <source>Flight plan (F)</source>
         <translation>План полёта (F)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="410"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="419"/>
         <source>Aircraft trail (T)</source>
         <oldsource>Aircraft track (T)</oldsource>
-        <translation>След ВС (T)</translation>
+        <translation>След воздушного судна (T)</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="418"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="427"/>
         <source>Userpoints: </source>
         <translation>Пользовательские точки: </translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapvisible.cpp" line="429"/>
-        <location filename="../src/mapgui/mapvisible.cpp" line="431"/>
-        <location filename="../src/mapgui/mapvisible.cpp" line="433"/>
-        <location filename="../src/mapgui/mapvisible.cpp" line="435"/>
-        <location filename="../src/mapgui/mapvisible.cpp" line="437"/>
-        <location filename="../src/mapgui/mapvisible.cpp" line="439"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="438"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="440"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="442"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="444"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="446"/>
+        <location filename="../src/mapgui/mapvisible.cpp" line="448"/>
         <source>,</source>
         <translation>,</translation>
     </message>
@@ -20633,277 +20662,277 @@ Go to menu &quot;Tools&quot; -&gt; &quot;Options&quot; and then to page &quot;Ma
 <context>
     <name>MapWidget</name>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="400"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="401"/>
         <source>Map position history next.</source>
         <translation>История позиций карты: вперёд.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="417"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="418"/>
         <source>Map position history back.</source>
         <translation>История позиций карты: назад.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2078"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2079"/>
         <source>Attach Measurement Line to &amp;%1</source>
         <translation>Прикрепить линию измерения к &amp;%1</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2096"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2097"/>
         <source>Attach Range Rings Line to &amp;%1</source>
-        <translation>Прикрепить кольца дальности к &amp;%1</translation>
+        <translation>Прикрепить радиус дальности к &amp;%1</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2114"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2115"/>
         <source>Attach Holding to &amp;%1</source>
         <translation>Прикрепить зону ожидания к &amp;%1</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2537"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2538"/>
         <source>Airport %1 not found.
 Traffic Pattern is not valid.</source>
         <translation>Аэропорт %1 не найден.
-Схема движения недействительна.</translation>
+Схема полёта по кругу недействительна.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2602"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2603"/>
         <source>&amp;Add %1 to Flight Plan</source>
         <translation>&amp;Добавить %1 в план полёта</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2604"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2605"/>
         <source>&amp;Insert %1 to Flight Plan</source>
         <translation>&amp;Вставить %1 в план полёта</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2606"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2607"/>
         <source>Append %1 to &amp;Flight Plan</source>
         <translation>Дописать %1 в &amp;план полёта</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2732"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2733"/>
         <source>selected Position</source>
         <translation>выбранная позиция</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2739"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2740"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Отмена</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2916"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2917"/>
         <source>${clickdrag} to add measurement line.</source>
         <translation>${clickdrag} — добавить линию измерения.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2920"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2921"/>
         <source>Press ${cancel} to cancel dragging.</source>
         <translation>${cancel} — отменить перетаскивание.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2925"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2926"/>
         <source>${clickdrag} to move, ${editclick} to edit or ${delclick} to delete flight plan position.</source>
         <translation>${clickdrag} — переместить, ${editclick} — изменить, ${delclick} — удалить позицию плана полёта.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2927"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2928"/>
         <source>${editclick} to edit or ${delclick} to delete flight plan position.</source>
         <translation>${editclick} — изменить, ${delclick} — удалить позицию плана полёта.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2931"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2932"/>
         <source>${delclick} to delete flight plan position or procedure.</source>
         <translation>${delclick} — удалить позицию плана полёта или схему.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2933"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2934"/>
         <source>${clickdrag} to add new flight plan position.</source>
         <translation>${clickdrag} — добавить новую позицию плана полёта.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2937"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2938"/>
         <source>${clickdrag} to move, ${editclick} to edit or ${delclick} to delete measurement line.</source>
         <translation>${clickdrag} — переместить, ${editclick} — изменить, ${delclick} — удалить линию измерения.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2939"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2940"/>
         <source>${editclick} to edit or ${delclick} to delete measurement line.</source>
         <translation>${editclick} — изменить, ${delclick} — удалить линию измерения.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2949"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2950"/>
         <source>${clickdrag} to move, ${editclick} to edit or ${delclick} to delete range rings.</source>
-        <translation>${clickdrag} — переместить, ${editclick} — изменить, ${delclick} — удалить кольца дальности.</translation>
+        <translation>${clickdrag} — переместить, ${editclick} — изменить, ${delclick} — удалить радиус дальности.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2951"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2952"/>
         <source>${editclick} to edit or ${delclick} to delete range rings.</source>
-        <translation>${editclick} — изменить, ${delclick} — удалить кольца дальности.</translation>
+        <translation>${editclick} — изменить, ${delclick} — удалить радиус дальности.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2954"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2955"/>
         <source>${delclick} to delete navaid range ring.</source>
-        <translation>${delclick} — удалить кольцо дальности радионавигации.</translation>
+        <translation>${delclick} — удалить радиус дальности радионавигации.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2959"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2960"/>
         <source>${clickdrag} to move, ${editclick} to edit or ${delclick} to delete holding.</source>
         <translation>${clickdrag} — переместить, ${editclick} — изменить, ${delclick} — удалить зону ожидания.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2961"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2962"/>
         <source>${editclick} to edit or ${delclick} to delete holding.</source>
         <translation>${editclick} — изменить, ${delclick} — удалить зону ожидания.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2964"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2965"/>
         <source>${editclick} to edit or ${delclick} to delete traffic pattern.</source>
         <translation>${editclick} — изменить, ${delclick} — удалить схему полёта по кругу.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2966"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2967"/>
         <source>${delclick} to delete MSA Diagram.</source>
         <translation>${delclick} — удалить диаграмму MSA.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2970"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2971"/>
         <source>${clickdrag} to move, ${editclick} to edit or ${delclick} to delete userpoint.</source>
         <translation>${clickdrag} — переместить, ${editclick} — изменить, ${delclick} — удалить пользовательскую точку.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2972"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2973"/>
         <source>${editclick} to edit or ${delclick} to delete userpoint.</source>
         <translation>${editclick} — изменить, ${delclick} — удалить пользовательскую точку.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2975"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2976"/>
         <source>${editclick} to edit or ${delclick} to delete logbook entry.</source>
         <translation>${editclick} — изменить, ${delclick} — удалить запись журнала.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2979"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2980"/>
         <source>${editclick} to edit, ${delclick} to delete or ${clickdrag} to move a marker, userpoint or flight plan point or leg.</source>
         <translation>${editclick} — изменить, ${delclick} — удалить, ${clickdrag} — переместить метку, пользовательскую точку, точку или участок плана полёта.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2982"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2983"/>
         <source>${editclick} to edit or ${delclick} to delete marker, userpoint or flight plan point or leg.</source>
         <translation>${editclick} — изменить, ${delclick} — удалить метку, пользовательскую точку, точку или участок плана полёта.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2983"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2984"/>
         <source>&lt;br/&gt;&lt;small&gt;&lt;b&gt;Right-Click&lt;/b&gt; here to change this help overlay. &lt;b&gt;Right-Click&lt;/b&gt; on map objects for context menu.&lt;/small&gt;</source>
         <translation>&lt;br/&gt;&lt;small&gt;&lt;b&gt;Правый щелчок&lt;/b&gt; здесь — настроить эту справку. &lt;b&gt;Правый щелчок&lt;/b&gt; по объектам карты — контекстное меню.&lt;/small&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2988"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2989"/>
         <source>&lt;b&gt;Click and drag&lt;/b&gt;</source>
         <translation>&lt;b&gt;Щелчок и перетаскивание&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2989"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2990"/>
         <source>&lt;b&gt;Alt+Click&lt;/b&gt;</source>
         <translation>&lt;b&gt;Alt+щелчок&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2990"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2991"/>
         <source>&lt;b&gt;Delete+Click&lt;/b&gt;</source>
         <translation>&lt;b&gt;Delete+щелчок&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2991"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2992"/>
         <source>&lt;b&gt;Esc&lt;/b&gt; or &lt;b&gt;Right-Click&lt;/b&gt;</source>
         <translation>&lt;b&gt;Esc&lt;/b&gt; или &lt;b&gt;правый щелчок&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="3812"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="3876"/>
         <source>&lt;p&gt;Cannot zoom to a position nearby the poles in Mercator projection.&lt;br/&gt;Use Spherical instead.&lt;/p&gt;</source>
         <translation>&lt;p&gt;В проекции Меркатора нельзя увеличить масштаб у полюсов.&lt;br/&gt;Используйте сферическую проекцию.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="3815"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="3879"/>
         <source>Do not &amp;show this dialog again.</source>
         <oldsource>Do &amp;not show this dialog again.</oldsource>
         <translation>Больше &amp;не показывать этот диалог.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4206"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4269"/>
         <source>Added traffic pattern for %1.</source>
         <translation>Добавлена схема полёта по кругу для %1.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4244"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4307"/>
         <source>Added hold.</source>
         <translation>Зона ожидания добавлена.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4255"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4318"/>
         <source>Holding removed from map.</source>
         <translation>Зона ожидания убрана с карты.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4275"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4338"/>
         <source>Added MSA diagram.</source>
         <translation>Диаграмма MSA добавлена.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4286"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4349"/>
         <source>MSA sector diagram removed from map.</source>
         <oldsource>Airport MSA removed from map.</oldsource>
         <translation>Диаграмма секторов MSA убрана с карты.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4310"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4373"/>
         <source>Showing last aircraft trail position.</source>
-        <translation>Показ последней позиции следа ВС.</translation>
+        <translation>Показ последней позиции следа воздушного судна.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4326"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4389"/>
         <source>Showing distance search center.</source>
         <translation>Показан центр поиска по расстоянию.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4345"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4408"/>
         <source>Showing home position.</source>
         <translation>Показана домашняя позиция.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4390"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4453"/>
         <source>Showing coordinates.</source>
         <translation>Показаны координаты.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4408"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4471"/>
         <source>Distance search center position changed.</source>
         <translation>Позиция центра поиска по расстоянию изменена.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4417"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4480"/>
         <source>Changed home position.</source>
         <translation>Домашняя позиция изменена.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4616"/>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4623"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4679"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4686"/>
         <source>—</source>
         <translation>—</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4630"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4693"/>
         <source>Detail %1/%2</source>
         <translation>Детализация %1/%2</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4652"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4715"/>
         <source>User aircraft trail replaced.</source>
-        <translation>След ВС пользователя заменён.</translation>
+        <translation>След воздушного судна пользователя заменён.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4674"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4737"/>
         <source>User aircraft trail appended.</source>
-        <translation>След ВС пользователя дописан.</translation>
+        <translation>След воздушного судна пользователя дописан.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="1378"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="1379"/>
         <source>Showing on map.</source>
         <translation>Показано на карте.</translation>
     </message>
@@ -20912,59 +20941,59 @@ Traffic Pattern is not valid.</source>
         <translation type="vanished">Добавлена схема полёта по кругу аэродрома для %1.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4217"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4280"/>
         <source>Traffic pattern removed from map.</source>
-        <translation>Схема движения убрана с карты.</translation>
+        <translation>Схема полёта по кругу убрана с карты.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="598"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="599"/>
         <source>Jumped back to aircraft.</source>
-        <translation>Возврат к ВС.</translation>
+        <translation>Возврат к воздушному судну.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="2715"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="2716"/>
         <source>More ...</source>
         <translation>Ещё ...</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4598"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4661"/>
         <source>Range ring removed from map.</source>
-        <translation>Кольцо дальности убрано с карты.</translation>
+        <translation>Радиус дальности убран с карты.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4606"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4669"/>
         <source>Measurement line removed from map.</source>
         <translation>Линия измерения убрана с карты.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4465"/>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4547"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4528"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4610"/>
         <source>Added range rings for %1.</source>
-        <translation>Добавлены кольца дальности для %1.</translation>
+        <translation>Добавлен радиус дальности для %1.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="348"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="349"/>
         <source>Exit fullscreen mode</source>
         <translation>Выйти из полноэкранного режима</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="349"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="350"/>
         <source>Leave fullscreen mode and restore normal window layout</source>
         <translation>Выйти из полноэкранного режима и восстановить обычное расположение окон</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4362"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4425"/>
         <source>Coordinates copied to clipboard.</source>
         <translation>Координаты скопированы в буфер обмена.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4504"/>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4549"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4567"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4612"/>
         <source>Added range rings for position.</source>
-        <translation>Добавлены кольца дальности для позиции.</translation>
+        <translation>Добавлен радиус дальности для позиции.</translation>
     </message>
     <message>
-        <location filename="../src/mapgui/mapwidget.cpp" line="4631"/>
+        <location filename="../src/mapgui/mapwidget.cpp" line="4694"/>
         <source>Map detail level changed.</source>
         <translation>Детализация карты изменена.</translation>
     </message>
@@ -21019,7 +21048,7 @@ Traffic Pattern is not valid.</source>
         <translation type="vanished">&lt;p&gt;&lt;b&gt;%1 в прошлый раз завершился некорректно.&lt;/b&gt;&lt;br/&gt;Скорее всего, это был сбой.&lt;/p&gt;&lt;p&gt;Создан отчёт о сбое, он сохранён вместе со всеми связанными файлами в Zip-архиве.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(щёлкните, чтобы показать файл в файловом менеджере)&lt;/p&gt;&lt;p&gt;Можно отправить этот файл автору %1 для изучения сбоя.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Перед отправкой отчёта убедитесь, что используете последнюю версию %1, и опишите все шаги для воспроизведения проблемы.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;%3&lt;/p&gt;&lt;p&gt;&lt;b&gt;Выберите, что пропустить для безопасного запуска, или нажмите &quot;Отмена&quot; для обычного запуска.&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1422"/>
+        <location filename="../src/app/navapp.cpp" line="1432"/>
         <source>%1 - Crash Detected</source>
         <translation>%1 - Обнаружен сбой</translation>
     </message>
@@ -21030,57 +21059,57 @@ Completely clears all settings except scenery library databases and userpoints.<
 Полностью очищает все настройки, кроме баз библиотеки сцен и пользовательских точек.</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1405"/>
+        <location filename="../src/app/navapp.cpp" line="1415"/>
         <source>&lt;p&gt;&lt;b&gt;You pressed the Ctrl key during startup of %1 to enter the safe mode.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Select options to skip for a safe start or select &quot;Continue normal Start&quot; to continue normally.&lt;/b&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Вы нажали клавишу Ctrl при запуске %1, чтобы войти в безопасный режим.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Выберите, что пропустить для безопасного запуска, или нажмите &quot;Продолжить обычный запуск&quot; для обычного запуска.&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1409"/>
+        <location filename="../src/app/navapp.cpp" line="1419"/>
         <source>&lt;p&gt;&lt;b&gt;%1 did not exit cleanly the last time.&lt;/b&gt;&lt;br/&gt;This was most likely caused by a crash.&lt;/p&gt;&lt;p&gt;A crash report has been generated and saved with all related files in a Zip archive.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(click to show file in your file manager)&lt;/p&gt;&lt;p&gt;You might want to send this file to the author of %1 to investigate the crash.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Please make sure to use the latest version of %1 before reporting a crash and describe all steps to reproduce the problem.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;%3&lt;/p&gt;&lt;p&gt;&lt;b&gt;Select options to skip for a safe start or select &quot;Continue normal Start&quot; to continue normally.&lt;/b&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;%1 в прошлый раз завершился некорректно.&lt;/b&gt;&lt;br/&gt;Скорее всего, это был сбой.&lt;/p&gt;&lt;p&gt;Создан отчёт о сбое, он сохранён вместе со всеми связанными файлами в Zip-архиве.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(щёлкните, чтобы показать файл в файловом менеджере)&lt;/p&gt;&lt;p&gt;Можно отправить этот файл автору %1 для изучения сбоя.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Перед отправкой отчёта убедитесь, что используете последнюю версию %1, и опишите все шаги для воспроизведения проблемы.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;%3&lt;/p&gt;&lt;p&gt;&lt;b&gt;Выберите, что пропустить для безопасного запуска, или нажмите &quot;Продолжить обычный запуск&quot; для обычного запуска.&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1428"/>
+        <location filename="../src/app/navapp.cpp" line="1438"/>
         <source>&amp;Reset all Settings
 Completely clears all settings except scenery library databases, the logbook and the userpoints.</source>
         <translation>&amp;Сбросить все настройки
 Полностью очищает все настройки, кроме баз библиотеки сцен, бортового журнала и пользовательских точек.</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1432"/>
+        <location filename="../src/app/navapp.cpp" line="1442"/>
         <source>Window &amp;Layout
 Resets the layout of all dock windows and the main window back to default.</source>
-        <translation>&amp;Раскладка окон
-Возвращает раскладку всех закрепляемых окон и главного окна по умолчанию.</translation>
+        <translation>&amp;Расположение окон
+Возвращает расположение всех закрепляемых окон и главного окна по умолчанию.</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1436"/>
+        <location filename="../src/app/navapp.cpp" line="1446"/>
         <source>&amp;Flight Plan, Aircraft Performance, KML and User Aircraft Trail
 Skips loading of the current files and clears the current user aircraft trail.</source>
-        <translation>&amp;План полёта, характеристики ВС, KML и след ВС пользователя
-Пропускает загрузку текущих файлов и очищает текущий след ВС пользователя.</translation>
+        <translation>&amp;План полёта, характеристики воздушного судна, KML и след воздушного судна пользователя
+Пропускает загрузку текущих файлов и очищает текущий след воздушного судна пользователя.</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1440"/>
+        <location filename="../src/app/navapp.cpp" line="1450"/>
         <source>&amp;Map Display Settings and Map Markers
 Resets all map display settings in menu &quot;View&quot; and clears all map markers.</source>
         <translation>&amp;Настройки отображения карты и метки карты
 Сбрасывает все настройки отображения карты в меню &quot;Вид&quot; и удаляет все метки карты.</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1444"/>
+        <location filename="../src/app/navapp.cpp" line="1454"/>
         <source>&amp;Information and Search
 Skips loading of search parameters and content in the information window.</source>
         <translation>&amp;Информация и поиск
 Пропускает загрузку параметров поиска и содержимого окна информации.</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1465"/>
+        <location filename="../src/app/navapp.cpp" line="1475"/>
         <source>&amp;Apply and Start</source>
         <translation>&amp;Применить и запустить</translation>
     </message>
     <message>
-        <location filename="../src/app/navapp.cpp" line="1466"/>
+        <location filename="../src/app/navapp.cpp" line="1476"/>
         <source>&amp;Continue normal Start</source>
         <translation>&amp;Продолжить обычный запуск</translation>
     </message>
@@ -21109,12 +21138,12 @@ Skips loading of search parameters and content in the information window.</sourc
     <message>
         <location filename="../src/search/navsearch.cpp" line="51"/>
         <source>&lt;p&gt;All set search conditions have to match.&lt;/p&gt;&lt;p&gt;Search tips for text fields: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Default is search for navaids that contain the entered text.&lt;/li&gt;&lt;li&gt;Use &amp;quot;*&amp;quot; as a placeholder for any text. &lt;/li&gt;&lt;li&gt;Prefix with &amp;quot;-&amp;quot; as first character to negate search.&lt;/li&gt;&lt;li&gt;Only ident field: Use double quotes like &amp;quot;TAU&amp;quot; or &amp;quot;BOMBI&amp;quot; to force exact search.&lt;/li&gt;&lt;li&gt;Only ident field: Enter a space separated list of idents to look for more than one navaid.&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;p&gt;Должны совпадать все заданные условия поиска.&lt;/p&gt;&lt;p&gt;Советы по поиску в текстовых полях: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;По умолчанию ищется радионавигация, содержащая введённый текст.&lt;/li&gt;&lt;li&gt;Используйте &amp;quot;*&amp;quot; как заменитель любого текста. &lt;/li&gt;&lt;li&gt;Поставьте &amp;quot;-&amp;quot; первым символом, чтобы инвертировать поиск.&lt;/li&gt;&lt;li&gt;Только поле идентификатора: используйте двойные кавычки, например &amp;quot;TAU&amp;quot; или &amp;quot;BOMBI&amp;quot;, для точного поиска.&lt;/li&gt;&lt;li&gt;Только поле идентификатора: введите список идентификаторов через пробел, чтобы найти несколько объектов радионавигации.&lt;/li&gt;&lt;/ul&gt;</translation>
+        <translation>&lt;p&gt;Находится только то, что подходит под все заданные условия.&lt;/p&gt;&lt;p&gt;Советы по поиску в текстовых полях: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;По умолчанию ищется радионавигация, содержащая введённый текст.&lt;/li&gt;&lt;li&gt;&amp;quot;*&amp;quot; заменяет любой текст. &lt;/li&gt;&lt;li&gt;Если первым стоит &amp;quot;-&amp;quot;, находится всё, что не подходит под этот текст.&lt;/li&gt;&lt;li&gt;Только поле идентификатора: используйте двойные кавычки, например &amp;quot;TAU&amp;quot; или &amp;quot;BOMBI&amp;quot;, для точного поиска.&lt;/li&gt;&lt;li&gt;Только поле идентификатора: введите список идентификаторов через пробел, чтобы найти несколько объектов радионавигации.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <location filename="../src/search/navsearch.cpp" line="162"/>
         <source>Ident</source>
-        <translation>Идент.</translation>
+        <translation>Код</translation>
     </message>
     <message>
         <location filename="../src/search/navsearch.cpp" line="163"/>
@@ -21144,7 +21173,7 @@ Type</source>
 Ident</source>
         <oldsource>Airport
 ICAO</oldsource>
-        <translation>Идент.
+        <translation>Код
 аэропорта</translation>
     </message>
     <message>
@@ -21170,14 +21199,14 @@ kHz/MHz</source>
         <location filename="../src/search/navsearch.cpp" line="172"/>
         <source>Mag.
 Decl.°</source>
-        <translation>Магн.
-склон.°</translation>
+        <translation>Магнитное
+склонение°</translation>
     </message>
     <message>
         <location filename="../src/search/navsearch.cpp" line="173"/>
         <source>Elev.
 %alt%</source>
-        <translation>Прев.
+        <translation>Превышение
 %alt%</translation>
     </message>
     <message>
@@ -21196,7 +21225,7 @@ Decl.°</source>
     <message>
         <location filename="../src/search/onlinecentersearch.cpp" line="45"/>
         <source>&lt;p&gt;All set search conditions have to match.&lt;/p&gt;&lt;p&gt;Search tips for text fields: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Default is search for online centers that contain the entered text.&lt;/li&gt;&lt;li&gt;Use &amp;quot;*&amp;quot; as a placeholder for any text. &lt;/li&gt;&lt;li&gt;Prefix with &amp;quot;-&amp;quot; as first character to negate search.&lt;/li&gt;&lt;li&gt;Only callsign field: Use double quotes like &amp;quot;EGGB_TWR&amp;quot; to force exact search.&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;p&gt;Должны совпадать все заданные условия поиска.&lt;/p&gt;&lt;p&gt;Советы по поиску в текстовых полях: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;По умолчанию ищутся онлайн-центры, содержащие введённый текст.&lt;/li&gt;&lt;li&gt;Используйте &amp;quot;*&amp;quot; как заменитель любого текста. &lt;/li&gt;&lt;li&gt;Поставьте &amp;quot;-&amp;quot; первым символом, чтобы инвертировать поиск.&lt;/li&gt;&lt;li&gt;Только поле позывного: используйте двойные кавычки, например &amp;quot;EGGB_TWR&amp;quot;, для точного поиска.&lt;/li&gt;&lt;/ul&gt;</translation>
+        <translation>&lt;p&gt;Находится только то, что подходит под все заданные условия.&lt;/p&gt;&lt;p&gt;Советы по поиску в текстовых полях: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;По умолчанию ищутся онлайн-центры, содержащие введённый текст.&lt;/li&gt;&lt;li&gt;&amp;quot;*&amp;quot; заменяет любой текст. &lt;/li&gt;&lt;li&gt;Если первым стоит &amp;quot;-&amp;quot;, находится всё, что не подходит под этот текст.&lt;/li&gt;&lt;li&gt;Только поле позывного: используйте двойные кавычки, например &amp;quot;EGGB_TWR&amp;quot;, для точного поиска.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <location filename="../src/search/onlinecentersearch.cpp" line="73"/>
@@ -21284,12 +21313,12 @@ Time</source>
     <message>
         <location filename="../src/search/onlineclientsearch.cpp" line="68"/>
         <source>Destination</source>
-        <translation>Пункт назначения</translation>
+        <translation>Назначение</translation>
     </message>
     <message>
         <location filename="../src/search/onlineclientsearch.cpp" line="41"/>
         <source>&lt;p&gt;All set search conditions have to match.&lt;/p&gt;&lt;p&gt;Search tips for text fields: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Default is search for online clients that contain the entered text.&lt;/li&gt;&lt;li&gt;Use &amp;quot;*&amp;quot; as a placeholder for any text. &lt;/li&gt;&lt;li&gt;Prefix with &amp;quot;-&amp;quot; as first character to negate search.&lt;/li&gt;&lt;li&gt;Only callsign field: Use double quotes like &amp;quot;TAU&amp;quot; to force exact search.&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;p&gt;Должны совпадать все заданные условия поиска.&lt;/p&gt;&lt;p&gt;Советы по поиску в текстовых полях: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;По умолчанию ищутся онлайн-клиенты, содержащие введённый текст.&lt;/li&gt;&lt;li&gt;Используйте &amp;quot;*&amp;quot; как заменитель любого текста. &lt;/li&gt;&lt;li&gt;Поставьте &amp;quot;-&amp;quot; первым символом, чтобы инвертировать поиск.&lt;/li&gt;&lt;li&gt;Только поле позывного: используйте двойные кавычки, например &amp;quot;TAU&amp;quot;, для точного поиска.&lt;/li&gt;&lt;/ul&gt;</translation>
+        <translation>&lt;p&gt;Находится только то, что подходит под все заданные условия.&lt;/p&gt;&lt;p&gt;Советы по поиску в текстовых полях: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;По умолчанию ищутся онлайн-клиенты, содержащие введённый текст.&lt;/li&gt;&lt;li&gt;&amp;quot;*&amp;quot; заменяет любой текст. &lt;/li&gt;&lt;li&gt;Если первым стоит &amp;quot;-&amp;quot;, находится всё, что не подходит под этот текст.&lt;/li&gt;&lt;li&gt;Только поле позывного: используйте двойные кавычки, например &amp;quot;TAU&amp;quot;, для точного поиска.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <location filename="../src/search/onlineclientsearch.cpp" line="70"/>
@@ -21391,7 +21420,7 @@ hh:mm</oldsource>
         <location filename="../src/search/onlineclientsearch.cpp" line="84"/>
         <source>Endurance
 hh:mm</source>
-        <translation>Запас
+        <translation>Топлива на
 ч:мм</translation>
     </message>
     <message>
@@ -21419,7 +21448,7 @@ Rating</oldsource>
     <message>
         <location filename="../src/search/onlineserversearch.cpp" line="40"/>
         <source>Ident</source>
-        <translation>Идент.</translation>
+        <translation>Код</translation>
     </message>
     <message>
         <location filename="../src/search/onlineserversearch.cpp" line="41"/>
@@ -21524,7 +21553,7 @@ Retrying again in three minutes.</source>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="703"/>
         <source>Name (Ident)</source>
-        <translation>Название (идент.)</translation>
+        <translation>Название (код)</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="707"/>
@@ -21611,7 +21640,7 @@ The label moves to keep it visible while scrolling.</source>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="820"/>
         <source>Select text labels and other options for the user aircraft.</source>
-        <translation>Выберите текстовые подписи и другие параметры для ВС пользователя.</translation>
+        <translation>Выберите текстовые подписи и другие параметры для воздушного судна пользователя.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="821"/>
@@ -21622,7 +21651,7 @@ The label moves to keep it visible while scrolling.</source>
         <location filename="../src/options/optionsdialog.cpp" line="822"/>
         <location filename="../src/options/optionsdialog.cpp" line="876"/>
         <source>Aircraft registration like &quot;N1000A&quot; or &quot;D-MABC&quot;.</source>
-        <translation>Регистрация ВС, например &quot;N1000A&quot; или &quot;D-MABC&quot;.</translation>
+        <translation>Регистрация воздушного судна, например &quot;N1000A&quot; или &quot;D-MABC&quot;.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="808"/>
@@ -21654,7 +21683,7 @@ The label moves to keep it visible while scrolling.</source>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="497"/>
         <source>Close dialog. You will likely be prompted to apply the changes.</source>
-        <translation>Закрыть диалог. Скорее всего, будет предложено применить изменения.</translation>
+        <translation>Закрыть окно. Если вы что-то изменили, программа предложит применить изменения.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="498"/>
@@ -21736,12 +21765,12 @@ Move the dialog window aside to see changes in the main window or the map.</sour
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="619"/>
         <source>Map Aircraft Trail</source>
-        <translation>След ВС на карте</translation>
+        <translation>След воздушного судна на карте</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="620"/>
         <source>Edit display of the user aircraft trail and number of trail points.</source>
-        <translation>Изменение отображения следа ВС пользователя и числа точек следа.</translation>
+        <translation>Изменение отображения следа воздушного судна пользователя и числа точек следа.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="624"/>
@@ -21756,7 +21785,7 @@ Move the dialog window aside to see changes in the main window or the map.</sour
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="661"/>
         <source>Update and movement options for the user aircraft.</source>
-        <translation>Параметры обновления и движения ВС пользователя.</translation>
+        <translation>Параметры обновления и движения воздушного судна пользователя.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="666"/>
@@ -21771,10 +21800,10 @@ The label is fixed. Course also depends on
 VOR calibrated declination and
 is colored blue if related to VOR.
 Not shown at procedure legs.</source>
-        <translation>Показывать начальный и конечный магнитный курс по ортодромии
+        <translation>Показывать начальный и конечный магнитный курс по кратчайшему пути
 в начале и конце участков плана полёта.
 Подпись неподвижна. Курс также зависит от
-калиброванного склонения VOR и
+заданного для VOR склонения и
 выделяется синим, если связан с VOR.
 Не показывается на участках схем.</translation>
     </message>
@@ -21783,7 +21812,7 @@ Not shown at procedure legs.</source>
         <source>Display great circle initial and final true course at
 the start and end of flight plan legs.
 The label is fixed. Not shown at procedure legs.</source>
-        <translation>Показывать начальный и конечный истинный курс по ортодромии
+        <translation>Показывать начальный и конечный истинный курс по кратчайшему пути
 в начале и конце участков плана полёта.
 Подпись неподвижна. Не показывается на участках схем.</translation>
     </message>
@@ -21830,7 +21859,7 @@ The label is fixed. Not shown at procedure legs.</source>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="825"/>
         <source>Show the aircraft type, like B738, B350 or M20T.</source>
-        <translation>Показывать тип ВС, например B738, B350 или M20T.</translation>
+        <translation>Показывать тип воздушного судна, например B738, B350 или M20T.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="827"/>
@@ -21941,14 +21970,14 @@ The label is fixed. Not shown at procedure legs.</source>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="819"/>
         <source>User Aircraft Options and Labels</source>
-        <translation>Параметры и подписи ВС пользователя</translation>
+        <translation>Параметры и подписи воздушного судна пользователя</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="860"/>
         <source>Show the aircraft track as a black pin
 in front of the user aircraft.</source>
-        <translation>Показывать путевой угол ВС в виде чёрной стрелки
-перед ВС пользователя.</translation>
+        <translation>Показывать путевой угол воздушного судна в виде чёрной стрелки
+перед воздушным судном пользователя.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="891"/>
@@ -22008,7 +22037,7 @@ X-Plane simulators have taxiways integrated into the apron geometry.</source>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="724"/>
         <source>Taxiway Lines</source>
-        <translation>Линии РД</translation>
+        <translation>Линии рулёжных дорожек</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="724"/>
@@ -22018,7 +22047,7 @@ X-Plane simulators have taxiways integrated into the apron geometry.</source>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="726"/>
         <source>Taxiway Names</source>
-        <translation>Названия РД</translation>
+        <translation>Названия рулёжных дорожек</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="726"/>
@@ -22072,17 +22101,17 @@ Only shown if &quot;Use map areas&quot; on page &quot;Map Navigation&quot; is en
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="848"/>
         <source>Aircraft magnetic heading prefixed with &quot;HDG&quot; on the map.</source>
-        <translation>Магнитный курс ВС с префиксом &quot;HDG&quot; на карте.</translation>
+        <translation>Магнитный курс воздушного судна с префиксом &quot;HDG&quot; на карте.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="851"/>
         <source>Real aircraft altitude prefixed with &quot;ALT&quot; on the map.</source>
-        <translation>Реальная высота ВС с префиксом &quot;ALT&quot; на карте.</translation>
+        <translation>Реальная высота воздушного судна с префиксом &quot;ALT&quot; на карте.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="854"/>
         <source>Indicated aircraft altitude prefixed with &quot;IND&quot; on the map.</source>
-        <translation>Приборная высота ВС с префиксом &quot;IND&quot; на карте.</translation>
+        <translation>Приборная высота воздушного судна с префиксом &quot;IND&quot; на карте.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="857"/>
@@ -22094,7 +22123,7 @@ Only shown if &quot;Use map areas&quot; on page &quot;Map Navigation&quot; is en
         <location filename="../src/options/optionsdialog.cpp" line="914"/>
         <source>Show aircraft coordinates using the format selected on
 options page &quot;Units&quot;.</source>
-        <translation>Показывать координаты ВС в формате, выбранном на
+        <translation>Показывать координаты воздушного судна в формате, выбранном на
 странице параметров &quot;Единицы&quot;.</translation>
     </message>
     <message>
@@ -22102,12 +22131,12 @@ options page &quot;Units&quot;.</source>
         <source>Show a red label &quot;ICE&quot; and icing values in percent
 when aircraft icing occurs.</source>
         <translation>Показывать красную подпись &quot;ICE&quot; и значения обледенения в процентах
-при обледенении ВС.</translation>
+при обледенении воздушного судна.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="873"/>
         <source>AI, Multiplayer and Online Client Aircraft Labels</source>
-        <translation>Подписи ВС ИИ, сетевой игры и онлайн-клиентов</translation>
+        <translation>Подписи других воздушных судов и онлайн-клиентов</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="911"/>
@@ -22118,7 +22147,7 @@ when aircraft icing occurs.</source>
         <location filename="../src/options/optionsdialog.cpp" line="918"/>
         <source>Distance and magnetic bearing from user aircraft
 prefixed with &quot;From User&quot;.</source>
-        <translation>Расстояние и магнитный пеленг от ВС пользователя
+        <translation>Расстояние и магнитный пеленг от воздушного судна пользователя
 с префиксом &quot;От польз.&quot;.</translation>
     </message>
     <message>
@@ -22142,14 +22171,14 @@ Value is prefixed with &quot;ID&quot; and depends on simulator.</source>
         <location filename="../src/options/optionsdialog.cpp" line="951"/>
         <source>Show the heading for the user aircraft as a
 small magenta circle.</source>
-        <translation>Показывать курс ВС пользователя в виде
+        <translation>Показывать курс воздушного судна пользователя в виде
 маленького пурпурного круга.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="955"/>
         <source>Show the course to next waypoint for the user aircraft as
 a small magenta line.</source>
-        <translation>Показывать курс на следующую точку для ВС пользователя в виде
+        <translation>Показывать курс на следующую точку для воздушного судна пользователя в виде
 короткой пурпурной линии.</translation>
     </message>
     <message>
@@ -22170,29 +22199,29 @@ VORTAC, TACAN или NDB.</translation>
         <translation>Открыть страницу параметров &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1617"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1618"/>
         <source>Apply option changes?</source>
         <translation>Применить изменения параметров?</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1653"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1654"/>
         <source>Reset all option changes?</source>
         <translation>Отменить все изменения параметров?</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1674"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1675"/>
         <source>Reset all options back to default?</source>
         <translation>Вернуть все параметры к значениям по умолчанию?</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1808"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1809"/>
         <source>You changed options that require a restart.
 Restart %1 now?</source>
         <translation>Вы изменили параметры, требующие перезапуска.
 Перезапустить %1 сейчас?</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1820"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1821"/>
         <source>You changed options that need to reload the scenery library.
 
 Reload the scenery library later after restarting.</source>
@@ -22201,13 +22230,13 @@ Reload the scenery library later after restarting.</source>
 Перезагрузите библиотеку сцен после перезапуска.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1822"/>
-        <location filename="../src/options/optionsdialog.cpp" line="1828"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1823"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1829"/>
         <source>Do not &amp;show this dialog again.</source>
         <translation>Больше &amp;не показывать этот диалог.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1826"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1827"/>
         <source>You changed options that need to reload the scenery library.
 
 Open the dialog window &quot;Load Scenery Library&quot; now?</source>
@@ -22216,176 +22245,176 @@ Open the dialog window &quot;Load Scenery Library&quot; now?</source>
 Открыть диалог &quot;Загрузить библиотеку сцен&quot; сейчас?</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="2590"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2591"/>
         <source>Open Directory to include</source>
         <translation>Выбрать каталог для включения</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3454"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3455"/>
         <source>Select directory for map themes</source>
         <translation>Выбрать каталог тем карты</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3497"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3498"/>
         <source>Using default user agent:
 &quot;%1&quot;</source>
         <translation>Используется user agent по умолчанию:
 &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3499"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3500"/>
         <source>User agent:
 &quot;%1&quot;</source>
         <translation>User agent:
 &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3567"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3568"/>
         <source>Weather snapshot file is valid. Using selected for all simulators</source>
         <translation>Файл снимка погоды допустим. Используется выбранный для всех симуляторов</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3601"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3602"/>
         <source>No Active Sky weather snapshot file selected. Using default for ASP5 for %1.</source>
         <translation>Файл снимка погоды Active Sky не выбран. Используется файл по умолчанию ASP5 для %1.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3606"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3607"/>
         <source>No Active Sky weather snapshot file selected. Using default for Active Sky XP 11 for %1.</source>
         <translation>Файл снимка погоды Active Sky не выбран. Используется файл по умолчанию Active Sky XP 11 для %1.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3611"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3612"/>
         <source>No Active Sky weather snapshot file selected. Using default for Active Sky XP 12 for %1.</source>
         <translation>Файл снимка погоды Active Sky не выбран. Используется файл по умолчанию Active Sky XP 12 для %1.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3616"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3617"/>
         <source>No Active Sky weather snapshot file selected. Using default for Active Sky FS for %1.</source>
         <translation>Файл снимка погоды Active Sky не выбран. Используется файл по умолчанию Active Sky FS для %1.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3637"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3638"/>
         <source>Weather file is valid. Using selected for X-Plane 11.</source>
         <translation>Файл погоды допустим. Используется выбранный для X-Plane 11.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3641"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3642"/>
         <source>Using default weather from X-Plane 11 base path.</source>
         <translation>Используется погода по умолчанию из базового пути X-Plane 11.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3654"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3655"/>
         <source>Is not a directory.</source>
         <translation>Не является каталогом.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3656"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3657"/>
         <source>Weather directory is valid. Using selected for X-Plane 12.</source>
         <translation>Каталог погоды допустим. Используется выбранный для X-Plane 12.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3660"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3661"/>
         <source>Using default weather from X-Plane 12 base path.</source>
         <translation>Используется погода по умолчанию из базового пути X-Plane 12.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3674"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3675"/>
         <source>Is not a X-Plane 11 wind file.</source>
         <translation>Не является файлом ветра X-Plane 11.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3676"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3677"/>
         <source>X-Plane 11 wind file is valid.</source>
         <translation>Файл ветра X-Plane 11 допустим.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3679"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3680"/>
         <source>Using default X-Plane 11 wind file.</source>
         <translation>Используется файл ветра X-Plane 11 по умолчанию.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3687"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3688"/>
         <source>Select Active Sky Weather Snapshot File</source>
         <translation>Выбор файла снимка погоды Active Sky</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3706"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3707"/>
         <source>Select X-Plane 11 METAR File</source>
         <translation>Выбор файла METAR X-Plane 11</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3728"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3729"/>
         <source>Select X-Plane 12 Weather Directory</source>
         <translation>Выбор каталога погоды X-Plane 12</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3745"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3746"/>
         <source>Select X-Plane 11 Wind File</source>
         <translation>Выбор файла ветра X-Plane 11</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3746"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3747"/>
         <source>X-Plane 11 Wind Files %1;;All Files (*)</source>
         <translation>Файлы ветра X-Plane 11 %1;;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3840"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3841"/>
         <source>No valid address found.</source>
         <translation>Допустимый адрес не найден.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3842"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3843"/>
         <source>Web Server is running at the address:&lt;br/&gt;%1</source>
         <translation>Веб-сервер работает по адресу:&lt;br/&gt;%1</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4144"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4145"/>
         <source>Font too large for user interface. Size was corrected. Maximum is 30 pixels/points.</source>
         <translation>Шрифт слишком велик для интерфейса. Размер исправлен. Максимум — 30 пикселей/пунктов.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4192"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4193"/>
         <source>&lt;p&gt;Here you can enter a Mapbox User Style URL.&lt;/p&gt;&lt;p&gt;Open the Mapbox Studio, login and click on the three-dot menu button of your style.&lt;br/&gt; Then click on the copy icon of the &quot;Style URL&quot; to add it to the clipboard and enter it below.&lt;/p&gt;&lt;p&gt;A style URL looks like &quot;mapbox://styles/USERNAME/STYLEID&quot;.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://studio.mapbox.com/&quot;&gt;&lt;b&gt;Click here to open the Mapbox Studio page in your browser&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;Здесь можно ввести URL пользовательского стиля Mapbox.&lt;/p&gt;&lt;p&gt;Откройте Mapbox Studio, войдите и нажмите кнопку меню с тремя точками у вашего стиля.&lt;br/&gt; Затем нажмите значок копирования у &quot;Style URL&quot;, чтобы поместить его в буфер обмена, и вставьте ниже.&lt;/p&gt;&lt;p&gt;URL стиля выглядит как &quot;mapbox://styles/USERNAME/STYLEID&quot;.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://studio.mapbox.com/&quot;&gt;&lt;b&gt;Нажмите здесь, чтобы открыть страницу Mapbox Studio в браузере&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4199"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4200"/>
         <source>&lt;p&gt;You can also to provide you Mapbox Access Token below if not already done.&lt;br/&gt;You can find the Token on your Mapbox Account page.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://account.mapbox.com/&quot;&gt;&lt;b&gt;Click here to open the Mapbox Account page in your browser&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;Также можно указать ниже ваш токен доступа Mapbox, если это ещё не сделано.&lt;br/&gt;Токен можно найти на странице учётной записи Mapbox.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://account.mapbox.com/&quot;&gt;&lt;b&gt;Нажмите здесь, чтобы открыть страницу учётной записи Mapbox в браузере&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4206"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4207"/>
         <source>&lt;p&gt;&lt;b&gt;You have to clear the map cache manually after updating or changing your Mapbox style.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;&lt;b&gt;Click here to open cache folder for the Mapbox user style.&lt;/b&gt;&lt;/a&gt; Backup the folder if needed and then delete the folder contents manually to clear the cache.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;После обновления или изменения стиля Mapbox нужно вручную очистить кэш карты.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;&lt;b&gt;Нажмите здесь, чтобы открыть папку кэша пользовательского стиля Mapbox.&lt;/b&gt;&lt;/a&gt; При необходимости сделайте резервную копию папки, затем вручную удалите её содержимое, чтобы очистить кэш.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4225"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4226"/>
         <source> - Enter Mapbox Keys</source>
         <translation> - Ввод ключей Mapbox</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4256"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4257"/>
         <source>Mapbox Token is empty.</source>
         <translation>Токен Mapbox пуст.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4259"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4260"/>
         <source>Mapbox User Style not found in URL.</source>
         <translation>Пользовательский стиль Mapbox не найден в URL.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4262"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4263"/>
         <source>Mapbox Username not found in URL.</source>
         <translation>Имя пользователя Mapbox не найдено в URL.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4265"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4266"/>
         <source>Style URL has to start with &quot;mapbox://styles/&quot;.</source>
         <translation>URL стиля должен начинаться с &quot;mapbox://styles/&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4269"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4270"/>
         <source>One or more Mapbox keys are missing. Installation might be incomplete since map themes are missing.</source>
         <translation>Отсутствует один или несколько ключей Mapbox. Установка может быть неполной, так как отсутствуют темы карты.</translation>
     </message>
@@ -22398,7 +22427,7 @@ Open the dialog window &quot;Load Scenery Library&quot; now?</source>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="905"/>
         <source>Real aircraft altitude prefixed with &quot;ALT&quot; on the map</source>
-        <translation>Реальная высота ВС с префиксом &quot;ALT&quot; на карте</translation>
+        <translation>Реальная высота воздушного судна с префиксом &quot;ALT&quot; на карте</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="853"/>
@@ -22409,7 +22438,7 @@ Open the dialog window &quot;Load Scenery Library&quot; now?</source>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="908"/>
         <source>Indicated aircraft altitude prefixed with &quot;IND&quot; on the map</source>
-        <translation>Приборная высота ВС с префиксом &quot;IND&quot; на карте</translation>
+        <translation>Приборная высота воздушного судна с префиксом &quot;IND&quot; на карте</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="856"/>
@@ -22496,7 +22525,7 @@ Open the dialog window &quot;Load Scenery Library&quot; now?</source>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="164"/>
         <source>Load last used &amp;aircraft performance</source>
-        <translation>Загружать последние &amp;характеристики ВС</translation>
+        <translation>Загружать последние &amp;характеристики воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="154"/>
@@ -22550,7 +22579,7 @@ This is the file on top of the list &quot;Recent Window Layouts&quot;.</source>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="177"/>
         <source>Restore aircraft &amp;trail</source>
-        <translation>Восстанавливать &amp;след ВС</translation>
+        <translation>Восстанавливать &amp;след воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="131"/>
@@ -22909,7 +22938,7 @@ This does not affect the map window which can be changed separately on the optio
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1035"/>
         <source>Text size for &amp;simulator aircraft information dock window:</source>
-        <translation>Размер текста окна информации о ВС &amp;симулятора:</translation>
+        <translation>Размер текста окна информации о воздушном судне &amp;симулятора:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1067"/>
@@ -23117,7 +23146,7 @@ Does not apply to the flight plan loaded after startup.
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1595"/>
         <source>Center &amp;flight plan or aircraft trail on map after loading</source>
-        <translation>Центрировать &amp;план полёта или след ВС на карте после загрузки</translation>
+        <translation>Центрировать &amp;план полёта или след воздушного судна на карте после загрузки</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1664"/>
@@ -23166,12 +23195,12 @@ The &quot;Save as&quot; dialog will show up instead of overwriting the current f
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2811"/>
         <source>&amp;Sun shading darkness:</source>
-        <translation>&amp;Темнота освещения солнцем:</translation>
+        <translation>&amp;Затемнение ночной стороны:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2821"/>
         <source>Sun shading level. Lower values result in a darker display.</source>
-        <translation>Уровень освещения солнцем. Меньшие значения дают более тёмное изображение.</translation>
+        <translation>Яркость ночной стороны. Меньшие значения дают более тёмное изображение.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2824"/>
@@ -23239,24 +23268,24 @@ Note that this function is disabled for X-Plane 12 since the 3D flag is unreliab
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2264"/>
         <source>Show information for the user aircraft when clicking on the map</source>
-        <translation>Показывать информацию о ВС пользователя при щелчке на карте</translation>
+        <translation>Показывать информацию о воздушном судне пользователя при щелчке на карте</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2267"/>
         <location filename="../src/options/optionsdialog.ui" line="2517"/>
         <source>&amp;User aircraft</source>
-        <translation>&amp;ВС пользователя</translation>
+        <translation>&amp;Воздушное судно пользователя</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2277"/>
         <source>Show information for AI or multiplayer aircraft / ship when clicking on the map</source>
-        <translation>Показывать информацию о ВС / судне ИИ или сетевой игры при щелчке на карте</translation>
+        <translation>Показывать информацию о других воздушных и морских судах при щелчке на карте</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2280"/>
         <location filename="../src/options/optionsdialog.ui" line="2543"/>
         <source>AI / multiplayer vehicles</source>
-        <translation>ТС ИИ / сетевой игры</translation>
+        <translation>Другие воздушные и морские суда</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2297"/>
@@ -23345,32 +23374,32 @@ userpoints and logbook entries when clicking on the map</source>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2494"/>
         <source>Show distance and bearing to user aircraft on top of tooltip</source>
-        <translation>Показывать вверху подсказки расстояние и пеленг до ВС пользователя</translation>
+        <translation>Показывать вверху подсказки расстояние и пеленг до воздушного судна пользователя</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2497"/>
         <source>Distance and bearing to &amp;user aircraft</source>
-        <translation>Расстояние и пеленг до &amp;ВС пользователя</translation>
+        <translation>Расстояние и пеленг до &amp;воздушного судна пользователя</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2514"/>
         <source>Show tooltips for the user aircraft when hovering the cursor over the map</source>
-        <translation>Показывать подсказки для ВС пользователя при наведении курсора на карте</translation>
+        <translation>Показывать подсказки для воздушного судна пользователя при наведении курсора на карте</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2527"/>
         <source>Show tooltips for points on the user aircraft trail</source>
-        <translation>Показывать подсказки для точек следа ВС пользователя</translation>
+        <translation>Показывать подсказки для точек следа воздушного судна пользователя</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2530"/>
         <source>User aircraft &amp;trail</source>
-        <translation>&amp;След ВС пользователя</translation>
+        <translation>&amp;След воздушного судна пользователя</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2540"/>
         <source>Show tooltips for AI or multiplayer aircraft / ship when hovering the cursor over the map</source>
-        <translation>Показывать подсказки для ВС / судов ИИ или сетевой игры при наведении курсора на карте</translation>
+        <translation>Показывать подсказки для других воздушных и морских судов при наведении курсора на карте</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2553"/>
@@ -23697,7 +23726,7 @@ For VOR, NDB, ILS, waypoints and holdings. Not for flight plan labels.</source>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4073"/>
         <source>Draw white background for AI and multiplayer aircraft labels</source>
-        <translation>Рисовать белый фон под подписями ВС ИИ и сетевой игры</translation>
+        <translation>Отображать подписи других воздушных судов на белом фоне</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3575"/>
@@ -23707,19 +23736,19 @@ For VOR, NDB, ILS, waypoints and holdings. Not for flight plan labels.</source>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4003"/>
         <source>Draw white background for user aircraft text labels</source>
-        <translation>Рисовать белый фон под подписями ВС пользователя</translation>
+        <translation>Рисовать белый фон под подписями воздушного судна пользователя</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3964"/>
         <source>Hide on ground AI/multiplayer aircraft at higher zoom distances
 to avoid a cluttered up airports</source>
-        <translation>Скрывать ВС ИИ/сетевой игры на земле при большом отдалении,
+        <translation>Скрывать другие воздушные суда на земле при большом отдалении,
 чтобы не загромождать аэропорты</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3968"/>
         <source>&amp;Hide aircraft on ground</source>
-        <translation>&amp;Скрывать ВС на земле</translation>
+        <translation>&amp;Скрывать воздушные суда на земле</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3804"/>
@@ -23756,12 +23785,12 @@ Lower values make the airspace more opaque and higher values more transparent.</
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3888"/>
         <source>&amp;User aircraft:</source>
-        <translation>&amp;ВС пользователя:</translation>
+        <translation>&amp;Воздушное судно пользователя:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3926"/>
         <source>AI or &amp;multiplayer aircraft:</source>
-        <translation>ВС ИИ или &amp;сетевой игры:</translation>
+        <translation>&amp;Другие воздушные суда:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3009"/>
@@ -23806,7 +23835,7 @@ Lower values make the airspace more opaque and higher values more transparent.</
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4331"/>
         <source>Flight plan and aircraft trail line width in the elevation profile</source>
-        <translation>Толщина линии плана полёта и следа ВС в профиле высот</translation>
+        <translation>Толщина линии плана полёта и следа воздушного судна в профиле высот</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4356"/>
@@ -23952,7 +23981,7 @@ Also used in the elevation profile.</source>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4610"/>
         <source>User Aircraft Trail Style on Map Display and Elevation Profile</source>
-        <translation>Стиль следа ВС пользователя на карте и в профиле высот</translation>
+        <translation>Стиль следа воздушного судна пользователя на карте и в профиле высот</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4638"/>
@@ -23977,7 +24006,7 @@ Also used in the elevation profile.</source>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4691"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set color for aircraft trail in map and elevation profile.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Задать цвет следа ВС на карте и в профиле высот.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Задать цвет следа воздушного судна на карте и в профиле высот.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4694"/>
@@ -23987,7 +24016,7 @@ Also used in the elevation profile.</source>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4701"/>
         <source>User aircraft &amp;trail:</source>
-        <translation>&amp;След ВС пользователя:</translation>
+        <translation>&amp;След воздушного судна пользователя:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4714"/>
@@ -24017,7 +24046,7 @@ Also used in the elevation profile.</source>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4761"/>
         <source>Aircraft Trail Points</source>
-        <translation>Точки следа ВС</translation>
+        <translation>Точки следа воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1798"/>
@@ -24025,7 +24054,7 @@ Also used in the elevation profile.</source>
         <source>The shown user aircraft trail will be pruned if it contains more than this number of points. 
 Lower this value to avoid too long tracks and avoid stutters in map display.
 Note that this does not affect the stored trail points.</source>
-        <translation>Показываемый след ВС пользователя будет сокращён, если содержит больше этого числа точек. 
+        <translation>Показываемый след воздушного судна пользователя будет сокращён, если содержит больше этого числа точек. 
 Уменьшите значение, чтобы избежать слишком длинных треков и подтормаживаний карты.
 На хранимые точки следа это не влияет.</translation>
     </message>
@@ -24037,7 +24066,7 @@ Note that this does not affect the stored trail points.</source>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4806"/>
         <source>Maximum number of aircraft &amp;trail points shown:</source>
-        <translation>Максимальное число показываемых точек &amp;следа ВС:</translation>
+        <translation>Максимальное число показываемых точек &amp;следа воздушного судна:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4816"/>
@@ -24052,7 +24081,7 @@ Note that this does not affect the stored trail points.</source>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1825"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Aircraft trails can be loaded and saved in the menu &amp;quot;File&amp;quot; -&amp;gt; &amp;quot;GPS Exchange Format (GPX)&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Следы ВС можно загружать и сохранять в меню &amp;quot;Файл&amp;quot; -&amp;gt; &amp;quot;Формат GPS Exchange (GPX)&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Следы воздушного судна можно загружать и сохранять в меню &amp;quot;Файл&amp;quot; -&amp;gt; &amp;quot;Формат GPS Exchange (GPX)&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5439"/>
@@ -24272,7 +24301,7 @@ Value 0 is opaque and 90 is most transparent.</source>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="3867"/>
         <source>Aircraft Display Options</source>
-        <translation>Параметры отображения ВС</translation>
+        <translation>Параметры отображения воздушных судов</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4315"/>
@@ -24282,7 +24311,7 @@ Value 0 is opaque and 90 is most transparent.</source>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1770"/>
         <source>Aircraft Trail Autosave</source>
-        <translation>Автосохранение следа ВС</translation>
+        <translation>Автосохранение следа воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1806"/>
@@ -24307,7 +24336,7 @@ Value 0 is opaque and 90 is most transparent.</source>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="667"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Note that not all fonts are suitable for the user interface. Some might break the user interface layout and others can reduce performance.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;The map font can be changed on the page &lt;a href=&quot;lnm://mapdisplay&quot;&gt;Map Display&lt;/a&gt; and the elevation profile font on the page &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Elevation Profile&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Не все шрифты подходят для интерфейса. Некоторые могут нарушить раскладку интерфейса, другие — снизить производительность.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Шрифт карты меняется на странице &lt;a href=&quot;lnm://mapdisplay&quot;&gt;Отображение карты&lt;/a&gt;, а шрифт профиля высот — на странице &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Профиль высот&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Не все шрифты подходят для интерфейса. Некоторые могут нарушить вид интерфейса, другие — снизить производительность.&lt;/b&gt;&lt;br/&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Шрифт карты меняется на странице &lt;a href=&quot;lnm://mapdisplay&quot;&gt;Отображение карты&lt;/a&gt;, а шрифт профиля высот — на странице &lt;a href=&quot;lnm://elevationprofile&quot;&gt;Профиль высот&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="703"/>
@@ -24449,12 +24478,12 @@ Download the file &lt;b&gt;&lt;i&gt;All Tiles in One .zip (all10g.zip)&lt;/i&gt;
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6555"/>
         <source>Simulator Aircraft Updates</source>
-        <translation>Обновление ВС симулятора</translation>
+        <translation>Обновление воздушного судна симулятора</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6576"/>
         <source>&amp;Low - Aircraft position and label is updated rarely, only for large course or altitude changes.</source>
-        <translation>&amp;Низкое — позиция и подпись ВС обновляются редко, только при больших изменениях курса или высоты.</translation>
+        <translation>&amp;Низкое — позиция и подпись воздушного судна обновляются редко, только при больших изменениях курса или высоты.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6583"/>
@@ -24464,7 +24493,7 @@ Download the file &lt;b&gt;&lt;i&gt;All Tiles in One .zip (all10g.zip)&lt;/i&gt;
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6593"/>
         <source>&amp;High - Aircraft position and label is updated often, even for small course or altitude changes.</source>
-        <translation>&amp;Высокое — позиция и подпись ВС обновляются часто, даже при малых изменениях курса или высоты.</translation>
+        <translation>&amp;Высокое — позиция и подпись воздушного судна обновляются часто, даже при малых изменениях курса или высоты.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6603"/>
@@ -24475,28 +24504,28 @@ Download the file &lt;b&gt;&lt;i&gt;All Tiles in One .zip (all10g.zip)&lt;/i&gt;
         <location filename="../src/options/optionsdialog.ui" line="6624"/>
         <source>Map will follow the aircraft constantly when checked.
 This is also used for &quot;Center map on aircraft and next flight plan waypoint&quot;.</source>
-        <translation>Если отмечено, карта постоянно следует за ВС.
-Используется также для &quot;Центрировать карту на ВС и следующей точке плана полёта&quot;.</translation>
+        <translation>Если отмечено, карта постоянно следует за воздушным судном.
+Используется также для &quot;Центрировать карту на воздушном судне и следующей точке плана полёта&quot;.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6628"/>
         <source>&amp;Do not use box mode for following the aircraft. Move the map constantly.</source>
-        <translation>&amp;Не использовать режим рамки при следовании за ВС. Двигать карту постоянно.</translation>
+        <translation>&amp;Не использовать режим рамки при следовании за воздушным судном. Двигать карту постоянно.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6635"/>
         <source>&amp;Simulator aircraft scroll box size (percent of map window size):</source>
-        <translation>&amp;Размер рамки прокрутки для ВС симулятора (процент от размера окна карты):</translation>
+        <translation>&amp;Размер рамки прокрутки для воздушного судна симулятора (процент от размера окна карты):</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6651"/>
         <source>Keeps the aircraft and the next flight plan waypoint visible on the map instead of simply centering the aircraft</source>
-        <translation>Удерживает ВС и следующую точку плана полёта в пределах карты вместо простого центрирования ВС</translation>
+        <translation>Удерживает воздушное судно и следующую точку плана полёта в пределах карты вместо простого центрирования воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6654"/>
         <source>&amp;Center map on aircraft and next flight plan waypoint</source>
-        <translation>&amp;Центрировать карту на ВС и следующей точке плана полёта</translation>
+        <translation>&amp;Центрировать карту на воздушном судне и следующей точке плана полёта</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6664"/>
@@ -24510,15 +24539,15 @@ A small value keeps the aircraft centered and will move the map often.
 A large value will update the map only when aircraft reaches the map boundary.
 Ignored when &quot;Center map on aircraft and next flight plan waypoint&quot; is checked and a flight plan with an active leg is detected.</source>
         <translation>Задаёт рамку в процентах от размера карты. 
-Малое значение удерживает ВС в центре и часто сдвигает карту. 
-Большое значение обновляет карту, только когда ВС достигает её края.
-Игнорируется, если отмечено &quot;Центрировать карту на ВС и следующей точке плана полёта&quot; и обнаружен план полёта с активным участком.</translation>
+Малое значение удерживает воздушное судно в центре и часто сдвигает карту. 
+Большое значение обновляет карту, только когда воздушное судно достигает её края.
+Игнорируется, если отмечено &quot;Центрировать карту на воздушном судне и следующей точке плана полёта&quot; и обнаружен план полёта с активным участком.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6699"/>
         <source>Adjust zoom distance when flying with &quot;Center map on aircraft and next flight plan waypoint&quot; checked.
 Smaller values zoom closer.</source>
-        <translation>Настройте масштаб при полёте с отмеченным &quot;Центрировать карту на ВС и следующей точке плана полёта&quot;.
+        <translation>Настройте масштаб при полёте с отмеченным &quot;Центрировать карту на воздушном судне и следующей точке плана полёта&quot;.
 Меньшие значения — крупнее.</translation>
     </message>
     <message>
@@ -24548,20 +24577,20 @@ Smaller means closer.</source>
         <source>The map will stop following the aircraft for the given time if the user does any interaction with the map like scrolling or zooming.
 This setting is also used in the elevation profile.
 See notes in the manual for details of this setting and how to move around in the map.</source>
-        <translation>Если пользователь взаимодействует с картой (прокрутка, масштабирование), карта на заданное время перестаёт следовать за ВС.
+        <translation>Если пользователь взаимодействует с картой (прокрутка, масштабирование), карта на заданное время перестаёт следовать за воздушным судном.
 Эта настройка используется и в профиле высот.
 Подробнее о ней и о перемещении по карте — в руководстве.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6794"/>
         <source>&amp;Allow scrolling and zooming in the map and jump back to aircraft after:</source>
-        <translation>&amp;Разрешать прокрутку и масштабирование карты и возвращаться к ВС через:</translation>
+        <translation>&amp;Разрешать прокрутку и масштабирование карты и возвращаться к воздушному судну через:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6804"/>
         <source>Time until aircraft following is activated again after any map interaction like scrolling or zooming.
 This setting is also used in the elevation profile.</source>
-        <translation>Время до повторного включения следования за ВС после взаимодействия с картой (прокрутка, масштабирование).
+        <translation>Время до повторного включения следования за воздушным судном после взаимодействия с картой (прокрутка, масштабирование).
 Эта настройка используется и в профиле высот.</translation>
     </message>
     <message>
@@ -24576,7 +24605,7 @@ This setting is also used in the elevation profile.</source>
         <source>Zoom out after takeoff.
 Not applicable if &quot;Center map on aircraft and next flight plan waypoint&quot; is selected.</source>
         <translation>Уменьшать масштаб после взлёта.
-Не применяется, если выбрано &quot;Центрировать карту на ВС и следующей точке плана полёта&quot;.</translation>
+Не применяется, если выбрано &quot;Центрировать карту на воздушном судне и следующей точке плана полёта&quot;.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6828"/>
@@ -24589,7 +24618,7 @@ Not applicable if &quot;Center map on aircraft and next flight plan waypoint&quo
 Not applicable if &quot;Center map on aircraft and next flight plan waypoint&quot; is selected.
 Smaller means closer.</source>
         <translation>Масштаб, применяемый после взлёта.
-Не применяется, если выбрано &quot;Центрировать карту на ВС и следующей точке плана полёта&quot;.
+Не применяется, если выбрано &quot;Центрировать карту на воздушном судне и следующей точке плана полёта&quot;.
 Меньше — крупнее.</translation>
     </message>
     <message>
@@ -24641,12 +24670,12 @@ after the given timeout while flying.</source>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4016"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Label settings for the AI or multiplayer aircraft can be found on page &lt;a href=&quot;lnm://mapoptions&quot;&gt;Map Options and Labels&lt;/a&gt; in branch &amp;quot;AI, Multiplayer and Online Client Aircraft Labels&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Настройки подписей ВС ИИ и сетевой игры — на странице &lt;a href=&quot;lnm://mapoptions&quot;&gt;Параметры и подписи карты&lt;/a&gt; в ветви &amp;quot;Подписи ВС ИИ, сетевой игры и онлайн-клиентов&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Настройки подписей других воздушных судов — на странице &lt;a href=&quot;lnm://mapoptions&quot;&gt;Параметры и подписи карты&lt;/a&gt; в ветви &amp;quot;Подписи других воздушных судов и онлайн-клиентов&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4032"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Label settings for the user aircraft can be found on page &lt;a href=&quot;lnm://mapoptions&quot;&gt;Map Options and Labels&lt;/a&gt; in branch &amp;quot;User Aircraft Options and Labels&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Настройки подписей ВС пользователя — на странице &lt;a href=&quot;lnm://mapoptions&quot;&gt;Параметры и подписи карты&lt;/a&gt; в ветви &amp;quot;Параметры и подписи ВС пользователя&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Настройки подписей воздушного судна пользователя — на странице &lt;a href=&quot;lnm://mapoptions&quot;&gt;Параметры и подписи карты&lt;/a&gt; в ветви &amp;quot;Параметры и подписи воздушного судна пользователя&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="4453"/>
@@ -24693,7 +24722,7 @@ put the active leg back on top after the given timeout while flying.</source>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="6963"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Click the Help button to read more about aircraft movement in the user manual. The options on this page are intended to minimize interactions with Little Navmap during flight, but may be confusing to new users.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Нажмите кнопку справки, чтобы прочитать о движении ВС в руководстве пользователя. Параметры на этой странице призваны свести к минимуму взаимодействие с Little Navmap в полёте, но могут сбивать с толку новых пользователей.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Нажмите кнопку справки, чтобы прочитать о движении воздушного судна в руководстве пользователя. Параметры на этой странице призваны свести к минимуму взаимодействие с Little Navmap в полёте, но могут сбивать с толку новых пользователей.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7007"/>
@@ -24760,13 +24789,13 @@ Note that this value does not affect flight plan calculation or saving of flight
         <location filename="../src/options/optionsdialog.ui" line="7183"/>
         <location filename="../src/options/optionsdialog.ui" line="7401"/>
         <source>Show interpolated METAR if airport has no station</source>
-        <translation>Показывать интерполированный METAR, если в аэропорту нет метеостанции</translation>
+        <translation>Показывать расчётную погоду (METAR), если в аэропорту нет метеостанции</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7186"/>
         <location filename="../src/options/optionsdialog.ui" line="7404"/>
         <source>&amp;Show interpolated METARs</source>
-        <translation>&amp;Показывать интерполированные METAR</translation>
+        <translation>&amp;Показывать расчётную погоду между станциями</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7216"/>
@@ -24912,7 +24941,7 @@ Note that the enhanced accuracy does not apply to the flight plan table,
 aircraft progress, tooltips and information window.</source>
         <translation>Эта функция нужна не для полётов, а для разработчиков.
 Повышенная точность показывает больше знаков после запятой для координат, курсов 
-и расстояний. Относится к линиям измерения, кольцам дальности и 
+и расстояний. Относится к линиям измерения, радиусам дальности и 
 подписям линии плана полёта.
 
 На таблицу плана полёта, ход полёта, подсказки и окно информации 
@@ -25317,7 +25346,7 @@ AIRCRAFTTYPE: Aircraft ICAO type designator
 CRUISEALT: Cruise altitude</source>
         <extracomment>Do not translate the keywords</extracomment>
         <translation>Применяется к новым именам файлов при сохранении планов полёта LNMPLN.
-Шаблоны для других форматов планов полёта задаются в диалоге параметров множественного экспорта.
+Шаблоны для других форматов планов полёта задаются в диалоге параметров экспорта в несколько форматов.
 Расширение &quot;.lnmpln&quot; добавляется автоматически.
 
 PLANTYPE: IFR или VFR
@@ -25325,7 +25354,7 @@ DEPARTIDENT: идентификатор аэропорта вылета
 DEPARTNAME: название аэропорта вылета
 DESTIDENT: идентификатор аэропорта назначения
 DESTNAME: название аэропорта назначения
-AIRCRAFTTYPE: указатель типа ВС ИКАО
+AIRCRAFTTYPE: указатель типа воздушного судна ИКАО
 CRUISEALT: крейсерская высота</translation>
     </message>
     <message>
@@ -25341,7 +25370,7 @@ CRUISEALT: крейсерская высота</translation>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1714"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;You can set more file patterns and export locations by selecting the menu item &amp;quot;Multiexport Flight Plan Options&amp;quot; in the main menu &amp;quot;File&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Другие шаблоны файлов и места экспорта задаются в пункте &amp;quot;Параметры мультиэкспорта&amp;quot; главного меню &amp;quot;Файл&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Другие шаблоны файлов и места экспорта задаются в пункте &amp;quot;Параметры экспорта в несколько форматов&amp;quot; главного меню &amp;quot;Файл&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2149"/>
@@ -25351,7 +25380,7 @@ CRUISEALT: крейсерская высота</translation>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2606"/>
         <source>Show tooltip at the hotspot of map markers like range rings, measurement lines, MSA diagrams, holding markers or traffic patterns.</source>
-        <translation>Показывать подсказку в активной точке меток карты, например колец дальности, линий измерения, диаграмм MSA, меток зон ожидания или схем полёта по кругу.</translation>
+        <translation>Показывать подсказку в активной точке меток карты, например радиусов дальности, линий измерения, диаграмм MSA, меток зон ожидания или схем полёта по кругу.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="2758"/>
@@ -25411,7 +25440,7 @@ CRUISEALT: крейсерская высота</translation>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5285"/>
         <source>&amp;Range rings, traffic patterns, holding markers, airway highlights and logbook entries:</source>
-        <translation>&amp;Кольца дальности, схемы полёта по кругу, метки зон ожидания, выделения трасс и записи журнала:</translation>
+        <translation>&amp;Радиусы дальности, схемы полёта по кругу, метки зон ожидания, выделения трасс и записи журнала:</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="5598"/>
@@ -25479,7 +25508,7 @@ CRUISEALT: крейсерская высота</translation>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7840"/>
         <source>&amp;None</source>
-        <translation>&amp;Ничего</translation>
+        <translation>&amp;Нет</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7850"/>
@@ -25524,12 +25553,12 @@ CRUISEALT: крейсерская высота</translation>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7907"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Little Navmap fetches data from online networks using an interval of 15 to 180 seconds depending on settings and network.&lt;/p&gt;&lt;p&gt;The program also fetches AI or multiplayer aircraft from the simulator which are updated several times a second. These aircraft are injected into the simulator by the various online clients so they are visible there. Therefore, the user aircraft and other multiplayer aircraft can appear duplicated on the map.&lt;/p&gt;&lt;p&gt;Little Navmap tries to remove these duplicates by matching the aircraft position, altitude and more parameters if this option is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Little Navmap получает данные онлайн-сетей с интервалом от 15 до 180 секунд в зависимости от настроек и сети.&lt;/p&gt;&lt;p&gt;Программа также получает из симулятора ВС ИИ или сетевой игры, которые обновляются несколько раз в секунду. Эти ВС внедряются в симулятор различными онлайн-клиентами, чтобы быть видимыми там. Поэтому ВС пользователя и другие ВС сетевой игры могут появляться на карте дважды.&lt;/p&gt;&lt;p&gt;Если этот параметр включён, Little Navmap пытается убрать дубликаты, сопоставляя позицию, высоту и другие параметры ВС.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Little Navmap получает данные онлайн-сетей с интервалом от 15 до 180 секунд в зависимости от настроек и сети.&lt;/p&gt;&lt;p&gt;Программа также получает из симулятора данные о воздушном движении, которые обновляются несколько раз в секунду. Онлайн-клиенты добавляют эти воздушные суда в симулятор, чтобы их было видно и там. Поэтому воздушное судно пользователя и воздушные суда других игроков могут появляться на карте дважды.&lt;/p&gt;&lt;p&gt;Если этот параметр включён, Little Navmap пытается убрать дубликаты, сопоставляя позицию, высоту и другие параметры воздушного судна.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7910"/>
         <source>&amp;Remove duplicate aircraft from online service and simulator</source>
-        <translation>&amp;Убирать дубликаты ВС из онлайн-службы и симулятора</translation>
+        <translation>&amp;Убирать дубликаты воздушных судов из онлайн-службы и симулятора</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7923"/>
@@ -25901,7 +25930,7 @@ X-Plane (дополняют каталог &quot;Custom Scenery&quot;). Эти �
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="660"/>
         <source>Simulator Aircraft</source>
-        <translation>ВС в симуляторе</translation>
+        <translation>Воздушное судно в симуляторе</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="665"/>
@@ -25993,7 +26022,7 @@ X-Plane (дополняют каталог &quot;Custom Scenery&quot;). Эти �
         <location filename="../src/options/optionsdialog.cpp" line="874"/>
         <source>Select text labels for the AI, multiplayer and online client aircraft.</source>
         <oldsource>Select text labels for the AI and multiplayer aircraft.</oldsource>
-        <translation>Выберите текстовые подписи для ВС ИИ, сетевой игры и онлайн-клиентов.</translation>
+        <translation>Выберите текстовые подписи для других воздушных судов и онлайн-клиентов.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="875"/>
@@ -26004,7 +26033,7 @@ X-Plane (дополняют каталог &quot;Custom Scenery&quot;). Эти �
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="879"/>
         <source>Show the AI aircraft type, like B738, B350 or M20T.</source>
-        <translation>Показывать тип ВС ИИ, например B738, B350 или M20T.</translation>
+        <translation>Показывать тип других воздушных судов, например B738, B350 или M20T.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="910"/>
@@ -26054,12 +26083,12 @@ X-Plane (дополняют каталог &quot;Custom Scenery&quot;). Эти �
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="938"/>
         <source>Range Rings</source>
-        <translation>Кольца дальности</translation>
+        <translation>Радиус дальности</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="939"/>
         <source>Show range rings and distance labels inside.</source>
-        <translation>Показывать внутри кольца дальности и подписи расстояний.</translation>
+        <translation>Показывать внутри окружности расстояний с подписями.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="941"/>
@@ -26069,12 +26098,12 @@ X-Plane (дополняют каталог &quot;Custom Scenery&quot;). Эти �
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="942"/>
         <source>Show the dashed heading line for user aircraft.</source>
-        <translation>Показывать штриховую линию курса ВС пользователя.</translation>
+        <translation>Показывать штриховую линию курса воздушного судна пользователя.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="945"/>
         <source>Show the solid track line for user aircraft.</source>
-        <translation>Показывать сплошную линию пути ВС пользователя.</translation>
+        <translation>Показывать сплошную линию пути воздушного судна пользователя.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="947"/>
@@ -26084,7 +26113,7 @@ X-Plane (дополняют каталог &quot;Custom Scenery&quot;). Эти �
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="948"/>
         <source>Show track label for user aircraft.</source>
-        <translation>Показывать подпись путевого угла ВС пользователя.</translation>
+        <translation>Показывать подпись путевого угла воздушного судна пользователя.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="950"/>
@@ -26105,7 +26134,7 @@ X-Plane (дополняют каталог &quot;Custom Scenery&quot;). Эти �
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="966"/>
         <source>Great circle distance for measurement line.</source>
-        <translation>Расстояние по ортодромии для линии измерения.</translation>
+        <translation>Кратчайшее расстояние для линии измерения.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="969"/>
@@ -26116,13 +26145,13 @@ X-Plane (дополняют каталог &quot;Custom Scenery&quot;). Эти �
         <location filename="../src/options/optionsdialog.cpp" line="781"/>
         <source>Show great circle true start course at flight plan leg.
 The label moves to keep it visible while scrolling.</source>
-        <translation>Показывать начальный истинный курс по ортодромии на участке плана полёта.
+        <translation>Показывать начальный истинный курс по кратчайшему пути на участке плана полёта.
 Подпись смещается, чтобы оставаться видимой при прокрутке.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="902"/>
         <source>Aircraft magnetic heading prefixed with &quot;HDG&quot; on the map</source>
-        <translation>Магнитный курс ВС с префиксом &quot;HDG&quot; на карте</translation>
+        <translation>Магнитный курс воздушного судна с префиксом &quot;HDG&quot; на карте</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="958"/>
@@ -26163,7 +26192,7 @@ Also show frequency if attached to a radio navaid. </source>
         <translation>Профиль высот</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1880"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1881"/>
         <source>Do not use an update period smaller than %1 seconds for official networks like VATSIM, IVAO or PilotEdge.
 
 Resetting update period back to %1 seconds.</source>
@@ -26172,74 +26201,74 @@ Resetting update period back to %1 seconds.</source>
 Период обновления возвращён к %1 с.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1924"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1925"/>
         <source>&lt;p&gt;Downloaded successfully but the file does not look like a status.txt file.&lt;/p&gt;&lt;p&gt;&lt;b&gt;One of the keys &lt;i&gt;url0&lt;/i&gt; and/or &lt;i&gt;url1&lt;/i&gt; is missing.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;First lines in file:&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</source>
         <translation>&lt;p&gt;Загрузка выполнена, но файл не похож на status.txt.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Отсутствует один из ключей &lt;i&gt;url0&lt;/i&gt; и/или &lt;i&gt;url1&lt;/i&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Первые строки файла:&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="2285"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2286"/>
         <source>%1, %2</source>
         <translation>%1, %2</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="2561"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2562"/>
         <source>Success.</source>
         <translation>Успешно.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3707"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3708"/>
         <source>X-Plane METAR Files %1;;All Files (*)</source>
         <translation>Файлы METAR X-Plane %1;;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3847"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3848"/>
         <source>&amp;Stop Web Server</source>
         <translation>&amp;Остановить веб-сервер</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3852"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3853"/>
         <source>Web Server is not running.</source>
         <translation>Веб-сервер не запущен.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3853"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3854"/>
         <source>&amp;Start Web Server</source>
         <translation>&amp;Запустить веб-сервер</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3897"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3898"/>
         <source>Using default document root &quot;%1&quot;.</source>
         <translation>Используется корневой каталог документов по умолчанию &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4012"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4013"/>
         <source>Example: &quot;%1&quot;</source>
         <translation>Пример: &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4015"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4016"/>
         <source>&lt;br/&gt;</source>
         <translation>&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4021"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4022"/>
         <source>Pattern is empty. Using default &quot;%1&quot;.</source>
         <translation>Шаблон пуст. Используется шаблон по умолчанию &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4037"/>
-        <location filename="../src/options/optionsdialog.cpp" line="4048"/>
-        <location filename="../src/options/optionsdialog.cpp" line="4059"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4038"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4049"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4060"/>
         <source>Selected font: </source>
         <translation>Выбранный шрифт: </translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="4178"/>
+        <location filename="../src/options/optionsdialog.cpp" line="4179"/>
         <source>%1 - Select font</source>
         <translation>%1 - Выбор шрифта</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3877"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3878"/>
         <source>Document root is valid.</source>
         <translation>Корневой каталог документов допустим.</translation>
     </message>
@@ -26277,86 +26306,86 @@ The label moves to keep it visible while scrolling.</source>
         <source>Show great circle magnetic start course at flight plan leg.
 Does not consider VOR calibrated declination.
 The label moves to keep it visible while scrolling.</source>
-        <translation>Показывать начальный магнитный курс по ортодромии на участке плана полёта.
-Не учитывает калиброванное склонение VOR.
+        <translation>Показывать начальный магнитный курс по кратчайшему пути на участке плана полёта.
+Не учитывает склонение, заданное для VOR.
 Подпись смещается, чтобы оставаться видимой при прокрутке.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3418"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3419"/>
         <source>No keys found in DGML map configuration files.</source>
         <translation>В файлах конфигурации карты DGML ключи не найдены.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3426"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3427"/>
         <source> API Key / Username / Token </source>
         <translation> Ключ API / имя пользователя / токен </translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3426"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3427"/>
         <source> Value </source>
         <translation> Значение </translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3440"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3441"/>
         <source>Double click to edit key value</source>
         <translation>Дважды щёлкните, чтобы изменить значение ключа</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3475"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3476"/>
         <source>No map theme directory set.</source>
         <translation>Каталог тем карты не задан.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3844"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3845"/>
         <source>Web Server is running at addresses:&lt;br/&gt;%1&lt;br/&gt;Click an address to open page.</source>
         <translation>Веб-сервер работает по адресам:&lt;br/&gt;%1&lt;br/&gt;Нажмите адрес, чтобы открыть страницу.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3902"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3903"/>
         <source>Not initialized.</source>
         <translation>Не инициализировано.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3910"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3911"/>
         <source>Open Document Root Directory</source>
         <translation>Открыть корневой каталог документов</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3514"/>
-        <location filename="../src/options/optionsdialog.cpp" line="3652"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3515"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3653"/>
         <source>Directory does not exist.</source>
         <translation>Каталог не существует.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3518"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3519"/>
         <source>No valid GLOBE data found.</source>
         <translation>Допустимые данные GLOBE не найдены.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3560"/>
-        <location filename="../src/options/optionsdialog.cpp" line="3633"/>
-        <location filename="../src/options/optionsdialog.cpp" line="3670"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3561"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3634"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3671"/>
         <source>File does not exist.</source>
         <translation>Файл не существует.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3562"/>
-        <location filename="../src/options/optionsdialog.cpp" line="3635"/>
-        <location filename="../src/options/optionsdialog.cpp" line="3672"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3563"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3636"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3673"/>
         <source>Is not a file.</source>
         <translation>Не является файлом.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3564"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3565"/>
         <source>Is not an Active Sky weather snapshot file.</source>
         <translation>Не является файлом снимка погоды Active Sky.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1936"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2510"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2527"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2549"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2563"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1937"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2511"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2528"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2550"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2564"/>
         <source>Failed. Reason:
 %1</source>
         <translation>Ошибка. Причина:
@@ -26437,81 +26466,81 @@ Ident can be internal, ICAO, FAA, IATA or local depending on availability.</sour
 Идентификатор может быть внутренним, ИКАО, FAA, ИАТА или местным в зависимости от наличия.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1919"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2507"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2524"/>
-        <location filename="../src/options/optionsdialog.cpp" line="2546"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1920"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2508"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2525"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2547"/>
         <source>&lt;p&gt;Success. First lines in file:&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</source>
         <translation>&lt;p&gt;Успешно. Первые строки файла:&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="1929"/>
+        <location filename="../src/options/optionsdialog.cpp" line="1930"/>
         <source>&lt;p&gt;Downloaded successfully but the file does not look like a whazzup.txt file.&lt;/p&gt;&lt;p&gt;&lt;b&gt;One of the sections &lt;i&gt;!GENERAL&lt;/i&gt; and/or &lt;i&gt;!CLIENTS&lt;/i&gt; is missing.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;First lines in file:&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</source>
         <translation>&lt;p&gt;Загрузка выполнена, но файл не похож на whazzup.txt.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Отсутствует один из разделов &lt;i&gt;!GENERAL&lt;/i&gt; и/или &lt;i&gt;!CLIENTS&lt;/i&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Первые строки файла:&lt;/p&gt;&lt;hr/&gt;&lt;code&gt;%1&lt;/code&gt;&lt;hr/&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="2608"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2609"/>
         <source>Open Directory to exclude from Scenery Loading</source>
         <translation>Выбрать каталог для исключения из загрузки сцен</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="2620"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2621"/>
         <source>Open Files to exclude from Scenery Loading</source>
         <translation>Выбрать файлы для исключения из загрузки сцен</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="2641"/>
+        <location filename="../src/options/optionsdialog.cpp" line="2642"/>
         <source>Open Directory to exclude from Add-On Recognition</source>
         <translation>Выбрать каталог для исключения из распознавания дополнений</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3483"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3484"/>
         <source>Open GLOBE data directory</source>
         <translation>Выбрать каталог данных GLOBE</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3520"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3521"/>
         <source>Directory and files are valid.</source>
         <translation>Каталог и файлы допустимы.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3523"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3524"/>
         <source>No directory selected.</source>
         <translation>Каталог не выбран.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3579"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3580"/>
         <source>No Active Sky weather snapshot found. Active Sky METARs are not available.</source>
         <translation>Снимок погоды Active Sky не найден. METAR Active Sky недоступны.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3583"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3584"/>
         <source>Will use default weather snapshot after confirming change.</source>
         <translation>После подтверждения изменения будет использован снимок погоды по умолчанию.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3587"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3588"/>
         <source>No Active Sky weather snapshot file selected. Using default for Active Sky Next for %1.</source>
         <translation>Файл снимка погоды Active Sky не выбран. Используется файл по умолчанию Active Sky Next для %1.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3591"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3592"/>
         <source>No Active Sky weather snapshot file selected. Using default for AS16 for %1.</source>
         <translation>Файл снимка погоды Active Sky не выбран. Используется файл по умолчанию AS16 для %1.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3596"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3597"/>
         <source>No Active Sky weather snapshot file selected. Using default for ASP4 for %1.</source>
         <translation>Файл снимка погоды Active Sky не выбран. Используется файл по умолчанию ASP4 для %1.</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3688"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3689"/>
         <source>Active Sky Weather Snapshot Files %1;;All Files (*)</source>
         <translation>Файлы снимков погоды Active Sky %1;;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.cpp" line="3771"/>
-        <location filename="../src/options/optionsdialog.cpp" line="3779"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3772"/>
+        <location filename="../src/options/optionsdialog.cpp" line="3780"/>
         <source>Memory cache cleared.</source>
         <translation>Кэш в памяти очищен.</translation>
     </message>
@@ -26535,8 +26564,8 @@ Ident can be internal, ICAO, FAA, IATA or local depending on availability.</sour
 This is the position where your aircraft is placed before startup.
 Aircraft is automatically placed in MSFS simulators. You have to select the start position manually in X-Plane.</source>
         <translation>Выберите стартовую позицию вылета.
-В этой позиции ВС находится перед запуском.
-В симуляторах MSFS ВС размещается автоматически. В X-Plane стартовую позицию нужно выбрать вручную.</translation>
+В этой позиции воздушное судно находится перед запуском.
+В симуляторах MSFS воздушное судно размещается автоматически. В X-Plane стартовую позицию нужно выбрать вручную.</translation>
     </message>
     <message>
         <location filename="../src/route/parkingdialog.ui" line="54"/>
@@ -26630,22 +26659,22 @@ Length, Width and Heading</source>
         <translation>Недопустимая позиция</translation>
     </message>
     <message>
-        <location filename="../src/route/parkingdialog.cpp" line="398"/>
+        <location filename="../src/route/parkingdialog.cpp" line="402"/>
         <source>&lt;br/&gt;Currently selected in flight plan: %1.</source>
         <translation>&lt;br/&gt;Сейчас выбрано в плане полёта: %1.</translation>
     </message>
     <message>
-        <location filename="../src/route/parkingdialog.cpp" line="400"/>
+        <location filename="../src/route/parkingdialog.cpp" line="404"/>
         <source>&lt;br/&gt;Currently selected in flight plan: %1 %2.</source>
         <translation>&lt;br/&gt;Сейчас выбрано в плане полёта: %1 %2.</translation>
     </message>
     <message>
-        <location filename="../src/route/parkingdialog.cpp" line="402"/>
+        <location filename="../src/route/parkingdialog.cpp" line="406"/>
         <source>&lt;br/&gt;Airport selected as start position.</source>
         <translation>&lt;br/&gt;Аэропорт выбран как стартовая позиция.</translation>
     </message>
     <message>
-        <location filename="../src/route/parkingdialog.cpp" line="404"/>
+        <location filename="../src/route/parkingdialog.cpp" line="408"/>
         <source>&lt;b&gt;%1, elevation %2&lt;/b&gt;%3</source>
         <translation>&lt;b&gt;%1, превышение %2&lt;/b&gt;%3</translation>
     </message>
@@ -26655,7 +26684,7 @@ Length, Width and Heading</source>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="103"/>
         <source>Traffic Pattern %1 RW %2</source>
-        <translation>Схема движения %1 ВПП %2</translation>
+        <translation>Схема полёта по кругу %1 ВПП %2</translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="103"/>
@@ -26674,7 +26703,7 @@ Length, Width and Heading</source>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="105"/>
         <source>Traffic Pattern %1 %2 RW %3</source>
-        <translation>Схема движения %1 %2 ВПП %3</translation>
+        <translation>Схема полёта по кругу %1 %2 ВПП %3</translation>
     </message>
     <message>
         <source>User Holding %1 %2</source>
@@ -26727,12 +26756,12 @@ Length, Width and Heading</source>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="352"/>
         <source>Range Rings %1</source>
-        <translation>Кольца дальности %1</translation>
+        <translation>Радиус дальности %1</translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="354"/>
         <source>Range Rings %1 %2</source>
-        <translation>Кольца дальности %1 %2</translation>
+        <translation>Радиус дальности %1 %2</translation>
     </message>
     <message>
         <location filename="../src/common/mapmarkertypes.cpp" line="409"/>
@@ -26764,7 +26793,7 @@ Length, Width and Heading</source>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="292"/>
         <source>&amp;Downwind to runway:</source>
-        <translation>&amp;От ВПП до участка по ветру:</translation>
+        <translation>&amp;От ВПП до участка между 2 и 3 разворотами:</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="14"/>
@@ -26774,7 +26803,7 @@ Length, Width and Heading</source>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="49"/>
         <source>Ignore base leg to runway distance and calculate it using 45° from runway end to downwind leg</source>
-        <translation>Игнорировать расстояние от третьего разворота до ВПП и рассчитывать его под углом 45° от торца ВПП до участка по ветру</translation>
+        <translation>Игнорировать расстояние от третьего разворота до ВПП и рассчитывать его под углом 45° от торца ВПП до участка между 2 и 3 разворотами</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="52"/>
@@ -26843,7 +26872,7 @@ i.e. length of the final segment</source>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="69"/>
         <source>Distance from runway to downwind leg</source>
-        <translation>Расстояние от ВПП до участка по ветру</translation>
+        <translation>Расстояние от ВПП до участка между 2 и 3 разворотами</translation>
     </message>
     <message>
         <location filename="../src/marker/patternmarkerdialog.ui" line="97"/>
@@ -26860,7 +26889,7 @@ Measured from the start of the runway, i.e. the end of the final leg.</source>
     <message>
         <location filename="../src/marker/patternmarkerdialog.cpp" line="40"/>
         <source>Traffic Pattern</source>
-        <translation>Схема движения</translation>
+        <translation>Схема полёта по кругу</translation>
     </message>
 </context>
 <context>
@@ -26868,7 +26897,7 @@ Measured from the start of the runway, i.e. the end of the final leg.</source>
     <message>
         <location filename="../src/perf/perfmergedialog.ui" line="14"/>
         <source>Little Navmap - Merge Aircraft Performance</source>
-        <translation>Little Navmap - Объединение характеристик ВС</translation>
+        <translation>Little Navmap - Объединение характеристик воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/perf/perfmergedialog.ui" line="686"/>
@@ -26997,7 +27026,7 @@ Measured from the start of the runway, i.e. the end of the final leg.</source>
     <message>
         <location filename="../src/perf/perfmergedialog.ui" line="69"/>
         <source>Fuel and Aircraft Values</source>
-        <translation>Топливо и параметры ВС</translation>
+        <translation>Топливо и параметры воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/perf/perfmergedialog.ui" line="95"/>
@@ -27042,12 +27071,12 @@ Measured from the start of the runway, i.e. the end of the final leg.</source>
     <message>
         <location filename="../src/perf/perfmergedialog.ui" line="233"/>
         <source>Aircraft &amp;model:</source>
-        <translation>&amp;Модель ВС:</translation>
+        <translation>&amp;Модель воздушного судна:</translation>
     </message>
     <message>
         <location filename="../src/perf/perfmergedialog.ui" line="308"/>
         <source>Aircraft &amp;type:</source>
-        <translation>&amp;Тип ВС:</translation>
+        <translation>&amp;Тип воздушного судна:</translation>
     </message>
     <message>
         <location filename="../src/perf/perfmergedialog.ui" line="841"/>
@@ -27065,42 +27094,42 @@ Measured from the start of the runway, i.e. the end of the final leg.</source>
         <translation>ОК и &amp;сохранить</translation>
     </message>
     <message>
-        <location filename="../src/perf/perfmergedialog.cpp" line="197"/>
+        <location filename="../src/perf/perfmergedialog.cpp" line="199"/>
         <source>Fuel type does not match.</source>
         <translation>Тип топлива не совпадает.</translation>
     </message>
     <message>
-        <location filename="../src/perf/perfmergedialog.cpp" line="198"/>
+        <location filename="../src/perf/perfmergedialog.cpp" line="200"/>
         <source> Go to main menu &quot;Aircraft&quot;, select &quot;Edit Aircraft Performance&quot; and correct this in the edit dialog window.</source>
-        <translation> Откройте главное меню &quot;ВС&quot;, выберите &quot;Изменить характеристики ВС&quot; и исправьте это в окне редактирования.</translation>
+        <translation> Откройте главное меню &quot;Воздушное судно&quot;, выберите &quot;Изменить характеристики воздушного судна&quot; и исправьте это в окне редактирования.</translation>
     </message>
     <message>
-        <location filename="../src/perf/perfmergedialog.cpp" line="201"/>
+        <location filename="../src/perf/perfmergedialog.cpp" line="203"/>
         <source>&lt;p&gt;From &lt;b&gt;%1&lt;/b&gt;, type &lt;b&gt;%2&lt;/b&gt;, fuel type &lt;b&gt;%3&lt;/b&gt;&lt;br/&gt;to &lt;b&gt;%4&lt;/b&gt;, type &lt;b&gt;%5&lt;/b&gt;, fuel type &lt;b&gt;%6&lt;/b&gt;&lt;/p&gt;%7</source>
         <translation>&lt;p&gt;Из &lt;b&gt;%1&lt;/b&gt;, тип &lt;b&gt;%2&lt;/b&gt;, тип топлива &lt;b&gt;%3&lt;/b&gt;&lt;br/&gt;в &lt;b&gt;%4&lt;/b&gt;, тип &lt;b&gt;%5&lt;/b&gt;, тип топлива &lt;b&gt;%6&lt;/b&gt;&lt;/p&gt;%7</translation>
     </message>
     <message>
-        <location filename="../src/perf/perfmergedialog.cpp" line="203"/>
-        <location filename="../src/perf/perfmergedialog.cpp" line="204"/>
-        <location filename="../src/perf/perfmergedialog.cpp" line="208"/>
+        <location filename="../src/perf/perfmergedialog.cpp" line="205"/>
+        <location filename="../src/perf/perfmergedialog.cpp" line="206"/>
+        <location filename="../src/perf/perfmergedialog.cpp" line="210"/>
         <source>Avgas</source>
         <translation>Авиабензин</translation>
     </message>
     <message>
-        <location filename="../src/perf/perfmergedialog.cpp" line="203"/>
-        <location filename="../src/perf/perfmergedialog.cpp" line="204"/>
-        <location filename="../src/perf/perfmergedialog.cpp" line="208"/>
+        <location filename="../src/perf/perfmergedialog.cpp" line="205"/>
+        <location filename="../src/perf/perfmergedialog.cpp" line="206"/>
+        <location filename="../src/perf/perfmergedialog.cpp" line="210"/>
         <source>Jetfuel</source>
         <translation>Авиакеросин</translation>
     </message>
     <message>
-        <location filename="../src/perf/perfmergedialog.cpp" line="206"/>
+        <location filename="../src/perf/perfmergedialog.cpp" line="208"/>
         <source>&lt;p&gt;Merge current background collected performance to&lt;br/&gt;&lt;b&gt;%1&lt;/b&gt;, type &lt;b&gt;%2&lt;/b&gt;, fuel type &lt;b&gt;%3&lt;/b&gt;&lt;/p&gt;%4</source>
         <translation>&lt;p&gt;Объединить текущие собранные в фоне характеристики с&lt;br/&gt;&lt;b&gt;%1&lt;/b&gt;, тип &lt;b&gt;%2&lt;/b&gt;, тип топлива &lt;b&gt;%3&lt;/b&gt;&lt;/p&gt;%4</translation>
     </message>
     <message>
-        <location filename="../src/perf/perfmergedialog.cpp" line="253"/>
-        <location filename="../src/perf/perfmergedialog.cpp" line="254"/>
+        <location filename="../src/perf/perfmergedialog.cpp" line="255"/>
+        <location filename="../src/perf/perfmergedialog.cpp" line="256"/>
         <source> percent</source>
         <translation> процентов</translation>
     </message>
@@ -27120,7 +27149,7 @@ Measured from the start of the runway, i.e. the end of the final leg.</source>
     <message>
         <location filename="../src/print/printdialog.ui" line="98"/>
         <source>Include estimated fuel consumption, trip and block fuel if aircraft performance is loaded.</source>
-        <translation>Включить расчётный расход топлива, топливо на рейс и на борту, если загружены характеристики ВС.</translation>
+        <translation>Включить расчётный расход топлива, топливо на рейс и на борту, если загружены характеристики воздушного судна.</translation>
     </message>
     <message>
         <location filename="../src/print/printdialog.ui" line="101"/>
@@ -27194,7 +27223,7 @@ Note that the order of columns is as selected in the flight plan table.</source>
         <location filename="../src/print/printdialog.ui" line="269"/>
         <location filename="../src/print/printdialog.ui" line="389"/>
         <source>&amp;Overview</source>
-        <translation>&amp;Обзорная карта</translation>
+        <translation>&amp;Обзор</translation>
     </message>
     <message>
         <location filename="../src/print/printdialog.ui" line="279"/>
@@ -27306,32 +27335,32 @@ Note that the order of columns is as selected in the flight plan table.</source>
 <context>
     <name>PrintSupport</name>
     <message>
-        <location filename="../src/print/printsupport.cpp" line="130"/>
+        <location filename="../src/print/printsupport.cpp" line="131"/>
         <source>Print Flight Plan</source>
         <translation>Печать плана полёта</translation>
     </message>
     <message>
-        <location filename="../src/print/printsupport.cpp" line="185"/>
+        <location filename="../src/print/printsupport.cpp" line="186"/>
         <source>Flight Plan File:</source>
         <translation>Файл плана полёта:</translation>
     </message>
     <message>
-        <location filename="../src/print/printsupport.cpp" line="212"/>
+        <location filename="../src/print/printsupport.cpp" line="213"/>
         <source>Flight Plan</source>
         <translation>План полёта</translation>
     </message>
     <message>
-        <location filename="../src/print/printsupport.cpp" line="226"/>
+        <location filename="../src/print/printsupport.cpp" line="227"/>
         <source>Departure</source>
         <translation>Вылет</translation>
     </message>
     <message>
-        <location filename="../src/print/printsupport.cpp" line="228"/>
+        <location filename="../src/print/printsupport.cpp" line="229"/>
         <source>Destination</source>
         <translation>Пункт назначения</translation>
     </message>
     <message>
-        <location filename="../src/print/printsupport.cpp" line="232"/>
+        <location filename="../src/print/printsupport.cpp" line="233"/>
         <source>
 
 %1 Version %2 (revision %3) on %4 </source>
@@ -27340,32 +27369,32 @@ Note that the order of columns is as selected in the flight plan table.</source>
 %1 версии %2 (ревизия %3), %4 </translation>
     </message>
     <message>
-        <location filename="../src/print/printsupport.cpp" line="258"/>
+        <location filename="../src/print/printsupport.cpp" line="259"/>
         <source>%1 Airport</source>
         <translation>Аэропорт %1</translation>
     </message>
     <message>
-        <location filename="../src/print/printsupport.cpp" line="271"/>
+        <location filename="../src/print/printsupport.cpp" line="272"/>
         <source>%1 Airport Runways</source>
         <translation>ВПП аэропорта %1</translation>
     </message>
     <message>
-        <location filename="../src/print/printsupport.cpp" line="285"/>
+        <location filename="../src/print/printsupport.cpp" line="286"/>
         <source>%1 Airport COM Frequencies</source>
         <translation>Частоты связи аэропорта %1</translation>
     </message>
     <message>
-        <location filename="../src/print/printsupport.cpp" line="297"/>
+        <location filename="../src/print/printsupport.cpp" line="298"/>
         <source>%1 Airport Weather</source>
         <translation>Погода в аэропорту %1</translation>
     </message>
     <message>
-        <location filename="../src/print/printsupport.cpp" line="309"/>
+        <location filename="../src/print/printsupport.cpp" line="310"/>
         <source>%1 Airport Procedures</source>
         <translation>Схемы аэропорта %1</translation>
     </message>
     <message>
-        <location filename="../src/print/printsupport.cpp" line="449"/>
+        <location filename="../src/print/printsupport.cpp" line="450"/>
         <source>%1 Version %2 (revision %3) on %4 </source>
         <translation>%1 версии %2 (ревизия %3), %4 </translation>
     </message>
@@ -27494,7 +27523,7 @@ Note that the order of columns is as selected in the flight plan table.</source>
     <message>
         <location filename="../src/query/procedurequery.cpp" line="3069"/>
         <source>Transition %1</source>
-        <translation>Переход %1</translation>
+        <translation>Схема подхода %1</translation>
     </message>
     <message>
         <location filename="../src/query/procedurequery.cpp" line="3098"/>
@@ -27538,7 +27567,7 @@ Note that the order of columns is as selected in the flight plan table.</source>
     <message>
         <location filename="../src/search/proceduresearch.cpp" line="594"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;Procedure %1 %2 not found for simulator airport.&lt;br/&gt;This means that runways from navigation data do not match runways of the simulator airport data.&lt;br/&gt;Update your navigation data or update or install an add-on airport to fix this.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can still use procedures for this airport since %3&lt;br/&gt;uses a best guess to cross reference simulator runways.&lt;/p&gt;</source>
-        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Схема %1 %2 не найдена для аэропорта симулятора.&lt;br/&gt;Это означает, что ВПП из навигационных данных не совпадают с ВПП в данных аэропорта симулятора.&lt;br/&gt;Обновите навигационные данные или обновите/установите аэропорт-дополнение.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Схемы для этого аэропорта всё равно можно использовать, так как %3&lt;br/&gt;сопоставляет ВПП симулятора по наилучшему предположению.&lt;/p&gt;</translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Схема %1 %2 не найдена для аэропорта симулятора.&lt;br/&gt;Это означает, что ВПП из навигационных данных не совпадают с ВПП в данных аэропорта симулятора.&lt;br/&gt;Обновите навигационные данные или обновите/установите аэропорт-дополнение.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Схемы для этого аэропорта всё равно можно использовать, так как %3&lt;br/&gt;подбирает самую подходящую ВПП симулятора.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/search/proceduresearch.cpp" line="264"/>
@@ -27583,7 +27612,7 @@ Note that the order of columns is as selected in the flight plan table.</source>
     <message>
         <location filename="../src/search/proceduresearch.cpp" line="628"/>
         <source> via </source>
-        <translation> через </translation>
+        <translation>, </translation>
     </message>
     <message>
         <location filename="../src/search/proceduresearch.cpp" line="653"/>
@@ -27649,13 +27678,13 @@ Note that the order of columns is as selected in the flight plan table.</source>
         <location filename="../src/search/proceduresearch.cpp" line="1160"/>
         <source>First and last
 Waypoint</source>
-        <translation>Первая и последняя
-точка</translation>
+        <translation>Начало
+и конец</translation>
     </message>
     <message>
         <location filename="../src/search/proceduresearch.cpp" line="1161"/>
         <source>First and last waypoint of the procedure, transition or both.</source>
-        <translation>Первая и последняя точка схемы, перехода или обоих.</translation>
+        <translation>Первая и последняя точка основной схемы, связанной схемы или обеих.</translation>
     </message>
     <message>
         <location filename="../src/search/proceduresearch.cpp" line="1489"/>
@@ -27676,7 +27705,7 @@ Waypoint</source>
         <location filename="../src/search/proceduresearch.cpp" line="1904"/>
         <location filename="../src/search/proceduresearch.cpp" line="1906"/>
         <source>transition</source>
-        <translation>переход</translation>
+        <translation>связанная схема</translation>
     </message>
     <message>
         <location filename="../src/search/proceduresearch.cpp" line="1163"/>
@@ -27706,7 +27735,7 @@ Waypoint</source>
         <location filename="../src/search/proceduresearch.cpp" line="1169"/>
         <source>Head- and Crosswind
 %1</source>
-        <translation>Встречный и боковой ветер
+        <translation>Ветер на ВПП
 %1</translation>
     </message>
     <message>
@@ -27864,12 +27893,12 @@ ARINC Approach Type for approaches.</source>
     <message>
         <location filename="../src/search/proceduresearch.cpp" line="181"/>
         <source> (%L1 transitions)</source>
-        <translation> (переходов: %L1)</translation>
+        <translation> (схем: %L1)</translation>
     </message>
     <message>
         <location filename="../src/search/proceduresearch.cpp" line="182"/>
         <source> (one transition)</source>
-        <translation> (один переход)</translation>
+        <translation> (одна схема)</translation>
     </message>
     <message>
         <location filename="../src/search/proceduresearch.cpp" line="1157"/>
@@ -27899,7 +27928,7 @@ required descent flight path angle.</source>
     <message>
         <location filename="../src/search/proceduresearch.cpp" line="1890"/>
         <source>Transition</source>
-        <translation>Переход</translation>
+        <translation>Связанная схема</translation>
     </message>
 </context>
 <context>
@@ -27983,13 +28012,13 @@ Not shown if passed.</source>
         <location filename="../src/profile/profileoptions.cpp" line="64"/>
         <source>Vertical flight path angle needed to keep the vertical path angle.
 Changes to &quot;Required angle&quot; if mandatory in approach procedures.</source>
-        <translation>Угол вертикальной траектории, необходимый для выдерживания траектории.
-Меняется на &quot;Требуемый угол&quot;, если он обязателен в схемах захода.</translation>
+        <translation>Угол, с которым нужно лететь, чтобы выдержать вертикальную траекторию.
+Называется &quot;Требуемый угол&quot;, если он обязателен в схеме захода.</translation>
     </message>
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="67"/>
         <source>User Aircraft Labels</source>
-        <translation>Подписи ВС пользователя</translation>
+        <translation>Подписи воздушного судна пользователя</translation>
     </message>
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="68"/>
@@ -28005,7 +28034,7 @@ Changes to &quot;Required angle&quot; if mandatory in approach procedures.</sour
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="73"/>
         <source>Show vertical speed of at user aircraft symbol.</source>
-        <translation>Показывать вертикальную скорость у символа ВС пользователя.</translation>
+        <translation>Показывать вертикальную скорость у символа воздушного судна пользователя.</translation>
     </message>
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="74"/>
@@ -28017,7 +28046,7 @@ Changes to &quot;Required angle&quot; if mandatory in approach procedures.</sour
         <source>Vertical speed needed to arrive at the calculated altitude at the next waypoint.
 Shown on descent only at user aircraft symbol suffixed with &quot;N&quot;.</source>
         <translation>Вертикальная скорость, необходимая для прибытия на расчётной высоте в следующую точку.
-Показывается только на снижении у символа ВС пользователя с суффиксом &quot;N&quot;.</translation>
+Показывается только на снижении у символа воздушного судна пользователя с суффиксом &quot;N&quot;.</translation>
     </message>
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="78"/>
@@ -28088,7 +28117,7 @@ More settings in options on pages &quot;Elevation Profile&quot; and &quot;Elevat
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="69"/>
         <source>Actual user aircraft altitude at symbol prefixed with &quot;ALT&quot;.</source>
-        <translation>Фактическая высота ВС пользователя у символа с префиксом &quot;ALT&quot;.</translation>
+        <translation>Фактическая высота воздушного судна пользователя у символа с префиксом &quot;ALT&quot;.</translation>
     </message>
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="70"/>
@@ -28098,7 +28127,7 @@ More settings in options on pages &quot;Elevation Profile&quot; and &quot;Elevat
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="71"/>
         <source>Indicated user aircraft altitude at symbol prefixed with &quot;IND&quot;.</source>
-        <translation>Приборная высота ВС пользователя у символа с префиксом &quot;IND&quot;.</translation>
+        <translation>Приборная высота воздушного судна пользователя у символа с префиксом &quot;IND&quot;.</translation>
     </message>
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="80"/>
@@ -28113,12 +28142,12 @@ More settings in options on pages &quot;Elevation Profile&quot; and &quot;Elevat
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="84"/>
         <source>Show magnetic great circle start course for flight plan leg in the header.</source>
-        <translation>Показывать в заголовке начальный магнитный курс по ортодромии для участка плана полёта.</translation>
+        <translation>Показывать в заголовке начальный магнитный курс по кратчайшему пути для участка плана полёта.</translation>
     </message>
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="86"/>
         <source>Show true great circle start course for flight plan leg in the header.</source>
-        <translation>Показывать в заголовке начальный истинный курс по ортодромии для участка плана полёта.</translation>
+        <translation>Показывать в заголовке начальный истинный курс по кратчайшему пути для участка плана полёта.</translation>
     </message>
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="88"/>
@@ -28173,12 +28202,12 @@ More settings in options on pages &quot;Elevation Profile&quot; and &quot;Elevat
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="106"/>
         <source>Show magnetic great circle start course.</source>
-        <translation>Показывать начальный магнитный курс по ортодромии.</translation>
+        <translation>Показывать начальный магнитный курс по кратчайшему пути.</translation>
     </message>
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="108"/>
         <source>Show true great circle start course.</source>
-        <translation>Показывать начальный истинный курс по ортодромии.</translation>
+        <translation>Показывать начальный истинный курс по кратчайшему пути.</translation>
     </message>
     <message>
         <location filename="../src/profile/profileoptions.cpp" line="109"/>
@@ -28288,22 +28317,22 @@ More settings in options on pages &quot;Elevation Profile&quot; and &quot;Elevat
         <translation>TOD %1</translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2575"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2572"/>
         <source>to</source>
         <translation>на</translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2596"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2593"/>
         <source>from</source>
         <translation>от</translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2619"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2616"/>
         <source>, %1, %2 %3</source>
         <translation>, %1, %2 %3</translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2624"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2621"/>
         <source>Course: </source>
         <translation>Курс: </translation>
     </message>
@@ -28359,133 +28388,133 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <translation> Расчёт профиля высот ... </translation>
     </message>
     <message>
+        <location filename="../src/profile/profilewidget.cpp" line="2609"/>
         <location filename="../src/profile/profilewidget.cpp" line="2612"/>
-        <location filename="../src/profile/profilewidget.cpp" line="2615"/>
         <source> %1 </source>
         <translation> %1 </translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2641"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2638"/>
         <source>Heading: </source>
         <comment>Aircraft heading</comment>
         <translation>Курс: </translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2652"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2649"/>
         <source>Required Flight Path Angle: </source>
         <translation>Требуемый угол траектории: </translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2652"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2649"/>
         <source>Flight path angle: </source>
         <translation>Угол траектории: </translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2653"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2650"/>
         <source>%L1 °</source>
         <translation>%L1 °</translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2661"/>
-        <location filename="../src/profile/profilewidget.cpp" line="2671"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2658"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2668"/>
         <source>%1 above</source>
         <translation>%1 над</translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2664"/>
-        <location filename="../src/profile/profilewidget.cpp" line="2675"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2661"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2672"/>
         <source>, </source>
         <translation>, </translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2664"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2661"/>
         <source>Ground: </source>
         <translation>Земля: </translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2674"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2671"/>
         <source>Ground max. in %1 radius: </source>
         <translation>Макс. рельеф в радиусе %1: </translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2679"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2676"/>
         <source>Leg Safe Altitude: </source>
         <translation>Безопасная высота участка: </translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2689"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2686"/>
         <source>%1°M, %2</source>
         <translation>%1°М, %2</translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2707"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2704"/>
         <source> %L1 °]</source>
         <translation> %L1 °]</translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2864"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2861"/>
         <source>&lt;b&gt;Alternate:&lt;/b&gt; %1</source>
         <translation>&lt;b&gt;Запасной:&lt;/b&gt; %1</translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2882"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2879"/>
         <source>&lt;b&gt;Destination:&lt;/b&gt; %1 (%2)</source>
         <translation>&lt;b&gt;Назначение:&lt;/b&gt; %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2890"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2887"/>
         <source>&lt;b&gt;Top of Descent:&lt;/b&gt; %1%2</source>
         <translation>&lt;b&gt;Начало снижения:&lt;/b&gt; %1%2</translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2902"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2899"/>
         <source>&lt;b&gt;Vert. Path Deviation:&lt;/b&gt; %1</source>
-        <translation>&lt;b&gt;Верт. отклонение от траектории:&lt;/b&gt; %1</translation>
+        <translation>&lt;b&gt;Отклонение по высоте:&lt;/b&gt; %1</translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2906"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2903"/>
         <source>&lt;b&gt;Required Angle and Speed:&lt;/b&gt; %1</source>
         <translation>&lt;b&gt;Требуемый угол и скорость:&lt;/b&gt; %1</translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2906"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2903"/>
         <source>&lt;b&gt;Angle and Speed:&lt;/b&gt; %1</source>
         <translation>&lt;b&gt;Угол и скорость:&lt;/b&gt; %1</translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2912"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2909"/>
         <source>&lt;b&gt;Destination:&lt;/b&gt; %1</source>
         <translation>&lt;b&gt;Назначение:&lt;/b&gt; %1</translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2921"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2918"/>
         <source>,&amp;nbsp;&amp;nbsp;&amp;nbsp;</source>
         <comment>Separator for profile header</comment>
         <translation>,&amp;nbsp;&amp;nbsp;&amp;nbsp;</translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2892"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2889"/>
         <source> (%1)</source>
         <oldsource>(%1)</oldsource>
         <translation> (%1)</translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2692"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2689"/>
         <source>Manual </source>
         <translation>Ручной </translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2692"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2689"/>
         <source>%1Wind: </source>
         <translation>%1Ветер: </translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2702"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2699"/>
         <source>, %1 %2</source>
         <translation>, %1 %2</translation>
     </message>
     <message>
-        <location filename="../src/profile/profilewidget.cpp" line="2891"/>
+        <location filename="../src/profile/profilewidget.cpp" line="2888"/>
         <source>Passed</source>
         <translation>Пройдено</translation>
     </message>
@@ -28724,7 +28753,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="75"/>
         <source>Ice</source>
-        <translation>Обледенение</translation>
+        <translation>Лёд</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="76"/>
@@ -28744,7 +28773,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="79"/>
         <source>Oil treated</source>
-        <translation>Пропитанный маслом</translation>
+        <translation>Грунт, обработанный маслом</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="80"/>
@@ -28817,25 +28846,25 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="124"/>
         <location filename="../src/common/maptypes.cpp" line="150"/>
         <source>Ramp GA</source>
-        <translation>Стоянка АОН</translation>
+        <translation>Стоянка малой авиации</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="100"/>
         <location filename="../src/common/maptypes.cpp" line="151"/>
         <source>Ramp GA Small</source>
-        <translation>Стоянка АОН малая</translation>
+        <translation>Стоянка малой авиации, малая</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="101"/>
         <location filename="../src/common/maptypes.cpp" line="152"/>
         <source>Ramp GA Medium</source>
-        <translation>Стоянка АОН средняя</translation>
+        <translation>Стоянка малой авиации, средняя</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="102"/>
         <location filename="../src/common/maptypes.cpp" line="153"/>
         <source>Ramp GA Large</source>
-        <translation>Стоянка АОН большая</translation>
+        <translation>Стоянка малой авиации, большая</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="103"/>
@@ -28903,7 +28932,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="113"/>
         <source>Heavy</source>
-        <translation>Сильный</translation>
+        <translation>Тяжёлая</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="114"/>
@@ -28915,7 +28944,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="140"/>
         <location filename="../src/common/maptypes.cpp" line="166"/>
         <source>Dock GA</source>
-        <translation>Причал АОН</translation>
+        <translation>Причал малой авиации</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="116"/>
@@ -28959,7 +28988,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="138"/>
         <location filename="../src/common/maptypes.cpp" line="164"/>
         <source>Gate Heavy</source>
-        <translation>Гейт тяжёлый</translation>
+        <translation>Гейт большой</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="139"/>
@@ -28970,7 +28999,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="154"/>
         <source>Ramp GA Extra</source>
-        <translation>Стоянка АОН дополнительная</translation>
+        <translation>Стоянка малой авиации, дополнительная</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="176"/>
@@ -29271,7 +29300,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="284"/>
         <source>Heavy</source>
         <comment>Has to match other parking keyword translations</comment>
-        <translation>Сильный</translation>
+        <translation>Тяжёлая</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="285"/>
@@ -29341,7 +29370,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="297"/>
         <source>Pos</source>
-        <translation>Поз.</translation>
+        <translation>Позиция</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="298"/>
@@ -29434,7 +29463,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="1268"/>
         <source>Track</source>
-        <translation>Путевой угол</translation>
+        <translation>Трек</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1364"/>
@@ -29501,7 +29530,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="1250"/>
         <source>Control</source>
-        <translation>Контролируемое</translation>
+        <translation>Контролируемая</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="543"/>
@@ -29525,7 +29554,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/proctypes.cpp" line="946"/>
         <location filename="../src/common/proctypes.cpp" line="974"/>
         <source>Approach</source>
-        <translation>Подход</translation>
+        <translation>Заход</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1511"/>
@@ -29536,7 +29565,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="2030"/>
         <source>Ship</source>
         <comment>Aircraft category</comment>
-        <translation>Судно</translation>
+        <translation>Морское судно</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="2033"/>
@@ -29606,7 +29635,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="2361"/>
         <source>Struct %L1</source>
-        <translation>Констр. %L1</translation>
+        <translation>Конструкция %L1</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="2361"/>
@@ -29626,7 +29655,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="2374"/>
         <source>Static&amp;nbsp;%L1</source>
-        <translation>Стат.&amp;nbsp;%L1</translation>
+        <translation>Приёмник давления&amp;nbsp;%L1</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="2377"/>
@@ -29641,33 +29670,33 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="2380"/>
         <source>Carb %L1</source>
-        <translation>Карб. %L1</translation>
+        <translation>Карбюратор %L1</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="2380"/>
         <source>Carb.&amp;nbsp;%L1</source>
-        <translation>Карб.&amp;nbsp;%L1</translation>
+        <translation>Карбюратор&amp;nbsp;%L1</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="545"/>
         <source>Controlled, above 18,000 ft MSL, IFR, no VFR, ATC clearance required.</source>
-        <translation>Контролируемое, выше 18 000 фут над уровнем моря, ППП, без ПВП, требуется разрешение УВД.</translation>
+        <translation>Контролируемое, выше 18 000 фут над уровнем моря. Только полёты по приборам, требуется разрешение диспетчера.</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="546"/>
         <location filename="../src/common/maptypes.cpp" line="548"/>
         <source>Controlled, IFR and VFR, ATC clearance required.</source>
-        <translation>Контролируемое, ППП и ПВП, требуется разрешение УВД.</translation>
+        <translation>Контролируемое. Полёты по приборам и визуальные, требуется разрешение диспетчера.</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="547"/>
         <source>Controlled, IFR and VFR, ATC clearance required, transponder required.</source>
-        <translation>Контролируемое, ППП и ПВП, требуется разрешение УВД, требуется транспондер.</translation>
+        <translation>Контролируемое. Полёты по приборам и визуальные, требуются разрешение диспетчера и транспондер.</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="549"/>
         <source>Controlled, IFR and VFR, ATC clearance required for IFR only.</source>
-        <translation>Контролируемое, ППП и ПВП, разрешение УВД требуется только для ППП.</translation>
+        <translation>Контролируемое. Полёты по приборам и визуальные, разрешение диспетчера нужно только для полётов по приборам.</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="550"/>
@@ -29675,12 +29704,12 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="552"/>
         <location filename="../src/common/maptypes.cpp" line="553"/>
         <source>Uncontrolled, IFR and VFR, ATC clearance not required.</source>
-        <translation>Неконтролируемое, ППП и ПВП, разрешение УВД не требуется.</translation>
+        <translation>Неконтролируемое. Полёты по приборам и визуальные, разрешение диспетчера не требуется.</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="560"/>
         <source>Military operations area. Needs clearance for IFR if active. Check for traffic advisories.</source>
-        <translation>Зона военных операций. При активности для ППП нужно разрешение. Следите за информацией о движении.</translation>
+        <translation>Зона военных полётов. При активности для полётов по приборам нужно разрешение. Следите за информацией о движении.</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="561"/>
@@ -29695,7 +29724,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="563"/>
         <source>Contains activity that may be hazardous to aircraft.</source>
-        <translation>Ведётся деятельность, которая может быть опасна для ВС.</translation>
+        <translation>Ведётся деятельность, которая может быть опасна для воздушных судов.</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="565"/>
@@ -29735,17 +29764,17 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="822"/>
         <source>Combined named intersection and RNAV waypoint</source>
-        <translation>Совмещённые именованный перекрёсток и точка RNAV</translation>
+        <translation>Совмещённые именованное пересечение и точка RNAV</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="824"/>
         <source>Unnamed, charted intersection</source>
-        <translation>Безымянный перекрёсток на карте</translation>
+        <translation>Безымянное пересечение, указанное на карте</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="826"/>
         <source>Middle marker as waypoint</source>
-        <translation>Средний маркер как путевая точка</translation>
+        <translation>Средний маркерный радиомаяк как путевая точка</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="828"/>
@@ -29755,12 +29784,12 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="830"/>
         <source>Outer marker as waypoint</source>
-        <translation>Внешний маркер как путевая точка</translation>
+        <translation>Внешний маркерный радиомаяк как путевая точка</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="832"/>
         <source>Named intersection</source>
-        <translation>Именованный перекрёсток</translation>
+        <translation>Именованное пересечение</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="834"/>
@@ -29820,12 +29849,12 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="858"/>
         <source>Unnamed stepdown fix</source>
-        <translation>Безымянная точка ступенчатого снижения</translation>
+        <translation>Безымянная контрольная точка ступенчатого снижения</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="860"/>
         <source>Named stepdown fix</source>
-        <translation>Именованная точка ступенчатого снижения</translation>
+        <translation>Именованная контрольная точка ступенчатого снижения</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="862"/>
@@ -29973,7 +30002,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="1593"/>
         <source>Low</source>
         <comment>Taxi edge lights</comment>
-        <translation>Нижняя</translation>
+        <translation>Низкая</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1595"/>
@@ -29985,7 +30014,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="1597"/>
         <source>High</source>
         <comment>Taxi edge lights</comment>
-        <translation>Верхняя</translation>
+        <translation>Высокая</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1605"/>
@@ -30085,7 +30114,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="2068"/>
         <source>User %1</source>
-        <translation>Пользователь %1</translation>
+        <translation>%1 пользователя</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="2070"/>
@@ -30095,7 +30124,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="2072"/>
         <source>AI / Multiplayer %1</source>
-        <translation>ИИ / сетевая игра %1</translation>
+        <translation>%1 (другой участник движения)</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="2082"/>
@@ -30120,7 +30149,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="2368"/>
         <source>Inlt %L1</source>
-        <translation>Возд. %L1</translation>
+        <translation>Воздухозаборник %L1</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="2371"/>
@@ -30130,7 +30159,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/maptypes.cpp" line="2374"/>
         <source>Static %L1</source>
-        <translation>Стат. %L1</translation>
+        <translation>Приёмник давления %L1</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1411"/>
@@ -30267,21 +30296,21 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="337"/>
         <source>High</source>
         <comment>Long VOR type name</comment>
-        <translation>Верхняя</translation>
+        <translation>Высотный</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="335"/>
         <location filename="../src/common/maptypes.cpp" line="338"/>
         <source>Low</source>
         <comment>Long VOR type name</comment>
-        <translation>Нижняя</translation>
+        <translation>Маловысотный</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="336"/>
         <location filename="../src/common/maptypes.cpp" line="339"/>
         <source>Terminal</source>
         <comment>Long VOR type name</comment>
-        <translation>Терминал</translation>
+        <translation>Аэродромный</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="344"/>
@@ -30315,7 +30344,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="352"/>
         <source>Compass Locator</source>
         <comment>NDB type name</comment>
-        <translation>Приводной локатор</translation>
+        <translation>Приводной маяк</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="357"/>
@@ -30333,7 +30362,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="359"/>
         <source>Track</source>
         <comment>Waypoint type name</comment>
-        <translation>Путевой угол</translation>
+        <translation>Трек</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="360"/>
@@ -30459,19 +30488,19 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="393"/>
         <source>CTAF</source>
         <comment>COM type name</comment>
-        <translation>CTAF</translation>
+        <translation>CTAF (общая частота пилотов)</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="404"/>
         <source>Remote Clearance Delivery</source>
         <comment>COM type name</comment>
-        <translation>Удалённая выдача разрешений</translation>
+        <translation>Диспетчер разрешений на вылет (удалённый)</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="407"/>
         <source>Area Control Center</source>
         <comment>COM type name</comment>
-        <translation>Районный центр УВД</translation>
+        <translation>Районный диспетчерский центр</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="408"/>
@@ -30489,49 +30518,49 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="410"/>
         <source>Approach Control</source>
         <comment>COM type name</comment>
-        <translation>Подход</translation>
+        <translation>Диспетчер подхода</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="411"/>
         <source>Arrival Control</source>
         <comment>COM type name</comment>
-        <translation>Прибытие</translation>
+        <translation>Диспетчер прибытия</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="412"/>
         <source>ASOS</source>
         <comment>COM type name</comment>
-        <translation>ASOS</translation>
+        <translation>ASOS (информация о погоде)</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="413"/>
         <source>ATIS</source>
         <comment>COM type name</comment>
-        <translation>ATIS</translation>
+        <translation>ATIS (информация о погоде)</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="414"/>
         <source>AWIB</source>
         <comment>COM type name</comment>
-        <translation>AWIB</translation>
+        <translation>AWIB (информация о погоде)</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="415"/>
         <source>AWOS</source>
         <comment>COM type name</comment>
-        <translation>AWOS</translation>
+        <translation>AWOS (информация о погоде)</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="416"/>
         <source>AWIS</source>
         <comment>COM type name</comment>
-        <translation>AWIS</translation>
+        <translation>AWIS (информация о погоде)</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="417"/>
         <source>Clearance Delivery</source>
         <comment>COM type name</comment>
-        <translation>Выдача разрешений</translation>
+        <translation>Диспетчер разрешений на вылет</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="418"/>
@@ -30549,19 +30578,19 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="420"/>
         <source>Control</source>
         <comment>COM type name</comment>
-        <translation>Контролируемое</translation>
+        <translation>Диспетчер</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="421"/>
         <source>Departure Control</source>
         <comment>COM type name</comment>
-        <translation>Вылет</translation>
+        <translation>Диспетчер вылета</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="422"/>
         <source>Director (Approach Control Radar)</source>
         <comment>COM type name</comment>
-        <translation>Директор (радар подхода)</translation>
+        <translation>Диспетчер подхода (радар)</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="423"/>
@@ -30579,7 +30608,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="425"/>
         <source>Flight Service Station</source>
         <comment>COM type name</comment>
-        <translation>Станция полётной информации</translation>
+        <translation>Станция службы обеспечения полётов</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="426"/>
@@ -30591,13 +30620,13 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="427"/>
         <source>Gate Control</source>
         <comment>COM type name</comment>
-        <translation>Управление гейтами</translation>
+        <translation>Диспетчер стоянок</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="428"/>
         <source>Ground Control</source>
         <comment>COM type name</comment>
-        <translation>Руление</translation>
+        <translation>Диспетчер руления</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="429"/>
@@ -30621,13 +30650,13 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="432"/>
         <source>Multicom</source>
         <comment>COM type name</comment>
-        <translation>Multicom</translation>
+        <translation>Multicom (связь между пилотами)</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="433"/>
         <source>Operations</source>
         <comment>COM type name</comment>
-        <translation>Операции</translation>
+        <translation>Служба полётов</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="434"/>
@@ -30651,13 +30680,13 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="437"/>
         <source>Remote Flight Service Station (RFSS)</source>
         <comment>COM type name</comment>
-        <translation>Удалённая станция полётной информации (RFSS)</translation>
+        <translation>Удалённая станция службы обеспечения полётов (RFSS)</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="438"/>
         <source>Ramp or Taxi Control</source>
         <comment>COM type name</comment>
-        <translation>Управление перроном или рулением</translation>
+        <translation>Диспетчер перрона или руления</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="439"/>
@@ -30681,7 +30710,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="442"/>
         <source>Terminal</source>
         <comment>COM type name</comment>
-        <translation>Терминал</translation>
+        <translation>Аэроузел</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="443"/>
@@ -30699,25 +30728,25 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="445"/>
         <source>Tower, Air Traffic Control</source>
         <comment>COM type name</comment>
-        <translation>Вышка, УВД</translation>
+        <translation>Диспетчер вышки</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="446"/>
         <source>Upper Area Control</source>
         <comment>COM type name</comment>
-        <translation>Верхний диспетчерский район</translation>
+        <translation>Диспетчер верхнего воздушного пространства</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="447"/>
         <source>UNICOM</source>
         <comment>COM type name</comment>
-        <translation>UNICOM</translation>
+        <translation>UNICOM (справки для пилотов)</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="448"/>
         <source>VOLMET</source>
         <comment>COM type name</comment>
-        <translation>VOLMET</translation>
+        <translation>VOLMET (погода для судов в полёте)</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="453"/>
@@ -30729,7 +30758,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="454"/>
         <source>Center</source>
         <comment>Airspace type name</comment>
-        <translation>Центр</translation>
+        <translation>Районный центр</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="455"/>
@@ -30777,13 +30806,13 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="462"/>
         <source>FIR</source>
         <comment>Airspace type name</comment>
-        <translation>РПИ</translation>
+        <translation>Район полётной информации</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="463"/>
         <source>UIR</source>
         <comment>Airspace type name</comment>
-        <translation>UIR</translation>
+        <translation>Район полётной информации верхнего воздушного пространства</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="464"/>
@@ -30795,7 +30824,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="465"/>
         <source>Clearance</source>
         <comment>Airspace type name</comment>
-        <translation>Разрешение</translation>
+        <translation>Выдача разрешений</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="466"/>
@@ -30819,43 +30848,43 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="469"/>
         <source>MOA</source>
         <comment>Airspace type name</comment>
-        <translation>MOA</translation>
+        <translation>Зона военных полётов (MOA)</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="470"/>
         <source>Restricted</source>
         <comment>Airspace type name</comment>
-        <translation>Ограниченная</translation>
+        <translation>Зона ограничения полётов</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="471"/>
         <source>Prohibited</source>
         <comment>Airspace type name</comment>
-        <translation>Запретная</translation>
+        <translation>Запретная зона</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="472"/>
         <source>Warning</source>
         <comment>Airspace type name</comment>
-        <translation>Предупреждение</translation>
+        <translation>Зона предупреждения</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="473"/>
         <source>Caution</source>
         <comment>Airspace type name</comment>
-        <translation>Осторожно</translation>
+        <translation>Зона осторожности</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="474"/>
         <source>Alert</source>
         <comment>Airspace type name</comment>
-        <translation>Внимание</translation>
+        <translation>Зона повышенного внимания</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="475"/>
         <source>Danger</source>
         <comment>Airspace type name</comment>
-        <translation>Опасная</translation>
+        <translation>Опасная зона</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="476"/>
@@ -30867,7 +30896,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="477"/>
         <source>Mode-C</source>
         <comment>Airspace type name</comment>
-        <translation>Режим C</translation>
+        <translation>Зона с ответчиком (Mode C)</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="478"/>
@@ -30897,13 +30926,13 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="482"/>
         <source>Training</source>
         <comment>Airspace type name</comment>
-        <translation>Учебная</translation>
+        <translation>Учебная зона</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="483"/>
         <source>Glider Prohibited</source>
         <comment>Airspace type name</comment>
-        <translation>Планеры запрещены</translation>
+        <translation>Полёты планеров запрещены</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="484"/>
@@ -31217,7 +31246,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="1217"/>
         <source>Both</source>
         <comment>Oceanic track system name</comment>
-        <translation>Оба</translation>
+        <translation>Верхняя и нижняя</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1808"/>
@@ -31243,19 +31272,19 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="1473"/>
         <source>Min </source>
         <comment>Airway altitude restriction</comment>
-        <translation>Мин. </translation>
+        <translation>не ниже </translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1479"/>
         <source> to </source>
         <comment>Airway altitude restriction</comment>
-        <translation> до </translation>
+        <translation> — </translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1481"/>
         <source>Max </source>
         <comment>Airway altitude restriction</comment>
-        <translation>Макс. </translation>
+        <translation>не выше </translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1564"/>
@@ -31362,7 +31391,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/proctypes.cpp" line="69"/>
         <location filename="../src/common/proctypes.cpp" line="85"/>
         <source>Localizer</source>
-        <translation>Курсовой маяк</translation>
+        <translation>LOC (курсовой радиомаяк)</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="72"/>
@@ -31416,7 +31445,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/proctypes.cpp" line="91"/>
         <source>Localizer Backcourse</source>
-        <translation>Обратный курс курсового маяка</translation>
+        <translation>LOC BC (обратный курс)</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="94"/>
@@ -31438,7 +31467,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/proctypes.cpp" line="98"/>
         <source>Circle to Land</source>
-        <translation>Заход с круга</translation>
+        <translation>Заход по кругу</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="99"/>
@@ -31448,72 +31477,72 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/proctypes.cpp" line="108"/>
         <source>Arc to fix</source>
-        <translation>Дуга до точки</translation>
+        <translation>По дуге к точке</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="109"/>
         <source>Course to altitude</source>
-        <translation>Курс до высоты</translation>
+        <translation>Курс до нужной высоты</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="110"/>
         <source>Course to DME distance</source>
-        <translation>Курс до дальности DME</translation>
+        <translation>Курс до дальности по DME</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="111"/>
         <source>Course to fix</source>
-        <translation>Курс на точку</translation>
+        <translation>Курсом к точке</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="112"/>
         <source>Course to intercept</source>
-        <translation>Курс до перехвата</translation>
+        <translation>Курс до выхода на линию пути</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="113"/>
         <source>Course to radial termination</source>
-        <translation>Курс до радиала</translation>
+        <translation>Курс до радиала маяка</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="114"/>
         <source>Direct to fix</source>
-        <translation>Прямо на точку</translation>
+        <translation>Прямо к точке</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="115"/>
         <source>Fix to altitude</source>
-        <translation>От точки до высоты</translation>
+        <translation>От точки до нужной высоты</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="116"/>
         <source>Track from fix from distance</source>
-        <translation>Путь от точки на расстояние</translation>
+        <translation>От точки на заданное расстояние</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="117"/>
         <source>Track from fix to DME distance</source>
-        <translation>Путь от точки до дальности DME</translation>
+        <translation>От точки до дальности по DME</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="118"/>
         <source>From fix to manual termination</source>
-        <translation>От точки до ручного завершения</translation>
+        <translation>От точки до указания диспетчера</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="119"/>
         <source>Hold to altitude</source>
-        <translation>Ожидание до высоты</translation>
+        <translation>Зона ожидания до нужной высоты</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="120"/>
         <source>Hold to fix</source>
-        <translation>Ожидание до точки</translation>
+        <translation>Зона ожидания, один круг</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="121"/>
         <source>Hold to manual termination</source>
-        <translation>Ожидание до ручного завершения</translation>
+        <translation>Зона ожидания до указания диспетчера</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="122"/>
@@ -31528,37 +31557,37 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/proctypes.cpp" line="124"/>
         <source>Constant radius arc</source>
-        <translation>Дуга постоянного радиуса</translation>
+        <translation>Разворот по дуге</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="125"/>
         <source>Track to fix</source>
-        <translation>Путь на точку</translation>
+        <translation>По линии пути к точке</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="126"/>
         <source>Heading to altitude termination</source>
-        <translation>Курс до высоты</translation>
+        <translation>Курс до нужной высоты</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="127"/>
         <source>Heading to DME distance termination</source>
-        <translation>Курс до дальности DME</translation>
+        <translation>Курс до дальности по DME</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="128"/>
         <source>Heading to intercept</source>
-        <translation>Курс до перехвата</translation>
+        <translation>Курс до выхода на линию пути</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="129"/>
         <source>Heading to manual termination</source>
-        <translation>Курс до ручного завершения</translation>
+        <translation>Курс до указания диспетчера</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="130"/>
         <source>Heading to radial termination</source>
-        <translation>Курс до радиала</translation>
+        <translation>Курс до радиала маяка</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="132"/>
@@ -31569,12 +31598,12 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/proctypes.cpp" line="133"/>
         <source>Circle to land</source>
-        <translation>Заход с круга</translation>
+        <translation>Заход по кругу</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="134"/>
         <source>Straight in</source>
-        <translation>Прямой заход</translation>
+        <translation>По прямой до ВПП</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="135"/>
@@ -31584,7 +31613,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/proctypes.cpp" line="136"/>
         <source>Vectors</source>
-        <translation>Векторение</translation>
+        <translation>По указаниям диспетчера</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="138"/>
@@ -31642,17 +31671,17 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/proctypes.cpp" line="375"/>
         <source>At or above %1</source>
-        <translation>На %1 или выше</translation>
+        <translation>Не ниже %1</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="378"/>
         <source>At or below %1</source>
-        <translation>На %1 или ниже</translation>
+        <translation>Не выше %1</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="381"/>
         <source>At or above %1 and at or below %2</source>
-        <translation>На %1 или выше и на %2 или ниже</translation>
+        <translation>Не ниже %1 и не выше %2</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="394"/>
@@ -31772,12 +31801,12 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/proctypes.cpp" line="1398"/>
         <source>All Aircraft</source>
-        <translation>Все ВС</translation>
+        <translation>Все воздушные суда</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="1400"/>
         <source>All Aircraft, Cruise 250 kts or less</source>
-        <translation>Все ВС, крейсерская 250 уз или меньше</translation>
+        <translation>Все воздушные суда, крейсерская 250 уз или меньше</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="1402"/>
@@ -31844,18 +31873,18 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/proctypes.cpp" line="441"/>
         <location filename="../src/common/proctypes.cpp" line="459"/>
         <source>A </source>
-        <translation>A </translation>
+        <translation>от </translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="438"/>
         <location filename="../src/common/proctypes.cpp" line="462"/>
         <source>B </source>
-        <translation>B </translation>
+        <translation>до </translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="441"/>
         <source>, B </source>
-        <translation>, B </translation>
+        <translation> до </translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="475"/>
@@ -31865,12 +31894,12 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/proctypes.cpp" line="478"/>
         <source>Above </source>
-        <translation>Выше </translation>
+        <translation>Не меньше </translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="481"/>
         <source>Below </source>
-        <translation>Ниже </translation>
+        <translation>Не больше </translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="827"/>
@@ -31936,7 +31965,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/proctypes.cpp" line="950"/>
         <source>Transition</source>
-        <translation>Переход</translation>
+        <translation>Схема подхода</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="868"/>
@@ -31998,7 +32027,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/common/proctypes.cpp" line="983"/>
         <source>Transition %1</source>
-        <translation>Переход %1</translation>
+        <translation>Схема подхода %1</translation>
     </message>
     <message>
         <location filename="../src/common/proctypes.cpp" line="987"/>
@@ -32110,14 +32139,14 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <translation>LOC</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routeexportformat.cpp" line="708"/>
+        <location filename="../src/routeexport/routeexportformat.cpp" line="709"/>
         <source>Error reading multiexport configuration: Invalid magic number. Not a multiexport configuration.</source>
-        <translation>Ошибка чтения конфигурации множественного экспорта: неверное магическое число. Это не конфигурация множественного экспорта.</translation>
+        <translation>Не удалось прочитать параметры экспорта в несколько форматов: это файл другого типа.</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routeexportformat.cpp" line="718"/>
+        <location filename="../src/routeexport/routeexportformat.cpp" line="719"/>
         <source>Error reading multiexport configuration: Invalid version. Incompatible multiexport configuration.</source>
-        <translation>Ошибка чтения конфигурации множественного экспорта: неверная версия. Несовместимая конфигурация множественного экспорта.</translation>
+        <translation>Не удалось прочитать параметры экспорта в несколько форматов: файл создан другой, несовместимой версией.</translation>
     </message>
     <message>
         <location filename="../src/query/procedurequery.cpp" line="2764"/>
@@ -32136,26 +32165,26 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="14"/>
         <source>Little Navmap - Add Range Rings</source>
-        <translation>Little Navmap - Добавить кольца дальности</translation>
+        <translation>Little Navmap - Добавить радиус дальности</translation>
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="154"/>
         <source>Color for the range rings.</source>
-        <translation>Цвет колец дальности.</translation>
+        <translation>Цвет радиусов дальности.</translation>
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="58"/>
         <source>Places a ring showing the estimated aircraft range with  full fuel load also considering reserve.
 Calculated based on usable fuel, speed and fuel flow for the cruise phase and reserve fuel.
 The range ring is static and does not change with aircraft performance and fuel load.</source>
-        <translation>Размещает кольцо расчётной дальности ВС с полной заправкой с учётом резерва.
+        <translation>Показывает, как далеко воздушное судно улетит с полной заправкой с учётом резерва.
 Рассчитывается по используемому топливу, скорости и расходу на крейсерском этапе и резервному топливу.
-Кольцо дальности статично и не меняется с характеристиками ВС и количеством топлива.</translation>
+Этот радиус не меняется вместе с характеристиками воздушного судна и количеством топлива.</translation>
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="63"/>
         <source>&amp;Aircraft range:</source>
-        <translation>&amp;Дальность ВС:</translation>
+        <translation>&amp;Дальность воздушного судна:</translation>
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="185"/>
@@ -32165,7 +32194,7 @@ The range ring is static and does not change with aircraft performance and fuel 
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="98"/>
         <source>Attaches a text to the range ring distance labels.</source>
-        <translation>Добавляет текст к подписям расстояний колец дальности.</translation>
+        <translation>Добавляет текст к подписям на радиусах дальности.</translation>
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="111"/>
@@ -32211,12 +32240,12 @@ Formats above have to be given exactly as shown in the examples.</source>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="42"/>
         <source>Places static range rings on the map.</source>
-        <translation>Размещает на карте статичные кольца дальности.</translation>
+        <translation>Добавляет на карту неподвижные радиусы дальности.</translation>
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="45"/>
         <source>&amp;Range ring radii:</source>
-        <translation>&amp;Радиусы колец дальности:</translation>
+        <translation>&amp;Радиусы дальности:</translation>
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="157"/>
@@ -32231,7 +32260,7 @@ Falls back to default if empty or not valid.</source>
         <oldsource>Space separated list of range ring radii.
 A range ring will be added for each radius value which can be between 0.01 and 4000 %dist%.
 Falls back to 50, 100, 200 and 500 %dist% if empty or not valid.</oldsource>
-        <translation>Список радиусов колец дальности через пробел.
+        <translation>Список радиусов дальности через пробел.
 Для каждого значения радиуса добавляется кольцо.
 Если пусто или неверно, используются значения по умолчанию.</translation>
     </message>
@@ -32245,12 +32274,12 @@ and use settings as above.</source>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="235"/>
         <source>Leave the label field blank so that the name is automatically assigned based on airports or navigation aids at the range ring center.</source>
-        <translation>Оставьте поле подписи пустым, чтобы название назначалось автоматически по аэропортам или радионавигации в центре колец дальности.</translation>
+        <translation>Оставьте поле подписи пустым, чтобы название назначалось автоматически по аэропортам или радионавигации в центре радиуса дальности.</translation>
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="214"/>
         <source>Places a range ring with the set radii and color when shift-clicking into the map without showing this dialog.</source>
-        <translation>Размещает кольцо дальности с заданными радиусами и цветом при щелчке с Shift на карте, не показывая этот диалог.</translation>
+        <translation>При щелчке с Shift на карте сразу добавляет радиусы дальности с этими значениями и цветом, не открывая это окно.</translation>
     </message>
     <message>
         <source>&amp;Do not show this dialog when using &quot;Shift+Click&quot; in the map
@@ -32271,7 +32300,7 @@ and use range ring radii as above.</source>
     <message>
         <location filename="../src/marker/rangemarkerdialog.cpp" line="85"/>
         <source>Range Rings</source>
-        <translation>Кольца дальности</translation>
+        <translation>Радиус дальности</translation>
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.cpp" line="131"/>
@@ -32289,7 +32318,7 @@ and use range ring radii as above.</source>
     <message>
         <location filename="../src/marker/rangemarkerdialog.cpp" line="133"/>
         <source>Aircraft Performance: </source>
-        <translation>Характеристики ВС: </translation>
+        <translation>Характеристики воздушного судна: </translation>
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.cpp" line="136"/>
@@ -32302,13 +32331,13 @@ and use range ring radii as above.</source>
         <translation>%1Расчётная дальность недействительна.</translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="257"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="259"/>
         <source> </source>
         <comment>Range ring number separator</comment>
         <translation> </translation>
     </message>
     <message>
-        <location filename="../src/marker/rangemarkerdialog.cpp" line="263"/>
+        <location filename="../src/marker/rangemarkerdialog.cpp" line="265"/>
         <source> </source>
         <comment>Range ring separator</comment>
         <translation> </translation>
@@ -32335,7 +32364,7 @@ and use range ring radii as above.</source>
         <source>Error %1 %2
 Click or reload to continue.</source>
         <translation>Ошибка %1 %2
-Щёлкните или перезагрузите для продолжения.</translation>
+Щёлкните здесь или обновите, чтобы продолжить.</translation>
     </message>
     <message>
         <location filename="../src/web/requesthandler.cpp" line="588"/>
@@ -32396,29 +32425,29 @@ Click or reload to continue.</source>
         <translation> / </translation>
     </message>
     <message>
-        <location filename="../src/route/route.cpp" line="3908"/>
+        <location filename="../src/route/route.cpp" line="3911"/>
         <source>, above %1</source>
         <translation>, выше %1</translation>
     </message>
     <message>
-        <location filename="../src/route/route.cpp" line="3910"/>
+        <location filename="../src/route/route.cpp" line="3913"/>
         <source>, below %1</source>
         <translation>, ниже %1</translation>
     </message>
     <message>
-        <location filename="../src/route/route.cpp" line="3931"/>
-        <location filename="../src/route/route.cpp" line="3942"/>
+        <location filename="../src/route/route.cpp" line="3934"/>
+        <location filename="../src/route/route.cpp" line="3945"/>
         <source> %1</source>
         <translation> %1</translation>
     </message>
     <message>
-        <location filename="../src/route/route.cpp" line="3973"/>
+        <location filename="../src/route/route.cpp" line="3976"/>
         <source>FLIGHTPLAN</source>
         <translation>FLIGHTPLAN</translation>
     </message>
     <message>
-        <location filename="../src/route/route.cpp" line="3930"/>
-        <location filename="../src/route/route.cpp" line="3942"/>
+        <location filename="../src/route/route.cpp" line="3933"/>
+        <location filename="../src/route/route.cpp" line="3945"/>
         <source>%L1°, %L2</source>
         <translation>%L1°, %L2</translation>
     </message>
@@ -32439,7 +32468,7 @@ Click or reload to continue.</source>
         <location filename="../src/route/routealtitude.cpp" line="986"/>
         <source>Cannot calculate top of climb or top of descent. Possible reasons:&lt;ul&gt;&lt;li&gt;The flight plan is too short or the cruise altitude is too high.&lt;/li&gt;&lt;li&gt;Climb and descent speeds in the aircraft performance data are too low.&lt;/li&gt;&lt;li&gt;Departure or destination airport elevation is above cruise altitude.&lt;/li&gt;&lt;li&gt;Cruise altitude violates one or more procedure altitude restrictions.&lt;/li&gt;&lt;/ul&gt;</source>
         <oldsource>Cannot calculate top of climb or top of descent. Possible reasons:&lt;ul&gt;&lt;li&gt;The flight plan is too short or the cruise altitude is too high.&lt;/li&gt;&lt;li&gt;Climb and descent speeds in the aircraft performance data are too low.&lt;/li&gt;&lt;li&gt;Departure or destination elevation is above cruise altitude.&lt;/li&gt;&lt;li&gt;Cruise altitude violates one or more procedure altitude restrictions.&lt;/li&gt;&lt;/ul&gt;</oldsource>
-        <translation>Невозможно рассчитать конец набора или начало снижения. Возможные причины:&lt;ul&gt;&lt;li&gt;План полёта слишком короткий или крейсерская высота слишком большая.&lt;/li&gt;&lt;li&gt;Скорости набора и снижения в характеристиках ВС слишком малы.&lt;/li&gt;&lt;li&gt;Превышение аэропорта вылета или назначения выше крейсерской высоты.&lt;/li&gt;&lt;li&gt;Крейсерская высота нарушает одно или несколько ограничений высоты схем.&lt;/li&gt;&lt;/ul&gt;</translation>
+        <translation>Невозможно рассчитать конец набора или начало снижения. Возможные причины:&lt;ul&gt;&lt;li&gt;План полёта слишком короткий или крейсерская высота слишком большая.&lt;/li&gt;&lt;li&gt;Скорости набора и снижения в характеристиках воздушного судна слишком малы.&lt;/li&gt;&lt;li&gt;Превышение аэропорта вылета или назначения выше крейсерской высоты.&lt;/li&gt;&lt;li&gt;Крейсерская высота нарушает одно или несколько ограничений высоты схем.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <location filename="../src/route/routealtitude.cpp" line="1026"/>
@@ -32525,7 +32554,7 @@ Keeps procedures.</source>
         <location filename="../src/route/routecalcdialog.ui" line="169"/>
         <location filename="../src/route/routecalcdialog.ui" line="172"/>
         <source>Adjust flight plan altitude using simplified east/west and IFR/VFR rules</source>
-        <translation>Скорректировать высоту плана полёта по упрощённым правилам восток/запад и ППП/ПВП</translation>
+        <translation>Скорректировать высоту плана полёта по упрощённым правилам восток/запад для полётов по приборам и визуальных</translation>
     </message>
     <message>
         <location filename="../src/route/routecalcdialog.ui" line="175"/>
@@ -32550,7 +32579,7 @@ Keeps procedures.</source>
     <message>
         <location filename="../src/route/routecalcdialog.ui" line="247"/>
         <source>Both</source>
-        <translation>Оба</translation>
+        <translation>Поровну</translation>
     </message>
     <message>
         <location filename="../src/route/routecalcdialog.ui" line="257"/>
@@ -32713,18 +32742,18 @@ Keeps procedures.</source>
         <location filename="../src/route/routecalcdialog.ui" line="594"/>
         <source>Reverse the whole flight plan.
 Erases procedures.</source>
-        <translation>Развернуть весь план полёта.
+        <translation>Построить весь план полёта в обратном направлении.
 Схемы удаляются.</translation>
     </message>
     <message>
         <location filename="../src/route/routecalcdialog.ui" line="598"/>
         <source>Reverse whole flight plan</source>
-        <translation>Развернуть весь план полёта</translation>
+        <translation>Построить весь план полёта в обратном направлении</translation>
     </message>
     <message>
         <location filename="../src/route/routecalcdialog.ui" line="601"/>
         <source>&amp;Reverse</source>
-        <translation>&amp;Развернуть</translation>
+        <translation>&amp;Обратно</translation>
     </message>
     <message>
         <location filename="../src/route/routecalcdialog.cpp" line="56"/>
@@ -32840,9 +32869,9 @@ go to &quot;Flight Plan&quot; -&gt; &quot;Download Tracks&quot; to fetch tracks.
         <source>Select a range of legs or two flight plan legs in the flight plan table.
 The selection may not be part of a procedure or an alternate.
 It can include the end of a departure or the start of an arrival procedure.</source>
-        <translation>Выберите диапазон участков или два участка в таблице плана полёта.
-Выбор не может входить в схему или запасной.
-Он может включать конец схемы вылета или начало схемы прибытия.</translation>
+        <translation>Выберите в таблице плана полёта несколько участков подряд или два участка.
+Нельзя выбирать участки внутри схемы и запасные аэропорты.
+Можно начать с конца схемы вылета или закончить началом схемы прибытия.</translation>
     </message>
     <message>
         <location filename="../src/route/routecalcdialog.cpp" line="280"/>
@@ -32862,7 +32891,7 @@ It can include the end of a departure or the start of an arrival procedure.</sou
     <message>
         <location filename="../src/route/routecalcdialog.cpp" line="289"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;Use the right-click context menu on the map or the airport search (&lt;code&gt;F4&lt;/code&gt;)&lt;br/&gt;to select departure and destination first.&lt;/p&gt;</source>
-        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Сначала выберите пункты вылета и назначения через контекстное меню на карте или поиск аэропортов (&lt;code&gt;F4&lt;/code&gt;).&lt;/p&gt;</translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Сначала выберите пункты вылета и назначения через контекстное меню на карте&lt;br/&gt;или поиск аэропортов (&lt;code&gt;F4&lt;/code&gt;).&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/route/routecalcdialog.cpp" line="291"/>
@@ -32974,12 +33003,12 @@ It can include the end of a departure or the start of an arrival procedure.</sou
     <message>
         <location filename="../src/route/routecontroller.cpp" line="2432"/>
         <source>Reverse</source>
-        <translation>Развернуть</translation>
+        <translation>Обратный маршрут</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="2476"/>
         <source>Reversed flight plan.</source>
-        <translation>План полёта развёрнут.</translation>
+        <translation>Построен обратный план полёта.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="2679"/>
@@ -33004,7 +33033,7 @@ It can include the end of a departure or the start of an arrival procedure.</sou
     <message>
         <location filename="../src/route/routecontroller.cpp" line="188"/>
         <source>Ident</source>
-        <translation>Идент.</translation>
+        <translation>Код</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="189"/>
@@ -33094,21 +33123,21 @@ hh:mm</source>
         <location filename="../src/route/routecontroller.cpp" line="202"/>
         <source>ETA
 hh:mm</source>
-        <translation>Расч. время
+        <translation>Прибытие
 чч:мм</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="203"/>
         <source>Fuel Rem.
 %weight%</source>
-        <translation>Ост. топлива
+        <translation>Остаток топлива
 %weight%</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="204"/>
         <source>Fuel Rem.
 %volume%</source>
-        <translation>Ост. топлива
+        <translation>Остаток топлива
 %volume%</translation>
     </message>
     <message>
@@ -33122,7 +33151,7 @@ hh:mm</source>
         <location filename="../src/route/routecontroller.cpp" line="206"/>
         <source>Head- or Tailwind
 %speed%</source>
-        <translation>Встречный/попутный
+        <translation>Ветер вдоль
 %speed%</translation>
     </message>
     <message>
@@ -33141,15 +33170,15 @@ hh:mm</source>
         <location filename="../src/route/routecontroller.cpp" line="211"/>
         <source>Mag.
 Decl.°</source>
-        <translation>Магн.
-склон.°</translation>
+        <translation>Магнитное
+склонение°</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="212"/>
         <source>Related
 Ident/Freq./Dist./Bearing</source>
-        <translation>Связанное
-Идент./част./расст./пеленг</translation>
+        <translation>Связанная точка
+код, частота</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="213"/>
@@ -33213,8 +33242,8 @@ Double click to edit remarks in table. Press &quot;Ctrl+E&quot; to open edit dia
 Select the airport to clear approach procedures or runway assignments.
 Selecting a runway from the list will insert additional waypoints for approach guidance in the flight plan.</source>
         <translation>
-Выберите аэропорт, чтобы удалить схемы захода или назначения ВПП.
-Выбор ВПП из списка добавит в план полёта дополнительные путевые точки для наведения на заходе.</translation>
+Если выбрать сам аэропорт, из плана уберутся схемы захода и полоса назначения.
+Если выбрать ВПП, в план добавятся точки, которые помогут зайти на неё.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="4546"/>
@@ -33222,8 +33251,8 @@ Selecting a runway from the list will insert additional waypoints for approach g
 Select the airport to clear departure procedures or runway assignments.
 Selecting a runway from the list will insert additional waypoints for departure guidance in the flight plan.</source>
         <translation>
-Выберите аэропорт, чтобы удалить схемы вылета или назначения ВПП.
-Выбор ВПП из списка добавит в план полёта дополнительные путевые точки для наведения на вылете.</translation>
+Если выбрать сам аэропорт, из плана уберутся схемы вылета и полоса вылета.
+Если выбрать ВПП, в план добавятся точки, которые помогут при вылете с неё.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="5459"/>
@@ -33270,7 +33299,7 @@ approach or missed plus the name of the procedure.</source>
         <source>Minimum and maximum altitude for en route airway segments.
 Procedure altitude restriction, speed limit or
 required descent flight path angle.</source>
-        <translation>Минимальная и максимальная высоты сегментов трасс.
+        <translation>Минимальная и максимальная высоты участков трасс.
 Ограничение высоты схемы, скорости или
 требуемый угол траектории снижения.</translation>
     </message>
@@ -33280,7 +33309,7 @@ required descent flight path angle.</source>
 Also shows ILS or localizer frequency for corresponding approaches
 on the last runway leg.</source>
         <translation>Частота или канал радионавигации.
-Также показывает частоту ILS или курсового маяка для соответствующих заходов
+Также показывает частоту ILS или курсового радиомаяка для соответствующих заходов
 на последнем участке к ВПП.</translation>
     </message>
     <message>
@@ -33295,15 +33324,15 @@ connecting the two waypoints of the leg.
 Does not consider VOR calibrated declination.</source>
         <oldsource>Magnetic start course of the great circle route
 connecting the two waypoints of the leg.</oldsource>
-        <translation>Начальный магнитный курс ортодромии,
-соединяющей две путевые точки участка.
-Не учитывает калиброванное склонение VOR.</translation>
+        <translation>Начальный магнитный курс кратчайшего пути,
+соединяющего две путевые точки участка.
+Не учитывает склонение, заданное для VOR.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="236"/>
         <source>True start course of the great circle route connecting
 the two waypoints of the leg.</source>
-        <translation>Начальный истинный курс ортодромии, соединяющей
+        <translation>Начальный истинный курс кратчайшего пути, соединяющего
 две путевые точки участка.</translation>
     </message>
     <message>
@@ -33321,7 +33350,7 @@ the two waypoints of the leg.</source>
         <source>Altitude at waypoint
 Calculated based on the aircraft performance profile.</source>
         <translation>Высота в путевой точке
-Рассчитывается по профилю характеристик ВС.</translation>
+Рассчитывается по профилю характеристик воздушного судна.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="259"/>
@@ -33384,7 +33413,7 @@ Right-click the center of an airport symbol on the map and select it as departur
         <location filename="../src/route/routecontroller.cpp" line="1931"/>
         <source>Do not &amp;show this dialog again and save without warning.</source>
         <oldsource>Do &amp;not show this dialog again and save without warning.</oldsource>
-        <translation>Больше не &amp;показывать этот диалог и сохранять без предупреждения.</translation>
+        <translation>Больше не &amp;спрашивать и сохранять без предупреждения.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="2099"/>
@@ -33449,7 +33478,7 @@ Right-click the center of an airport symbol on the map and select it as departur
     <message>
         <location filename="../src/route/routecontroller.cpp" line="5003"/>
         <source>Changed flight plan for direct to.</source>
-        <translation>План полёта изменён для полёта прямо на точку.</translation>
+        <translation>План полёта изменён для полёта прямо к точке.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="5041"/>
@@ -33757,7 +33786,7 @@ Wind is taken from nearest airport if not available.</source>
         <location filename="../src/route/routecontroller.cpp" line="208"/>
         <source>Leg Safe Alt.
 %alt%</source>
-        <translation>Безоп. выс. участка
+        <translation>Безоп. высота
 %alt%</translation>
     </message>
     <message>
@@ -33774,7 +33803,7 @@ Wind is taken from nearest airport if not available.</source>
         <location filename="../src/route/routecontroller.cpp" line="227"/>
         <source>Type of a radio navaid. Shows ILS, LOC or other for
 approaches like ILS or localizer on the last runway leg.</source>
-        <translation>Тип радионавигации. Для заходов вроде ILS или по курсовому маяку
+        <translation>Тип радионавигации. Для заходов вроде ILS или по курсовому радиомаяку
 на последнем участке к ВПП показывает ILS, LOC и др.</translation>
     </message>
     <message>
@@ -33795,7 +33824,7 @@ Static value. Does not update while flying.</source>
 Calculated based on the selected aircraft performance profile.
 Static value. Does not update while flying.</source>
         <translation>Время полёта на этом участке.
-Рассчитывается по выбранному профилю характеристик ВС.
+Рассчитывается по выбранному профилю характеристик воздушного судна.
 Статичное значение. В полёте не обновляется.</translation>
     </message>
     <message>
@@ -33804,7 +33833,7 @@ Static value. Does not update while flying.</source>
 Calculated based on the selected aircraft performance profile.
 Static value. Does not update while flying.</source>
         <translation>Расчётное время прибытия.
-Рассчитывается по выбранному профилю характеристик ВС.
+Рассчитывается по выбранному профилю характеристик воздушного судна.
 Статичное значение. В полёте не обновляется.</translation>
     </message>
     <message>
@@ -33816,7 +33845,7 @@ Static value. Does not update while flying.</source>
 Calculated based on the aircraft performance profile.
 Static value. Does not update while flying.</oldsource>
         <translation>Остаток топлива по массе в путевой точке.
-Рассчитывается по профилю характеристик ВС.
+Рассчитывается по профилю характеристик воздушного судна.
 Статичное значение. В полёте не обновляется.</translation>
     </message>
     <message>
@@ -33828,7 +33857,7 @@ Static value. Does not update while flying.</source>
 Calculated based on the aircraft performance profile.
 Static value. Does not update while flying.</oldsource>
         <translation>Остаток топлива по объёму в путевой точке.
-Рассчитывается по профилю характеристик ВС.
+Рассчитывается по профилю характеристик воздушного судна.
 Статичное значение. В полёте не обновляется.</translation>
     </message>
     <message>
@@ -33935,7 +33964,7 @@ You can move and resize columns by clicking into the flight plan column headers.
     <message>
         <location filename="../src/route/routecontroller.cpp" line="261"/>
         <source>Magnetic declination at waypoint or VOR calibrated declination.</source>
-        <translation>Магнитное склонение в путевой точке или калиброванное склонение VOR.</translation>
+        <translation>Магнитное склонение в путевой точке или склонение, заданное для VOR.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="2705"/>
@@ -34062,7 +34091,7 @@ It is strongly recommended to keep the error label enabled.</source>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="6355"/>
         <source>Aircraft Performance: </source>
-        <translation>Характеристики ВС: </translation>
+        <translation>Характеристики воздушного судна: </translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="6366"/>
@@ -34116,7 +34145,7 @@ Remarks for the flight plan.</source>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="134"/>
         <source>&lt;p&gt;The following export formats have an invalid path or filename pattern:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;%1&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Export stopped.&lt;/p&gt;&lt;p&gt;Go to: Main menu -&amp;gt; &amp;quot;File&amp;quot; -&amp;gt; &amp;quot;Multiexport Flight Plan Options&amp;quot; or press Ctrl+Alt+Shift+M and correct the fields highlighted in red.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;У следующих форматов экспорта недопустимый путь или шаблон имени файла:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;%1&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Экспорт остановлен.&lt;/p&gt;&lt;p&gt;Откройте: главное меню -&amp;gt; &amp;quot;Файл&amp;quot; -&amp;gt; &amp;quot;Параметры мультиэкспорта&amp;quot; или нажмите Ctrl+Alt+Shift+M и исправьте поля, выделенные красным.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;У следующих форматов экспорта недопустимый путь или шаблон имени файла:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;%1&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Экспорт остановлен.&lt;/p&gt;&lt;p&gt;Откройте: главное меню -&amp;gt; &amp;quot;Файл&amp;quot; -&amp;gt; &amp;quot;Параметры экспорта в несколько форматов&amp;quot; или нажмите Ctrl+Alt+Shift+M и исправьте поля, выделенные красным.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="156"/>
@@ -34185,7 +34214,7 @@ This can happen if you save a flight plan based on FSX, Prepar3D or MSFS scenery
         <location filename="../src/routeexport/routeexport.cpp" line="1417"/>
         <source>Do not &amp;show this dialog again and export all files.</source>
         <oldsource>Do &amp;not show this dialog again and export all files in the future.</oldsource>
-        <translation>Больше не &amp;показывать этот диалог и экспортировать все файлы.</translation>
+        <translation>Больше не &amp;спрашивать и экспортировать все файлы.</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="154"/>
@@ -34214,7 +34243,7 @@ Really continue?</source>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="273"/>
         <source>Do not &amp;show this dialog again and continue saving.</source>
-        <translation>Больше не &amp;показывать этот диалог и продолжить сохранение.</translation>
+        <translation>Больше не &amp;спрашивать и всегда сохранять.</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="289"/>
@@ -34267,7 +34296,7 @@ Really continue?</source>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="1308"/>
         <source>Aircraft Trail</source>
-        <translation>След ВС</translation>
+        <translation>След воздушного судна</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="1372"/>
@@ -34279,27 +34308,27 @@ Really continue?</source>
         <location filename="../src/routeexport/routeexport.cpp" line="1553"/>
         <source>Do not &amp;show this dialog again and save the flight plan.</source>
         <oldsource>Do not &amp;show this dialog again and save flight plan.</oldsource>
-        <translation>Больше не &amp;показывать этот диалог и сохранить план полёта.</translation>
+        <translation>Больше не &amp;спрашивать и всегда сохранять план полёта.</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="1428"/>
         <source>Flight plan has a zero cruise altitude which can cause issues with the selected export formats.</source>
-        <translation>У плана полёта нулевая крейсерская высота, что может вызвать проблемы с выбранными форматами экспорта.</translation>
+        <translation>В плане полёта не задана крейсерская высота. Из-за этого с выбранными форматами экспорта могут быть проблемы.</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="1431"/>
         <source>Flight plan has a zero cruise altitude which can cause issues with the simulator.</source>
-        <translation>У плана полёта нулевая крейсерская высота, что может вызвать проблемы в симуляторе.</translation>
+        <translation>В плане полёта не задана крейсерская высота. Из-за этого в симуляторе могут быть проблемы.</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="1450"/>
         <source>Flight plan must have a valid airport as start and destination and might not be usable for the selected export formats.</source>
-        <translation>План полёта должен иметь допустимые аэропорты вылета и назначения и может оказаться непригодным для выбранных форматов экспорта.</translation>
+        <translation>План полёта должен начинаться и заканчиваться в аэропорту. Иначе он может не подойти для выбранных форматов экспорта.</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="1453"/>
         <source>Flight plan must have a valid airport as start and destination and might not be usable by the simulator.</source>
-        <translation>План полёта должен иметь допустимые аэропорты вылета и назначения и может оказаться непригодным для симулятора.</translation>
+        <translation>План полёта должен начинаться и заканчиваться в аэропорту. Иначе он может не подойти для симулятора.</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="1477"/>
@@ -34393,23 +34422,23 @@ Set the flight plan type in the window &quot;Flight Planning&quot; to &quot;IFR&
         <translation>При сохранении в файл &quot;%1&quot;:</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routeexport.cpp" line="2211"/>
+        <location filename="../src/routeexport/routeexport.cpp" line="2214"/>
         <source>&lt;p&gt;Note that saving flight plans with one or more enabled options in menu &quot;File&quot; -&gt; &quot;Export Options&quot; can cause unexpected issues:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Procedure and/or airway information will be missing when reloading the exported flight plans.&lt;/li&gt;&lt;li&gt;Several approach procedure leg types like holds and turns cannot be shown properly in simulators or aircraft.&lt;/li&gt;&lt;li&gt;Speed and altitude restrictions are not included in the exported flight plan.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;This does not apply to the the native LNMPLN file format.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Normally you should not use these export options.&lt;/b&gt;&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Сохранение планов полёта с одним или несколькими включёнными параметрами в меню &quot;Файл&quot; -&gt; &quot;Параметры экспорта&quot; может вызвать неожиданные проблемы:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;При повторной загрузке экспортированных планов будет отсутствовать информация о схемах и/или трассах.&lt;/li&gt;&lt;li&gt;Некоторые типы участков схем захода, например зоны ожидания и развороты, не могут правильно отображаться в симуляторах или ВС.&lt;/li&gt;&lt;li&gt;Ограничения скорости и высоты не включаются в экспортированный план полёта.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;К собственному формату LNMPLN это не относится.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Обычно эти параметры экспорта использовать не следует.&lt;/b&gt;&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Сохранение планов полёта с одним или несколькими включёнными параметрами в меню &quot;Файл&quot; -&gt; &quot;Параметры экспорта&quot; может вызвать неожиданные проблемы:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;При повторной загрузке экспортированных планов будет отсутствовать информация о схемах и/или трассах.&lt;/li&gt;&lt;li&gt;Некоторые типы участков схем захода, например зоны ожидания и развороты, не могут правильно отображаться в симуляторах или воздушных судах.&lt;/li&gt;&lt;li&gt;Ограничения скорости и высоты не включаются в экспортированный план полёта.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;К собственному формату LNMPLN это не относится.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Обычно эти параметры экспорта использовать не следует.&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routeexport.cpp" line="2221"/>
+        <location filename="../src/routeexport/routeexport.cpp" line="2224"/>
         <source>Do not &amp;show this dialog again.</source>
         <oldsource>Do &amp;not show this dialog again.</oldsource>
         <translation>Больше &amp;не показывать этот диалог.</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routeexport.cpp" line="2040"/>
+        <location filename="../src/routeexport/routeexport.cpp" line="2043"/>
         <source>While reading from companyroutes.xml file:</source>
         <translation>При чтении файла companyroutes.xml:</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routeexport.cpp" line="2097"/>
+        <location filename="../src/routeexport/routeexport.cpp" line="2100"/>
         <source>While saving to companyroutes.xml file:</source>
         <translation>При сохранении в файл companyroutes.xml:</translation>
     </message>
@@ -34540,12 +34569,12 @@ Set the flight plan type in the window &quot;Flight Planning&quot; to &quot;IFR&
     <message>
         <location filename="../src/routeexport/routeexportdialog.ui" line="392"/>
         <source>Aircraft &amp;type:</source>
-        <translation>&amp;Тип ВС:</translation>
+        <translation>&amp;Тип воздушного судна:</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexportdialog.ui" line="402"/>
         <source>&amp;Pilot in command:</source>
-        <translation>&amp;Командир ВС:</translation>
+        <translation>&amp;Командир воздушного судна:</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexportdialog.ui" line="418"/>
@@ -34567,7 +34596,7 @@ Set the flight plan type in the window &quot;Flight Planning&quot; to &quot;IFR&
     <message>
         <location filename="../src/routeexport/routeexportdialog.ui" line="464"/>
         <source>En&amp;durance:</source>
-        <translation>&amp;Запас по топливу:</translation>
+        <translation>&amp;Топлива хватит на:</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexportdialog.ui" line="523"/>
@@ -34580,17 +34609,17 @@ Set the flight plan type in the window &quot;Flight Planning&quot; to &quot;IFR&
         <translation>%1 - Экспорт для %2</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routeexportdialog.cpp" line="321"/>
+        <location filename="../src/routeexport/routeexportdialog.cpp" line="322"/>
         <source>vPilot, xPilot or SWIFT</source>
         <translation>vPilot, xPilot или SWIFT</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routeexportdialog.cpp" line="324"/>
+        <location filename="../src/routeexport/routeexportdialog.cpp" line="325"/>
         <source>IvAp</source>
         <translation>IvAp</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routeexportdialog.cpp" line="327"/>
+        <location filename="../src/routeexport/routeexportdialog.cpp" line="328"/>
         <source>X-IvAp</source>
         <translation>X-IvAp</translation>
     </message>
@@ -34598,22 +34627,22 @@ Set the flight plan type in the window &quot;Flight Planning&quot; to &quot;IFR&
 <context>
     <name>RouteExportFormat</name>
     <message>
-        <location filename="../src/routeexport/routeexportformat.cpp" line="604"/>
+        <location filename="../src/routeexport/routeexportformat.cpp" line="605"/>
         <source>File &quot;%1&quot; does not exist.</source>
         <translation>Файл &quot;%1&quot; не существует.</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routeexportformat.cpp" line="607"/>
+        <location filename="../src/routeexport/routeexportformat.cpp" line="608"/>
         <source>Expected file but &quot;%1&quot; is a directory.</source>
         <translation>Ожидался файл, но &quot;%1&quot; — каталог.</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routeexportformat.cpp" line="615"/>
+        <location filename="../src/routeexport/routeexportformat.cpp" line="616"/>
         <source>Directory &quot;%1&quot; does not exist</source>
         <translation>Каталог &quot;%1&quot; не существует</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routeexportformat.cpp" line="618"/>
+        <location filename="../src/routeexport/routeexportformat.cpp" line="619"/>
         <source>Expected directory but &quot;%1&quot; is a file.</source>
         <translation>Ожидался каталог, но &quot;%1&quot; — файл.</translation>
     </message>
@@ -34730,7 +34759,7 @@ your operating system is set to Asian locale.</source>
     <message>
         <location filename="../src/routeexport/routeexportformat.cpp" line="344"/>
         <source>PMDG aircraft</source>
-        <translation>ВС PMDG</translation>
+        <translation>Воздушное судно PMDG</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexportformat.cpp" line="347"/>
@@ -34757,7 +34786,7 @@ your operating system is set to Asian locale.</source>
     <message>
         <location filename="../src/routeexport/routeexportformat.cpp" line="343"/>
         <source>JARDesign aircraft</source>
-        <translation>ВС JARDesign</translation>
+        <translation>Воздушное судно JARDesign</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexportformat.cpp" line="287"/>
@@ -34777,7 +34806,7 @@ GPX is exported with aircraft trail and flight plan.</source>
         <oldsource>
 Exported with aircraft track and flight plan.</oldsource>
         <translation>
-GPX экспортируется со следом ВС и планом полёта.</translation>
+GPX экспортируется со следом воздушного судна и планом полёта.</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexportformat.cpp" line="293"/>
@@ -34854,7 +34883,7 @@ Old and limited format.</source>
     <message>
         <location filename="../src/routeexport/routeexportformat.cpp" line="345"/>
         <source>PMDG aircraft for MSFS</source>
-        <translation>ВС PMDG для MSFS</translation>
+        <translation>Воздушное судно PMDG для MSFS</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexportformat.cpp" line="347"/>
@@ -35179,7 +35208,7 @@ Old and limited format.</source>
     <message>
         <location filename="../src/route/routelabel.cpp" line="551"/>
         <source> from </source>
-        <translation> от </translation>
+        <translation> с ВПП </translation>
     </message>
     <message>
         <location filename="../src/route/routelabel.cpp" line="551"/>
@@ -35207,7 +35236,7 @@ Old and limited format.</source>
     <message>
         <location filename="../src/route/routelabel.cpp" line="634"/>
         <source> at </source>
-        <translation> в </translation>
+        <translation> на ВПП </translation>
     </message>
     <message>
         <location filename="../src/route/routelabel.cpp" line="642"/>
@@ -35467,7 +35496,7 @@ Old and limited format.</source>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.ui" line="14"/>
         <source>Little Navmap - Select Flight Plan Formats for Multiexport</source>
-        <translation>Little Navmap - Выбор форматов плана полёта для множественного экспорта</translation>
+        <translation>Little Navmap - Форматы для экспорта плана полёта</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.ui" line="35"/>
@@ -35594,20 +35623,20 @@ Old and limited format.</source>
         <location filename="../src/routeexport/routemultiexportdialog.ui" line="254"/>
         <source>Select for multiexport</source>
         <oldsource>Select for multi export</oldsource>
-        <translation>Выбрать для множественного экспорта</translation>
+        <translation>Выбрать для экспорта в несколько форматов</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="462"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="464"/>
         <source>Category</source>
         <translation>Категория</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="463"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="465"/>
         <source>Usage</source>
         <translation>Использование</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="557"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="559"/>
         <source>Filename</source>
         <translation>Имя файла</translation>
     </message>
@@ -35617,17 +35646,17 @@ Old and limited format.</source>
         <translation>&amp;Экспортировать выбранные форматы</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="322"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="324"/>
         <source>&lt;b&gt;Example export path and file:&lt;/b&gt; &amp;quot;%1&amp;quot;</source>
         <translation>&lt;b&gt;Пример пути и файла экспорта:&lt;/b&gt; &amp;quot;%1&amp;quot;</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="333"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="335"/>
         <source>Click on a row in the table above to see the resulting filename, path and other information.</source>
         <translation>Щёлкните строку в таблице выше, чтобы увидеть итоговое имя файла, путь и другую информацию.</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="387"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="389"/>
         <source>The pattern is used to build filenames when exporting flight plans.
 The file suffix like &quot;.lnmpln&quot;, &quot;.pln&quot; or &quot;.fgfp&quot; is a part of the pattern.
 
@@ -35647,11 +35676,11 @@ DEPARTIDENT: идентификатор аэропорта вылета
 DEPARTNAME: название аэропорта вылета
 DESTIDENT: идентификатор аэропорта назначения
 DESTNAME: название аэропорта назначения
-AIRCRAFTTYPE: указатель типа ВС ИКАО
+AIRCRAFTTYPE: указатель типа воздушного судна ИКАО
 CRUISEALT: крейсерская высота</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="415"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="417"/>
         <source>Error: %1
 Press &quot;Ctrl+E&quot; or double click to edit filename pattern.
 
@@ -35662,7 +35691,7 @@ Press &quot;Ctrl+E&quot; or double click to edit filename pattern.
 %2</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="419"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="421"/>
         <source>Format selected for export.
 Press &quot;Ctrl+E&quot; or double click to edit filename pattern.
 
@@ -35673,7 +35702,7 @@ Press &quot;Ctrl+E&quot; or double click to edit filename pattern.
 %1</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="422"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="424"/>
         <source>Press &quot;Ctrl+E&quot; or double click to edit filename pattern.
 
 %1</source>
@@ -35682,140 +35711,140 @@ Press &quot;Ctrl+E&quot; or double click to edit filename pattern.
 %1</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="429"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="431"/>
         <source>Error: %1.
 Press &quot;Ctrl+E&quot; or double click to edit path.</source>
         <translation>Ошибка: %1.
 Нажмите &quot;Ctrl+E&quot; или дважды щёлкните, чтобы изменить путь.</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="431"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="433"/>
         <source>Format selected for export.
 Press &quot;Ctrl+E&quot; or double click to edit path.</source>
         <translation>Формат выбран для экспорта.
 Нажмите &quot;Ctrl+E&quot; или дважды щёлкните, чтобы изменить путь.</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="434"/>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="564"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="436"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="566"/>
         <source>Press &quot;Ctrl+E&quot; or double click to edit path</source>
         <translation>Нажмите &quot;Ctrl+E&quot; или дважды щёлкните, чтобы изменить путь</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="461"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="463"/>
         <source>Enable / Change Path /
 Export Now / Reset Path</source>
         <translation>Включить / изменить путь /
 экспорт сейчас / сбросить путь</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="464"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="466"/>
         <source>Filename Pattern
 and Extension</source>
         <translation>Шаблон имени файла
 и расширение</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="465"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="467"/>
         <source>Export Path</source>
         <translation>Путь экспорта</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="492"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="494"/>
         <source>Flight plan format will be exported with multiexport when checked</source>
-        <translation>Если отмечено, формат плана полёта экспортируется при множественном экспорте</translation>
+        <translation>Если отмечено, план полёта будет сохраняться и в этом формате</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="502"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="504"/>
         <source>Select %1 that will be used to export the flight plan</source>
         <translation>Выберите %1 для экспорта плана полёта</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="503"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="505"/>
         <source>an existing file</source>
         <translation>существующий файл</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="503"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="505"/>
         <source>a directory</source>
         <translation>каталог</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="511"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="513"/>
         <source>Export flight plan now</source>
         <translation>Экспортировать план полёта сейчас</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="519"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="521"/>
         <source>Reset path back to default.
 The default path is determined by the current scenery library or simulator selection.
 If not applicable, the best estimate from installed simulators is used.</source>
         <translation>Вернуть путь по умолчанию.
 Путь по умолчанию определяется текущей библиотекой сцен или выбранным симулятором.
-Если это неприменимо, используется наилучшая оценка по установленным симуляторам.</translation>
+Если так определить не получается, программа подбирает путь по установленным симуляторам.</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="557"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="559"/>
         <source>Filename pattern</source>
         <translation>шаблон имени файла</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="644"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="646"/>
         <source>%1 Files %2;;All Files (*)</source>
         <translation>Файлы %1 %2;;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="646"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="648"/>
         <source>All Files (*)</source>
         <translation>Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="650"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="652"/>
         <source>Select Export File for %1</source>
         <translation>Выбор файла экспорта для %1</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="894"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="896"/>
         <source>Path</source>
         <translation>Путь</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="896"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="898"/>
         <source>Filename Pattern</source>
         <translation>Шаблон имени файла</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="900"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="902"/>
         <source>&amp;Enable Export for &quot;%1&quot;</source>
         <translation>&amp;Включить экспорт для &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="901"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="903"/>
         <source>&amp;Select Export Path for &quot;%1&quot;</source>
         <translation>&amp;Выбрать путь экспорта для &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="902"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="904"/>
         <source>&amp;Export Flight Plan for &quot;%1&quot; Now ...</source>
         <translation>&amp;Экспортировать план полёта для &quot;%1&quot; сейчас ...</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="904"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="906"/>
         <source>&amp;Edit %1 for &quot;%2&quot; ...</source>
         <translation>&amp;Изменить %1 для &quot;%2&quot; ...</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="905"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="907"/>
         <source>&amp;Reset %1 for &quot;%2&quot; ...</source>
         <translation>&amp;Сбросить %1 для &quot;%2&quot; ...</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="654"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="656"/>
         <source>Select Export Directory for %1</source>
         <translation>Выбор каталога экспорта для %1</translation>
     </message>
     <message>
-        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="746"/>
+        <location filename="../src/routeexport/routemultiexportdialog.cpp" line="748"/>
         <source>Reset selection, paths and filename patterns back to default?</source>
         <translation>Вернуть выбор, пути и шаблоны имён файлов по умолчанию?</translation>
     </message>
@@ -35909,18 +35938,18 @@ If not applicable, the best estimate from installed simulators is used.</source>
         <location filename="../src/routestring/routestringreader.cpp" line="355"/>
         <location filename="../src/routestring/routestringreader.cpp" line="1698"/>
         <source>No waypoint before airway %1. Ignoring flight plan segment.</source>
-        <translation>Нет путевой точки перед трассой %1. Сегмент плана полёта пропускается.</translation>
+        <translation>Нет путевой точки перед трассой %1. Участок плана полёта пропускается.</translation>
     </message>
     <message>
         <location filename="../src/routestring/routestringreader.cpp" line="285"/>
         <source>Ignoring speed instruction %1 in favor of aircraft performance which uses %2 true airspeed.</source>
-        <translation>Указание скорости %1 пропускается в пользу характеристик ВС, где используется истинная воздушная скорость %2.</translation>
+        <translation>Указание скорости %1 пропускается в пользу характеристик воздушного судна, где используется истинная воздушная скорость %2.</translation>
     </message>
     <message>
         <location filename="../src/routestring/routestringreader.cpp" line="366"/>
         <location filename="../src/routestring/routestringreader.cpp" line="1707"/>
         <source>No waypoint after airway %1. Ignoring flight plan segment.</source>
-        <translation>Нет путевой точки после трассы %1. Сегмент плана полёта пропускается.</translation>
+        <translation>Нет путевой точки после трассы %1. Участок плана полёта пропускается.</translation>
     </message>
     <message>
         <location filename="../src/routestring/routestringreader.cpp" line="603"/>
@@ -36056,7 +36085,7 @@ If not applicable, the best estimate from installed simulators is used.</source>
     <message>
         <location filename="../src/routestring/routestringreader.cpp" line="1381"/>
         <source>Transition %1 not found for destination airport %2. Ignoring transition.</source>
-        <translation>Переход %1 не найден для аэропорта назначения %2. Переход пропускается.</translation>
+        <translation>Схема подхода %1 не найдена для аэропорта назначения %2. Она пропускается.</translation>
     </message>
     <message>
         <location filename="../src/routestring/routestringreader.cpp" line="1393"/>
@@ -36067,17 +36096,17 @@ If not applicable, the best estimate from installed simulators is used.</source>
         <location filename="../src/routestring/routestringreader.cpp" line="1771"/>
         <location filename="../src/routestring/routestringreader.cpp" line="1775"/>
         <source>Waypoint %1 not found in airway %2. Ignoring flight plan segment.</source>
-        <translation>Путевая точка %1 не найдена на трассе %2. Сегмент плана полёта пропускается.</translation>
+        <translation>Путевая точка %1 не найдена на трассе %2. Участок плана полёта пропускается.</translation>
     </message>
     <message>
         <location filename="../src/routestring/routestringreader.cpp" line="1782"/>
         <source>No waypoints found for airway %1. Ignoring flight plan segment.</source>
-        <translation>Для трассы %1 путевые точки не найдены. Сегмент плана полёта пропускается.</translation>
+        <translation>Для трассы %1 путевые точки не найдены. Участок плана полёта пропускается.</translation>
     </message>
     <message>
         <location filename="../src/routestring/routestringreader.cpp" line="1788"/>
         <source>No waypoint %1 found at airway %2. Ignoring flight plan segment.</source>
-        <translation>Путевая точка %1 на трассе %2 не найдена. Сегмент плана полёта пропускается.</translation>
+        <translation>Путевая точка %1 на трассе %2 не найдена. Участок плана полёта пропускается.</translation>
     </message>
     <message>
         <location filename="../src/routestring/routestringreader.cpp" line="1856"/>
@@ -36214,12 +36243,12 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <message>
         <location filename="../src/routestring/routestringdialog.ui" line="172"/>
         <source>IFR</source>
-        <translation>ППП</translation>
+        <translation>По приборам (ППП)</translation>
     </message>
     <message>
         <location filename="../src/routestring/routestringdialog.ui" line="177"/>
         <source>VFR</source>
-        <translation>ПВП</translation>
+        <translation>Визуально (ПВП)</translation>
     </message>
     <message>
         <location filename="../src/routestring/routestringdialog.cpp" line="147"/>
@@ -36284,7 +36313,7 @@ Speed is ignored in favor to currently loaded aircraft performance
 when reading a description into a flight plan.</source>
         <translation>Добавлять в описание крейсерские скорость и высоту.
 При чтении описания в план полёта скорость игнорируется в пользу
-загруженных характеристик ВС.</translation>
+загруженных характеристик воздушного судна.</translation>
     </message>
     <message>
         <location filename="../src/routestring/routestringdialog.cpp" line="268"/>
@@ -36661,7 +36690,7 @@ Airport Name and Ident</source>
         <location filename="../src/gui/runwaytable.cpp" line="283"/>
         <source> Head- and Crosswind
 %1</source>
-        <translation> Встречный и боковой ветер
+        <translation> Ветер на ВПП
 %1</translation>
     </message>
     <message>
@@ -36707,7 +36736,7 @@ Tailwinds are omitted.</source>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="374"/>
         <source>Pattern at %1</source>
-        <translation>Схема движения у %1</translation>
+        <translation>Схема полёта по кругу у %1</translation>
     </message>
     <message>
         <location filename="../src/gui/runwaytable.cpp" line="393"/>
@@ -36972,7 +37001,7 @@ Right-click into the map and select
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="1952"/>
         <source>Showing online client/aircraft on map.</source>
-        <translation>Показ онлайн-клиента/ВС на карте.</translation>
+        <translation>Показ онлайн-клиента/воздушного судна на карте.</translation>
     </message>
 </context>
 <context>
@@ -36985,7 +37014,7 @@ Right-click into the map and select
     <message>
         <location filename="../src/search/searchcontroller.cpp" line="433"/>
         <source>%1 of %2 %3 selected, %4 visible.%5</source>
-        <translation>Выбрано %1 из %2 %3, видно %4.%5</translation>
+        <translation>%3: выбрано %1 из %2, видно %4.%5</translation>
     </message>
     <message>
         <location filename="../src/search/searchcontroller.cpp" line="444"/>
@@ -37025,12 +37054,12 @@ Right-click into the map and select
     <message>
         <location filename="../src/search/searchcontroller.cpp" line="474"/>
         <source>real %1</source>
-        <translation>реальн. %1</translation>
+        <translation>в реальном времени %1</translation>
     </message>
     <message>
         <location filename="../src/search/searchcontroller.cpp" line="477"/>
         <source>sim. %1</source>
-        <translation>сим. %1</translation>
+        <translation>в симуляторе %1</translation>
     </message>
     <message>
         <location filename="../src/search/searchcontroller.cpp" line="480"/>
@@ -37070,7 +37099,7 @@ Totals: %1.</source>
     <message>
         <location filename="../src/routeexport/simbriefexportdialog.ui" line="59"/>
         <source>Aircraft type:</source>
-        <translation>Тип ВС:</translation>
+        <translation>Тип воздушного судна:</translation>
     </message>
     <message>
         <location filename="../src/routeexport/simbriefexportdialog.ui" line="76"/>
@@ -37139,29 +37168,29 @@ Totals: %1.</source>
 <context>
     <name>StatusBar</name>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="60"/>
+        <location filename="../src/gui/statusbar.cpp" line="61"/>
         <source>GMT</source>
         <comment>Replaces wrong GMT indication in statusbar with UTC</comment>
         <translation>GMT</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="61"/>
+        <location filename="../src/gui/statusbar.cpp" line="62"/>
         <source>UTC</source>
         <comment>Replaces wrong GMT indication in statusbar with UTC</comment>
         <translation>UTC</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="166"/>
-        <location filename="../src/gui/statusbar.cpp" line="433"/>
-        <location filename="../src/gui/statusbar.cpp" line="434"/>
-        <location filename="../src/gui/statusbar.cpp" line="435"/>
-        <location filename="../src/gui/statusbar.cpp" line="643"/>
-        <location filename="../src/gui/statusbar.cpp" line="648"/>
-        <location filename="../src/gui/statusbar.cpp" line="653"/>
-        <location filename="../src/gui/statusbar.cpp" line="716"/>
-        <location filename="../src/gui/statusbar.cpp" line="718"/>
+        <location filename="../src/gui/statusbar.cpp" line="169"/>
+        <location filename="../src/gui/statusbar.cpp" line="439"/>
+        <location filename="../src/gui/statusbar.cpp" line="440"/>
+        <location filename="../src/gui/statusbar.cpp" line="441"/>
+        <location filename="../src/gui/statusbar.cpp" line="649"/>
+        <location filename="../src/gui/statusbar.cpp" line="654"/>
+        <location filename="../src/gui/statusbar.cpp" line="659"/>
         <location filename="../src/gui/statusbar.cpp" line="722"/>
-        <location filename="../src/gui/statusbar.cpp" line="723"/>
+        <location filename="../src/gui/statusbar.cpp" line="724"/>
+        <location filename="../src/gui/statusbar.cpp" line="728"/>
+        <location filename="../src/gui/statusbar.cpp" line="729"/>
         <source> — </source>
         <translation> — </translation>
     </message>
@@ -37170,17 +37199,17 @@ Totals: %1.</source>
         <translation type="vanished">Нет подключения к симулятору</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="169"/>
+        <location filename="../src/gui/statusbar.cpp" line="172"/>
         <source> </source>
         <translation> </translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="183"/>
+        <location filename="../src/gui/statusbar.cpp" line="188"/>
         <source>Right-click to change time.</source>
         <translation>Щёлкните правой кнопкой, чтобы изменить время.</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="222"/>
+        <location filename="../src/gui/statusbar.cpp" line="228"/>
         <source>Local simulator: </source>
         <translation>Местное симулятора: </translation>
     </message>
@@ -37189,71 +37218,71 @@ Totals: %1.</source>
         <translation type="vanished">Реальное симулятора: </translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="218"/>
+        <location filename="../src/gui/statusbar.cpp" line="224"/>
         <source>UTC simulator: </source>
         <translation>UTC симулятора: </translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="227"/>
+        <location filename="../src/gui/statusbar.cpp" line="233"/>
         <source>%1%2 (%3)</source>
         <translation>%1%2 (%3)</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="250"/>
+        <location filename="../src/gui/statusbar.cpp" line="256"/>
         <source>Not connected.</source>
         <translation>Не подключено.</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="250"/>
+        <location filename="../src/gui/statusbar.cpp" line="256"/>
         <source>Simulator connection status.</source>
         <translation>Состояние подключения к симулятору.</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="252"/>
-        <location filename="../src/gui/statusbar.cpp" line="796"/>
+        <location filename="../src/gui/statusbar.cpp" line="258"/>
+        <location filename="../src/gui/statusbar.cpp" line="802"/>
         <source>Map detail level / text label level.</source>
         <translation>Уровень детализации карты / уровень подписей.</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="253"/>
+        <location filename="../src/gui/statusbar.cpp" line="259"/>
         <source>Map rendering and download status.</source>
         <translation>Состояние отрисовки и загрузки карты.</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="254"/>
+        <location filename="../src/gui/statusbar.cpp" line="260"/>
         <source>Map view distance to ground.</source>
         <translation>Расстояние обзора карты до земли.</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="255"/>
+        <location filename="../src/gui/statusbar.cpp" line="261"/>
         <source>Coordinates and elevation at cursor position.</source>
         <translation>Координаты и превышение в позиции курсора.</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="256"/>
+        <location filename="../src/gui/statusbar.cpp" line="262"/>
         <source>Magnetic declination at cursor position.</source>
         <translation>Магнитное склонение в позиции курсора.</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="140"/>
+        <location filename="../src/gui/statusbar.cpp" line="143"/>
         <source>UTC real time</source>
         <comment>Status bar time tooltip head</comment>
         <translation>реальное время UTC</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="144"/>
+        <location filename="../src/gui/statusbar.cpp" line="147"/>
         <source>local real time</source>
         <comment>Status bar time tooltip head</comment>
         <translation>местное реальное время</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="148"/>
+        <location filename="../src/gui/statusbar.cpp" line="151"/>
         <source>UTC simulator time</source>
         <comment>Status bar time tooltip head</comment>
         <translation>время UTC симулятора</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="152"/>
+        <location filename="../src/gui/statusbar.cpp" line="155"/>
         <source>local simulator time</source>
         <comment>Status bar time tooltip head</comment>
         <translation>местное время симулятора</translation>
@@ -37263,177 +37292,177 @@ Totals: %1.</source>
         <translation type="vanished">Щёлкните правой кнопкой, чтобы изменить время.</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="185"/>
+        <location filename="../src/gui/statusbar.cpp" line="190"/>
         <source>Statusbar shows day of month and %1.</source>
         <translation>Строка состояния показывает день месяца и %1.</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="188"/>
+        <location filename="../src/gui/statusbar.cpp" line="193"/>
         <source> Not connected to simulator.</source>
         <translation> Нет подключения к симулятору.</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="210"/>
+        <location filename="../src/gui/statusbar.cpp" line="216"/>
         <source>UTC real: </source>
         <translation>Реальное UTC: </translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="214"/>
+        <location filename="../src/gui/statusbar.cpp" line="220"/>
         <source>Local real: </source>
         <translation>Реальное местное: </translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="258"/>
+        <location filename="../src/gui/statusbar.cpp" line="264"/>
         <source>Time Zone, country and offset from UTC at cursor position.</source>
         <translation>Часовой пояс, страна и смещение от UTC в позиции курсора.</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="284"/>
+        <location filename="../src/gui/statusbar.cpp" line="290"/>
         <source>You can show the status bar again by enabling &quot;Show Statusbar&quot; in main menu &quot;Window&quot;.</source>
         <translation>Снова показать строку состояния можно, включив &quot;Показать строку состояния&quot; в главном меню &quot;Окно&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="286"/>
+        <location filename="../src/gui/statusbar.cpp" line="292"/>
         <source>Do not &amp;show this dialog again.</source>
         <translation>Больше &amp;не показывать этот диалог.</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="300"/>
+        <location filename="../src/gui/statusbar.cpp" line="306"/>
         <source>&amp;Show Statusbar</source>
         <translation>&amp;Показать строку состояния</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="301"/>
+        <location filename="../src/gui/statusbar.cpp" line="307"/>
         <source>Deselect to hide the status bar</source>
         <translation>Снимите флажок, чтобы скрыть строку состояния</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="310"/>
+        <location filename="../src/gui/statusbar.cpp" line="316"/>
         <source>&amp;Simulator connection status</source>
         <translation>&amp;Состояние подключения к симулятору</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="311"/>
+        <location filename="../src/gui/statusbar.cpp" line="317"/>
         <source>Shows if Little Navmap is connected to the simulator</source>
         <translation>Показывает, подключён ли Little Navmap к симулятору</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="312"/>
+        <location filename="../src/gui/statusbar.cpp" line="318"/>
         <source>Map &amp;content indicator</source>
         <translation>Индикатор &amp;содержимого карты</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="313"/>
+        <location filename="../src/gui/statusbar.cpp" line="319"/>
         <source>Shows visible features on the map</source>
         <translation>Показывает видимые на карте объекты</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="314"/>
+        <location filename="../src/gui/statusbar.cpp" line="320"/>
         <source>Map &amp;detail level and map label level</source>
         <translation>Уровень &amp;детализации и подписей карты</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="315"/>
+        <location filename="../src/gui/statusbar.cpp" line="321"/>
         <source>Shows map detail levels as set in menu &quot;View&quot;</source>
         <translation>Показывает уровни детализации карты, заданные в меню &quot;Вид&quot;</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="316"/>
+        <location filename="../src/gui/statusbar.cpp" line="322"/>
         <source>&amp;Online map download progress indicator</source>
         <translation>Индикатор загрузки &amp;онлайн-карты</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="317"/>
+        <location filename="../src/gui/statusbar.cpp" line="323"/>
         <source>Show the download status for the background map</source>
         <translation>Показывать состояние загрузки фоновой карты</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="318"/>
+        <location filename="../src/gui/statusbar.cpp" line="324"/>
         <source>&amp;Zoom Distance</source>
         <translation>&amp;Расстояние масштаба</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="319"/>
+        <location filename="../src/gui/statusbar.cpp" line="325"/>
         <source>Zoom distance to map surface</source>
         <translation>Расстояние масштаба до поверхности карты</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="320"/>
+        <location filename="../src/gui/statusbar.cpp" line="326"/>
         <source>&amp;Cursor Coordinates</source>
         <translation>&amp;Координаты курсора</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="321"/>
+        <location filename="../src/gui/statusbar.cpp" line="327"/>
         <source>Map coordinates and altitude at cursor position</source>
         <translation>Координаты карты и высота в позиции курсора</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="322"/>
+        <location filename="../src/gui/statusbar.cpp" line="328"/>
         <source>&amp;Magnetic Declination</source>
         <translation>&amp;Магнитное склонение</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="323"/>
+        <location filename="../src/gui/statusbar.cpp" line="329"/>
         <source>Magnetic declination at map cursor position</source>
         <translation>Магнитное склонение в позиции курсора на карте</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="324"/>
+        <location filename="../src/gui/statusbar.cpp" line="330"/>
         <source>&amp;Country and Time Zone</source>
         <translation>&amp;Страна и часовой пояс</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="325"/>
+        <location filename="../src/gui/statusbar.cpp" line="331"/>
         <source>Country and time zone at map cursor position</source>
         <translation>Страна и часовой пояс в позиции курсора на карте</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="328"/>
+        <location filename="../src/gui/statusbar.cpp" line="334"/>
         <source>&amp;Time</source>
         <translation>&amp;Время</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="329"/>
+        <location filename="../src/gui/statusbar.cpp" line="335"/>
         <source>Current or simulator time</source>
         <translation>Текущее время или время симулятора</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="335"/>
+        <location filename="../src/gui/statusbar.cpp" line="341"/>
         <source>&amp;UTC Real Time</source>
         <translation>&amp;Реальное время UTC</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="343"/>
+        <location filename="../src/gui/statusbar.cpp" line="349"/>
         <source>&amp;Local Real Time</source>
         <translation>&amp;Местное реальное время</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="351"/>
+        <location filename="../src/gui/statusbar.cpp" line="357"/>
         <source>&amp;UTC Simulator Time</source>
         <translation>&amp;Время UTC симулятора</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="359"/>
+        <location filename="../src/gui/statusbar.cpp" line="365"/>
         <source>&amp;Local Simulator Time</source>
         <translation>&amp;Местное время симулятора</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="500"/>
+        <location filename="../src/gui/statusbar.cpp" line="506"/>
         <source>%1/%2</source>
         <translation>%1/%2</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="504"/>
+        <location filename="../src/gui/statusbar.cpp" line="510"/>
         <source>&lt;small&gt;Connect to flight simulator or change connection settings in menu &quot;Tools&quot;&lt;/small&gt;&lt;hr/&gt;</source>
         <translation>&lt;small&gt;Подключитесь к авиасимулятору или измените параметры подключения в меню &quot;Инструменты&quot;&lt;/small&gt;&lt;hr/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="790"/>
+        <location filename="../src/gui/statusbar.cpp" line="796"/>
         <source>&lt;small&gt;Adjust detail levels in menu &quot;View&quot; or using &quot;Command+Mouse Wheel&quot; and &quot;Command+Ctrl+Mouse Wheel&quot;.&lt;/small&gt;&lt;hr/&gt;</source>
         <translation>&lt;small&gt;Настройте уровни детализации в меню &quot;Вид&quot; или с помощью &quot;Command+колесо мыши&quot; и &quot;Command+Ctrl+колесо мыши&quot;.&lt;/small&gt;&lt;hr/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="793"/>
+        <location filename="../src/gui/statusbar.cpp" line="799"/>
         <source>&lt;small&gt;Adjust detail levels in menu &quot;View&quot; or using &quot;Ctrl+Mouse Wheel&quot; and &quot;Ctrl+Shift+Mouse Wheel&quot;.&lt;/small&gt;&lt;hr/&gt;</source>
         <translation>&lt;small&gt;Настройте уровни детализации в меню &quot;Вид&quot; или с помощью &quot;Ctrl+колесо мыши&quot; и &quot;Ctrl+Shift+колесо мыши&quot;.&lt;/small&gt;&lt;hr/&gt;</translation>
     </message>
@@ -37442,7 +37471,7 @@ Totals: %1.</source>
         <translation type="vanished">&lt;small&gt;&lt;b&gt;Подключитесь к авиасимулятору или измените параметры подключения в меню &quot;Инструменты&quot;&lt;/b&gt;&lt;/small&gt;&lt;hr/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="509"/>
+        <location filename="../src/gui/statusbar.cpp" line="515"/>
         <source>Simulator:
 %1
 
@@ -37455,12 +37484,12 @@ Online Network:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="535"/>
+        <location filename="../src/gui/statusbar.cpp" line="541"/>
         <source>Too many objects</source>
         <translation>Слишком много объектов</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="536"/>
+        <location filename="../src/gui/statusbar.cpp" line="542"/>
         <source>Too many objects to show on map.
 Display might be incomplete.
 Reduce map details in the &quot;View&quot; menu.</source>
@@ -37470,33 +37499,33 @@ Reduce map details in the &quot;View&quot; menu.</source>
 Уменьшите детализацию карты в меню &quot;Вид&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="578"/>
+        <location filename="../src/gui/statusbar.cpp" line="584"/>
         <source>Done</source>
         <translation>Готово</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="582"/>
+        <location filename="../src/gui/statusbar.cpp" line="588"/>
         <source>Updating</source>
         <translation>Обновление</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="586"/>
+        <location filename="../src/gui/statusbar.cpp" line="592"/>
         <source>Loading</source>
         <translation>Загрузка</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="590"/>
+        <location filename="../src/gui/statusbar.cpp" line="596"/>
         <source>Incomplete</source>
         <translation>Не полностью</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="593"/>
+        <location filename="../src/gui/statusbar.cpp" line="599"/>
         <source>Unknown</source>
         <translation>Неизвестно</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="675"/>
-        <location filename="../src/gui/statusbar.cpp" line="704"/>
+        <location filename="../src/gui/statusbar.cpp" line="681"/>
+        <location filename="../src/gui/statusbar.cpp" line="710"/>
         <source> / </source>
         <translation> / </translation>
     </message>
@@ -37505,52 +37534,52 @@ Reduce map details in the &quot;View&quot; menu.</source>
         <translation type="vanished">&lt;small&gt;&lt;b&gt;Настройте уровни детализации в меню &quot;Вид&quot; или с помощью &quot;Ctrl+колесо мыши&quot; и &quot;Ctrl+Shift+колесо мыши&quot;.&lt;/b&gt;&lt;/small&gt;&lt;hr/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="746"/>
+        <location filename="../src/gui/statusbar.cpp" line="752"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;&lt;b&gt;Messages:&lt;/b&gt;</source>
         <translation>&lt;p style=&apos;white-space:pre&apos;&gt;&lt;b&gt;Сообщения:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="750"/>
+        <location filename="../src/gui/statusbar.cpp" line="756"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="753"/>
+        <location filename="../src/gui/statusbar.cpp" line="759"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="754"/>
+        <location filename="../src/gui/statusbar.cpp" line="760"/>
         <source>hh:mm:ss</source>
         <translation>hh:mm:ss</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="756"/>
+        <location filename="../src/gui/statusbar.cpp" line="762"/>
         <source>&lt;br/&gt;</source>
         <translation>&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="756"/>
+        <location filename="../src/gui/statusbar.cpp" line="762"/>
         <source>&lt;/p&gt;</source>
         <translation>&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="776"/>
+        <location filename="../src/gui/statusbar.cpp" line="782"/>
         <source>No Messages</source>
         <translation>Нет сообщений</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="778"/>
+        <location filename="../src/gui/statusbar.cpp" line="784"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="780"/>
+        <location filename="../src/gui/statusbar.cpp" line="786"/>
         <source>Messages</source>
         <translation>Сообщения</translation>
     </message>
     <message>
-        <location filename="../src/gui/statusbar.cpp" line="780"/>
+        <location filename="../src/gui/statusbar.cpp" line="786"/>
         <source>Message</source>
         <translation>Сообщение</translation>
     </message>
@@ -37562,37 +37591,37 @@ Reduce map details in the &quot;View&quot; menu.</source>
 <context>
     <name>StyleHandler</name>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="437"/>
+        <location filename="../src/gui/stylehandler.cpp" line="394"/>
         <source>&amp;Select automatically</source>
         <translation>&amp;Выбирать автоматически</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="440"/>
+        <location filename="../src/gui/stylehandler.cpp" line="397"/>
         <source>Switch user interface style based on system settings</source>
         <translation>Переключать стиль интерфейса по настройкам системы</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="454"/>
+        <location filename="../src/gui/stylehandler.cpp" line="411"/>
         <source>Switch user interface style to &quot;%1&quot;</source>
         <translation>Переключить стиль интерфейса на &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="459"/>
+        <location filename="../src/gui/stylehandler.cpp" line="416"/>
         <source>Shift+F2</source>
         <translation>Shift+F2</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="464"/>
+        <location filename="../src/gui/stylehandler.cpp" line="421"/>
         <source>Shift+F3</source>
         <translation>Shift+F3</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="510"/>
+        <location filename="../src/gui/stylehandler.cpp" line="467"/>
         <source>Applying style ...</source>
         <translation>Применение стиля ...</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="531"/>
+        <location filename="../src/gui/stylehandler.cpp" line="488"/>
         <source>Applying style ... </source>
         <translation>Применение стиля ... </translation>
     </message>
@@ -37684,12 +37713,12 @@ Reduce map details in the &quot;View&quot; menu.</source>
         <translation>&amp;Больше не показывать.</translation>
     </message>
     <message>
-        <location filename="../src/gui/textdialog.cpp" line="41"/>
+        <location filename="../src/gui/textdialog.cpp" line="42"/>
         <source>&amp;Copy to Clipboard</source>
         <translation>&amp;Копировать в буфер обмена</translation>
     </message>
     <message>
-        <location filename="../src/gui/textdialog.cpp" line="42"/>
+        <location filename="../src/gui/textdialog.cpp" line="43"/>
         <source>Copies message as formatted text to the clipboard</source>
         <translation>Копирует сообщение в буфер обмена как форматированный текст</translation>
     </message>
@@ -37726,7 +37755,7 @@ Reduce map details in the &quot;View&quot; menu.</source>
     <message>
         <location filename="../src/gui/timedialog.ui" line="14"/>
         <source>Little Navmap - Set time for Sun Shading</source>
-        <translation>Little Navmap - Время для затенения солнцем</translation>
+        <translation>Little Navmap - Время для дня и ночи</translation>
     </message>
     <message>
         <location filename="../src/gui/timedialog.ui" line="30"/>
@@ -37765,7 +37794,7 @@ Reduce map details in the &quot;View&quot; menu.</source>
     <message>
         <location filename="../src/track/trackcontroller.cpp" line="233"/>
         <source>&lt;p&gt;Download of %1 track information from&lt;br/&gt;&quot;%2&quot;&lt;br/&gt;failed.&lt;/p&gt;&lt;p&gt;Error: %3 (%4)&lt;/p&gt;&lt;p&gt;Check track settings or disable track downloads.&lt;/p&gt;&lt;p&gt;Suppressing further messages during this session.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Загрузка информации о треках %1 с&lt;br/&gt;&quot;%2&quot;&lt;br/&gt;не удалась.&lt;/p&gt;&lt;p&gt;Ошибка: %3 (%4)&lt;/p&gt;&lt;p&gt;Проверьте настройки треков или отключите их загрузку.&lt;/p&gt;&lt;p&gt;Дальнейшие сообщения в этом сеансе подавляются.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Загрузка информации о треках %1 с&lt;br/&gt;&quot;%2&quot;&lt;br/&gt;не удалась.&lt;/p&gt;&lt;p&gt;Ошибка: %3 (%4)&lt;/p&gt;&lt;p&gt;Проверьте настройки треков или отключите их загрузку.&lt;/p&gt;&lt;p&gt;До перезапуска программы это сообщение больше не появится.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/track/trackcontroller.cpp" line="238"/>
@@ -38010,27 +38039,27 @@ Reduce map details in the &quot;View&quot; menu.</source>
         <translation>Little Navmap</translation>
     </message>
     <message>
-        <location filename="../src/gui/updatedialog.cpp" line="41"/>
+        <location filename="../src/gui/updatedialog.cpp" line="42"/>
         <source>%1 - Updates Available</source>
         <translation>%1 - Доступны обновления</translation>
     </message>
     <message>
-        <location filename="../src/gui/updatedialog.cpp" line="46"/>
+        <location filename="../src/gui/updatedialog.cpp" line="47"/>
         <source>&amp;Ignore this Update</source>
         <translation>&amp;Пропустить это обновление</translation>
     </message>
     <message>
-        <location filename="../src/gui/updatedialog.cpp" line="47"/>
+        <location filename="../src/gui/updatedialog.cpp" line="48"/>
         <source>&amp;Remind me Later</source>
         <translation>&amp;Напомнить позже</translation>
     </message>
     <message>
-        <location filename="../src/gui/updatedialog.cpp" line="52"/>
+        <location filename="../src/gui/updatedialog.cpp" line="53"/>
         <source>&amp;Close</source>
         <translation>&amp;Закрыть</translation>
     </message>
     <message>
-        <location filename="../src/gui/updatedialog.cpp" line="56"/>
+        <location filename="../src/gui/updatedialog.cpp" line="57"/>
         <source>&amp;Copy to Clipboard</source>
         <translation>&amp;Копировать в буфер обмена</translation>
     </message>
@@ -38098,12 +38127,12 @@ Reduce map details in the &quot;View&quot; menu.</source>
     <message>
         <location filename="../src/userdata/userdatacontroller.cpp" line="204"/>
         <source>Toggle all / current selection of userpoints</source>
-        <translation>Переключить все / текущий выбор пользовательских точек</translation>
+        <translation>Показать все пользовательские точки / вернуть текущий выбор</translation>
     </message>
     <message>
         <location filename="../src/userdata/userdatacontroller.cpp" line="212"/>
         <source>Toggle none / current selection of userpoints</source>
-        <translation>Переключить ни одной / текущий выбор пользовательских точек</translation>
+        <translation>Скрыть все пользовательские точки / вернуть текущий выбор</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/userdata/userdatacontroller.cpp" line="743"/>
@@ -38362,7 +38391,7 @@ all selected fields are equal.</source>
     <message>
         <location filename="../src/userdata/userdatacontroller.cpp" line="1166"/>
         <source>Ident</source>
-        <translation>Идент.</translation>
+        <translation>Код</translation>
     </message>
     <message>
         <location filename="../src/userdata/userdatacontroller.cpp" line="1167"/>
@@ -38695,12 +38724,12 @@ Required for export to X-Plane &quot;user_fix.dat&quot;.</source>
         <translation>Магнитное склонение: %1</translation>
     </message>
     <message>
-        <location filename="../src/userdata/userdatadialog.cpp" line="274"/>
+        <location filename="../src/userdata/userdatadialog.cpp" line="278"/>
         <source>Temporary userpoint - will be deleted on next startup</source>
         <translation>Временная пользовательская точка — будет удалена при следующем запуске</translation>
     </message>
     <message>
-        <location filename="../src/userdata/userdatadialog.cpp" line="282"/>
+        <location filename="../src/userdata/userdatadialog.cpp" line="286"/>
         <source>-</source>
         <translation>-</translation>
     </message>
@@ -38930,7 +38959,7 @@ Required for export to X-Plane &quot;user_fix.dat&quot;.</source>
         <location filename="../src/search/userdatasearch.cpp" line="47"/>
         <source>&lt;p&gt;All set search conditions have to match.&lt;/p&gt;&lt;p&gt;Search tips for text fields: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Default is search for userpoints that contain the entered text.&lt;/li&gt;&lt;li&gt;Use &amp;quot;*&amp;quot; as a placeholder for any text. &lt;/li&gt;&lt;li&gt;Prefix with &amp;quot;-&amp;quot; as first character to negate search.&lt;/li&gt;&lt;li&gt;Use double quotes like &amp;quot;TAU&amp;quot; or &amp;quot;Sindal&amp;quot; to force exact search.&lt;/li&gt;&lt;li&gt;Only ident field: Enter a space separated list of idents to look for more than one userpoint.&lt;/li&gt;&lt;/ul&gt;</source>
         <oldsource>&lt;p&gt;All set search conditions have to match.&lt;/p&gt;&lt;p&gt;Search tips for text fields: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;Default is search for userpoints that contain the entered text.&lt;/li&gt;&lt;li&gt;Use &amp;quot;*&amp;quot; as a placeholder for any text. &lt;/li&gt;&lt;li&gt;Prefix with &amp;quot;-&amp;quot; as first character to negate search.&lt;/li&gt;&lt;li&gt;Use double quotes like &amp;quot;TAU&amp;quot; or &amp;quot;Sindal&amp;quot; to force exact search.&lt;/li&gt;&lt;li&gt;Only ident field: Enter a space separated list of idents to look for more than one navaid.&lt;/li&gt;&lt;/ul&gt;</oldsource>
-        <translation>&lt;p&gt;Должны совпасть все заданные условия поиска.&lt;/p&gt;&lt;p&gt;Советы по поиску в текстовых полях: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;По умолчанию ищутся пользовательские точки, содержащие введённый текст.&lt;/li&gt;&lt;li&gt;&amp;quot;*&amp;quot; заменяет любой текст. &lt;/li&gt;&lt;li&gt;Префикс &amp;quot;-&amp;quot; первым символом инвертирует поиск.&lt;/li&gt;&lt;li&gt;Двойные кавычки, например &amp;quot;TAU&amp;quot; или &amp;quot;Sindal&amp;quot;, задают точный поиск.&lt;/li&gt;&lt;li&gt;Только поле идентификатора: введите список идентификаторов через пробел, чтобы найти несколько пользовательских точек.&lt;/li&gt;&lt;/ul&gt;</translation>
+        <translation>&lt;p&gt;Находится только то, что подходит под все заданные условия.&lt;/p&gt;&lt;p&gt;Советы по поиску в текстовых полях: &lt;/p&gt;&lt;ul&gt;&lt;li&gt;По умолчанию ищутся пользовательские точки, содержащие введённый текст.&lt;/li&gt;&lt;li&gt;&amp;quot;*&amp;quot; заменяет любой текст. &lt;/li&gt;&lt;li&gt;Если первым стоит &amp;quot;-&amp;quot;, находится всё, что не подходит под этот текст.&lt;/li&gt;&lt;li&gt;Двойные кавычки, например &amp;quot;TAU&amp;quot; или &amp;quot;Sindal&amp;quot;, задают точный поиск.&lt;/li&gt;&lt;li&gt;Только поле идентификатора: введите список идентификаторов через пробел, чтобы найти несколько пользовательских точек.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <location filename="../src/search/userdatasearch.cpp" line="82"/>
@@ -38941,12 +38970,12 @@ Required for export to X-Plane &quot;user_fix.dat&quot;.</source>
     <message>
         <location filename="../src/search/userdatasearch.cpp" line="91"/>
         <source>Last Change</source>
-        <translation>Последнее изменение</translation>
+        <translation>Изменено</translation>
     </message>
     <message>
         <location filename="../src/search/userdatasearch.cpp" line="92"/>
         <source>Ident</source>
-        <translation>Идент.</translation>
+        <translation>Код</translation>
     </message>
     <message>
         <location filename="../src/search/userdatasearch.cpp" line="93"/>
@@ -39124,7 +39153,7 @@ X-Plane не установлен на этом компьютере.
     <message>
         <location filename="../src/weather/weatherreporter.cpp" line="794"/>
         <source>&lt;p&gt;Download of weather from&lt;br/&gt;&quot;%1&quot;&lt;br/&gt;failed.&lt;/p&gt;&lt;p&gt;Error: %2 (%3)&lt;/p&gt;&lt;p&gt;Check weather settings or disable weather downloads.&lt;/p&gt;&lt;p&gt;Suppressing further messages during this session.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Загрузка погоды с&lt;br/&gt;&quot;%1&quot;&lt;br/&gt;не удалась.&lt;/p&gt;&lt;p&gt;Ошибка: %2 (%3)&lt;/p&gt;&lt;p&gt;Проверьте настройки погоды или отключите её загрузку.&lt;/p&gt;&lt;p&gt;Дальнейшие сообщения в этом сеансе подавляются.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Загрузка погоды с&lt;br/&gt;&quot;%1&quot;&lt;br/&gt;не удалась.&lt;/p&gt;&lt;p&gt;Ошибка: %2 (%3)&lt;/p&gt;&lt;p&gt;Проверьте настройки погоды или отключите её загрузку.&lt;/p&gt;&lt;p&gt;До перезапуска программы это сообщение больше не появится.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/weather/weatherreporter.cpp" line="911"/>
@@ -39234,7 +39263,7 @@ X-Plane не установлен на этом компьютере.
     <message>
         <location filename="../src/web/webmapcontroller.cpp" line="91"/>
         <source>No user aircraft</source>
-        <translation>Нет ВС пользователя</translation>
+        <translation>Нет воздушного судна пользователя</translation>
     </message>
     <message>
         <location filename="../src/web/webmapcontroller.cpp" line="95"/>
@@ -39417,7 +39446,7 @@ X-Plane не установлен на этом компьютере.
     <message>
         <location filename="../src/connect/xpconnectinstaller.cpp" line="86"/>
         <source>Do not &amp;show this dialog again and install in the future.</source>
-        <translation>Больше не &amp;показывать этот диалог и устанавливать в будущем.</translation>
+        <translation>Больше не &amp;спрашивать и всегда устанавливать.</translation>
     </message>
     <message>
         <location filename="../src/connect/xpconnectinstaller.cpp" line="121"/>
@@ -39434,7 +39463,7 @@ X-Plane не установлен на этом компьютере.
         <location filename="../src/connect/xpconnectinstaller.cpp" line="124"/>
         <source>&lt;p&gt;A stray X-Plane plugin file was found:&lt;/p&gt;&lt;p&gt;%1&amp;nbsp;(click to show)&lt;/p&gt;&lt;p&gt;This is not necessarily from Little Xpconnect but it is usually a result from an incorrect plugin installation which can cause X-Plane to crash.&lt;br/&gt;Removing this file is recommended.&lt;/p&gt;</source>
         <oldsource>&lt;p&gt;A stray X-Plane plugin file was found:&lt;/p&gt;&lt;p&gt;%1&amp;nbsp;(click to show)&lt;/p&gt;&lt;p&gt;This is not necessarily from Little Xpconnect but it is usually a result from an incorrect plugin installation which can cause problems.&lt;br/&gt;Removing this file is recommended.&lt;/p&gt;</oldsource>
-        <translation>&lt;p&gt;Найден посторонний файл плагина X-Plane:&lt;/p&gt;&lt;p&gt;%1&amp;nbsp;(щёлкните, чтобы показать)&lt;/p&gt;&lt;p&gt;Он не обязательно от Little Xpconnect, но обычно является следствием неправильной установки плагина, что может приводить к сбоям X-Plane.&lt;br/&gt;Рекомендуется удалить этот файл.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Найден посторонний файл плагина X-Plane:&lt;/p&gt;&lt;p&gt;%1&amp;nbsp;(щёлкните, чтобы показать)&lt;/p&gt;&lt;p&gt;Возможно, он не относится к Little Xpconnect. Обычно такой файл остаётся после неправильной установки плагина, и из-за него X-Plane может аварийно закрываться.&lt;br/&gt;Советуем удалить этот файл.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/connect/xpconnectinstaller.cpp" line="149"/>

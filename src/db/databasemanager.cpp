@@ -1363,7 +1363,7 @@ void DatabaseManager::checkSceneryOptions(bool manualCheck)
     Dialog::information(parentWidget,
                         tr("<p style='white-space:pre'>A navdata update was found in your MSFS scenery library but no update"
                              "has been installed in %1.<br/>"
-                             "Quit %1 and install the navdata update using the Navigraph FMS Data Manager in %1 to fix this.",
+                             "Quit %1 and install the navdata update using the Navigraph FMS Data Manager in %1 to fix this.</p>",
                            "Keep instructions in sync with translated menus and shortcuts").arg(QApplication::applicationName()));
 
     return;
@@ -2081,7 +2081,7 @@ void DatabaseManager::checkCurrentDatabase()
     // Found navdata update in scenery library but not installed in LNM  =============================
     dialog->showInfoMsgBox(lnm::ACTIONS_SHOW_DATABASE_NO_UPDATE,
                            tr("A navdata update was found in your MSFS scenery library but no update has been installed in %1.<br/>"
-                              "Quit the program and install the navdata update in %1 using the Navigraph FMS Data Manager to fix this.",
+                              "Quit the program and install the navdata update in %1 using the Navigraph FMS Data Manager to fix this.</p>",
                               "Keep instructions in sync with translated menus and shortcuts").arg(
                              QApplication::applicationName()),
                            tr("Do not &show this dialog again."));
