@@ -3608,7 +3608,7 @@ Wenn &quot;Automatisch verbinden&quot; ausgewählt ist, wird erneut versucht.</t
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="34"/>
         <source>&amp;Select as Departure{hint}</source>
-        <translation>&amp;Startrunway auswählen{hint}</translation>
+        <translation>&amp;Als Start auswählen{hint}</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="53"/>
@@ -3644,13 +3644,13 @@ Wenn &quot;Automatisch verbinden&quot; ausgewählt ist, wird erneut versucht.</t
         <location filename="../src/gui/contextmenutool.cpp" line="84"/>
         <location filename="../src/gui/contextmenutool.cpp" line="99"/>
         <source>&amp;Select %1 as Departure{hint}</source>
-        <translation>%1 als &amp;Startrunway auswählen{hint}</translation>
+        <translation>%1 als &amp;Start auswählen{hint}</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="86"/>
         <location filename="../src/gui/contextmenutool.cpp" line="110"/>
         <source>Select %1 as &amp;Destination{hint}</source>
-        <translation>%1 als &amp;Zielrunway auswählen{hint}</translation>
+        <translation>%1 als &amp;Ziel auswählen{hint}</translation>
     </message>
     <message>
         <location filename="../src/gui/contextmenutool.cpp" line="94"/>
