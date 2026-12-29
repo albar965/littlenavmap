@@ -4459,6 +4459,8 @@ void MainWindow::resetWindowLayoutInternal()
   routeController->resetWindowLayout(); // RouteCalcDialog is permanent
   optionsDialog->resetWindowLayout();
   NavApp::getLogdataController()->resetWindowLayout(); // LogStatisticsDialog is permanent
+
+  atools::gui::WidgetState::clearAllDialogPositions();
 }
 
 void MainWindow::resetTabLayout()
