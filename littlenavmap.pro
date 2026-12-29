@@ -116,6 +116,7 @@ DATABASE_BASE=$$(DATABASE_BASE)
 HELP_BASE=$$(HELP_BASE)
 QUIET=$$(ATOOLS_QUIET)
 GUI_BUILD=$$(GUI_BUILD)
+DEPLOY_SHALLOW=$$(DEPLOY_SHALLOW)
 
 # =======================================================================
 # Fill defaults for unset
@@ -801,8 +802,12 @@ OTHER_FILES += \
 # =====================================================================
 # Linux - Copy help and Marble plugins and data
 unix:!macx {
+  isEqual(DEPLOY_SHALLOW, "true") {
+    UPDATE=-u
+  }
+
   copydata.commands = mkdir -p $$OUT_PWD/plugins &&
-  copydata.commands += cp -avf \
+  copydata.commands += cp $$UPDATE -avf \
     $$MARBLE_LIB_PATH/marble/plugins/libCachePlugin.so \
     $$MARBLE_LIB_PATH/marble/plugins/libAtmospherePlugin.so \
     $$MARBLE_LIB_PATH/marble/plugins/libCompassFloatItem.so \
@@ -815,29 +820,29 @@ unix:!macx {
     $$MARBLE_LIB_PATH/marble/plugins/libOverviewMap.so \
     $$OUT_PWD/plugins &&
   copydata.commands += mkdir -p $$OUT_PWD/translations &&
-  copydata.commands += cp -avf $$PWD/translations/*.qm $$OUT_PWD/translations &&
-  copydata.commands += cp -avf $$ATOOLS_INC_PATH/../translations/*.qm $$OUT_PWD/translations &&
-  copydata.commands += cp -avf $$MARBLE_INC_PATH/../translations/*.qm $$OUT_PWD/translations &&
-  copydata.commands += cp -avf $$PWD/help $$OUT_PWD &&
-  copydata.commands += cp -avf $$PWD/web $$OUT_PWD &&
-  copydata.commands += cp -avf $$PWD/timezone $$OUT_PWD &&
-  copydata.commands += cp -avf $$PWD/wmm $$OUT_PWD &&
-  copydata.commands += cp -avf $$PWD/marble/data $$OUT_PWD &&
-  copydata.commands += cp -vf $$PWD/desktop/littlenavmap*.sh $$OUT_PWD &&
+  copydata.commands += cp $$UPDATE -avf $$PWD/translations/*.qm $$OUT_PWD/translations &&
+  copydata.commands += cp $$UPDATE -avf $$ATOOLS_INC_PATH/../translations/*.qm $$OUT_PWD/translations &&
+  copydata.commands += cp $$UPDATE -avf $$MARBLE_INC_PATH/../translations/*.qm $$OUT_PWD/translations &&
+  copydata.commands += cp $$UPDATE -avf $$PWD/help $$OUT_PWD &&
+  copydata.commands += cp $$UPDATE -avf $$PWD/web $$OUT_PWD &&
+  copydata.commands += cp $$UPDATE -avf $$PWD/timezone $$OUT_PWD &&
+  copydata.commands += cp $$UPDATE -avf $$PWD/wmm $$OUT_PWD &&
+  copydata.commands += cp $$UPDATE -avf $$PWD/marble/data $$OUT_PWD &&
+  copydata.commands += cp $$UPDATE -vf $$PWD/desktop/littlenavmap*.sh $$OUT_PWD &&
   copydata.commands += chmod -v a+x $$OUT_PWD/littlenavmap*.sh
 }
 
 # =====================================================================
 # Mac OS X - Copy help and Marble plugins and data
 macx {
-  copydata.commands += cp -Rv $$PWD/help $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
-  copydata.commands += cp -Rv $$PWD/web $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
-  copydata.commands += cp -Rv $$PWD/timezone $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
-  copydata.commands += cp -Rv $$PWD/wmm $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
-  copydata.commands += cp -Rv $$PWD/marble/data $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
-  copydata.commands += cp -vf $$PWD/translations/*.qm $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
-  copydata.commands += cp -vf $$ATOOLS_INC_PATH/../translations/*.qm $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
-  copydata.commands += cp -vf $$MARBLE_INC_PATH/../translations/*.qm $$OUT_PWD/littlenavmap.app/Contents/MacOS
+  copydata.commands += cp $$UPDATE -Rv $$PWD/help $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
+  copydata.commands += cp $$UPDATE -Rv $$PWD/web $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
+  copydata.commands += cp $$UPDATE -Rv $$PWD/timezone $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
+  copydata.commands += cp $$UPDATE -Rv $$PWD/wmm $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
+  copydata.commands += cp $$UPDATE -Rv $$PWD/marble/data $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
+  copydata.commands += cp $$UPDATE -vf $$PWD/translations/*.qm $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
+  copydata.commands += cp $$UPDATE -vf $$ATOOLS_INC_PATH/../translations/*.qm $$OUT_PWD/littlenavmap.app/Contents/MacOS &&
+  copydata.commands += cp $$UPDATE -vf $$MARBLE_INC_PATH/../translations/*.qm $$OUT_PWD/littlenavmap.app/Contents/MacOS
 }
 
 # =====================================================================
@@ -849,7 +854,13 @@ unix:!macx {
   DEPLOY_DIR=\"$$DEPLOY_BASE/$$TARGET_NAME\"
   DEPLOY_DIR_LIB=\"$$DEPLOY_BASE/$$TARGET_NAME/lib\"
 
-  deploy.commands += rm -Rfv $$DEPLOY_DIR &&
+  isEqual(DEPLOY_SHALLOW, "true") {
+    UPDATE=-u
+  }
+
+  !isEqual(DEPLOY_SHALLOW, "true") {
+    deploy.commands += rm -Rfv $$DEPLOY_DIR &&
+  }
   deploy.commands += mkdir -pv $$DEPLOY_DIR/translations &&
   deploy.commands += mkdir -pv $$DEPLOY_DIR_LIB &&
   deploy.commands += mkdir -pv $$DEPLOY_DIR_LIB/tls &&
@@ -861,68 +872,70 @@ unix:!macx {
   deploy.commands += mkdir -pv $$DEPLOY_DIR_LIB/sqldrivers &&
   deploy.commands += echo $$VERSION_NUMBER > $$DEPLOY_DIR/version.txt &&
   deploy.commands += echo $$GIT_REVISION_FULL > $$DEPLOY_DIR/revision.txt &&
-  deploy.commands += cp -Rvf $$MARBLE_LIB_PATH/*.so* $$DEPLOY_DIR_LIB &&
+  deploy.commands += cp $$UPDATE -Rvf $$MARBLE_LIB_PATH/*.so* $$DEPLOY_DIR_LIB &&
   deploy.commands += patchelf --set-rpath \'\$\$ORIGIN/.\' $$DEPLOY_DIR_LIB/libmarblewidget-lnm-qt6.so* &&
-  deploy.commands += cp -Rvf $$OUT_PWD/plugins $$DEPLOY_DIR &&
-  deploy.commands += cp -Rvf $$OUT_PWD/data $$DEPLOY_DIR &&
-  deploy.commands += cp -Rvf $$OUT_PWD/help $$DEPLOY_DIR &&
-  deploy.commands += cp -Rvf $$OUT_PWD/web $$DEPLOY_DIR &&
-  deploy.commands += cp -Rvf $$OUT_PWD/timezone $$DEPLOY_DIR &&
-  deploy.commands += cp -Rvf $$OUT_PWD/wmm $$DEPLOY_DIR &&
-  deploy.commands += cp -Rvf $$OUT_PWD/littlenavmap $$DEPLOY_DIR &&
+  deploy.commands += cp $$UPDATE -Rvf $$OUT_PWD/plugins $$DEPLOY_DIR &&
+  deploy.commands += cp $$UPDATE -Rvf $$OUT_PWD/data $$DEPLOY_DIR &&
+  deploy.commands += cp $$UPDATE -Rvf $$OUT_PWD/help $$DEPLOY_DIR &&
+  deploy.commands += cp $$UPDATE -Rvf $$OUT_PWD/web $$DEPLOY_DIR &&
+  deploy.commands += cp $$UPDATE -Rvf $$OUT_PWD/timezone $$DEPLOY_DIR &&
+  deploy.commands += cp $$UPDATE -Rvf $$OUT_PWD/wmm $$DEPLOY_DIR &&
+  deploy.commands += cp $$UPDATE -Rvf $$OUT_PWD/littlenavmap $$DEPLOY_DIR &&
   for(TL, TRANSLATION_LANGUAGES) {
     exists($$[QT_INSTALL_TRANSLATIONS]/qt_$${TL}.qm) {
-      deploy.commands += cp -vfa $$[QT_INSTALL_TRANSLATIONS]/qt_$${TL}.qm  $$DEPLOY_DIR/translations &&
+      deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_TRANSLATIONS]/qt_$${TL}.qm  $$DEPLOY_DIR/translations &&
     }
     exists($$[QT_INSTALL_TRANSLATIONS]/qt_$${TL}.qm) {
-      deploy.commands += cp -vfa $$[QT_INSTALL_TRANSLATIONS]/qtbase_$${TL}.qm  $$DEPLOY_DIR/translations &&
+      deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_TRANSLATIONS]/qtbase_$${TL}.qm  $$DEPLOY_DIR/translations &&
     }
   } &&
-  deploy.commands += cp -Rvf $$OUT_PWD/translations $$DEPLOY_DIR &&
-  exists($$DATABASE_BASE) : deploy.commands += cp -Rvf $$DATABASE_BASE $$DEPLOY_DIR &&
-  exists($$HELP_BASE) : deploy.commands += cp -Rvf $$HELP_BASE/* $$DEPLOY_DIR/help &&
-  deploy.commands += cp -vf $$PWD/desktop/\"Little Navmap Portable Linux.sh\" $$DEPLOY_DIR/\"Little Navmap Portable.sh\" &&
-  deploy.commands += cp -vf $$PWD/desktop/linux-qt.conf $$DEPLOY_DIR/qt.conf &&
-  deploy.commands += cp -vf $$PWD/CHANGELOG.txt $$DEPLOY_DIR &&
-  deploy.commands += cp -vf $$PWD/README.txt $$DEPLOY_DIR &&
-  deploy.commands += cp -vf $$PWD/LICENSE.txt $$DEPLOY_DIR &&
-  deploy.commands += cp -vf $$PWD/resources/icons/littlenavmap.svg $$DEPLOY_DIR &&
-  deploy.commands += cp -vf \"$$PWD/desktop/Little Navmap.desktop\" $$DEPLOY_DIR &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_PLUGINS]/tls/lib*.so*  $$DEPLOY_DIR_LIB/tls &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_PLUGINS]/iconengines/libqsvgicon.so*  $$DEPLOY_DIR_LIB/iconengines &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_PLUGINS]/imageformats/libqgif.so*  $$DEPLOY_DIR_LIB/imageformats &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_PLUGINS]/imageformats/libqjpeg.so*  $$DEPLOY_DIR_LIB/imageformats &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_PLUGINS]/imageformats/libqsvg.so*  $$DEPLOY_DIR_LIB/imageformats &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_PLUGINS]/platforms/libqeglfs.so*  $$DEPLOY_DIR_LIB/platforms &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_PLUGINS]/platforms/libqlinuxfb.so*  $$DEPLOY_DIR_LIB/platforms &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_PLUGINS]/platforms/libqminimal.so*  $$DEPLOY_DIR_LIB/platforms &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_PLUGINS]/platforms/libqminimalegl.so*  $$DEPLOY_DIR_LIB/platforms &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_PLUGINS]/platforms/libqoffscreen.so*  $$DEPLOY_DIR_LIB/platforms &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_PLUGINS]/platforms/libqxcb.so*  $$DEPLOY_DIR_LIB/platforms &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_PLUGINS]/platforms/libqwayland*.so*  $$DEPLOY_DIR_LIB/platforms &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_PLUGINS]/platformthemes/libqgtk*.so*  $$DEPLOY_DIR_LIB/platformthemes &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_PLUGINS]/printsupport/libcupsprintersupport.so*  $$DEPLOY_DIR_LIB/printsupport &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_PLUGINS]/sqldrivers/libqsqlite.so*  $$DEPLOY_DIR_LIB/sqldrivers &&
-  exists(/usr/lib/x86_64-linux-gnu/libssl.so) : deploy.commands += cp -vfaL /usr/lib/x86_64-linux-gnu/libssl.so $$DEPLOY_DIR_LIB &&
-  exists(/usr/lib/x86_64-linux-gnu/libcrypto.so) : deploy.commands += cp -vfaL /usr/lib/x86_64-linux-gnu/libcrypto.so $$DEPLOY_DIR_LIB &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_LIBS]/libicudata.so*  $$DEPLOY_DIR_LIB &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_LIBS]/libicui18n.so*  $$DEPLOY_DIR_LIB &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_LIBS]/libicuuc.so*  $$DEPLOY_DIR_LIB &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_LIBS]/libQt6Core5Compat.so*  $$DEPLOY_DIR_LIB &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_LIBS]/libQt6Concurrent.so*  $$DEPLOY_DIR_LIB &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_LIBS]/libQt6Core.so*  $$DEPLOY_DIR_LIB &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_LIBS]/libQt6DBus.so*  $$DEPLOY_DIR_LIB &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_LIBS]/libQt6Gui.so*  $$DEPLOY_DIR_LIB &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_LIBS]/libQt6Network.so*  $$DEPLOY_DIR_LIB &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_LIBS]/libQt6PrintSupport.so*  $$DEPLOY_DIR_LIB &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_LIBS]/libQt6Sql.so*  $$DEPLOY_DIR_LIB &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_LIBS]/libQt6Svg.so*  $$DEPLOY_DIR_LIB &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_LIBS]/libQt6Widgets.so*  $$DEPLOY_DIR_LIB &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_LIBS]/libQt6XcbQpa.so*  $$DEPLOY_DIR_LIB &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_LIBS]/libQt6Xml.so* $$DEPLOY_DIR_LIB &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_LIBS]/libQt6WaylandClient.so* $$DEPLOY_DIR_LIB &&
-  deploy.commands += cp -vfa $$[QT_INSTALL_LIBS]/libQt6OpenGL.so* $$DEPLOY_DIR_LIB &&
-  deploy.commands += rm -fv $$DEPLOY_DIR_LIB/lib*.so.*.debug $$DEPLOY_DIR_LIB/*/lib*.so.*.debug
+  deploy.commands += cp $$UPDATE -Rvf $$OUT_PWD/translations $$DEPLOY_DIR &&
+  exists($$DATABASE_BASE) : deploy.commands += cp $$UPDATE -Rvf $$DATABASE_BASE $$DEPLOY_DIR &&
+  exists($$HELP_BASE) : deploy.commands += cp $$UPDATE -Rvf $$HELP_BASE/* $$DEPLOY_DIR/help &&
+  deploy.commands += cp $$UPDATE -vf $$PWD/desktop/\"Little Navmap Portable Linux.sh\" $$DEPLOY_DIR/\"Little Navmap Portable.sh\" &&
+  deploy.commands += cp $$UPDATE -vf $$PWD/desktop/linux-qt.conf $$DEPLOY_DIR/qt.conf &&
+  deploy.commands += cp $$UPDATE -vf $$PWD/CHANGELOG.txt $$DEPLOY_DIR &&
+  deploy.commands += cp $$UPDATE -vf $$PWD/README.txt $$DEPLOY_DIR &&
+  deploy.commands += cp $$UPDATE -vf $$PWD/LICENSE.txt $$DEPLOY_DIR &&
+  deploy.commands += cp $$UPDATE -vf $$PWD/resources/icons/littlenavmap.svg $$DEPLOY_DIR &&
+  deploy.commands += cp $$UPDATE -vf \"$$PWD/desktop/Little Navmap.desktop\" $$DEPLOY_DIR &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_PLUGINS]/tls/lib*.so*  $$DEPLOY_DIR_LIB/tls &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_PLUGINS]/iconengines/libqsvgicon.so*  $$DEPLOY_DIR_LIB/iconengines &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_PLUGINS]/imageformats/libqgif.so*  $$DEPLOY_DIR_LIB/imageformats &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_PLUGINS]/imageformats/libqjpeg.so*  $$DEPLOY_DIR_LIB/imageformats &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_PLUGINS]/imageformats/libqsvg.so*  $$DEPLOY_DIR_LIB/imageformats &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_PLUGINS]/platforms/libqeglfs.so*  $$DEPLOY_DIR_LIB/platforms &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_PLUGINS]/platforms/libqlinuxfb.so*  $$DEPLOY_DIR_LIB/platforms &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_PLUGINS]/platforms/libqminimal.so*  $$DEPLOY_DIR_LIB/platforms &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_PLUGINS]/platforms/libqminimalegl.so*  $$DEPLOY_DIR_LIB/platforms &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_PLUGINS]/platforms/libqoffscreen.so*  $$DEPLOY_DIR_LIB/platforms &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_PLUGINS]/platforms/libqxcb.so*  $$DEPLOY_DIR_LIB/platforms &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_PLUGINS]/platforms/libqwayland*.so*  $$DEPLOY_DIR_LIB/platforms &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_PLUGINS]/platformthemes/libqgtk*.so*  $$DEPLOY_DIR_LIB/platformthemes &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_PLUGINS]/printsupport/libcupsprintersupport.so*  $$DEPLOY_DIR_LIB/printsupport &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_PLUGINS]/sqldrivers/libqsqlite.so*  $$DEPLOY_DIR_LIB/sqldrivers &&
+  exists(/usr/lib/x86_64-linux-gnu/libssl.so) : deploy.commands += cp $$UPDATE -vfaL /usr/lib/x86_64-linux-gnu/libssl.so $$DEPLOY_DIR_LIB &&
+  exists(/usr/lib/x86_64-linux-gnu/libcrypto.so) : deploy.commands += cp $$UPDATE -vfaL /usr/lib/x86_64-linux-gnu/libcrypto.so $$DEPLOY_DIR_LIB &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libicudata.so*  $$DEPLOY_DIR_LIB &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libicui18n.so*  $$DEPLOY_DIR_LIB &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libicuuc.so*  $$DEPLOY_DIR_LIB &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libQt6Core5Compat.so*  $$DEPLOY_DIR_LIB &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libQt6Concurrent.so*  $$DEPLOY_DIR_LIB &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libQt6Core.so*  $$DEPLOY_DIR_LIB &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libQt6DBus.so*  $$DEPLOY_DIR_LIB &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libQt6Gui.so*  $$DEPLOY_DIR_LIB &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libQt6Network.so*  $$DEPLOY_DIR_LIB &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libQt6PrintSupport.so*  $$DEPLOY_DIR_LIB &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libQt6Sql.so*  $$DEPLOY_DIR_LIB &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libQt6Svg.so*  $$DEPLOY_DIR_LIB &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libQt6Widgets.so*  $$DEPLOY_DIR_LIB &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libQt6XcbQpa.so*  $$DEPLOY_DIR_LIB &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libQt6Xml.so* $$DEPLOY_DIR_LIB &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libQt6WaylandClient.so* $$DEPLOY_DIR_LIB &&
+  deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libQt6OpenGL.so* $$DEPLOY_DIR_LIB
+  !isEqual(DEPLOY_SHALLOW, "true") {
+    deploy.commands += rm -fv $$DEPLOY_DIR_LIB/lib*.so.*.debug $$DEPLOY_DIR_LIB/*/lib*.so.*.debug
+  }
 }
 
 # =====================================================================
