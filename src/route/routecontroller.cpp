@@ -1506,7 +1506,7 @@ bool RouteController::loadFlightplanLnmLogdataStr(const QString& string)
     flightplanIO->loadLnmStr(fp, string);
 
     loadFlightplanInternal(fp, atools::fs::pln::LNM_PLN, QString(),
-                           false /*changed*/, false /* adjustAltitude */, false /* undo */, true /* warnAltitude */,
+                           false /* changed */, false /* adjustAltitude */, true /* undo */, true /* warnAltitude */,
                            true /* correctProfile */, false /* clearUndoState */);
   }
   catch(atools::Exception& e)
