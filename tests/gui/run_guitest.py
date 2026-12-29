@@ -11,8 +11,10 @@ import os
 import re
 import shutil
 import sqlite3
+import struct
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 TIMEOUT_SECONDS = 240
@@ -38,6 +40,11 @@ def create_old_database(settings: Path, atools: Path, age_days: int):
             values[name] = "" if "char" in sql_type.lower() else 1
     db.execute(f"insert into airport ({','.join(values)}) values ({','.join('?' * len(values))})", list(values.values()))
 
+    # Magnetic declination of zero for the whole world: number of values followed by floats, see MagDecReader
+    count = 360 * 181
+    db.execute("insert into magdecl (magdecl_id, reference_time, mag_var) values (1, 0, ?)",
+               (struct.pack(">I", count) + bytes(4 * count),))
+
     loaded = datetime.datetime.now() - datetime.timedelta(days=age_days)
     db.execute("insert into metadata (db_version_major, db_version_minor, last_load_timestamp, data_source) values (?, ?, ?, ?)",
                (major, minor, loaded.isoformat(timespec="milliseconds"), "XP12"))
@@ -45,7 +52,7 @@ def create_old_database(settings: Path, atools: Path, age_days: int):
     db.close()
 
 
-def run(scenario: str, program: Path, atools: Path, out: Path) -> bool:
+def run(scenario: str, program: Path, atools: Path, out: Path) -> tuple:
     folder = out / scenario
     shutil.rmtree(folder, ignore_errors=True)
     settings, home = folder / "settings", folder / "home"
@@ -65,7 +72,8 @@ def run(scenario: str, program: Path, atools: Path, out: Path) -> bool:
                    XDG_DATA_HOME=str(home / ".local/share"))
 
     command = [str(program), "--settings-path", str(settings), "--log-path", str(folder / "log"),
-               "--cache-path", str(folder / "cache"), "--language", "en_US", "--flight-plan", str(plan)]
+               "--cache-path", str(folder / "cache"), "--language", "en_US", "--flight-plan", str(plan),
+               "--no-data-exchange"]  # Allow several instances
     console = folder / "console.txt"
     with open(console, "wb") as stream:
         try:
@@ -75,17 +83,21 @@ def run(scenario: str, program: Path, atools: Path, out: Path) -> bool:
             code = f"none, stopped after {TIMEOUT_SECONDS} seconds"
 
     text = console.read_text(encoding="utf-8", errors="replace")
-    print(f"===== Scenario {scenario}, exit code {code}")
-    for line in text.splitlines():
-        if re.match(r"(PASS|FAIL!|XFAIL|SKIP|QFATAL|Totals|\s+Loc:|GUITEST|.*GUITEST )", line):
-            print(line)
+    report = [f"===== Scenario {scenario}, exit code {code}"]
+    report += [line for line in text.splitlines()
+               if re.match(r"(PASS|FAIL!|XFAIL|SKIP|QFATAL|Totals|\s+(Loc:|Actual|Expected)|GUITEST|.*GUITEST )", line)]
     # Program has to finish normally after the tests to detect crashes on exit
-    return code == 0 and "GUITEST finished: program exit code 0, failed tests 0" in text
+    return code == 0 and "GUITEST finished: program exit code 0, failed tests 0" in text, "\n".join(report)
 
 
 def main() -> int:
     program, atools, out = (Path(arg).resolve() for arg in sys.argv[1:4])
-    failed = [scenario for scenario in ("start", "olddatabase") if not run(scenario, program, atools, out)]
+    scenarios = ("start", "olddatabase")
+    with ThreadPoolExecutor() as pool:
+        results = list(pool.map(lambda scenario: run(scenario, program, atools, out), scenarios))
+    for _, report in results:
+        print(report)
+    failed = [scenario for scenario, (ok, _) in zip(scenarios, results) if not ok]
     print("FAILED scenarios: " + ", ".join(failed) if failed else "All scenarios succeeded")
     return 1 if failed else 0
 

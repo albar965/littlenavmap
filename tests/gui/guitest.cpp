@@ -77,11 +77,17 @@ QDialog *findDialog()
   return nullptr;
 }
 
+/* Dialogs which are closed by the program itself */
+bool isWaitDialog(const QDialog *dialog)
+{
+  return dialog->inherits("atools::gui::SimpleWaitDialogWidget");
+}
+
 /* Runs all the time and also inside of QDialog::exec(). Notes and closes one dialog. */
 void closeDialog()
 {
   QDialog *dialog = findDialog();
-  if(dialog == nullptr)
+  if(dialog == nullptr || isWaitDialog(dialog))
     return;
 
   // Let the dialog paint and finish its own delayed initialization first

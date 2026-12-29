@@ -53,7 +53,7 @@ jobs:
 
       - name: Cache Qt
         id: qt
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: Qt
           key: qt-${{ runner.os }}-${{ env.QT_VERSION }}
@@ -63,13 +63,21 @@ jobs:
         run: |
           pipx run aqtinstall==3.3.0 install-qt linux desktop "$QT_VERSION" linux_gcc_64 -m qt5compat -O "$APROJECTS/Qt"
 
+      # Save explicitly after each step to keep results if a later step fails
+      - name: Save Qt
+        if: steps.qt.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: Qt
+          key: ${{ steps.qt.outputs.cache-primary-key }}
+
       - name: Get Marble revision
         id: marble
         run: echo "revision=$(git -C marble rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Cache Marble
         id: marble-cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: Marble-release
           key: marble-${{ runner.os }}-${{ env.QT_VERSION }}-${{ steps.marble.outputs.revision }}
@@ -82,8 +90,16 @@ jobs:
           cmake --build build-marble-release -j "$(nproc)"
           cmake --install build-marble-release
 
+      - name: Save Marble
+        if: steps.marble-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: Marble-release
+          key: ${{ steps.marble-cache.outputs.cache-primary-key }}
+
       - name: Cache compiler results
-        uses: actions/cache@v4
+        id: ccache
+        uses: actions/cache/restore@v4
         with:
           path: ~/.cache/ccache
           key: ccache-${{ runner.os }}-${{ github.sha }}
@@ -108,6 +124,13 @@ jobs:
           cd build-littlenavmap-release
           "$APROJECTS/Qt/$QT_VERSION/gcc_64/bin/qmake" ../littlenavmap/littlenavmap.pro -spec linux-g++ CONFIG+=release CONFIG+=ccache CONFIG+=guitest
           make -j "$(nproc)"
+
+      - name: Save compiler results
+        if: always() && steps.ccache.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/ccache
+          key: ${{ steps.ccache.outputs.cache-primary-key }}-${{ github.run_attempt }}
 
       - name: Run GUI test
         run: |
