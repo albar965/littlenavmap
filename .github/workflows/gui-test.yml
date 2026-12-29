@@ -1,0 +1,128 @@
+# Builds the program and runs the GUI test. See tests/gui.
+name: GUI test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gui-test-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  QT_VERSION: 6.8.3
+  ATOOLS_BRANCH: release/4.2
+  MARBLE_BRANCH: lnm/1.2
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      APROJECTS: ${{ github.workspace }}
+      ATOOLS_NO_CRASHHANDLER: "true"
+      ATOOLS_QUIET: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: littlenavmap
+
+      - uses: actions/checkout@v4
+        with:
+          repository: albar965/atools
+          ref: ${{ env.ATOOLS_BRANCH }}
+          path: atools
+
+      - uses: actions/checkout@v4
+        with:
+          repository: albar965/marble
+          ref: ${{ env.MARBLE_BRANCH }}
+          path: marble
+
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ccache xvfb openbox zlib1g-dev libssl-dev libgl1-mesa-dev \
+            libegl1 libxkbcommon-x11-0 libxkbcommon-dev libdbus-1-3 libfontconfig1 libcups2t64 fonts-dejavu-core \
+            libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 \
+            libxcb-shape0 libxcb-xinerama0 libxcb-xkb1
+
+      - name: Cache Qt
+        id: qt
+        uses: actions/cache@v4
+        with:
+          path: Qt
+          key: qt-${{ runner.os }}-${{ env.QT_VERSION }}
+
+      - name: Install Qt
+        if: steps.qt.outputs.cache-hit != 'true'
+        run: |
+          pipx run aqtinstall==3.3.0 install-qt linux desktop "$QT_VERSION" linux_gcc_64 -m qt5compat -O "$APROJECTS/Qt"
+
+      - name: Get Marble revision
+        id: marble
+        run: echo "revision=$(git -C marble rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Marble
+        id: marble-cache
+        uses: actions/cache@v4
+        with:
+          path: Marble-release
+          key: marble-${{ runner.os }}-${{ env.QT_VERSION }}-${{ steps.marble.outputs.revision }}
+
+      - name: Build Marble
+        if: steps.marble-cache.outputs.cache-hit != 'true'
+        run: |
+          cmake -S marble -B build-marble-release -Wno-dev -DCMAKE_BUILD_TYPE=Release -DWITH_ZLIB=NO \
+            -DCMAKE_PREFIX_PATH="$APROJECTS/Qt/$QT_VERSION/gcc_64" -DCMAKE_INSTALL_PREFIX="$APROJECTS/Marble-release"
+          cmake --build build-marble-release -j "$(nproc)"
+          cmake --install build-marble-release
+
+      - name: Cache compiler results
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: ccache-${{ runner.os }}-${{ github.sha }}
+          restore-keys: ccache-${{ runner.os }}-
+
+      - name: Build atools
+        run: |
+          mkdir build-atools-release && cd build-atools-release
+          "$APROJECTS/Qt/$QT_VERSION/gcc_64/bin/qmake" ../atools/atools.pro -spec linux-g++ CONFIG+=release CONFIG+=ccache
+          make -j "$(nproc)"
+
+      - name: Build Little Navmap
+        run: |
+          mkdir build-littlenavmap-release && cd build-littlenavmap-release
+          "$APROJECTS/Qt/$QT_VERSION/gcc_64/bin/qmake" ../littlenavmap/littlenavmap.pro -spec linux-g++ CONFIG+=release CONFIG+=ccache
+          make -j "$(nproc)"
+          make copydata
+
+      # Same folder - compiles only the test and uses all other objects from the application build
+      - name: Build GUI test
+        run: |
+          cd build-littlenavmap-release
+          "$APROJECTS/Qt/$QT_VERSION/gcc_64/bin/qmake" ../littlenavmap/littlenavmap.pro -spec linux-g++ CONFIG+=release CONFIG+=ccache CONFIG+=guitest
+          make -j "$(nproc)"
+
+      - name: Run GUI test
+        run: |
+          export LD_LIBRARY_PATH="$APROJECTS/Qt/$QT_VERSION/gcc_64/lib:$APROJECTS/Marble-release/lib"
+          xvfb-run -a -s "-screen 0 1920x1080x24" bash -c \
+            'openbox & python3 littlenavmap/tests/gui/run_guitest.py build-littlenavmap-release/littlenavmap_guitest atools guitest-result'
+
+      - name: Keep screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gui-test-linux
+          path: |
+            guitest-result/**/screenshots
+            guitest-result/**/log
+            guitest-result/**/console.txt
+            guitest-result/**/plan.lnmpln
+          if-no-files-found: warn

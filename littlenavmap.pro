@@ -756,6 +756,17 @@ FORMS += \
 RESOURCES += littlenavmap.qrc
 
 # =====================================================================
+# Automatic GUI test - use "qmake CONFIG+=guitest" to build a test program instead of the application
+guitest {
+  QT += testlib
+  TARGET = littlenavmap_guitest
+  CONFIG += console
+  CONFIG -= app_bundle
+  SOURCES -= src/main.cpp
+  SOURCES += tests/gui/guitest.cpp
+}
+
+# =====================================================================
 # Add API key resource only if it exists
 exists($$PWD/../little_navmap_keys) {
   RESOURCES += keys.qrc
