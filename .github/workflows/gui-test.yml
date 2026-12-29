@@ -148,7 +148,8 @@ jobs:
       - name: Build Marble (macOS)
         if: runner.os == 'macOS' && steps.marble.outputs.cache-hit != 'true'
         run: |
-          cmake -S marble -B build-marble-release -Wno-dev -DCMAKE_BUILD_TYPE=Release -DWITH_ZLIB=NO \
+          # Avoid that the included old zlib replaces fdopen() which breaks the system headers
+          cmake -S marble -B build-marble-release -Wno-dev -DCMAKE_BUILD_TYPE=Release -DWITH_ZLIB=NO -DCMAKE_C_FLAGS=-Dfdopen=fdopen \
             -DCMAKE_PREFIX_PATH="$QT_DIR" -DCMAKE_INSTALL_PREFIX="$PWD/Marble-release"
           cmake --build build-marble-release -j "$JOBS"
           littlenavmap/tests/gui/collect_marble.sh marble build-marble-release Marble-release
