@@ -830,8 +830,9 @@ void OnlinedataController::updateShadowIndex()
   if(OptionData::instance().getFlags().testFlag(opts::ONLINE_REMOVE_SHADOW) && !currentDataPacketMap.isEmpty())
   {
     const QDateTime lastUpdateTimeWhazzup = manager->getLastUpdateTimeFromWhazzup();
-    const auto upper = currentDataPacketMap.upperBound(lastUpdateTimeWhazzup);
-    const auto lower = currentDataPacketMap.lowerBound(lastUpdateTimeWhazzup);
+    // First entry at or after update time and last entry before
+    const auto upper = currentDataPacketMap.lowerBound(lastUpdateTimeWhazzup);
+    const auto lower = upper != currentDataPacketMap.begin() ? std::prev(upper) : currentDataPacketMap.end();
     QMap<QDateTime, atools::fs::sc::SimConnectData>::iterator entry = currentDataPacketMap.end();
 
     if(upper != currentDataPacketMap.end() && lower != currentDataPacketMap.end())

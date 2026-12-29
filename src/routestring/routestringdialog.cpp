@@ -640,11 +640,11 @@ void RouteStringDialog::textChangedInternal(bool forceUpdate)
     QString messages;
     lastCleanRouteString = currentRouteString;
 
+    flightplan->clearAll();
     if(!currentRouteString.isEmpty())
     {
       if(currentRouteString.size() < 2048)
       {
-        flightplan->clearAll();
         flightplan->setFlightplanType(atools::fs::pln::NO_TYPE); // Set type to none to take it from GUI when creating plan
 
         QGuiApplication::setOverrideCursor(Qt::WaitCursor);
@@ -695,6 +695,14 @@ void RouteStringDialog::buttonBoxClicked(QAbstractButton *button)
   if(button == ui->buttonBoxRouteString->button(QDialogButtonBox::Ok))
   {
     // Create and close button =====================================
+    if(textUpdateTimer.isActive())
+    {
+      textUpdateTimer.stop();
+      textChangedInternal(false /* forceUpdate */);
+    }
+
+    if(flightplan->isEmpty())
+      return;
     // Plan type from combo box
     updateTypeToFlightplan();
 
@@ -723,6 +731,14 @@ void RouteStringDialog::buttonBoxClicked(QAbstractButton *button)
 
 void RouteStringDialog::createPlanAndKeepOpen()
 {
+  if(textUpdateTimer.isActive())
+  {
+    textUpdateTimer.stop();
+    textChangedInternal(false /* forceUpdate */);
+  }
+  if(flightplan->isEmpty())
+    return;
+
   // Plan type from combo box
   updateTypeToFlightplan();
 

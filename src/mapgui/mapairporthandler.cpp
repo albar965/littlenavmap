@@ -47,7 +47,7 @@ AirportSliderAction::AirportSliderAction(QObject *parent, bool typeMinSlider)
   : QWidgetAction(parent), minimumSlider(typeMinSlider)
 {
   // Min slider to the left and max slider to the right
-  sliderValueReal = minimumSlider ? getMinValueReal() : -getMaxValueReal();
+  sliderValueReal = minimumSlider ? getMinValueReal() : getMaxValueReal();
   setValuesReal(sliderValueReal);
 }
 

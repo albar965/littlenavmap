@@ -510,7 +510,7 @@ void LogStatisticsDialog::initQueries()
 
     Query(tr("Aircraft usage"),
           {tr("Number of\nflights"), tr("Simulator"), tr("Total flight\nplan distance %dist%"),
-           tr("Total simulator time\nhours"), tr("Total real time\nhours"), tr("Model"), tr("Type"), tr(
+           tr("Total real time\nhours"), tr("Total simulator time\nhours"), tr("Model"), tr("Type"), tr(
              "Registration")},
           {RIGHT, LEFT, RIGHT, RIGHT, RIGHT, LEFT, LEFT, LEFT},
           {"cnt", "simulator", "dist", "time", "simtime", "aircraft_name", "aircraft_type", "aircraft_registration"}, 0,
@@ -533,7 +533,7 @@ void LogStatisticsDialog::initQueries()
 
     Query(tr("Aircraft usage by registration"),
           {tr("Number of\nflights"), tr("Simulator"), tr("Total flight\nplan distance %dist%"), tr("Total real time\nhours"),
-           tr("Total simulator time\nhours"), tr("Type")},
+           tr("Total simulator time\nhours"), tr("Registration")},
           {RIGHT, LEFT, RIGHT, RIGHT, RIGHT, LEFT},
           {"cnt", "simulator", "dist", "time", "simtime", "aircraft_registration"}, 0, Qt::DescendingOrder,
           "select count(1) as cnt, simulator, cast(round(sum(distance) * %1) as int) as dist, "
@@ -543,7 +543,7 @@ void LogStatisticsDialog::initQueries()
 
     Query(tr("Aircraft hours, distance, number of flights flown and more"),
           {tr("Aircraft name"), tr("Aircraft type"), tr("Total flights"), tr("Hours flown"), tr("Average hours flown"),
-           tr("Total distance"), tr("Average distance"), tr("First flight"), tr("Last flight")},
+           tr("Total distance"), tr("Average distance"), tr("Last flight"), tr("First flight")},
           {LEFT, LEFT, RIGHT, RIGHT, RIGHT, RIGHT, RIGHT, RIGHT, RIGHT},
           {"aircraft_name", "aircraft_type", "total_flights", "total_hours", "avg_hours", "total_distance", "avg_distance",
            "last_flight", "first_flight"}, 0, Qt::DescendingOrder,

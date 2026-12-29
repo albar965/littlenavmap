@@ -1103,8 +1103,6 @@ void InfoController::showInformationInternal(map::MapResult result, bool showWin
       newId = ic::INFO_LOGBOOK;
     else if(foundUserpoint)
       newId = ic::INFO_USERPOINT;
-    else if(foundLogbookEntry)
-      newId = ic::INFO_LOGBOOK;
     else if(foundAirport)
       newId = ic::INFO_AIRPORT;
     else if(foundNavaid)

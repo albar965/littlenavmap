@@ -988,7 +988,7 @@ void ProcedureSearch::fillProcedureTreeWidget()
 
             // Check text filter for transitions ==========================================
             if(filter.isEmpty() || procFilterMatch || transitionRec.valueStr("fix_ident").startsWith(filter, Qt::CaseInsensitive) ||
-               firstTransFix.startsWith(filter, Qt::CaseInsensitive) || firstTransFix.startsWith(filter, Qt::CaseInsensitive))
+               firstTransFix.startsWith(filter, Qt::CaseInsensitive) || lastTransFix.startsWith(filter, Qt::CaseInsensitive))
             {
               transitionRec.appendFieldAndValue("fix_first", firstTransFix);
               transitionRec.appendFieldAndValue("fix_last", lastTransFix);

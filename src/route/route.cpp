@@ -3776,7 +3776,10 @@ void Route::updateAirwaysAndAltitude(bool adjustRouteAltitude)
       float adjusted = getAdjustedAltitude(cruisingAltitudeLocal);
 
       if(adjusted > maxAltitudeLocal)
-        adjusted = getAdjustedAltitude(cruisingAltitudeLocal) - 1000.f;
+        adjusted = getAdjustedAltitude(cruisingAltitudeLocal) - 2000.f;
+      if(adjusted < minAltitudeLocal)
+        // No level for this direction between minimum and maximum - keep altitude above minimum
+        adjusted = cruisingAltitudeLocal;
       cruisingAltitudeLocal = adjusted;
     }
 

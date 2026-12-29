@@ -149,7 +149,7 @@ void PatternMarkerDialog::updateRunwayLabel()
   runwayTable->getCurrentSelected(rw, end);
 
   if(rw.patternAlt > 100.f)
-    ui->spinBoxTrafficPatternAltitude->setValue(atools::roundToInt(Unit::rev(rw.patternAlt, Unit::altFeetF)));
+    ui->spinBoxTrafficPatternAltitude->setValue(atools::roundToInt(Unit::altFeetF(rw.patternAlt)));
 
   if(end.isValid() && (end.pattern == "R" || end.pattern == "L"))
     ui->comboBoxTrafficPatternTurnDirection->setCurrentIndex(end.pattern == "L" ? 0 : 1);

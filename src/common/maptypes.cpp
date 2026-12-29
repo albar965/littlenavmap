@@ -1499,7 +1499,7 @@ QString airportText(const MapAirport& airport, int elideName, bool includeIdent)
   if(!airport.isValid())
     return QObject::tr("Airport");
   else
-    return QObject::tr("Airport %1").arg(airportTextShort(airport, elideName), includeIdent);
+    return QObject::tr("Airport %1").arg(airportTextShort(airport, elideName, includeIdent));
 }
 
 QString airportTextShort(const MapAirport& airport, int elideName, bool includeIdent)

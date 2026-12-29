@@ -241,7 +241,7 @@ void AirwayQuery::getAirwaysByNameAndWaypoint(QList<map::MapAirway>& airways, co
   }
 
   // Return copy - never nullptr since either found in cache or added
-  airways = *airwayByNameCache.object({airwayName, waypoint1, waypoint2});
+  airways.append(*airwayByNameCache.object({airwayName, waypoint1, waypoint2}));
 }
 
 const QList<map::MapAirway> *AirwayQuery::getAirways(const GeoDataLatLonBox& rect, const MapLayer *mapLayer, bool lazy)

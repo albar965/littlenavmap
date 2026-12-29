@@ -125,6 +125,7 @@ void PrintSupport::printFlightplanClicked()
 {
   qDebug() << Q_FUNC_INFO;
 
+  buildPrinter();
   QPrintDialog dialog(printer, printDialog);
 
   dialog.setWindowTitle(tr("Print Flight Plan"));

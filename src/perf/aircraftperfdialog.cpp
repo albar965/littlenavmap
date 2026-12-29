@@ -169,7 +169,11 @@ void AircraftPerfDialog::restoreState()
   atools::gui::WidgetState state(lnm::AIRCRAFT_PERF_EDIT_DIALOG);
   state.setDialogOptions(true /* position */, true /* size */);
   state.restore({this, ui->tabWidget});
+  updateFuelUnit();
+}
 
+void AircraftPerfDialog::updateFuelUnit()
+{
   switch(OptionData::instance().getUnitFuelAndWeight())
   {
     case opts::FUEL_WEIGHT_GAL_LBS:
@@ -205,12 +209,16 @@ void AircraftPerfDialog::buttonBoxClicked(QAbstractButton *button)
   {
     // Reset to backup
     *perf = *perfBackup;
+    updateFuelUnit();
+    units->update(isVol(fuelUnit), isMetric(fuelUnit) ? opts::FUEL_WEIGHT_LITER_KG : opts::FUEL_WEIGHT_GAL_LBS);
     fromPerfToDialog(perf);
   }
   else if(button == ui->buttonBox->button(QDialogButtonBox::RestoreDefaults))
   {
     // Reset to default values
     *perf = AircraftPerf();
+    updateFuelUnit();
+    units->update(isVol(fuelUnit), isMetric(fuelUnit) ? opts::FUEL_WEIGHT_LITER_KG : opts::FUEL_WEIGHT_GAL_LBS);
     fromPerfToDialog(perf);
   }
   else if(button == ui->buttonBox->button(QDialogButtonBox::Help))

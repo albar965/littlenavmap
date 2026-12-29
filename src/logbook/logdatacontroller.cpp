@@ -848,6 +848,8 @@ void LogdataController::cleanupLogEntries()
     manager->preCleanup();
 
     // Show preview table ===============================================
+    if(choiceDialog.isButtonChecked(SHORT_DISTANCE))
+      distNm = Unit::rev(static_cast<float>(spinBox->value()), Unit::distNmF); // Convert from current units to NM
     if(choiceDialog.isButtonChecked(SHOW_PREVIEW))
     {
       QList<atools::sql::SqlColumn> previewCols({
@@ -866,9 +868,6 @@ void LogdataController::cleanupLogEntries()
         SqlColumn("aircraft_trail", tr("Aircraft Trail\nattached")),
         SqlColumn("description", tr("Remarks")),
       });
-
-      if(choiceDialog.isButtonChecked(SHORT_DISTANCE))
-        distNm = Unit::rev(static_cast<float>(spinBox->value()), Unit::distNmF); // Convert from current units to NM
 
       // Get query for preview
       QString queryStr = manager->getCleanupPreview(choiceDialog.isButtonChecked(DEPARTURE_AND_DESTINATION_EQUAL),
@@ -1172,7 +1171,9 @@ void LogdataController::planOpen(atools::sql::SqlRecord *record, QWidget *parent
 void LogdataController::planAdd(atools::sql::SqlRecord *record, QWidget *parent)
 {
   qDebug() << Q_FUNC_INFO;
-  planAttachLnmpln(record, mainWindow->openFlightplanFileDialog(), parent);
+  const QString filename = mainWindow->openFlightplanFileDialog();
+  if(!filename.isEmpty())
+    planAttachLnmpln(record, filename, parent);
 }
 
 void LogdataController::planAttachLnmpln(atools::sql::SqlRecord *record, const QString& filename, QWidget *parent)
@@ -1371,7 +1372,9 @@ void LogdataController::gpxSaveAs(atools::sql::SqlRecord *record, QWidget *paren
 void LogdataController::perfAdd(atools::sql::SqlRecord *record, QWidget *parent)
 {
   qDebug() << Q_FUNC_INFO;
-  perfAttachLnmperf(record, NavApp::getAircraftPerfController()->openFileDialog(), parent);
+  const QString filename = NavApp::getAircraftPerfController()->openFileDialog();
+  if(!filename.isEmpty())
+    perfAttachLnmperf(record, filename, parent);
 }
 
 void LogdataController::perfAttachLnmperf(atools::sql::SqlRecord *record, const QString& filename, QWidget *parent)

@@ -2160,7 +2160,7 @@ void HtmlInfoBuilder::decodedMetar(HtmlBuilder& html, const map::MapAirport& air
     else if(secsTo > WEATHER_MAX_AGE_HOURS_WARN * 3600)
       html.row2Warning(timelabel, text + tr(" (%1 hours old)").arg(secsTo / 3600));
     else
-      html.row2(tr("Time:"), text);
+      html.row2(timelabel, text);
   }
 
   if(!parsed.getReportTypeString().isEmpty())

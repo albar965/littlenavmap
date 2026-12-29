@@ -829,8 +829,8 @@ void DatabaseManager::switchNavFromMainMenu()
          "Smaller airports might be missing and runway layout might not match the runway layout in the simulator.</p>"
          "<p><b>Normally you should not use this mode.</b></p>"
            "<p>Really switch to mode \"%1\" now?</p>"
-             "<p><a href=\"%1\">Click here for more information in the Little Navmap online manual</a></p>").
-      arg(navDbActionAll->text().remove("&"), url.toString());
+             "<p><a href=\"%2\">Click here for more information in the Little Navmap online manual</a></p>").
+      arg(navDbActionAll->text().remove('&'), url.toString());
 
     int result = dialog->showQuestionMsgBox(lnm::ACTIONS_SHOW_NAVDATA_WARNING, message,
                                             tr("Do not &show this dialog again and switch the mode."),

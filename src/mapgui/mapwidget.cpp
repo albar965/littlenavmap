@@ -4804,7 +4804,7 @@ void MapWidget::debugMovingAircraft(QInputEvent *event, int upDown)
   if(!(altInit < map::INVALID_ALTITUDE_VALUE))
   {
     map::MapAirport departureAirport = route.getDepartureAirportLeg().getAirport();
-    map::MapAirport destinationAirport = route.getDepartureAirportLeg().getAirport();
+    map::MapAirport destinationAirport = route.getDestinationAirportLeg().getAirport();
     map::MapAirport nearestAirport;
 
     if(departureAirport.isValid() && destinationAirport.isValid())

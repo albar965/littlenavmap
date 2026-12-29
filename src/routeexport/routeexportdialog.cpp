@@ -217,6 +217,7 @@ void RouteExportDialog::buttonBoxClicked(QAbstractButton *button)
     *exportData = *exportDataSaved;
     dataToDialog(*exportData);
     restoreState();
+    ui->lineEditAircraftType->setText(exportData->getAircraftType());
   }
   // else if(standardButton == QDialogButtonBox::RestoreDefaults)
   // {
@@ -341,6 +342,7 @@ void RouteExportDialog::setExportData(const RouteExportData& value)
   *exportDataSaved = value;
   dataToDialog(*exportData);
   restoreState();
+  ui->lineEditAircraftType->setText(value.getAircraftType());
 }
 
 void RouteExportDialog::clearDialog()

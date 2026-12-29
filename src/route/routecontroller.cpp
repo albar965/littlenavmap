@@ -3366,7 +3366,7 @@ void RouteController::waypointEditedDialog()
   undoCommand = preChange(tr("Waypoint Change"));
 
   FlightplanEntry& entryRef = route.getFlightplan()[waypointEditDialog->getEntryIndex()];
-  bool positionChanged = entryRef.getPosition().almostEqual(waypointEditDialog->getEntry().getPosition());
+  bool positionChanged = !entryRef.getPosition().almostEqual(waypointEditDialog->getEntry().getPosition());
   entryRef = waypointEditDialog->getEntry();
 
   if(positionChanged)

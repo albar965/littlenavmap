@@ -2343,9 +2343,6 @@ bool ProfileWidget::fillElevationLeg(ElevationLeg& leg, float& maxElevationFt, d
     if(altFeet > maxElevationFt)
       maxElevationFt = altFeet;
 
-    if(altFeet > maxElevationFt)
-      maxElevationFt = altFeet;
-
     if(j > 0)
       // Update total distance
       distNm += atools::geo::meterToNm(lastPos.distanceMeterToDouble(coord));

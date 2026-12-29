@@ -78,6 +78,7 @@ private:
 
   /* Restore and save dialog state and size */
   void restoreState();
+  void updateFuelUnit();
   void saveState() const;
 
   /* Copy from AircraftPerf to dialog */

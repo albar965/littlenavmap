@@ -349,7 +349,7 @@ bool RouteExport::routeExportInternalPln(const RouteExportFormat& format)
     QString shortName;
     if(format.getType() == rexp::PLNMSFS)
       shortName = atools::fs::FsPaths::typeToShortName(atools::fs::FsPaths::MSFS);
-    if(format.getType() == rexp::PLNMSFS24)
+    else if(format.getType() == rexp::PLNMSFS24)
       shortName = atools::fs::FsPaths::typeToShortName(atools::fs::FsPaths::MSFS_2024);
     else
       shortName = "Pln";
@@ -2020,9 +2020,6 @@ bool RouteExport::exportFlighplanAsProSim(const QString& filename)
 
       while(!reader.atEnd())
       {
-        if(reader.error() != QXmlStreamReader::NoError)
-          throw atools::Exception("Error reading \"" % filename % "\": " % reader.errorString());
-
         QXmlStreamReader::TokenType token = reader.readNext();
 
         if(token == QXmlStreamReader::StartElement && reader.name() == QStringLiteral("route"))
@@ -2034,6 +2031,12 @@ bool RouteExport::exportFlighplanAsProSim(const QString& filename)
         }
       }
       file.close();
+      if(reader.hasError())
+      {
+        atools::gui::ErrorHandler(parentWidget).handleException(
+          atools::Exception("Error reading \"" % filename % "\": " % reader.errorString()));
+        return false;
+      }
     }
     else
     {
