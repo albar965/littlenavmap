@@ -1,4 +1,4 @@
-# Builds the program and runs the GUI test. See tests/gui.
+# Builds the program and runs the GUI test on Linux, Windows and macOS. See tests/gui.
 name: GUI test
 
 on:
@@ -17,16 +17,42 @@ env:
   QT_VERSION: 6.8.3
   ATOOLS_BRANCH: release/4.2
   MARBLE_BRANCH: lnm/1.2
+  ATOOLS_NO_CRASHHANDLER: "true"
+  ATOOLS_QUIET: "true"
+  CCACHE_DIR: ${{ github.workspace }}/ccache
 
 jobs:
-  linux:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    env:
-      APROJECTS: ${{ github.workspace }}
-      ATOOLS_NO_CRASHHANDLER: "true"
-      ATOOLS_QUIET: "true"
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux
+            runner: ubuntu-24.04
+            qt_host: linux
+            qt_arch: linux_gcc_64
+            qt_dir: gcc_64
+          - name: windows
+            runner: windows-2022
+            qt_host: windows
+            qt_arch: win64_mingw
+            qt_dir: mingw_64
+          - name: macos
+            runner: macos-15
+            qt_host: mac
+            qt_arch: clang_64
+            qt_dir: macos
+    defaults:
+      run:
+        shell: bash
     steps:
+      # Keep line endings of the flight plan and SQL files the same on all systems
+      - name: Configure git
+        run: git config --global core.autocrlf false
+
       - uses: actions/checkout@v4
         with:
           path: littlenavmap
@@ -43,7 +69,9 @@ jobs:
           ref: ${{ env.MARBLE_BRANCH }}
           path: marble
 
-      - name: Install packages
+      # Tools ==============================================================================
+      - name: Install packages (Linux)
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ccache xvfb openbox zlib1g-dev libssl-dev libgl1-mesa-dev \
@@ -51,6 +79,33 @@ jobs:
             libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 \
             libxcb-shape0 libxcb-xinerama0 libxcb-xkb1
 
+      - name: Install packages (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ccache -y --no-progress
+
+      - name: Install packages (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ccache
+
+      - name: Set paths
+        run: |
+          {
+            echo "QT_DIR=$PWD/Qt/$QT_VERSION/${{ matrix.qt_dir }}"
+            echo "MARBLE_REVISION=$(git -C marble rev-parse HEAD)"
+            echo "JOBS=$(nproc 2>/dev/null || sysctl -n hw.ncpu)"
+          } >> "$GITHUB_ENV"
+
+      # The Makefiles for Windows do not work if a Unix shell is found in the PATH
+      - name: Set paths (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ccache = Split-Path (Get-ChildItem C:\ProgramData\chocolatey\lib\ccache -Recurse -Filter ccache.exe | Select-Object -First 1).FullName
+          $w = $env:GITHUB_WORKSPACE
+          "BUILD_PATH=$w\Qt\Tools\mingw1310_64\bin;$w\Qt\$env:QT_VERSION\mingw_64\bin;$ccache;C:\Program Files\CMake\bin;C:\Program Files\Git\cmd;C:\Windows\System32;C:\Windows" >> $env:GITHUB_ENV
+          "ATOOLS_GIT_PATH=git" >> $env:GITHUB_ENV
+
+      # Qt =================================================================================
       - name: Cache Qt
         id: qt
         uses: actions/cache/restore@v4
@@ -61,7 +116,10 @@ jobs:
       - name: Install Qt
         if: steps.qt.outputs.cache-hit != 'true'
         run: |
-          pipx run aqtinstall==3.3.0 install-qt linux desktop "$QT_VERSION" linux_gcc_64 -m qt5compat -O "$APROJECTS/Qt"
+          pipx run aqtinstall==3.3.0 install-qt ${{ matrix.qt_host }} desktop "$QT_VERSION" ${{ matrix.qt_arch }} -m qt5compat -O Qt
+          if [ "$RUNNER_OS" = Windows ]; then
+            pipx run aqtinstall==3.3.0 install-tool windows desktop tools_mingw1310 qt.tools.win64_mingw1310 -O Qt
+          fi
 
       # Save explicitly after each step to keep results if a later step fails
       - name: Save Qt
@@ -71,78 +129,140 @@ jobs:
           path: Qt
           key: ${{ steps.qt.outputs.cache-primary-key }}
 
-      - name: Get Marble revision
-        id: marble
-        run: echo "revision=$(git -C marble rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
+      # Marble =============================================================================
       - name: Cache Marble
-        id: marble-cache
+        id: marble
         uses: actions/cache/restore@v4
         with:
           path: Marble-release
-          key: marble-${{ runner.os }}-${{ env.QT_VERSION }}-${{ steps.marble.outputs.revision }}
+          key: marble2-${{ runner.os }}-${{ env.QT_VERSION }}-${{ env.MARBLE_REVISION }}-${{ hashFiles('littlenavmap/tests/gui/collect_marble.sh') }}
 
-      - name: Build Marble
-        if: steps.marble-cache.outputs.cache-hit != 'true'
+      - name: Build Marble (Linux)
+        if: runner.os == 'Linux' && steps.marble.outputs.cache-hit != 'true'
         run: |
           cmake -S marble -B build-marble-release -Wno-dev -DCMAKE_BUILD_TYPE=Release -DWITH_ZLIB=NO \
-            -DCMAKE_PREFIX_PATH="$APROJECTS/Qt/$QT_VERSION/gcc_64" -DCMAKE_INSTALL_PREFIX="$APROJECTS/Marble-release"
-          cmake --build build-marble-release -j "$(nproc)"
+            -DCMAKE_PREFIX_PATH="$QT_DIR" -DCMAKE_INSTALL_PREFIX="$PWD/Marble-release"
+          cmake --build build-marble-release -j "$JOBS"
           cmake --install build-marble-release
 
+      - name: Build Marble (macOS)
+        if: runner.os == 'macOS' && steps.marble.outputs.cache-hit != 'true'
+        run: |
+          cmake -S marble -B build-marble-release -Wno-dev -DCMAKE_BUILD_TYPE=Release -DWITH_ZLIB=NO \
+            -DCMAKE_PREFIX_PATH="$QT_DIR" -DCMAKE_INSTALL_PREFIX="$PWD/Marble-release"
+          cmake --build build-marble-release -j "$JOBS"
+          littlenavmap/tests/gui/collect_marble.sh marble build-marble-release Marble-release
+
+      - name: Build Marble (Windows)
+        if: runner.os == 'Windows' && steps.marble.outputs.cache-hit != 'true'
+        shell: cmd
+        run: |
+          set "PATH=%BUILD_PATH%"
+          cmake -S marble -B build-marble-release -G "MinGW Makefiles" -Wno-dev -DCMAKE_BUILD_TYPE=Release -DWITH_ZLIB=NO "-DCMAKE_PREFIX_PATH=%QT_DIR%" "-DCMAKE_INSTALL_PREFIX=%CD%/Marble-release" || exit /b 1
+          cmake --build build-marble-release -j %JOBS% || exit /b 1
+          cmake --install build-marble-release || exit /b 1
+
+      - name: Collect Marble (Windows)
+        if: runner.os == 'Windows' && steps.marble.outputs.cache-hit != 'true'
+        run: littlenavmap/tests/gui/collect_marble.sh marble build-marble-release Marble-release
+
       - name: Save Marble
-        if: steps.marble-cache.outputs.cache-hit != 'true'
+        if: steps.marble.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: Marble-release
-          key: ${{ steps.marble-cache.outputs.cache-primary-key }}
+          key: ${{ steps.marble.outputs.cache-primary-key }}
 
+      # atools and Little Navmap ===========================================================
       - name: Cache compiler results
         id: ccache
         uses: actions/cache/restore@v4
         with:
-          path: ~/.cache/ccache
-          key: ccache-${{ runner.os }}-${{ github.sha }}
-          restore-keys: ccache-${{ runner.os }}-
+          path: ccache
+          key: ccache2-${{ runner.os }}-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: ccache2-${{ runner.os }}-
 
-      - name: Build atools
+      # The test is built in the same folder after the program - compiles only the test and uses all other objects
+      - name: Build (Linux and macOS)
+        if: runner.os != 'Windows'
         run: |
-          mkdir build-atools-release && cd build-atools-release
-          "$APROJECTS/Qt/$QT_VERSION/gcc_64/bin/qmake" ../atools/atools.pro -spec linux-g++ CONFIG+=release CONFIG+=ccache
-          make -j "$(nproc)"
+          OPTIONS=(CONFIG+=release CONFIG+=ccache)
+          if [ "$RUNNER_OS" = macOS ]; then
+            OPTIONS+=(-spec macx-clang "QMAKE_APPLE_DEVICE_ARCHS=$(uname -m)" "QMAKE_RPATHDIR+=$QT_DIR/lib" "QMAKE_RPATHDIR+=$PWD/Marble-release/lib")
+          else
+            OPTIONS+=(-spec linux-g++)
+          fi
 
-      - name: Build Little Navmap
-        run: |
-          mkdir build-littlenavmap-release && cd build-littlenavmap-release
-          "$APROJECTS/Qt/$QT_VERSION/gcc_64/bin/qmake" ../littlenavmap/littlenavmap.pro -spec linux-g++ CONFIG+=release CONFIG+=ccache
-          make -j "$(nproc)"
+          mkdir build-atools-release build-littlenavmap-release
+          cd build-atools-release
+          "$QT_DIR/bin/qmake" ../atools/atools.pro "${OPTIONS[@]}"
+          make -j "$JOBS"
+
+          cd ../build-littlenavmap-release
+          "$QT_DIR/bin/qmake" ../littlenavmap/littlenavmap.pro "${OPTIONS[@]}"
+          make -j "$JOBS"
           make copydata
+          "$QT_DIR/bin/qmake" ../littlenavmap/littlenavmap.pro "${OPTIONS[@]}" CONFIG+=guitest
+          make -j "$JOBS"
 
-      # Same folder - compiles only the test and uses all other objects from the application build
-      - name: Build GUI test
+      - name: Build (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        env:
+          MARBLE_INC_PATH: ${{ github.workspace }}/Marble-release/include
+          MARBLE_LIB_PATH: ${{ github.workspace }}/Marble-release/lib
         run: |
-          cd build-littlenavmap-release
-          "$APROJECTS/Qt/$QT_VERSION/gcc_64/bin/qmake" ../littlenavmap/littlenavmap.pro -spec linux-g++ CONFIG+=release CONFIG+=ccache CONFIG+=guitest
-          make -j "$(nproc)"
+          set "PATH=%BUILD_PATH%"
+          mkdir build-atools-release build-littlenavmap-release
+          cd build-atools-release
+          qmake ..\atools\atools.pro -spec win32-g++ CONFIG+=release CONFIG+=ccache || exit /b 1
+          mingw32-make -j %JOBS% || exit /b 1
+          cd ..\build-littlenavmap-release
+          qmake ..\littlenavmap\littlenavmap.pro -spec win32-g++ CONFIG+=release CONFIG+=ccache || exit /b 1
+          mingw32-make -j %JOBS% || exit /b 1
+          qmake ..\littlenavmap\littlenavmap.pro -spec win32-g++ CONFIG+=release CONFIG+=ccache CONFIG+=guitest || exit /b 1
+          mingw32-make -j %JOBS% || exit /b 1
 
       - name: Save compiler results
         if: always() && steps.ccache.outcome == 'success'
         uses: actions/cache/save@v4
         with:
-          path: ~/.cache/ccache
-          key: ${{ steps.ccache.outputs.cache-primary-key }}-${{ github.run_attempt }}
+          path: ccache
+          key: ${{ steps.ccache.outputs.cache-primary-key }}
 
-      - name: Run GUI test
+      # Test ===============================================================================
+      - name: Run GUI test (Linux)
+        if: runner.os == 'Linux'
         run: |
-          export LD_LIBRARY_PATH="$APROJECTS/Qt/$QT_VERSION/gcc_64/lib:$APROJECTS/Marble-release/lib"
+          export LD_LIBRARY_PATH="$QT_DIR/lib:$PWD/Marble-release/lib"
           xvfb-run -a -s "-screen 0 1920x1080x24" bash -c \
             'openbox & python3 littlenavmap/tests/gui/run_guitest.py build-littlenavmap-release/littlenavmap_guitest atools guitest-result'
+
+      - name: Run GUI test (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          CONTENTS=build-littlenavmap-release/littlenavmap.app/Contents
+          mkdir -p "$CONTENTS/PlugIns"
+          cp Marble-release/lib/plugins/*.so "$CONTENTS/PlugIns"
+          cp build-littlenavmap-release/littlenavmap_guitest "$CONTENTS/MacOS"
+          python3 littlenavmap/tests/gui/run_guitest.py "$CONTENTS/MacOS/littlenavmap_guitest" atools guitest-result
+
+      - name: Run GUI test (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          mkdir -p app/translations
+          cp build-littlenavmap-release/littlenavmap_guitest.exe Marble-release/libmarblewidget-lnm-qt6.dll app
+          cp -r Marble-release/lib/plugins app/plugins
+          cp -r littlenavmap/{help,web,timezone,wmm} littlenavmap/marble/data app
+          cp {littlenavmap,atools,marble}/translations/*.qm app/translations
+          export PATH="$(cygpath -u "$QT_DIR/bin"):$(cygpath -u "$GITHUB_WORKSPACE/Qt/Tools/mingw1310_64/bin"):$PATH"
+          python littlenavmap/tests/gui/run_guitest.py app/littlenavmap_guitest.exe atools guitest-result
 
       - name: Keep screenshots and logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gui-test-linux
+          name: gui-test-${{ matrix.name }}
           path: |
             guitest-result/**/screenshots
             guitest-result/**/log
