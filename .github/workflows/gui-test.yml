@@ -216,12 +216,12 @@ jobs:
           set "PATH=%BUILD_PATH%"
           mkdir build-atools-release build-littlenavmap-release
           cd build-atools-release
-          qmake ..\atools\atools.pro -spec win32-g++ CONFIG+=release CONFIG+=ccache || exit /b 1
+          qmake ..\atools\atools.pro -spec win32-g++ CONFIG+=release "QMAKE_CC=ccache gcc" "QMAKE_CXX=ccache g++" || exit /b 1
           mingw32-make -j %JOBS% || exit /b 1
           cd ..\build-littlenavmap-release
-          qmake ..\littlenavmap\littlenavmap.pro -spec win32-g++ CONFIG+=release CONFIG+=ccache || exit /b 1
+          qmake ..\littlenavmap\littlenavmap.pro -spec win32-g++ CONFIG+=release "QMAKE_CC=ccache gcc" "QMAKE_CXX=ccache g++" || exit /b 1
           mingw32-make -j %JOBS% || exit /b 1
-          qmake ..\littlenavmap\littlenavmap.pro -spec win32-g++ CONFIG+=release CONFIG+=ccache CONFIG+=guitest || exit /b 1
+          qmake ..\littlenavmap\littlenavmap.pro -spec win32-g++ CONFIG+=release "QMAKE_CC=ccache gcc" "QMAKE_CXX=ccache g++" CONFIG+=guitest || exit /b 1
           mingw32-make -j %JOBS% || exit /b 1
 
       - name: Save compiler results
