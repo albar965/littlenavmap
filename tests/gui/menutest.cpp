@@ -520,6 +520,10 @@ private:
     marker.position = marker.holding.position = pos.alt(7000.f);
     marker.holding.courseTrue = 90.f;
     marker.holding.nav.magvar = 0.f;
+    // Not initialized by the program
+    marker.holding.turnLeft = true;
+    marker.holding.time = 1.f;
+    marker.holding.speedLimit = marker.holding.minAltititude = marker.holding.maxAltititude = 0.f;
     marker.holding.length = 4.f;
     marker.holding.speedKts = 200.f;
     markers()->addHoldingMark(marker);
