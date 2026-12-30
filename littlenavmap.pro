@@ -934,7 +934,7 @@ unix:!macx {
   deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libQt6WaylandClient.so* $$DEPLOY_DIR_LIB &&
   deploy.commands += cp $$UPDATE -vfa $$[QT_INSTALL_LIBS]/libQt6OpenGL.so* $$DEPLOY_DIR_LIB
   !isEqual(DEPLOY_SHALLOW, "true") {
-    deploy.commands += rm -fv $$DEPLOY_DIR_LIB/lib*.so.*.debug $$DEPLOY_DIR_LIB/*/lib*.so.*.debug
+    deploy.commands += && rm -fv $$DEPLOY_DIR_LIB/lib*.so.*.debug $$DEPLOY_DIR_LIB/*/lib*.so.*.debug && echo
   }
 }
 
