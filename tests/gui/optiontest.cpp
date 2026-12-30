@@ -867,7 +867,7 @@ private slots:
     const QString nativeFolder = QDir::toNativeSeparators(folder), nativeFile = QDir::toNativeSeparators(file);
     QCOMPARE(data.getDatabaseInclude(), QStringList(nativeFolder));
     QCOMPARE(data.getDatabaseExclude(), QStringList({nativeFolder, nativeFile}));
-    QCOMPARE(data.getDatabaseAddonExclude(), QStringList(nativeFolder));
+    QCOMPARE(data.getDatabaseExcludeAddon(), QStringList(nativeFolder));
 
     // Remove
     QVERIFY(!ui->pushButtonOptionsDatabaseRemoveExclude->isEnabled());
@@ -880,7 +880,7 @@ private slots:
     ui->tableWidgetOptionsDatabaseExcludeAddon->selectAll();
     options()->removeDatabaseAddOnExcludePathClicked();
     QVERIFY(readWidgets().getDatabaseInclude().isEmpty());
-    QVERIFY(readWidgets().getDatabaseAddonExclude().isEmpty());
+    QVERIFY(readWidgets().getDatabaseExcludeAddon().isEmpty());
   }
 
   void pathMessages()

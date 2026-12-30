@@ -294,9 +294,8 @@ private slots:
     using Function = std::function<void(Ui::MainWindow *)>;
     QTest::addColumn<Function>("set");
     QTest::addColumn<QString>("expected");
-    QTest::addColumn<bool>("limitBug");
-    const auto add = [](const char *name, const Function& set, const char *expected, bool limitBug = false) {
-                       QTest::newRow(name) << set << QString::fromLatin1(expected) << limitBug;
+    const auto add = [](const char *name, const Function& set, const char *expected) {
+                       QTest::newRow(name) << set << QString::fromLatin1(expected);
                      };
     add("military", [](Ui::MainWindow *w) {w->checkBoxAirportMilSearch->setCheckState(Qt::Checked);}, "TSTB");
     add("closed", [](Ui::MainWindow *w) {w->checkBoxAirportClosedSearch->setCheckState(Qt::Checked);}, "TSTC");
@@ -304,12 +303,12 @@ private slots:
     add("procedures", [](Ui::MainWindow *w) {w->checkBoxAirportApprSearch->setCheckState(Qt::Checked);}, "EDDF");
     add("rating three stars", [](Ui::MainWindow *w) {w->comboBoxAirportRatingSearch->setCurrentIndex(3);}, "EDDK EHAM KORD");
     add("rating five stars", [](Ui::MainWindow *w) {w->comboBoxAirportRatingSearch->setCurrentIndex(5);}, "KORD");
-    add("maximum runway", [](Ui::MainWindow *w) {w->spinBoxAirportRunwaysMaxSearch->setValue(3000);}, "TSTA TSTB", true);
+    add("maximum runway", [](Ui::MainWindow *w) {w->spinBoxAirportRunwaysMaxSearch->setValue(3000);}, "TSTA TSTB");
     add("runway range", [](Ui::MainWindow *w) {
       w->spinBoxAirportRunwaysMinSearch->setValue(3000);
       w->spinBoxAirportRunwaysMaxSearch->setValue(4500);
     }, "TSTB TSTC");
-    add("minimum altitude", [](Ui::MainWindow *w) {w->spinBoxAirportAltitudeMinSearch->setValue(6000);}, "TSTB TSTC", true);
+    add("minimum altitude", [](Ui::MainWindow *w) {w->spinBoxAirportAltitudeMinSearch->setValue(6000);}, "TSTB TSTC");
     add("below sea level", [](Ui::MainWindow *w) {w->spinBoxAirportAltitudeMaxSearch->setValue(-1);}, "EHAM");
     // 3000 feet are 914 meter and 6000 feet are 1829 meter
     add("runway in meter", [](Ui::MainWindow *w) {
@@ -327,17 +326,14 @@ private slots:
     add("exclude name", [](Ui::MainWindow *w) {
       w->lineEditAirportNameSearch->setText(QStringLiteral("-Under_score"));
       w->spinBoxAirportRunwaysMaxSearch->setValue(4500);
-    }, "TSTA TSTC", true);
+    }, "TSTA TSTC");
   }
 
   void airportFilters()
   {
     QFETCH(std::function<void(Ui::MainWindow *)>, set);
     QFETCH(QString, expected);
-    QFETCH(bool, limitBug);
     set(ui);
-    if(limitBug)
-      KNOWN_BUG("Airports having exactly the given minimum or maximum are not found if only one of both is set");
     COMPARE_LISTS(sorted(rows(airportSearch)), words(expected));
   }
 
@@ -602,7 +598,6 @@ private slots:
                     QLatin1Char('-') + query.valueStr(3));
     }
     NavApp::getTrackManager()->clearTracks();
-    KNOWN_BUG("Airways of tracks are not found");
     COMPARE_LISTS(legs, words("V1A-V1B:3000-17000 V1B-V1C:3000-17000"));
   }
 
@@ -824,9 +819,7 @@ private slots:
     const double distance = dialogKm.model->QSqlQueryModel::data(dialogKm.model->index(1, 5)).toDouble();
     const QString header = dialogKm.model->headerData(5, Qt::Horizontal).toString();
     dialogKm.hide();
-    KNOWN_BUG("Distance is always shown in nautical miles");
     COMPARE_NEAR(distance, 3780. * 1.852, 1.);
-    KNOWN_BUG("Unit of distance is missing");
     QVERIFY2(header.contains(QStringLiteral("km")), qPrintable(header));
     setUnits(opts::DIST_NM, opts::DIST_SHORT_FT, opts::ALT_FT);
 

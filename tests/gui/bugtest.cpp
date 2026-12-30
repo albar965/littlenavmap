@@ -315,7 +315,6 @@ private slots:
     atools::gui::Application::setRestartApplication(false, false, false);
     QCOMPARE(shownDialogTexts, QStringList({QStringLiteral("Really quit?")}));
     QVERIFY(!event.isAccepted());
-    KNOWN_BUG("Program restarts on next exit although user selected \"No\"");
     QVERIFY(!restart);
   }
 
@@ -358,9 +357,7 @@ private slots:
     trail.updateBoundary();
     QCOMPARE(gpx.getMinTrailAltitude(), -1200.f);
     QCOMPARE(trail.getMinAltitude(), -1200.f);
-    KNOWN_BUG("Maximum altitude of logbook trail is zero for flights below sea level");
     QCOMPARE(gpx.getMaxTrailAltitude(), -800.f);
-    KNOWN_BUG("Maximum altitude of aircraft trail is zero for flights below sea level");
     QCOMPARE(trail.getMaxAltitude(), -800.f);
   }
 
@@ -390,7 +387,6 @@ private slots:
     NavApp::getMapPaintWidgetGui()->getScreenIndex()->updateSimData(atools::fs::sc::SimConnectData());
 
     const auto& plan = routeController()->getRouteConst().getFlightplanConst();
-    KNOWN_BUG("Ident of alternate is overwritten with PPOS");
     QCOMPARE(plan.at(plan.size() - 1).getIdent(), QStringLiteral("EDDN"));
   }
 
@@ -734,9 +730,7 @@ private slots:
     maximum->setValue(200);
     const QList<int> below = distances();
     search->resetSearch();
-    KNOWN_BUG("Minimum distance is not converted from kilometer");
     QCOMPARE(above, QList<int>({60, 120}));
-    KNOWN_BUG("Maximum distance is not converted from kilometer");
     QCOMPARE(below, QList<int>({40, 60}));
   }
 
@@ -788,9 +782,7 @@ private slots:
     dialog.setRecord(NavApp::getLogdataController()->getLogEntryRecordById(id));
     dialog.ui->plainTextEditDescription->setPlainText(QStringLiteral("note"));
     dialog.dialogToRecord();
-    KNOWN_BUG("Current time is saved instead of empty real time");
     QCOMPARE(dialog.getRecord().valueStr("destination_time"), QString());
-    KNOWN_BUG("Current time is saved instead of empty simulator time");
     QCOMPARE(dialog.getRecord().valueStr("destination_time_sim"), QString());
   }
 
@@ -807,7 +799,6 @@ private slots:
     QComboBox *unit = dialog.ui->comboBoxFuelUnits;
     unit->setCurrentIndex(unit->currentIndex() == 0 ? 1 : 0);
     dialog.dialogToRecord();
-    KNOWN_BUG("Gallons are saved as lbs");
     QVERIFY2(std::abs(dialog.getRecord().valueFloat("trip_fuel") - 1000.f) < 10.f,
              qPrintable(dialog.getRecord().valueStr("trip_fuel")));
   }

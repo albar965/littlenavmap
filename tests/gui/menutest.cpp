@@ -57,9 +57,6 @@ namespace {
 
 /* Menu items which are not triggered and the reason */
 const QHash<QString, QString> SKIPPED({
-#ifndef GUITEST_IGNORE_KNOWN_BUGS
-  {"actionSearchTableCopy", "KNOWN BUG: Crash in SearchBaseTable::tableCopyClipboard()"},
-#endif
 });
 
 struct MenuItem

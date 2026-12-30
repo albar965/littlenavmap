@@ -391,8 +391,6 @@ private slots:
     // An empty waypoint in FLP is ignored by the program when loading
     if(fmt.format == pln::FLP && planName == QLatin1String("empty"))
       return;
-    if(fmt.format == pln::GARMIN_FPL && planName == QLatin1String("twice"))
-      KNOWN_BUG("FlightplanIO::saveGarminFpl() writes wrong name for second waypoint having same name but other coordinates");
     QVERIFY2(differences.isEmpty(), qPrintable(differences.join(QStringLiteral(" | ")).left(900)));
   }
 
@@ -405,19 +403,14 @@ private slots:
     Flightplan loaded;
     IO.load(loaded, file);
     const float error = loaded.constFirst().getPosition().distanceMeterTo(plan.constFirst().getPosition());
-    KNOWN_BUG("FlightplanIO::coordStringFs9() rounds coordinates to full minutes");
     QVERIFY2(error < 50.f, qPrintable(QStringLiteral("Position is wrong by %1 meter").arg(error)));
     QFile in(file);
     QVERIFY(in.open(QIODevice::ReadOnly));
-    KNOWN_BUG("FlightplanIO::coordStringFs9() writes two minus signs for negative altitudes");
     QVERIFY(!in.readAll().contains("--"));
   }
 
   void truncatedFms3()
   {
-#ifndef GUITEST_IGNORE_KNOWN_BUGS
-    QSKIP("KNOWN BUG: Crash in FlightplanIO::detectFormat() if file ends after line \"3 version\"");
-#endif
     const QString file = dir.filePath(QStringLiteral("truncated.fms"));
     QFile out(file);
     QVERIFY(out.open(QIODevice::WriteOnly));
@@ -449,11 +442,6 @@ private slots:
 
     int numErrors = 0;
     const auto load = [&](const QByteArray& data) {
-#ifndef GUITEST_IGNORE_KNOWN_BUGS
-                        // See truncatedFms3()
-                        if(FORMATS.at(format).format == pln::FMS3 && data.count('\n') < 4)
-                          return;
-#endif
                         QFile out(file);
                         if(out.open(QIODevice::WriteOnly))
                           out.write(data);

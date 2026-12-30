@@ -36,10 +36,6 @@ static const QHash<QString, QString> SKIPPED({
   {"actionRouteDownloadTracks", "Needs the internet"},
   {"actionRouteDownloadTracksNow", "Needs the internet"},
   {"actionHelpCheckUpdates", "Needs the internet"},
-#ifndef GUITEST_IGNORE_KNOWN_BUGS
-  // Known bugs - remove line once fixed
-  {"actionSearchTableCopy", "KNOWN BUG: Crash in SearchBaseTable::tableCopyClipboard(), \"locale\" is used after leaving the block"},
-#endif
 #ifndef Q_OS_LINUX
   {"actionPrintMap", "Print dialog of the system cannot be closed by the test"},
   {"actionPrintFlightplan", "Print dialog of the system cannot be closed by the test"},

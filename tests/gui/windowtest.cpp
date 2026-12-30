@@ -1850,16 +1850,30 @@ private slots:
     }
     QVERIFY(copy != nullptr);
     dialog.ui->tabWidget->setCurrentIndex(0);
-    copy->click();
-    const QMimeData *data = QGuiApplication::clipboard()->mimeData();
+    // Clipboard of the system can be used by other programs and scenarios at the same time
+    const QMimeData *data = nullptr;
+    for(int i = 0; i < 10 && (data == nullptr || !data->hasHtml() || !data->hasText()); i++)
+    {
+      if(i > 0)
+        QTest::qWait(100);
+      copy->click();
+      data = QGuiApplication::clipboard()->mimeData();
+    }
     QVERIFY(data != nullptr && data->hasHtml() && data->hasText());
     QVERIFY(!data->text().simplified().isEmpty());
 
     dialog.ui->tabWidget->setCurrentIndex(1);
     const int column = dialog.ui->tableViewLogStatsGrouped->model()->columnCount();
-    copy->click();
-    QStringList lines = QGuiApplication::clipboard()->text().split(QLatin1Char('\n'), Qt::SkipEmptyParts);
-    QCOMPARE(lines.size(), dialog.ui->tableViewLogStatsGrouped->model()->rowCount() + 1);
+    const int numLines = dialog.ui->tableViewLogStatsGrouped->model()->rowCount() + 1;
+    QStringList lines;
+    for(int i = 0; i < 10 && lines.size() != numLines; i++)
+    {
+      copy->click();
+      lines = QGuiApplication::clipboard()->text().split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+      if(lines.size() != numLines)
+        QTest::qWait(100);
+    }
+    QCOMPARE(lines.size(), numLines);
     QVERIFY(column > 1);
     dialogAnswer = nullptr;
     dialog.accept();
