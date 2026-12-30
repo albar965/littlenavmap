@@ -763,7 +763,11 @@ guitest {
   CONFIG += console
   CONFIG -= app_bundle
   SOURCES -= src/main.cpp
-  SOURCES += tests/gui/guitest.cpp
+  SOURCES += tests/gui/guitest.cpp tests/gui/bugtest.cpp
+  HEADERS += tests/gui/bugtest.h
+  INCLUDEPATH += $$PWD/tests/gui
+  # Tests call private methods
+  QMAKE_CXXFLAGS += -fno-access-control
 }
 
 # =====================================================================

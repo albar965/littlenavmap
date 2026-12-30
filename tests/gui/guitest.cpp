@@ -7,7 +7,7 @@
 * Build with "qmake CONFIG+=guitest", run with "tests/gui/run_guitest.py".
 *
 * Environment variables set by run_guitest.py:
-* GUITEST_SCENARIO  "start" or "olddatabase"
+* GUITEST_SCENARIO  "start", "olddatabase" or "bugs". The latter runs the tests in bugtest.cpp instead.
 * GUITEST_PLAN      Flight plan file which is loaded on startup. Will be modified.
 * GUITEST_OUT       Folder for screenshots
 *****************************************************************************/
@@ -15,10 +15,15 @@
 #include <QtTest/QtTest>
 #include <QtWidgets/QtWidgets>
 
+#include "bugtest.h"
+
 // Rename the original main function to call it below. SDL is not used - main is not a macro here.
 #define main littlenavmapMain
 #include "main.cpp"
 #undef main
+
+std::function<bool(QDialog *dialog)> dialogAnswer;
+QStringList shownDialogTexts, startupDialogTexts;
 
 namespace {
 
@@ -105,8 +110,12 @@ void closeDialog()
   shown.text = box != nullptr ? plainText(box->text()) : QString();
   shown.error = box != nullptr && (box->icon() == QMessageBox::Critical);
   shownDialogs.append(shown);
+  shownDialogTexts.append(box != nullptr ? shown.text : shown.title);
   qInfo().noquote() << "GUITEST dialog" << dialog->metaObject()->className() << shown.title << shown.text;
   screenshot(dialog, QLatin1String(dialog->metaObject()->className()).toString().section(QStringLiteral("::"), -1));
+
+  if(dialogAnswer && dialogAnswer(dialog))
+    return;
 
   if(box != nullptr && shuttingDown)
   {
@@ -349,7 +358,14 @@ static void startGuiTest()
       return;
 
     starter->stop();
-    testResult = QTest::qExec(&test, QCoreApplication::arguments().mid(0, 1));
+    startupDialogTexts = shownDialogTexts;
+    QObject *tests = &test;
+    if(qEnvironmentVariable("GUITEST_SCENARIO") == QLatin1String("bugs"))
+    {
+      QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs); // Allows to use file dialogs
+      tests = createBugTest();
+    }
+    testResult = QTest::qExec(tests, QCoreApplication::arguments().mid(0, 1));
 
     shuttingDown = true;
     findMainWindow()->close();

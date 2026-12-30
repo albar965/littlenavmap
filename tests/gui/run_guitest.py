@@ -14,6 +14,7 @@ import sqlite3
 import struct
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -22,23 +23,53 @@ PLAN = "Tutorial VFR Meythet (LFLP) to Challes-les-Eaux (LFLE).lnmpln"
 ETC = Path(__file__).resolve().parents[2] / "etc"
 
 
-def create_old_database(settings: Path, atools: Path, age_days: int):
-    """Create a X-Plane 12 scenery library having one airport and the given age"""
+# Name, longitude, latitude and altitude in feet
+AIRPORTS = {"EDDF": ("Frankfurt", 8.57, 50.03, 364), "EDDS": ("Stuttgart", 9.22, 48.69, 1276),
+            "EDDN": ("Nuremberg", 11.08, 49.50, 1046), "EDDM": ("Munich", 11.79, 48.35, 1486)}
+
+
+def insert(db: sqlite3.Connection, table: str, **values):
+    """Insert a row and fill all other required columns with simple values"""
+    for _, name, sql_type, not_null, default, key in db.execute(f"pragma table_info({table})").fetchall():
+        if name not in values and default is None and (not_null or key):
+            values[name] = "" if "char" in sql_type.lower() else 1
+    db.execute(f"insert into {table} ({','.join(values)}) values ({','.join('?' * len(values))})", list(values.values()))
+
+
+def create_database(settings: Path, atools: Path, simulator: str, age_days: int):
+    """Create a scenery library having the given age and four airports with one runway. EDDF has a SID with a transition."""
     header = (atools / "src/fs/db/databasemeta.h").read_text(encoding="utf-8")
     major, minor = (int(re.search(rf"DB_VERSION_{name} = (\d+);", header)[1]) for name in ("MAJOR", "MINOR"))
 
     folder = settings / "little_navmap_db"
     folder.mkdir(parents=True)
-    db = sqlite3.connect(folder / "little_navmap_xp12.sqlite")
+    db = sqlite3.connect(folder / f"little_navmap_{simulator.lower()}.sqlite")
     for script in ("create_boundary_schema", "create_nav_schema", "create_ap_schema", "create_meta_schema"):
         db.executescript((atools / f"resources/sql/fs/db/{script}.sql").read_text(encoding="utf-8"))
 
-    # Fill all required columns of the airport with simple values
-    values = {"ident": "TEST", "name": "Test Airport", "lonx": 9.0, "laty": 50.0}
-    for _, name, sql_type, not_null, _, key in db.execute("pragma table_info(airport)").fetchall():
-        if name not in values and (not_null or key):
-            values[name] = "" if "char" in sql_type.lower() else 1
-    db.execute(f"insert into airport ({','.join(values)}) values ({','.join('?' * len(values))})", list(values.values()))
+    for i, (ident, (name, lonx, laty, altitude)) in enumerate(AIRPORTS.items(), 1):
+        west, east = 2 * i - 1, 2 * i
+        insert(db, "airport", airport_id=i, ident=ident, icao=ident, name=name, lonx=lonx, laty=laty, altitude=altitude,
+               left_lonx=lonx - 0.03, right_lonx=lonx + 0.03, top_laty=laty + 0.02, bottom_laty=laty - 0.02, mag_var=0,
+               is_closed=0, is_military=0, is_addon=0, num_runway_soft=0, num_runway_water=0, num_helipad=0,
+               num_runway_end_closed=0, longest_runway_length=10000, longest_runway_width=150, longest_runway_heading=90,
+               longest_runway_surface="C", num_approach=int(i == 1))
+        for end, runway, heading, x in ((west, "09", 90, lonx - 0.02), (east, "27", 270, lonx + 0.02)):
+            insert(db, "runway_end", runway_end_id=end, name=runway, end_type="P" if end == west else "S", heading=heading,
+                   lonx=x, laty=laty, has_closed_markings=0, offset_threshold=0, blast_pad=0, overrun=0)
+        insert(db, "runway", runway_id=i, airport_id=i, primary_end_id=west, secondary_end_id=east, surface="C", length=10000,
+               width=150, heading=90, pattern_altitude=1000, altitude=altitude, lonx=lonx, laty=laty,
+               primary_lonx=lonx - 0.02, primary_laty=laty, secondary_lonx=lonx + 0.02, secondary_laty=laty)
+
+    # SID runway 09, ONEAA, TWOAA with transition TWOAA, ENDAA
+    insert(db, "approach", approach_id=1, airport_id=1, runway_end_id=1, airport_ident="EDDF", runway_name="09", arinc_name="RW09",
+           type="GPS", suffix="D", has_gps_overlay=1, fix_type="WAYPOINT", fix_ident="SIDAA")
+    insert(db, "transition", transition_id=1, approach_id=1, type="F", fix_type="WAYPOINT", fix_ident="TWOAA")
+    for i, (table, fix) in enumerate((("approach", "ONEAA"), ("approach", "TWOAA"),
+                                      ("transition", "TWOAA"), ("transition", "ENDAA")), 1):
+        required = {"approach": {"is_missed": 0}, "transition": {}}[table]
+        insert(db, f"{table}_leg", **{f"{table}_leg_id": i, f"{table}_id": 1}, type="TF", fix_type="WAYPOINT", fix_ident=fix,
+               fix_lonx=8.6 + i / 10, fix_laty=50.03, is_flyover=0, is_true_course=0, **required)
 
     # Magnetic declination of zero for the whole world: number of values followed by floats, see MagDecReader
     count = 360 * 181
@@ -47,7 +78,7 @@ def create_old_database(settings: Path, atools: Path, age_days: int):
 
     loaded = datetime.datetime.now() - datetime.timedelta(days=age_days)
     db.execute("insert into metadata (db_version_major, db_version_minor, last_load_timestamp, data_source) values (?, ?, ?, ?)",
-               (major, minor, loaded.isoformat(timespec="milliseconds"), "XP12"))
+               (major, minor, loaded.isoformat(timespec="milliseconds"), simulator))
     db.commit()
     db.close()
 
@@ -63,7 +94,12 @@ def run(scenario: str, program: Path, atools: Path, out: Path) -> tuple:
     shutil.copy(ETC / PLAN, plan)
 
     if scenario == "olddatabase":
-        create_old_database(settings, atools, 61)
+        create_database(settings, atools, "XP12", 61)
+    elif scenario == "bugs":
+        create_database(settings, atools, "MSFS24", 1)
+        # Not the first start and note about donations was hidden 200 days ago
+        (settings / "little_navmap.ini").write_text(
+            f"[MainWindow]\nFirstApplicationStart=false\n[Options]\nDonationTimestamp={int(time.time()) - 200 * 86400}\n")
 
     env = dict(os.environ, GUITEST_SCENARIO=scenario, GUITEST_PLAN=str(plan), GUITEST_OUT=str(folder / "screenshots"),
                QT_LOGGING_TO_CONSOLE="1", QTEST_FUNCTION_TIMEOUT="120000")
@@ -85,14 +121,14 @@ def run(scenario: str, program: Path, atools: Path, out: Path) -> tuple:
     text = console.read_text(encoding="utf-8", errors="replace")
     report = [f"===== Scenario {scenario}, exit code {code}"]
     report += [line for line in text.splitlines()
-               if re.match(r"(PASS|FAIL!|XFAIL|SKIP|QFATAL|Totals|\s+(Loc:|Actual|Expected)|GUITEST|.*GUITEST )", line)]
+               if re.match(r"(PASS|FAIL!|XFAIL|XPASS|SKIP|QFATAL|Totals|\s+(Loc:|Actual|Expected)|GUITEST|.*GUITEST )", line)]
     # Program has to finish normally after the tests to detect crashes on exit
     return code == 0 and "GUITEST finished: program exit code 0, failed tests 0" in text, "\n".join(report)
 
 
 def main() -> int:
     program, atools, out = (Path(arg).resolve() for arg in sys.argv[1:4])
-    scenarios = ("start", "olddatabase")
+    scenarios = ("start", "olddatabase", "bugs")
     with ThreadPoolExecutor() as pool:
         results = list(pool.map(lambda scenario: run(scenario, program, atools, out), scenarios))
     for _, report in results:
