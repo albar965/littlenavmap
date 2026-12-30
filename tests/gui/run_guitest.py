@@ -157,4 +157,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # Console on Windows does not support all languages
+    sys.stdout.reconfigure(encoding="utf-8")
     sys.exit(main())
