@@ -32,6 +32,26 @@ AIRPORTS = {"EDDF": ("Frankfurt", 8.57, 50.03, 364), "EDDS": ("Stuttgart", 9.22,
 WAYPOINTS = {"WAYAA": (9.0, 49.9), "WAYBB": (9.3, 49.8), "WAYCC": (9.6, 49.7), "WAYDD": (9.9, 49.6)}
 
 
+# Additional data for scenario "results". Special characters, below sea level, close to the date line and pole.
+# Ident, name, longitude, latitude, altitude and other values
+RESULT_AIRPORTS = [
+    ("KORD", "Chicago O'Hare", -87.90, 41.98, 672, dict(iata="ORD", city="Chicago", country="United States", rating=5)),
+    ("EHAM", "Schiphol", 4.76, 52.31, -11, dict(iata="AMS", city="Amsterdam", country="Netherlands", rating=4)),
+    ("EDDK", "K\u00f6ln/Bonn", 7.14, 50.87, 302, dict(iata="CGN", city="K\u00f6ln", country="Germany", rating=3)),
+    ("TSTA", "Field 100% Grass", 20.0, 40.0, 5000, dict(longest_runway_length=1500, num_runway_light=0)),
+    ("TSTB", "Under_score", 20.0, 41.0, 6000, dict(longest_runway_length=3000, is_military=1)),
+    ("TSTC", "UnderXscore", 21.0, 40.0, 7000, dict(longest_runway_length=4500, is_closed=1)),
+    ("NFFN", "Nadi", 177.44, -17.76, 59, dict(country="Fiji")),
+    ("NSFA", "Faleolo", -172.01, -13.83, 58, dict(country="Samoa")),
+    ("DLEA", "Date line east", -179.95, -16.0, 10, {}),
+    ("DLWE", "Date line west", 179.90, -16.0, 10, {}),
+    ("POLE", "North pole", -120.0, 88.5, 10, {}),
+    ("RSTA", "Route start", 100.0, 0.0, 0, {}), ("REND", "Route end", 106.0, 0.0, 0, {})]
+
+# Name, type, route type, minimum and maximum altitude, direction and latitude of three parallel airways from west to east
+RESULT_AIRWAYS = [("V1", "V", "O", 3000, 17000, "N", 0.4), ("J1", "J", "O", 18000, 0, "F", -0.4), ("R1", "B", "R", 3000, 0, "N", 0.1)]
+
+
 def insert(db: sqlite3.Connection, table: str, **values):
     """Insert a row and fill all other required columns with simple values"""
     for _, name, sql_type, not_null, default, key in db.execute(f"pragma table_info({table})").fetchall():
@@ -40,7 +60,51 @@ def insert(db: sqlite3.Connection, table: str, **values):
     db.execute(f"insert into {table} ({','.join(values)}) values ({','.join('?' * len(values))})", list(values.values()))
 
 
-def create_database(settings: Path, atools: Path, simulator: str, age_days: int):
+def add_airport(db: sqlite3.Connection, i: int, ident: str, name: str, lonx: float, laty: float, altitude: int, other: dict):
+    """Add an airport having one runway from west to east"""
+    west, east = 2 * i - 1, 2 * i
+    values = dict(airport_id=i, file_id=1, ident=ident, icao=ident, name=name, lonx=lonx, laty=laty, altitude=altitude,
+                  left_lonx=lonx - 0.03, right_lonx=lonx + 0.03, top_laty=laty + 0.02, bottom_laty=laty - 0.02, mag_var=0,
+                  is_closed=0, is_military=0, is_addon=0, num_runway_soft=0, num_runway_water=0, num_helipad=0,
+                  num_runway_end_closed=0, longest_runway_length=10000, longest_runway_width=150, longest_runway_heading=90,
+                  longest_runway_surface="C", num_approach=0)
+    values.update(other)
+    insert(db, "airport", **values)
+    for end, runway, heading, x in ((west, "09", 90, lonx - 0.02), (east, "27", 270, lonx + 0.02)):
+        insert(db, "runway_end", runway_end_id=end, name=runway, end_type="P" if end == west else "S", heading=heading,
+               lonx=x, laty=laty, has_closed_markings=0, offset_threshold=0, blast_pad=0, overrun=0)
+    insert(db, "runway", runway_id=i, airport_id=i, primary_end_id=west, secondary_end_id=east, surface="C", length=10000,
+           width=150, heading=90, pattern_altitude=1000, altitude=altitude, lonx=lonx, laty=laty,
+           primary_lonx=lonx - 0.02, primary_laty=laty, secondary_lonx=lonx + 0.02, secondary_laty=laty)
+
+
+def add_result_data(db: sqlite3.Connection, atools: Path):
+    """Airports, airways and radio navaids for the scenario "results" where all results are known"""
+    for i, (ident, name, lonx, laty, altitude, other) in enumerate(RESULT_AIRPORTS, len(AIRPORTS) + 1):
+        add_airport(db, i, ident, name, lonx, laty, altitude, other)
+
+    waypoint_id, airway_id = 100, 100
+    for name, airway_type, route_type, minimum, maximum, direction, laty in RESULT_AIRWAYS:
+        for i in range(5):
+            waypoint_id += 1
+            lonx = 101.0 + i
+            insert(db, "waypoint", waypoint_id=waypoint_id, file_id=1, ident=f"{name}{'ABCDE'[i]}", name=f"{name}{'ABCDE'[i]}",
+                   region="WM", type="WN", num_victor_airway=int(airway_type in "VB"), num_jet_airway=int(airway_type in "JB"),
+                   mag_var=0, lonx=lonx, laty=laty)
+            if i > 0:
+                airway_id += 1
+                insert(db, "airway", airway_id=airway_id, airway_name=name, airway_type=airway_type, route_type=route_type,
+                       airway_fragment_no=1, sequence_no=i, from_waypoint_id=waypoint_id - 1, to_waypoint_id=waypoint_id,
+                       direction=direction, minimum_altitude=minimum, maximum_altitude=maximum, left_lonx=lonx - 1, top_laty=laty,
+                       right_lonx=lonx, bottom_laty=laty, from_lonx=lonx - 1, from_laty=laty, to_lonx=lonx, to_laty=laty)
+
+    for i in range(3):
+        insert(db, "vor", vor_id=100 + i, file_id=1, ident=f"RV{i + 1}", name=f"Route VOR {i + 1}", region="WM", type="H",
+               frequency=113000, range=130, mag_var=0, dme_only=0, lonx=101.5 + 1.5 * i, laty=0.0)
+    db.executescript((atools / "resources/sql/fs/db/populate_nav_search.sql").read_text(encoding="utf-8"))
+
+
+def create_database(settings: Path, atools: Path, simulator: str, age_days: int, results: bool = False):
     """Create a scenery library having the given age and four airports with one runway. EDDF has a SID with a transition."""
     header = (atools / "src/fs/db/databasemeta.h").read_text(encoding="utf-8")
     major, minor = (int(re.search(rf"DB_VERSION_{name} = (\d+);", header)[1]) for name in ("MAJOR", "MINOR"))
@@ -54,18 +118,7 @@ def create_database(settings: Path, atools: Path, simulator: str, age_days: int)
     insert(db, "scenery_area", scenery_area_id=1, number=1, layer=1, title="Test", local_path="test")
     insert(db, "bgl_file", bgl_file_id=1, scenery_area_id=1, filename="test.bgl", filepath="test.bgl")
     for i, (ident, (name, lonx, laty, altitude)) in enumerate(AIRPORTS.items(), 1):
-        west, east = 2 * i - 1, 2 * i
-        insert(db, "airport", airport_id=i, file_id=1, ident=ident, icao=ident, name=name, lonx=lonx, laty=laty, altitude=altitude,
-               left_lonx=lonx - 0.03, right_lonx=lonx + 0.03, top_laty=laty + 0.02, bottom_laty=laty - 0.02, mag_var=0,
-               is_closed=0, is_military=0, is_addon=0, num_runway_soft=0, num_runway_water=0, num_helipad=0,
-               num_runway_end_closed=0, longest_runway_length=10000, longest_runway_width=150, longest_runway_heading=90,
-               longest_runway_surface="C", num_approach=int(i == 1))
-        for end, runway, heading, x in ((west, "09", 90, lonx - 0.02), (east, "27", 270, lonx + 0.02)):
-            insert(db, "runway_end", runway_end_id=end, name=runway, end_type="P" if end == west else "S", heading=heading,
-                   lonx=x, laty=laty, has_closed_markings=0, offset_threshold=0, blast_pad=0, overrun=0)
-        insert(db, "runway", runway_id=i, airport_id=i, primary_end_id=west, secondary_end_id=east, surface="C", length=10000,
-               width=150, heading=90, pattern_altitude=1000, altitude=altitude, lonx=lonx, laty=laty,
-               primary_lonx=lonx - 0.02, primary_laty=laty, secondary_lonx=lonx + 0.02, secondary_laty=laty)
+        add_airport(db, i, ident, name, lonx, laty, altitude, dict(num_approach=int(i == 1)))
 
     for i, (ident, (lonx, laty)) in enumerate(WAYPOINTS.items(), 1):
         insert(db, "waypoint", waypoint_id=i, file_id=1, ident=ident, name=ident, region="ED", type="WN", num_victor_airway=1,
@@ -92,6 +145,9 @@ def create_database(settings: Path, atools: Path, simulator: str, age_days: int)
         insert(db, f"{table}_leg", **{f"{table}_leg_id": i, f"{table}_id": 1}, type="TF", fix_type="WAYPOINT", fix_ident=fix,
                fix_lonx=8.6 + i / 10, fix_laty=50.03, is_flyover=0, is_true_course=0, **required)
 
+    if results:
+        add_result_data(db, atools)
+
     # Magnetic declination of zero for the whole world: number of values followed by floats, see MagDecReader
     count = 360 * 181
     db.execute("insert into magdecl (magdecl_id, reference_time, mag_var) values (1, 0, ?)",
@@ -116,8 +172,8 @@ def run(scenario: str, program: Path, atools: Path, out: Path) -> tuple:
 
     if scenario == "olddatabase":
         create_database(settings, atools, "XP12", 61)
-    elif scenario in ("bugs", "commands", "formats"):
-        create_database(settings, atools, "MSFS24", 1)
+    elif scenario in ("bugs", "commands", "formats", "results"):
+        create_database(settings, atools, "MSFS24", 1, scenario == "results")
         # Not the first start and note about donations was hidden 200 days ago
         (settings / "little_navmap.ini").write_text(
             f"[MainWindow]\nFirstApplicationStart=false\n[Options]\nDonationTimestamp={int(time.time()) - 200 * 86400}\n")
@@ -144,7 +200,7 @@ def run(scenario: str, program: Path, atools: Path, out: Path) -> tuple:
     report = [f"===== Scenario {scenario}, exit code {code}"]
     report += [line for line in text.splitlines()
                if re.match(r"(PASS|FAIL!|XFAIL|XPASS|SKIP|QFATAL|Totals|\s+(Loc:|Actual|Expected)|GUITEST|.*GUITEST |CUT)", line)
-               and not re.match(r"PASS.*(CommandTest::command\(|FormatTest::|GuiTest::)", line)]
+               and not re.match(r"PASS.*(CommandTest::command\(|FormatTest::|ResultTest::|GuiTest::)", line)]
     commands = re.findall(r"^COMMAND (\w+)", text, re.M)
     if commands and "GUITEST finished" not in text:
         report.append(f"FAIL!  : Program crashed or stopped responding after command {commands[-1]}")
@@ -163,7 +219,7 @@ def main() -> int:
             shutil.copy(file, translations / f"{program.stem}_{language}.qm")
             languages.append(language)
 
-    scenarios = ["commands", "bugs", "formats", "start", "olddatabase"] + [f"language_{language}" for language in languages]
+    scenarios = ["commands", "bugs", "formats", "results", "start", "olddatabase"] + [f"language_{language}" for language in languages]
     if len(sys.argv) > 4:
         scenarios = sys.argv[4:]
     with ThreadPoolExecutor(max_workers=4) as pool:

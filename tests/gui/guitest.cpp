@@ -8,7 +8,8 @@
 *
 * Environment variables set by run_guitest.py:
 * GUITEST_SCENARIO  "start", "olddatabase" or "language_..." run the tests in this file.
-*                   "bugs", "commands" and "formats" run the tests in bugtest.cpp, commandtest.cpp and formattest.cpp instead.
+*                   "bugs", "commands", "formats" and "results" run the tests in bugtest.cpp, commandtest.cpp,
+*                   formattest.cpp and resulttest.cpp instead.
 * GUITEST_PLAN      Flight plan file which is loaded on startup. Will be modified.
 * GUITEST_OUT       Folder for screenshots
 *****************************************************************************/
@@ -189,7 +190,7 @@ void closeDialog()
   screenshot(dialog, QLatin1String(dialog->metaObject()->className()).toString().section(QStringLiteral("::"), -1));
 
   if(!shuttingDown && testScenario != QLatin1String("bugs") && testScenario != QLatin1String("commands") &&
-     testScenario != QLatin1String("formats"))
+     testScenario != QLatin1String("formats") && testScenario != QLatin1String("results"))
     checkAllTexts(dialog);
 
   if(dialogAnswer && dialogAnswer(dialog))
@@ -479,6 +480,8 @@ static void startGuiTest()
       tests = createCommandTest();
     else if(testScenario == QLatin1String("formats"))
       tests = createFormatTest();
+    else if(testScenario == QLatin1String("results"))
+      tests = createResultTest();
     testResult = QTest::qExec(tests, QCoreApplication::arguments().mid(0, 1));
 
     shuttingDown = true;
