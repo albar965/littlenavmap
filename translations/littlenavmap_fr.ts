@@ -4107,7 +4107,7 @@ Utile si vous utilisez des outils pour désactiver et activer certaines scènes 
         <translation type="obsolete">Comptage des fichiers ...</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="243"/>
+        <location filename="../src/db/databaseloader.cpp" line="247"/>
         <source>Processed files:
 %1
 </source>
@@ -4144,7 +4144,7 @@ Utile si vous utilisez des outils pour désactiver et activer certaines scènes 
         <translation type="obsolete">%1 avertissements</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="419"/>
+        <location filename="../src/db/databaseloader.cpp" line="423"/>
         <source>&lt;h3&gt;Found %1 in %2 scenery entries when loading the scenery database&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Trouvé %1 dans %2 entrées de scènes lors du chargement de la base de données des scènes&lt;/h3&gt;</translation>
     </message>
@@ -4153,18 +4153,18 @@ Utile si vous utilisez des outils pour désactiver et activer certaines scènes 
         <translation type="obsolete">&lt;b&gt;Si vous souhaitez signaler ces erreurs, joignez le journal et les fichiers de configuration à votre rapport, ajoutez toutes les autres informations disponibles et envoyez-le à l&apos;une des adresses de contact ci-dessous.&lt;/b&gt;&lt;hr/&gt;%1&lt;hr/&gt;%2</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="411"/>
-        <location filename="../src/db/databaseloader.cpp" line="414"/>
+        <location filename="../src/db/databaseloader.cpp" line="415"/>
+        <location filename="../src/db/databaseloader.cpp" line="418"/>
         <source>%1 %2</source>
         <translation type="unfinished">%1 %2</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="411"/>
+        <location filename="../src/db/databaseloader.cpp" line="415"/>
         <source>errors</source>
         <translation type="unfinished">erreurs</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="411"/>
+        <location filename="../src/db/databaseloader.cpp" line="415"/>
         <source>error</source>
         <translation type="unfinished">erreur</translation>
     </message>
@@ -4177,22 +4177,22 @@ Utile si vous utilisez des outils pour désactiver et activer certaines scènes 
         <translation type="obsolete">avertissement</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="420"/>
+        <location filename="../src/db/databaseloader.cpp" line="424"/>
         <source>, </source>
         <translation type="unfinished">, </translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="420"/>
+        <location filename="../src/db/databaseloader.cpp" line="424"/>
         <source> and </source>
         <translation type="unfinished"> et </translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="425"/>
+        <location filename="../src/db/databaseloader.cpp" line="429"/>
         <source>&lt;b&gt;If you wish to report these errors attach the log and configuration files to your report, add all other available information and send it to the contact address below.&lt;/b&gt;&lt;hr/&gt;%1&lt;hr/&gt;%2</source>
         <translation type="unfinished">&lt;b&gt;Si vous souhaitez signaler ces erreurs, joignez le journal et les fichiers de configuration à votre rapport, ajoutez toutes les autres informations disponibles et envoyez-le à l&apos;adresse de contact ci-dessous.&lt;/b&gt;&lt;hr/&gt;%1&lt;hr/&gt;%2</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="432"/>
+        <location filename="../src/db/databaseloader.cpp" line="436"/>
         <source>&lt;hr/&gt;Some files or scenery directories could not be read.&lt;br/&gt;You should check if the airports of the affected sceneries display correctly and show the correct information.&lt;hr/&gt;</source>
         <translation type="unfinished">&lt;hr/&gt;Certains fichiers ou répertoires de scènes n&apos;ont pas pu être lus.&lt;br/&gt;Vous devriez vérifier si les aéroports des scènes concernées s&apos;affichent correctement et affiche des informations correctes.&lt;hr/&gt;</translation>
     </message>
@@ -4206,143 +4206,143 @@ Utile si vous utilisez des outils pour désactiver et activer certaines scènes 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="196"/>
+        <location filename="../src/db/databaseloader.cpp" line="200"/>
         <source>&lt;b&gt;Counting files ...&lt;/b&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="315"/>
-        <location filename="../src/db/databaseloader.cpp" line="337"/>
-        <location filename="../src/db/databaseloader.cpp" line="354"/>
+        <location filename="../src/db/databaseloader.cpp" line="319"/>
+        <location filename="../src/db/databaseloader.cpp" line="341"/>
+        <location filename="../src/db/databaseloader.cpp" line="358"/>
         <source>&lt;b&gt;Navigraph navdata update found in simulator.&lt;/b&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="316"/>
-        <location filename="../src/db/databaseloader.cpp" line="338"/>
-        <location filename="../src/db/databaseloader.cpp" line="355"/>
+        <location filename="../src/db/databaseloader.cpp" line="320"/>
+        <location filename="../src/db/databaseloader.cpp" line="342"/>
+        <location filename="../src/db/databaseloader.cpp" line="359"/>
         <source>&lt;b&gt;Time:&lt;/b&gt; %1</source>
         <translation type="unfinished">&lt;b&gt;Durée:&lt;/b&gt; %1</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="317"/>
-        <location filename="../src/db/databaseloader.cpp" line="339"/>
-        <location filename="../src/db/databaseloader.cpp" line="356"/>
+        <location filename="../src/db/databaseloader.cpp" line="321"/>
+        <location filename="../src/db/databaseloader.cpp" line="343"/>
+        <location filename="../src/db/databaseloader.cpp" line="360"/>
         <source>&lt;b&gt;Errors:&lt;/b&gt; %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="333"/>
+        <location filename="../src/db/databaseloader.cpp" line="337"/>
         <source>&lt;b&gt;Scenery:&lt;/b&gt; %1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="336"/>
+        <location filename="../src/db/databaseloader.cpp" line="340"/>
         <source>&lt;b&gt;File:&lt;/b&gt; %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="353"/>
+        <location filename="../src/db/databaseloader.cpp" line="357"/>
         <source>&lt;b&gt;Done.&lt;/b&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="415"/>
+        <location filename="../src/db/databaseloader.cpp" line="419"/>
         <source>notes</source>
         <comment>Database loading notes</comment>
         <translation type="unfinished">notes</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="416"/>
+        <location filename="../src/db/databaseloader.cpp" line="420"/>
         <source>note</source>
         <comment>Database loading notes</comment>
         <translation type="unfinished">note</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="438"/>
+        <location filename="../src/db/databaseloader.cpp" line="442"/>
         <source>&lt;hr/&gt;Some files or scenery directories could not be read properly due to encrypted airport data.&lt;hr/&gt;</source>
         <translation type="unfinished">&lt;hr/&gt;Certains fichiers ou répertoires de scènes n&apos;ont pas pu être lus correctement en raison de données aéroportuaires cryptées.&lt;hr/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="446"/>
+        <location filename="../src/db/databaseloader.cpp" line="450"/>
         <source>&lt;b&gt;More scenery entries ...&lt;/b&gt;</source>
         <translation type="unfinished">&lt;b&gt;Plus d&apos;entrées de scène ...&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="451"/>
+        <location filename="../src/db/databaseloader.cpp" line="455"/>
         <source>&lt;b&gt;Scenery Title: %1&lt;/b&gt;&lt;br/&gt;</source>
         <translation type="unfinished">&lt;b&gt;Titre de la Scène: %1&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="460"/>
+        <location filename="../src/db/databaseloader.cpp" line="464"/>
         <source>&lt;b&gt;More files ...&lt;/b&gt;</source>
         <translation type="unfinished">&lt;b&gt;Plus de fichiers ...&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="465"/>
+        <location filename="../src/db/databaseloader.cpp" line="469"/>
         <source>&lt;b&gt;File:&lt;/b&gt; &quot;%1&quot;&lt;br/&gt;&lt;b&gt;Message:&lt;/b&gt; %2&lt;br/&gt;</source>
         <translation type="unfinished">&lt;b&gt;Fichier:&lt;/b&gt; &quot;%1&quot;&lt;br/&gt;&lt;b&gt;Message:&lt;/b&gt; %2&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="475"/>
+        <location filename="../src/db/databaseloader.cpp" line="479"/>
         <source>%1 - Load Scenery Library Results</source>
         <translation type="unfinished">%1 - Résultats du chargement de la bibliothèque de scènes</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="483"/>
+        <location filename="../src/db/databaseloader.cpp" line="487"/>
         <source>&amp;Do not show hints again and open this dialog only for errors.</source>
         <translation type="unfinished">&amp;N&apos;affichez plus de conseils et n&apos;ouvrez cette boîte de dialogue qu&apos;en cas d&apos;erreur.</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="559"/>
-        <location filename="../src/db/databaseloader.cpp" line="604"/>
+        <location filename="../src/db/databaseloader.cpp" line="563"/>
+        <location filename="../src/db/databaseloader.cpp" line="608"/>
         <source>Files:</source>
         <translation type="unfinished">Fichers:</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="566"/>
-        <location filename="../src/db/databaseloader.cpp" line="578"/>
-        <location filename="../src/db/databaseloader.cpp" line="611"/>
+        <location filename="../src/db/databaseloader.cpp" line="570"/>
+        <location filename="../src/db/databaseloader.cpp" line="582"/>
+        <location filename="../src/db/databaseloader.cpp" line="615"/>
         <source>Airports:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="576"/>
-        <location filename="../src/db/databaseloader.cpp" line="612"/>
+        <location filename="../src/db/databaseloader.cpp" line="580"/>
+        <location filename="../src/db/databaseloader.cpp" line="616"/>
         <source>VOR:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="577"/>
+        <location filename="../src/db/databaseloader.cpp" line="581"/>
         <source>Marker:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="579"/>
-        <location filename="../src/db/databaseloader.cpp" line="613"/>
+        <location filename="../src/db/databaseloader.cpp" line="583"/>
+        <location filename="../src/db/databaseloader.cpp" line="617"/>
         <source>ILS:</source>
         <translation type="unfinished">ILS:</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="580"/>
-        <location filename="../src/db/databaseloader.cpp" line="616"/>
+        <location filename="../src/db/databaseloader.cpp" line="584"/>
+        <location filename="../src/db/databaseloader.cpp" line="620"/>
         <source>Waypoints:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="581"/>
-        <location filename="../src/db/databaseloader.cpp" line="614"/>
+        <location filename="../src/db/databaseloader.cpp" line="585"/>
+        <location filename="../src/db/databaseloader.cpp" line="618"/>
         <source>NDB:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="582"/>
-        <location filename="../src/db/databaseloader.cpp" line="617"/>
+        <location filename="../src/db/databaseloader.cpp" line="586"/>
+        <location filename="../src/db/databaseloader.cpp" line="621"/>
         <source>Airspaces:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="615"/>
+        <location filename="../src/db/databaseloader.cpp" line="619"/>
         <source>Markers:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4701,6 +4701,12 @@ Utile si vous utilisez des outils pour désactiver et activer certaines scènes 
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/db/databasemanager.cpp" line="1457"/>
+        <source>&lt;p style=&apos;white-space:pre&apos;&gt;The AIRAC cycle %1 of the Little Navmap navigation data is newer than the simulator cycle %2.&lt;/p&gt;&lt;p&gt;Update the X-Plane navdata to use the same cycle as the Little Navmap navdata and reload the scenery library to fix this.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for Navaids and Procedures&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
+        <comment>Sync texts with menu items</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/db/databasemanager.cpp" line="1556"/>
         <source>&lt;p&gt;Click &quot;Reset paths&quot; in the dialog &quot;Load Scenery Library&quot; for a possible fix.&lt;/p&gt;</source>
         <translation type="unfinished">&lt;p&gt;Cliquez sur &quot;Réinitialiser les chemins&quot; dans la boîte de dialogue &quot;Charger la bibliothèque de scènes&quot; pour une correction possible.&lt;/p&gt;</translation>
@@ -4923,12 +4929,6 @@ Vous pouvez charger la base de données de la bibliothèque de scènes du simula
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;The AIRAC cycle %1 of your navigation data is equal to the simulator cycle.&lt;p&gt;&lt;p&gt;You should use the scenery library mode &quot;Use Navigraph for Navaids and Procedures&quot; to fetch airports from the simulator and navdata from the update.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for Navaids and Procedures&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
         <translation type="unfinished">&lt;p style=&apos;white-space:pre&apos;&gt;Le cycle AIRAC %1 de vos données de navigation est égal au cycle du simulateur.&lt;/p&gt;&lt;p&gt;Vous devez utiliser le mode de la bibliothèque de scènes &quot;Utiliser Navigraph pour les navaids et les procédures&quot; pour récupérer les aéroports du simulateur et les données de navigation de la mise à jour.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Vous pouvez changer cela manuellement dans le menu&lt;br/&gt;&quot;Bibliothèque de décors&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Utiliser Navigraph pour les navaids et les procédures&quot;.&lt;/p&gt;&lt;p&gt;Corrigez le mode de la bibliothèque de scènes maintenant?&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <location filename="../src/db/databasemanager.cpp" line="1457"/>
-        <source>&lt;p style=&apos;white-space:pre&apos;&gt;The AIRAC cycle %1 of the Little Navmap navigation data is newer than the simulator cycle %2.&lt;/p&gt;&lt;p&gt;Update the X-Plane navdata to use the same cycle as the Little Navmap navdata. Reload the scenery library to fix this.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Do not use Navigraph Database&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
-        <comment>Sync texts with menu items</comment>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1473"/>
@@ -6784,6 +6784,16 @@ hours</source>
 heures</translation>
     </message>
     <message>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="546"/>
+        <source>Total distance %dist%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="546"/>
+        <source>Average distance %dist%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Total realtime
 hours</source>
         <translation type="obsolete">Total temps réel passé
@@ -6841,22 +6851,20 @@ heures</translation>
         <translation type="unfinished">Moyenne d&apos;heures de vol</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="546"/>
         <source>Total distance</source>
-        <translation type="unfinished">Distance totale</translation>
+        <translation type="obsolete">Distance totale</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="546"/>
         <source>Average distance</source>
-        <translation type="unfinished">Distance moyenne</translation>
+        <translation type="obsolete">Distance moyenne</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="546"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="547"/>
         <source>First flight</source>
         <translation type="unfinished">Premier vol</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="546"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="547"/>
         <source>Last flight</source>
         <translation type="unfinished">Dernier vol</translation>
     </message>
@@ -17779,27 +17787,27 @@ Reset the layout now?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5605"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5617"/>
         <source>Computer Name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5605"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5617"/>
         <source>IP Address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5608"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5620"/>
         <source>Scan QR code to open web address&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.&lt;br/&gt;Note that the IP Address can change between reboots.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5606"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5618"/>
         <source>Scan the QR code to open the web address&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5611"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5623"/>
         <source> - QR code for Web Server</source>
         <translation type="unfinished"></translation>
     </message>
@@ -18545,7 +18553,7 @@ Passez maintenant à la base de données de la bibliothèque de scènes correcte
         <translation type="obsolete">&lt;p&gt;&lt;b&gt;Cette opération réinitialise toutes les options, la disposition des fenêtres, la disposition des boîtes de dialogue, la trace de l&apos;avion, l&apos;historique des positions sur la carte et l&apos;historique des fichiers, et redémarre. %1.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Les fonctions utilisateur telles que les anneaux de distance ou les modèles de trafic, ainsi que les bases de données des scènes, des carnets de bord et des userpoints ne sont pas affectés.&lt;/p&gt;&lt;p&gt;Une copie du fichier de configuration&lt;/p&gt;%2&amp;nbsp;(cliquer pour ouvrir)&lt;p&gt;sera créé dans le dossier&lt;/p&gt;%3&amp;nbsp;(cliquer pour ouvrir).&lt;p&gt;Cela vous permet d&apos;annuler ce changement.&lt;/p&gt;&lt;p&gt;Réinitialiser et redémarrer maintenant?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5224"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5226"/>
         <source>Closing ...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -18658,12 +18666,12 @@ Réinitialiser tous les messages pour qu&apos;ils s&apos;affichent à nouveau ma
         <translation type="obsolete">&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; white-space: pre; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Bienvenue à Little Navmap&lt;/h2&gt;&lt;p&gt;Il semble que ce soit la première fois que vous installez le programme.&lt;/p&gt;&lt;p&gt;Dans ce qui suit, plusieurs fenêtres de dialogue et une page web vont&lt;br/&gt;ouvrir pour vous guider dans les premiers pas:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Page Web du manuel d&apos;utilisation en ligne indiquant&lt;br/&gt;les informations importantes pour les premiers utilisateurs.&lt;/li&gt;&lt;li&gt;Une fenêtre de dialogue qui permet de créer une structure de&lt;br/&gt;répertoire pour enregistrer vos fichiers.&lt;br/&gt;Vous pouvez le faire plus tard dans le menu &quot;Outils&quot; -&gt; &quot;Créer une structure de répertoire&quot;.&lt;br/&gt;Cette étape est optionnelle.&lt;/li&gt;&lt;li&gt;La fenêtre de dialogue &quot;Charger la bibliothèque de scènes&quot; s&apos;ouvre pour charger les scènes du&lt;br/&gt; simulateur dans la base de données Little Navmap.&lt;br/&gt;Ce processus s&apos;exécute en arrière-plan.&lt;br/&gt;Vous pouvez lancer cette opération manuellement dans le menu&lt;br/&gt;&quot;Bibliothèque de scènes&quot; -&gt; &quot;Recharger la bibliothèque de scènes&quot;.&lt;/li&gt;&lt;li&gt;La fenêtre de dialogue de connexion s&apos;ouvre et permet d&apos;attacher Little Navmap&lt;br/&gt;à un simulateur pendant le vol.&lt;br/&gt;Faites-le manuellement dans le menu &quot;Outils&quot; -&gt; &quot;Se connecter à Flight Simulator&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Vous pouvez également ignorer toutes ces étapes et les exécuter plus tard.&lt;/p&gt;&lt;p&gt;Consultez le menu d&apos;aide pour accéder au manuel d&apos;utilisation et aux didacticiels en ligne.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5289"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5291"/>
         <source>Do not &amp;show this dialog again and cancel loading.</source>
         <translation type="unfinished">Ne pa&amp;s afficher à nouveau cette boîte de dialogue et annuler le chargement.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5306"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5312"/>
         <source>Do not &amp;show this dialog again and quit.</source>
         <translation type="unfinished">N&apos;affichez pa&amp;s cette boîte de dialogue à nouveau et quittez.</translation>
     </message>
@@ -18689,7 +18697,7 @@ Réinitialiser tous les messages pour qu&apos;ils s&apos;affichent à nouveau ma
         <translation type="obsolete">&lt;b&gt;Cela réinitialisera toutes les options, la disposition des fenêtres, la disposition des dialogues, la trajectoire de l&apos;avion, l&apos;historique des positions sur la carte et l&apos;historique des fichiers aux valeurs par défaut et redémarrera %1.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;Les fonctionnalités utilisateur telles que les anneaux de distance ou les motifs, ainsi que les bases de données de scènes, de journaux de bord et de  userpoint ne sont pas affectées.&lt;br/&gt;&lt;br/&gt;Une copie du fichier de paramètres&lt;br/&gt;&lt;br/&gt;&quot;%2&quot;&lt;br/&gt;&lt;br/&gt;sera créée dans le dossier&lt;br/&gt;&lt;br/&gt;&quot;%3&quot;&lt;br/&gt;&lt;br/&gt;ce qui vous permet d&apos;annuler cette modification.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5287"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5289"/>
         <source>%1 is loading the scenery library database in the background.
 Really quit and cancel the loading process?</source>
         <translation type="unfinished">%1 charge la base de données de la bibliothèque de scènes en arrière-plan.
@@ -18700,7 +18708,7 @@ Vraiment quitter et annuler le processus de chargement?</translation>
         <translation type="obsolete">N&apos;affichez pa&amp;s cette boîte de dialogue à nouveau et annulez le chargement à l&apos;avenir.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5305"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5311"/>
         <source>Really quit?</source>
         <translation type="unfinished">Vous voulez vraiment quitter?</translation>
     </message>
@@ -50773,12 +50781,12 @@ Les vents arrière sont omis.</translation>
 <context>
     <name>SearchBaseTable</name>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="292"/>
+        <location filename="../src/search/searchbasetable.cpp" line="291"/>
         <source>Copied %1 entries to clipboard.</source>
         <translation>Copier %1 entrées dans le presse-papiers.</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="705"/>
+        <location filename="../src/search/searchbasetable.cpp" line="704"/>
         <source>The search center is not set.
 Right-click into the map and select
 &quot;Set Center for Distance Search&quot;.</source>
@@ -50787,27 +50795,27 @@ Cliquez avec le bouton droit de la souris sur la carte et sélectionnez
 &quot;Définir le centre pour la recherche à distance&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="708"/>
+        <location filename="../src/search/searchbasetable.cpp" line="707"/>
         <source>Do not &amp;show this dialog again.</source>
         <translation type="unfinished">N&apos;affichez plu&amp;s cette boîte de dialogue.</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="858"/>
+        <location filename="../src/search/searchbasetable.cpp" line="857"/>
         <source>Table view reset to defaults.</source>
         <translation>La vue de la table est réinitialisée aux valeurs par défaut.</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="936"/>
+        <location filename="../src/search/searchbasetable.cpp" line="935"/>
         <source>Search filters cleared.</source>
         <translation>Filtres de recherche supprimés.</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="972"/>
+        <location filename="../src/search/searchbasetable.cpp" line="971"/>
         <source>All entries read.</source>
         <translation>Toutes les entrées lues.</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1214"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1213"/>
         <source>&quot;%1&quot;</source>
         <translation type="unfinished">&quot;%1&quot;</translation>
     </message>
@@ -50892,12 +50900,12 @@ Cliquez avec le bouton droit de la souris sur la carte et sélectionnez
         <translation type="obsolete">Affichage en attente</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="280"/>
+        <location filename="../src/search/searchbasetable.cpp" line="279"/>
         <source>Longitude</source>
         <translation type="unfinished">Longitude</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="280"/>
+        <location filename="../src/search/searchbasetable.cpp" line="279"/>
         <source>Latitude</source>
         <translation type="unfinished">Latitude</translation>
     </message>
@@ -50962,12 +50970,12 @@ Cliquez avec le bouton droit de la souris sur la carte et sélectionnez
         <translation type="obsolete"> (caché sur la carte)</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1539"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1538"/>
         <source>&amp;Airport</source>
         <translation type="unfinished">&amp;Aéroport</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1465"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1464"/>
         <source>&amp;Edit Userpoints ...</source>
         <translation type="unfinished">Modifi&amp;er les userpoints ...</translation>
     </message>
@@ -50976,7 +50984,7 @@ Cliquez avec le bouton droit de la souris sur la carte et sélectionnez
         <translation type="obsolete">Modifi&amp;er le point d&apos;utilisateur ...</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1364"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1363"/>
         <source>&amp;Edit Logbook Entries ...</source>
         <translation type="unfinished">Modifier les &amp;entrées du journal de bord ...</translation>
     </message>
@@ -50989,7 +50997,7 @@ Cliquez avec le bouton droit de la souris sur la carte et sélectionnez
         <translation type="vanished">&amp;Modifier les points utilisateur</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1466"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1465"/>
         <source>&amp;Delete Userpoints</source>
         <translation type="unfinished">&amp;Supprimer les userpoints</translation>
     </message>
@@ -51006,7 +51014,7 @@ Cliquez avec le bouton droit de la souris sur la carte et sélectionnez
         <translation type="obsolete">Modifier l&amp;es entrées du journal de bord</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1365"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1364"/>
         <source>&amp;Delete Logbook Entries</source>
         <translation type="unfinished">Supprimer les entrées &amp;du journal de bord</translation>
     </message>
@@ -51019,28 +51027,28 @@ Cliquez avec le bouton droit de la souris sur la carte et sélectionnez
         <translation type="obsolete">Supprimer une entrée du journal de bor&amp;d</translation>
     </message>
     <message>
+        <location filename="../src/search/searchbasetable.cpp" line="1379"/>
         <location filename="../src/search/searchbasetable.cpp" line="1380"/>
-        <location filename="../src/search/searchbasetable.cpp" line="1381"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1389"/>
         <location filename="../src/search/searchbasetable.cpp" line="1390"/>
-        <location filename="../src/search/searchbasetable.cpp" line="1391"/>
-        <location filename="../src/search/searchbasetable.cpp" line="1397"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1396"/>
         <source> (no attachment)</source>
         <translation type="unfinished"> (pas de saisie)</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1411"/>
-        <location filename="../src/search/searchbasetable.cpp" line="1426"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1410"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1425"/>
         <source>(file not found)</source>
         <oldsource>(File not found)</oldsource>
         <translation type="unfinished">(fichier non trouvé)</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1539"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1538"/>
         <source>&amp;Files</source>
         <translation type="unfinished">&amp;Fichiers</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1263"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1262"/>
         <source> (flight plan)</source>
         <translation type="unfinished"> (plan de vol)</translation>
     </message>
@@ -51085,22 +51093,22 @@ Cliquez avec le bouton droit de la souris sur la carte et sélectionnez
         <translation type="obsolete">Afficher les &amp;procédures</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1344"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1343"/>
         <source> (no runway)</source>
         <translation type="unfinished"> (aucune piste)</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1470"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1469"/>
         <source>&amp;Edit Userpoint %1 ...</source>
         <translation type="unfinished">&amp;Editer l&apos;userpoint %1 ...</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1471"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1470"/>
         <source>&amp;Delete Userpoint %1</source>
         <translation type="unfinished">Supprimer l&apos;&amp;userpoint %1</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1369"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1368"/>
         <source>&amp;Edit Logbook Entry %1 ...</source>
         <translation type="unfinished">Modifier l&apos;&amp;entrée du journal de bord %1 ...</translation>
     </message>
@@ -51162,93 +51170,93 @@ Cliquez avec le bouton droit de la souris sur la carte et sélectionnez
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1227"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1226"/>
         <source> (no range)</source>
         <translation type="unfinished"> (aucune portée)</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1245"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1244"/>
         <source>no destination</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1306"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1305"/>
         <source> (%1 not found)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1308"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1307"/>
         <source> (no airport)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1346"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1345"/>
         <source> (not an airport)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1370"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1369"/>
         <source>&amp;Delete Logbook Entry %1</source>
         <translation type="unfinished">Effacer l&apos;entrée &amp;du journal %1</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1586"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1585"/>
         <source>&amp;View Options</source>
         <translation type="unfinished">Afficher les &amp;options</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1625"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1624"/>
         <source>&amp;More</source>
         <translation type="unfinished">&amp;Plus</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1640"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1639"/>
         <source>Export Userpoints as &amp;CSV ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1645"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1644"/>
         <source>Export Logbook Entries as &amp;CSV ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1719"/>
-        <location filename="../src/search/searchbasetable.cpp" line="1917"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1718"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1916"/>
         <source>Showing airport on map.</source>
         <translation type="unfinished">Affichage de l&apos;aéroport sur la carte.</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1922"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1921"/>
         <source>Showing airspace on map.</source>
         <translation>Afficher l&apos;espace aérien sur la carte.</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1927"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1926"/>
         <source>Showing VOR on map.</source>
         <translation>Afficher VOR sur la carte.</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1932"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1931"/>
         <source>Showing NDB on map.</source>
         <translation>Afficher NDB sur la carte.</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1937"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1936"/>
         <source>Showing waypoint on map.</source>
         <translation>Afficher waypoint sur la carte.</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1942"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1941"/>
         <source>Showing userpoint on map.</source>
         <translation type="unfinished">Afficher l&apos;userpoint sur la carte.</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1947"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1946"/>
         <source>Showing logbook entry on map.</source>
         <translation type="unfinished">Afficher l&apos;entrée du journal de bord sur la carte.</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1952"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1951"/>
         <source>Showing online client/aircraft on map.</source>
         <translation type="unfinished">Afficher les clients/avions connectés sur la carte.</translation>
     </message>
