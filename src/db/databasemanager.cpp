@@ -1946,10 +1946,10 @@ void DatabaseManager::updateDialogInfo(atools::fs::FsPaths::SimulatorType simula
                          arg(options.getDatabaseExclude().size()).
                          arg(options.getDatabaseExclude().size() > 1 ? tr("directories are") : tr("directory is")));
 
-  if(!options.getDatabaseAddonExclude().isEmpty())
+  if(!options.getDatabaseExcludeAddon().isEmpty())
     optionsHeader.append(tr("%1 %2 excluded from add-on detection").
-                         arg(options.getDatabaseAddonExclude().size()).
-                         arg(options.getDatabaseAddonExclude().size() > 1 ? tr("directories are") : tr("directory is")));
+                         arg(options.getDatabaseExcludeAddon().size()).
+                         arg(options.getDatabaseExcludeAddon().size() > 1 ? tr("directories are") : tr("directory is")));
 
   if(!optionsHeader.isEmpty())
   {

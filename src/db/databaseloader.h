@@ -154,7 +154,7 @@ private:
   DatabaseProgressDialog *progressDialog = nullptr;
 
   /* Dialog display texts */
-  QString databaseTextLoading, databaseInfoText;
+  QString databaseInfoTextLoading, databaseInfoText;
 
   atools::fs::NavDatabaseOptions *navDatabaseOpts;
   atools::fs::NavDatabaseErrors *navDatabaseErrors;
