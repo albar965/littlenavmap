@@ -89,8 +89,11 @@ ResultFlags FakeSim::compile(Db& db, NavDatabaseOptions& opts, NavDatabaseErrors
 {
   writeFile(path("scenery.cfg"), cfg.toLocal8Bit());
   // Missing magdec.bgl is an error message. World set for the whole world with 3.4 degrees east = 65536 * 3.4 / 360
-  if(magdec && !QFile::exists(path("Scenery/Base/Scenery/magdec.bgl")))
-    writeFile(path("Scenery/Base/Scenery/magdec.bgl"), magdecFile(360));
+  // Use folder created by area(). Having "scenery" and "Scenery" on Linux gives random results since any of them is used.
+  const QString magdecPath = path(QFileInfo::exists(path("Scenery/Base/scenery")) ? "Scenery/Base/scenery/magdec.bgl" :
+                                  "Scenery/Base/Scenery/magdec.bgl");
+  if(magdec && !QFile::exists(magdecPath))
+    writeFile(magdecPath, magdecFile(360));
   NavDatabase nav(opts, *db, &errors, "test");
   try
   {
