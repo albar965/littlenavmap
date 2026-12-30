@@ -48,6 +48,26 @@ int testResult = -1;
 
 const QString testScenario = qEnvironmentVariable("GUITEST_SCENARIO");
 
+/* Scenarios having their own tests. All others use GuiTest. */
+static const QHash<QString, QObject *(*)()> TEST_CREATORS({
+  {QStringLiteral("bugs"), &createBugTest},
+  {QStringLiteral("commands"), &createCommandTest},
+  {QStringLiteral("formats"), &createFormatTest},
+  {QStringLiteral("results"), &createResultTest},
+  {QStringLiteral("menus"), &createMenuTest},
+  {QStringLiteral("menusmap"), &createMenuTest},
+  {QStringLiteral("menustables"), &createMenuTest},
+  {QStringLiteral("procedures"), &createProcedureTest},
+  {QStringLiteral("flight"), &createFlightTest},
+  {QStringLiteral("routeflight"), &createRouteFlightTest},
+  {QStringLiteral("web"), &createWebTest},
+  {QStringLiteral("online"), &createOnlineTest},
+  {QStringLiteral("scenery"), &createSceneryTest},
+  {QStringLiteral("datafiles"), &createDataFileTest},
+  {QStringLiteral("windows"), &createWindowTest},
+  {QStringLiteral("options"), &createOptionTest}
+});
+
 QString plainText(const QString& text)
 {
   return Qt::mightBeRichText(text) ? QTextDocumentFragment::fromHtml(text).toPlainText().simplified() : text.simplified();
@@ -189,8 +209,7 @@ void closeDialog()
   qInfo().noquote() << "GUITEST dialog" << dialog->metaObject()->className() << shown.title << shown.text;
   screenshot(dialog, QLatin1String(dialog->metaObject()->className()).toString().section(QStringLiteral("::"), -1));
 
-  if(!shuttingDown && testScenario != QLatin1String("bugs") && testScenario != QLatin1String("commands") &&
-     testScenario != QLatin1String("formats") && testScenario != QLatin1String("results") && !testScenario.startsWith(QStringLiteral("menu")))
+  if(!shuttingDown && !TEST_CREATORS.contains(testScenario))
     checkAllTexts(dialog);
 
   if(dialogAnswer && dialogAnswer(dialog))
@@ -462,8 +481,9 @@ static void startGuiTest()
 
   QTimer *closer = new QTimer(qApp);
   QObject::connect(closer, &QTimer::timeout, qApp, &closeDialog);
-  // Many dialogs are opened by the menus
-  closer->start(testScenario.startsWith(QStringLiteral("menus")) ? 60 : 200);
+  // Many dialogs are opened by these tests
+  closer->start(testScenario.startsWith(QStringLiteral("menus")) || testScenario == QLatin1String("windows") ||
+                testScenario == QLatin1String("options") ? 60 : 200);
 
   // Wait until all startup dialogs are done
   QTimer *starter = new QTimer(qApp);
@@ -475,16 +495,8 @@ static void startGuiTest()
     startupDialogTexts = shownDialogTexts;
     QObject *tests = &test;
     QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs); // Allows to use file dialogs
-    if(testScenario == QLatin1String("bugs"))
-      tests = createBugTest();
-    else if(testScenario == QLatin1String("commands"))
-      tests = createCommandTest();
-    else if(testScenario == QLatin1String("formats"))
-      tests = createFormatTest();
-    else if(testScenario == QLatin1String("results"))
-      tests = createResultTest();
-    else if(testScenario.startsWith(QStringLiteral("menus")))
-      tests = createMenuTest();
+    if(TEST_CREATORS.contains(testScenario))
+      tests = TEST_CREATORS.value(testScenario)();
 
     QStringList arguments = QCoreApplication::arguments().mid(0, 1);
     if(tests->inherits("MenuTest"))
@@ -511,6 +523,10 @@ Q_COREAPP_STARTUP_FUNCTION(startGuiTest)
 
 int main(int argc, char *argv[])
 {
+  // Message boxes play the alert sound of the system with this event. Keep tests silent.
+  QAccessible::installUpdateHandler([](QAccessibleEvent *) {
+  });
+
   const int programResult = littlenavmapMain(argc, argv);
 
   // testResult is -1 if the tests did not run at all

@@ -235,15 +235,29 @@ jobs:
         if: runner.os == 'Linux'
         run: python3 littlenavmap/tests/gui/check_translations.py littlenavmap/translations atools/translations
 
+      # Test for the base library without windows
+      - name: Run atools test (Linux and macOS)
+        if: runner.os != 'Windows'
+        run: |
+          export PATH="$QT_DIR/bin:$PATH" LD_LIBRARY_PATH="$QT_DIR/lib"
+          export QMAKE_OPTIONS="CONFIG+=ccache"
+          python3 littlenavmap/tests/atools/run_atools_tests.py atools build-atools-release atools-result
+
+      - name: Run atools test (Windows)
+        if: runner.os == 'Windows'
+        env:
+          QMAKE_OPTIONS: -spec win32-g++
+        run: python littlenavmap/tests/atools/run_atools_tests.py atools build-atools-release atools-result
+
       - name: Run GUI test (Linux)
-        if: runner.os == 'Linux'
+        if: runner.os == 'Linux' && !cancelled()
         run: |
           export LD_LIBRARY_PATH="$QT_DIR/lib:$PWD/Marble-release/lib"
           xvfb-run -a -s "-screen 0 1920x1080x24" bash -c \
             'openbox & python3 littlenavmap/tests/gui/run_guitest.py build-littlenavmap-release/littlenavmap_guitest atools guitest-result'
 
       - name: Run GUI test (macOS)
-        if: runner.os == 'macOS'
+        if: runner.os == 'macOS' && !cancelled()
         run: |
           CONTENTS=build-littlenavmap-release/littlenavmap.app/Contents
           mkdir -p "$CONTENTS/PlugIns"
@@ -252,7 +266,7 @@ jobs:
           python3 littlenavmap/tests/gui/run_guitest.py "$CONTENTS/MacOS/littlenavmap_guitest" atools guitest-result
 
       - name: Run GUI test (Windows)
-        if: runner.os == 'Windows'
+        if: runner.os == 'Windows' && !cancelled()
         run: |
           mkdir -p app/translations
           cp build-littlenavmap-release/littlenavmap_guitest.exe Marble-release/libmarblewidget-lnm-qt6.dll app
@@ -272,4 +286,5 @@ jobs:
             guitest-result/**/log
             guitest-result/**/console.txt
             guitest-result/**/plan.lnmpln
+            atools-result/**/*.txt
           if-no-files-found: warn

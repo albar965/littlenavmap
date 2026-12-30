@@ -764,8 +764,10 @@ guitest {
   CONFIG -= app_bundle
   SOURCES -= src/main.cpp
   QT += gui-private
-  SOURCES += tests/gui/guitest.cpp tests/gui/bugtest.cpp tests/gui/commandtest.cpp tests/gui/formattest.cpp tests/gui/resulttest.cpp tests/gui/menutest.cpp
-  HEADERS += tests/gui/bugtest.h
+  SOURCES += tests/gui/guitest.cpp tests/gui/bugtest.cpp tests/gui/commandtest.cpp tests/gui/formattest.cpp tests/gui/resulttest.cpp tests/gui/menutest.cpp \
+    tests/gui/proceduretest.cpp tests/gui/flighttest.cpp tests/gui/routeflighttest.cpp tests/gui/webtest.cpp tests/gui/onlinetest.cpp \
+    tests/gui/scenerytest.cpp tests/gui/datafiletest.cpp tests/gui/windowtest.cpp tests/gui/optiontest.cpp
+  HEADERS += tests/gui/bugtest.h tests/gui/testhelp.h
   INCLUDEPATH += $$PWD/tests/gui
   # Tests call private methods
   QMAKE_CXXFLAGS += -fno-access-control

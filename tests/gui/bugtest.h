@@ -40,4 +40,31 @@ QObject *createResultTest();
 /* Defined in menutest.cpp */
 QObject *createMenuTest();
 
+/* Defined in proceduretest.cpp */
+QObject *createProcedureTest();
+
+/* Defined in flighttest.cpp */
+QObject *createFlightTest();
+
+/* Defined in routeflighttest.cpp */
+QObject *createRouteFlightTest();
+
+/* Defined in webtest.cpp */
+QObject *createWebTest();
+
+/* Defined in onlinetest.cpp */
+QObject *createOnlineTest();
+
+/* Defined in scenerytest.cpp */
+QObject *createSceneryTest();
+
+/* Defined in datafiletest.cpp */
+QObject *createDataFileTest();
+
+/* Defined in windowtest.cpp */
+QObject *createWindowTest();
+
+/* Defined in optiontest.cpp */
+QObject *createOptionTest();
+
 #endif // BUGTEST_H

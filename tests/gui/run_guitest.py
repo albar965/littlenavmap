@@ -18,6 +18,14 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import scenerydata
+import testdata
+
+# Scenarios having the simulator database already loaded. Slowest ones first.
+PROCEDURE_SCENARIOS = ("procedures", "flight", "routeflight")
+TEST_SCENARIOS = ("menusmap", "menustables", "commands", "windows", "flight", "options", "menus", "scenery", "online", "web", "bugs",
+                  "formats", "results", "datafiles", "procedures", "routeflight")
+
 TIMEOUT_SECONDS = 420
 PLAN = "Tutorial VFR Meythet (LFLP) to Challes-les-Eaux (LFLE).lnmpln"
 ETC = Path(__file__).resolve().parents[2] / "etc"
@@ -142,6 +150,34 @@ def add_menu_data(db: sqlite3.Connection, atools: Path):
     db.executescript((atools / "resources/sql/fs/db/populate_nav_search.sql").read_text(encoding="utf-8"))
 
 
+def add_web_data(db: sqlite3.Connection):
+    """Values of airports for the scenario "web" where the replies of the web server are tested"""
+    db.execute("update airport set iata = 'STR', icao = 'EDDX', city = 'Stuttgart', country = 'Germany', rating = 4, tower_frequency = 118800, "
+               "atis_frequency = 126125, num_parking_gate = 5, num_jetway = 2, num_parking_ga_ramp = 7, num_parking_cargo = 0, "
+               "has_avgas = 1, has_jetfuel = 0, transition_altitude = 5000 where ident = 'EDDS'")
+    insert(db, "com", com_id=1, airport_id=2, type="T", frequency=118800, name="Stuttgart")
+
+
+def add_diagram_data(db: sqlite3.Connection):
+    """Airport diagram of EDDS having apron, taxiways, parking and runway details for the scenario "windows"."""
+    # Apron south of the runway. Taxiway A from west to east and closed taxiway B from north to south.
+    apron = [(9.210, 48.680), (9.220, 48.680), (9.220, 48.684), (9.210, 48.684)]
+    insert(db, "apron", apron_id=1, airport_id=2, surface="C", is_draw_surface=1, is_draw_detail=1,
+           vertices=struct.pack(">I", len(apron)) + b"".join(struct.pack(">ff", *point) for point in apron))
+    for i, (name, path_type, from_lonx, from_laty, to_lonx, to_laty) in enumerate((
+            ("A", "T", 9.205, 48.687, 9.235, 48.687), ("B", "CLOSED", 9.230, 48.681, 9.230, 48.685)), 1):
+        insert(db, "taxi_path", taxi_path_id=i, airport_id=2, type=path_type, surface="C", width=100, name=name, is_draw_surface=1,
+               is_draw_detail=1, start_type="N", end_type="N", start_lonx=from_lonx, start_laty=from_laty, end_lonx=to_lonx,
+               end_laty=to_laty)
+    for i, (parking_type, lonx) in enumerate((("GM", 9.211), ("RGA", 9.213), ("RC", 9.215), ("RMC", 9.217), ("FUEL", 9.219)), 10):
+        insert(db, "parking", parking_id=i, airport_id=2, type=parking_type, name="P", number=i, radius=60, heading=180, has_jetway=0,
+               lonx=lonx, laty=48.682)
+    db.execute("update airport set num_parking_gate = 1, num_apron = 1, num_taxi_path = 2 where airport_id = 2")
+    # Runway 09/27
+    db.execute("update runway_end set offset_threshold = 1000, blast_pad = 500, overrun = 0 where runway_end_id = 3")
+    db.execute("update runway_end set offset_threshold = 0, blast_pad = 0, overrun = 700, has_closed_markings = 1 where runway_end_id = 4")
+
+
 def create_database(settings: Path, atools: Path, simulator: str, age_days: int, scenario: str = ""):
     """Create a scenery library having the given age and four airports with one runway. EDDF has a SID with a transition."""
     header = (atools / "src/fs/db/databasemeta.h").read_text(encoding="utf-8")
@@ -185,8 +221,14 @@ def create_database(settings: Path, atools: Path, simulator: str, age_days: int,
 
     if scenario == "results":
         add_result_data(db, atools)
-    elif scenario.startswith("menus"):
+    elif scenario.startswith("menus") or scenario in ("windows", "options"):
         add_menu_data(db, atools)
+    elif scenario == "web":
+        add_web_data(db)
+    elif scenario in PROCEDURE_SCENARIOS:
+        testdata.add_procedure_data(insert, db, atools)
+    if scenario == "windows":
+        add_diagram_data(db)
 
     # Magnetic declination of zero for the whole world: number of values followed by floats, see MagDecReader
     count = 360 * 181
@@ -196,6 +238,8 @@ def create_database(settings: Path, atools: Path, simulator: str, age_days: int,
     loaded = datetime.datetime.now() - datetime.timedelta(days=age_days)
     db.execute("insert into metadata (db_version_major, db_version_minor, last_load_timestamp, data_source) values (?, ?, ?, ?)",
                (major, minor, loaded.isoformat(timespec="milliseconds"), simulator))
+    if scenario in PROCEDURE_SCENARIOS:
+        db.execute("update metadata set has_sid_star = 1")
     db.commit()
     db.close()
 
@@ -212,11 +256,13 @@ def run(scenario: str, program: Path, atools: Path, out: Path) -> tuple:
 
     if scenario == "olddatabase":
         create_database(settings, atools, "XP12", 61)
-    elif scenario in ("bugs", "commands", "formats", "results", "menus", "menusmap", "menustables"):
+    elif scenario in TEST_SCENARIOS:
         create_database(settings, atools, "MSFS24", 1, scenario)
         # Not the first start and note about donations was hidden 200 days ago
         (settings / "little_navmap.ini").write_text(
-            f"[MainWindow]\nFirstApplicationStart=false\n[Options]\nDonationTimestamp={int(time.time()) - 200 * 86400}\n")
+            f"[MainWindow]\nFirstApplicationStart=false\n[Options]\nDonationTimestamp={int(time.time()) - 200 * 86400}\n"
+            # No update check in the internet at startup
+            + (f"[Update]\nLastCheckTimestamp={int(time.time())}\n" if scenario in ("web", "online") else ""))
 
     language = scenario.partition("language_")[2] or "en_US"
     env = dict(os.environ, GUITEST_SCENARIO=scenario, GUITEST_PLAN=str(plan), GUITEST_OUT=str(folder / "screenshots"),
@@ -224,6 +270,9 @@ def run(scenario: str, program: Path, atools: Path, out: Path) -> tuple:
     if os.name != "nt":
         env.update(HOME=str(home), XDG_CONFIG_HOME=str(home / ".config"), XDG_CACHE_HOME=str(home / ".cache"),
                    XDG_DATA_HOME=str(home / ".local/share"))
+
+    if scenario in ("scenery", "datafiles"):
+        env.update(scenerydata.create_scenery(folder / "simulators", home))
 
     command = [str(program), "--settings-path", str(settings), "--log-path", str(folder / "log"),
                "--cache-path", str(folder / "cache"), "--language", language, "--flight-plan", str(plan),
@@ -240,7 +289,7 @@ def run(scenario: str, program: Path, atools: Path, out: Path) -> tuple:
     report = [f"===== Scenario {scenario}, exit code {code}"]
     report += [line for line in text.splitlines()
                if re.match(r"(PASS|FAIL!|XFAIL|XPASS|SKIP|QFATAL|Totals|\s+(Loc:|Actual|Expected)|GUITEST|.*GUITEST |CUT)", line)
-               and not re.match(r"PASS.*(CommandTest::command\(|FormatTest::|ResultTest::|MenuTest::|GuiTest::)", line)]
+               and not re.match(r"PASS.*(CommandTest::command\(|(?!CommandTest|BugTest)\w+Test::)", line)]
     commands = re.findall(r"^COMMAND (\w+)", text, re.M)
     if commands and "GUITEST finished" not in text:
         report.append(f"FAIL!  : Program crashed or stopped responding after command {commands[-1]}")
@@ -259,7 +308,7 @@ def main() -> int:
             shutil.copy(file, translations / f"{program.stem}_{language}.qm")
             languages.append(language)
 
-    scenarios = ["commands", "menusmap", "menustables", "menus", "bugs", "formats", "results", "start", "olddatabase"] + [f"language_{language}" for language in languages]
+    scenarios = [*TEST_SCENARIOS, "start", "olddatabase"] + [f"language_{language}" for language in languages]
     if len(sys.argv) > 4:
         scenarios = sys.argv[4:]
     with ThreadPoolExecutor(max_workers=4) as pool:
