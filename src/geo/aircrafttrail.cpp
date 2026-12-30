@@ -623,7 +623,7 @@ void AircraftTrail::clearBoundaries()
 {
   boundingRect = atools::geo::Rect();
   minAltitude = std::numeric_limits<float>::max();
-  maxAltitude = std::numeric_limits<float>::min();
+  maxAltitude = std::numeric_limits<float>::lowest();
 }
 
 void AircraftTrail::updateBoundary()

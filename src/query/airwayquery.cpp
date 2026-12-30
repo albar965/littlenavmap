@@ -73,7 +73,7 @@ void AirwayQuery::getAirwaysForWaypoints(QList<map::MapAirway>& airways, int way
   QList<map::MapAirway> temp;
   getAirwaysForWaypoint(temp, waypointId1);
 
-  for(const map::MapAirway& a : std::as_const(airways))
+  for(const map::MapAirway& a : std::as_const(temp))
   {
     if((airwayName.isEmpty() || a.name == airwayName) &&
        (waypointId2 == a.fromWaypointId || waypointId2 == a.toWaypointId))

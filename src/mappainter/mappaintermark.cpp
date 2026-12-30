@@ -437,7 +437,7 @@ void MapPainterMark::paintLogEntries(const QList<map::MapLogbookEntry>& entries)
   painter->setBrush(Qt::NoBrush);
   context->szFont(context->textSizeRoute);
 
-  float minAltitude = std::numeric_limits<float>::max(), maxAltitude = std::numeric_limits<float>::min();
+  float minAltitude = std::numeric_limits<float>::max(), maxAltitude = std::numeric_limits<float>::lowest();
   // Collect visible feature parts ==========================================================================
   atools::fs::userdata::LogdataManager *logdataManager = NavApp::getLogdataManager();
   QList<const MapLogbookEntry *> visibleLogEntries, allLogEntries;
