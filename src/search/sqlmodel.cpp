@@ -286,13 +286,13 @@ void SqlModel::filter(const Column *col, const QVariant& variantDisp, const QVar
       if(!variantDisp.isNull() && maxValue.isNull())
       {
         // Only min value set
-        operand = '>';
+        operand = QStringLiteral(">=");
         variantSql = variantDisp;
       }
       else if(variantDisp.isNull() && !maxValue.isNull())
       {
         // Only max value set
-        operand = '<';
+        operand = QStringLiteral("<=");
         variantSql = maxValue;
       }
       else

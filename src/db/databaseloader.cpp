@@ -92,7 +92,7 @@ DatabaseLoader::DatabaseLoader(QObject *parent)
   databaseInfoText.replace(QStringLiteral("{style}"), QStringLiteral("style=\"text-align: right;\""));
 
   // Header prefixed by errors, scenery files and other ================
-  databaseTextLoading = tr("%1<br/><br/><b>Found:</b>") % databaseInfoText;
+  databaseInfoTextLoading = tr("%1<br/><br/><b>Found:</b>") % databaseInfoText;
 
   // Initialize aggregated classes used in thread
   navDatabaseErrors = new atools::fs::NavDatabaseErrors;
@@ -153,17 +153,21 @@ void DatabaseLoader::loadScenery()
   // Add exclude paths from option dialog ===================
   const OptionData& optionData = OptionData::instance();
 
-  // Add include directories ================================================
-  for(const QString& path : optionData.getDatabaseInclude())
-    navDatabaseOpts->addIncludeGui(QFileInfo(path));
+  // Paths selected in the user interface do not apply to MSFS 2024 =========
+  if(selectedFsType != FsPaths::MSFS_2024)
+  {
+    // Add include directories ================================================
+    for(const QString& path : optionData.getDatabaseInclude())
+      navDatabaseOpts->addIncludeGui(QFileInfo(path));
 
-  // Add excludes for files and directories ================================================
-  for(const QString& path : optionData.getDatabaseExclude())
-    navDatabaseOpts->addExcludeGui(QFileInfo(path));
+    // Add excludes for files and directories ================================================
+    for(const QString& path : optionData.getDatabaseExclude())
+      navDatabaseOpts->addExcludeGui(QFileInfo(path));
 
-  // Add add-on excludes for files and directories ================================================
-  for(const QString& path : optionData.getDatabaseAddonExclude())
-    navDatabaseOpts->addAddonExcludeGui(QFileInfo(path));
+    // Add add-on excludes for files and directories ================================================
+    for(const QString& path : optionData.getDatabaseExcludeAddon())
+      navDatabaseOpts->addAddonExcludeGui(QFileInfo(path));
+  }
 
   // Select simulator db to load
   navDatabaseOpts->setSimulatorType(selectedFsType);
@@ -193,7 +197,7 @@ void DatabaseLoader::loadScenery()
   timerThread.restart();
 
   // Initial text
-  progressDialog->setLabelText(labelText(databaseTextLoading, {tr("<b>Counting files ...</b>")}));
+  progressDialog->setLabelText(labelText(databaseInfoTextLoading, {tr("<b>Counting files ...</b>")}));
 
   // Dialog does not close when clicking cancel
   progressDialog->show();
@@ -310,7 +314,7 @@ void DatabaseLoader::progressCallback()
       currentBglFilePath.clear();
 
       // Run script etc.
-      progressDialog->setLabelText(labelText(databaseTextLoading, {
+      progressDialog->setLabelText(labelText(databaseInfoTextLoading, {
         QStringLiteral("<b>%1</b>").arg(atools::elideTextShortMiddle(progressShared->getOtherAction(), MAX_TEXT_LENGTH)),
         progressShared->isNavigraphDetected() ? tr("<b>Navigraph navdata update found in simulator.</b>") : QString(),
         tr("<b>Time:</b> %1").arg(formatter::formatElapsed(timer)),
@@ -329,7 +333,7 @@ void DatabaseLoader::progressCallback()
       QString file = progressShared->getFileName();
 
       // Switched to a new scenery area
-      progressDialog->setLabelText(labelText(databaseTextLoading, {
+      progressDialog->setLabelText(labelText(databaseInfoTextLoading, {
         tr("<b>Scenery:</b> %1 (%2)").
         arg(atools::elideTextShortMiddle(progressShared->getSceneryTitle(), MAX_TEXT_LENGTH),
             atools::elideTextShortMiddle(path, MAX_TEXT_LENGTH)),
@@ -349,7 +353,7 @@ void DatabaseLoader::progressCallback()
       progressDialog->setValue(progressShared->getTotal());
 
       // Last report
-      progressDialog->setLabelText(labelText(databaseTextLoading, {
+      progressDialog->setLabelText(labelText(databaseInfoTextLoading, {
         tr("<b>Done.</b>"),
         progressShared->isNavigraphDetected() ? tr("<b>Navigraph navdata update found in simulator.</b>") : QString(),
         tr("<b>Time:</b> %1").arg(formatter::formatElapsed(timer)),

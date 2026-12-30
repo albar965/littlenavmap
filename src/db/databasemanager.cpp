@@ -1457,9 +1457,9 @@ void DatabaseManager::checkSceneryOptions(bool manualCheck)
                                     tr("<p style='white-space:pre'>The AIRAC cycle %1 of the Little Navmap navigation data is "
                                          "newer than the simulator cycle %2.</p>"
                                          "<p>Update the X-Plane navdata to use the same cycle as the Little Navmap "
-                                           "navdata. Reload the scenery library to fix this.</p>"
+                                           "navdata and reload the scenery library to fix this.</p>"
                                            "<p style='white-space:pre'>You can change this manually in the menu<br/>"
-                                           "\"Scenery Library\" -> \"Navigraph\" -> \"Do not use Navigraph Database\".</p>"
+                                           "\"Scenery Library\" -> \"Navigraph\" -> \"Use Navigraph for Navaids and Procedures\".</p>"
                                            "<p>Correct the scenery library mode now?</p>", "Sync texts with menu items").
                                     arg(metaNav.getAiracCycle(), metaSim.getAiracCycle()),
                                     manualCheck ? QString() :
@@ -1946,10 +1946,10 @@ void DatabaseManager::updateDialogInfo(atools::fs::FsPaths::SimulatorType simula
                          arg(options.getDatabaseExclude().size()).
                          arg(options.getDatabaseExclude().size() > 1 ? tr("directories are") : tr("directory is")));
 
-  if(!options.getDatabaseAddonExclude().isEmpty())
+  if(!options.getDatabaseExcludeAddon().isEmpty())
     optionsHeader.append(tr("%1 %2 excluded from add-on detection").
-                         arg(options.getDatabaseAddonExclude().size()).
-                         arg(options.getDatabaseAddonExclude().size() > 1 ? tr("directories are") : tr("directory is")));
+                         arg(options.getDatabaseExcludeAddon().size()).
+                         arg(options.getDatabaseExcludeAddon().size() > 1 ? tr("directories are") : tr("directory is")));
 
   if(!optionsHeader.isEmpty())
   {

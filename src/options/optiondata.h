@@ -151,7 +151,7 @@ public:
   }
 
   /* List of directories that excludes paths from being recognized as add-ons. Only for scenery database loading. */
-  const QStringList& getDatabaseAddonExclude() const
+  const QStringList& getDatabaseExcludeAddon() const
   {
     return databaseExcludeAddon;
   }

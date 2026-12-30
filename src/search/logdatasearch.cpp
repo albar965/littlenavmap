@@ -104,7 +104,7 @@ LogdataSearch::LogdataSearch(MainWindow *parent, QTableView *tableView, si::TabS
   append(Column("simulator", ui->lineEditLogdataSimulator, tr("Simulator")).filter(true, ui->actionLogdataSearchShowMoreOptions)).
   append(Column("performance_file").hidden()).
   append(Column("flightplan_file").hidden()).
-  append(Column("distance", tr("Distance\nPlan %dist%"))).
+  append(Column("distance", tr("Distance\nPlan %dist%")).convertFunction(Unit::distNmF)).
   append(Column("distance_flown", tr("Distance\nFlown %dist%"))).
   append(Column("flightplan_cruise_altitude", tr("Cruise\nAltitude %alt%"))).
   append(Column("route_string").hidden()).

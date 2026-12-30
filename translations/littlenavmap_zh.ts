@@ -3974,7 +3974,7 @@ Useful if you use tools to disable and enable certain scenery for each flight.</
         <translation type="vanished">正在计算文件数 ...</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="243"/>
+        <location filename="../src/db/databaseloader.cpp" line="247"/>
         <source>Processed files:
 %1
 </source>
@@ -3987,40 +3987,40 @@ Useful if you use tools to disable and enable certain scenery for each flight.</
         <translation type="vanished">&lt;big&gt;已完成。&lt;/big&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="411"/>
-        <location filename="../src/db/databaseloader.cpp" line="414"/>
+        <location filename="../src/db/databaseloader.cpp" line="415"/>
+        <location filename="../src/db/databaseloader.cpp" line="418"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="411"/>
+        <location filename="../src/db/databaseloader.cpp" line="415"/>
         <source>errors</source>
         <translation>一些错误</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="411"/>
+        <location filename="../src/db/databaseloader.cpp" line="415"/>
         <source>error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="415"/>
+        <location filename="../src/db/databaseloader.cpp" line="419"/>
         <source>notes</source>
         <comment>Database loading notes</comment>
         <translation>一些注释</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="416"/>
+        <location filename="../src/db/databaseloader.cpp" line="420"/>
         <source>note</source>
         <comment>Database loading notes</comment>
         <translation>注释</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="438"/>
+        <location filename="../src/db/databaseloader.cpp" line="442"/>
         <source>&lt;hr/&gt;Some files or scenery directories could not be read properly due to encrypted airport data.&lt;hr/&gt;</source>
         <translation>&lt;hr/&gt;因为加密的机场数据，一些地景文件或目录不能被正确的读取.&lt;hr/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="419"/>
+        <location filename="../src/db/databaseloader.cpp" line="423"/>
         <source>&lt;h3&gt;Found %1 in %2 scenery entries when loading the scenery database&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;在加载数据库时总共发现 %1 在 %2 地景中 &lt;/h3&gt;</translation>
     </message>
@@ -4030,147 +4030,147 @@ Useful if you use tools to disable and enable certain scenery for each flight.</
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="196"/>
+        <location filename="../src/db/databaseloader.cpp" line="200"/>
         <source>&lt;b&gt;Counting files ...&lt;/b&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="315"/>
-        <location filename="../src/db/databaseloader.cpp" line="337"/>
-        <location filename="../src/db/databaseloader.cpp" line="354"/>
+        <location filename="../src/db/databaseloader.cpp" line="319"/>
+        <location filename="../src/db/databaseloader.cpp" line="341"/>
+        <location filename="../src/db/databaseloader.cpp" line="358"/>
         <source>&lt;b&gt;Navigraph navdata update found in simulator.&lt;/b&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="316"/>
-        <location filename="../src/db/databaseloader.cpp" line="338"/>
-        <location filename="../src/db/databaseloader.cpp" line="355"/>
+        <location filename="../src/db/databaseloader.cpp" line="320"/>
+        <location filename="../src/db/databaseloader.cpp" line="342"/>
+        <location filename="../src/db/databaseloader.cpp" line="359"/>
         <source>&lt;b&gt;Time:&lt;/b&gt; %1</source>
         <translation type="unfinished">&lt;b&gt;时间:&lt;/b&gt; %1</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="317"/>
-        <location filename="../src/db/databaseloader.cpp" line="339"/>
-        <location filename="../src/db/databaseloader.cpp" line="356"/>
+        <location filename="../src/db/databaseloader.cpp" line="321"/>
+        <location filename="../src/db/databaseloader.cpp" line="343"/>
+        <location filename="../src/db/databaseloader.cpp" line="360"/>
         <source>&lt;b&gt;Errors:&lt;/b&gt; %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="333"/>
+        <location filename="../src/db/databaseloader.cpp" line="337"/>
         <source>&lt;b&gt;Scenery:&lt;/b&gt; %1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="336"/>
+        <location filename="../src/db/databaseloader.cpp" line="340"/>
         <source>&lt;b&gt;File:&lt;/b&gt; %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="353"/>
+        <location filename="../src/db/databaseloader.cpp" line="357"/>
         <source>&lt;b&gt;Done.&lt;/b&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="420"/>
+        <location filename="../src/db/databaseloader.cpp" line="424"/>
         <source>, </source>
         <translation>, </translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="420"/>
+        <location filename="../src/db/databaseloader.cpp" line="424"/>
         <source> and </source>
         <translation> 及 </translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="425"/>
+        <location filename="../src/db/databaseloader.cpp" line="429"/>
         <source>&lt;b&gt;If you wish to report these errors attach the log and configuration files to your report, add all other available information and send it to the contact address below.&lt;/b&gt;&lt;hr/&gt;%1&lt;hr/&gt;%2</source>
         <oldsource>&lt;b&gt;If you wish to report these errors attach the log and configuration files to your report, add all other available information and send it to one of the contact address below.&lt;/b&gt;&lt;hr/&gt;%1&lt;hr/&gt;%2</oldsource>
         <translation>&lt;b&gt;如果您希望报告这些错误，请在报告中包含日志和配置文件和所有可用的其他信息，并将其发送至下面的联系地址.&lt;/b&gt;&lt;hr/&gt;%1&lt;hr/&gt;%2</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="432"/>
+        <location filename="../src/db/databaseloader.cpp" line="436"/>
         <source>&lt;hr/&gt;Some files or scenery directories could not be read.&lt;br/&gt;You should check if the airports of the affected sceneries display correctly and show the correct information.&lt;hr/&gt;</source>
         <translation>&lt;hr/&gt;一些文件或地景目录不能读取。&lt;br/&gt;您需要检查受影响地景文件里的机场信息是否显示正确。&lt;hr/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="446"/>
+        <location filename="../src/db/databaseloader.cpp" line="450"/>
         <source>&lt;b&gt;More scenery entries ...&lt;/b&gt;</source>
         <translation>&lt;b&gt;更多地景条目…&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="451"/>
+        <location filename="../src/db/databaseloader.cpp" line="455"/>
         <source>&lt;b&gt;Scenery Title: %1&lt;/b&gt;&lt;br/&gt;</source>
         <translation>&lt;b&gt;地景标题：%1&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="460"/>
+        <location filename="../src/db/databaseloader.cpp" line="464"/>
         <source>&lt;b&gt;More files ...&lt;/b&gt;</source>
         <translation>&lt;b&gt;更多文件…&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="465"/>
+        <location filename="../src/db/databaseloader.cpp" line="469"/>
         <source>&lt;b&gt;File:&lt;/b&gt; &quot;%1&quot;&lt;br/&gt;&lt;b&gt;Message:&lt;/b&gt; %2&lt;br/&gt;</source>
         <translation>&lt;b&gt;文件:&lt;/b&gt; &quot;%1&quot;&lt;br/&gt;&lt;b&gt;消息:&lt;/b&gt; %2&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="475"/>
+        <location filename="../src/db/databaseloader.cpp" line="479"/>
         <source>%1 - Load Scenery Library Results</source>
         <translation>%1 - 加载地景库结果</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="483"/>
+        <location filename="../src/db/databaseloader.cpp" line="487"/>
         <source>&amp;Do not show hints again and open this dialog only for errors.</source>
         <translation>不再显示提示，仅在出现错误时打开此对话框(&amp;D)。</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="559"/>
-        <location filename="../src/db/databaseloader.cpp" line="604"/>
+        <location filename="../src/db/databaseloader.cpp" line="563"/>
+        <location filename="../src/db/databaseloader.cpp" line="608"/>
         <source>Files:</source>
         <translation type="unfinished">文件：</translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="566"/>
-        <location filename="../src/db/databaseloader.cpp" line="578"/>
-        <location filename="../src/db/databaseloader.cpp" line="611"/>
+        <location filename="../src/db/databaseloader.cpp" line="570"/>
+        <location filename="../src/db/databaseloader.cpp" line="582"/>
+        <location filename="../src/db/databaseloader.cpp" line="615"/>
         <source>Airports:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/db/databaseloader.cpp" line="576"/>
-        <location filename="../src/db/databaseloader.cpp" line="612"/>
-        <source>VOR:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/db/databaseloader.cpp" line="577"/>
-        <source>Marker:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/db/databaseloader.cpp" line="579"/>
-        <location filename="../src/db/databaseloader.cpp" line="613"/>
-        <source>ILS:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="580"/>
         <location filename="../src/db/databaseloader.cpp" line="616"/>
-        <source>Waypoints:</source>
+        <source>VOR:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/db/databaseloader.cpp" line="581"/>
-        <location filename="../src/db/databaseloader.cpp" line="614"/>
+        <source>Marker:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/db/databaseloader.cpp" line="583"/>
+        <location filename="../src/db/databaseloader.cpp" line="617"/>
+        <source>ILS:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/db/databaseloader.cpp" line="584"/>
+        <location filename="../src/db/databaseloader.cpp" line="620"/>
+        <source>Waypoints:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/db/databaseloader.cpp" line="585"/>
+        <location filename="../src/db/databaseloader.cpp" line="618"/>
         <source>NDB:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="582"/>
-        <location filename="../src/db/databaseloader.cpp" line="617"/>
+        <location filename="../src/db/databaseloader.cpp" line="586"/>
+        <location filename="../src/db/databaseloader.cpp" line="621"/>
         <source>Airspaces:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/db/databaseloader.cpp" line="615"/>
+        <location filename="../src/db/databaseloader.cpp" line="619"/>
         <source>Markers:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4403,6 +4403,12 @@ Useful if you use tools to disable and enable certain scenery for each flight.</
         <translation>切换到数据库 %1</translation>
     </message>
     <message>
+        <location filename="../src/db/databasemanager.cpp" line="1457"/>
+        <source>&lt;p style=&apos;white-space:pre&apos;&gt;The AIRAC cycle %1 of the Little Navmap navigation data is newer than the simulator cycle %2.&lt;/p&gt;&lt;p&gt;Update the X-Plane navdata to use the same cycle as the Little Navmap navdata and reload the scenery library to fix this.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for Navaids and Procedures&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
+        <comment>Sync texts with menu items</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/db/databasemanager.cpp" line="2083"/>
         <source>A navdata update was found in your MSFS scenery library but no update has been installed in %1.&lt;br/&gt;Quit the program and install the navdata update in %1 using the Navigraph FMS Data Manager to fix this.&lt;/p&gt;</source>
         <comment>Keep instructions in sync with translated menus and shortcuts</comment>
@@ -4433,12 +4439,6 @@ Useful if you use tools to disable and enable certain scenery for each flight.</
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1386"/>
         <source>&lt;p&gt;Simulator database is empty.&lt;/p&gt;&lt;p&gt;Showing Navigraph airports and navaids.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can load the simulator scenery library database in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Load Scenery Library&quot;.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/db/databasemanager.cpp" line="1457"/>
-        <source>&lt;p style=&apos;white-space:pre&apos;&gt;The AIRAC cycle %1 of the Little Navmap navigation data is newer than the simulator cycle %2.&lt;/p&gt;&lt;p&gt;Update the X-Plane navdata to use the same cycle as the Little Navmap navdata. Reload the scenery library to fix this.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Do not use Navigraph Database&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
-        <comment>Sync texts with menu items</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6637,21 +6637,29 @@ hours</source>
     </message>
     <message>
         <location filename="../src/logbook/logstatisticsdialog.cpp" line="546"/>
+        <source>Total distance %dist%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="546"/>
+        <source>Average distance %dist%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Total distance</source>
-        <translation>总飞行距离</translation>
+        <translation type="vanished">总飞行距离</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="546"/>
         <source>Average distance</source>
-        <translation>平均距离</translation>
+        <translation type="vanished">平均距离</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="546"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="547"/>
         <source>First flight</source>
         <translation>第一次飞行</translation>
     </message>
     <message>
-        <location filename="../src/logbook/logstatisticsdialog.cpp" line="546"/>
+        <location filename="../src/logbook/logstatisticsdialog.cpp" line="547"/>
         <source>Last flight</source>
         <translation>最后一次飞行</translation>
     </message>
@@ -16060,27 +16068,27 @@ Reset the layout now?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5605"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5617"/>
         <source>Computer Name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5605"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5617"/>
         <source>IP Address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5608"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5620"/>
         <source>Scan QR code to open web address&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.&lt;br/&gt;Note that the IP Address can change between reboots.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5606"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5618"/>
         <source>Scan the QR code to open the web address&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5611"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5623"/>
         <source> - QR code for Web Server</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17076,30 +17084,30 @@ Switch to the correct scenery library database for %1 now?</source>
         <translation type="vanished">&lt;p&gt;&lt;b&gt;这将会重置所有选项、窗口布局、对话框布局、飞行器轨迹、地图位置历史和文件历史至默认值并重启 %1。&lt;/b&gt;&lt;/p&gt;&lt;p&gt;用户要素例如距离环或者起落航线、地景、记录本和用户航点数据库不会受影响。&lt;/p&gt;&lt;p&gt;设置文件的备份&lt;/p&gt;%2&amp;nbsp;(点击以打开)&lt;p&gt;会被创建于文件夹&lt;/p&gt;%3&amp;nbsp;(点击以打开)。&lt;p&gt;这将允许您撤销该操作。&lt;/p&gt;&lt;p&gt;现在重置并重启?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5224"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5226"/>
         <source>Closing ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5287"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5289"/>
         <source>%1 is loading the scenery library database in the background.
 Really quit and cancel the loading process?</source>
         <translation>%1 正在加载地景库数据中.
 确定退出且取消加载地景?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5289"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5291"/>
         <source>Do not &amp;show this dialog again and cancel loading.</source>
         <oldsource>Do not &amp;show this dialog again and cancel loading in the future.</oldsource>
         <translation>不再显示该对话框(&amp;S)，且取消加载。</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5305"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5311"/>
         <source>Really quit?</source>
         <translation>真的要退出？</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.cpp" line="5306"/>
+        <location filename="../src/gui/mainwindow.cpp" line="5312"/>
         <source>Do not &amp;show this dialog again and quit.</source>
         <oldsource>Do not &amp;show this dialog again and quit in the future.</oldsource>
         <translation>不再显示该对话框(&amp;S)，且退出。</translation>
@@ -47662,12 +47670,12 @@ Tailwinds are omitted.</source>
 <context>
     <name>SearchBaseTable</name>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="292"/>
+        <location filename="../src/search/searchbasetable.cpp" line="291"/>
         <source>Copied %1 entries to clipboard.</source>
         <translation>已复制 %1 条目到剪贴板。</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="705"/>
+        <location filename="../src/search/searchbasetable.cpp" line="704"/>
         <source>The search center is not set.
 Right-click into the map and select
 &quot;Set Center for Distance Search&quot;.</source>
@@ -47676,27 +47684,27 @@ Right-click into the map and select
 “设置距离搜索中心点”。</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="708"/>
+        <location filename="../src/search/searchbasetable.cpp" line="707"/>
         <source>Do not &amp;show this dialog again.</source>
         <translation>不要再显示此对话框(&amp;S)。</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="858"/>
+        <location filename="../src/search/searchbasetable.cpp" line="857"/>
         <source>Table view reset to defaults.</source>
         <translation>表格视图重置到默认值。</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="936"/>
+        <location filename="../src/search/searchbasetable.cpp" line="935"/>
         <source>Search filters cleared.</source>
         <translation>已清除搜索过滤。</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="972"/>
+        <location filename="../src/search/searchbasetable.cpp" line="971"/>
         <source>All entries read.</source>
         <translation>已读取所有条目。</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1214"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1213"/>
         <source>&quot;%1&quot;</source>
         <translation>“%1”</translation>
     </message>
@@ -47781,12 +47789,12 @@ Right-click into the map and select
         <translation type="vanished">显示等待</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="280"/>
+        <location filename="../src/search/searchbasetable.cpp" line="279"/>
         <source>Longitude</source>
         <translation>经度</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="280"/>
+        <location filename="../src/search/searchbasetable.cpp" line="279"/>
         <source>Latitude</source>
         <translation>纬度</translation>
     </message>
@@ -47851,12 +47859,12 @@ Right-click into the map and select
         <translation type="vanished">（已在地图上隐藏）</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1539"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1538"/>
         <source>&amp;Airport</source>
         <translation>机场(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1465"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1464"/>
         <source>&amp;Edit Userpoints ...</source>
         <translation>编辑用户航路点(&amp;E)...</translation>
     </message>
@@ -47865,7 +47873,7 @@ Right-click into the map and select
         <translation type="vanished">编辑用户航路点(&amp;E)...</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1364"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1363"/>
         <source>&amp;Edit Logbook Entries ...</source>
         <translation>编辑记录本条目(&amp;E)...</translation>
     </message>
@@ -47878,7 +47886,7 @@ Right-click into the map and select
         <translation type="vanished">编辑用户航路点(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1466"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1465"/>
         <source>&amp;Delete Userpoints</source>
         <translation>删除用户航路点(&amp;D)</translation>
     </message>
@@ -47895,7 +47903,7 @@ Right-click into the map and select
         <translation type="vanished">编辑记录本条目(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1365"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1364"/>
         <source>&amp;Delete Logbook Entries</source>
         <translation>删除记录本条目(&amp;D)</translation>
     </message>
@@ -47908,28 +47916,28 @@ Right-click into the map and select
         <translation type="vanished">删除记录本条目(&amp;D)</translation>
     </message>
     <message>
+        <location filename="../src/search/searchbasetable.cpp" line="1379"/>
         <location filename="../src/search/searchbasetable.cpp" line="1380"/>
-        <location filename="../src/search/searchbasetable.cpp" line="1381"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1389"/>
         <location filename="../src/search/searchbasetable.cpp" line="1390"/>
-        <location filename="../src/search/searchbasetable.cpp" line="1391"/>
-        <location filename="../src/search/searchbasetable.cpp" line="1397"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1396"/>
         <source> (no attachment)</source>
         <translation> （没有附件）</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1411"/>
-        <location filename="../src/search/searchbasetable.cpp" line="1426"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1410"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1425"/>
         <source>(file not found)</source>
         <oldsource>(File not found)</oldsource>
         <translation>（文件未找到）</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1539"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1538"/>
         <source>&amp;Files</source>
         <translation>文件(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1263"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1262"/>
         <source> (flight plan)</source>
         <translation> (飞行计划)</translation>
     </message>
@@ -47980,22 +47988,22 @@ Right-click into the map and select
         <translation type="vanished">显示进离场程序(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1344"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1343"/>
         <source> (no runway)</source>
         <translation> （没有跑道）</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1470"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1469"/>
         <source>&amp;Edit Userpoint %1 ...</source>
         <translation>编辑用户航路点 %1 (&amp;E)...</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1471"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1470"/>
         <source>&amp;Delete Userpoint %1</source>
         <translation>删除用户航路点 %1 (&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1369"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1368"/>
         <source>&amp;Edit Logbook Entry %1 ...</source>
         <translation>编辑记录本条目(&amp;E):%1...</translation>
     </message>
@@ -48045,93 +48053,93 @@ Right-click into the map and select
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1227"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1226"/>
         <source> (no range)</source>
         <translation type="unfinished"> （没有范围）</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1245"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1244"/>
         <source>no destination</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1306"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1305"/>
         <source> (%1 not found)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1308"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1307"/>
         <source> (no airport)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1346"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1345"/>
         <source> (not an airport)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1370"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1369"/>
         <source>&amp;Delete Logbook Entry %1</source>
         <translation>删除记录本条目(&amp;D):%1</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1586"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1585"/>
         <source>&amp;View Options</source>
         <translation>显示选项(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1625"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1624"/>
         <source>&amp;More</source>
         <translation type="unfinished">更多(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1640"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1639"/>
         <source>Export Userpoints as &amp;CSV ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1645"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1644"/>
         <source>Export Logbook Entries as &amp;CSV ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1719"/>
-        <location filename="../src/search/searchbasetable.cpp" line="1917"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1718"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1916"/>
         <source>Showing airport on map.</source>
         <translation>在地图上显示机场。</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1922"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1921"/>
         <source>Showing airspace on map.</source>
         <translation>在地图上显示空域。</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1927"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1926"/>
         <source>Showing VOR on map.</source>
         <translation>在地图上显示 VOR。</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1932"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1931"/>
         <source>Showing NDB on map.</source>
         <translation>在地图上显示 NDB。</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1937"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1936"/>
         <source>Showing waypoint on map.</source>
         <translation>在地图上显示航路点。</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1942"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1941"/>
         <source>Showing userpoint on map.</source>
         <translation>在地图上显示用户航路点。</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1947"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1946"/>
         <source>Showing logbook entry on map.</source>
         <translation>在地图上显示记录本条目。</translation>
     </message>
     <message>
-        <location filename="../src/search/searchbasetable.cpp" line="1952"/>
+        <location filename="../src/search/searchbasetable.cpp" line="1951"/>
         <source>Showing online client/aircraft on map.</source>
         <translation>在地图上显示在线客户端/飞行器。</translation>
     </message>

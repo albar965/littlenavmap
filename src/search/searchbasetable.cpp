@@ -272,10 +272,9 @@ void SearchBaseTable::tableCopyClipboard()
   {
     qDebug() << Q_FUNC_INFO;
     atools::util::CsvExporter csvExporter(view);
-
+    QLocale locale;
     if(controller->hasColumn("lonx") && controller->hasColumn("laty"))
     {
-      QLocale locale;
       // Full CSV export including coordinates and full rows
       csvExporter.setAdditionalHeaders({tr("Longitude"), tr("Latitude")});
       csvExporter.setAdditionalFieldFunction([this, &locale](int index) -> QStringList {

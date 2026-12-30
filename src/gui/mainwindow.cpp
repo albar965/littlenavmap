@@ -5295,6 +5295,10 @@ void MainWindow::closeEvent(QCloseEvent *event)
         {
           // Do not exit
           event->ignore();
+
+          // Cancel restart
+          Application::setRestartApplication(false /* restartApplicationParam */, false /* resetSettingsParam */,
+                                             false /* resetWindowLayoutParam */);
           NavApp::getDatabaseManager()->showProgressWindow();
         }
         else
@@ -5309,8 +5313,14 @@ void MainWindow::closeEvent(QCloseEvent *event)
                                                 QMessageBox::Yes | QMessageBox::No, QMessageBox::No, QMessageBox::Yes);
 
         if(result != QMessageBox::Yes)
+        {
           // Do not exit
           event->ignore();
+
+          // Cancel restart
+          Application::setRestartApplication(false /* restartApplicationParam */, false /* resetSettingsParam */,
+                                             false /* resetWindowLayoutParam */);
+        }
         else
 #endif
         quit = true;
