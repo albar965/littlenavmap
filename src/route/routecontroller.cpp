@@ -4938,7 +4938,7 @@ void RouteController::routeDirectTo(int id, const atools::geo::Pos& userPos, map
           deleteSelectedLegsInternal(rowsToDelete);
 
           // Append previously saved alternate as new destination
-          routeAddInternal(altId, pos, altType, legindex::APPEND, true /* presentPos */);
+          routeAddInternal(altId, pos, altType, legindex::APPEND, false /* presentPos */);
 
           addPresentPos = true;
         } // if(route.getLegAt(legIndexDirectTo).isAlternate())
