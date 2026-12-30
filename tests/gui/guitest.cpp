@@ -7,7 +7,8 @@
 * Build with "qmake CONFIG+=guitest", run with "tests/gui/run_guitest.py".
 *
 * Environment variables set by run_guitest.py:
-* GUITEST_SCENARIO  "start", "olddatabase" or "bugs". The latter runs the tests in bugtest.cpp instead.
+* GUITEST_SCENARIO  "start", "olddatabase" or "language_..." run the tests in this file.
+*                   "bugs" and "commands" run the tests in bugtest.cpp and commandtest.cpp instead.
 * GUITEST_PLAN      Flight plan file which is loaded on startup. Will be modified.
 * GUITEST_OUT       Folder for screenshots
 *****************************************************************************/
@@ -23,7 +24,7 @@
 #undef main
 
 std::function<bool(QDialog *dialog)> dialogAnswer;
-QStringList shownDialogTexts, startupDialogTexts;
+QStringList shownDialogTexts, startupDialogTexts, shownErrorTexts;
 
 namespace {
 
@@ -43,6 +44,8 @@ QStringList openedUrls;
 bool shuttingDown = false;
 
 int testResult = -1;
+
+const QString testScenario = qEnvironmentVariable("GUITEST_SCENARIO");
 
 QString plainText(const QString& text)
 {
@@ -88,6 +91,75 @@ bool isWaitDialog(const QDialog *dialog)
   return dialog->inherits("atools::gui::SimpleWaitDialogWidget");
 }
 
+/* Placeholder like %1 or %dist%. Quoted ones are part of help texts. */
+const QRegularExpression PLACEHOLDER(QStringLiteral("(?<![\"\u201e\u201c\u00ab\u300c])(%L?[0-9]|%[a-z]+%)"));
+
+/* Texts having placeholders which were not replaced */
+QStringList placeholderErrors;
+
+/* Check texts of all widgets which are currently visible. Prints texts which are cut off. */
+void checkVisibleTexts(QWidget *parent)
+{
+  static QSet<QString> cutTexts;
+
+  const QList<QWidget *> widgets = parent->findChildren<QWidget *>();
+  for(QWidget *widget : widgets)
+  {
+    if(!widget->isVisibleTo(parent))
+      continue;
+
+    const QLabel *label = qobject_cast<QLabel *>(widget);
+    const QAbstractButton *button = qobject_cast<QAbstractButton *>(widget);
+    const QGroupBox *group = qobject_cast<QGroupBox *>(widget);
+    const QString text = plainText(label != nullptr ? label->text() : button != nullptr ? button->text() :
+                                   group != nullptr ? group->title() : QString());
+    for(const QString& str : {text, plainText(widget->toolTip())})
+    {
+      if(str.contains(PLACEHOLDER))
+        placeholderErrors.append(widget->objectName() + QStringLiteral(": ") + str.left(150));
+    }
+
+    if(text.isEmpty() || widget->objectName().isEmpty() || widget->objectName().startsWith(QStringLiteral("qt_")))
+      continue;
+
+    // Label with word wrap or a tool button in a bar can be smaller
+    const bool canBeCut = (label != nullptr && !label->wordWrap() && !Qt::mightBeRichText(label->text())) ||
+                          qobject_cast<const QPushButton *>(button) != nullptr || qobject_cast<const QCheckBox *>(button) != nullptr ||
+                          qobject_cast<const QRadioButton *>(button) != nullptr;
+    if(canBeCut && widget->width() + 2 < widget->minimumSizeHint().width() && !cutTexts.contains(widget->objectName()))
+    {
+      cutTexts.insert(widget->objectName());
+      fprintf(stderr, "CUT %s/%s: %s\n", qPrintable(parent->objectName()), qPrintable(widget->objectName()), text.toUtf8().constData());
+    }
+  }
+}
+
+/* Same as above for all pages */
+void checkAllTexts(QWidget *parent)
+{
+  checkVisibleTexts(parent);
+  const QList<QStackedWidget *> stacks = parent->findChildren<QStackedWidget *>();
+  for(QStackedWidget *stack : stacks)
+  {
+    // Tab widgets are based on this one too
+    QTabWidget *tabs = qobject_cast<QTabWidget *>(stack->parentWidget());
+    const int current = stack->currentIndex();
+    for(int i = 0; i < stack->count(); i++)
+    {
+      if(tabs != nullptr)
+        tabs->setCurrentIndex(i);
+      else
+        stack->setCurrentIndex(i);
+      QCoreApplication::sendPostedEvents();
+      checkVisibleTexts(parent);
+    }
+    if(tabs != nullptr)
+      tabs->setCurrentIndex(current);
+    else
+      stack->setCurrentIndex(current);
+  }
+}
+
 /* Runs all the time and also inside of QDialog::exec(). Notes and closes one dialog. */
 void closeDialog()
 {
@@ -111,8 +183,13 @@ void closeDialog()
   shown.error = box != nullptr && (box->icon() == QMessageBox::Critical);
   shownDialogs.append(shown);
   shownDialogTexts.append(box != nullptr ? shown.text : shown.title);
+  if(shown.error)
+    shownErrorTexts.append(shown.text);
   qInfo().noquote() << "GUITEST dialog" << dialog->metaObject()->className() << shown.title << shown.text;
   screenshot(dialog, QLatin1String(dialog->metaObject()->className()).toString().section(QStringLiteral("::"), -1));
+
+  if(!shuttingDown && testScenario != QLatin1String("bugs") && testScenario != QLatin1String("commands"))
+    checkAllTexts(dialog);
 
   if(dialogAnswer && dialogAnswer(dialog))
     return;
@@ -133,6 +210,12 @@ void closeDialog()
 }
 
 } // namespace
+
+bool isDialogOpen()
+{
+  const QDialog *dialog = findDialog();
+  return dialog != nullptr && !isWaitDialog(dialog);
+}
 
 // ==============================================================================================
 class GuiTest :
@@ -188,6 +271,27 @@ private slots:
       screenshot(window, QStringLiteral("FAILED-%1").arg(QLatin1String(QTest::currentTestFunction())));
     QTRY_VERIFY(findDialog() == nullptr);
     QVERIFY2(errors().isEmpty(), qPrintable(errors()));
+
+    const QString placeholders = placeholderErrors.join(QStringLiteral(" | "));
+    placeholderErrors.clear();
+    QVERIFY2(placeholders.isEmpty(), qPrintable(placeholders));
+  }
+
+  // ---------------------------------------------------------------------
+  /* Ensure that the translation was really loaded */
+  void translation()
+  {
+    int translated = 0;
+    for(const char *title : {"&File", "&Flight Plan", "&Map", "&View", "&Tools", "&Window", "&Help"})
+    {
+      const QList<QAction *> actions = window->menuBar()->actions();
+      if(std::none_of(actions.begin(), actions.end(), [title](const QAction *act) {return act->text() == QLatin1String(title);}))
+        translated++;
+    }
+    if(testScenario.startsWith(QStringLiteral("language_")))
+      QVERIFY2(translated >= 4, "Menu is not translated"); // Some languages use "File" too
+    else
+      QVERIFY(translated <= 1);
   }
 
   // ---------------------------------------------------------------------
@@ -200,7 +304,7 @@ private slots:
   /* Database is older than 60 days in this scenario. The menu has to give the age in days. */
   void oldDatabase()
   {
-    if(qEnvironmentVariable("GUITEST_SCENARIO") != QLatin1String("olddatabase"))
+    if(testScenario != QLatin1String("olddatabase"))
       QSKIP("Only for scenario olddatabase");
 
     QStringList texts;
@@ -222,6 +326,12 @@ private slots:
       QVERIFY2(!menu->isEmpty(), qPrintable(act->text()));
       menu->popup(window->mapToGlobal(QPoint(50, 50)));
       QTRY_VERIFY2(menu->isVisible(), qPrintable(act->text()));
+      const QList<QAction *> menuActions = menu->actions();
+      for(const QAction *menuAction : menuActions)
+      {
+        if(menuAction->text().contains(PLACEHOLDER))
+          placeholderErrors.append(menuAction->text());
+      }
       screenshot(menu, menu->objectName());
       menu->close();
       QTRY_VERIFY2(!menu->isVisible(), qPrintable(act->text()));
@@ -261,6 +371,7 @@ private slots:
         tabs->setCurrentIndex(i);
         QTest::qWait(50);
         QCOMPARE(tabs->currentIndex(), i);
+        checkVisibleTexts(dock);
       }
     }
     screenshot(dock, name);
@@ -360,11 +471,11 @@ static void startGuiTest()
     starter->stop();
     startupDialogTexts = shownDialogTexts;
     QObject *tests = &test;
-    if(qEnvironmentVariable("GUITEST_SCENARIO") == QLatin1String("bugs"))
-    {
-      QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs); // Allows to use file dialogs
+    QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs); // Allows to use file dialogs
+    if(testScenario == QLatin1String("bugs"))
       tests = createBugTest();
-    }
+    else if(testScenario == QLatin1String("commands"))
+      tests = createCommandTest();
     testResult = QTest::qExec(tests, QCoreApplication::arguments().mid(0, 1));
 
     shuttingDown = true;

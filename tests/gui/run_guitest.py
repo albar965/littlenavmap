@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Runs the GUI test program in separate scenarios with clean settings.
 
-run_guitest.py <path to littlenavmap_guitest> <path to atools sources> <output folder>
+run_guitest.py <path to littlenavmap_guitest> <path to atools sources> <output folder> [scenario ...]
 
 The program runs with own settings, log, cache and home folders. An installed Little Navmap is not touched.
 Exit code is 0 if all scenarios succeeded. Screenshots and log files are always kept in the output folder.
@@ -47,9 +47,11 @@ def create_database(settings: Path, atools: Path, simulator: str, age_days: int)
     for script in ("create_boundary_schema", "create_nav_schema", "create_ap_schema", "create_meta_schema"):
         db.executescript((atools / f"resources/sql/fs/db/{script}.sql").read_text(encoding="utf-8"))
 
+    insert(db, "scenery_area", scenery_area_id=1, number=1, layer=1, title="Test", local_path="test")
+    insert(db, "bgl_file", bgl_file_id=1, scenery_area_id=1, filename="test.bgl", filepath="test.bgl")
     for i, (ident, (name, lonx, laty, altitude)) in enumerate(AIRPORTS.items(), 1):
         west, east = 2 * i - 1, 2 * i
-        insert(db, "airport", airport_id=i, ident=ident, icao=ident, name=name, lonx=lonx, laty=laty, altitude=altitude,
+        insert(db, "airport", airport_id=i, file_id=1, ident=ident, icao=ident, name=name, lonx=lonx, laty=laty, altitude=altitude,
                left_lonx=lonx - 0.03, right_lonx=lonx + 0.03, top_laty=laty + 0.02, bottom_laty=laty - 0.02, mag_var=0,
                is_closed=0, is_military=0, is_addon=0, num_runway_soft=0, num_runway_water=0, num_helipad=0,
                num_runway_end_closed=0, longest_runway_length=10000, longest_runway_width=150, longest_runway_heading=90,
@@ -95,12 +97,13 @@ def run(scenario: str, program: Path, atools: Path, out: Path) -> tuple:
 
     if scenario == "olddatabase":
         create_database(settings, atools, "XP12", 61)
-    elif scenario == "bugs":
+    elif scenario in ("bugs", "commands"):
         create_database(settings, atools, "MSFS24", 1)
         # Not the first start and note about donations was hidden 200 days ago
         (settings / "little_navmap.ini").write_text(
             f"[MainWindow]\nFirstApplicationStart=false\n[Options]\nDonationTimestamp={int(time.time()) - 200 * 86400}\n")
 
+    language = scenario.partition("language_")[2] or "en_US"
     env = dict(os.environ, GUITEST_SCENARIO=scenario, GUITEST_PLAN=str(plan), GUITEST_OUT=str(folder / "screenshots"),
                QT_LOGGING_TO_CONSOLE="1", QTEST_FUNCTION_TIMEOUT="120000")
     if os.name != "nt":
@@ -108,7 +111,7 @@ def run(scenario: str, program: Path, atools: Path, out: Path) -> tuple:
                    XDG_DATA_HOME=str(home / ".local/share"))
 
     command = [str(program), "--settings-path", str(settings), "--log-path", str(folder / "log"),
-               "--cache-path", str(folder / "cache"), "--language", "en_US", "--flight-plan", str(plan),
+               "--cache-path", str(folder / "cache"), "--language", language, "--flight-plan", str(plan),
                "--no-data-exchange"]  # Allow several instances
     console = folder / "console.txt"
     with open(console, "wb") as stream:
@@ -121,15 +124,30 @@ def run(scenario: str, program: Path, atools: Path, out: Path) -> tuple:
     text = console.read_text(encoding="utf-8", errors="replace")
     report = [f"===== Scenario {scenario}, exit code {code}"]
     report += [line for line in text.splitlines()
-               if re.match(r"(PASS|FAIL!|XFAIL|XPASS|SKIP|QFATAL|Totals|\s+(Loc:|Actual|Expected)|GUITEST|.*GUITEST )", line)]
+               if re.match(r"(PASS|FAIL!|XFAIL|XPASS|SKIP|QFATAL|Totals|\s+(Loc:|Actual|Expected)|GUITEST|.*GUITEST |CUT)", line)
+               and not re.match(r"PASS.*(CommandTest::command\(|GuiTest::)", line)]
+    commands = re.findall(r"^COMMAND (\w+)", text, re.M)
+    if commands and "GUITEST finished" not in text:
+        report.append(f"FAIL!  : Program crashed or stopped responding after command {commands[-1]}")
     # Program has to finish normally after the tests to detect crashes on exit
     return code == 0 and "GUITEST finished: program exit code 0, failed tests 0" in text, "\n".join(report)
 
 
 def main() -> int:
     program, atools, out = (Path(arg).resolve() for arg in sys.argv[1:4])
-    scenarios = ("start", "olddatabase", "bugs")
-    with ThreadPoolExecutor() as pool:
+    # Translations are found by the name of the program
+    translations = program.parent / "translations"
+    languages = []
+    for file in sorted(translations.glob("littlenavmap_*.qm")):
+        language = file.stem.partition("_")[2]
+        if not language.startswith("guitest"):
+            shutil.copy(file, translations / f"{program.stem}_{language}.qm")
+            languages.append(language)
+
+    scenarios = ["commands", "bugs", "start", "olddatabase"] + [f"language_{language}" for language in languages]
+    if len(sys.argv) > 4:
+        scenarios = sys.argv[4:]
+    with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(lambda scenario: run(scenario, program, atools, out), scenarios))
     for _, report in results:
         print(report)

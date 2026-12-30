@@ -19,7 +19,16 @@ extern QStringList shownDialogTexts;
 /* As above but only during startup */
 extern QStringList startupDialogTexts;
 
+/* Texts of all critical message boxes */
+extern QStringList shownErrorTexts;
+
+/* true if any dialog window is open which does not close itself */
+bool isDialogOpen();
+
 /* Defined in bugtest.cpp */
 QObject *createBugTest();
+
+/* Defined in commandtest.cpp */
+QObject *createCommandTest();
 
 #endif // BUGTEST_H

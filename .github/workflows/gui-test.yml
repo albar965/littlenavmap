@@ -231,6 +231,10 @@ jobs:
           key: ${{ steps.ccache.outputs.cache-primary-key }}
 
       # Test ===============================================================================
+      - name: Check translation files
+        if: runner.os == 'Linux'
+        run: python3 littlenavmap/tests/gui/check_translations.py littlenavmap/translations atools/translations
+
       - name: Run GUI test (Linux)
         if: runner.os == 'Linux'
         run: |
