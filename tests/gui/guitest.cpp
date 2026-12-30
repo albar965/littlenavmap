@@ -190,7 +190,7 @@ void closeDialog()
   screenshot(dialog, QLatin1String(dialog->metaObject()->className()).toString().section(QStringLiteral("::"), -1));
 
   if(!shuttingDown && testScenario != QLatin1String("bugs") && testScenario != QLatin1String("commands") &&
-     testScenario != QLatin1String("formats") && testScenario != QLatin1String("results"))
+     testScenario != QLatin1String("formats") && testScenario != QLatin1String("results") && !testScenario.startsWith(QStringLiteral("menu")))
     checkAllTexts(dialog);
 
   if(dialogAnswer && dialogAnswer(dialog))
@@ -462,7 +462,8 @@ static void startGuiTest()
 
   QTimer *closer = new QTimer(qApp);
   QObject::connect(closer, &QTimer::timeout, qApp, &closeDialog);
-  closer->start(200);
+  // Many dialogs are opened by the menus
+  closer->start(testScenario.startsWith(QStringLiteral("menus")) ? 60 : 200);
 
   // Wait until all startup dialogs are done
   QTimer *starter = new QTimer(qApp);
@@ -482,7 +483,23 @@ static void startGuiTest()
       tests = createFormatTest();
     else if(testScenario == QLatin1String("results"))
       tests = createResultTest();
-    testResult = QTest::qExec(tests, QCoreApplication::arguments().mid(0, 1));
+    else if(testScenario.startsWith(QStringLiteral("menus")))
+      tests = createMenuTest();
+
+    QStringList arguments = QCoreApplication::arguments().mid(0, 1);
+    if(tests->inherits("MenuTest"))
+    {
+      // Triggering all commands takes long. Run at the same time in own scenario.
+      for(int i = 0; i < tests->metaObject()->methodCount(); i++)
+      {
+        const QString name = QString::fromLatin1(tests->metaObject()->method(i).name());
+        const bool isTest = i >= tests->metaObject()->methodOffset() && !name.endsWith(QStringLiteral("_data")) &&
+                            !name.startsWith(QStringLiteral("init")) && !name.startsWith(QStringLiteral("cleanup"));
+        if(isTest && (name == QLatin1String("menuCommands")) == (testScenario != QLatin1String("menus")))
+          arguments.append(name);
+      }
+    }
+    testResult = QTest::qExec(tests, arguments);
 
     shuttingDown = true;
     findMainWindow()->close();

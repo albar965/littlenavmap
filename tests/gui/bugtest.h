@@ -37,4 +37,7 @@ QObject *createFormatTest();
 /* Defined in resulttest.cpp */
 QObject *createResultTest();
 
+/* Defined in menutest.cpp */
+QObject *createMenuTest();
+
 #endif // BUGTEST_H

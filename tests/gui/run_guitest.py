@@ -18,7 +18,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-TIMEOUT_SECONDS = 240
+TIMEOUT_SECONDS = 420
 PLAN = "Tutorial VFR Meythet (LFLP) to Challes-les-Eaux (LFLE).lnmpln"
 ETC = Path(__file__).resolve().parents[2] / "etc"
 
@@ -104,7 +104,45 @@ def add_result_data(db: sqlite3.Connection, atools: Path):
     db.executescript((atools / "resources/sql/fs/db/populate_nav_search.sql").read_text(encoding="utf-8"))
 
 
-def create_database(settings: Path, atools: Path, simulator: str, age_days: int, results: bool = False):
+def add_menu_data(db: sqlite3.Connection, atools: Path):
+    """Objects of all other types for the scenario "menus" where context menus, mouse and information are tested"""
+    def geometry(count: str, points: list) -> bytes:
+        return struct.pack(count, len(points)) + b"".join(struct.pack(">ff", *point) for point in points)
+
+    # ILS on runway 09 of EDDF
+    db.execute("update runway_end set ils_ident = 'IFRA' where runway_end_id = 1")
+    insert(db, "ils", ils_id=1, ident="IFRA", name="ILS 09", region="ED", type="1", frequency=109500, range=27, mag_var=0,
+           has_backcourse=0, gs_range=27, gs_pitch=3.0, gs_altitude=364, gs_lonx=8.555, gs_laty=50.03, loc_runway_end_id=1,
+           loc_airport_ident="EDDF", loc_runway_name="09", loc_heading=90, loc_width=5, end1_lonx=8.1, end1_laty=50.06,
+           end_mid_lonx=8.15, end_mid_laty=50.03, end2_lonx=8.1, end2_laty=50.0, altitude=364, lonx=8.59, laty=50.03)
+    insert(db, "parking", parking_id=1, airport_id=1, type="GM", name="G", number=7, radius=90, heading=180, has_jetway=1,
+           lonx=8.565, laty=50.035)
+    insert(db, "start", start_id=1, airport_id=1, type="H", heading=0, number=3, altitude=364, lonx=8.575, laty=50.035)
+    insert(db, "helipad", helipad_id=1, airport_id=1, start_id=1, surface="C", type="H", length=100, width=100, heading=0, is_transparent=0,
+           is_closed=0, altitude=364, lonx=8.575, laty=50.035)
+    db.execute("update airport set num_helipad = 1 where airport_id = 1")
+
+    insert(db, "waypoint", waypoint_id=50, file_id=1, ident="HOLDA", name="HOLDA", region="ED", type="WN", num_victor_airway=0,
+           num_jet_airway=0, mag_var=0, lonx=12.0, laty=50.6)
+    insert(db, "holding", holding_id=1, file_id=1, nav_ident="HOLDA", nav_type="W", region="ED", name="HOLDA", mag_var=0, course=90,
+           turn_direction="L", leg_length=5, minimum_altitude=6000, maximum_altitude=14000, speed_limit=230, lonx=12.0, laty=50.6)
+
+    # Two sectors having 3000 and 5000 feet
+    circle = [(12.6 + 0.13 * x, 49.6 + 0.083 * y) for x, y in ((0, 1), (1, 0), (0, -1), (-1, 0), (0, 1))]
+    sectors = struct.pack(">B", 2) + struct.pack(">6f", 90, 3000, 12.47, 49.6, 12.6, 49.64) + \
+        struct.pack(">6f", 270, 5000, 12.73, 49.6, 12.6, 49.56)
+    insert(db, "airport_msa", airport_msa_id=1, file_id=1, airport_id=4, airport_ident="EDDM", nav_ident="EDDM", nav_type="A",
+           region="ED", true_bearing=1, mag_var=0, left_lonx=12.47, top_laty=49.683, right_lonx=12.73, bottom_laty=49.517,
+           radius=5, lonx=12.6, laty=49.6, geometry=geometry(">H", circle) + sectors)
+
+    insert(db, "boundary", boundary_id=1, file_id=1, type="CD", name="Test CTR", com_type="T", com_frequency=118700,
+           com_name="Test Tower", min_altitude_type="MSL", max_altitude_type="MSL", min_altitude=1500, max_altitude=4500,
+           max_lonx=11.2, max_laty=50.8, min_lonx=10.8, min_laty=50.5,
+           geometry=geometry(">I", [(10.8, 50.8), (11.2, 50.8), (11.2, 50.5), (10.8, 50.5)]))
+    db.executescript((atools / "resources/sql/fs/db/populate_nav_search.sql").read_text(encoding="utf-8"))
+
+
+def create_database(settings: Path, atools: Path, simulator: str, age_days: int, scenario: str = ""):
     """Create a scenery library having the given age and four airports with one runway. EDDF has a SID with a transition."""
     header = (atools / "src/fs/db/databasemeta.h").read_text(encoding="utf-8")
     major, minor = (int(re.search(rf"DB_VERSION_{name} = (\d+);", header)[1]) for name in ("MAJOR", "MINOR"))
@@ -145,8 +183,10 @@ def create_database(settings: Path, atools: Path, simulator: str, age_days: int,
         insert(db, f"{table}_leg", **{f"{table}_leg_id": i, f"{table}_id": 1}, type="TF", fix_type="WAYPOINT", fix_ident=fix,
                fix_lonx=8.6 + i / 10, fix_laty=50.03, is_flyover=0, is_true_course=0, **required)
 
-    if results:
+    if scenario == "results":
         add_result_data(db, atools)
+    elif scenario.startswith("menus"):
+        add_menu_data(db, atools)
 
     # Magnetic declination of zero for the whole world: number of values followed by floats, see MagDecReader
     count = 360 * 181
@@ -172,8 +212,8 @@ def run(scenario: str, program: Path, atools: Path, out: Path) -> tuple:
 
     if scenario == "olddatabase":
         create_database(settings, atools, "XP12", 61)
-    elif scenario in ("bugs", "commands", "formats", "results"):
-        create_database(settings, atools, "MSFS24", 1, scenario == "results")
+    elif scenario in ("bugs", "commands", "formats", "results", "menus", "menusmap", "menustables"):
+        create_database(settings, atools, "MSFS24", 1, scenario)
         # Not the first start and note about donations was hidden 200 days ago
         (settings / "little_navmap.ini").write_text(
             f"[MainWindow]\nFirstApplicationStart=false\n[Options]\nDonationTimestamp={int(time.time()) - 200 * 86400}\n")
@@ -200,7 +240,7 @@ def run(scenario: str, program: Path, atools: Path, out: Path) -> tuple:
     report = [f"===== Scenario {scenario}, exit code {code}"]
     report += [line for line in text.splitlines()
                if re.match(r"(PASS|FAIL!|XFAIL|XPASS|SKIP|QFATAL|Totals|\s+(Loc:|Actual|Expected)|GUITEST|.*GUITEST |CUT)", line)
-               and not re.match(r"PASS.*(CommandTest::command\(|FormatTest::|ResultTest::|GuiTest::)", line)]
+               and not re.match(r"PASS.*(CommandTest::command\(|FormatTest::|ResultTest::|MenuTest::|GuiTest::)", line)]
     commands = re.findall(r"^COMMAND (\w+)", text, re.M)
     if commands and "GUITEST finished" not in text:
         report.append(f"FAIL!  : Program crashed or stopped responding after command {commands[-1]}")
@@ -219,7 +259,7 @@ def main() -> int:
             shutil.copy(file, translations / f"{program.stem}_{language}.qm")
             languages.append(language)
 
-    scenarios = ["commands", "bugs", "formats", "results", "start", "olddatabase"] + [f"language_{language}" for language in languages]
+    scenarios = ["commands", "menusmap", "menustables", "menus", "bugs", "formats", "results", "start", "olddatabase"] + [f"language_{language}" for language in languages]
     if len(sys.argv) > 4:
         scenarios = sys.argv[4:]
     with ThreadPoolExecutor(max_workers=4) as pool:
