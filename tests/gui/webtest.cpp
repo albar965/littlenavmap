@@ -368,9 +368,11 @@ private slots:
     QCOMPARE(web->getUrl(true), expected);
     KNOWN_BUG("No address in options if \"host\" is set in webserver.cfg");
     QCOMPARE(web->getUrlStr().size(), 1);
+#ifndef Q_OS_LINUX // Started as a separate program
     ui->actionOpenWebserver->trigger();
     KNOWN_BUG("Web page is not opened if \"host\" is set in webserver.cfg");
     QCOMPARE(openedUrls.size(), 1);
+#endif
   }
 
   void addressText()
@@ -383,9 +385,11 @@ private slots:
     const QStringList list = web->getUrlStr();
     QCOMPARE(list.size(), 1);
     QVERIFY2(list.constFirst().startsWith(QStringLiteral("1. IPv4 ")) && list.constFirst().contains(ip), qPrintable(list.constFirst()));
+#ifndef Q_OS_LINUX // Started as a separate program
     openedUrls.clear();
     ui->actionOpenWebserver->trigger();
     QCOMPARE(openedUrls, QStringList(web->getUrl(false).toString()));
+#endif
     web->setEncrypted(true);
     QCOMPARE(web->getUrl(true).scheme(), QStringLiteral("https"));
     web->setEncrypted(false);
@@ -563,6 +567,7 @@ private slots:
     const Reply reply = get(path);
     QCOMPARE(reply.status, status);
     QVERIFY2(plain(reply.text()).contains(text), qPrintable(plain(reply.text())));
+    QCOMPARE(reply.header("content-type"), QByteArray("text/html; charset=UTF-8"));
     QVERIFY(reply.text().contains(QApplication::applicationVersion()));
   }
 
@@ -580,6 +585,7 @@ private slots:
         continue;
       const Reply reply = get(QUrl::toPercentEncoding(path, "/"));
       QVERIFY2(reply.status == 200, qPrintable(path));
+      QCOMPARE(reply.header("content-type"), QByteArray("text/html; charset=UTF-8"));
       const QRegularExpressionMatch match = VARIABLE.match(reply.text());
       QVERIFY2(!match.hasMatch(), qPrintable(path + QStringLiteral(" ") + match.captured()));
       number++;

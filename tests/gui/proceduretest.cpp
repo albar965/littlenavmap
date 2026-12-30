@@ -340,7 +340,7 @@ private slots:
       {MapAltRestriction::BETWEEN, "At or above " + a5 + " and at or below " + a7, "A 5000, B 7000", "A5000B7000ft"},
       {MapAltRestriction::ILS_AT, "ILS GS " + a7, "GS 7000", "GS7000ft"},
       {MapAltRestriction::ILS_AT_OR_ABOVE, "ILS GS " + a7, "GS 7000", "GS7000ft"}});
-    static const QRegularExpression SEPARATOR(QStringLiteral("(?<=\\d) (?=\\d)")); // Depends on system language
+    static const QRegularExpression SEPARATOR(QStringLiteral("(?<=\\d)[ ,.](?=\\d{3})")); // Depends on system language
     for(const auto& [descriptor, normal, brief, narrow] : altitudes)
     {
       MapAltRestriction restriction;

@@ -11,6 +11,7 @@
 #include "common/htmlinfobuilder.h"
 #include "common/htmlinfobuilderflags.h"
 #include "common/maptypes.h"
+#include "common/textpointer.h"
 #include "connect/connectclient.h"
 #include "connect/connectdialog.h"
 #include "fs/perf/aircraftperf.h"
@@ -322,8 +323,8 @@ private slots:
     fly(withAltitude(endPoint(middle, 3., course + 90.), CRUISE), course);
     const QString right = progress().section(QStringLiteral("Cross Track Distance:"), 1).trimmed().left(12);
     print(left % QStringLiteral(" / ") % right);
-    QVERIFY2(left.startsWith(num(3., 1) + " NM " + QChar(0x25b6)), qPrintable(left));
-    QVERIFY2(right.startsWith(num(3., 1) + " NM " + QChar(0x25c0)), qPrintable(right));
+    QVERIFY2(left.startsWith(num(3., 1) + " NM " + TextPointer::getPointerRight()), qPrintable(left));
+    QVERIFY2(right.startsWith(num(3., 1) + " NM " + TextPointer::getPointerLeft()), qPrintable(right));
 
     // More than 100 NM away
     fly(withAltitude(endPoint(middle, 150., 270.), CRUISE), 90.);

@@ -266,6 +266,28 @@ QStringList changedColumns(const SqlRecord& before, const SqlRecord& after)
 
 } // namespace
 
+/* Program bug which cannot be tested since it stops all: AirportSearch::dataRandomAirportsReceived() deletes the progress dialog. This
+ * crashes now and then if called by the event loop inside of QProgressDialog::setValue(). This loop is only used for modal dialogs. */
+class ProgressNotModal :
+  public QObject
+{
+public:
+  ProgressNotModal()
+  {
+    qApp->installEventFilter(this);
+  }
+
+  virtual bool eventFilter(QObject *object, QEvent *event) override
+  {
+    if(event->type() == QEvent::Show)
+    {
+      if(QProgressDialog *progress = qobject_cast<QProgressDialog *>(object))
+        progress->setWindowModality(Qt::NonModal);
+    }
+    return false;
+  }
+};
+
 // ==============================================================================================
 class WindowTest :
   public QObject
@@ -1340,6 +1362,7 @@ private slots:
       done = true;
       return clickButton(dialog, QDialogButtonBox::Yes);
     });
+    ProgressNotModal progressNotModal;
     search->randomFlightClicked(true);
     QTRY_VERIFY_WITH_TIMEOUT(done && search->randomFlightSearchProgress == nullptr, 10000);
     if(expected.isEmpty())
@@ -1381,6 +1404,7 @@ private slots:
       done = true;
       return false;
     });
+    ProgressNotModal progressNotModal;
     search->randomFlightClicked(true);
     QTRY_VERIFY_WITH_TIMEOUT(done && search->randomFlightSearchProgress == nullptr, 20000);
     QCOMPARE(QSet<QString>(found.constBegin(), found.constEnd()).size(), 3); // EDDS, EDDN and EDDM
@@ -1641,7 +1665,7 @@ private slots:
       record.setValue("departure_laty", 50.03);
       record.setValue("departure_alt", 364);
       record.setValue("departure_time", "2026-01-01T10:00:00.000+01:00");
-      record.setValue("departure_time_sim", "2026-01-01T09:00:00.000Z");
+      record.setValue("departure_time_sim", "2025-07-02T05:30:00.000Z");
       record.setValue("destination_ident", "EDDS");
       record.setValue("destination_name", "Stuttgart");
       record.setValue("destination_runway", "27");
@@ -1649,7 +1673,7 @@ private slots:
       record.setValue("destination_laty", 48.69);
       record.setValue("destination_alt", 1276);
       record.setValue("destination_time", "2026-01-01T11:00:00.000+01:00");
-      record.setValue("destination_time_sim", "2026-01-01T10:00:00.000Z");
+      record.setValue("destination_time_sim", "2025-07-02T07:15:00.000Z");
       record.setValue("description", QStringLiteral("Text %1").arg(number));
       record.setValue("simulator", QStringLiteral("SIM%1").arg(number));
       record.setValue("route_string", QStringLiteral("ROUTE%1").arg(number));

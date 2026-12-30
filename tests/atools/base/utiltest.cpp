@@ -409,7 +409,7 @@ private slots:
     QByteArray out; QVERIFY(!atools::zip::gzipDecompress(z.left(z.size() / 2), out)); QVERIFY(!atools::zip::gzipDecompress(data, out));
     QCOMPARE(atools::zip::gzipDecompressIf(data, QString()), data); QCOMPARE(atools::zip::gzipDecompressIf(z, QString()), data);
     const QString file = resDir() + S("/u/t.zip"), dir = resDir() + S("/u/unzip");
-    { atools::zip::ZipWriter w(file); w.addDirectory(S("d")); w.addFile(S("d/a.bin"), data); w.addFile(QString::fromUtf8("ü.txt"), QByteArray("u")); w.close(); QCOMPARE(int(w.status()), int(atools::zip::ZipWriter::NoError)); }
+    { atools::zip::ZipWriter w(file); /* Folder cannot be opened on Linux without */ w.setCreationPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner); w.addDirectory(S("d")); w.addFile(S("d/a.bin"), data); w.addFile(QString::fromUtf8("ü.txt"), QByteArray("u")); w.close(); QCOMPARE(int(w.status()), int(atools::zip::ZipWriter::NoError)); }
     atools::zip::ZipReader r(file);
     QCOMPARE(r.count(), 3); QCOMPARE(r.fileData(S("d/a.bin")), data);
 #ifdef Q_OS_WIN32

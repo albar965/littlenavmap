@@ -312,7 +312,7 @@ private slots:
     COMPARE(o.getLanguage(), QString("de-DE"));
     COMPARE(o.getSimConnectBatchSize(), 7);
     QVERIFY(o.isIncludedFilename("a.bgl") && !o.isIncludedFilename("DEM12.bgl") && !o.isIncludedFilename("obx.bgl"));
-    QVERIFY(!o.isIncludedLocalPath("Scenery/World") && !o.isIncludedLocalPath("Scenery\\World\\x") && o.isIncludedLocalPath("Scenery/Eur"));
+    QVERIFY(!o.isIncludedLocalPath("Scenery/World") && !o.isIncludedLocalPath(QDir::toNativeSeparators("Scenery/World/x")) && o.isIncludedLocalPath("Scenery/Eur"));
     QVERIFY(o.isIncludedAirportIdent("EDDF") && o.isIncludedAirportIdent("LSZT") && !o.isIncludedAirportIdent("EDXX") &&
             !o.isIncludedAirportIdent("KJFK"));
     QVERIFY(!o.isIncludedNavDbObject(type::APRON) && !o.isIncludedNavDbObject(type::PARKING) && o.isIncludedNavDbObject(type::RUNWAY));

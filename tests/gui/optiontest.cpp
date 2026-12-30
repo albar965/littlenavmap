@@ -756,7 +756,17 @@ private slots:
 
   void fonts()
   {
-    QFont font(QStringLiteral("Courier New"), 40);
+    // Use any font which is not the default one
+    QString family;
+    const QStringList families = QFontDatabase::families();
+    for(const QString& name : families)
+    {
+      if(QFontDatabase::isSmoothlyScalable(name) && QFontDatabase::isFixedPitch(name) && name != QApplication::font().family() &&
+         !QFontDatabase::isPrivateFamily(name))
+        family = name;
+    }
+    QVERIFY(!family.isEmpty());
+    QFont font(family, 40);
     otherAnswer = [&font](QDialog *dialog) -> bool {
                     QFontDialog *fontDialog = qobject_cast<QFontDialog *>(dialog);
                     if(fontDialog == nullptr)
@@ -773,7 +783,7 @@ private slots:
                            };
     options()->selectMapFontClicked();
     QCOMPARE(pointSize(options()->mapFont), 40);
-    QVERIFY2(ui->lineEditOptionsDisplayFont->text().contains(QStringLiteral("Courier New")), qPrintable(ui->lineEditOptionsDisplayFont->text()));
+    QVERIFY2(ui->lineEditOptionsDisplayFont->text().contains(family), qPrintable(ui->lineEditOptionsDisplayFont->text()));
     options()->selectProfileFontClicked();
     QCOMPARE(pointSize(options()->profileFont), 40);
     shownDialogTexts.clear();

@@ -303,7 +303,10 @@ private slots:
     NEAR(d.f("select mag_var from waypoint where ident = 'ALPHA'"), 3.4, 0.01);
     NEAR(d.f("select mag_var from waypoint where ident = 'ECHO'"), 3.4, 0.01);
     FakeSim s2;
-    s2.area("A", "Scenery/Base", {{"a.bgl", nav()}, {"magdec.bgl", magdecFile(359)}});
+    s2.area("A", "Scenery/Base", {{"a.bgl", nav()}});
+    // Name of the folder is not the same as "scenery" on Linux
+    QDir().mkpath(s2.path("Scenery/Base/Scenery"));
+    writeFile(s2.path("Scenery/Base/Scenery/magdec.bgl"), magdecFile(359));
     NavDatabaseOptions o = s2.options();
     NavDatabaseErrors e;
     Db d2;
