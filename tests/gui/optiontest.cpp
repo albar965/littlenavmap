@@ -245,6 +245,14 @@ private slots:
                      if(dialog == options())
                        return true; // Leave open
                      QMessageBox *box = qobject_cast<QMessageBox *>(dialog);
+                     if(box != nullptr && box->text().contains(QStringLiteral("Error downloading or reading wind data")))
+                     {
+                       // Changed addresses are used by a timer which can show this message at any time later
+                       shownDialogTexts.removeLast();
+                       if(box->icon() == QMessageBox::Critical)
+                         shownErrorTexts.removeLast();
+                       return false;
+                     }
                      if(box != nullptr && box->button(messageButton) != nullptr)
                      {
                        box->button(messageButton)->click();
@@ -1079,7 +1087,7 @@ private slots:
     }
     else
     {
-      QCOMPARE(shownDialogTexts.size(), 2);
+      QVERIFY2(shownDialogTexts.size() == 2, qPrintable(shownDialogTexts.join(QStringLiteral(" | "))));
       QCOMPARE(shownDialogTexts.constLast(), message);
       QCOMPARE(values, QStringList({"old", "old", "old"}));
     }

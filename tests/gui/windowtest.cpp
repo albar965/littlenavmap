@@ -266,6 +266,12 @@ QStringList changedColumns(const SqlRecord& before, const SqlRecord& after)
 
 } // namespace
 
+/* Program crashes in some tests as long as the bugs are not fixed. Set GUITEST_CRASHING=1 to run these. */
+bool testCrashing()
+{
+  return qEnvironmentVariableIntValue("GUITEST_CRASHING") == 1;
+}
+
 /* Program bug which cannot be tested since it stops all: AirportSearch::dataRandomAirportsReceived() deletes the progress dialog. This
  * crashes now and then if called by the event loop inside of QProgressDialog::setValue(). This loop is only used for modal dialogs. */
 class ProgressNotModal :
@@ -274,7 +280,8 @@ class ProgressNotModal :
 public:
   ProgressNotModal()
   {
-    qApp->installEventFilter(this);
+    if(!testCrashing())
+      qApp->installEventFilter(this);
   }
 
   virtual bool eventFilter(QObject *object, QEvent *event) override
@@ -628,6 +635,26 @@ private slots:
       first.append(textTable->cellAt(row, 0).firstCursorPosition().block().text());
     QCOMPARE(first, QStringList({"Ident", "EDDF", "WAYAA", "EDDM"}));
     table->selectAll();
+  }
+
+  /* Print button and preview are available if no column is selected */
+  void printTableWithoutColumns()
+  {
+    if(!testCrashing())
+      QSKIP("Program crashes in RouteController::flightplanTableAsTextTable()");
+    QVERIFY(loadRoute(QStringLiteral("EDDF WAYAA EDDM")));
+    PrintDialog *print = mainWindow()->printSupport->printDialog;
+    print->setRouteTableColumns(routeController()->getAllRouteColumns());
+    QTableWidget *table = printUi()->tableWidgetPrintFlightplanCols;
+    table->clearSelection();
+    print->saveState();
+    QCOMPARE(print->getSelectedRouteTableColumns().count(true), 0);
+    QTextDocument document;
+    QTextCursor cursor(&document);
+    routeController()->flightplanTableAsTextTable(cursor, print->getSelectedRouteTableColumns(), 10.f);
+    QVERIFY(document.isEmpty());
+    table->selectAll();
+    print->saveState();
   }
 
   void printTextSize()
