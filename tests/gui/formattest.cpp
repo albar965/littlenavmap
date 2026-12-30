@@ -374,7 +374,15 @@ private slots:
       fmt.save(plan, file);
       Flightplan loaded;
       QCOMPARE(IO.load(loaded, file), fmt.format);
-      differences = compare(plan, loaded, fmt);
+      Flightplan expected = plan;
+      if(fmt.format == pln::GARMIN_FPL && planName == QLatin1String("twice"))
+      {
+        // Second waypoint having the same name is saved as a user defined waypoint
+        FlightplanEntry& renamed = expected[expected.size() - 2];
+        renamed.setIdent(QStringLiteral("UPT01"));
+        renamed.setWaypointType(entry::USER);
+      }
+      differences = compare(expected, loaded, fmt);
     }
     catch(const std::exception& e)
     {
