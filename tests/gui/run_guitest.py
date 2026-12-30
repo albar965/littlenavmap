@@ -28,6 +28,10 @@ AIRPORTS = {"EDDF": ("Frankfurt", 8.57, 50.03, 364), "EDDS": ("Stuttgart", 9.22,
             "EDDN": ("Nuremberg", 11.08, 49.50, 1046), "EDDM": ("Munich", 11.79, 48.35, 1486)}
 
 
+# Waypoints between Frankfurt and Munich. The first three are connected by an airway.
+WAYPOINTS = {"WAYAA": (9.0, 49.9), "WAYBB": (9.3, 49.8), "WAYCC": (9.6, 49.7), "WAYDD": (9.9, 49.6)}
+
+
 def insert(db: sqlite3.Connection, table: str, **values):
     """Insert a row and fill all other required columns with simple values"""
     for _, name, sql_type, not_null, default, key in db.execute(f"pragma table_info({table})").fetchall():
@@ -63,6 +67,21 @@ def create_database(settings: Path, atools: Path, simulator: str, age_days: int)
                width=150, heading=90, pattern_altitude=1000, altitude=altitude, lonx=lonx, laty=laty,
                primary_lonx=lonx - 0.02, primary_laty=laty, secondary_lonx=lonx + 0.02, secondary_laty=laty)
 
+    for i, (ident, (lonx, laty)) in enumerate(WAYPOINTS.items(), 1):
+        insert(db, "waypoint", waypoint_id=i, file_id=1, ident=ident, name=ident, region="ED", type="WN", num_victor_airway=1,
+               num_jet_airway=0, mag_var=0, lonx=lonx, laty=laty)
+    insert(db, "vor", vor_id=1, file_id=1, ident="VOA", name="Test VOR", region="ED", type="H", frequency=112500, range=130,
+           mag_var=0, dme_only=0, lonx=10.2, laty=49.5)
+    insert(db, "ndb", ndb_id=1, file_id=1, ident="NDA", name="Test NDB", region="ED", type="HH", frequency=35000, range=50,
+           mag_var=0, lonx=10.5, laty=49.2)
+    fixes = list(WAYPOINTS.values())
+    for i in (1, 2):
+        (from_lonx, from_laty), (to_lonx, to_laty) = fixes[i - 1:i + 1]
+        insert(db, "airway", airway_id=i, airway_name="Y163", airway_type="B", airway_fragment_no=1, sequence_no=i,
+               from_waypoint_id=i, to_waypoint_id=i + 1, direction="N", minimum_altitude=5000, maximum_altitude=0,
+               left_lonx=from_lonx, top_laty=from_laty, right_lonx=to_lonx, bottom_laty=to_laty,
+               from_lonx=from_lonx, from_laty=from_laty, to_lonx=to_lonx, to_laty=to_laty)
+
     # SID runway 09, ONEAA, TWOAA with transition TWOAA, ENDAA
     insert(db, "approach", approach_id=1, airport_id=1, runway_end_id=1, airport_ident="EDDF", runway_name="09", arinc_name="RW09",
            type="GPS", suffix="D", has_gps_overlay=1, fix_type="WAYPOINT", fix_ident="SIDAA")
@@ -97,7 +116,7 @@ def run(scenario: str, program: Path, atools: Path, out: Path) -> tuple:
 
     if scenario == "olddatabase":
         create_database(settings, atools, "XP12", 61)
-    elif scenario in ("bugs", "commands"):
+    elif scenario in ("bugs", "commands", "formats"):
         create_database(settings, atools, "MSFS24", 1)
         # Not the first start and note about donations was hidden 200 days ago
         (settings / "little_navmap.ini").write_text(
@@ -125,7 +144,7 @@ def run(scenario: str, program: Path, atools: Path, out: Path) -> tuple:
     report = [f"===== Scenario {scenario}, exit code {code}"]
     report += [line for line in text.splitlines()
                if re.match(r"(PASS|FAIL!|XFAIL|XPASS|SKIP|QFATAL|Totals|\s+(Loc:|Actual|Expected)|GUITEST|.*GUITEST |CUT)", line)
-               and not re.match(r"PASS.*(CommandTest::command\(|GuiTest::)", line)]
+               and not re.match(r"PASS.*(CommandTest::command\(|FormatTest::|GuiTest::)", line)]
     commands = re.findall(r"^COMMAND (\w+)", text, re.M)
     if commands and "GUITEST finished" not in text:
         report.append(f"FAIL!  : Program crashed or stopped responding after command {commands[-1]}")
@@ -144,7 +163,7 @@ def main() -> int:
             shutil.copy(file, translations / f"{program.stem}_{language}.qm")
             languages.append(language)
 
-    scenarios = ["commands", "bugs", "start", "olddatabase"] + [f"language_{language}" for language in languages]
+    scenarios = ["commands", "bugs", "formats", "start", "olddatabase"] + [f"language_{language}" for language in languages]
     if len(sys.argv) > 4:
         scenarios = sys.argv[4:]
     with ThreadPoolExecutor(max_workers=4) as pool:

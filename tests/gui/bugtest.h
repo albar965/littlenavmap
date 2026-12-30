@@ -31,4 +31,7 @@ QObject *createBugTest();
 /* Defined in commandtest.cpp */
 QObject *createCommandTest();
 
+/* Defined in formattest.cpp */
+QObject *createFormatTest();
+
 #endif // BUGTEST_H

@@ -763,7 +763,7 @@ guitest {
   CONFIG += console
   CONFIG -= app_bundle
   SOURCES -= src/main.cpp
-  SOURCES += tests/gui/guitest.cpp tests/gui/bugtest.cpp tests/gui/commandtest.cpp
+  SOURCES += tests/gui/guitest.cpp tests/gui/bugtest.cpp tests/gui/commandtest.cpp tests/gui/formattest.cpp
   HEADERS += tests/gui/bugtest.h
   INCLUDEPATH += $$PWD/tests/gui
   # Tests call private methods
