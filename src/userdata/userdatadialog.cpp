@@ -283,7 +283,7 @@ void UserdataDialog::recordToDialog()
   if(!record->value("last_edit_timestamp").isNull())
     ui->labelUserdataLastChangeDateTime->setText(QLocale().toString(record->value("last_edit_timestamp").toDateTime()));
   else
-    ui->labelUserdataFilepath->setText(tr("-"));
+    ui->labelUserdataLastChangeDateTime->setText(tr("-"));
 
   if(!record->value("import_file_path").isNull())
   {
@@ -333,6 +333,10 @@ void UserdataDialog::dialogToRecord()
     {
       record->remove("lonx");
       record->remove("laty");
+
+      // Keep flag for temporary userpoints since there is no widget for it
+      if(record->contains("temp"))
+        record->remove("temp");
     }
   }
 

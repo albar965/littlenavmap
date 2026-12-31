@@ -1365,8 +1365,10 @@ void SearchBaseTable::contextMenu(const QPoint& point)
     }
     else
     {
-      ui->actionLogdataEdit->setText(tr("&Edit Logbook Entry %1 ...").arg(objectText));
-      ui->actionLogdataDelete->setText(tr("&Delete Logbook Entry %1").arg(objectText));
+      // Use text without type since this is already part of the menu item
+      const QString logText = result.hasLogEntries() ? map::logEntryTextShort(result.logbookEntries.constFirst()) : objectText;
+      ui->actionLogdataEdit->setText(tr("&Edit Logbook Entry %1 ...").arg(logText));
+      ui->actionLogdataDelete->setText(tr("&Delete Logbook Entry %1").arg(logText));
     }
 
     // Logbook open or save attached files sub menu =====================================
@@ -1466,8 +1468,11 @@ void SearchBaseTable::contextMenu(const QPoint& point)
     }
     else
     {
-      ui->actionUserdataEdit->setText(tr("&Edit Userpoint %1 ...").arg(objectText));
-      ui->actionUserdataDelete->setText(tr("&Delete Userpoint %1").arg(objectText));
+      // Use text without type since this is already part of the menu item
+      const QString userText = result.hasUserpoints() ?
+                               map::userpointShortText(result.userpoints.constFirst(), NAVAID_NAMES_ELIDE) : objectText;
+      ui->actionUserdataEdit->setText(tr("&Edit Userpoint %1 ...").arg(userText));
+      ui->actionUserdataDelete->setText(tr("&Delete Userpoint %1").arg(userText));
     }
 
     ui->actionUserdataEdit->setDisabled(selectedRows == 0);

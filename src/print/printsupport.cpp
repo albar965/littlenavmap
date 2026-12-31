@@ -153,7 +153,7 @@ void PrintSupport::setPrintTextSize(int percent)
   if(font.pointSize() != -1)
     font.setPointSizeF(font.pointSizeF() * percent / 100.f);
   else if(font.pixelSize() != -1)
-    font.setPixelSize(font.pixelSize() * static_cast<int>(percent / 100.f));
+    font.setPixelSize(std::max(1, atools::roundToInt(font.pixelSize() * percent / 100.f)));
   else
     qWarning() << "Unable to set font size";
 
@@ -250,10 +250,13 @@ void PrintSupport::addAirport(QTextCursor& cursor, const map::MapAirport& airpor
   prt::PrintFlightplanOpts opts = printDialog->getPrintOptions();
   bool newPage = opts & prt::NEW_PAGE;
 
+  // Needed for overview and weather
+  if(departure ? (opts& (prt::DEPARTURE_OVERVIEW | prt::DEPARTURE_WEATHER)) : (opts & (prt::DESTINATION_OVERVIEW | prt::DESTINATION_WEATHER)))
+    mainWindow->getWeatherContextHandler()->buildWeatherContextInfo(weatherContext, airport);
+
   HtmlBuilder html(mapcolors::mapPrintRowColor, mapcolors::mapPrintRowColorAlt);
   if(departure ? (opts& prt::DEPARTURE_OVERVIEW) : (opts & prt::DESTINATION_OVERVIEW))
   {
-    mainWindow->getWeatherContextHandler()->buildWeatherContextInfo(weatherContext, airport);
     if(!newPage)
       html.hr();
     html.h2(tr("%1 Airport").arg(prefix));

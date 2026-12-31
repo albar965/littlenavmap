@@ -2005,7 +2005,7 @@ void HtmlInfoBuilder::airportMsaTextInternal(const map::MapAirportMsa& msa, atoo
   html.row2(tr("Radius:"), Unit::distNm(msa.radius));
 
   if(verbose)
-    html.row2(tr("Bearing and alt. units:"), msa.trueBearing ? tr("°T, ") : tr("°M, ") % Unit::getUnitAltStr());
+    html.row2(tr("Bearing and alt. units:"), (msa.trueBearing ? tr("°T, ") : tr("°M, ")) % Unit::getUnitAltStr());
 
   if(info)
     html.row2(tr("Magnetic declination:"), map::magvarText(msa.nav.magvar));
@@ -2610,9 +2610,6 @@ void HtmlInfoBuilder::holdingTextInternal(const MapHolding& holding, HtmlBuilder
                   tr("%1 %2").arg(completeStr, atools::almostEqual(complete, 1.f) ? tr("Minute") : tr("Minutes")));
     }
   }
-
-  if(verbose || info)
-    html.row2If(tr("Turn:"), holding.turnLeft ? tr("Left") : tr("Right"));
 
   bool estimated = false;
   float dist = holding.distance(&estimated);
@@ -4015,7 +4012,12 @@ void HtmlInfoBuilder::aircraftOnlineText(const atools::fs::sc::SimConnectAircraf
     html.row2If(tr("Name:"), onlineRec.valueStr("name"));
     html.row2If(tr("Server:"), onlineRec.valueStr("server"));
     html.row2If(tr("Connection Time:"), locale.toString(onlineRec.valueDateTime("connection_time")));
-    html.row2If(tr("Simulator:"), atools::fs::online::simulatorText(onlineRec.valueInt("simulator")));
+
+    // Number in old format or text like "MS2020" in JSON
+    bool simulatorIsNumber = false;
+    const QString simulatorStr = onlineRec.valueStr("simulator");
+    const int simulatorNum = simulatorStr.toInt(&simulatorIsNumber);
+    html.row2If(tr("Simulator:"), simulatorIsNumber ? atools::fs::online::simulatorText(simulatorNum) : simulatorStr);
     html.tableEnd();
 
     // Flight plan information =================================================================
@@ -4657,9 +4659,9 @@ void HtmlInfoBuilder::aircraftProgressText(const atools::fs::sc::SimConnectAircr
             html.id(pid::NEXT_DIST_TIME_ARR).row2(strJoinHdr(distTimeHeader), strJoinVal(distTimeStr), ahtml::NO_ENTITIES);
 
             if(timeToNextValid)
-              html.id(pid::TOD_TIME_REAL).row2(tr("Arrival Real Local Time:"),
-                                               locale.toString(QDateTime::currentDateTime().
-                                                               addSecs(atools::roundToInt(fuelTime.timeToNext * 3600.f))));
+              html.id(pid::NEXT_TIME_REAL).row2(tr("Arrival Real Local Time:"),
+                                                locale.toString(QDateTime::currentDateTime().
+                                                                addSecs(atools::roundToInt(fuelTime.timeToNext * 3600.f))));
           }
 
           // Next leg - altitude ====================================================

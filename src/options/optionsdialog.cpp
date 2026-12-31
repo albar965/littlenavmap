@@ -3203,6 +3203,8 @@ void OptionsDialog::optionDataToWidgets(const OptionData& data)
   ui->checkBoxOptionsMapTooltipUser->setChecked(data.displayTooltipOptions.testFlag(optsd::TOOLTIP_MARKS));
   ui->checkBoxOptionsMapTooltipTrail->setChecked(data.displayTooltipOptions.testFlag(optsd::TOOLTIP_AIRCRAFT_TRAIL));
 
+  ui->checkBoxOptionsMapClickUserAircraft->setChecked(data.displayClickOptions.testFlag(optsd::CLICK_AIRCRAFT_USER));
+  ui->checkBoxOptionsMapClickAiAircraft->setChecked(data.displayClickOptions.testFlag(optsd::CLICK_AIRCRAFT_AI));
   ui->checkBoxOptionsMapClickAirport->setChecked(data.displayClickOptions.testFlag(optsd::CLICK_AIRPORT));
   ui->checkBoxOptionsMapClickAirportProcs->setChecked(data.displayClickOptions.testFlag(optsd::CLICK_AIRPORT_PROC));
   ui->checkBoxOptionsMapClickNavaid->setChecked(data.displayClickOptions.testFlag(optsd::CLICK_NAVAID));

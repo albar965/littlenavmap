@@ -1343,7 +1343,7 @@ void LogdataController::gpxSaveAs(atools::sql::SqlRecord *record, QWidget *paren
     QString filename = dialog->saveFileDialog(
       tr("Save GPX"),
       tr("GPX Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_GPX),
-      "lnmpln", "Route/Gpx", atools::documentsDir(), defaultFilename);
+      "gpx", "Route/Gpx", atools::documentsDir(), defaultFilename);
 
     if(!filename.isEmpty())
     {

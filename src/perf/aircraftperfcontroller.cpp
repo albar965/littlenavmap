@@ -295,6 +295,10 @@ void AircraftPerfController::loadAndMerge()
     }
     fileHistory->addFile(perfFile);
 
+    // Dialog expects lbs
+    if(perfFrom.useFuelAsVolume())
+      perfFrom.fromGalToLbs();
+
     PerfMergeDialog dialog(mainWindow, perfFrom, *perf, true /* show all */);
     if(dialog.exec() == QDialog::Accepted)
     {

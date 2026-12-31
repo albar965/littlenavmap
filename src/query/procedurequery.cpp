@@ -1157,7 +1157,7 @@ void ProcedureQuery::processArtificialLegs(proc::MapProcedureLegs& legs, const m
         if(legs.mapType & proc::PROCEDURE_STAR_TRANSITION)
         {
           startLeg.mapType = proc::PROCEDURE_STAR_TRANSITION;
-          legs.procedureLegs.prepend(startLeg);
+          legs.transitionLegs.prepend(startLeg);
         }
         else if(legs.mapType & proc::PROCEDURE_STAR)
         {
@@ -1255,7 +1255,8 @@ void ProcedureQuery::processArtificialLegs(proc::MapProcedureLegs& legs, const m
         vectorLeg.procedureId = legs.ref.procedureId;
         vectorLeg.transitionId = legs.ref.transitionId;
 
-        vectorLeg.mapType = legs.mapType;
+        // Belongs to the same part of the procedure as the next leg
+        vectorLeg.mapType = nextLeg.mapType;
         vectorLeg.type = proc::VECTORS;
 
         // Use a generated id base on the previous leg id
@@ -1271,11 +1272,14 @@ void ProcedureQuery::processArtificialLegs(proc::MapProcedureLegs& legs, const m
         vectorLeg.theta = map::INVALID_COURSE_VALUE;
         vectorLeg.rho = map::INVALID_DISTANCE_VALUE;
         vectorLeg.magvar = nextLeg.magvar;
-        vectorLeg.missed = vectorLeg.flyover =
-          vectorLeg.trueCourse = vectorLeg.intercept =
-            vectorLeg.disabled = vectorLeg.malteseCross = false;
+        vectorLeg.missed = nextLeg.missed;
+        vectorLeg.flyover = vectorLeg.trueCourse = vectorLeg.intercept = vectorLeg.disabled = vectorLeg.malteseCross = false;
 
-        atools::insertInto(legs.procedureLegs, i + 1, vectorLeg);
+        // Index above covers both lists - transition is first except for departures
+        if(nextLeg.isAnyTransition())
+          atools::insertInto(legs.transitionLegs, legs.mapType & proc::PROCEDURE_SID_ALL ? i + 1 - legs.procedureLegs.size() : i + 1, vectorLeg);
+        else
+          atools::insertInto(legs.procedureLegs, legs.mapType & proc::PROCEDURE_SID_ALL ? i + 1 : i + 1 - legs.transitionLegs.size(), vectorLeg);
       } // if(nextLeg.type == proc::INITIAL_FIX && ...
     } // for(int i = legs.size() - 2; i >= 0; i--)
   } // if(!legs.isEmpty() && addArtificialLegs)

@@ -95,6 +95,7 @@ void messages::resetAllMessages()
   settings.setValue(lnm::ACTIONS_SHOW_DELETE_TRAIL, true);
   settings.setValue(lnm::ACTIONS_SHOW_DISCONNECT_INFO, true);
   settings.setValue(lnm::ACTIONS_SHOW_INSTALL_DIRS, true);
+  settings.setValue(lnm::ACTIONS_SHOW_EXPORT_WRONG_DATABASE, true);
   settings.setValue(lnm::ACTIONS_SHOW_LOAD_FLP_WARN, true);
   settings.setValue(lnm::ACTIONS_SHOW_LOAD_ALT_WARN, true);
   settings.setValue(lnm::ACTIONS_SHOW_LOAD_ALT_CORRECTED, true);
