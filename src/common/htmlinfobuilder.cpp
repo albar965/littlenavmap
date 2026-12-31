@@ -3522,7 +3522,7 @@ void HtmlInfoBuilder::airwayText(const MapAirway& airway, HtmlBuilder& html, con
     return;
 
   if(isAirway)
-    navaidTitle(html, tr("Airway: ") % airway.name % tr(" ") % map::airwayTrackTypeToString(airway.airwayTrackType));
+    navaidTitle(html, tr("Airway: ") % airway.name % tr(" "));
   else
     navaidTitle(html, tr("Track: ") % airway.name % tr(" ") % map::airwayTrackTypeToString(airway.airwayTrackType));
 
@@ -3535,14 +3535,6 @@ void HtmlInfoBuilder::airwayText(const MapAirway& airway, HtmlBuilder& html, con
   }
 
   html.table();
-
-  if(isAirway)
-  {
-    if(info)
-      html.row2If(tr("Route type:"), map::airwayRouteTypeToString(airway.routeType));
-  }
-  else
-    html.row2If(tr("Track type:"), map::airwayTrackTypeToString(airway.airwayTrackType));
 
   WaypointTrackQuery *waypointQuery = queries->getWaypointTrackQuery();
   map::MapWaypoint from = waypointQuery->getWaypointById(airway.fromWaypointId);
@@ -3570,12 +3562,22 @@ void HtmlInfoBuilder::airwayText(const MapAirway& airway, HtmlBuilder& html, con
     tempHtml.text(tr("%1%2%3").arg(identRegionText(from.ident, from.region), connector, identRegionText(to.ident, to.region)));
 
   if(airway.direction != map::DIR_BOTH)
-    html.row2(tr("Segment One-way:"), tempHtml.getHtml(), ahtml::NO_ENTITIES);
+    html.row2(tr("One-way:"), tempHtml.getHtml(), ahtml::NO_ENTITIES);
   else
     html.row2(tr("Segment:"), tempHtml.getHtml(), ahtml::NO_ENTITIES);
 
+  if(isAirway)
+  {
+    html.row2If(tr("Type:"), map::airwayTrackTypeToString(airway.airwayTrackType));
+    if(info)
+      html.row2If(tr("Route type:"), map::airwayRouteTypeToString(airway.routeType));
+  }
+  else
+    html.row2If(tr("Track type:"), map::airwayTrackTypeToString(airway.airwayTrackType));
+
+
   QString altTxt = map::airwayAltText(airway);
-  html.row2If(tr("Altitude for this segment:"), altTxt);
+  html.row2If(tr("Altitude:"), altTxt);
 
   if(!airway.altitudeLevelsEast.isEmpty())
   {
@@ -3593,7 +3595,7 @@ void HtmlInfoBuilder::airwayText(const MapAirway& airway, HtmlBuilder& html, con
   }
 
   if(verbose)
-    html.row2(tr("Segment length:"), Unit::distMeter(airway.from.distanceMeterTo(airway.to)));
+    html.row2(tr("Length:"), Unit::distMeter(airway.from.distanceMeterTo(airway.to)));
 
   atools::sql::SqlRecord trackMeta;
   if(info)
@@ -3639,7 +3641,7 @@ void HtmlInfoBuilder::airwayText(const MapAirway& airway, HtmlBuilder& html, con
                        arg(mapTypeToTooltip(airwayWaypoint.waypoint.type, QStringLiteral("show"))), LINK_FLAGS);
       }
 
-      html.row2(tr("Waypoints Ident/Region:"), tempLinkHtml.getHtml(), ahtml::NO_ENTITIES);
+      html.row2(tr("Waypoints Ident/Region for full airway:"), tempLinkHtml.getHtml(), ahtml::NO_ENTITIES);
     }
   }
   html.tableEnd();

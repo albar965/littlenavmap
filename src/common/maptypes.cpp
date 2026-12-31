@@ -1182,13 +1182,13 @@ QString airwayTrackTypeToShortString(MapAirwayTrackType type)
       return QObject::tr("P", "Oceanic track type");
 
     case map::AIRWAY_VICTOR:
-      return QObject::tr("L", "Oceanic track type");
+      return QObject::tr("L", "Airway type");
 
     case map::AIRWAY_JET:
-      return QObject::tr("H", "Oceanic track type");
+      return QObject::tr("H", "Airway type");
 
     case map::AIRWAY_BOTH:
-      return QObject::tr("B", "Oceanic track type");
+      return QObject::tr("B", "Airway type");
 
   }
   return QString();
@@ -1208,13 +1208,13 @@ QString airwayTrackTypeToString(MapAirwayTrackType type)
       return QObject::tr("PACOTS", "Oceanic track system name");
 
     case map::AIRWAY_VICTOR:
-      return QObject::tr("Low", "Oceanic track system name");
+      return QObject::tr("Low", "Airway type");
 
     case map::AIRWAY_JET:
-      return QObject::tr("High", "Oceanic track system name");
+      return QObject::tr("High", "Airway type");
 
     case map::AIRWAY_BOTH:
-      return QObject::tr("Both", "Oceanic track system name");
+      return QObject::tr("Both", "Airway type");
 
   }
   return QString();
