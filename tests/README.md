@@ -7,6 +7,8 @@ Tests for Little Navmap and atools based on [Qt Test](https://doc.qt.io/qt-6/qtt
 | `gui`    | Starts the whole program and tests menus, windows, options, search, flight plans, procedures, scenery loading, web server, online networks and flights with simulated data. |
 | `atools` | Console tests for the library atools: geometry, SQL, weather, scenery files and databases. |
 
+All tests are listed with a short explanation in [English](TESTS.md) and [German](TESTS.de.md).
+
 The program itself is not changed. The lines in `littlenavmap.pro` are only used with `CONFIG+=guitest`.
 An installed Little Navmap is not touched since the tests use their own settings, database, log and cache folders.
 
