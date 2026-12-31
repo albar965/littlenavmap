@@ -10,6 +10,5 @@
 
 # Checklist
 
-- [ ] I confirm the code is not AI generated
 - [ ] I have performed a self-review of my own code
 - [ ] The changes have been tested by me
