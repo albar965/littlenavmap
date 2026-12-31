@@ -1565,8 +1565,7 @@ void ProcedureQuery::processLegsDistanceAndCourse(proc::MapProcedureLegs& legs) 
 
     if(!leg.line.isValid() && verbose)
       qWarning() << "leg line for leg is invalid" << leg;
-
-    // ===========================================================
+    // ================================================================================================
     else if(leg.isInitialFix())
     {
       leg.calculatedDistance = 0.f;
@@ -1588,6 +1587,7 @@ void ProcedureQuery::processLegsDistanceAndCourse(proc::MapProcedureLegs& legs) 
       }
       leg.geometry << leg.line.getPos1() << leg.line.getPos2();
     }
+    // ================================================================================================
     else if(contains(type, {proc::ARC_TO_FIX, proc::CONSTANT_RADIUS_ARC}))
     {
       if(leg.recFixPos.isValid())
@@ -1598,6 +1598,8 @@ void ProcedureQuery::processLegsDistanceAndCourse(proc::MapProcedureLegs& legs) 
           line = Line(leg.interceptPos, leg.line.getPos2());
         else
           line = leg.line;
+
+        adaptMissedToMissedApproachPoint(legs, &line, i);
 
         // Build geometry
         ageo::calcArcLength(line, leg.recFixPos, leg.turnDirection == QStringLiteral("L"), &leg.calculatedDistance, &leg.geometry);
@@ -1622,7 +1624,7 @@ void ProcedureQuery::processLegsDistanceAndCourse(proc::MapProcedureLegs& legs) 
           qWarning() << "ARC_TO_FIX or CONSTANT_RADIUS_ARC has invalid recommended fix" << leg;
       }
     }
-    // ===========================================================
+    // ================================================================================================
     else if(type == proc::COURSE_TO_FIX || type == proc::CUSTOM_APP_RUNWAY || type == proc::CUSTOM_DEP_END)
     {
       const proc::MapProcedureLeg *prevLeg2 = i > 1 ? &legs[i - 2] : nullptr;
@@ -1639,6 +1641,8 @@ void ProcedureQuery::processLegsDistanceAndCourse(proc::MapProcedureLegs& legs) 
           leg.geometry << prevLeg->line.getPos2() << leg.line.getPos1() << leg.line.getPos2();
       }
 
+      adaptMissedToMissedApproachPoint(legs, nullptr, i);
+
       if(departureLeg)
       {
         // Remove duplicates to get correct insert position
@@ -1649,7 +1653,7 @@ void ProcedureQuery::processLegsDistanceAndCourse(proc::MapProcedureLegs& legs) 
       // Calculate distance based on geometry and course based on last segment in geometry
       calcLegDistanceAndCourse(leg);
     }
-    // ===========================================================
+    // ================================================================================================
     else if(type == proc::PROCEDURE_TURN)
     {
       // Distance is towards turn point
@@ -1660,21 +1664,26 @@ void ProcedureQuery::processLegsDistanceAndCourse(proc::MapProcedureLegs& legs) 
 
       leg.geometry << leg.line.getPos1() << leg.line.getPos2();
     }
-    // ===========================================================
+    // ================================================================================================
     else if(contains(type, {proc::COURSE_TO_ALTITUDE, proc::FIX_TO_ALTITUDE,
                             proc::HEADING_TO_ALTITUDE_TERMINATION,
                             proc::FROM_FIX_TO_MANUAL_TERMINATION, proc::HEADING_TO_MANUAL_TERMINATION}))
     {
+      adaptMissedToMissedApproachPoint(legs, nullptr, i);
+
       leg.geometry << leg.line.getPos1() << leg.line.getPos2();
+
       if(departureLeg)
         leg.geometry.insert(1, legs.getDeparturePositionOther());
 
       // Calculate distance based on geometry and course based on last segment in geometry
       calcLegDistanceAndCourse(leg);
     }
-    // ===========================================================
+    // ================================================================================================
     else if(type == proc::TRACK_FROM_FIX_FROM_DISTANCE)
     {
+      adaptMissedToMissedApproachPoint(legs, nullptr, i);
+
       leg.calculatedTrueCourse = normalizeCourse(leg.line.angleDeg());
       leg.geometry << leg.line.getPos1() << leg.line.getPos2();
       if(departureLeg)
@@ -1688,7 +1697,7 @@ void ProcedureQuery::processLegsDistanceAndCourse(proc::MapProcedureLegs& legs) 
       // Leave distance given by procedure leg
       leg.calculatedDistance = leg.distance;
     }
-    // ===========================================================
+    // ================================================================================================
     else if(contains(type, {proc::HOLD_TO_MANUAL_TERMINATION, proc::HOLD_TO_FIX, proc::HOLD_TO_ALTITUDE}))
     {
       leg.calculatedDistance = meterToNm(leg.line.lengthMeter());
@@ -1707,6 +1716,7 @@ void ProcedureQuery::processLegsDistanceAndCourse(proc::MapProcedureLegs& legs) 
       leg.holdLine.setPos2(leg.line.getPos1());
       leg.holdLine.setPos1(leg.line.getPos1().endpoint(nmToMeter(segmentLength), opposedCourseDeg(leg.calculatedTrueCourse)));
     }
+    // ================================================================================================
     else if(contains(type, {proc::TRACK_FROM_FIX_TO_DME_DISTANCE, proc::COURSE_TO_DME_DISTANCE,
                             proc::HEADING_TO_DME_DISTANCE_TERMINATION,
                             proc::COURSE_TO_RADIAL_TERMINATION, proc::HEADING_TO_RADIAL_TERMINATION,
@@ -1714,6 +1724,8 @@ void ProcedureQuery::processLegsDistanceAndCourse(proc::MapProcedureLegs& legs) 
                             proc::COURSE_TO_INTERCEPT, proc::HEADING_TO_INTERCEPT,
                             proc::DIRECT_TO_RUNWAY, proc::CUSTOM_DEP_RUNWAY, proc::CIRCLE_TO_LAND, proc::STRAIGHT_IN}))
     {
+      adaptMissedToMissedApproachPoint(legs, nullptr, i);
+
       leg.geometry << leg.line.getPos1() << leg.line.getPos2();
       if(departureLeg)
         leg.geometry.insert(1, legs.getDeparturePositionOther());
@@ -1752,6 +1764,29 @@ void ProcedureQuery::processLegsDistanceAndCourse(proc::MapProcedureLegs& legs) 
       legs.missedDistance += leg.calculatedDistance;
 
     leg.geometry.removeDuplicates();
+  }
+}
+
+void ProcedureQuery::adaptMissedToMissedApproachPoint(proc::MapProcedureLegs& legs, atools::geo::Line *line, int i) const
+{
+  proc::MapProcedureLeg& leg = legs[i];
+  const proc::MapProcedureLeg *prevLeg = i > 0 ? &legs[i - 1] : nullptr;
+
+  // If this is the transition from approach to missed and the last leg is from MAP to runway
+  if(prevLeg != nullptr && !prevLeg->isMissed() && prevLeg->isStraightIn() && leg.isMissed())
+  {
+    // Find the missed approach point by going back
+    for(int idx = i; idx >= 0; --idx)
+    {
+      if(legs.at(idx).isMissedApproachPoint())
+      {
+        // Set the start of the missed approach to the MAP
+        leg.line.setPos1(legs.at(idx).line.getPos2());
+
+        if(line != nullptr)
+          *line = leg.line;
+      }
+    }
   }
 }
 

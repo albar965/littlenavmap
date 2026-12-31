@@ -26,7 +26,7 @@
 
 namespace atools {
 namespace geo {
-
+class Line;
 class Rect;
 class Pos;
 }
@@ -42,7 +42,6 @@ struct MapProcedureLegs;
 }
 
 namespace map {
-
 struct MapRunway;
 struct MapAirport;
 struct MapRunwayEnd;
@@ -291,6 +290,9 @@ private:
                        const map::MapRunwayEnd& runwayEnd) const;
 
   QString bestAirportIdent(const map::MapAirport& airport);
+
+  /* Set the start of the missed approach to the MAP */
+  void adaptMissedToMissedApproachPoint(proc::MapProcedureLegs& legs, atools::geo::Line *line, int i) const;
 
   atools::sql::SqlDatabase *dbNav;
   atools::sql::SqlQuery *procedureLegQuery = nullptr, *transitionLegQuery = nullptr,
