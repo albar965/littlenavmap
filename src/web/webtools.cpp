@@ -54,7 +54,7 @@ QString Parameter::asEnum(const QString& key, const QString& defaultValue, const
   {
     if(verbose)
       qWarning() << Q_FUNC_INFO << "Wrong enum value for" << key << ":" << str << "allowed" << allowed;
-    return str;
+    return defaultValue;
   }
 }
 

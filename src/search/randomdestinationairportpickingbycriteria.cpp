@@ -115,16 +115,13 @@ destinationsEnd:
 
 int RandomDestinationAirportPickingByCriteria::binary_search(int searchFor, int *inArray, int arrayLength)
 {
-  int toIndex = arrayLength - 1;
-  arrayLength >>= 1; // arrayLength becomes the half way length from fromIndex to toIndex
-  int fromIndex = 0;
+  int fromIndex = 0, toIndex = arrayLength - 1;
 
   while(fromIndex <= toIndex)
   {
-    int middleIndex = fromIndex + arrayLength;
+    int middleIndex = fromIndex + (toIndex - fromIndex) / 2;
     int inMiddle = inArray[middleIndex];
 
-    arrayLength >>= 1;
     if(inMiddle < searchFor)
       fromIndex = middleIndex + 1;
     else if(inMiddle > searchFor)

@@ -54,7 +54,8 @@ void WebApp::init(QObject *parent, const QString& configFileName, const QString&
   sessionStore = new stefanfrings::HttpSessionStore(sessionSettings, parent);
 
   // Configure static file controller
-  copyKeyValuesFromGroup(settings, "docroot", staticFileControllerSettings);
+  copyKeyValuesFromGroup(settings, "docroot", staticFileControllerSettings); // Old name of the group
+  copyKeyValuesFromGroup(settings, "static", staticFileControllerSettings);
   if(!staticFileControllerSettings.contains("path"))
     staticFileControllerSettings.insert("path", docrootParam);
 

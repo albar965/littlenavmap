@@ -3401,9 +3401,17 @@ void OptionsDialog::searchTextEdited(const QString& text)
 void OptionsDialog::widgetToMapThemeKeys(OptionData& data)
 {
   data.mapThemeKeys.clear();
+
+  // Table has only one column showing a message if there are no keys
+  if(ui->tableWidgetOptionsMapKeys->columnCount() < 2)
+    return;
+
   for(int row = 0; row < ui->tableWidgetOptionsMapKeys->rowCount(); row++)
-    data.mapThemeKeys.insert(ui->tableWidgetOptionsMapKeys->item(row, 0)->text().trimmed(),
-                             ui->tableWidgetOptionsMapKeys->item(row, 1)->text().trimmed());
+  {
+    const QTableWidgetItem *key = ui->tableWidgetOptionsMapKeys->item(row, 0), *value = ui->tableWidgetOptionsMapKeys->item(row, 1);
+    if(key != nullptr && value != nullptr)
+      data.mapThemeKeys.insert(key->text().trimmed(), value->text().trimmed());
+  }
 }
 
 void OptionsDialog::mapThemeKeysToWidget(const OptionData& data)

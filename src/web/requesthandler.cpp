@@ -273,7 +273,7 @@ inline void RequestHandler::handleMapImage(HttpRequest& request, HttpResponse& r
       mapPixmap = emit getPixmapObject(width, height, web::ROUTE, QLatin1String(""), requestedDistanceKm);
     else if(params.has(QStringLiteral(u"airport")))
       // Show airport =======================
-      mapPixmap = emit getPixmapObject(width, height, web::AIRPORT, params.asStr("airport"), requestedDistanceKm);
+      mapPixmap = emit getPixmapObject(width, height, web::AIRPORT, params.asStr("airport").toUpper(), requestedDistanceKm);
     else if(params.has(QStringLiteral(u"leftlon")) && params.has(QStringLiteral(u"toplat")) && params.has(QStringLiteral(u"rightlon")) &&
             params.has(QStringLiteral(u"bottomlat")))
     {

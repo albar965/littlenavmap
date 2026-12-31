@@ -154,7 +154,7 @@ void WebController::startServer()
 
     QHostAddress listenerAddress = listener->serverAddress(), localhostIpv4, localhostIpv6;
 
-    if(listenerAddress == QHostAddress::Any)
+    if(listenerAddress == QHostAddress::Any || listenerAddress == QHostAddress::AnyIPv4 || listenerAddress == QHostAddress::AnyIPv6)
     {
       // Collect hostnames and IPs from all interfaces
       const QList<QHostAddress> addresses = QNetworkInterface::allAddresses();
@@ -193,6 +193,9 @@ void WebController::startServer()
           qDebug() << "Found IP" << ipStr;
       }
     }
+    else
+      // Limited to one interface by key "host" in configuration file
+      hosts.append(Host(listenerAddress));
 
     // Add IPv4 localhost if nothing was found =================================
     if(hosts.isEmpty() && !localhostIpv4.isNull())
@@ -202,20 +205,20 @@ void WebController::startServer()
     std::sort(hosts.begin(), hosts.end(), [](const Host& host1, const Host& host2) {
       return host1.addr.protocol() < host2.addr.protocol();
     });
-  }
 
-  emit webserverStatusChanged(true);
+    emit webserverStatusChanged(true);
+  }
 }
 
 void WebController::stopServer()
 {
   qDebug() << Q_FUNC_INFO;
 
-  if(!isListenerRunning())
+  // Listener is also present but not running if start failed
+  if(listener == nullptr)
     return;
 
-  if(listener != nullptr)
-    listener->close();
+  listener->close();
 
   ATOOLS_DELETE_LOG(listener);
   ATOOLS_DELETE_LOG(requestHandler);

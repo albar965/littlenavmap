@@ -173,7 +173,7 @@ QByteArray JsonInfoBuilder::airport(AirportInfoData airportInfoData) const
   }
 
   // Active Sky
-  if(!data.weatherContext.activeSkyMetar.hasAnyMetar())
+  if(data.weatherContext.activeSkyMetar.hasAnyMetar())
   {
     json["metar"].push_back({"activesky", {
                                {"station", qUtf8Printable(data.weatherContext.activeSkyMetar.getStationMetar())},
@@ -210,7 +210,7 @@ QByteArray JsonInfoBuilder::airport(AirportInfoData airportInfoData) const
   // IVAO
   if(
     !data.weatherContext.ivaoMetar.getStationMetar().isEmpty() ||
-    !data.weatherContext.ivaoMetar.getStationMetar().isEmpty()
+    !data.weatherContext.ivaoMetar.getNearestMetar().isEmpty()
     )
   {
     json["metar"].push_back({"ivao", {

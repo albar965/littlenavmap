@@ -87,7 +87,8 @@ MapPixmap WebMapController::getPixmapObject(int width, int height, web::ObjectTy
   switch(type)
   {
     case web::USER_AIRCRAFT:
-      mapPixmap = getPixmapPosDistance(width, height, mapPaintWidget->getUserAircraft().getPosition(), distanceKm, QLatin1String(""),
+      // Get position from program window since aircraft is copied later to web map
+      mapPixmap = getPixmapPosDistance(width, height, NavApp::getMapWidgetGui()->getUserAircraft().getPosition(), distanceKm, QLatin1String(""),
                                        tr("No user aircraft"));
       break;
 
@@ -98,8 +99,8 @@ MapPixmap WebMapController::getPixmapObject(int width, int height, web::ObjectTy
     case web::AIRPORT:
       atools::geo::Pos pos = mapPaintWidget->getQueries()->getAirportQuerySim()->getAirportPosByIdent(ident);
 
-      if(pos.isValid())
-        mapPixmap = getPixmapPosDistance(width, height, pos, distanceKm, QLatin1String(""), tr("Airport %1 not found").arg(ident));
+      // Returns error message for invalid position
+      mapPixmap = getPixmapPosDistance(width, height, pos, distanceKm, QLatin1String(""), tr("Airport %1 not found").arg(ident));
       break;
   }
   return mapPixmap;
