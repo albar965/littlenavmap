@@ -17,7 +17,7 @@
    <item row="8" column="1">
     <spacer name="verticalSpacer">
      <property name="orientation">
-      <enum>Qt::Vertical</enum>
+      <enum>Qt::Orientation::Vertical</enum>
      </property>
      <property name="sizeHint" stdset="0">
       <size>
@@ -30,10 +30,13 @@
    <item row="3" column="0" colspan="2">
     <widget class="QLabel" name="labelDistanceMarkerHint">
      <property name="text">
-      <string>Leave the label field blank so that the name is automatically assigned based on airports or navigation aids at the origin.</string>
+      <string>Leave the label field as it is, so that the name is assigned automatically based on the airport or navigation aid at the origin.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
+     </property>
+     <property name="textInteractionFlags">
+      <set>Qt::TextInteractionFlag::LinksAccessibleByMouse|Qt::TextInteractionFlag::TextSelectableByMouse</set>
      </property>
      <property name="buddy">
       <cstring>lineEditDistanceMarkerLabel</cstring>
@@ -56,10 +59,10 @@
    <item row="12" column="0" colspan="2">
     <widget class="QDialogButtonBox" name="buttonBoxDistanceMarker">
      <property name="orientation">
-      <enum>Qt::Horizontal</enum>
+      <enum>Qt::Orientation::Horizontal</enum>
      </property>
      <property name="standardButtons">
-      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Help|QDialogButtonBox::Ok|QDialogButtonBox::Reset</set>
+      <set>QDialogButtonBox::StandardButton::Cancel|QDialogButtonBox::StandardButton::Help|QDialogButtonBox::StandardButton::Ok|QDialogButtonBox::StandardButton::Reset</set>
      </property>
     </widget>
    </item>
@@ -76,10 +79,10 @@
    <item row="0" column="0" colspan="2">
     <widget class="QLabel" name="labelDistanceMarkerHeader">
      <property name="frameShape">
-      <enum>QFrame::Box</enum>
+      <enum>QFrame::Shape::Box</enum>
      </property>
      <property name="frameShadow">
-      <enum>QFrame::Sunken</enum>
+      <enum>QFrame::Shadow::Sunken</enum>
      </property>
      <property name="text">
       <string/>
@@ -91,7 +94,7 @@
       <number>5</number>
      </property>
      <property name="textInteractionFlags">
-      <set>Qt::LinksAccessibleByMouse|Qt::TextSelectableByMouse</set>
+      <set>Qt::TextInteractionFlag::LinksAccessibleByMouse|Qt::TextInteractionFlag::TextSelectableByMouse</set>
      </property>
     </widget>
    </item>
@@ -108,7 +111,7 @@
    <item row="7" column="0" colspan="2">
     <widget class="Line" name="line_3">
      <property name="orientation">
-      <enum>Qt::Horizontal</enum>
+      <enum>Qt::Orientation::Horizontal</enum>
      </property>
     </widget>
    </item>
@@ -129,7 +132,7 @@ and use color and label as above.</string>
    <item row="4" column="0" colspan="2">
     <widget class="Line" name="line_4">
      <property name="orientation">
-      <enum>Qt::Horizontal</enum>
+      <enum>Qt::Orientation::Horizontal</enum>
      </property>
     </widget>
    </item>

@@ -7904,7 +7904,7 @@ If this field is empty, the default Active Sky weather file path will be used wh
                <item>
                 <widget class="QCheckBox" name="checkBoxOptionsOnlineRemoveShadow">
                  <property name="toolTip">
-                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Little Navmap fetches data from online networks using an interval of 15 to 180 seconds depending on settings and network.&lt;/p&gt;&lt;p&gt;The program also fetches AI or multiplayer aircraft from the simulator which are updated several times a second. These aircraft are injected into the simulator by the various online clients so they are visible there. Therefore, the user aircraft and other multiplayer aircraft can appear duplicated on the map.&lt;/p&gt;&lt;p&gt;Little Navmap tries to remove these duplicates by matching the aircraft position, altitude and more parameters if this option is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Little Navmap fetches data from online networks using an interval of 15 to 180 seconds depending on settings and network.&lt;/p&gt;&lt;p&gt;The program also fetches AI or multiplayer aircraft from the simulator which are updated several times a second. These aircraft are injected into the simulator by the various online clients, so they are visible there. Therefore, the user aircraft and other multiplayer aircraft can appear duplicated on the map.&lt;/p&gt;&lt;p&gt;Little Navmap tries to remove these duplicates by matching the aircraft position, altitude and more parameters if this option is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                  </property>
                  <property name="text">
                   <string>&amp;Remove duplicate aircraft from online service and simulator</string>
@@ -8460,7 +8460,7 @@ Uncheck if you use such an add-on or see issues like a corruped map display.</st
                   <string>All directories including sub-directories and files in this list will be omitted when loading the scenery library into the Little Navmap database.
 You can also use this list to speed up database loading if you exclude directories that do not contain airports or navaids.
 These paths apply to all Flight Simulators (FSX, Prepar3D, MSFS and X-Plane).
-You have to reload the scenery library so that the changes take effect.</string>
+You have to reload the scenery library, so that the changes take effect.</string>
                  </property>
                  <property name="editTriggers">
                   <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
@@ -8571,7 +8571,7 @@ You have to reload the scenery library so that the changes take effect.</string>
 You can use this list to modify this behavior.
 Any airports found in these directories and their sub-directories will not be considered add-ons.
 These paths apply to all Flight Simulators  (FSX, Prepar3D, MSFS and X-Plane).
-You have to reload the scenery library so that the changes take effect.</string>
+You have to reload the scenery library, so that the changes take effect.</string>
                  </property>
                  <property name="editTriggers">
                   <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
@@ -8678,7 +8678,7 @@ You have to reload the scenery library so that the changes take effect.</string>
 database is loaded, regardless of whether they are included the simulator or not.
 These paths apply to all Flight Simulators like MSFS (extending the directory &quot;Community&quot;) and 
 X-Plane (extending the directory &quot;Custom Scenery&quot;). Note that these entries are always read last.
-You have to reload the scenery library so that the changes take effect.</string>
+You have to reload the scenery library, so that the changes take effect.</string>
                  </property>
                  <property name="editTriggers">
                   <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
