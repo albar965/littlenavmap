@@ -2,7 +2,7 @@
 
 **►► Please take a minute and read the instructions below to help me to avoid unnecessary work and additional communication overhead when reporting a bug or requesting new features. ◄◄**
 
-**►► Do not submit AI generated issues which often contain a lot of meaningless text and unneeded information. Please take your time to write a concise report. ◄◄**
+**►► AI generated issues are no problem but please review them. ◄◄**
 
 **►► Delete this text _after reading_ before posting the issue. ◄◄**
 
