@@ -37,7 +37,7 @@ jobs:
           tar xf "${name}.tar.xz" -C "${RUNNER_TEMP}/projects/deploy"
           cd "${RUNNER_TEMP}/projects/deploy"
           mv "${name}" "Little Navmap"
-          mv "Little Navmap/Little Xpconnect" .
+          mv "Little Navmap/Little Navconnect" "Little Navmap/Little Xpconnect" .
 
       - name: Create Flatpak
         run: APROJECTS="${RUNNER_TEMP}/projects" dbus-run-session -- build/linux/create_flatpak.sh

@@ -30,12 +30,12 @@ WORKDIR="${DEPLOY_DIR}/flatpak"
 rm -rf "${WORKDIR}"
 mkdir -p "${WORKDIR}/files"
 
-# copy navmap and xpcon release. Navconnect needs a package of its own.
+# copy navmap, navcon and xpcon release into one package like in create_deb.sh
 cp -a "${DEPLOY_DIR}/Little Navmap/." "${WORKDIR}/files/"
 rm -rf "${WORKDIR}/files/Little Navconnect" "${WORKDIR}/files/Little Xpconnect"
-cp -a "${DEPLOY_DIR}/Little Xpconnect" "${WORKDIR}/files/"
+cp -a "${DEPLOY_DIR}/Little Navconnect" "${DEPLOY_DIR}/Little Xpconnect" "${WORKDIR}/files/"
 
-cp "${SCRIPT_DIR}/flatpak/${APP_ID}.yml" "${SCRIPT_DIR}/flatpak/${APP_ID}.desktop" "${WORKDIR}/"
+cp "${SCRIPT_DIR}/flatpak/${APP_ID}.yml" "${SCRIPT_DIR}/flatpak/"*.desktop "${WORKDIR}/"
 sed -e "s/@VERSION@/${VERSION}/g" -e "s/@DATE@/${RELEASE_DATE}/g" \
   "${SCRIPT_DIR}/flatpak/${APP_ID}.metainfo.xml" > "${WORKDIR}/${APP_ID}.metainfo.xml"
 

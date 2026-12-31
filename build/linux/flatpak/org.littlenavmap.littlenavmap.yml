@@ -50,13 +50,15 @@ modules:
       - mkdir -p /app/bin /app/littlenavmap
       - cp -a files/. /app/littlenavmap/
       # GTK is not a part of the runtime
-      - rm -f /app/littlenavmap/lib/platformthemes/libqgtk3.so
+      - rm -f /app/littlenavmap/lib/platformthemes/libqgtk3.so "/app/littlenavmap/Little Navconnect/lib/platformthemes/libqgtk3.so"
       # Not usable in a package since the program folder is read only
-      - rm -f "/app/littlenavmap/Little Navmap Portable.sh" "/app/littlenavmap/Little Navmap.desktop"
-      # The program finds its files using the real path of the executable
+      - rm -f "/app/littlenavmap/Little Navmap Portable.sh" "/app/littlenavmap/Little Navmap.desktop" "/app/littlenavmap/Little Navconnect/Little Navconnect.desktop"
+      # The programs find their files using the real path of the executable
       - ln -s ../littlenavmap/littlenavmap /app/bin/littlenavmap
+      - ln -s "../littlenavmap/Little Navconnect/littlenavconnect" /app/bin/littlenavconnect
       - install -Dm644 files/littlenavmap.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
-      - install -Dm644 ${FLATPAK_ID}.desktop -t /app/share/applications
+      - install -Dm644 "files/Little Navconnect/littlenavconnect.svg" /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.Navconnect.svg
+      - install -Dm644 ${FLATPAK_ID}.desktop ${FLATPAK_ID}.Navconnect.desktop -t /app/share/applications
       - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo
     sources:
       - type: dir
@@ -64,5 +66,7 @@ modules:
         dest: files
       - type: file
         path: org.littlenavmap.littlenavmap.desktop
+      - type: file
+        path: org.littlenavmap.littlenavmap.Navconnect.desktop
       - type: file
         path: org.littlenavmap.littlenavmap.metainfo.xml

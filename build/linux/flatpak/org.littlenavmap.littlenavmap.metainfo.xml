@@ -10,8 +10,13 @@
   </developer>
   <description>
     <p>Little Navmap is a free flight planner, navigation tool, moving map, airport search and airport information system for Microsoft Flight Simulator, Flight Simulator X, Prepar3D and X-Plane.</p>
+    <p>Little Navconnect is included. It connects Little Navmap to a simulator running on another computer.</p>
   </description>
   <launchable type="desktop-id">org.littlenavmap.littlenavmap.desktop</launchable>
+  <provides>
+    <binary>littlenavmap</binary>
+    <binary>littlenavconnect</binary>
+  </provides>
   <url type="homepage">https://www.littlenavmap.org/</url>
   <url type="bugtracker">https://github.com/albar965/littlenavmap/issues</url>
   <url type="vcs-browser">https://github.com/albar965/littlenavmap</url>
