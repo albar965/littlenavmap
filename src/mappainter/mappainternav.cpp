@@ -130,7 +130,7 @@ void MapPainterNav::render()
   context->endTimer("Waypoint draw");
 
   // VOR -------------------------------------------------
-  context->startTimer("VOR");
+  context->startTimer("VOR Collection");
   if(context->mapLayer->isVor() && context->objectTypes.testFlag(map::VOR) && !context->isObjectOverflow())
   {
     const QList<MapVor> *vors = mapQuery->getVors(context->viewportBox, context->mapLayer, context->lazyUpdate, overflow);
@@ -138,8 +138,11 @@ void MapPainterNav::render()
     if(vors != nullptr)
       maptools::insert(allVor, *vors);
   }
-  paintVors(allVor, context->drawFast);
-  context->endTimer("VOR");
+  context->endTimer("VOR Collection");
+
+  context->startTimer("DME");
+  paintVors(allVor, context->drawFast, true /* dmeOnly */);
+  context->endTimer("DME");
 
   // NDB -------------------------------------------------
   context->startTimer("NDB");
@@ -152,6 +155,10 @@ void MapPainterNav::render()
   }
   paintNdbs(allNdb, context->drawFast);
   context->endTimer("NDB");
+
+  context->startTimer("VOR");
+  paintVors(allVor, context->drawFast, false /* dmeOnly */);
+  context->endTimer("VOR");
 
   // Marker -------------------------------------------------
   context->startTimer("Marker");
@@ -192,11 +199,7 @@ void MapPainterNav::render()
 /* Draw airways and texts */
 void MapPainterNav::paintAirways(const QList<map::MapAirway> *airways, bool fast, bool track)
 {
-#ifdef Q_OS_WIN
   bool rotateText = context->viewContext == Marble::Still;
-#else
-  bool rotateText = true;
-#endif
 
   // Keep text placement information for each airway line which can cover multiple texts/airways
   struct Place
@@ -257,7 +260,7 @@ void MapPainterNav::paintAirways(const QList<map::MapAirway> *airways, bool fast
       if(context->objCount())
         return;
 
-      drawLine(painter, Line(airway.from, airway.to));
+      drawLine(painter, airway.from, airway.to);
 
       if(!fast)
       {
@@ -418,7 +421,7 @@ void MapPainterNav::paintWaypoints(const QHash<int, map::MapWaypoint>& waypoints
       if((waypoint.hasJetAirways && drawAirwayJ) || (waypoint.hasVictorAirways && drawAirwayV) || (waypoint.hasTracks && drawTrack))
         size = std::max(5.f, size);
 
-      symbolPainter->drawWaypointSymbol(context->painter, QColor(), x, y, size,
+      symbolPainter->drawWaypointSymbol(context->painter, QColor(), x, y, size, context->scaleAll,
                                         context->flags2.testFlag(opts2::MAP_NAVAID_FILL_BACKGROUND) ? sf::FILL_WHITE : sf::FILL_NONE);
 
       text::Flags flags = text::NO_FLAG;
@@ -436,7 +439,7 @@ void MapPainterNav::paintWaypoints(const QHash<int, map::MapWaypoint>& waypoints
   }
 }
 
-void MapPainterNav::paintVors(const QHash<int, map::MapVor>& vors, bool drawFast)
+void MapPainterNav::paintVors(const QHash<int, map::MapVor>& vors, bool drawFast, bool dmeOnly)
 {
   bool fill = context->flags2 & opts2::MAP_NAVAID_TEXT_BACKGROUND;
   float size = context->szF(context->symbolSizeNavaid, context->mapLayer->getVorSymbolSize());
@@ -449,7 +452,7 @@ void MapPainterNav::paintVors(const QHash<int, map::MapVor>& vors, bool drawFast
 
   for(const MapVor& vor : vors)
   {
-    if(context->routeProcIdMap.contains(vor.getRef()) || context->routeProcIdMapRec.contains(vor.getRef()))
+    if(vor.dmeOnly != dmeOnly || context->routeProcIdMap.contains(vor.getRef()) || context->routeProcIdMapRec.contains(vor.getRef()))
       continue;
 
     float x, y;
@@ -458,7 +461,7 @@ void MapPainterNav::paintVors(const QHash<int, map::MapVor>& vors, bool drawFast
       if(context->objCount())
         return;
 
-      symbolPainter->drawVorSymbol(context->painter, vor, x, y, size, sizeLarge,
+      symbolPainter->drawVorSymbol(context->painter, vor, x, y, size, context->scaleAll, sizeLarge,
                                    context->flags2.testFlag(opts2::MAP_NAVAID_FILL_BACKGROUND) ? sf::FILL_WHITE : sf::FILL_NONE,
                                    drawFast, context->darkMap);
 
@@ -495,7 +498,7 @@ void MapPainterNav::paintNdbs(const QHash<int, map::MapNdb>& ndbs, bool drawFast
       if(context->objCount())
         return;
 
-      symbolPainter->drawNdbSymbol(context->painter, x, y, size,
+      symbolPainter->drawNdbSymbol(context->painter, x, y, size, context->scaleAll,
                                    context->flags2.testFlag(opts2::MAP_NAVAID_FILL_BACKGROUND) ? sf::FILL_WHITE : sf::FILL_NONE,
                                    drawFast, context->darkMap);
 

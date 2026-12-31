@@ -15,4 +15,23 @@
 * along with this program.  If not, see <http://www.gnu.org/licenses/>.
 *****************************************************************************/
 
-#include "routeexport/routeexportflags.h"
+#include "app/navappsafemode.h"
+
+#include <QDebug>
+
+namespace safemode {
+
+QStringList safeModeToString(const SafeModeFlags& flags)
+{
+  ATOOLS_FLAGS_TO_STR_BEGIN(SAFE_MODE_NONE);
+  ATOOLS_FLAGS_TO_STR(SAFE_MODE_ALL);
+  ATOOLS_FLAGS_TO_STR(SAFE_MODE_LAYOUT);
+  ATOOLS_FLAGS_TO_STR(SAFE_MODE_ROUTE_PERF_TRAIL);
+  ATOOLS_FLAGS_TO_STR(SAFE_MODE_MAP_MARKERS);
+  ATOOLS_FLAGS_TO_STR(SAFE_MODE_INFO_SEARCH);
+  ATOOLS_FLAGS_TO_STR_END;
+}
+
+ATOOLS_DEFINE_DEBUG_OPERATORS_FOR_FLAGS(SafeModeFlags, SafeModeFlag, safeModeToString);
+
+} // namespace safemode

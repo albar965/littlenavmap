@@ -22,12 +22,15 @@
 #include "common/formatter.h"
 #include "common/maptypes.h"
 #include "common/unit.h"
+#include "gui/clicktooltiphandler.h"
+#include "gui/dialog.h"
 #include "gui/statusbareventfilter.h"
 #include "gui/stylehandler.h"
 #include "gui/widgetstate.h"
 #include "mapgui/mappaintwidget.h"
 #include "options/optiondata.h"
 #include "settings/settings.h"
+#include "ui_mainwindow.h"
 #include "util/htmlbuilder.h"
 
 #include <QActionGroup>
@@ -50,6 +53,8 @@ const static int CLOCK_TIMER_MS = 1000;
 
 // Minimum label width
 const static int MINIMUM_LABEL_WIDTH = 20;
+
+namespace ahtml = atools::util::html;
 
 StatusBar::StatusBar(QStatusBar *statusBarParam)
   : QObject(statusBarParam),
@@ -85,6 +90,8 @@ void StatusBar::init()
   connect(NavApp::getMapPaintWidgetGui(), &MapPaintWidget::renderStateChanged, this, &StatusBar::renderStateChanged);
   connect(NavApp::getMapPaintWidgetGui(), &MapPaintWidget::distanceChanged, this, &StatusBar::distanceChanged);
 
+  mapVisibleLabel->installEventFilter(new atools::gui::ClickToolTipHandler(mapVisibleLabel));
+
   styleChanged();
 }
 
@@ -108,102 +115,126 @@ void StatusBar::optionsChanged(const optc::OptionChangeFlags& changeFlags)
 
 void StatusBar::updateClock() const
 {
+  if(!timeLabel->isVisible())
+    return;
+
+  const atools::fs::sc::SimConnectUserAircraft& userAircraft = NavApp::getUserAircraft();
+  bool connected = NavApp::isConnectedAndAircraft();
+  QDateTime realUtc = QDateTime::currentDateTimeUtc(), realLocal = QDateTime::currentDateTime(), simUtc, simLocal;
+
+  if(connected)
+  {
+    simUtc = userAircraft.getZuluTime();
+    simLocal = userAircraft.getLocalTime();
+  }
+
   if(!atools::gui::Application::isShuttingDown() && statusBar->isVisible())
   {
     // Get timedate depending on settings in menu ===================================
-    QDateTime datetimeText, // Label and first line in tooltip
-              datetimeAlt; // Alternate time in tooltip
-    QString timeTypeStr, invalidStr;
+    QList<std::pair<QDateTime, TimeType> > datetimes({
+      {realUtc, TIME_REAL_UTC}, {realLocal, TIME_REAL_LOCAL}, {simUtc, TIME_SIM_UTC},
+      {simLocal, TIME_SIM_LOCAL}
+    });
+
+    QString statusBarTimeTypeStr;
     switch(timeType)
     {
-      case TIME_UTC_REAL:
-        datetimeText = QDateTime::currentDateTimeUtc();
-        datetimeAlt = QDateTime::currentDateTime();
-        timeTypeStr = tr("UTC real");
-        invalidStr = tr(" — ");
+      case TIME_REAL_UTC:
+        statusBarTimeTypeStr = tr("UTC real time", "Status bar time tooltip head");
         break;
 
-      case TIME_LOCAL_REAL:
-        datetimeText = QDateTime::currentDateTime();
-        datetimeAlt = QDateTime::currentDateTimeUtc();
-        timeTypeStr = tr("local real");
-        invalidStr = tr(" — ");
+      case TIME_REAL_LOCAL:
+        statusBarTimeTypeStr = tr("local real time", "Status bar time tooltip head");
         break;
 
-      case TIME_UTC_SIM:
-        if(NavApp::isConnectedAndAircraft())
-        {
-          datetimeText = NavApp::getUserAircraft().getZuluTime();
-          datetimeAlt = NavApp::getUserAircraft().getLocalTime();
-        }
-        invalidStr = tr("Not connected to simulator");
-        timeTypeStr = tr("UTC simulator");
+      case TIME_SIM_UTC:
+        statusBarTimeTypeStr = tr("UTC simulator time", "Status bar time tooltip head");
         break;
 
-      case TIME_LOCAL_SIM:
-        if(NavApp::isConnectedAndAircraft())
-        {
-          datetimeText = NavApp::getUserAircraft().getLocalTime();
-          datetimeAlt = NavApp::getUserAircraft().getZuluTime();
-        }
-        invalidStr = tr("Not connected to simulator");
-        timeTypeStr = tr("local simulator");
+      case TIME_SIM_LOCAL:
+        statusBarTimeTypeStr = tr("local simulator time", "Status bar time tooltip head");
         break;
     }
 
     // Label text ===========================
-
-    QString timeText;
-    if(datetimeText.isNull())
-      timeText = tr(" — ");
-    else
-      timeText = datetimeText.toString(QStringLiteral("d   HH:mm:ss %1 ").arg(datetimeText.timeZoneAbbreviation()));
-
-    // Tooltip text ===========================
-    if(timeLabel->isVisible())
+    if(datetimes.size() == 4)
     {
-      atools::util::HtmlBuilder html(false /* backgroundColorUsed */, NavApp::isGuiStyleDark());
-      html.p(atools::util::html::NOBR_WHITESPACE);
-      if(datetimeText.isNull())
+      // Statusbar text ===========================
+      for(const std::pair<QDateTime, TimeType>& datetime : std::as_const(datetimes))
       {
-        // Time not valid - sim time selected and not connected to simulator
-        html.textBr(tr("Day of month and %1 time.").arg(timeTypeStr), atools::util::html::BOLD);
-        html.text(invalidStr);
+        if(datetime.second == timeType)
+        {
+          QString timeTextStatusBar;
+          if(datetime.first.isNull())
+            timeTextStatusBar = tr(" — ");
+          else
+            timeTextStatusBar = datetime.first.toString(QStringLiteral("d   HH:mm:ss ")) %
+                                formatter::timezoneName(datetime.first) % tr(" ");
+
+          if(timeLabel->text() != timeTextStatusBar)
+          {
+            timeLabel->setText(timeTextStatusBar);
+            timeLabel->setMinimumWidth(timeLabel->width());
+          }
+        }
       }
-      else
+
+      // Tooltip text ===========================
+      if(!atools::gui::Application::isTooltipsDisabled())
       {
-        // Real time or sim time and connected
-        html.textBr(tr("Day of month and %1 time.").arg(timeTypeStr), atools::util::html::BOLD);
-        html.textBr(dateTimeString(datetimeText, invalidStr, timeType == TIME_UTC_SIM || timeType == TIME_LOCAL_SIM),
-                    atools::util::html::ITALIC);
-        html.text(dateTimeString(datetimeAlt, invalidStr, timeType == TIME_UTC_SIM || timeType == TIME_LOCAL_SIM));
+        atools::util::HtmlBuilder html(false /* backgroundColorUsed */, NavApp::isGuiStyleDark());
+
+        if(OptionData::instance().getFlags().testFlag(opts::ENABLE_TOOLTIPS_LINK))
+          html.small(tr("Right-click to change time.")).hr();
+
+        html.nobr(tr("Statusbar shows day of month and %1.").arg(statusBarTimeTypeStr), ahtml::BOLD);
+
+        if(!connected && (timeType == TIME_SIM_UTC || timeType == TIME_SIM_LOCAL))
+          html.nobr(tr(" Not connected to simulator."));
+
+        for(const std::pair<QDateTime, TimeType>& datetime : std::as_const(datetimes))
+        {
+          QString str = dateTimeString(datetime.first, datetime.second, connected);
+          if(!str.isEmpty())
+            html.br().nobr(str, datetime.second == timeType ? ahtml::BOLD : ahtml::NONE);
+        }
+
+        // Do not use setToolTip(). This allows to update time on the fly with seconds ticking
+        if(timeLabel->rect().contains(timeLabel->mapFromGlobal(QCursor::pos())))
+          QToolTip::showText(QCursor::pos(), html.getHtml());
       }
-      html.pEnd();
-
-      // Do not use setToolTip(). This allows to update time on the fly with seconds ticking
-      if(timeLabel->rect().contains(timeLabel->mapFromGlobal(QCursor::pos())))
-        QToolTip::showText(QCursor::pos(), html.getHtml());
-    }
-
-    if(timeLabel->text() != timeText)
-    {
-      timeLabel->setText(timeText);
-      timeLabel->setMinimumWidth(timeLabel->width());
     }
   }
 }
 
-QString StatusBar::dateTimeString(const QDateTime& datetime, const QString& invalidStr, bool sim) const
+QString StatusBar::dateTimeString(const QDateTime& datetime, StatusBar::TimeType timeType, bool connected) const
 {
-  if(datetime.isValid())
+  QString timeStr;
+  switch(timeType)
+  {
+    case TIME_REAL_UTC:
+      timeStr = tr("UTC real: ");
+      break;
+
+    case TIME_REAL_LOCAL:
+      timeStr = tr("Local real: ");
+      break;
+
+    case TIME_SIM_UTC:
+      timeStr = tr("UTC simulator: ");
+      break;
+
+    case TIME_SIM_LOCAL:
+      timeStr = tr("Local simulator: ");
+      break;
+  }
+
+  if(connected || (timeType == TIME_REAL_UTC || timeType == TIME_REAL_LOCAL))
     return tr("%1%2 (%3)").
-           arg(datetime.timeZone() == QDateTime::currentDateTime().timeZone() ?
-               tr("Local%1: ").arg(sim ? tr(" simulator") : tr(" real")) :
-               tr("UTC%1: ").arg(sim ? tr(" simulator") : tr(" real")),
-               QLocale().toString(datetime).replace(GMT, UTC).replace(UTC % QStringLiteral(" ") % UTC, UTC),
+           arg(timeStr, QLocale().toString(datetime).replace(GMT, UTC).replace(UTC % QStringLiteral(" ") % UTC, UTC),
                formatter::formatTimeZoneOffset(datetime.timeZone().standardTimeOffset(datetime)));
   else
-    return invalidStr;
+    return QString();
 }
 
 void StatusBar::addLabel(QLabel *& label, const QString& objectName, const QString& text, const QString& tooltip)
@@ -224,16 +255,16 @@ void StatusBar::setupLabels()
   // Create labels for the statusbar
   addLabel(connectStatusLabel, "connectStatusLabel", tr("Not connected."), tr("Simulator connection status."));
   addLabel(mapVisibleLabel, "mapVisibleLabel");
-  addLabel(mapDetailLabel, "mapDetailLabel", QStringLiteral(), tr("Map detail level / text label level."));
-  addLabel(mapRenderStatusLabel, "mapRenderStatusLabel", QStringLiteral(), tr("Map rendering and download status."));
-  addLabel(mapDistanceLabel, "mapDistanceLabel", QStringLiteral(), tr("Map view distance to ground."));
-  addLabel(mapPositionLabel, "mapPositionLabel", QStringLiteral(), tr("Coordinates and elevation at cursor position."));
-  addLabel(mapMagvarLabel, "mapMagvarLabel", QStringLiteral(), tr("Magnetic declination at cursor position."));
-  addLabel(timeZoneLabel, "timeZoneLabel", QStringLiteral(),
-           tr("Time Zone country and offset from UTC (excluding DST) at cursor position."));
+  addLabel(mapDetailLabel, "mapDetailLabel", QString(), tr("Map detail level / text label level."));
+  addLabel(mapRenderStatusLabel, "mapRenderStatusLabel", QString(), tr("Map rendering and download status."));
+  addLabel(mapDistanceLabel, "mapDistanceLabel", QString(), tr("Map view distance to ground."));
+  addLabel(mapPositionLabel, "mapPositionLabel", QString(), tr("Coordinates and elevation at cursor position."));
+  addLabel(mapMagvarLabel, "mapMagvarLabel", QString(), tr("Magnetic declination at cursor position."));
+  addLabel(timeZoneLabel, "timeZoneLabel", QString(),
+           tr("Time Zone, country and offset from UTC at cursor position."));
   addLabel(timeLabel, "timeLabel");
 
-  // Status bar takes ownership of filter which handles tooltip on click
+  // Status bar takes ownership of filter which handleks tooltip on click
   statusBar->installEventFilter(new StatusBarEventFilter(statusBar, connectStatusLabel));
 
   connect(statusBar, &QStatusBar::messageChanged, this, &StatusBar::statusMessageChanged);
@@ -252,14 +283,36 @@ QAction *StatusBar::addMenuAction(QMenu& menu, QList<QAction *>& labelActions, c
   return action;
 }
 
+void StatusBar::showStatusBarToggled(bool checked)
+{
+  if(!checked)
+    atools::gui::Dialog(statusBar).showInfoMsgBox(lnm::ACTIONS_SHOW_STATUSBAR_INFO,
+                                                  tr("You can show the status bar again by enabling "
+                                                     "\"Show Statusbar\" in main menu \"Window\"."),
+                                                  tr("Do not &show this dialog again."));
+
+  // Let the other action propagate the signal
+  NavApp::getMainUi()->actionShowStatusbar->setChecked(checked);
+}
+
 void StatusBar::customContextMenuRequested(const QPoint& point)
 {
   qDebug() << Q_FUNC_INFO;
 
-  // Label show/hide actions =======================
-  QList<QAction *> labelActions;
   QMenu menu(statusBar);
   menu.setToolTipsVisible(NavApp::isMenuToolTipsVisible());
+
+  // Hide statusbar =======================
+  QAction *showAction = new QAction(tr("&Show Statusbar"), &menu);
+  showAction->setToolTip(tr("Deselect to hide the status bar"));
+  showAction->setCheckable(true);
+  showAction->setChecked(statusBar->isVisible());
+  menu.addAction(showAction);
+  menu.addSeparator();
+  connect(showAction, &QAction::toggled, this, &StatusBar::showStatusBarToggled);
+
+  // Label show/hide actions =======================
+  QList<QAction *> labelActions;
   addMenuAction(menu, labelActions, connectStatusLabel, tr("&Simulator connection status"),
                 tr("Shows if Little Navmap is connected to the simulator"));
   addMenuAction(menu, labelActions, mapVisibleLabel, tr("Map &content indicator"),
@@ -286,38 +339,39 @@ void StatusBar::customContextMenuRequested(const QPoint& point)
   // Time type actions =======================
   QActionGroup *group = new QActionGroup(&menu);
   QAction *actionUtcReal = new QAction(tr("&UTC Real Time"), group);
-  actionUtcReal->setToolTip(QStringLiteral());
+  actionUtcReal->setToolTip(QString());
   actionUtcReal->setCheckable(true);
-  actionUtcReal->setChecked(timeType == TIME_UTC_REAL);
+  actionUtcReal->setChecked(timeType == TIME_REAL_UTC);
   actionUtcReal->setEnabled(actionTimeLabel->isChecked());
   group->addAction(actionUtcReal);
   menu.addAction(actionUtcReal);
 
   QAction *actionLocalReal = new QAction(tr("&Local Real Time"), group);
-  actionLocalReal->setToolTip(QStringLiteral());
+  actionLocalReal->setToolTip(QString());
   actionLocalReal->setCheckable(true);
-  actionLocalReal->setChecked(timeType == TIME_LOCAL_REAL);
+  actionLocalReal->setChecked(timeType == TIME_REAL_LOCAL);
   actionLocalReal->setEnabled(actionTimeLabel->isChecked());
   group->addAction(actionLocalReal);
   menu.addAction(actionLocalReal);
 
   QAction *actionUtcSim = new QAction(tr("&UTC Simulator Time"), group);
-  actionUtcSim->setToolTip(QStringLiteral());
+  actionUtcSim->setToolTip(QString());
   actionUtcSim->setCheckable(true);
-  actionUtcSim->setChecked(timeType == TIME_UTC_SIM);
+  actionUtcSim->setChecked(timeType == TIME_SIM_UTC);
   actionUtcSim->setEnabled(actionTimeLabel->isChecked());
   group->addAction(actionUtcSim);
   menu.addAction(actionUtcSim);
 
   QAction *actionLocalSim = new QAction(tr("&Local Simulator Time"), group);
-  actionLocalSim->setToolTip(QStringLiteral());
+  actionLocalSim->setToolTip(QString());
   actionLocalSim->setCheckable(true);
-  actionLocalSim->setChecked(timeType == TIME_LOCAL_SIM);
+  actionLocalSim->setChecked(timeType == TIME_SIM_LOCAL);
   actionLocalSim->setEnabled(actionTimeLabel->isChecked());
   group->addAction(actionLocalSim);
   menu.addAction(actionLocalSim);
 
   // Show menu =======================================================
+  NavApp::applyStyleSheetMenu(&menu);
   menu.exec(statusBar->mapToGlobal(point + QPoint(3, 3)));
 
   // Load values from menu =======================================================
@@ -325,13 +379,13 @@ void StatusBar::customContextMenuRequested(const QPoint& point)
     labels.value(action->objectName())->setVisible(action->isChecked());
 
   if(actionUtcReal->isChecked())
-    timeType = TIME_UTC_REAL;
+    timeType = TIME_REAL_UTC;
   else if(actionLocalReal->isChecked())
-    timeType = TIME_LOCAL_REAL;
+    timeType = TIME_REAL_LOCAL;
   else if(actionUtcSim->isChecked())
-    timeType = TIME_UTC_SIM;
+    timeType = TIME_SIM_UTC;
   else if(actionLocalSim->isChecked())
-    timeType = TIME_LOCAL_SIM;
+    timeType = TIME_SIM_LOCAL;
 
   updateClock();
 }
@@ -385,6 +439,11 @@ void StatusBar::styleChanged()
   mapPositionLabel->setText(tr(" — "));
   mapMagvarLabel->setText(tr(" — "));
   timeZoneLabel->setText(tr(" — "));
+
+  shrinkStatusBar();
+
+  // Adjusts the size of the status bar to fit its contents.
+  statusBar->adjustSize();
 }
 
 void StatusBar::setConnectionStatusMessageText(const QString& text, const QString& tooltipText)
@@ -424,9 +483,14 @@ void StatusBar::restoreState()
   atools::gui::WidgetState state(lnm::MAINWINDOW_STATUSBAR, true /* visibility */);
 
   for(auto it = labels.begin(); it != labels.end(); ++it)
-    state.restore(it.value());
+  {
+    if(state.containsVisible(it.value()))
+      state.restore(it.value());
+    else
+      it.value()->setVisible(true);
+  }
 
-  timeType = atools::settings::Settings::instance().valueEnum(lnm::MAINWINDOW_STATUSBAR_TIME_TYPE, TIME_UTC_REAL);
+  timeType = atools::settings::Settings::instance().valueEnum(lnm::MAINWINDOW_STATUSBAR_TIME_TYPE, TIME_REAL_UTC);
 
   updateDetailLabelTooltip();
   updateConnectionStatusMessageText();
@@ -443,7 +507,7 @@ void StatusBar::updateConnectionStatusMessageText()
 
     QString tooltipHint;
     if(OptionData::instance().getFlags().testFlag(opts::ENABLE_TOOLTIPS_LINK))
-      tooltipHint = tr("<small><b>Connect to flight simulator or change connection settings in menu \"Tools\"</b></small><hr/>");
+      tooltipHint = tr("<small>Connect to flight simulator or change connection settings in menu \"Tools\"</small><hr/>");
 
     if(onlineConnectionStatusTooltip.isEmpty())
       connectStatusLabel->setToolTip(tooltipHint % connectionStatusTooltip);
@@ -642,15 +706,8 @@ void StatusBar::updateMapPositionLabel(const atools::geo::Pos& pos, const QPoint
       }
 
       // Time Zone  ============================
-      const QTimeZone zone = NavApp::getTimeZone(pos);
-      const QString offset = formatter::formatTimeZoneOffset(zone.standardTimeOffset(NavApp::getUtcDateTimeSimOrCurrent()));
-      QLocale::Territory territory = zone.territory();
-      QString timeZoneText;
-      if(territory != QLocale::AnyTerritory)
-        timeZoneText = tr("%1 / %2").arg(QLocale::territoryToString(territory), offset);
-      else
-        timeZoneText = tr("%1").arg(offset);
-
+      const QString timeZoneText = formatter::formatTimeZoneTextShort(NavApp::getTimeZone(pos), NavApp::getUtcDateTimeSimOrCurrent(),
+                                                                      tr(" / "));
       if(timeZoneLabel->text() != timeZoneText)
       {
         timeZoneLabel->setText(timeZoneText);
@@ -679,7 +736,7 @@ void StatusBar::updateMapPositionLabel(const atools::geo::Pos& pos, const QPoint
 
 void StatusBar::setStatusMessage(const QString& message, bool addToLog, bool popup)
 {
-  if(addToLog && !message.isEmpty() && !NavApp::isShuttingDown())
+  if(!atools::gui::Application::isTooltipsDisabled() && addToLog && !message.isEmpty() && !NavApp::isShuttingDown())
   {
     qInfo() << Q_FUNC_INFO << "Message" << message;
 
@@ -709,6 +766,10 @@ void StatusBar::setStatusMessage(const QString& message, bool addToLog, bool pop
       QToolTip::showText(statusBar->mapToGlobal(QPoint(0, 0)), message, statusBar, QRect(), 4000);
   }
 
+#ifdef DEBUG_INFORMATION
+  qDebug() << Q_FUNC_INFO << message;
+#endif
+
   statusBar->showMessage(message);
 }
 
@@ -730,8 +791,14 @@ void StatusBar::updateDetailLabelTooltip()
 {
   QString tooltipHint;
   if(OptionData::instance().getFlags().testFlag(opts::ENABLE_TOOLTIPS_LINK))
+#ifdef Q_OS_MACOS
     tooltipHint =
-      tr("<small><b>Adjust detail levels in menu \"View\" or using \"Ctrl+Mouse Wheel\" and \"Ctrl+Shft+Mouse Wheel\".</b></small><hr/>");
+      tr("<small>Adjust detail levels in menu \"View\" or using \"Command+Mouse Wheel\" and \"Command+Ctrl+Mouse Wheel\".</small><hr/>");
+#else
+    tooltipHint =
+      tr("<small>Adjust detail levels in menu \"View\" or using \"Ctrl+Mouse Wheel\" and \"Ctrl+Shift+Mouse Wheel\".</small><hr/>");
+#endif
+
   tooltipHint = tooltipHint % tr("Map detail level / text label level.");
   mapDetailLabel->setToolTip(tooltipHint);
 }

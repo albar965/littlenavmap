@@ -37,14 +37,14 @@
 // logbook/logdatacontroller.cpp:showQuestionMsgBox(lnm::ACTIONS_SHOW_LOGBOOK_CONVERSION
 // online/onlinedatacontroller.cpp:showQuestionMsgBox(lnm::ACTIONS_SHOW_SSL_WARNING_ONLINE
 // db/databasemanager.cpp:showQuestionMsgBox(lnm::ACTIONS_SHOW_NAVDATA_WARNING
-// db/databasemanager.cpp:showQuestionMsgBox(manualCheck ? QStringLiteral() : lnm::ACTIONS_SHOW_CORRECT_MSFS_HAS_NAVIGRAPH
-// db/databasemanager.cpp:showQuestionMsgBox(manualCheck ? QStringLiteral() : lnm::ACTIONS_SHOW_CORRECT_MSFS_NO_NAVIGRAPH
-// db/databasemanager.cpp:showQuestionMsgBox(manualCheck ? QStringLiteral() : lnm::ACTIONS_SHOW_CORRECT_MSFS_NO_NAVIGRAPH
-// db/databasemanager.cpp:showQuestionMsgBox(manualCheck ? QStringLiteral() : lnm::ACTIONS_SHOW_CORRECT_XP_CYCLE_NAV_EQUAL
-// db/databasemanager.cpp:showQuestionMsgBox(manualCheck ? QStringLiteral() : lnm::ACTIONS_SHOW_CORRECT_XP_CYCLE_NAV_SMALLER
-// db/databasemanager.cpp:showQuestionMsgBox(manualCheck ? QStringLiteral() : lnm::ACTIONS_SHOW_CORRECT_FSX_P3D_OUTDATED
-// db/databasemanager.cpp:showQuestionMsgBox(manualCheck ? QStringLiteral() : lnm::ACTIONS_SHOW_CORRECT_FSX_P3D_UPDATED
-// db/databasemanager.cpp:showQuestionMsgBox(manualCheck ? QStringLiteral() : lnm::ACTIONS_SHOW_DATABASE_MSFS_NAVIGRAPH_ALL
+// db/databasemanager.cpp:showQuestionMsgBox(manualCheck ? QString() : lnm::ACTIONS_SHOW_CORRECT_MSFS_HAS_NAVIGRAPH
+// db/databasemanager.cpp:showQuestionMsgBox(manualCheck ? QString() : lnm::ACTIONS_SHOW_CORRECT_MSFS_NO_NAVIGRAPH
+// db/databasemanager.cpp:showQuestionMsgBox(manualCheck ? QString() : lnm::ACTIONS_SHOW_CORRECT_MSFS_NO_NAVIGRAPH
+// db/databasemanager.cpp:showQuestionMsgBox(manualCheck ? QString() : lnm::ACTIONS_SHOW_CORRECT_XP_CYCLE_NAV_EQUAL
+// db/databasemanager.cpp:showQuestionMsgBox(manualCheck ? QString() : lnm::ACTIONS_SHOW_CORRECT_XP_CYCLE_NAV_SMALLER
+// db/databasemanager.cpp:showQuestionMsgBox(manualCheck ? QString() : lnm::ACTIONS_SHOW_CORRECT_FSX_P3D_OUTDATED
+// db/databasemanager.cpp:showQuestionMsgBox(manualCheck ? QString() : lnm::ACTIONS_SHOW_CORRECT_FSX_P3D_UPDATED
+// db/databasemanager.cpp:showQuestionMsgBox(manualCheck ? QString() : lnm::ACTIONS_SHOW_DATABASE_MSFS_NAVIGRAPH_ALL
 // db/databasemanager.cpp:showInfoMsgBox(lnm::ACTIONS_SHOW_DATABASE_SIMCONNECT
 // db/databasemanager.cpp:showInfoMsgBox(lnm::ACTIONS_SHOW_DATABASE_BACKGROUND_HINT
 // db/databasemanager.cpp:showQuestionMsgBox(lnm::ACTIONS_SHOW_DATABASE_OLD
@@ -95,7 +95,6 @@ void messages::resetAllMessages()
   settings.setValue(lnm::ACTIONS_SHOW_DELETE_TRAIL, true);
   settings.setValue(lnm::ACTIONS_SHOW_DISCONNECT_INFO, true);
   settings.setValue(lnm::ACTIONS_SHOW_INSTALL_DIRS, true);
-  settings.setValue(lnm::ACTIONS_SHOW_INSTALL_GLOBE, true);
   settings.setValue(lnm::ACTIONS_SHOW_LOAD_FLP_WARN, true);
   settings.setValue(lnm::ACTIONS_SHOW_LOAD_ALT_WARN, true);
   settings.setValue(lnm::ACTIONS_SHOW_LOAD_ALT_CORRECTED, true);
@@ -110,6 +109,7 @@ void messages::resetAllMessages()
   settings.setValue(lnm::ACTIONS_SHOW_UPDATE_FAILED, true);
   settings.setValue(lnm::ACTIONS_SHOW_ZOOM_WARNING, true);
   settings.setValue(lnm::ACTIONS_SHOW_REPLACE_TRAIL, true);
+  settings.setValue(lnm::ACTIONS_SHOW_TRAIL_NUM_SHOWN, true);
 
   settings.setValue(lnm::ACTIONS_SHOW_ROUTE_ALTERNATE_ERROR, true);
   settings.setValue(lnm::ACTIONS_SHOW_ROUTE_ERROR, true);
@@ -137,6 +137,10 @@ void messages::resetAllMessages()
 
   settings.setValue(lnm::ACTIONS_SHOW_DELETE_USERPOINT, true);
   settings.setValue(lnm::ACTIONS_SHOW_DELETE_LOGBOOKENTRY, true);
+  settings.setValue(lnm::ACTIONS_SHOW_STATUSBAR_INFO, true);
+
+  settings.remove(lnm::DISTANCE_MARKER_DIALOG % "_checkBoxDistanceMarkerDoNotShow");
+  settings.remove(lnm::RANGE_MARKER_DIALOG % "_checkBoxRangeMarkerDoNotShow");
 }
 
 void messages::resetEssentialMessages()
@@ -144,9 +148,10 @@ void messages::resetEssentialMessages()
   qDebug() << Q_FUNC_INFO;
   atools::settings::Settings& settings = atools::settings::Settings::instance();
 
+  settings.setValue(lnm::ACTIONS_SHOW_DATABASE_EMPTY, true);
+  settings.setValue(lnm::ACTIONS_SHOW_DATABASE_NO_UPDATE, true);
   settings.setValue(lnm::ACTIONS_SHOW_DATABASE_OLD, true);
   settings.setValue(lnm::ACTIONS_SHOW_INVALID_PROC_WARNING, true);
-  settings.setValue(lnm::ACTIONS_SHOW_MAPTHEME_REQUIRES_KEY, true);
   settings.setValue(lnm::ACTIONS_SHOW_NAVDATA_WARNING, true);
   settings.setValue(lnm::ACTIONS_SHOW_OVERWRITE_DATABASE, true);
   settings.setValue(lnm::ACTIONS_SHOW_TRACK_DOWNLOAD_FAIL, true);
@@ -175,4 +180,5 @@ void messages::resetEssentialMessages()
   settings.setValue(lnm::ACTIONS_SHOW_APPLE_TRANSLOCATION, true);
   settings.setValue(lnm::ACTIONS_SHOW_OPTIONS_RELOAD_SCENERY_LIBRARY, true);
   settings.setValue(lnm::ACTIONS_SHOW_CUSTOM_PROCEDURE_DIALOG, true);
+  settings.setValue(lnm::ACTIONS_SHOW_INSTALL_GLOBE, true);
 }

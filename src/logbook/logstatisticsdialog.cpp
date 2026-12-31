@@ -37,6 +37,7 @@
 #include <QMimeData>
 #include <QClipboard>
 #include <QStringBuilder>
+#include <QTimer>
 
 // ============================================================================================
 
@@ -194,6 +195,7 @@ LogStatisticsDialog::LogStatisticsDialog(QWidget *parent, LogdataController *log
 
   // Add to dock handler to enable auto raise and closing on exit
   NavApp::registerDialogInDockHandler(this);
+  NavApp::applyStyleSheet(this);
 
   ui->buttonBoxLogStats->button(QDialogButtonBox::Close)->setDefault(true);
 }
@@ -508,7 +510,7 @@ void LogStatisticsDialog::initQueries()
 
     Query(tr("Aircraft usage"),
           {tr("Number of\nflights"), tr("Simulator"), tr("Total flight\nplan distance %dist%"),
-           tr("Total simulator time\nhours"), tr("Total real time\nhours"), tr("Model"), tr("Type"), tr(
+           tr("Total real time\nhours"), tr("Total simulator time\nhours"), tr("Model"), tr("Type"), tr(
              "Registration")},
           {RIGHT, LEFT, RIGHT, RIGHT, RIGHT, LEFT, LEFT, LEFT},
           {"cnt", "simulator", "dist", "time", "simtime", "aircraft_name", "aircraft_type", "aircraft_registration"}, 0,
@@ -531,7 +533,7 @@ void LogStatisticsDialog::initQueries()
 
     Query(tr("Aircraft usage by registration"),
           {tr("Number of\nflights"), tr("Simulator"), tr("Total flight\nplan distance %dist%"), tr("Total real time\nhours"),
-           tr("Total simulator time\nhours"), tr("Type")},
+           tr("Total simulator time\nhours"), tr("Registration")},
           {RIGHT, LEFT, RIGHT, RIGHT, RIGHT, LEFT},
           {"cnt", "simulator", "dist", "time", "simtime", "aircraft_registration"}, 0, Qt::DescendingOrder,
           "select count(1) as cnt, simulator, cast(round(sum(distance) * %1) as int) as dist, "
@@ -541,13 +543,15 @@ void LogStatisticsDialog::initQueries()
 
     Query(tr("Aircraft hours, distance, number of flights flown and more"),
           {tr("Aircraft name"), tr("Aircraft type"), tr("Total flights"), tr("Hours flown"), tr("Average hours flown"),
-           tr("Total distance"), tr("Average distance"), tr("First flight"), tr("Last flight")},
+           tr("Total distance %dist%"), tr("Average distance %dist%"),
+           tr("Last flight"), tr("First flight")},
           {LEFT, LEFT, RIGHT, RIGHT, RIGHT, RIGHT, RIGHT, RIGHT, RIGHT},
           {"aircraft_name", "aircraft_type", "total_flights", "total_hours", "avg_hours", "total_distance", "avg_distance",
            "last_flight", "first_flight"}, 0, Qt::DescendingOrder,
           "select aircraft_name, aircraft_type, count(*) as total_flights, "
           "sum(hours_flown) as total_hours, avg(hours_flown) as avg_hours, "
-          "sum(distance_flown) as total_distance, avg(distance_flown) as avg_distance, "
+          "cast(round(sum(distance_flown) * %1) as int) as total_distance, "
+          "cast(round(avg(distance_flown) * %1) as int) as avg_distance, "
           "datetime(max(departure_time)) as last_flight, datetime(min(departure_time)) as first_flight "
           "from (select logbook_id, aircraft_name, aircraft_type, departure_time, ifnull(distance_flown,0) as distance_flown, "
           "cast ((julianday(destination_time) - julianday(departure_time)) * 24 as real) as hours_flown "
@@ -561,6 +565,7 @@ void LogStatisticsDialog::showEvent(QShowEvent *)
   setModel();
   updateWidgets();
   restoreState();
+  // QTimer::singleShot(10, this, &LogStatisticsDialog::restoreState);
 
   if(ui->tabWidget->currentIndex() == 0)
     ui->textBrowserLogStatsOverview->setFocus();

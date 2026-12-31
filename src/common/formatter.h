@@ -21,6 +21,7 @@
 #include <QObject>
 #include <QString>
 
+class QTimeZone;
 namespace atools {
 namespace geo {
 class Pos;
@@ -28,7 +29,6 @@ class Pos;
 }
 
 class QDateTime;
-
 class QElapsedTimer;
 
 namespace formatter {
@@ -40,18 +40,22 @@ QDateTime readDateTime(QString str);
 
 /* Checks if the lat long coordinate string is valid and returns an error message or a message for validity checking
  * Position is returned in pos if not null. */
-bool checkCoordinates(QString& message, const QString& text, atools::geo::Pos *pos = nullptr);
-bool checkCoordinates(const QString& text, atools::geo::Pos *pos = nullptr);
+bool checkCoordinates(QString *message, const QString& text, bool country, atools::geo::Pos *pos);
+bool checkCoordinates(const QString& text, bool country, atools::geo::Pos *pos);
 
 /* All formatters are locale aware */
 
+/* Time zone short name in offset */
+QString timezoneName(const QDateTime& datetime);
+
 /* Short date format plus time zone abbreviation */
-QString formatDateTimeShortTz(const QDateTime& datetime);
-QString formatTimeShortTz(const QDateTime& datetime);
+QString dateTimeShortTimezone(const QDateTime& datetime);
+QString timeShortTimezone(const QDateTime& datetime);
 
 /* Format a decimal time in hours to h:mm format */
 QString formatMinutesHours(double timeHours);
 
+QString formatTimeZoneTextShort(const QTimeZone& timezone, const QDateTime& offsetRefTime, const QString& separator);
 QString formatTimeZoneOffset(int seconds);
 
 /* Format a decimal time in hours to X h Y m format */

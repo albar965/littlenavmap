@@ -30,7 +30,7 @@ enum Status : quint8
   UNKNOWN,
   ALL, /* Only Navigraph third party nav database */
   MIXED, /* Airports from simulator rest from nav database */
-  OFF /* Only simulator database */
+  OFF /* Only simulator database - Navigraph disabled */
 };
 
 /* Defines the automatic correction and reason for the navdata source */

@@ -40,6 +40,7 @@ DatabaseProgressDialog::DatabaseProgressDialog(QWidget *parent, const QString& s
 
   // Add to dock handler to enable auto raise and closing on exit as well as applying stay-on-top status from main
   NavApp::registerDialogInDockHandler(this);
+  NavApp::applyStyleSheet(this);
 }
 
 DatabaseProgressDialog::~DatabaseProgressDialog()
@@ -81,14 +82,16 @@ void DatabaseProgressDialog::reject()
 
 void DatabaseProgressDialog::restoreState()
 {
-  atools::gui::WidgetState widgetState(lnm::OPTIONS_DIALOG_DB_PROGRESS_DLG);
-  widgetState.restore(this);
+  atools::gui::WidgetState state(lnm::OPTIONS_DIALOG_DB_PROGRESS_DLG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore(this);
 }
 
 void DatabaseProgressDialog::saveState() const
 {
-  atools::gui::WidgetState widgetState(lnm::OPTIONS_DIALOG_DB_PROGRESS_DLG);
-  widgetState.save(this);
+  atools::gui::WidgetState state(lnm::OPTIONS_DIALOG_DB_PROGRESS_DLG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save(this);
 }
 
 void DatabaseProgressDialog::setLabelText(const QString& text)

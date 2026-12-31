@@ -53,7 +53,7 @@ CoordinateDialog::CoordinateDialog(QWidget *parent, const atools::geo::Pos& pos)
   else
     ui->labelMapCoordinateLatLon->setText(tr("&Latitude and Longitude:"));
 
-  coordsEdited(QStringLiteral());
+  coordsEdited(QString());
 
   connect(ui->lineEditMapCoordinateLatLon, &QLineEdit::textChanged, this, &CoordinateDialog::coordsEdited);
   connect(ui->buttonBoxMapCoordinate, &QDialogButtonBox::clicked, this, &CoordinateDialog::buttonBoxClicked);
@@ -62,20 +62,36 @@ CoordinateDialog::CoordinateDialog(QWidget *parent, const atools::geo::Pos& pos)
   units = new UnitStringTool();
   units->init({ui->doubleSpinBoxMapCoordinateZoom});
 
-  atools::gui::WidgetState(lnm::MAP_COORDINATE_DIALOG).restore({this, ui->doubleSpinBoxMapCoordinateZoom});
+  restoreState();
 }
 
 CoordinateDialog::~CoordinateDialog()
 {
-  atools::gui::WidgetState(lnm::MAP_COORDINATE_DIALOG).save(QList<const QObject *>({this, ui->doubleSpinBoxMapCoordinateZoom}));
+  saveState();
 
   delete position;
   delete units;
   delete ui;
 }
 
+void CoordinateDialog::restoreState()
+{
+  atools::gui::WidgetState state(lnm::MAP_COORDINATE_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore({this, ui->doubleSpinBoxMapCoordinateZoom});
+}
+
+void CoordinateDialog::saveState() const
+{
+  atools::gui::WidgetState state(lnm::MAP_COORDINATE_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save({this, ui->doubleSpinBoxMapCoordinateZoom});
+}
+
 void CoordinateDialog::buttonBoxClicked(QAbstractButton *button)
 {
+  saveState();
+
   if(button == ui->buttonBoxMapCoordinate->button(QDialogButtonBox::Ok))
   {
     bool hemisphere = false;
@@ -100,7 +116,7 @@ void CoordinateDialog::buttonBoxClicked(QAbstractButton *button)
 void CoordinateDialog::coordsEdited(const QString&)
 {
   QString message;
-  bool valid = formatter::checkCoordinates(message, ui->lineEditMapCoordinateLatLon->text());
+  bool valid = formatter::checkCoordinates(&message, ui->lineEditMapCoordinateLatLon->text(), true /* country */, nullptr);
   ui->buttonBoxMapCoordinate->button(QDialogButtonBox::Ok)->setEnabled(valid);
   ui->labelMapCoordinateCoordStatus->setText(message);
 }

@@ -60,7 +60,7 @@ const static QSet<QString> AIRPORT_NUMBER_COLUMNS({"num_approach", "num_runway_h
                                                    "num_parking_ga_ramp", "num_parking_cargo", "num_parking_mil_cargo",
                                                    "num_parking_mil_combat", "num_helipad"});
 
-AirportSearch::AirportSearch(MainWindow *parent, QTableView *tableView, si::TabSearchId tabWidgetIndex)
+AirportSearch::AirportSearch(MainWindow * parent, QTableView * tableView, si::TabSearchId tabWidgetIndex)
   : SearchBaseTable(parent, tableView, new ColumnList("airport", "airport_id"), tabWidgetIndex)
 {
   setObjectName("AirportSearch");
@@ -154,13 +154,13 @@ AirportSearch::AirportSearch(MainWindow *parent, QTableView *tableView, si::TabS
 
   // Build SQL query conditions
   QStringList gateCondMap;
-  gateCondMap << QStringLiteral()
+  gateCondMap << QString()
               << "like 'G%'"
               << "in ('GM', 'GH')"
               << "= 'GH'";
 
   QStringList ratingCondMap;
-  ratingCondMap << QStringLiteral()
+  ratingCondMap << QString()
                 << "rating >= 1"
                 << "rating >= 2"
                 << "rating >= 3"
@@ -169,7 +169,7 @@ AirportSearch::AirportSearch(MainWindow *parent, QTableView *tableView, si::TabS
                 << "is_3d > 0 /*is_3d*/"; // Add required column for this query as comment - will be checked if available
 
   QStringList rampCondMap;
-  rampCondMap << QStringLiteral()
+  rampCondMap << QString()
               << "largest_parking_ramp like 'RGA%'"
               << "largest_parking_ramp in ('RGAM', 'RGAL')"
               << "largest_parking_ramp = 'RGAL'"
@@ -178,7 +178,7 @@ AirportSearch::AirportSearch(MainWindow *parent, QTableView *tableView, si::TabS
               << "num_parking_mil_combat > 0";
 
   QStringList rwSurface;
-  rwSurface << QStringLiteral()
+  rwSurface << QString()
             << "num_runway_hard > 0"
             << "num_runway_soft > 0"
             << "num_runway_water > 0"
@@ -188,7 +188,7 @@ AirportSearch::AirportSearch(MainWindow *parent, QTableView *tableView, si::TabS
             << "num_runway_water = 0 and num_runway_hard = 0 and num_runway_soft = 0";
 
   QStringList helipadCondMap;
-  helipadCondMap << QStringLiteral()
+  helipadCondMap << QString()
                  << "num_helipad > 0"
                  << "num_helipad > 0 and num_runway_hard = 0  and "
      "num_runway_soft = 0 and num_runway_water = 0";
@@ -284,7 +284,10 @@ AirportSearch::AirportSearch(MainWindow *parent, QTableView *tableView, si::TabS
   iconDelegate = new AirportIconDelegate(columns);
   view->setItemDelegateForColumn(columns->getColumn("ident")->getIndex(), iconDelegate);
 
-  comboBoxHandler = new atools::gui::ComboBoxHandler(ui->comboBoxAirportTextSearch, nullptr, lnm::SEARCHTAB_AIRPORT_IDENT_COMBOBOX_HISTORY);
+  comboBoxHandler = new atools::gui::ComboBoxHandler(ui->comboBoxAirportTextSearch, nullptr,
+                                                     tr("Ident, ICAO, IATA, FAA, local, name, city, country"),
+                                                     lnm::SEARCHTAB_AIRPORT_IDENT_COMBOBOX_HISTORY);
+  comboBoxHandler->setStyleCallback(std::bind(&NavApp::applyStyleSheetMenu, std::placeholders::_1));
   comboBoxHandler->setMenuTooltipsVisible(NavApp::isMenuToolTipsVisible());
 
   // Assign the callback which builds a part of the where clause for the airport search ======================
@@ -419,8 +422,9 @@ void AirportSearch::saveState()
 void AirportSearch::restoreState()
 {
   atools::gui::WidgetState widgetState(lnm::SEARCHTAB_AIRPORT_WIDGET);
-  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_SEARCH) && !atools::gui::Application::isSafeMode())
+  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_SEARCH) && !NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_INFO_SEARCH))
   {
+    // Load saved search parameters ========================
     widgetState.restore(airportSearchWidgets);
 
     QSpinBox *minDistanceWidget = columns->getMinDistanceWidget();
@@ -430,6 +434,7 @@ void AirportSearch::restoreState()
   }
   else
   {
+    // Skip loading parameters ========================
     QList<QObject *> objList;
     atools::convertList(objList, airportSearchMenuActions);
     widgetState.restore(objList);
@@ -458,7 +463,8 @@ void AirportSearch::restoreState()
   // Adapt min/max in spin boxes for random plan search
   keepRandomFlightRangeSane();
 
-  comboBoxHandler->restoreState();
+  comboBoxHandler->restoreState(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_SEARCH) &&
+                                !NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_INFO_SEARCH));
 
   finishRestore();
 }
@@ -531,7 +537,7 @@ QString AirportSearch::formatModelData(const Column *col, const QVariant& displa
      col->getColumnName() == QStringLiteral("unicom_frequency"))
   {
     if(displayRoleValue.isNull())
-      return QStringLiteral();
+      return QString();
     else
       return QLocale().toString(atools::fs::util::roundComFrequency(displayRoleValue.toInt()), 'f', 3);
   }
@@ -542,7 +548,7 @@ QString AirportSearch::formatModelData(const Column *col, const QVariant& displa
   else if(col->getColumnName() == QStringLiteral("mag_var"))
     return map::magvarText(displayRoleValue.toFloat(), true /* shortText */, false /* degSign */);
   else if(AIRPORT_NUMBER_COLUMNS.contains(col->getColumnName()))
-    return displayRoleValue.toInt() > 0 ? displayRoleValue.toString() : QStringLiteral();
+    return displayRoleValue.toInt() > 0 ? displayRoleValue.toString() : QString();
   else if(col->getColumnName() == QStringLiteral("longest_runway_surface"))
     return map::surfaceName(displayRoleValue.toString());
   else if(col->getColumnName() == QStringLiteral("largest_parking_ramp"))
@@ -738,7 +744,7 @@ void AirportSearch::randomFlightClicked(bool showDialog)
 
     // Build selection dialog ===========================================================
     atools::gui::ChoiceDialog choiceDialog(mainWindow, QCoreApplication::applicationName() % tr(" - Random Flight"), label,
-                                           lnm::SEARCHTAB_AIRPORT_RANDOM, "/RANDOM.html");
+                                           lnm::SEARCHTAB_AIRPORT_RANDOM, "RANDOM.html");
     choiceDialog.setHelpOnlineUrl(lnm::helpOnlineUrl);
     choiceDialog.setHelpLanguageOnline(lnm::helpLanguageOnline());
 
@@ -747,8 +753,7 @@ void AirportSearch::randomFlightClicked(bool showDialog)
     // Departure and destination random ================================
     choiceDialog.addRadioButton(RANDOM_ALL, RANDOM_BUTTON_GROUP,
                                 tr("&Let select departure and destination airport\n"
-                                   "from airport search result table at random."),
-                                QStringLiteral(), true /* checked */);
+                                   "from airport search result table at random."), QString(), true /* checked */);
 
     choiceDialog.addLine(QFrame::Plain, 1, lineColor);
 

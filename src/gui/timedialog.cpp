@@ -40,12 +40,16 @@ TimeDialog::TimeDialog(QWidget *parent, const QDateTime& datetime) :
   ui->timeEdit->setTime(datetime.time());
 
   connect(ui->buttonBox, &QDialogButtonBox::clicked, this, &TimeDialog::buttonBoxClicked);
-  atools::gui::WidgetState(lnm::TIME_DIALOG).restore(this);
+  atools::gui::WidgetState state(lnm::TIME_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore(this);
 }
 
 TimeDialog::~TimeDialog()
 {
-  atools::gui::WidgetState(lnm::TIME_DIALOG).save(this);
+  atools::gui::WidgetState state(lnm::TIME_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save(this);
   delete ui;
 }
 

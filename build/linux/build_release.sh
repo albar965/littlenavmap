@@ -36,7 +36,7 @@ export ATOOLS_NO_CRASHHANDLER=${ATOOLS_NO_CRASHHANDLER:-"true"}
 export QMAKE_SHARED=${QMAKE_SHARED:-"${HOME}/Qt/${QT_VERSION}/gcc_64/bin/qmake"}
 
 # Defines the used Qt for Xpconnect (/mnt/disk/qt-6.5.99-static/bin/qmake)
-export QMAKE_STATIC=${QMAKE_STATIC:-"${APROJECTS}/qt-${QT_VERSION}-static/bin/qmake"}
+export QMAKE_STATIC=${QMAKE_STATIC:-"${APROJECTS}/qt-${QT_VERSION_STATIC}-static/bin/qmake"}
 
 # Do not change the DEPLOY_BASE since some scripts depend on it
 export DEPLOY_BASE="${APROJECTS}/deploy"
@@ -99,9 +99,16 @@ rm -rf ${APROJECTS}/build-atools-${CONF_TYPE}
 mkdir -p ${APROJECTS}/build-atools-${CONF_TYPE}
 cd ${APROJECTS}/build-atools-${CONF_TYPE}
 
+# ===========================================================================
+# ========================== Minimal atools
+export ATOOLS_NO_CRASHHANDLER=true
 export ATOOLS_NO_FS=true
 export ATOOLS_NO_GRIB=true
 export ATOOLS_NO_GUI=true
+export ATOOLS_NO_NAVSERVER=true
+export ATOOLS_NO_NETWORK=true
+export ATOOLS_NO_ONLINE=true
+export ATOOLS_NO_QT5COMPAT=true
 export ATOOLS_NO_ROUTING=true
 export ATOOLS_NO_SQL=true
 export ATOOLS_NO_TRACK=true
@@ -109,9 +116,7 @@ export ATOOLS_NO_USERDATA=true
 export ATOOLS_NO_WEATHER=true
 export ATOOLS_NO_WEB=true
 export ATOOLS_NO_WMM=true
-export ATOOLS_NO_NAVSERVER=true
-export ATOOLS_NO_CRASHHANDLER=true
-export ATOOLS_NO_QT5COMPAT=true
+export ATOOLS_NO_ZIP=true
 
 ${QMAKE_STATIC} ${APROJECTS}/atools/atools.pro -spec linux-g++ CONFIG+=${CONF_TYPE}
 nice make

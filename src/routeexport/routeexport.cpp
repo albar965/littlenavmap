@@ -218,7 +218,7 @@ QString RouteExport::exportFile(const RouteExportFormat& format, const QString& 
       // Show file dialog for all formats selected
       case RouteMultiExportDialog::FILEDIALOG:
         routeFile = dialog->saveFileDialog(tr("Export for %1").arg(format.getComment()), filter,
-                                           suffix, QStringLiteral() /* settingsPrefix */, format.getPath(), filename, dontComfirmOverwrite);
+                                           suffix, QString() /* settingsPrefix */, format.getPath(), filename, dontComfirmOverwrite);
         break;
 
       case RouteMultiExportDialog::RENAME_EXISTING:
@@ -238,13 +238,13 @@ QString RouteExport::exportFile(const RouteExportFormat& format, const QString& 
 
 QString RouteExport::exportFileMulti(const RouteExportFormat& format, const QString& filename)
 {
-  return exportFile(format, QStringLiteral() /* settingsPrefix */, QStringLiteral() /* path */, filename, format.isAppendToFile());
+  return exportFile(format, QString() /* settingsPrefix */, QString() /* path */, filename, format.isAppendToFile());
 }
 
 QString RouteExport::exportFileMulti(const RouteExportFormat& format)
 {
-  return exportFile(format, QStringLiteral() /* settingsPrefix */, QStringLiteral() /* path */, buildDefaultFilename(format),
-                    format.isAppendToFile());
+  return exportFile(format, QString() /* settingsPrefix */, QString() /* path */,
+                    buildDefaultFilename(format, QString()), format.isAppendToFile());
 }
 
 void RouteExport::rotateFile(const QString& filename)
@@ -308,8 +308,8 @@ bool RouteExport::routeExportLnm(const RouteExportFormat& format)
 
   if(routeValidateMulti(format))
   {
-    QString routeFile = exportFile(format, "Route/LnmPln", NavApp::getCurrentSimulatorFilesPath(), buildDefaultFilename(format),
-                                   false /* dontComfirmOverwrite */);
+    QString routeFile = exportFile(format, "Route/LnmPln", NavApp::getCurrentSimulatorFilesPath(),
+                                   buildDefaultFilename(format, tr("Flight Plan")), false /* dontComfirmOverwrite */);
 
     if(!routeFile.isEmpty())
     {
@@ -349,7 +349,7 @@ bool RouteExport::routeExportInternalPln(const RouteExportFormat& format)
     QString shortName;
     if(format.getType() == rexp::PLNMSFS)
       shortName = atools::fs::FsPaths::typeToShortName(atools::fs::FsPaths::MSFS);
-    if(format.getType() == rexp::PLNMSFS24)
+    else if(format.getType() == rexp::PLNMSFS24)
       shortName = atools::fs::FsPaths::typeToShortName(atools::fs::FsPaths::MSFS_2024);
     else
       shortName = "Pln";
@@ -357,7 +357,7 @@ bool RouteExport::routeExportInternalPln(const RouteExportFormat& format)
     bool normalize = format.getType() == rexp::PLNMSFS || format.getType() == rexp::PLNMSFS24 || format.getType() == rexp::PLNMSFSCOMPAT;
     QString routeFile = exportFile(format, "Route/Pln" % shortName,
                                    NavApp::getCurrentSimulatorFilesPath(),
-                                   buildDefaultFilename(format, normalize), false /* dontComfirmOverwrite */);
+                                   buildDefaultFilename(format, tr("Flight Plan"), normalize), false /* dontComfirmOverwrite */);
 
     if(!routeFile.isEmpty())
     {
@@ -393,7 +393,7 @@ bool RouteExport::routeExportInternalPln(const RouteExportFormat& format)
 
       if(result)
       {
-        NavApp::setStatusMessage(tr("Flight plan saved as %1PLN.").arg(QStringLiteral())); // Was annotated
+        NavApp::setStatusMessage(tr("Flight plan saved as %1PLN.").arg(QString())); // Was annotated
         formatExportedCallback(format, routeFile);
         return true;
       }
@@ -480,7 +480,8 @@ bool RouteExport::routeExportFms11(const RouteExportFormat& format)
     else
       xpBasePath = atools::buildPathNoCase({xpBasePath, "Output", "FMS plans"});
 
-    QString routeFile = exportFile(format, "Route/Fms11", xpBasePath, buildDefaultFilename(format), false /* dontComfirmOverwrite */);
+    QString routeFile = exportFile(format, "Route/Fms11", xpBasePath, buildDefaultFilename(format, tr("Flight Plan")),
+                                   false /* dontComfirmOverwrite */);
 
     if(!routeFile.isEmpty())
     {
@@ -571,7 +572,7 @@ bool RouteExport::routeExportFlightgear(const RouteExportFormat& format)
   qDebug() << Q_FUNC_INFO;
   if(routeValidateMulti(format))
   {
-    QString routeFile = exportFile(format, "Route/FlightGear", atools::documentsDir(), buildDefaultFilename(format),
+    QString routeFile = exportFile(format, "Route/FlightGear", atools::documentsDir(), buildDefaultFilename(format, tr("Flight Plan")),
                                    false /* dontComfirmOverwrite */);
 
     if(!routeFile.isEmpty())
@@ -970,7 +971,7 @@ bool RouteExport::routeExportEfbrMulti(const RouteExportFormat& format)
       QString cycle = NavApp::getDatabaseAiracCycleNav();
       using namespace std::placeholders;
       if(exportFlighplan(routeFile, rf::DEFAULT_OPTS_NO_PROC,
-                         std::bind(&FlightplanIO::saveEfbr, flightplanIO, _1, _2, route, cycle, QStringLiteral(), QStringLiteral())))
+                         std::bind(&FlightplanIO::saveEfbr, flightplanIO, _1, _2, route, cycle, QString(), QString())))
       {
         formatExportedCallback(format, routeFile);
         return true;
@@ -1153,7 +1154,7 @@ void RouteExport::routeExportVfpMan()
 
 bool RouteExport::routeExportVfp(const RouteExportFormat& format)
 {
-  return routeExportVfpInternal(format, QStringLiteral());
+  return routeExportVfpInternal(format, QString());
 }
 
 bool RouteExport::routeExportVfpInternal(const RouteExportFormat& format, const QString& settingsSuffix)
@@ -1164,7 +1165,7 @@ bool RouteExport::routeExportVfpInternal(const RouteExportFormat& format, const 
     RouteExportData exportData = createRouteExportData(re::VFP);
     if(routeExportDialog(exportData, re::VFP))
     {
-      QString defaultFilename = buildDefaultFilename(format);
+      QString defaultFilename = buildDefaultFilename(format, tr("Flight Plan"));
       QString routeFile;
       if(format.isManual())
         routeFile = exportFile(format, settingsSuffix, atools::documentsDir(), defaultFilename, false /* dontComfirmOverwrite */);
@@ -1191,7 +1192,7 @@ void RouteExport::routeExportXIvapMan()
 
 bool RouteExport::routeExportXIvap(const RouteExportFormat& format)
 {
-  return routeExportIvapInternal(re::XIVAP, format, QStringLiteral());
+  return routeExportIvapInternal(re::XIVAP, format, QString());
 }
 
 void RouteExport::routeExportIvapMan()
@@ -1201,7 +1202,7 @@ void RouteExport::routeExportIvapMan()
 
 bool RouteExport::routeExportIvap(const RouteExportFormat& format)
 {
-  return routeExportIvapInternal(re::IVAP, format, QStringLiteral());
+  return routeExportIvapInternal(re::IVAP, format, QString());
 }
 
 bool RouteExport::routeExportIvapInternal(re::RouteExportType type, const RouteExportFormat& format,
@@ -1214,7 +1215,7 @@ bool RouteExport::routeExportIvapInternal(re::RouteExportType type, const RouteE
     RouteExportData exportData = createRouteExportData(type);
     if(routeExportDialog(exportData, type))
     {
-      QString defaultFilename = buildDefaultFilename(format);
+      QString defaultFilename = buildDefaultFilename(format, tr("Flight Plan"));
       QString routeFile;
       if(format.isManual())
         routeFile = exportFile(format, settingsSuffix, atools::documentsDir(), defaultFilename, false /* dontComfirmOverwrite */);
@@ -1304,7 +1305,7 @@ bool RouteExport::routeExportGpx(const RouteExportFormat& format)
 {
   qDebug() << Q_FUNC_INFO;
 
-  QString routeFile = exportFile(format, "Route/Gpx", atools::documentsDir(), buildDefaultFilename(format),
+  QString routeFile = exportFile(format, "Route/Gpx", atools::documentsDir(), buildDefaultFilename(format, tr("Aircraft Trail")),
                                  false /* dontComfirmOverwrite */);
 
   if(!routeFile.isEmpty())
@@ -1330,7 +1331,7 @@ bool RouteExport::routeExportHtml(const RouteExportFormat& format)
 {
   qDebug() << Q_FUNC_INFO;
 
-  QString routeFile = exportFile(format, "Route/Html", atools::documentsDir(), buildDefaultFilename(format),
+  QString routeFile = exportFile(format, "Route/Html", atools::documentsDir(), buildDefaultFilename(format, tr("Flight Plan")),
                                  false /* dontComfirmOverwrite */);
 
   if(!routeFile.isEmpty())
@@ -1358,7 +1359,7 @@ bool RouteExport::routeExportCsv(const RouteExportFormat& format)
 {
   qDebug() << Q_FUNC_INFO;
 
-  QString routeFile = exportFile(format, "Route/Csv", atools::documentsDir(), buildDefaultFilename(format),
+  QString routeFile = exportFile(format, "Route/Csv", atools::documentsDir(), buildDefaultFilename(format, tr("Flight Plan")),
                                  false /* dontComfirmOverwrite */);
 
   if(!routeFile.isEmpty())
@@ -1463,7 +1464,7 @@ bool RouteExport::routeValidate(const QList<RouteExportFormat>& formats, bool mu
   }
 
   // Check wrong scenery library mode for saves to X-Plane  ================================
-  if(save && validateNavdataAll && NavApp::isNavdataAll())
+  if(save && validateNavdataAll && NavApp::isNavDataAll())
   {
     QString message;
 
@@ -1537,10 +1538,10 @@ bool RouteExport::routeValidate(const QList<RouteExportFormat>& formats, bool mu
   {
     // Airport has parking but no one is selected
     const static atools::gui::DialogButtonList BUTTONS({
-      atools::gui::DialogButton(QStringLiteral(), QMessageBox::Cancel),
+      atools::gui::DialogButton(QString(), QMessageBox::Cancel),
       atools::gui::DialogButton(tr("Select Start &Position"), QMessageBox::Yes),
       atools::gui::DialogButton(tr("Show &Departure on Map"), QMessageBox::YesToAll),
-      atools::gui::DialogButton(QStringLiteral(), QMessageBox::Save)
+      atools::gui::DialogButton(QString(), QMessageBox::Save)
     });
 
     QString message;
@@ -1849,7 +1850,7 @@ bool RouteExport::exportFlighplanAsIvap(const RouteExportData& exportData, const
     {
       writeIvapLine(stream, "CALLSIGN", exportData.getCallsign(), type);
       writeIvapLine(stream, "PIC", exportData.getPilotInCommand(), type);
-      writeIvapLine(stream, "FMCROUTE", QStringLiteral(), type);
+      writeIvapLine(stream, "FMCROUTE", QString(), type);
       writeIvapLine(stream, "LIVERY", exportData.getLivery(), type);
       writeIvapLine(stream, "AIRLINE", exportData.getAirline(), type);
       writeIvapLine(stream, "SPEEDTYPE", "N", type);
@@ -2019,9 +2020,6 @@ bool RouteExport::exportFlighplanAsProSim(const QString& filename)
 
       while(!reader.atEnd())
       {
-        if(reader.error() != QXmlStreamReader::NoError)
-          throw atools::Exception("Error reading \"" % filename % "\": " % reader.errorString());
-
         QXmlStreamReader::TokenType token = reader.readNext();
 
         if(token == QXmlStreamReader::StartElement && reader.name() == QStringLiteral("route"))
@@ -2033,6 +2031,12 @@ bool RouteExport::exportFlighplanAsProSim(const QString& filename)
         }
       }
       file.close();
+      if(reader.hasError())
+      {
+        atools::gui::ErrorHandler(parentWidget).handleException(
+          atools::Exception("Error reading \"" % filename % "\": " % reader.errorString()));
+        return false;
+      }
     }
     else
     {
@@ -2056,7 +2060,7 @@ bool RouteExport::exportFlighplanAsProSim(const QString& filename)
 
   // Create route name inside file
   QString name = NavApp::getRouteConst().buildDefaultFilename(atools::fs::pln::pattern::DEPARTIDENT % atools::fs::pln::pattern::DESTIDENT,
-                                                              QStringLiteral());
+                                                              QString(), QString());
 
   // Find a unique name between all loaded
   QString newname = name;
@@ -2120,10 +2124,10 @@ bool RouteExport::exportFlightplanAsGpx(const QString& filename)
   return true;
 }
 
-QString RouteExport::buildDefaultFilename(const RouteExportFormat& format, bool normalize)
+QString RouteExport::buildDefaultFilename(const RouteExportFormat& format, const QString& emptyText, bool normalize)
 {
   // No suffix since pattern includes it
-  QString name = NavApp::getRouteConst().buildDefaultFilename(format.getPatternOrDefault(), QStringLiteral());
+  QString name = NavApp::getRouteConst().buildDefaultFilename(format.getPatternOrDefault(), QString(), emptyText);
   return normalize ? atools::normalizeStr(name) : name;
 }
 

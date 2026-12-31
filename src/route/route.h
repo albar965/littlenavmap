@@ -405,6 +405,9 @@ public:
     return !sidLegs.isEmpty();
   }
 
+  /* Only one point or only departure or arrival procedures are an incomplete plan */
+  bool isComplete() const;
+
   /* Get the various procedure names */
   void getSidStarNames(QString& sid, QString& sidTrans, QString& star, QString& starTrans) const;
 
@@ -705,11 +708,10 @@ public:
   void updateDepartureAndDestination(bool clearInvalidStart);
 
   /* Get file name pattern based on route values */
-  QString buildDefaultFilename(const QString& suffix) const;
   QString buildDefaultFilenameShort(const QString& separator, const QString& suffix) const;
 
   /* Uses pattern from options if empty */
-  QString buildDefaultFilename(QString pattern, QString suffix) const;
+  QString buildDefaultFilename(QString pattern, QString suffix, const QString& emptyText) const;
 
   /* Get all missing (i.e. not loaded) procedures where property values are present
    * but procedure structs are not loaded/resolved */

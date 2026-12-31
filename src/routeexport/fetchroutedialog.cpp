@@ -17,6 +17,8 @@
 
 #include "routeexport/fetchroutedialog.h"
 
+#include "exception.h"
+#include "gui/errorhandler.h"
 #include "gui/linktooltiphandler.h"
 #include "options/optiondata.h"
 #include "ui_fetchroutedialog.h"
@@ -153,15 +155,17 @@ void FetchRouteDialog::updateButtonStates()
 
 void FetchRouteDialog::restoreState()
 {
-  atools::gui::WidgetState widgetState(lnm::FETCH_SIMBRIEF_DIALOG);
-  widgetState.restore({this, ui->comboBoxLoginType, ui->lineEditLogin});
+  atools::gui::WidgetState state(lnm::FETCH_SIMBRIEF_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore({this, ui->comboBoxLoginType, ui->lineEditLogin});
   updateButtonStates();
 }
 
 void FetchRouteDialog::saveState() const
 {
-  atools::gui::WidgetState widgetState(lnm::FETCH_SIMBRIEF_DIALOG);
-  widgetState.save({this, ui->comboBoxLoginType, ui->lineEditLogin});
+  atools::gui::WidgetState state(lnm::FETCH_SIMBRIEF_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save({this, ui->comboBoxLoginType, ui->lineEditLogin});
 }
 
 void FetchRouteDialog::startDownload()
@@ -207,149 +211,160 @@ void FetchRouteDialog::downloadFinished(const QByteArray& data, QString)
   flightplan->clearAll();
 
   // Read downloaded XML ==================================================================
-  atools::util::XmlStreamReader xmlStream(atools::zip::gzipDecompressIf(data, Q_FUNC_INFO));
-
-  QString departure, departureRunway, destination, destinationRunway, alternate, route;
-  xmlStream.readUntilElement("OFP");
-
-  // http://www.simbrief.com/ofp/flightplans/xml/1681767414_1A4303D4A7.xml
-  // . ...
-  // . <origin>
-  // .   <icao_code>EDDF</icao_code>
-  // .   <iata_code>FRA</iata_code>
-  // .   <faa_code/>
-  // .   <plan_rwy>22R</plan_rwy>
-  // . ...
-  // . <destination>
-  // .   <icao_code>LIRF</icao_code>
-  // .   <iata_code>FCO</iata_code>
-  // .   <faa_code/>
-  // .   <elevation>14</elevation>
-  // .   <pos_lat>41.800278</pos_lat>
-  // .   <pos_long>12.238889</pos_long>
-  // .    <plan_rwy>04R</plan_rwy>
-  // . ...
-  // . <alternate>
-  // .   <icao_code>LIRN</icao_code>
-  // .   <iata_code>NAP</iata_code>
-  // . ...
-  // .   <atc>
-  // .     <flightplan_text>(FPL-N275SB-IS ...
-  // .  LIRR0101 PER/C RMK/TCAS)</flightplan_text>
-  // .     <route>N0418F330 ANEK1F ANEKI Y163 NATOR N850 TRA UP131 RESIA DCT IDREK DCT BAGNO DCT GAVRA DCT RITEB RITE3R</route>
-  // .     <route_ifps>N0418F330 ANEKI1F ANEKI Y163 NATOR N850 TRA UP131 RESIA DCT IDREK DCT BAGNO DCT GAVRA DCT RITEB RITEB3R</route_ifps>
-  // .     <callsign>N275SB</callsign>
-  // .     <initial_spd>0418</initial_spd>
-  // .     <initial_spd_unit>N</initial_spd_unit>
-  // .     <initial_alt>330</initial_alt>
-  // .     <initial_alt_unit>F</initial_alt_unit>
-  // . ...
-  while(xmlStream.readNextStartElement())
+  try
   {
-    // Read route elements if needed ======================================================
-    if(xmlStream.name() == QStringLiteral("origin"))
+    atools::util::XmlStreamReader xmlStream(atools::zip::gzipDecompressIf(data, Q_FUNC_INFO));
+
+    QString departure, departureRunway, destination, destinationRunway, alternate, route;
+    xmlStream.readUntilElement("OFP");
+
+    // http://www.simbrief.com/ofp/flightplans/xml/1681767414_1A4303D4A7.xml
+    // . ...
+    // . <origin>
+    // .   <icao_code>EDDF</icao_code>
+    // .   <iata_code>FRA</iata_code>
+    // .   <faa_code/>
+    // .   <plan_rwy>22R</plan_rwy>
+    // . ...
+    // . <destination>
+    // .   <icao_code>LIRF</icao_code>
+    // .   <iata_code>FCO</iata_code>
+    // .   <faa_code/>
+    // .   <elevation>14</elevation>
+    // .   <pos_lat>41.800278</pos_lat>
+    // .   <pos_long>12.238889</pos_long>
+    // .    <plan_rwy>04R</plan_rwy>
+    // . ...
+    // . <alternate>
+    // .   <icao_code>LIRN</icao_code>
+    // .   <iata_code>NAP</iata_code>
+    // . ...
+    // .   <atc>
+    // .     <flightplan_text>(FPL-N275SB-IS ...
+    // .  LIRR0101 PER/C RMK/TCAS)</flightplan_text>
+    // .     <route>N0418F330 ANEK1F ANEKI Y163 NATOR N850 TRA UP131 RESIA DCT IDREK DCT BAGNO DCT GAVRA DCT RITEB RITE3R</route>
+    // .     <route_ifps>N0418F330 ANEKI1F ANEKI Y163 NATOR N850 TRA UP131 RESIA DCT IDREK DCT BAGNO DCT GAVRA DCT RITEB RITEB3R</route_ifps>
+    // .     <callsign>N275SB</callsign>
+    // .     <initial_spd>0418</initial_spd>
+    // .     <initial_spd_unit>N</initial_spd_unit>
+    // .     <initial_alt>330</initial_alt>
+    // .     <initial_alt_unit>F</initial_alt_unit>
+    // . ...
+    while(xmlStream.readNextStartElement())
     {
-      while(xmlStream.readNextStartElement())
+      // Read route elements if needed ======================================================
+      if(xmlStream.name() == QStringLiteral("origin"))
       {
-        if(xmlStream.name() == QStringLiteral("icao_code"))
-          departure = xmlStream.readElementTextStr();
-        else if(xmlStream.name() == QStringLiteral("plan_rwy"))
-          departureRunway = xmlStream.readElementTextStr();
-        else
-          xmlStream.skipCurrentElement(false /* warn */);
+        while(xmlStream.readNextStartElement())
+        {
+          if(xmlStream.name() == QStringLiteral("icao_code"))
+            departure = xmlStream.readElementTextStr();
+          else if(xmlStream.name() == QStringLiteral("plan_rwy"))
+            departureRunway = xmlStream.readElementTextStr();
+          else
+            xmlStream.skipCurrentElement(false /* warn */);
+        }
+      }
+      else if(xmlStream.name() == QStringLiteral("destination"))
+      {
+        while(xmlStream.readNextStartElement())
+        {
+          if(xmlStream.name() == QStringLiteral("icao_code"))
+            destination = xmlStream.readElementTextStr();
+          else if(xmlStream.name() == QStringLiteral("plan_rwy"))
+            destinationRunway = xmlStream.readElementTextStr();
+          else
+            xmlStream.skipCurrentElement(false /* warn */);
+        }
+      }
+      else if(xmlStream.name() == QStringLiteral("alternate"))
+      {
+        while(xmlStream.readNextStartElement())
+        {
+          if(xmlStream.name() == QStringLiteral("icao_code"))
+            alternate = xmlStream.readElementTextStr();
+          else
+            xmlStream.skipCurrentElement(false /* warn */);
+        }
+      }
+      else if(xmlStream.name() == QStringLiteral("atc"))
+      {
+        while(xmlStream.readNextStartElement())
+        {
+          if(xmlStream.name() == QStringLiteral("route"))
+            route = xmlStream.readElementTextStr();
+          else
+            xmlStream.skipCurrentElement(false /* warn */);
+        }
+      }
+      else
+        xmlStream.skipCurrentElement(false /* warn */);
+    }
+
+    // Join plan elements to route string =============================
+
+    // SimBrief sometimes reports a departure or arrival alternate - clear these
+    if(alternate == departure || alternate == destination)
+      alternate.clear();
+
+    routeString = departure % (departureRunway.isEmpty() ? QString() : '/' % departureRunway) % ' ' %
+                  route % ' ' %
+                  destination % (destinationRunway.isEmpty() ? QString() : '/' % destinationRunway) % ' ' % alternate;
+
+    // Read string to flight plan
+    RouteStringReader routeStringReader(NavApp::getRouteController()->getFlightplanEntryBuilder());
+    bool ok = routeStringReader.createRouteFromString(routeString, rs::SIMBRIEF_READ_DEFAULTS, flightplan);
+
+    // Assign runways to procedures ====================================================
+    QHash<QString, QString>& properties = flightplan->getProperties();
+    if(!departureRunway.isEmpty())
+    {
+      // Assign to SID - wrong runways will be replaced
+      if(!properties.value(apln::SID).isEmpty())
+        properties.insert(apln::SID_RW, departureRunway);
+      else
+      {
+        // Use as start parking - position will be calculated automatically when reading flight plan
+        flightplan->setDepartureParkingName(departureRunway);
+        flightplan->setDepartureParkingType(apln::RUNWAY);
       }
     }
-    else if(xmlStream.name() == QStringLiteral("destination"))
-    {
-      while(xmlStream.readNextStartElement())
-      {
-        if(xmlStream.name() == QStringLiteral("icao_code"))
-          destination = xmlStream.readElementTextStr();
-        else if(xmlStream.name() == QStringLiteral("plan_rwy"))
-          destinationRunway = xmlStream.readElementTextStr();
-        else
-          xmlStream.skipCurrentElement(false /* warn */);
-      }
-    }
-    else if(xmlStream.name() == QStringLiteral("alternate"))
-    {
-      while(xmlStream.readNextStartElement())
-      {
-        if(xmlStream.name() == QStringLiteral("icao_code"))
-          alternate = xmlStream.readElementTextStr();
-        else
-          xmlStream.skipCurrentElement(false /* warn */);
-      }
-    }
-    else if(xmlStream.name() == QStringLiteral("atc"))
-    {
-      while(xmlStream.readNextStartElement())
-      {
-        if(xmlStream.name() == QStringLiteral("route"))
-          route = xmlStream.readElementTextStr();
-        else
-          xmlStream.skipCurrentElement(false /* warn */);
-      }
-    }
-    else
-      xmlStream.skipCurrentElement(false /* warn */);
-  }
 
-  // Join plan elements to route string =============================
+    if(!destinationRunway.isEmpty())
+      // Assign to STAR - wrong runways will be replaced
+      properties.insert(apln::STAR_RW, destinationRunway);
 
-  // SimBrief sometimes reports a departure or arrival alternate - clear these
-  if(alternate == departure || alternate == destination)
-    alternate.clear();
+    QString message(tr("<p>Flight successfully downloaded. Reading of route description %1.").arg(ok ? tr("successful") : tr("failed")));
 
-  routeString = departure % (departureRunway.isEmpty() ? QStringLiteral() : '/' % departureRunway) % ' ' %
-                route % ' ' %
-                destination % (destinationRunway.isEmpty() ? QStringLiteral() : '/' % destinationRunway) % ' ' % alternate;
+    // Add any information/warning/error messages from parsing
+    message.append(tr("<p>"));
+    const QStringList messages = routeStringReader.getAllMessages();
+    if(!messages.isEmpty())
+      message.append(messages.join("<br/>"));
+    message.append(tr("</p>"));
 
-  // Read string to flight plan
-  RouteStringReader routeStringReader(NavApp::getRouteController()->getFlightplanEntryBuilder());
-  bool ok = routeStringReader.createRouteFromString(routeString, rs::SIMBRIEF_READ_DEFAULTS, flightplan);
+    if(!ok)
+      // Parsing failed clear plan
+      flightplan->clearAll();
 
-  // Assign runways to procedures ====================================================
-  QHash<QString, QString>& properties = flightplan->getProperties();
-  if(!departureRunway.isEmpty())
-  {
-    // Assign to SID - wrong runways will be replaced
-    if(!properties.value(apln::SID).isEmpty())
-      properties.insert(apln::SID_RW, departureRunway);
-    else
-    {
-      // Use as start parking - position will be calculated automatically when reading flight plan
-      flightplan->setDepartureParkingName(departureRunway);
-      flightplan->setDepartureParkingType(apln::RUNWAY);
-    }
-  }
+    ui->textEditResult->setText(message);
 
-  if(!destinationRunway.isEmpty())
-    // Assign to STAR - wrong runways will be replaced
-    properties.insert(apln::STAR_RW, destinationRunway);
-
-  QString message(tr("<p>Flight successfully downloaded. Reading of route description %1.").arg(ok ? tr("successful") : tr("failed")));
-
-  // Add any information/warning/error messages from parsing
-  message.append(tr("<p>"));
-  const QStringList messages = routeStringReader.getAllMessages();
-  if(!messages.isEmpty())
-    message.append(messages.join("<br/>"));
-  message.append(tr("</p>"));
-
-  if(!ok)
-    // Parsing failed clear plan
-    flightplan->clearAll();
-
-  ui->textEditResult->setText(message);
-
-  qDebug() << Q_FUNC_INFO << "departure" << departure << "departureRunway" << departureRunway
-           << "destination" << destination << "destinationRunway" << destinationRunway
-           << "alternate" << alternate << "route" << route;
+    qDebug() << Q_FUNC_INFO << "departure" << departure << "departureRunway" << departureRunway
+             << "destination" << destination << "destinationRunway" << destinationRunway
+             << "alternate" << alternate << "route" << route;
 
 #ifdef DEBUG_INFORMATION
-  qDebug() << Q_FUNC_INFO << *flightplan;
+    qDebug() << Q_FUNC_INFO << *flightplan;
 #endif
+  }
+  catch(atools::Exception& e)
+  {
+    atools::gui::ErrorHandler(this).handleException(e);
+  }
+  catch(...)
+  {
+    atools::gui::ErrorHandler(this).handleUnknownException();
+  }
 
   // Have to update states in event queue since isDownloading is still set while in this method
   QTimer::singleShot(0, this, &FetchRouteDialog::updateButtonStates);

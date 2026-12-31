@@ -33,7 +33,8 @@
 
 const QString HoldingMarkerDialog::DEFAULT_COLOR_STR = QColor(Qt::darkBlue).name(QColor::HexArgb);
 
-HoldingMarkerDialog::HoldingMarkerDialog(QWidget *parent, const map::HoldingMarker& markerParam, const map::MapResult& result, bool editMode)
+HoldingMarkerDialog::HoldingMarkerDialog(QWidget *parent, const map::HoldingMarker& markerParam, const map::MapResult& result,
+                                         bool editMode)
   : MarkerDialog(parent, tr("Holding"), markerParam, result, editMode), ui(new Ui::HoldingMarkerDialog)
 {
   setWindowFlag(Qt::WindowContextHelpButtonHint, false);
@@ -84,17 +85,18 @@ void HoldingMarkerDialog::buttonBoxClicked(QAbstractButton *button)
 
 void HoldingMarkerDialog::restoreState()
 {
-  atools::gui::WidgetState widgetState(lnm::HOLDING_MARKER_DIALOG);
+  atools::gui::WidgetState state(lnm::HOLDING_MARKER_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
 
   // Load dialog position and size
-  widgetState.restore(this);
+  state.restore(this);
 
   if(isEditMode())
     markerToWidgets();
   else
   {
-    widgetState.restore({ui->spinBoxHoldCourse, ui->spinBoxHoldSpeed, ui->spinBoxHoldAltitude, ui->doubleSpinBoxHoldTime,
-                         ui->comboBoxHoldTurnDirection});
+    state.restore({ui->spinBoxHoldCourse, ui->spinBoxHoldSpeed, ui->spinBoxHoldAltitude, ui->doubleSpinBoxHoldTime,
+                   ui->comboBoxHoldTurnDirection});
     marker->holding.color = atools::settings::Settings::instance().valueStr(lnm::HOLDING_MARKER_DIALOG_COLOR, DEFAULT_COLOR_STR);
     fillMarkerFromResultAndWidgets();
   }
@@ -106,9 +108,10 @@ void HoldingMarkerDialog::restoreState()
 
 void HoldingMarkerDialog::saveState() const
 {
-  atools::gui::WidgetState widgetState(lnm::HOLDING_MARKER_DIALOG);
-  widgetState.save({this, ui->spinBoxHoldCourse, ui->spinBoxHoldSpeed, ui->spinBoxHoldAltitude, ui->doubleSpinBoxHoldTime,
-                    ui->comboBoxHoldTurnDirection});
+  atools::gui::WidgetState state(lnm::HOLDING_MARKER_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save({this, ui->spinBoxHoldCourse, ui->spinBoxHoldSpeed, ui->spinBoxHoldAltitude, ui->doubleSpinBoxHoldTime,
+              ui->comboBoxHoldTurnDirection});
   atools::settings::Settings::instance().setValue(lnm::HOLDING_MARKER_DIALOG_COLOR, marker->holding.color.name(QColor::HexArgb));
 }
 
@@ -140,11 +143,13 @@ void HoldingMarkerDialog::fillMarkerFromResultAndWidgets()
   // Get navaid information from result
   atools::geo::Pos position;
   getResult()->getParams({map::AIRPORT, map::VOR, map::NDB, map::WAYPOINT, map::USERPOINT}, nullptr, &position, &holdingRef.nav);
-  if(!(holdingRef.nav.magvar < map::INVALID_MAGVAR))
-    holdingRef.nav.magvar = NavApp::getMagVar(position, 0.f);
 
+  // Use navaid position
   if(position.isValidRange())
     marker->position = holdingRef.position = position;
+
+  if(!(holdingRef.nav.magvar < map::INVALID_MAGVAR))
+    holdingRef.nav.magvar = NavApp::getMagVar(marker->position, 0.f);
 
   // Assign saved altitude again
   marker->position.setAltitude(altitude);

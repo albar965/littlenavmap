@@ -97,6 +97,11 @@
         <HoldingInfo>true</HoldingInfo>
         <HoldingInfo2>true</HoldingInfo2>
 
+        <!-- Traffic patterns ================= -->
+        <Pattern>true</Pattern>
+        <PatternInfo>true</PatternInfo>
+        <PatternInfo2>true</PatternInfo2>
+
         <!-- ILS feathers ================= -->
         <Ils>true</Ils>
         <IlsDetail>true</IlsDetail>
@@ -179,7 +184,7 @@
         <AirportMsaSymbolScale>8</AirportMsaSymbolScale>
         <AirportSymbolSize>20</AirportSymbolSize>
         <AirportWeatherSymbolSize>14</AirportWeatherSymbolSize>
-        <MarkerSymbolSize>24</MarkerSymbolSize>
+        <MarkerSymbolSize>26</MarkerSymbolSize>
         <MaximumTextLengthAirport>30</MaximumTextLengthAirport>
         <MaximumTextLengthAirportMinor>30</MaximumTextLengthAirportMinor>
         <MaximumTextLengthUserpoint>30</MaximumTextLengthUserpoint>
@@ -206,9 +211,11 @@
       <!-- =================================================================================== -->
       <Layer MaximumRangeKm="2">
         <AirportDiagramDetail2>false</AirportDiagramDetail2>
+        <MarkerSymbolSize>24</MarkerSymbolSize>
       </Layer>
       <!-- =================================================================================== -->
       <Layer MaximumRangeKm="5">
+        <MarkerSymbolSize>16</MarkerSymbolSize>
         <AirportDiagramDetail>false</AirportDiagramDetail>
         <AirportMsaSymbolScale>5</AirportMsaSymbolScale>
         <MaximumTextLengthUserpoint>20</MaximumTextLengthUserpoint>
@@ -257,6 +264,7 @@
         <AirwayInfo>false</AirwayInfo>
         <ApproachTextDetail>false</ApproachTextDetail>
         <HoldingInfo2>false</HoldingInfo2>
+        <PatternInfo2>false</PatternInfo2>
         <IlsIdent>false</IlsIdent>
         <IlsInfo>false</IlsInfo>
         <Marker>false</Marker>
@@ -277,6 +285,7 @@
         <AirportSymbolSize>14</AirportSymbolSize>
         <AirportWeatherSymbolSize>8</AirportWeatherSymbolSize>
         <HoldingInfo>false</HoldingInfo>
+        <PatternInfo>false</PatternInfo>
         <NdbInfo>false</NdbInfo>
         <NdbSymbolSize>16</NdbSymbolSize>
         <VorInfo>false</VorInfo>
@@ -350,6 +359,7 @@
         <AirspaceFontScale>0.8</AirspaceFontScale>
         <AirwayDetails>false</AirwayDetails>
         <Holding>false</Holding>
+        <Pattern>false</Pattern>
         <MinRunwayLength>6000</MinRunwayLength>
         <Ndb>false</Ndb>
         <NdbRouteInfo>false</NdbRouteInfo>

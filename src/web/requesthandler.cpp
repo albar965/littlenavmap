@@ -122,8 +122,8 @@ void RequestHandler::service(HttpRequest& request, HttpResponse& response)
     else if(path == QLatin1String("/plugins"))
     {
       response.setHeader("Content-Type", "text/plain");
-      response.write(QDir(WebApp::getDocroot() + path).entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name | QDir::LocaleAware).join(
-                       "/").toUtf8(), true);
+      response.write(QDir(WebApp::getDocroot() + path).
+                     entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name | QDir::LocaleAware).join('/').toUtf8(), true);
     }
     else // all other paths
     {
@@ -387,7 +387,7 @@ inline void RequestHandler::handleHtmlFileRequest(HttpRequest& request, HttpResp
     t.setVariable(QStringLiteral(u"applicationName"), QCoreApplication::applicationName());
     t.setVariable(QStringLiteral(u"applicationVersion"), QApplication::applicationVersion());
     t.setVariable(QStringLiteral(u"helpUrl"),
-                  atools::gui::HelpHandler::getHelpUrlWeb(lnm::helpOnlineUrl + QStringLiteral(u"WEBSERVER.html"),
+                  atools::gui::HelpHandler::getHelpUrlWeb(lnm::helpOnlineUrl + QStringLiteral("WEBSERVER.html"),
                                                           lnm::helpLanguageOnline()).toString());
 
     // Put refresh values back in page by inserting select control ==============================
@@ -599,7 +599,7 @@ QString RequestHandler::buildRefreshSelect(int defaultValue)
   retval.append("<select id=\"refreshselect\" onchange=\"refreshPage()\">");
   for(const std::pair<int, QString>& rate : rates)
     retval.append(QStringLiteral("<option value=\"%1\" %2>%3</option>").
-                  arg(rate.first).arg(rate.first == defaultValue ? "selected" : QStringLiteral(), rate.second));
+                  arg(rate.first).arg(rate.first == defaultValue ? "selected" : QString(), rate.second));
   retval.append("</select>");
   return retval;
 }

@@ -166,9 +166,14 @@ atools::fs::perf::AircraftPerf AircraftPerfDialog::getAircraftPerf() const
 
 void AircraftPerfDialog::restoreState()
 {
-  atools::gui::WidgetState ws(lnm::AIRCRAFT_PERF_EDIT_DIALOG);
-  ws.restore({this, ui->tabWidget});
+  atools::gui::WidgetState state(lnm::AIRCRAFT_PERF_EDIT_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore({this, ui->tabWidget});
+  updateFuelUnit();
+}
 
+void AircraftPerfDialog::updateFuelUnit()
+{
   switch(OptionData::instance().getUnitFuelAndWeight())
   {
     case opts::FUEL_WEIGHT_GAL_LBS:
@@ -182,8 +187,9 @@ void AircraftPerfDialog::restoreState()
 
 void AircraftPerfDialog::saveState() const
 {
-  atools::gui::WidgetState ws(lnm::AIRCRAFT_PERF_EDIT_DIALOG);
-  ws.save({this, ui->tabWidget});
+  atools::gui::WidgetState state(lnm::AIRCRAFT_PERF_EDIT_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save({this, ui->tabWidget});
 }
 
 void AircraftPerfDialog::buttonBoxClicked(QAbstractButton *button)
@@ -203,12 +209,16 @@ void AircraftPerfDialog::buttonBoxClicked(QAbstractButton *button)
   {
     // Reset to backup
     *perf = *perfBackup;
+    updateFuelUnit();
+    units->update(isVol(fuelUnit), isMetric(fuelUnit) ? opts::FUEL_WEIGHT_LITER_KG : opts::FUEL_WEIGHT_GAL_LBS);
     fromPerfToDialog(perf);
   }
   else if(button == ui->buttonBox->button(QDialogButtonBox::RestoreDefaults))
   {
     // Reset to default values
     *perf = AircraftPerf();
+    updateFuelUnit();
+    units->update(isVol(fuelUnit), isMetric(fuelUnit) ? opts::FUEL_WEIGHT_LITER_KG : opts::FUEL_WEIGHT_GAL_LBS);
     fromPerfToDialog(perf);
   }
   else if(button == ui->buttonBox->button(QDialogButtonBox::Help))
@@ -362,7 +372,7 @@ void AircraftPerfDialog::fromDialogToPerf(atools::fs::perf::AircraftPerf *aircra
 
   if(ui->comboBoxSimulator->currentIndex() == 0)
     // First index is always "all"
-    aircraftPerf->setSimulator(QStringLiteral());
+    aircraftPerf->setSimulator(QString());
   else
     aircraftPerf->setSimulator(ui->comboBoxSimulator->currentText());
 

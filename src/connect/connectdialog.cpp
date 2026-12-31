@@ -59,15 +59,12 @@ ConnectDialog::ConnectDialog(QWidget *parent, bool simConnectAvailable)
   }
   else
   {
-
 #if defined(SIMCONNECT_BUILD_WIN64)
     ui->tabWidgetConnect->setTabText(0, tr("MSFS"));
-    ui->labelConnectFsx->setText(tr("Connect directly to MSFS running on the same computer as "
-                                    "Little Navmap"));
+    ui->labelConnectFsx->setText(tr("Connect directly to MSFS running on the same computer as Little Navmap"));
 #elif defined(SIMCONNECT_BUILD_WIN32)
     ui->tabWidgetConnect->setTabText(0, tr("FSX or Prepar3D"));
-    ui->labelConnectFsx->setText(tr("Connect directly to FSX or Prepar3D running on the same computer as "
-                                    "Little Navmap"));
+    ui->labelConnectFsx->setText(tr("Connect directly to FSX or Prepar3D running on the same computer as Little Navmap"));
 #endif
   }
 #else
@@ -107,16 +104,14 @@ ConnectDialog::ConnectDialog(QWidget *parent, bool simConnectAvailable)
   connect(ui->tabWidgetConnect, &QTabWidget::currentChanged, this, &ConnectDialog::updateWarningMessage);
 
   comboBoxHandler = new atools::gui::ComboBoxHandler(ui->comboBoxConnectHostname, ui->pushButtonConnectDeleteHostname,
-                                                     lnm::NAVCONNECT_REMOTEHOSTS);
+                                                     QString(), lnm::NAVCONNECT_REMOTEHOSTS);
+  comboBoxHandler->setStyleCallback(std::bind(&NavApp::applyStyleSheetMenu, std::placeholders::_1));
+  comboBoxHandler->setMenuTooltipsVisible(NavApp::isMenuToolTipsVisible());
 
   connect(ui->comboBoxConnectHostname, &QComboBox::editTextChanged, this, &ConnectDialog::updateButtonStates);
-
-  connect(ui->spinBoxConnectUpdateRateFsx, static_cast<void (QSpinBox::*)(int)>(&QSpinBox::valueChanged),
-          this, &ConnectDialog::updateRateHasChanged);
-  connect(ui->spinBoxConnectUpdateRateXp, static_cast<void (QSpinBox::*)(int)>(&QSpinBox::valueChanged),
-          this, &ConnectDialog::updateRateHasChanged);
-  connect(ui->spinBoxConnectAiFetchRadius, static_cast<void (QSpinBox::*)(int)>(&QSpinBox::valueChanged),
-          this, &ConnectDialog::aiFetchRadiusHasChanged);
+  connect(ui->spinBoxConnectUpdateRateFsx, QOverload<int>::of(&QSpinBox::valueChanged), this, &ConnectDialog::updateRateHasChanged);
+  connect(ui->spinBoxConnectUpdateRateXp, QOverload<int>::of(&QSpinBox::valueChanged), this, &ConnectDialog::updateRateHasChanged);
+  connect(ui->spinBoxConnectAiFetchRadius, QOverload<int>::of(&QSpinBox::valueChanged), this, &ConnectDialog::aiFetchRadiusHasChanged);
 }
 
 ConnectDialog::~ConnectDialog()
@@ -149,41 +144,46 @@ void ConnectDialog::updateWarningMessage()
   cd::ConnectSimType connectSim = getCurrentSimType();
   atools::fs::FsPaths::SimulatorType simulatorDb = NavApp::getCurrentSimulatorDb();
 
-  if(NavApp::isNavdataAll())
+  if(NavApp::isNavDataAll())
   {
     // Always warn about navigraph for all mode =========================
     ui->labelConnectWarning->show();
-    ui->labelConnectWarning->setText(HtmlBuilder::warningMessage(tr("Scenery library mode is \"Use Navigraph for all Features\".<br/>"
-                                                                    "Click here for details.")));
+    ui->labelConnectWarning->setText(HtmlBuilder::warningMessage(
+                                       tr("Scenery library mode is \"Use Navigraph for all Features\".<br/>"
+                                          "Click here for details.")));
     ui->labelConnectWarning->setToolTip(tr("<p>Little Navmap is using navdata and airports from the Navigraph database.<br/>"
                                            "Airport aprons, taxiways and more are not available, smaller airports will be missing and "
-                                           "the runway layout might not match the one in the simulator.</p>"));
+                                           "the runway layout might not match the one in the simulator.<br/>"
+                                           "Change to the right database the in menu \"Scenery Library\" -> \"Navigraph\".</p>"));
   }
   else if(connectSim == cd::FSX_P3D_MSFS && atools::fs::FsPaths::isAnyXplane(simulatorDb))
   {
     // Using XP databasee with MS simulator =========================
     ui->labelConnectWarning->show();
-    ui->labelConnectWarning->setText(HtmlBuilder::warningMessage(tr("Using X-Plane scenery library with FSX, P3D or MSFS.<br>"
-                                                                    "Click here for details.")));
-    ui->labelConnectWarning->setToolTip(tr("<p>Little Navmap is using navdata and airports "
-                                             "from the X-Plane scenery library database but "
-                                             "you are about to connect to FSX, P3D or MSFS.</p>"));
+    ui->labelConnectWarning->setText(HtmlBuilder::warningMessage(
+                                       tr("Using X-Plane scenery library when connecting to MSFS.<br>"
+                                          "Click here for details.")));
+    ui->labelConnectWarning->setToolTip(tr("<p>Little Navmap is using navdata and airports from the X-Plane scenery library database but "
+                                             "you are about to connect to MSFS.<br/>"
+                                             "Change to the right database the in menu \"Scenery Library\".</p>"));
   }
   else if(connectSim == cd::XPLANE && atools::fs::FsPaths::isAnyMs(simulatorDb))
   {
     // Using MS databasee with XP simulator =========================
     ui->labelConnectWarning->show();
-    ui->labelConnectWarning->setText(HtmlBuilder::warningMessage(tr("Using FSX, P3D or MSFS scenery library with X-Plane.<br/>"
-                                                                    "Click here for details.")));
+    ui->labelConnectWarning->setText(HtmlBuilder::warningMessage(
+                                       tr("Using FSX, P3D or MSFS scenery library when connecting to X-Plane.<br/>"
+                                          "Click here for details.")));
     ui->labelConnectWarning->setToolTip(tr("<p>Little Navmap is using navdata and airports "
-                                             "from the FSX, P3D or MSFS scenery library database but "
-                                             "you are about to connect to X-Plane.</p>"));
+                                             "from a FSX, P3D or MSFS scenery library database but "
+                                             "you are about to connect to X-Plane.<br/>"
+                                             "Change to the right database the in menu \"Scenery Library\".</p>"));
   }
   else
   {
     ui->labelConnectWarning->hide();
     ui->labelConnectWarning->clear();
-    ui->labelConnectWarning->setToolTip(QStringLiteral());
+    ui->labelConnectWarning->setToolTip(QString());
   }
 }
 
@@ -311,7 +311,9 @@ void ConnectDialog::saveState() const
                                            ui->checkBoxConnectFetchAiAircraftFsx, ui->checkBoxConnectFetchAiShipFsx,
                                            ui->checkBoxConnectFetchAiShipXp}));
 
-  atools::gui::WidgetState(lnm::NAVCONNECT_DIALOG).save(this);
+  atools::gui::WidgetState state(lnm::NAVCONNECT_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save(this);
 
   comboBoxHandler->saveState();
 }
@@ -350,14 +352,17 @@ void ConnectDialog::restoreState()
     adjustSize();
   }
   else
+  {
+    dialogState.setDialogOptions(true /* position */, true /* size */);
     dialogState.restore(this);
+  }
 
   widgetState.restore({ui->comboBoxConnectHostname, ui->spinBoxConnectPort, ui->spinBoxConnectUpdateRateFsx,
                        ui->spinBoxConnectAiFetchRadius, ui->spinBoxConnectUpdateRateXp, ui->checkBoxConnectOnStartup,
                        ui->tabWidgetConnect, ui->checkBoxConnectFetchAiAircraftXp, ui->checkBoxConnectFetchAiAircraftFsx,
                        ui->checkBoxConnectFetchAiShipFsx, ui->checkBoxConnectFetchAiShipXp});
 
-  comboBoxHandler->restoreState();
+  comboBoxHandler->restoreState(true /* restoreEditField */);
 
   updateButtonStates();
   updateWarningMessage();

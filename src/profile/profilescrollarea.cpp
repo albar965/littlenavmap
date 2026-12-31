@@ -52,6 +52,15 @@ ProfileScrollArea::ProfileScrollArea(ProfileWidget *parent, QScrollArea *scrollA
 {
   Ui::MainWindow *ui = NavApp::getMainUi();
 
+  // Linux/Win macOS
+  // Shift -> Meta (Ctrl)
+  // Ctrl -> Command
+#ifdef Q_OS_MACOS
+  ui->verticalSliderProfileZoom->setToolTip(tr("Zoom vertically into the elevation profile (Ctrl+Mouse Wheel)"));
+#else
+  ui->verticalSliderProfileZoom->setToolTip(tr("Zoom vertically into the elevation profile (Shift+Mouse Wheel)"));
+#endif
+
   scrollArea->setContextMenuPolicy(Qt::DefaultContextMenu);
   scrollArea->setFocusPolicy(Qt::WheelFocus);
 
@@ -102,19 +111,15 @@ ProfileScrollArea::ProfileScrollArea(ProfileWidget *parent, QScrollArea *scrollA
   scrollArea->installEventFilter(this);
   scrollArea->viewport()->installEventFilter(this);
 
-  // Use a label as top level window styled as a tooltip ====================
-  tooltipLabel = new QLabel(viewport, Qt::FramelessWindowHint);
-
-  // Keep inactive
-  tooltipLabel->setAttribute(Qt::WA_ShowWithoutActivating);
-  tooltipLabel->setAutoFillBackground(true);
+  // Use a label as top level window styled as a tooltip which passes input through ====================
+  tooltipLabel = new QLabel(viewport, Qt::ToolTip | Qt::WindowTransparentForInput);
   tooltipLabel->setFrameShape(QFrame::Box); // Black border
-  tooltipLabel->setMargin(0);
+  tooltipLabel->setMargin(1);
+  tooltipLabel->setDisabled(true);
+  tooltipLabel->setFocusPolicy(Qt::NoFocus);
+  tooltipLabel->setAttribute(Qt::WA_TransparentForMouseEvents);
 
-  // Use tooltip palette
-  tooltipLabel->setPalette(QToolTip::palette());
-  tooltipLabel->setForegroundRole(QPalette::ToolTipText);
-  tooltipLabel->setBackgroundRole(QPalette::ToolTipBase);
+  updateLabelStyle();
 
   // Shrink font a bit
   QFont font = tooltipLabel->font();
@@ -160,15 +165,22 @@ void ProfileScrollArea::expandWidget()
 
 void ProfileScrollArea::showTooltip(const QPointF& globalPos, const QString& text)
 {
+  if(tooltipLabel == nullptr)
+    return;
+
   if(profileWidget->getProfileOptions()->getDisplayOptions().testFlag(optsp::PROFILE_TOOLTIP))
   {
     // Set text if changed and adjust window size
     if(text != tooltipLabel->text())
     {
+#ifdef DEBUG_INFORMATION_PROFILE_TOOLTIP
+      qDebug() << Q_FUNC_INFO << "Updating text";
+#endif
       tooltipLabel->setText(text);
       tooltipLabel->adjustSize();
     }
 
+    QPoint point(atools::geo::INVALID_INT, atools::geo::INVALID_INT);
     int cursorX = viewport->mapFromGlobal(globalPos).x();
     if(tooltipLabel->isVisible())
     {
@@ -180,44 +192,90 @@ void ProfileScrollArea::showTooltip(const QPointF& globalPos, const QString& tex
         tooltipLabel->resize(viewport->width(), tooltipLabel->height());
 
       // Check if tooltip has to jump to other side
-      int buffer = std::min(tooltipLabel->width() * 5 / 4, viewport->width() / 3);
+      int buffer = tooltipLabel->width(); // std::min(tooltipLabel->width() * 5 / 4, viewport->width() / 3);
       int leftMargin = buffer;
       int rightMargin = viewport->width() - buffer;
 
-      bool tooltipIsLeft = tooltipLabel->pos().x() <= 2;
+      bool tooltipIsLeft = viewport->mapFromGlobal(tooltipLabel->pos()).x() <= 2;
       if(!tooltipIsLeft && cursorX >= rightMargin)
+      {
         // Tooltip at right side and cursor above right margin - move to left side
-        tooltipLabel->move(QPoint());
+        point = QPoint();
+
+#ifdef DEBUG_INFORMATION_PROFILE_TOOLTIP
+        qDebug() << Q_FUNC_INFO << "Move to 0,0" << tooltipLabel->geometry();
+#endif
+      }
       else if(tooltipIsLeft && cursorX <= leftMargin)
+      {
         // Tooltip at left side and cursor below left margin - move to right side
-        tooltipLabel->move(QPoint(viewport->width() - tooltipLabel->width(), 0));
+        point = QPoint(viewport->width() - tooltipLabel->width(), 0);
+
+#ifdef DEBUG_INFORMATION_PROFILE_TOOLTIP
+        qDebug() << Q_FUNC_INFO << "Move to is left" << tooltipLabel->geometry();
+#endif
+      }
       else if(!tooltipIsLeft && tooltipLabel->x() + tooltipLabel->width() > viewport->width())
+      {
         // Tooltip grew above parent width - reposition to be fully visible
-        tooltipLabel->move(QPoint(viewport->width() - tooltipLabel->width(), 0));
+        point = QPoint(viewport->width() - tooltipLabel->width(), 0);
+
+#ifdef DEBUG_INFORMATION_PROFILE_TOOLTIP
+        qDebug() << Q_FUNC_INFO << "Move to is not left" << tooltipLabel->geometry();
+#endif
+      }
     }
     else
     {
       // Not visible yet. Move to either side depending on cursor position
       if(cursorX > viewport->width() / 2)
+      {
         // Cursor right half of window - move tooltip to left side
-        tooltipLabel->move(QPoint());
+        point = QPoint();
+#ifdef DEBUG_INFORMATION_PROFILE_TOOLTIP
+        qDebug() << Q_FUNC_INFO << "Move to 0,0" << tooltipLabel->geometry();
+#endif
+      }
       else
+      {
         // Cursor left half of window - move tooltip to right side
-        tooltipLabel->move(QPoint(viewport->width() - tooltipLabel->width(), 0));
+        point = QPoint(viewport->width() - tooltipLabel->width(), 0);
+
+#ifdef DEBUG_INFORMATION_PROFILE_TOOLTIP
+        qDebug() << Q_FUNC_INFO << "Move to right" << tooltipLabel->geometry();
+#endif
+      }
 
       // Show it
-      tooltipLabel->setVisible(true);
-      tooltipLabel->raise();
+      if(!tooltipLabel->isVisible())
+      {
+        tooltipLabel->setVisible(true);
+        tooltipLabel->raise();
+      }
     }
-  }
+
+    if(point.x() != atools::geo::INVALID_INT && point.y() != atools::geo::INVALID_INT)
+      tooltipLabel->move(viewport->mapToGlobal(point));
+
+  } // if(profileWidget->getProfileOptions()->getDisplayOptions().testFlag(optsp::PROFILE_TOOLTIP))
   else if(tooltipLabel->isVisible())
     tooltipLabel->setVisible(false);
+
+#ifdef DEBUG_INFORMATION_PROFILE_TOOLTIP
+  qDebug() << Q_FUNC_INFO << "Visible" << tooltipLabel->isVisible();
+#endif
 }
 
 void ProfileScrollArea::hideTooltip()
 {
-  if(tooltipLabel != nullptr)
+  if(tooltipLabel != nullptr && tooltipLabel->isVisible())
+  {
+#ifdef DEBUG_INFORMATION_PROFILE_TOOLTIP
+    qDebug() << Q_FUNC_INFO << "Hiding" << tooltipLabel->geometry();
+#endif
+
     tooltipLabel->setVisible(false);
+  }
 }
 
 bool ProfileScrollArea::isTooltipVisible() const
@@ -513,6 +571,13 @@ bool ProfileScrollArea::mouseReleaseEvent(QMouseEvent *event)
 
 bool ProfileScrollArea::wheelEvent(QWheelEvent *event)
 {
+#ifdef DEBUG_INFORMATION_WHEEL
+  qDebug() << Q_FUNC_INFO
+           << "pixelDelta" << event->pixelDelta() << "angleDelta" << event->angleDelta()
+           << event->source() << "event->pos()" << event->position()
+           << "event->angleDelta()" << event->angleDelta() << "event->modifiers()" << event->modifiers();
+#endif
+
   static const int ANGLE_THRESHOLD = 120;
 
   if(!viewport->geometry().contains(event->position().toPoint()))
@@ -574,7 +639,11 @@ bool ProfileScrollArea::wheelEvent(QWheelEvent *event)
           horizScrollBar->setValue(static_cast<int>(horizScrollBar->value() - (diffPos + mouseToCenter.x() + correction)));
         }
       }
+#ifdef Q_OS_MACOS
+      else if(event->modifiers() == Qt::MetaModifier)
+#else
       else if(event->modifiers() == Qt::ShiftModifier)
+#endif
       {
         // Zoom in vertically ==================================
         int value = ui->verticalSliderProfileZoom->value();
@@ -722,6 +791,8 @@ void ProfileScrollArea::restoreState()
                                                                  ui->actionProfileShowIls, ui->actionProfileShowVasi,
                                                                  ui->actionProfileShowVerticalTrack});
   ui->splitterProfile->setHandleWidth(6);
+
+  updateLabelStyle();
 }
 
 void ProfileScrollArea::restoreSplitter()
@@ -742,6 +813,16 @@ void ProfileScrollArea::restoreSplitter()
     // Save splitter size - user can resize freely after next start
     state.save(ui->splitterProfile);
   }
+}
+
+void ProfileScrollArea::updateLabelStyle()
+{
+#ifndef Q_OS_MACOS
+  if(tooltipLabel != nullptr)
+    tooltipLabel->setStyleSheet(QStringLiteral("QLabel {color: %1; background: %2; }").
+                                arg(QApplication::palette().color(QPalette::Inactive, QPalette::ToolTipText).name(QColor::HexRgb),
+                                    QApplication::palette().color(QPalette::Inactive, QPalette::ToolTipBase).name(QColor::HexRgb)));
+#endif
 }
 
 bool ProfileScrollArea::isPointVisible(const QPoint& point)
@@ -889,6 +970,8 @@ void ProfileScrollArea::styleChanged()
                    " }").
     arg(QApplication::palette().color(QPalette::Window).darker(120).name()));
 #endif
+
+  updateLabelStyle();
   optionsChanged();
 }
 

@@ -322,19 +322,14 @@ void RouteLabel::buildHeaderAirports(atools::util::HtmlBuilder& html, bool widge
     }
   }
   else
-  {
-    departureAirport = tr("%1 (%2)").
-                       arg(flightplan.constFirst().getIdent(), flightplan.constFirst().getWaypointTypeAsDisplayString());
-  }
+    departureAirport = tr("%1 (%2)").arg(flightplan.constFirst().getIdent(), flightplan.constFirst().getWaypointTypeAsDisplayString());
 
   // Add destination to text ==============================================================
   if(route.hasValidDestination())
-    destinationAirport = tr("%1 (%2)").
-                         arg(route.getDestinationAirportLeg().getName(), route.getDestinationAirportLeg().getDisplayIdent());
+    destinationAirport = tr("%1 (%2)").arg(route.getDestinationAirportLeg().getName(), route.getDestinationAirportLeg().getDisplayIdent());
   else
-    destinationAirport = tr("%1 (%2)").
-                         arg(flightplan.at(route.getDestinationAirportLegIndex()).getIdent(),
-                             flightplan.at(route.getDestinationAirportLegIndex()).getWaypointTypeAsDisplayString());
+    destinationAirport = tr("%1 (%2)").arg(flightplan.at(route.getDestinationAirportLegIndex()).getIdent(),
+                                           flightplan.at(route.getDestinationAirportLegIndex()).getWaypointTypeAsDisplayString());
 
   if(!route.isEmpty())
   {
@@ -712,18 +707,25 @@ void RouteLabel::updateFooterErrorLabel()
   {
     // Collect errors from all controllers =================================
 
-    // Flight plan ============
-    buildErrorLabel(toolTipText, routeErrors,
-                    tr("<nobr><b>Problems on tab \"Flight Plan\":</b></nobr>", "Synchronize name with tab name"));
+    if(!routeController->isRouteComplete())
+      // User is still building plan. Do not create big error messages
+      buildErrorLabel(toolTipText, {tr("Flight Plan is not complete.")},
+                      tr("<nobr><b>Problems on tab \"Flight Plan\":</b></nobr>", "Synchronize name with tab name"));
+    else
+    {
+      // Flight plan ============
+      buildErrorLabel(toolTipText, routeErrors,
+                      tr("<nobr><b>Problems on tab \"Flight Plan\":</b></nobr>", "Synchronize name with tab name"));
 
-    // Elevation profile ============
-    buildErrorLabel(toolTipText, NavApp::getAltitudeLegs().getErrorStrings(),
-                    tr("<nobr><b>Problems when calculating profile for window \"Flight Plan Elevation Profile\":</b></nobr>",
-                       "Synchronize name with window name"));
+      // Elevation profile ============
+      buildErrorLabel(toolTipText, NavApp::getAltitudeLegs().getErrorStrings(),
+                      tr("<nobr><b>Problems when calculating profile for window \"Flight Plan Elevation Profile\":</b></nobr>",
+                         "Synchronize name with window name"));
 
-    // Aircraft performance ============
-    buildErrorLabel(toolTipText, NavApp::getAircraftPerfController()->getErrorStrings(),
-                    tr("<nobr><b>Problems on tab \"Fuel Report\":</b></nobr>", "Synchronize name with tab name"));
+      // Aircraft performance ============
+      buildErrorLabel(toolTipText, NavApp::getAircraftPerfController()->getErrorStrings(),
+                      tr("<nobr><b>Problems on tab \"Fuel Report\":</b></nobr>", "Synchronize name with tab name"));
+    }
   }
 
   // Build tooltip message ====================================
@@ -740,9 +742,9 @@ void RouteLabel::updateFooterErrorLabel()
   else
   {
     ui->labelRouteError->setVisible(false);
-    ui->labelRouteError->setText(QStringLiteral());
-    ui->labelRouteError->setToolTip(QStringLiteral());
-    ui->labelRouteError->setStatusTip(QStringLiteral());
+    ui->labelRouteError->setText(QString());
+    ui->labelRouteError->setToolTip(QString());
+    ui->labelRouteError->setStatusTip(QString());
   }
 }
 
@@ -794,7 +796,7 @@ void RouteLabel::updateFooterSelectionLabel()
           if(index == route.getDestinationAirportLegIndex() && missed)
             continue;
 
-          distanceNm += leg.getDistanceTo();
+          distanceNm += leg.getDistanceToNm();
 
           if(route.isValidProfile())
           {
@@ -855,7 +857,7 @@ void RouteLabel::updateFooterSelectionLabel()
   else
   {
     ui->labelRouteSelection->setVisible(false);
-    ui->labelRouteSelection->setText(QStringLiteral());
-    ui->labelRouteSelection->setToolTip(QStringLiteral());
+    ui->labelRouteSelection->setText(QString());
+    ui->labelRouteSelection->setToolTip(QString());
   }
 }

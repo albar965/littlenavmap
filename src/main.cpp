@@ -34,6 +34,7 @@
 #include "fs/weather/metarparser.h"
 #include "gui/actiontool.h"
 #include "gui/mainwindow.h"
+#include "gui/stylehandler.h"
 #include "gui/translator.h"
 #include "logging/logginghandler.h"
 #include "logging/loggingutil.h"
@@ -71,10 +72,6 @@ int main(int argc, char *argv[])
 
   // Initialize the resources from atools static library
   Q_INIT_RESOURCE(atools);
-
-#ifdef SIMCONNECT_BUILD_WIN64
-  Q_INIT_RESOURCE(navdata);
-#endif
 
   // Register all types to allow conversion from/to QVariant and thus reading/writing into settings
   atools::fs::sc::registerMetaTypes();
@@ -137,7 +134,7 @@ int main(int argc, char *argv[])
   // Add freetype font engine arguments for Windows ===========================================================
 #if defined(Q_OS_WIN32)
   // Get checkbox value
-  bool freetype = settings.valueInt("OptionsDialog/Widget_checkBoxOptionsFreetype", 2) == 2;
+  bool freetype = settings.valueInt("OptionsDialog/Widget_checkBoxOptionsFreetype", 0) == 2;
 #else
   bool freetype = false;
 #endif
@@ -160,6 +157,10 @@ int main(int argc, char *argv[])
 
   // Create application object ===========================================================
   int retval = 0;
+
+  // Set Fusion initially
+  StyleHandler::initStyle();
+
   NavApp app(appArgc, appArgv.data());
 
   DatabaseManager *dbManager = nullptr;
@@ -240,7 +241,7 @@ int main(int argc, char *argv[])
       // Start splash screen
       if(settings.valueBool(lnm::OPTIONS_DIALOG_SHOW_SPLASH, true))
       {
-        QString fontStr = settings.valueStr(lnm::OPTIONS_DIALOG_GUI_FONT, QStringLiteral());
+        QString fontStr = settings.valueStr(lnm::OPTIONS_DIALOG_GUI_FONT, QString());
         QFont font;
         if(fontStr.isEmpty())
           font = QFontDatabase::systemFont(QFontDatabase::GeneralFont);
@@ -397,6 +398,7 @@ int main(int argc, char *argv[])
       dbManager = new DatabaseManager(nullptr, false /* verbose - log database parameters */);
 
       /* Copy from application directory to settings directory if newer and create indexes if missing */
+      Application::showSplashScreenMessage(QObject::tr("Checking navdata ... "));
       dbManager->checkCopyAndPrepareDatabases();
 
       Application::showSplashScreenMessage(QObject::tr("Checking databases ... "));
@@ -406,23 +408,26 @@ int main(int argc, char *argv[])
 
         QApplication::setQuitOnLastWindowClosed(true);
 
-        MainWindow mainWindow;
+        MainWindow *mainWindow = new MainWindow;
 
-        qDebug() << Q_FUNC_INFO << "mainWindow.devicePixelRatioF()" << mainWindow.devicePixelRatioF();
+        qDebug() << Q_FUNC_INFO << "mainWindow.devicePixelRatioF()" << mainWindow->devicePixelRatioF();
 
         // Show database dialog if something was removed
-        mainWindow.setDatabaseErased(databasesErased);
+        mainWindow->setDatabaseErased(databasesErased);
 
-        mainWindow.show();
-
-        // Hide splash once main window is shown
-        NavApp::finishSplashScreen(&mainWindow);
+        mainWindow->show();
 
         // =============================================================================================
         // Run application
         qDebug() << Q_FUNC_INFO << "Before QApplication::exec()";
         retval = QApplication::exec();
         qDebug() << Q_FUNC_INFO << "After QApplication::exec()";
+
+        // Not freeing the main window causes a memory leak to avoid long shutdown times due to buggy Qt
+        // It is acceptable at shutdown since the OS clears the memory
+#if QT_VERSION <= QT_VERSION_CHECK(6, 6, 0)
+        ATOOLS_DELETE_LOG(mainWindow);
+#endif
       }
       else
       {
@@ -450,10 +455,14 @@ int main(int argc, char *argv[])
     // Does not return in case of fatal error
   }
 
+  ATOOLS_DELETE_LOG(dbManager);
+
   atools::util::crashhandler::clearStackTrace(Settings::getConfigFilename(lnm::STACKTRACE_SUFFIX, lnm::CRASHREPORTS_DIR));
   NavApp::deInitDataExchange();
 
-  ATOOLS_DELETE_LOG(dbManager);
+  // All databases and settings file should be closed by now
+  if(Application::isRestartApplication())
+    NavApp::restartApplication(true /* noDataExchange */, Application::isResetWindowLayout());
 
   qInfo() << Q_FUNC_INFO << "Exiting" << retval;
   return retval;

@@ -21,7 +21,6 @@
 #include "common/constants.h"
 #include "common/mapmarkertypes.h"
 #include "common/unit.h"
-#include "fs/db/databasemeta.h"
 #include "io/fileroller.h"
 #include "settings/settings.h"
 #include "util/xmlstreamreader.h"
@@ -141,19 +140,21 @@ void MapMarkers::save(const QString& filename, int numBackupFiles)
 
     // Nav and sim metadata =======================================================
     QString cycle = NavApp::getDatabaseAiracCycleSim();
-    QString source = NavApp::getDatabaseMetaSim()->getDataSource();
     writer.writeStartElement(QStringLiteral("SimData"));
     if(!cycle.isEmpty())
       writer.writeAttribute(QStringLiteral("Cycle"), cycle);
+
+    QString source = NavApp::getDatabaseSourceSim();
     if(!source.isEmpty())
       writer.writeCharacters(source);
     writer.writeEndElement(); // SimData
 
     cycle = NavApp::getDatabaseAiracCycleNav();
-    source = NavApp::getDatabaseMetaNav()->getDataSource();
     writer.writeStartElement(QStringLiteral("NavData"));
     if(!cycle.isEmpty())
       writer.writeAttribute(QStringLiteral("Cycle"), cycle);
+
+    source = NavApp::getDatabaseSourceNav();
     if(!source.isEmpty())
       writer.writeCharacters(source);
     writer.writeEndElement(); // NavData

@@ -149,7 +149,7 @@ void UserdataDialog::coordsEdited(const QString& text)
 
   QString message;
   atools::geo::Pos pos;
-  bool valid = formatter::checkCoordinates(message, ui->lineEditUserdataLatLon->text(), &pos);
+  bool valid = formatter::checkCoordinates(&message, ui->lineEditUserdataLatLon->text(), true /* country */, &pos);
   ui->buttonBoxUserdata->button(QDialogButtonBox::Ok)->setEnabled(valid);
   ui->labelUserdataCoordStatus->setText(message);
 
@@ -220,12 +220,16 @@ void UserdataDialog::setRecord(const atools::sql::SqlRecord& sqlRecord)
 
 void UserdataDialog::saveState() const
 {
-  atools::gui::WidgetState(lnm::USERDATA_EDIT_ADD_DIALOG).save(this);
+  atools::gui::WidgetState state(lnm::USERDATA_EDIT_ADD_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save(this);
 }
 
 void UserdataDialog::restoreState()
 {
-  atools::gui::WidgetState(lnm::USERDATA_EDIT_ADD_DIALOG).restore(this);
+  atools::gui::WidgetState state(lnm::USERDATA_EDIT_ADD_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore(this);
   updateWidgets();
 }
 
@@ -302,7 +306,7 @@ void UserdataDialog::recordToDialog()
 
   if(!record->isNull("lonx") && !record->isNull("laty"))
     ui->lineEditUserdataLatLon->setText(Unit::coords(atools::geo::Pos(record->valueFloat("lonx"), record->valueFloat("laty"))));
-  coordsEdited(QStringLiteral());
+  coordsEdited(QString());
   updateWidgets();
 }
 

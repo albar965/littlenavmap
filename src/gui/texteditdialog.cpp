@@ -21,6 +21,7 @@
 #include "common/constants.h"
 #include "gui/helphandler.h"
 #include "gui/desktopservices.h"
+#include "gui/tools.h"
 
 #include <QMimeData>
 #include <QPushButton>
@@ -59,6 +60,8 @@ TextEditDialog::TextEditDialog(QWidget *parent, const QString& title, const QStr
   ui->buttonBox->button(QDialogButtonBox::Ok)->setDefault(true);
 
   connect(ui->buttonBox, &QDialogButtonBox::clicked, this, &TextEditDialog::buttonBoxClicked);
+
+  atools::gui::centerWidgetOnParent(this);
 }
 
 TextEditDialog::~TextEditDialog()

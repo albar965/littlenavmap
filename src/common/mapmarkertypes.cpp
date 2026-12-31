@@ -172,10 +172,10 @@ void HoldingMarker::restore(atools::util::XmlStreamReader& stream)
 QString HoldingMarker::displayText() const
 {
   if(holding.nav.ident.isEmpty())
-    return tr("User Holding %1 %2").arg(holding.turnLeft ? tr("L", "Holding direction") : tr("R", "Holding direction"),
+    return tr("Holding Marker %1 %2").arg(holding.turnLeft ? tr("L", "Holding direction") : tr("R", "Holding direction"),
                                         Unit::altFeet(holding.position.getAltitude()));
   else
-    return tr("User Holding %1 %2 %3").arg(holding.nav.ident,
+    return tr("Holding Marker %1 %2 %3").arg(holding.nav.ident,
                                            holding.turnLeft ? tr("L", "Holding direction") : tr("R", "Holding direction"),
                                            Unit::altFeet(holding.position.getAltitude()));
 }
@@ -403,7 +403,7 @@ void DistanceMarker::restore(atools::util::XmlStreamReader& stream)
 QString DistanceMarker::displayText() const
 {
   float distanceMeter = getDistanceMeter();
-  QString distStr(distanceMeter < map::INVALID_DISTANCE_VALUE ? Unit::distMeter(distanceMeter) : QStringLiteral());
+  QString distStr(distanceMeter < map::INVALID_DISTANCE_VALUE ? Unit::distMeter(distanceMeter) : QString());
 
   if(text.isEmpty())
     return tr("Measurement %1").arg(distStr);

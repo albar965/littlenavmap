@@ -34,6 +34,7 @@
 #include "fs/db/databasemeta.h"
 #include "fs/perf/aircraftperf.h"
 #include "geo/aircrafttrail.h"
+#include "gui/choicedialog.h"
 #include "gui/dataexchange.h"
 #include "gui/errorhandler.h"
 #include "gui/mainwindow.h"
@@ -59,6 +60,7 @@
 #include "timezone/timezonemanager.h"
 #include "track/trackcontroller.h"
 #include "userdata/userdatacontroller.h"
+#include "util/htmlbuilder.h"
 #include "weather/weatherreporter.h"
 #include "web/webcontroller.h"
 #include "web/webmapcontroller.h"
@@ -68,6 +70,7 @@
 #include <marble/MarbleModel.h>
 
 #include <QIcon>
+#include <QMessageBox>
 #include <QProcess>
 
 ConnectClient *NavApp::connectClient = nullptr;
@@ -95,6 +98,8 @@ atools::gui::DataExchange *NavApp::dataExchange = nullptr;
 atools::timezone::TimeZoneManager *NavApp::timeZone = nullptr;
 FileCheck *NavApp::fileCheck = nullptr;
 
+safemode::SafeModeFlags NavApp::safeModeFlags = safemode::SAFE_MODE_NONE;
+
 bool NavApp::closeCalled = false;
 bool NavApp::loadingDatabase = false;
 bool NavApp::mainWindowVisible = false;
@@ -109,7 +114,6 @@ NavApp::NavApp(int& argc, char **argv, int flags)
 
 NavApp::~NavApp()
 {
-  ATOOLS_DELETE(dataExchange);
 }
 
 void NavApp::initApplication()
@@ -156,7 +160,7 @@ void NavApp::init(MainWindow *mainWindowParam)
   moraReader->readFromTable();
 
   timeZone = new atools::timezone::TimeZoneManager;
-  timeZone->readFile(Settings::getOverloadedPath(lnm::TIMEZONE_DATABASE));
+  timeZone->readFile(Settings::getOverloadedPath(QApplication::applicationDirPath() % QDir::separator() % lnm::TIMEZONE_DATABASE));
 
   // Cache for aircraft and other icons
   vehicleIcons = new VehicleIcons();
@@ -341,16 +345,16 @@ void NavApp::preDatabaseLoad()
   trackController->preDatabaseLoad();
   logdataController->preDatabaseLoad();
   QueryManager::instance()->deInitQueries();
-
-  ATOOLS_DELETE_LOG(databaseMetaSim);
-  ATOOLS_DELETE_LOG(databaseMetaNav);
 }
 
 void NavApp::postDatabaseLoad()
 {
   qDebug() << Q_FUNC_INFO;
 
+  ATOOLS_DELETE_LOG(databaseMetaSim);
   databaseMetaSim = new atools::fs::db::DatabaseMeta(getDatabaseSim());
+
+  ATOOLS_DELETE_LOG(databaseMetaNav);
   databaseMetaNav = new atools::fs::db::DatabaseMeta(getDatabaseNav());
 
   readMagDecFromDatabase();
@@ -562,9 +566,14 @@ bool NavApp::isAirportDatabaseXPlane(bool navdata)
   return getDatabaseManager()->isAirportDatabaseXPlane(navdata);
 }
 
-bool NavApp::isDatabaseXPlane()
+bool NavApp::isDatabaseAnyXPlane()
 {
-  return getDatabaseManager()->isDatabaseXPlane();
+  return getDatabaseManager()->isDatabaseAnyXPlane();
+}
+
+bool NavApp::isDatabaseAnyMsfs()
+{
+  return getDatabaseManager()->isDatabaseAnyMsfs();
 }
 
 QString NavApp::getCurrentSimulatorFilesPath()
@@ -623,19 +632,24 @@ bool NavApp::hasXplane12Simulator()
   return atools::fs::FsPaths::hasXplane12Simulator();
 }
 
-bool NavApp::isNavdataAll()
+bool NavApp::isNavDataAll()
 {
   return databaseManager->getNavDatabaseStatus() == navdb::ALL;
 }
 
-bool NavApp::isNavdataMixed()
+bool NavApp::isNavDataMixed()
 {
   return databaseManager->getNavDatabaseStatus() == navdb::MIXED;
 }
 
-bool NavApp::isNavdataOff()
+bool NavApp::isNavDataOff()
 {
   return databaseManager->getNavDatabaseStatus() == navdb::OFF;
+}
+
+bool NavApp::isNavDataAuto()
+{
+  return databaseManager->isNavDatabaseAuto();
 }
 
 OptionsDialog *NavApp::getOptionsDialog()
@@ -670,12 +684,17 @@ bool NavApp::hasRouteTypeInDatabase()
 
 bool NavApp::hasDataInDatabase()
 {
-  return databaseMetaSim != nullptr ? databaseMetaSim->hasData() : false;
+  return databaseMetaSim != nullptr ? databaseMetaSim->hasAirports() : false;
 }
 
-bool NavApp::hasDataInSimDatabase()
+bool NavApp::hasAirportsInSimDatabase()
 {
-  return databaseManager->hasDataInSimDatabase();
+  return databaseManager->hasAirportsInSimDatabase();
+}
+
+bool NavApp::hasWaypointsInSimDatabase()
+{
+  return databaseManager->hasWaypointsInSimDatabase();
 }
 
 void NavApp::logDatabaseMeta()
@@ -769,7 +788,9 @@ void NavApp::getReportFiles(QStringList& crashReportFiles, QString& reportFilena
   Settings& settings = Settings::instance();
   crashReportFiles.append(settings.valueStr(lnm::ROUTE_FILENAME));
   crashReportFiles.append(settings.valueStr(lnm::AIRCRAFT_PERF_FILENAME));
-  crashReportFiles.append(Settings::getConfigFilename(".lnmpln"));
+  crashReportFiles.append(Settings::getConfigFilename(lnm::PERF_COLLECTED_SUFFIX));
+  crashReportFiles.append(Settings::getConfigFilename(lnm::ROUTE_DEFAULT_SUFFIX));
+  crashReportFiles.append(Settings::getConfigFilename(lnm::MAP_MARKERS_FILE_SUFFIX));
   crashReportFiles.append(Settings::getConfigFilename(lnm::AIRCRAFT_TRACK_SUFFIX));
   crashReportFiles.append(Settings::getConfigFilename(lnm::STACKTRACE_SUFFIX, lnm::CRASHREPORTS_DIR));
   crashReportFiles.append(Settings::getFilename());
@@ -785,7 +806,7 @@ void NavApp::getReportFiles(QStringList& crashReportFiles, QString& reportFilena
     if(!filename.isEmpty() && !QFile::exists(filename))
       filename.clear();
   }
-  crashReportFiles.removeAll(QStringLiteral());
+  crashReportFiles.removeAll(QString());
 }
 
 void NavApp::recordStartNavApp()
@@ -796,8 +817,8 @@ void NavApp::recordStartNavApp()
   QString reportFilename;
   getReportFiles(crashReportFiles, reportFilename, false /* issueReport */);
 
-  Application::recordStartAndDetectCrash(nullptr, Settings::getConfigFilename(".running"), reportFilename, crashReportFiles,
-                                         lnm::helpOnlineUrl, "CRASHREPORT.html", lnm::helpLanguageOnline());
+  NavApp::recordStartAndDetectCrashNav(nullptr, Settings::getConfigFilename(".running"), reportFilename, crashReportFiles,
+                                       lnm::helpOnlineUrl, "CRASHREPORT.html", lnm::helpLanguageOnline());
 #endif
   // Keep command line options to avoid using the wrong configuration folder
 }
@@ -806,8 +827,8 @@ void NavApp::restartApplication(bool noDataExchange, bool resetLayout)
 {
   qDebug() << Q_FUNC_INFO << QCoreApplication::applicationFilePath();
 
-  dataExchange->disable();
-  atools::gui::Application::processEventsExtended();
+  if(dataExchange != nullptr)
+    dataExchange->disable();
 
   setRestartApplication(false /* restartApplicationParam */, false /* resetSettingsParam */, false /* resetWindowLayoutParam */);
 
@@ -836,6 +857,10 @@ void NavApp::restartApplication(bool noDataExchange, bool resetLayout)
   process.setArguments(arguments);
   process.setProgram(QCoreApplication::applicationFilePath());
   process.setWorkingDirectory(QCoreApplication::applicationDirPath());
+
+  qDebug() << Q_FUNC_INFO << "Restart" << QCoreApplication::applicationFilePath()
+           << "dir" << QCoreApplication::applicationDirPath()
+           << "arguments" << arguments;
   bool result = process.startDetached();
 
   if(result)
@@ -977,7 +1002,7 @@ atools::fs::common::MoraReader *NavApp::getMoraReader()
   return moraReader;
 }
 
-const atools::timezone::TimeZoneManager *NavApp::getTimeZoneManager()
+atools::timezone::TimeZoneManager *NavApp::getTimeZoneManager()
 {
   return timeZone;
 }
@@ -1078,6 +1103,18 @@ MainWindow *NavApp::getMainWindow()
   return mainWindow;
 }
 
+void NavApp::applyStyleSheet(QWidget *parentWidget)
+{
+  if(styleHandler != nullptr)
+    styleHandler->applyStyleSheet(parentWidget);
+}
+
+void NavApp::applyStyleSheetMenu(QMenu *menu)
+{
+  if(styleHandler != nullptr)
+    styleHandler->applyMenuStyleSheet(menu);
+}
+
 void NavApp::registerDialogInDockHandler(QDialog *dialog)
 {
   mainWindow->registerDialogInDockHandler(dialog);
@@ -1135,7 +1172,9 @@ RouteController *NavApp::getRouteController()
 
 atools::gui::TabWidgetHandler *NavApp::getRouteTabHandler()
 {
-  return getRouteController()->getTabHandler();
+  if(getRouteController() != nullptr)
+    return getRouteController()->getTabHandler();
+  return nullptr;
 }
 
 const InfoController *NavApp::getInfoController()
@@ -1229,12 +1268,22 @@ ConnectClient *NavApp::getConnectClient()
 
 QString NavApp::getDatabaseAiracCycleSim()
 {
-  return databaseMetaSim != nullptr ? databaseMetaSim->getAiracCycle() : QStringLiteral();
+  return databaseMetaSim != nullptr ? databaseMetaSim->getAiracCycle() : QString();
 }
 
 QString NavApp::getDatabaseAiracCycleNav()
 {
-  return databaseMetaNav != nullptr ? databaseMetaNav->getAiracCycle() : QStringLiteral();
+  return databaseMetaNav != nullptr ? databaseMetaNav->getAiracCycle() : QString();
+}
+
+QString NavApp::getDatabaseSourceSim()
+{
+  return databaseMetaSim != nullptr ? databaseMetaSim->getDataSource() : QString();
+}
+
+QString NavApp::getDatabaseSourceNav()
+{
+  return databaseMetaNav != nullptr ? databaseMetaNav->getDataSource() : QString();
 }
 
 bool NavApp::hasOnlineData()
@@ -1270,6 +1319,11 @@ const AircraftTrail& NavApp::getAircraftTrail()
 int NavApp::getMaxStoredTrailEntries()
 {
   return getMapWidgetGui() != nullptr ? getMapWidgetGui()->getMaxStoredTrailEntries() : 0;
+}
+
+int NavApp::getStoredTrailEntries()
+{
+  return getMapWidgetGui() != nullptr ? getMapWidgetGui()->getStoredTrailEntries() : 0;
 }
 
 const AircraftTrail& NavApp::getAircraftTrailLogbook()
@@ -1333,4 +1387,110 @@ UpdateHandler *NavApp::getUpdateHandler()
 atools::win::ActivationContext *NavApp::getActivationContext()
 {
   return getConnectClient()->getActivationContext();
+}
+
+void NavApp::recordStartAndDetectCrashNav(QWidget *parent, const QString& lockFileParam, const QString& crashReportFile,
+                                          const QStringList& filenames,
+                                          const QString& helpOnlineUrl, const QString& helpDocument, const QString& helpLanguageOnline)
+{
+  qDebug() << Q_FUNC_INFO << "Lock file" << lockFileParam;
+
+  // Check if lock file exists - no for last clean exit and yes for crash
+  bool ctrlPressed = QApplication::queryKeyboardModifiers().testFlag(Qt::ControlModifier);
+  bool unsafeShutdown = QFile::exists(lockFileParam);
+
+  if(unsafeShutdown || ctrlPressed)
+  {
+    qWarning() << Q_FUNC_INFO << "unsafeShutdown" << unsafeShutdown << "ctrlPressed" << ctrlPressed;
+
+    // Do not open splash to avoid dialog re-appearing
+    setShowSplash(false);
+
+    // Build a report with all relevant files in a Zip archive
+    qWarning() << Q_FUNC_INFO << "Creating crash report" << crashReportFile << filenames;
+    buildCrashReport(crashReportFile, filenames);
+
+    QString message;
+    if(ctrlPressed && !unsafeShutdown)
+      message = tr("<p><b>You pressed the Ctrl key during startup of %1 to enter the safe mode.</b></p>"
+                     "<p><b>Select options to skip for a safe start or select \"Continue normal Start\" to continue normally.</b></p>").
+                arg(applicationName());
+    else
+      message = tr("<p><b>%1 did not exit cleanly the last time.</b><br/>"
+                   "This was most likely caused by a crash.</p>"
+                   "<p>A crash report has been generated and saved with all related files in a Zip archive.</p>"
+                     "<p>%2&nbsp;(click to show file in your file manager)</p>"
+                       "<p>You might want to send this file to the author of %1 to investigate the crash.</p>"
+                         "<p><b>Please make sure to use the latest version of %1 before reporting a crash and "
+                           "describe all steps to reproduce the problem.</b></p>"
+                           "<p>%3</p>"
+                             "<p><b>Select options to skip for a safe start or select \"Continue normal Start\" "
+                               "to continue normally.</b></p>").
+                arg(applicationName(), atools::util::HtmlBuilder::aFilePath(crashReportFile, atools::util::html::NOBR_WHITESPACE),
+                    getContactHtml());
+
+    atools::gui::ChoiceDialog choiceDialog(parent, tr("%1 - Crash Detected").arg(applicationName()), message, QString(),
+                                           helpOnlineUrl + helpDocument);
+    choiceDialog.setHelpLanguageOnline(helpLanguageOnline);
+    choiceDialog.setDefaultButtonCancel();
+
+    choiceDialog.addCheckBox(safemode::SAFE_MODE_ALL,
+                             tr("&Reset all Settings\n"
+                                "Completely clears all settings except scenery library databases, the logbook and the userpoints."),
+                             QString(), false);
+    choiceDialog.addCheckBox(safemode::SAFE_MODE_LAYOUT,
+                             tr("Window &Layout\n"
+                                "Resets the layout of all dock windows and the main window back to default."),
+                             QString(), true);
+    choiceDialog.addCheckBox(safemode::SAFE_MODE_ROUTE_PERF_TRAIL,
+                             tr("&Flight Plan, Aircraft Performance, KML and User Aircraft Trail\n"
+                                "Skips loading of the current files and clears the current user aircraft trail."),
+                             QString(), true);
+    choiceDialog.addCheckBox(safemode::SAFE_MODE_MAP_MARKERS,
+                             tr("&Map Display Settings and Map Markers\n"
+                                "Resets all map display settings in menu \"View\" and clears all map markers."),
+                             QString(), false);
+    choiceDialog.addCheckBox(safemode::SAFE_MODE_INFO_SEARCH,
+                             tr("&Information and Search\n"
+                                "Skips loading of search parameters and content in the information window."),
+                             QString(), false);
+    choiceDialog.addSpacer();
+
+    // Callback to disable buttons =======================
+    connect(&choiceDialog, &atools::gui::ChoiceDialog::buttonToggled, [&choiceDialog](int id, bool checked) {
+      if(id == safemode::SAFE_MODE_ALL)
+      {
+        choiceDialog.disableWidget(safemode::SAFE_MODE_LAYOUT, checked);
+        choiceDialog.disableWidget(safemode::SAFE_MODE_ROUTE_PERF_TRAIL, checked);
+        choiceDialog.disableWidget(safemode::SAFE_MODE_MAP_MARKERS, checked);
+        choiceDialog.disableWidget(safemode::SAFE_MODE_INFO_SEARCH, checked);
+      }
+    });
+
+    // Need at least one checked for apply and start =======================
+    choiceDialog.setRequiredAnyChecked({safemode::SAFE_MODE_ALL, safemode::SAFE_MODE_LAYOUT, safemode::SAFE_MODE_ROUTE_PERF_TRAIL,
+                                        safemode::SAFE_MODE_MAP_MARKERS, safemode::SAFE_MODE_INFO_SEARCH});
+
+    // Change button texts
+    choiceDialog.setOkButtonText(tr("&Apply and Start"));
+    choiceDialog.setCancelButtonText(tr("&Continue normal Start"));
+    choiceDialog.setMaximumSize(QGuiApplication::primaryScreen()->availableSize());
+    choiceDialog.adjustSize();
+
+    if(choiceDialog.exec() == QDialog::Accepted)
+    {
+      // Copy button flags to safemode ===========================
+      safeModeFlags.setFlag(safemode::SAFE_MODE_ALL, choiceDialog.isButtonChecked(safemode::SAFE_MODE_ALL));
+      safeModeFlags.setFlag(safemode::SAFE_MODE_LAYOUT, choiceDialog.isButtonChecked(safemode::SAFE_MODE_LAYOUT));
+      safeModeFlags.setFlag(safemode::SAFE_MODE_ROUTE_PERF_TRAIL, choiceDialog.isButtonChecked(safemode::SAFE_MODE_ROUTE_PERF_TRAIL));
+      safeModeFlags.setFlag(safemode::SAFE_MODE_MAP_MARKERS, choiceDialog.isButtonChecked(safemode::SAFE_MODE_MAP_MARKERS));
+      safeModeFlags.setFlag(safemode::SAFE_MODE_INFO_SEARCH, choiceDialog.isButtonChecked(safemode::SAFE_MODE_INFO_SEARCH));
+    }
+  }
+
+  // Remember lock file and write PID into it (PID not used)
+  recordStartup(lockFileParam);
+
+  if(safeModeFlags != safemode::SAFE_MODE_NONE)
+    qWarning() << Q_FUNC_INFO << "Safe mode flags" << safeModeFlags;
 }

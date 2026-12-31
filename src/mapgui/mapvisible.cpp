@@ -22,6 +22,7 @@
 #include "common/maptypes.h"
 #include "common/unit.h"
 #include "fs/common/morareader.h"
+#include "fs/db/databasemeta.h"
 #include "gui/statusbar.h"
 #include "mapgui/mapairporthandler.h"
 #include "mapgui/maplayer.h"
@@ -43,23 +44,31 @@ MapVisible::MapVisible(MapPaintLayer *paintLayerParam)
 
 }
 
-MapVisible::~MapVisible()
-{
-
-}
-
-/* Update the visible objects indication in the status bar. */
 void MapVisible::updateVisibleObjectsStatusBar()
 {
-  if(simDbEmpty)
+  const atools::fs::db::DatabaseMeta *metaSim = NavApp::getDatabaseMetaSim();
+  const atools::fs::db::DatabaseMeta *metaNav = NavApp::getDatabaseMetaNav();
+
+  if(!NavApp::hasAirportsInSimDatabase())
   {
+    // No airports means that database is empty - falling back to included old database =============================
     NavApp::getStatusBar()->setMapObjectsShownMessageText(
-      atools::util::HtmlBuilder::errorMessage(tr("Database is empty")),
-      tr("<p style='white-space:pre'>The currently selected scenery database for the simulator is empty.<br/>Go to: "
-           "Main menu -&gt; \"Scenery Library\" -&gt; \"Load Scenery Library\" "
-           "or press <code>Ctrl+Shift+L</code>.<br/>"
-           "Then select the simulator and press \"Load\".</p>",
-         "Keep instructions in sync with translated menus and shortcuts"));
+      atools::util::HtmlBuilder::errorMessage(tr("Database problem. Click here for details.")),
+      tr("<p style='white-space:pre'>The currently selected scenery database for the simulator is empty.<br/>"
+         "Showing Navigraph database with AIRAC cycle %1.<br/>"
+         "Go to: Main menu -&gt; \"Scenery Library\" -&gt; \"Load Scenery Library\" or press <code>Ctrl+Shift+L</code>.<br/>"
+         "Then select a simulator and press \"Load\".</p>",
+         "Keep instructions in sync with translated menus and shortcuts").arg(NavApp::getDatabaseAiracCycleNav()));
+  }
+  else if(metaNav->isIncludedAiracCycle() && metaSim->hasProperty(atools::fs::db::PROPERTYNAME_MSFS_NAVIGRAPH_FOUND) &&
+          NavApp::isDatabaseAnyMsfs())
+  {
+    // Found navdata update in scenery library but not installed in LNM  =============================
+    NavApp::getStatusBar()->setMapObjectsShownMessageText(
+      atools::util::HtmlBuilder::errorMessage(tr("Database problem. Click here for details.")),
+      tr("<p style='white-space:pre'>A navdata update was found in your MSFS scenery library but no update has been installed in %1.<br/>"
+         "Quit the program and install the navdata update in %1 using the Navigraph FMS Data Manager to fix this.</p>",
+         "Keep instructions in sync with translated menus and shortcuts").arg(QApplication::applicationName()));
   }
   else
   {
@@ -74,7 +83,7 @@ void MapVisible::updateVisibleObjectsStatusBar()
       atools::util::HtmlBuilder tooltip(false /* backgroundColorUsed */, NavApp::isGuiStyleDark());
       if(OptionData::instance().getFlags().testFlag(opts::ENABLE_TOOLTIPS_LINK))
         tooltip.text(tr("Click \"Reset Display Settings\" in menu \"View\" to restore to defaults."),
-                     atools::util::html::SMALL | atools::util::html::BOLD).hr().
+                     atools::util::html::SMALL).hr().
         b(tr("Currently shown on map:"));
       tooltip.table();
 
@@ -113,16 +122,21 @@ void MapVisible::updateVisibleObjectsStatusBar()
         }
 
         // Airport runway limitations
+        int minRunwayLength = layer->getMinRunwayLength();
         const MapAirportHandler *airportHandler = NavApp::getMapAirportHandler();
-        int minRunwayLength = std::max(airportHandler->getMinimumRunwayFt(), layer->getMinRunwayLength());
-        if(minRunwayLength != -1)
+        if(airportHandler->isMinimumRunwaySet() || layer->getMinRunwayLength() > 0)
+          minRunwayLength = std::max(airportHandler->getMinimumRunwayFt(), minRunwayLength);
+
+        if(minRunwayLength > 0)
           apShort.append(">" % QLocale().toString(minRunwayLength / 100));
 
-        int maxRunwayLength = airportHandler->getMaximumRunwayFt();
-        if(maxRunwayLength != -1)
-          apShort.append("<" % QLocale().toString(maxRunwayLength / 100));
+        if(airportHandler->isMaximumRunwaySet())
+          apShort.append("<" % QLocale().toString(airportHandler->getMaximumRunwayFt() / 100));
 
-        tooltip.text(airportHandler->getRunwayText()).br();
+        QString runwayText = airportHandler->getRunwayText(false /* sliderText */);
+
+        if(!runwayText.isEmpty())
+          tooltip.textBr(runwayText);
 
         QStringList features;
         if(shown.testFlag(map::AIRPORT_EMPTY))
@@ -182,8 +196,6 @@ void MapVisible::updateVisibleObjectsStatusBar()
 
         airportShortLabel.append(apShort);
       }
-      else
-        tooltip.tr().td(tr("No airports")).trEnd();
 
       QStringList navaidLabel, navaidsTooltip;
       // Collect navaid information ==========================================================
@@ -308,8 +320,6 @@ void MapVisible::updateVisibleObjectsStatusBar()
 
       if(!navaidsTooltip.isEmpty())
         tooltip.tr().td().b(tr("Navaids: ")).text(navaidsTooltip.join(", ")).tdEnd().trEnd();
-      else
-        tooltip.tr().td(tr("No navaids")).trEnd();
 
       QString asText, asGroupText, asSrcText;
       if(shown.testFlag(map::AIRSPACE))
@@ -325,8 +335,6 @@ void MapVisible::updateVisibleObjectsStatusBar()
         tooltip.tr().td().b(asGroupText).text(airspaceGroupTooltip.join(", ")).tdEnd().trEnd();
         tooltip.tr().td().b(asText).text(airspacesTooltip.join(", ")).tdEnd().trEnd();
       }
-      else
-        tooltip.tr().td(tr("No airspaces")).trEnd();
 
       // Collect AI information ==========================================================
       QStringList aiLabel;
@@ -370,13 +378,12 @@ void MapVisible::updateVisibleObjectsStatusBar()
           }
         }
       }
+
       if(shown.testFlag(map::AIRCRAFT_AI) && NavApp::isOnlineNetworkActive())
         ai.append(tr("%1 Clients / Aircraft").arg(NavApp::getOnlineNetworkTranslated()));
 
       if(!ai.isEmpty())
         tooltip.tr().td().b(tr("AI / Multiplayer / online client: ")).text(ai.join(", ")).tdEnd().trEnd();
-      else
-        tooltip.tr().td(tr("No AI / Multiplayer / online client")).trEnd();
 
       // Weather ==========================================================
       QStringList weatherLabel;
@@ -388,8 +395,6 @@ void MapVisible::updateVisibleObjectsStatusBar()
         if(paintLayer->getMapWeatherSource() != map::WEATHER_SOURCE_DISABLED)
           weatherLabel.append(tr("AW", "Airport weather indicator"));
       }
-      else
-        tooltip.tr().td(tr("No airport weather shown")).trEnd();
 
       if(shownDispTypes.testFlag(map::WIND_BARBS) && layer->getWindBarbs() > 0)
       {
@@ -400,8 +405,6 @@ void MapVisible::updateVisibleObjectsStatusBar()
         if(windReporter->isWindShown() && windReporter->getSource() != wind::WIND_SOURCE_DISABLED)
           weatherLabel.append(tr("W", "Wind indicator"));
       }
-      else
-        tooltip.tr().td(tr("No wind shown")).trEnd();
 
       // Flight plan and track ==========================================================
       QStringList routeLabel;
@@ -410,16 +413,12 @@ void MapVisible::updateVisibleObjectsStatusBar()
         tooltip.tr().td().b(tr("Flight plan (F)")).tdEnd().trEnd();
         routeLabel.append(tr("F", "Flight plan indicator"));
       }
-      else
-        tooltip.tr().td(tr("No wind shown")).trEnd();
 
       if(shown.testFlag(map::AIRCRAFT_TRAIL)) // Always shown until cut off distance
       {
         tooltip.tr().td().b(tr("Aircraft trail (T)")).tdEnd().trEnd();
         routeLabel.append(tr("T", "Trail indicator"));
       }
-      else
-        tooltip.tr().td(tr("No aircraft trail shown")).trEnd();
 
       if(layer->isUserpoint())
       {
@@ -430,7 +429,7 @@ void MapVisible::updateVisibleObjectsStatusBar()
 
       QStringList markTypes = NavApp::getMapMarkHandler()->getMarkTypesText();
       if(!markTypes.isEmpty())
-        tooltip.tr().td().b(tr("Map Markers: ")).text(markTypes.join(tr(", "))).tdEnd().trEnd();
+        tooltip.tr().td().b(tr("Markers: ")).text(markTypes.join(tr(", "))).tdEnd().trEnd();
 
       tooltip.tableEnd();
 
@@ -457,10 +456,4 @@ void MapVisible::updateVisibleObjectsStatusBar()
     else
       NavApp::getStatusBar()->setMapObjectsShownMessageText(tr(" — "), tr("Nothing shown. Zoom in to see map features."));
   } // if(!NavApp::hasDataInDatabase()) ... else
-}
-
-void MapVisible::postDatabaseLoad()
-{
-  // Remember value since call is expensive
-  simDbEmpty = !NavApp::hasDataInSimDatabase();
 }

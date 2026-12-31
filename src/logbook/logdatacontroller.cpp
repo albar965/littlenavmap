@@ -36,11 +36,8 @@
 #include "gui/dialog.h"
 #include "gui/errorhandler.h"
 #include "gui/errorhandler.h"
-#include "gui/helphandler.h"
 #include "gui/mainwindow.h"
 #include "gui/sqlquerydialog.h"
-#include "gui/textdialog.h"
-#include "logbook/logdataconverter.h"
 #include "logbook/logdatadialog.h"
 #include "logbook/logstatisticsdialog.h"
 #include "options/optiondata.h"
@@ -56,7 +53,6 @@
 #include "sql/sqlrecord.h"
 #include "sql/sqltransaction.h"
 #include "ui_mainwindow.h"
-#include "util/htmlbuilder.h"
 #include "zip/gzip.h"
 
 #include <QDebug>
@@ -364,16 +360,16 @@ void LogdataController::createTakeoffLanding(const atools::fs::sc::SimConnectUse
 
 bool LogdataController::doesFlightMatchRecord(const atools::sql::SqlRecord& record, const atools::fs::sc::SimConnectUserAircraft& aircraft)
 {
-  return record.valueStr("aircraft_type", QStringLiteral()) == aircraft.getAirplaneModel() &&
-         record.valueStr("simulator", QStringLiteral()) == NavApp::getCurrentSimulatorShortName();
+  return record.valueStr("aircraft_type", QString()) == aircraft.getAirplaneModel() &&
+         record.valueStr("simulator", QString()) == NavApp::getCurrentSimulatorShortName();
 }
 
 bool LogdataController::recordIsTakeoff(const atools::sql::SqlRecord& record)
 {
   // Requires not empty record, departure set and destination empty
   return !record.isEmpty() &&
-         !record.valueStr("departure_ident", QStringLiteral()).isEmpty() &&
-         record.valueStr("destination_ident", QStringLiteral()).isEmpty();
+         !record.valueStr("departure_ident", QString()).isEmpty() &&
+         record.valueStr("destination_ident", QString()).isEmpty();
 }
 
 void LogdataController::recordTakeoff(const atools::fs::sc::SimConnectUserAircraft& aircraft, const map::MapAirport& airport,
@@ -436,7 +432,7 @@ void LogdataController::recordTakeoff(const atools::fs::sc::SimConnectUserAircra
 
   NavApp::setStatusMessage(tr("Logbook entry for %1 at %2%3 added.").
                            arg(tr("departure"), ident,
-                               runwayEnd.isValid() ? tr(" runway %1").arg(runwayEnd.name) : QStringLiteral()), true /* addToLog */);
+                               runwayEnd.isValid() ? tr(" runway %1").arg(runwayEnd.name) : QString()), true /* addToLog */);
 }
 
 void LogdataController::recordLanding(atools::sql::SqlRecord& record, const atools::fs::sc::SimConnectUserAircraft& aircraft,
@@ -497,7 +493,7 @@ void LogdataController::recordLanding(atools::sql::SqlRecord& record, const atoo
 #endif
 
   NavApp::setStatusMessage(tr("Logbook entry for %1 at %2%3 updated.").
-                           arg(tr("arrival"), ident, runwayEnd.isValid() ? tr(" runway %1").arg(runwayEnd.name) : QStringLiteral()),
+                           arg(tr("arrival"), ident, runwayEnd.isValid() ? tr(" runway %1").arg(runwayEnd.name) : QString()),
                            true /* addToLog */);
 
   logEntryId = -1;
@@ -558,7 +554,11 @@ void LogdataController::recordFlightplanAndPerf(atools::sql::SqlRecord& record)
   else
     record.setValue("flightplan", FlightplanIO().saveLnmGz(fp)); // blob
 
-  record.setValue("aircraft_perf", NavApp::getAircraftPerformance().saveXmlGz()); // blob
+  atools::fs::perf::AircraftPerf perf = NavApp::getAircraftPerformance();
+  perf.setMetadata(NavApp::getDatabaseSourceSim(), NavApp::getDatabaseAiracCycleSim(),
+                   NavApp::getDatabaseSourceNav(), NavApp::getDatabaseAiracCycleNav());
+
+  record.setValue("aircraft_perf", perf.saveXmlGz()); // blob
 }
 
 void LogdataController::resetTakeoffLandingDetection()
@@ -622,14 +622,14 @@ const atools::fs::gpx::GpxData *LogdataController::getGpxData(int id)
 
 const AircraftTrail *LogdataController::getAircraftTrail(int id)
 {
-  AircraftTrail *aircraftTrail = aircraftTrailCache.object(id);
-  if(aircraftTrail == nullptr)
+  if(!aircraftTrailCache.contains(id))
   {
-    aircraftTrail = new AircraftTrail();
+    AircraftTrail *aircraftTrail = new AircraftTrail();
     aircraftTrail->fillTrailFromGpxData(*getGpxData(id));
     aircraftTrailCache.insert(id, aircraftTrail);
   }
-  return aircraftTrail;
+
+  return aircraftTrailCache.object(id);
 }
 
 void LogdataController::editLogEntryFromMap(int id)
@@ -848,6 +848,8 @@ void LogdataController::cleanupLogEntries()
     manager->preCleanup();
 
     // Show preview table ===============================================
+    if(choiceDialog.isButtonChecked(SHORT_DISTANCE))
+      distNm = Unit::rev(static_cast<float>(spinBox->value()), Unit::distNmF); // Convert from current units to NM
     if(choiceDialog.isButtonChecked(SHOW_PREVIEW))
     {
       QList<atools::sql::SqlColumn> previewCols({
@@ -866,9 +868,6 @@ void LogdataController::cleanupLogEntries()
         SqlColumn("aircraft_trail", tr("Aircraft Trail\nattached")),
         SqlColumn("description", tr("Remarks")),
       });
-
-      if(choiceDialog.isButtonChecked(SHORT_DISTANCE))
-        distNm = Unit::rev(static_cast<float>(spinBox->value()), Unit::distNmF); // Convert from current units to NM
 
       // Get query for preview
       QString queryStr = manager->getCleanupPreview(choiceDialog.isButtonChecked(DEPARTURE_AND_DESTINATION_EQUAL),
@@ -901,7 +900,7 @@ void LogdataController::cleanupLogEntries()
       // Build preview dialog ===============================================
       atools::gui::SqlQueryDialog previewDialog(mainWindow, QCoreApplication::applicationName() % tr(" - Cleanup Preview"),
                                                 tr("These logbook entries will be deleted.\nNote that you can undo this change."),
-                                                lnm::SEARCHTAB_USERDATA_CLEANUP_PREVIEW, "LOGBOOK.html#cleanup-logbook-entries",
+                                                lnm::SEARCHTAB_USERDATA_CLEANUP_PREVIEW, "LOGBOOK.html#logbook-cleanup",
                                                 tr("&Delete Logbook entries"));
       previewDialog.setHelpOnlineUrl(lnm::helpOnlineUrl);
       previewDialog.setHelpLanguageOnline(lnm::helpLanguageOnline());
@@ -1088,9 +1087,9 @@ void LogdataController::exportCsv()
     int numSelected = NavApp::getLogdataSearch()->getSelectedRowCount();
     choiceDialog.addCheckBox(APPEND, tr("&Append to an existing file"),
                              tr("File header will be ignored if this is enabled."), false);
-    choiceDialog.addCheckBox(SELECTED, tr("Export &selected entries only"), QStringLiteral(), true,
+    choiceDialog.addCheckBox(SELECTED, tr("Export &selected entries only"), QString(), true,
                              numSelected == 0 /* disabled */);
-    choiceDialog.addCheckBox(HEADER, tr("Add a &header to the first line"), QStringLiteral(), true);
+    choiceDialog.addCheckBox(HEADER, tr("Add a &header to the first line"), QString(), true);
     choiceDialog.addLine();
     choiceDialog.addCheckBox(EXPORTPLAN, tr("&Flight plan in LNMPLN format"), attachmentToolTip, false);
     choiceDialog.addCheckBox(EXPORTPERF, tr("&Aircraft performance"), attachmentToolTip, false);
@@ -1111,7 +1110,7 @@ void LogdataController::exportCsv()
       QString file = dialog->saveFileDialog(
         tr("Export Logbook Entry CSV File"),
         tr("CSV Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_CSV), ".csv", "Logdata/Csv",
-        QStringLiteral(), tr("Logbook.csv"), choiceDialog.isButtonChecked(APPEND));
+        QString(), tr("Logbook.csv"), choiceDialog.isButtonChecked(APPEND));
 
       if(!file.isEmpty())
       {
@@ -1138,83 +1137,6 @@ void LogdataController::exportCsv()
   {
     atools::gui::ErrorHandler(mainWindow).handleUnknownException();
   }
-}
-
-void LogdataController::convertUserdata()
-{
-  qDebug() << Q_FUNC_INFO;
-
-  int result = dialog->showQuestionMsgBox(lnm::ACTIONS_SHOW_LOGBOOK_CONVERSION,
-                                          tr("This will convert all userpoints of type "
-                                             "\"Logbook\" to logbook entries.<br/><br/>"
-                                             "This works best if you did not modify the field "
-                                             "\"Description\" in the userpoints and if "
-                                             "you did not insert entries manually.<br/><br/>"
-                                             "Note that not all fields can be converted automatically.<br/><br/>"
-                                             "The created log entries can be found by searching "
-                                             "for<br/>\"*Converted from userdata*\"<br/>"
-                                             "in the field &quot;Remarks&quot;.<br/><br/>"
-                                             "Continue?"),
-                                          tr("Do not &show this dialog again and run the conversion."),
-                                          QMessageBox::Yes | QMessageBox::No | QMessageBox::Help,
-                                          QMessageBox::No, QMessageBox::Yes);
-
-  if(result == QMessageBox::Yes)
-  {
-    LogdataConverter converter(NavApp::getDatabaseUser(), manager, QueryManager::instance()->getQueriesGui()->getAirportQuerySim());
-
-    QGuiApplication::setOverrideCursor(Qt::WaitCursor);
-
-    // Do the conversion ===================================
-    int numCreated = converter.convertFromUserdata();
-
-    QString resultText = tr("Created %1 log entries.").arg(numCreated);
-
-    if(!converter.getErrors().isEmpty())
-    {
-      // Show errors and warnings ======================
-      atools::util::HtmlBuilder html(true /* backgroundColorUsed */, NavApp::isGuiStyleDark());
-
-      html.p(tr("Logbook Conversion"), atools::util::html::BOLD | atools::util::html::BIG);
-
-      html.p(resultText);
-
-      html.p(tr("Conversion Errors/Warnings"), atools::util::html::BOLD | atools::util::html::BIG);
-      html.p(tr("Some warnings might appear because of terminated flights, "
-                "repeated landings and/or takeoffs. These can be ignored."));
-      html.ol();
-      for(const QString& err : converter.getErrors())
-        html.li(err, atools::util::html::NO_ENTITIES);
-      html.olEnd();
-
-      TextDialog error(mainWindow, QCoreApplication::applicationName() % tr(" - Conversion Errors"),
-                       "LOGBOOK.html#convert-errors"); // anchor for future use
-      error.setHtmlMessage(html.getHtml(), true /* print to log */);
-      QGuiApplication::restoreOverrideCursor();
-      error.exec();
-    }
-    else
-    {
-      // No errors ======================
-      QGuiApplication::restoreOverrideCursor();
-      atools::gui::Dialog::information(mainWindow, resultText);
-    }
-
-    mainWindow->showLogbookSearch();
-
-    logChanged(false /* load all */, false /* keep selection */);
-
-    // Enable more search options to show user the search criteria
-    NavApp::getMainUi()->actionLogdataSearchShowMoreOptions->setChecked(true);
-
-    /*: The text "Converted from userdata" has to match the one in LogdataConverter::convertFromUserdata */
-    emit showInSearch(map::LOGBOOK,
-                      atools::sql::SqlRecord().appendFieldAndValue("description", tr("*Converted from userdata*")),
-                      false /* select */);
-  }
-  else if(result == QMessageBox::Help)
-    atools::gui::HelpHandler::openHelpUrlWeb(mainWindow, lnm::helpOnlineUrl % "LOGBOOK.html#convert",
-                                             lnm::helpLanguageOnline());
 }
 
 void LogdataController::fetchAirportCoordinates(atools::geo::Pos& pos, QString& name, const QString& airportIdent)
@@ -1249,7 +1171,9 @@ void LogdataController::planOpen(atools::sql::SqlRecord *record, QWidget *parent
 void LogdataController::planAdd(atools::sql::SqlRecord *record, QWidget *parent)
 {
   qDebug() << Q_FUNC_INFO;
-  planAttachLnmpln(record, mainWindow->openFlightplanFileDialog(), parent);
+  const QString filename = mainWindow->openFlightplanFileDialog();
+  if(!filename.isEmpty())
+    planAttachLnmpln(record, filename, parent);
 }
 
 void LogdataController::planAttachLnmpln(atools::sql::SqlRecord *record, const QString& filename, QWidget *parent)
@@ -1293,7 +1217,7 @@ void LogdataController::planSaveAs(atools::sql::SqlRecord *record, QWidget *pare
     atools::fs::pln::FlightplanIO().loadLnmGz(flightplan, record->value("flightplan").toByteArray());
 
     // Build filename
-    QString defFilename = buildFilename(record, flightplan, ".lnmpln");
+    QString defFilename = getFlightplanPattern(record, flightplan, ".lnmpln", tr("Flight Plan"));
     QString filename = mainWindow->routeSaveFileDialogLnm(defFilename);
     if(!filename.isEmpty())
       atools::fs::pln::FlightplanIO().saveLnm(flightplan, filename);
@@ -1370,12 +1294,13 @@ void LogdataController::gpxAdd(atools::sql::SqlRecord *record, QWidget *parent)
   }
 }
 
-QString LogdataController::buildFilename(const atools::sql::SqlRecord *record,
-                                         const atools::fs::pln::Flightplan& flightplan, const QString& suffix)
+QString LogdataController::getFlightplanPattern(const atools::sql::SqlRecord *record,
+                                                const atools::fs::pln::Flightplan& flightplan, const QString& suffix,
+                                                const QString& emptyText)
 {
   if(!flightplan.isEmpty())
     // Flight plan is valid - extract name from plan object
-    return flightplan.getFilenamePattern(OptionData::instance().getFlightplanPattern(), suffix,
+    return flightplan.getFilenamePattern(OptionData::instance().getFlightplanPattern(), suffix, emptyText,
                                          NavApp::getCurrentAircraftPerfAircraftType(), Unit::getUnitAlt() == opts::ALT_METER);
   else if(record != nullptr)
   {
@@ -1392,7 +1317,7 @@ QString LogdataController::buildFilename(const atools::sql::SqlRecord *record,
                                                            atools::roundToInt(Unit::altFeetF(route.getCruiseAltitudeFt())));
   }
 
-  return tr("Empty Flight Plan") % suffix;
+  return emptyText % suffix;
 }
 
 void LogdataController::gpxSaveAs(atools::sql::SqlRecord *record, QWidget *parent)
@@ -1413,7 +1338,7 @@ void LogdataController::gpxSaveAs(atools::sql::SqlRecord *record, QWidget *paren
       qDebug() << Q_FUNC_INFO << "Error reading flight plan" << e.what();
     }
 
-    const QString defaultFilename = buildFilename(record, flightplan, ".gpx");
+    const QString defaultFilename = getFlightplanPattern(record, flightplan, ".gpx", tr("Aircraft Trail"));
 
     QString filename = dialog->saveFileDialog(
       tr("Save GPX"),
@@ -1447,7 +1372,9 @@ void LogdataController::gpxSaveAs(atools::sql::SqlRecord *record, QWidget *paren
 void LogdataController::perfAdd(atools::sql::SqlRecord *record, QWidget *parent)
 {
   qDebug() << Q_FUNC_INFO;
-  perfAttachLnmperf(record, NavApp::getAircraftPerfController()->openFileDialog(), parent);
+  const QString filename = NavApp::getAircraftPerfController()->openFileDialog();
+  if(!filename.isEmpty())
+    perfAttachLnmperf(record, filename, parent);
 }
 
 void LogdataController::perfAttachLnmperf(atools::sql::SqlRecord *record, const QString& filename, QWidget *parent)
@@ -1461,6 +1388,8 @@ void LogdataController::perfAttachLnmperf(atools::sql::SqlRecord *record, const 
       perf.load(filename);
 
       // Save in new XML format ============
+      perf.setMetadata(NavApp::getDatabaseSourceSim(), NavApp::getDatabaseAiracCycleSim(),
+                       NavApp::getDatabaseSourceNav(), NavApp::getDatabaseAiracCycleNav());
       record->setValue("aircraft_perf", perf.saveXmlGz());
     }
     else

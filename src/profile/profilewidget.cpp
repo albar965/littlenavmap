@@ -59,16 +59,12 @@ static const int SCALE_STEPS[NUM_SCALE_STEPS] = {500, 1000, 2000, 5000, 10000};
 static const int MIN_SCALE_SCREEN_DISTANCE = 25;
 const int TOP = 16; /* Top margin inside widget */
 
-/* Thread will start after this delay if route was changed */
-static const int ROUTE_CHANGE_UPDATE_TIMEOUT_MS = 200;
-static const int ROUTE_CHANGE_OFFLINE_UPDATE_TIMEOUT_MS = 100;
-
 /* Thread will start after this delay if an elevation update arrives */
 static const int ELEVATION_CHANGE_ONLINE_UPDATE_TIMEOUT_MS = 5000;
 static const int ELEVATION_CHANGE_OFFLINE_UPDATE_TIMEOUT_MS = 100;
 
 /* Do not calculate a profile for legs longer than this value */
-static const int ELEVATION_MAX_LEG_NM = 2000;
+static const int ELEVATION_MAX_LEG_NM = 1000;
 
 /* Zoom to aircraft + 100 NM or to aircraft to destination */
 static const float ZOOM_DESTINATION_MAX_AHEAD = 100.f;
@@ -577,7 +573,7 @@ bool ProfileWidget::isCalculating() const
 bool ProfileWidget::hasValidRouteForDisplay() const
 {
   const Route& route = NavApp::getRouteConst();
-  return legList->hasLegs() && route.getSizeWithoutAlternates() >= 2 &&
+  return !waypointX.isEmpty() && legList->hasLegs() && route.getSizeWithoutAlternates() >= 2 &&
          route.getAltitudeLegs().size() >= 2 &&
          route.size() == route.getAltitudeLegs().size();
 }
@@ -773,7 +769,7 @@ void ProfileWidget::paintVasi(QPainter& painter, const Route& route)
     int destIndex = route.getDestinationLegIndex();
     const RouteLeg *leg = &route.value(destIndex);
 
-    if(leg->getDistanceTo() < 0.5f)
+    if(leg->getDistanceToNm() < 0.5f)
       // Unreliable if leg is too short might be misplaced from threshold
       leg = &route.value(destIndex - 1);
 
@@ -824,37 +820,66 @@ void ProfileWidget::paintVasi(QPainter& painter, const Route& route)
         // Calculate altitude at end of guide
         // tan a = GK / AK; // tan a * AK = GK;
         float ydiff1 = atools::geo::tanDeg(vasi.first) * featherLen;
+        const QString type = vasi.second;
 
         // Calculate screen points for end of guide
         int yUpper = altitudeY(altitudeLegs.getDestinationAltitude() + ydiff1);
         int xUpper = distanceX(altitudeLegs.getDestinationDistance() - 6.f);
 
+        // Build common geometry
+        QLineF center(x, y, xUpper, yUpper);
+        QLineF top(x, y, xUpper, yUpper - 30);
+        top.setLength(center.length());
+        painter.setPen(Qt::NoPen);
+
         if(xUpper < map::INVALID_INDEX_VALUE && yUpper < map::INVALID_INDEX_VALUE)
         {
-          // Screen difference for +/- one degree
-          // float ydiffUpper = std::tan(atools::geo::toRadians(vasi.first + 1.5f)) * featherLen - ydiff1;
+          if(type == "TRICOLOR")
+          {
+            // Tri-color VASI - amber, green and red ===================================================
+            // Build geometry
+            QLineF upper(x, y, xUpper, yUpper - 12);
+            QLineF lower(x, y, xUpper, yUpper + 12);
+            QLineF bottom(x, y, xUpper, yUpper + 30);
 
-          // Build geometry
-          QLineF center(x, y, xUpper, yUpper);
-          QLineF lower(x, y, xUpper, yUpper + 30 /*(ydiffUpper *verticalScale)*/);
-          QLineF upper(x, y, xUpper, yUpper - 30 /*(ydiffUpper *verticalScale)*/);
+            upper.setLength(center.length());
+            lower.setLength(center.length());
+            bottom.setLength(center.length());
 
-          lower.setLength(center.length());
-          upper.setLength(center.length());
+            // Draw amber top
+            painter.setBrush(mapcolors::profileTricolorVasiAboveColor);
+            painter.drawPolygon(QPolygonF({top.p1(), top.p2(), upper.p2(), upper.p1()}));
 
-          // Draw lower red guide
-          painter.setPen(Qt::NoPen);
-          painter.setBrush(mapcolors::profileVasiBelowColor);
-          painter.drawPolygon(QPolygonF({lower.p1(), lower.p2(), center.p2(), center.p1()}));
+            // Draw green center
+            painter.setBrush(mapcolors::profileTricolorVasiCenterColor);
+            painter.drawPolygon(QPolygonF({upper.p1(), upper.p2(), lower.p2(), lower.p1()}));
 
-          // Draw above white guide
-          painter.setBrush(mapcolors::profileVasiAboveColor);
-          painter.drawPolygon(QPolygonF({upper.p1(), upper.p2(), center.p2(), center.p1()}));
+            // Draw red bottom
+            painter.setBrush(mapcolors::profileTricolorVasiBelowColor);
+            painter.drawPolygon(QPolygonF({lower.p1(), lower.p2(), bottom.p2(), bottom.p1()}));
+          }
+          else
+          {
+            // Other VASI - white and red ===================================================
+            // Build geometry
+            QLineF bottom(x, y, xUpper, yUpper + 30);
 
-          // Draw dashed center line
+            bottom.setLength(center.length());
+
+            // Draw above white guide
+            painter.setBrush(mapcolors::profileVasiAboveColor);
+            painter.drawPolygon(QPolygonF({top.p1(), top.p2(), center.p2(), center.p1()}));
+
+            // Draw lower red guide
+            painter.setBrush(mapcolors::profileVasiBelowColor);
+            painter.drawPolygon(QPolygonF({bottom.p1(), bottom.p2(), center.p2(), center.p1()}));
+          }
+
+          // Draw dashed center line ========================
           painter.setPen(mapcolors::profileVasiCenterPen);
           painter.drawLine(center);
 
+          // Draw VASI text ========================
           painter.setPen(Qt::black);
           if(OptionData::instance().getFlags2().testFlag(opts2::MAP_NAVAID_TEXT_BACKGROUND))
           {
@@ -864,9 +889,8 @@ void ProfileWidget::paintVasi(QPainter& painter, const Route& route)
           else
             painter.setBackgroundMode(Qt::TransparentMode);
 
-          // Draw VASI text ========================
-          double angle = atools::geo::angleFromQt(upper.angle());
-          painter.translate(upper.p2());
+          double angle = atools::geo::angleFromQt(top.angle());
+          painter.translate(top.p2());
           painter.rotate(angle + 90.);
 
           QString txt;
@@ -917,6 +941,9 @@ void ProfileWidget::paintEvent(QPaintEvent *)
   // Show only ident in labels
   static const text::Flag TEXTFLAGS = text::IDENT;
   static const text::Attribute TEXTATTS = text::ROUTE_BG_COLOR | text::ABS;
+
+  if(NavApp::isShuttingDown())
+    return;
 
   // Saved route that was used to create the geometry
   const Route& route = legList->route;
@@ -1001,13 +1028,15 @@ void ProfileWidget::paintEvent(QPaintEvent *)
   painter.fillRect(paintMargin, 0, rect().width() - paintMargin * 2, rect().height(), mapcolors::profileSkyColor);
 
   // Draw the ground ======================================================
-  if(displayOptions.testFlag(optsp::PROFILE_GROUND_AROUND))
+  // Lighter green in vicinity
+  if(displayOptions.testFlag(optsp::PROFILE_GROUND_AROUND) && NavApp::isGlobeOfflineProvider())
   {
     painter.setBrush(mapcolors::profileLandColorOuter);
     painter.setPen(mapcolors::profileLandOutlinePen);
     painter.drawPolygon(landPolygonOuter);
   }
 
+  // Dark green below plan
   if(displayOptions.testFlag(optsp::PROFILE_GROUND))
   {
     painter.setBrush(mapcolors::profileLandColorInner);
@@ -1329,7 +1358,7 @@ void ProfileWidget::paintEvent(QPaintEvent *)
           float pathAngle = angles.value(j - 1, map::INVALID_ANGLE_VALUE);
           QString angleText = pathAngle < -0.5f ?
                               tr(" %1° %2 ").arg(pathAngle, 0, 'g', requiredByProcedure ? 3 : 2).arg(TextPointer::getPointerRight()) :
-                              QStringLiteral();
+                              QString();
 
           QString separator(tr(" /"));
           QLineF line(geometry.at(j - 1), geometry.at(j));
@@ -1404,7 +1433,7 @@ void ProfileWidget::paintEvent(QPaintEvent *)
       const proc::MapProcedureLeg& procedureLeg = leg.getProcedureLeg();
 
       waypointIndex--;
-      if(altLegs.at(waypointIndex).isEmpty())
+      if(!atools::inRange(altLegs, waypointIndex) || altLegs.at(waypointIndex).isEmpty())
         continue;
 
       int legScreenWidth = calcLegScreenWidth(altLegs, waypointIndex) - 10;
@@ -1443,7 +1472,7 @@ void ProfileWidget::paintEvent(QPaintEvent *)
         else if(type == map::USERPOINTROUTE)
           symbolPainter.drawUserpointSymbol(&painter, symPt.x(), symPt.y(), waypointSize, sf::FILL_ROUTE);
         else if(type == map::INVALID)
-          symbolPainter.drawWaypointSymbol(&painter, mapcolors::routeInvalidPointColor, symPt.x(), symPt.y(), 9, sf::FILL_ROUTE);
+          symbolPainter.drawWaypointSymbol(&painter, mapcolors::routeInvalidPointColor, symPt.x(), symPt.y(), 9.f, 1.f, sf::FILL_ROUTE);
         else if(type == map::PROCEDURE)
           // Missed is not included
           symbolPainter.drawProcedureSymbol(&painter, symPt.x(), symPt.y(), procPointSize, sf::FILL_ROUTE);
@@ -1464,7 +1493,7 @@ void ProfileWidget::paintEvent(QPaintEvent *)
       const proc::MapProcedureLeg& procedureLeg = leg.getProcedureLeg();
 
       waypointIndex--;
-      if(altLegs.at(waypointIndex).isEmpty())
+      if(!atools::inRange(altLegs, waypointIndex) || altLegs.at(waypointIndex).isEmpty())
         continue;
 
       int legScreenWidth = calcLegScreenWidth(altLegs, waypointIndex) - 10;
@@ -1486,7 +1515,7 @@ void ProfileWidget::paintEvent(QPaintEvent *)
            type == map::USERPOINTROUTE || type == map::INVALID)
           continue;
         else if(type == map::WAYPOINT || leg.getWaypoint().isValid())
-          symbolPainter.drawWaypointSymbol(&painter, QColor(), symPt.x(), symPt.y(), waypointSize, sf::FILL_ROUTE);
+          symbolPainter.drawWaypointSymbol(&painter, QColor(), symPt.x(), symPt.y(), waypointSize, 1.f, sf::FILL_ROUTE);
       }
       // else procedure symbols drawn before
 
@@ -1500,7 +1529,7 @@ void ProfileWidget::paintEvent(QPaintEvent *)
     for(int routeIndex : indexes)
     {
       waypointIndex--;
-      if(altLegs.at(waypointIndex).isEmpty())
+      if(!atools::inRange(altLegs, waypointIndex) || altLegs.at(waypointIndex).isEmpty())
         continue;
 
       const RouteLeg& leg = route.value(routeIndex);
@@ -1524,10 +1553,10 @@ void ProfileWidget::paintEvent(QPaintEvent *)
            type == map::USERPOINTROUTE || type == map::INVALID)
           continue;
         else if(type == map::NDB || leg.getNdb().isValid())
-          symbolPainter.drawNdbSymbol(&painter, symPt.x(), symPt.y(), navaidSize,
+          symbolPainter.drawNdbSymbol(&painter, symPt.x(), symPt.y(), navaidSize, 1.f,
                                       sf::FILL_ROUTE, false /* fast */, false /* darkMap */);
         else if(type == map::VOR || leg.getVor().isValid())
-          symbolPainter.drawVorSymbol(&painter, leg.getVor(), symPt.x(), symPt.y(), navaidSize, 0.f,
+          symbolPainter.drawVorSymbol(&painter, leg.getVor(), symPt.x(), symPt.y(), navaidSize, 1.f, 0.f,
                                       sf::FILL_ROUTE, false /* fast */, false /* darkMap */);
       }
 
@@ -1544,7 +1573,7 @@ void ProfileWidget::paintEvent(QPaintEvent *)
     {
       waypointIndex--;
 
-      if(altLegs.at(waypointIndex).isEmpty())
+      if(!atools::inRange(altLegs, waypointIndex) || altLegs.at(waypointIndex).isEmpty())
         continue;
 
       if(routeIndex < activeRouteLeg - 1)
@@ -1590,13 +1619,13 @@ void ProfileWidget::paintEvent(QPaintEvent *)
     waypointIndex = waypointX.size();
     for(int routeIndex : indexes)
     {
-      const RouteLeg& leg = route.value(routeIndex);
       waypointIndex--;
-      if(altLegs.at(waypointIndex).isEmpty())
+      if(!atools::inRange(altLegs, waypointIndex) || altLegs.at(waypointIndex).isEmpty())
         continue;
-      QPoint symPt(altLegs.at(waypointIndex).constLast());
+      const QPoint symPt(altLegs.at(waypointIndex).constLast());
 
       // Draw all airport except destination and departure
+      const RouteLeg& leg = route.value(routeIndex);
       if(leg.getMapType() == map::AIRPORT && routeIndex > 0 && routeIndex < route.getDestinationAirportLegIndex())
       {
         symbolPainter.drawAirportSymbol(&painter, leg.getAirport(), symPt.x(), symPt.y(), airportSize, sf::FILL_ROUTE, false, false, false);
@@ -1884,9 +1913,15 @@ void ProfileWidget::paintInvalidRouteMessage(QPainter& painter)
   painter.setPen(atools::util::HtmlBuilder::COLOR_FOREGROUND_WARNING);
   painter.setBackground(atools::util::HtmlBuilder::COLOR_BACKGROUND_WARNING);
   painter.setBackgroundMode(Qt::OpaqueMode);
-  painter.drawText(rect().translated(textX, textY), Qt::AlignLeft,
-                   tr("The flight plan is not valid.\n"
-                      "A departure and destination, as well as a valid elevation profile, are needed."));
+
+  QString message = tr("The flight plan is not valid.\n"
+                       "A departure and destination, as well as a valid elevation profile, are needed.");
+
+  if(!NavApp::isGlobeOfflineProvider())
+    message += tr("\nFlight plan legs should not be longer than %1 NM when using the online elevation data.").
+               arg(QLocale().toString(ELEVATION_MAX_LEG_NM));
+
+  painter.drawText(rect().translated(textX, textY), Qt::AlignLeft, message);
 }
 
 void ProfileWidget::paintCalculatingMessage(QPainter& painter)
@@ -2001,7 +2036,7 @@ QStringList ProfileWidget::textsAndColorForLeg(QColor& color, bool& procSymbol, 
 
   // Elide all texts in the list
   texts = atools::elidedTexts(fontMetrics(), texts, Qt::ElideRight, legWidth);
-  texts.removeAll(QStringLiteral());
+  texts.removeAll(QString());
   texts.removeDuplicates();
 
   return texts;
@@ -2198,13 +2233,23 @@ ElevationLegList ProfileWidget::fetchRouteElevationsThread(ElevationLegList legs
   legs.elevationLegsOuter.clear();
   legs.geometry.clear();
 
+  // Return empty result for too short route
   if(legs.route.getSizeWithoutAlternates() <= 1)
-    // Return empty result
     return ElevationLegList();
 
+  // Return empty result for missing profile calculation
   if(legs.route.getAltitudeLegs().isEmpty())
-    // Return empty result
     return ElevationLegList();
+
+  // Check if any legs are too long when using online data
+  if(!NavApp::isGlobeOfflineProvider())
+  {
+    for(int i = 1; i <= legs.route.getDestinationLegIndex(); i++)
+    {
+      if(legs.route.getAltitudeLegAt(i).getDistanceTo() > ELEVATION_MAX_LEG_NM)
+        return ElevationLegList();
+    }
+  }
 
   // Total calculated distance across all legs
   double totalDistanceNmInner = 0., totalDistanceNmOuter = 0.;
@@ -2222,35 +2267,49 @@ ElevationLegList ProfileWidget::fetchRouteElevationsThread(ElevationLegList legs
       break;
 
     // Skip for too long segments when using the marble online provider
-    if(altitudeLeg.getDistanceTo() < ELEVATION_MAX_LEG_NM || NavApp::isGlobeOfflineProvider())
+    LineString geometry = altitudeLeg.getGeoLineString();
+
+    geometry.removeInvalid();
+    if(geometry.size() == 1)
+      geometry.append(geometry.constFirst());
+
+    legs.geometry.append(geometry);
+
+    // Includes first and last point - both do *not* have the same size
+    LineString elevationsInner, elevationsOuter;
+    if(!fetchRouteElevations(elevationsInner, geometry, optsp::ELEVATION_SAMPLE_RADIUS_INNER_NM, true /* precision */))
+      return ElevationLegList();
+
+    if(elevationsInner.isEmpty())
+      return ElevationLegList();
+
+    if(NavApp::isGlobeOfflineProvider())
     {
-      LineString geometry = altitudeLeg.getGeoLineString();
-
-      geometry.removeInvalid();
-      if(geometry.size() == 1)
-        geometry.append(geometry.constFirst());
-
-      // Includes first and last point - both do *not* have the same size
-      LineString elevationsInner;
-      if(!fetchRouteElevations(elevationsInner, geometry, optsp::ELEVATION_SAMPLE_RADIUS_INNER_NM, true /* precision */))
-        return ElevationLegList();
-
-      LineString elevationsOuter;
       if(!fetchRouteElevations(elevationsOuter, geometry, elevationSampleRadiusOuterNm, false /* precision */))
         return ElevationLegList();
 
-      if(elevationsInner.isEmpty() || elevationsOuter.isEmpty())
+      if(elevationsOuter.isEmpty())
         return ElevationLegList();
-
-      legs.geometry.append(geometry);
-
-      fillElevationLeg(legInner, legs, totalDistanceNmInner, elevationsInner, altitudeLeg);
-      fillElevationLeg(legOuter, legs, totalDistanceNmOuter, elevationsOuter, altitudeLeg);
     }
 
+    // Calculate inner - elevation below flight plan line =============================
+    fillElevationLeg(legInner, legInner.maxElevationFt, totalDistanceNmInner, elevationsInner, altitudeLeg);
     legs.elevationLegsInner.append(legInner);
-    legs.elevationLegsOuter.append(legOuter);
 
+    if(NavApp::isGlobeOfflineProvider())
+    {
+      // Calculate outer - elevation in vicinity of the flight plan line =============================
+      fillElevationLeg(legOuter, legOuter.maxElevationFt, totalDistanceNmOuter, elevationsOuter, altitudeLeg);
+      legs.elevationLegsOuter.append(legOuter);
+    }
+    else
+    {
+      legs.elevationLegsOuter.append(legInner);
+      totalDistanceNmOuter = totalDistanceNmInner;
+      legOuter.maxElevationFt = legInner.maxElevationFt;
+    }
+
+    legs.maxElevationFt = std::max(legs.maxElevationFt, std::max(legOuter.maxElevationFt, legInner.maxElevationFt));
   } // for(int i = 1; i <= legs.route.getDestinationLegIndex(); i++)
 
 #ifdef DEBUG_INFORMATION
@@ -2260,80 +2319,58 @@ ElevationLegList ProfileWidget::fetchRouteElevationsThread(ElevationLegList legs
   return legs;
 }
 
-bool ProfileWidget::fillElevationLeg(ElevationLeg& leg, ElevationLegList& legs, double& totalDistanceNm,
-                                     const atools::geo::LineString& elevations,
-                                     const RouteAltitudeLeg& altitudeLeg) const
+bool ProfileWidget::fillElevationLeg(ElevationLeg& leg, float& maxElevationFt, double& totalDistanceNm,
+                                     const atools::geo::LineString& elevations, const RouteAltitudeLeg& altitudeLeg) const
 {
   leg.ident = altitudeLeg.getIdent();
 
   // Used to adapt distances of all legs to total distance due to inaccuracies
   double scale = 1.;
 
-  // Skip for too long segments when using the marble online provider
-  if(altitudeLeg.getDistanceTo() < ELEVATION_MAX_LEG_NM || NavApp::isGlobeOfflineProvider())
+  double distNm = totalDistanceNm;
+  // Loop over all elevation points for the current leg
+  Pos lastPos;
+  for(int j = 0; j < elevations.size(); j++)
   {
-    double distNm = totalDistanceNm;
-    // Loop over all elevation points for the current leg
-    Pos lastPos;
-    for(int j = 0; j < elevations.size(); j++)
-    {
-      if(futurePrivate->terminateThreadSignal)
-        return false;
+    if(futurePrivate->terminateThreadSignal)
+      return false;
 
-      Pos coord = elevations[j];
-      float altFeet = atools::geo::meterToFeet(coord.getAltitude());
-      coord.setAltitude(altFeet);
+    Pos coord = elevations[j];
+    float altFeet = atools::geo::meterToFeet(coord.getAltitude());
+    coord.setAltitude(altFeet);
 
-      // Adjust maximum
-      if(altFeet > leg.maxElevationFt)
-        leg.maxElevationFt = altFeet;
+    // Adjust maximum
+    if(altFeet > maxElevationFt)
+      maxElevationFt = altFeet;
 
-      if(altFeet > legs.maxElevationFt)
-        legs.maxElevationFt = altFeet;
+    if(j > 0)
+      // Update total distance
+      distNm += atools::geo::meterToNm(lastPos.distanceMeterToDouble(coord));
 
-      if(j > 0)
-        // Update total distance
-        distNm += atools::geo::meterToNm(lastPos.distanceMeterToDouble(coord));
+    // Coordinate with elevation
+    leg.elevation.append(coord);
 
-      // Coordinate with elevation
-      leg.elevation.append(coord);
+    // Distance to elevation point from departure
+    leg.distances.append(distNm);
 
-      // Distance to elevation point from departure
-      leg.distances.append(distNm);
+    lastPos = coord;
+  }
 
-      lastPos = coord;
-    }
+  float distanceTo = altitudeLeg.getDistanceTo();
+  totalDistanceNm += distanceTo;
 
-    float distanceTo = altitudeLeg.getDistanceTo();
-    totalDistanceNm += distanceTo;
-
-    if(!leg.distances.isEmpty())
-    {
-      double lastDist = leg.distances.constLast();
-      if(atools::almostNotEqual(lastDist, totalDistanceNm))
-        // Accumulated distance is different from route total distance - adjust
-        // This can happen with the online elevation provider which does not return all points exactly on the leg
-        scale = totalDistanceNm / leg.distances.constLast();
-    }
-  } // if(altitudeLeg.getDistanceTo() < ELEVATION_MAX_LEG_NM || globe)
-  else
-    fillLongElevationLeg(leg, legs, totalDistanceNm, altitudeLeg);
+  if(!leg.distances.isEmpty())
+  {
+    double lastDist = leg.distances.constLast();
+    if(atools::almostNotEqual(lastDist, totalDistanceNm))
+      // Accumulated distance is different from route total distance - adjust
+      // This can happen with the online elevation provider which does not return all points exactly on the leg
+      scale = totalDistanceNm / leg.distances.constLast();
+  }
 
   applyCorrection(leg, scale);
 
   return true;
-}
-
-void ProfileWidget::fillLongElevationLeg(ElevationLeg& leg, ElevationLegList& legs, double& totalDistanceNm,
-                                         const RouteAltitudeLeg& altitudeLeg) const
-{
-  // Skip long segment
-  leg.distances.append(totalDistanceNm);
-  totalDistanceNm += atools::geo::meterToNm(altitudeLeg.getGeoLineString().lengthMeter());
-  leg.distances.append(totalDistanceNm);
-  leg.elevation = altitudeLeg.getGeoLineString();
-  leg.elevation.setAltitude(0.f);
-  legs.geometry.append(altitudeLeg.getGeoLineString());
 }
 
 void ProfileWidget::applyCorrection(ElevationLeg& leg, double scale) const
@@ -2375,6 +2412,9 @@ atools::geo::Pos ProfileWidget::calculatePos(int x)
 void ProfileWidget::calculateDistancesAndPos(int x, atools::geo::Pos& pos, int *routeIndex, float *distance,
                                              float *distanceToGo, float *groundElevationInner, float *groundElevationOuter, float *maxElev)
 {
+  if(waypointX.isEmpty())
+    return;
+
   if(x > waypointX.constLast())
     x = waypointX.constLast();
 
@@ -2462,7 +2502,7 @@ const ElevationLeg& ProfileWidget::legFromPos(float& groundElevation, const QLis
 
 void ProfileWidget::mouseMoveEvent(QMouseEvent *mouseEvent)
 {
-  if(!widgetVisible || !legList->hasLegs() || legList->route.isEmpty())
+  if(!widgetVisible || !legList->hasLegs() || legList->route.isEmpty() || waypointX.isEmpty())
     return;
 
   if(rubberBand == nullptr)
@@ -2536,6 +2576,9 @@ void ProfileWidget::buildTooltipText(int x, bool force)
   float distance, distanceToGo, groundElevationInner, groundElevationOuter, maxElev;
   calculateDistancesAndPos(x, lastTooltipPos, &index, &distance, &distanceToGo, &groundElevationInner, &groundElevationOuter, &maxElev);
 
+  if(!lastTooltipPos.isValid())
+    return;
+
   if(!displayOpts.testFlag(optsp::PROFILE_TOOLTIP))
     // No tooltip but highlight selected. hightlight and follow need calculateDistancesAndPos() and lastTooltipPos
     return;
@@ -2562,7 +2605,7 @@ void ProfileWidget::buildTooltipText(int x, bool force)
   if(windReporter->hasAnyWindData() && leg != nullptr)
     wind = windReporter->getWindForPosRoute(lastTooltipPos.alt(altitude));
 
-  html.p(atools::util::html::NOBR_WHITESPACE);
+  html.p(atools::util::html::NOBR);
   html.b(Unit::distNm(distance, false) + tr(" %1 ").arg(TextPointer::getPointerRight()) + Unit::distNm(distanceToGo));
 
 #ifdef DEBUG_INFORMATION_PROFILE
@@ -2643,7 +2686,7 @@ void ProfileWidget::buildTooltipText(int x, bool force)
     QString windText = tr("%1°M, %2").
                        arg(atools::geo::normalizeCourse(wind.dir - magVar), 0, 'f', 0).
                        arg(Unit::speedKts(wind.speed));
-    html.br().b(tr("%1Wind: ").arg(windReporter->isWindManual() ? tr("Manual ") : QStringLiteral())).text(windText);
+    html.br().b(tr("%1Wind: ").arg(windReporter->isWindManual() ? tr("Manual ") : QString())).text(windText);
 
     // Add tail/headwind if sufficient =======================================
     if(std::abs(headWind) >= 1.f)
@@ -2765,6 +2808,7 @@ void ProfileWidget::showContextMenu(const QPoint& globalPoint)
   menu.addSeparator();
   menu.addAction(ui->actionProfileDisplayOptions);
 
+  NavApp::applyStyleSheetMenu(&menu);
   QAction *action = menu.exec(menuPos);
 
   if(action == ui->actionProfileShowOnMap)
@@ -2842,7 +2886,7 @@ void ProfileWidget::updateHeaderLabel()
             if(timeToTodOpt && todAhead)
               text.append(tr("<b>Top of Descent:</b> %1%2").
                           arg(todAhead ? Unit::distNm(toTod) : tr("Passed"),
-                              todAhead ? tr(" (%1)").arg(formatter::formatMinutesHoursLong(fuelTime.timeToTod)) : QStringLiteral()));
+                              todAhead ? tr(" (%1)").arg(formatter::formatMinutesHoursLong(fuelTime.timeToTod)) : QString()));
 
             // Descent angle and speed after TOD ==========================================
             if((vertDeviationOpt || descentAngleOpt) && !todAhead)
@@ -2984,7 +3028,8 @@ void ProfileWidget::restoreState()
   profileOptions->restoreState();
   scrollArea->restoreState();
 
-  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_TRAIL) && !atools::gui::Application::isSafeMode())
+  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_TRAIL) &&
+     !NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_ROUTE_PERF_TRAIL))
     loadAircraftTrail();
 }
 

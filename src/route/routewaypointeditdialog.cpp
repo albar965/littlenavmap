@@ -135,6 +135,7 @@ RouteWaypointEditDialog::RouteWaypointEditDialog(QWidget *parent)
 
   // Add to dock handler to enable auto raise and closing on exit
   NavApp::registerDialogInDockHandler(this);
+  NavApp::applyStyleSheet(this);
 }
 
 RouteWaypointEditDialog::~RouteWaypointEditDialog()
@@ -225,6 +226,7 @@ void RouteWaypointEditDialog::setEntryInternal(int index, const atools::fs::pln:
     widgets->setDisabled(true);
     ui->labelRouteUserWaypointHeaderHint->setHidden(false);
     ui->labelRouteUserWaypointHeaderHint->setDisabled(false);
+    ui->labelRouteUserWaypointIdentHint->setHidden(true);
   }
   else
   {
@@ -238,11 +240,16 @@ void RouteWaypointEditDialog::setEntryInternal(int index, const atools::fs::pln:
     {
       setWindowTitle(QCoreApplication::applicationName() + tr(" - Edit Flight Plan Position Remarks"));
 
+      ui->labelRouteUserWaypointIdentHint->setHidden(true);
+
       // Update header with waypoint information
       updateHeaderLabel();
     }
     else
+    {
+      ui->labelRouteUserWaypointIdentHint->setHidden(false);
       setWindowTitle(QCoreApplication::applicationName() + tr(" - Edit Flight Plan Position"));
+    }
   }
 
   // Fill UI
@@ -335,7 +342,7 @@ void RouteWaypointEditDialog::entryToWidgets(const atools::fs::pln::FlightplanEn
     ui->lineEditRouteUserWaypointName->clear();
     ui->plainTextEditRouteUserWaypointComment->clear();
     ui->lineEditRouteUserWaypointLatLon->clear();
-    coordsEdited(QStringLiteral());
+    coordsEdited(QString());
   }
   else
   {
@@ -352,7 +359,7 @@ void RouteWaypointEditDialog::entryToWidgets(const atools::fs::pln::FlightplanEn
       ui->lineEditRouteUserWaypointRegion->setText(entry.getRegion());
       ui->lineEditRouteUserWaypointName->setText(entry.getName());
       ui->lineEditRouteUserWaypointLatLon->setText(Unit::coords(entry.getPosition()));
-      coordsEdited(QStringLiteral());
+      coordsEdited(QString());
     }
 
     // Commend is always copied
@@ -369,7 +376,7 @@ void RouteWaypointEditDialog::widgetsToEntry(atools::fs::pln::FlightplanEntry& e
     entry.setRegion(ui->lineEditRouteUserWaypointRegion->text());
     entry.setName(ui->lineEditRouteUserWaypointName->text());
 
-    if(formatter::checkCoordinates(ui->lineEditRouteUserWaypointLatLon->text()))
+    if(formatter::checkCoordinates(nullptr, ui->lineEditRouteUserWaypointLatLon->text(), false /* country */, nullptr))
     {
       bool hemisphere = false;
       atools::geo::Pos pos = atools::fs::util::fromAnyFormat(ui->lineEditRouteUserWaypointLatLon->text(), &hemisphere);
@@ -404,14 +411,15 @@ void RouteWaypointEditDialog::coordsEdited(const QString&)
   else if(flightplanEntry->getWaypointType() == atools::fs::pln::entry::USER)
   {
     QString message;
-    formatter::checkCoordinates(message, ui->lineEditRouteUserWaypointLatLon->text());
+    formatter::checkCoordinates(&message, ui->lineEditRouteUserWaypointLatLon->text(), true /* country */, nullptr);
     ui->labelRouteUserWaypointCoordStatus->setText(message);
   }
 }
 
 void RouteWaypointEditDialog::showEvent(QShowEvent *)
 {
-  QTimer::singleShot(10, this, &RouteWaypointEditDialog::restoreState);
+  restoreState();
+  // QTimer::singleShot(10, this, &RouteWaypointEditDialog::restoreState);
 }
 
 void RouteWaypointEditDialog::hideEvent(QHideEvent *)

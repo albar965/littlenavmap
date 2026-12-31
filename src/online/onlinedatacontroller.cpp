@@ -275,7 +275,7 @@ atools::sql::SqlDatabase *OnlinedataController::getDatabase()
   return manager->getDatabase();
 }
 
-QString OnlinedataController::uncompress(const QByteArray& data, const QString& func, bool utf8)
+QString OnlinedataController::uncompressData(const QByteArray& data, const QString& func, bool utf8)
 {
   QByteArray textData = atools::zip::gzipDecompressIf(data, func);
 
@@ -300,7 +300,7 @@ void OnlinedataController::downloadFinished(const QByteArray& data, QString url)
     if(verbose)
       qDebug() << Q_FUNC_INFO << "DOWNLOADING_STATUS";
 
-    QString statusTxt = uncompress(data, Q_FUNC_INFO, false /* utf8 */);
+    QString statusTxt = uncompressData(data, Q_FUNC_INFO, false /* utf8 */);
 
 #ifdef DEBUG_INFORMATION_ONLINE
     atools::strToFile(QDir::tempPath() + "/lnm_status.txt", statusTxt);
@@ -345,7 +345,7 @@ void OnlinedataController::downloadFinished(const QByteArray& data, QString url)
     if(verbose)
       qDebug() << Q_FUNC_INFO << "DOWNLOADING_TRANSCEIVERS";
 
-    QString tranceiversTxt = uncompress(data, Q_FUNC_INFO, true /* utf8 */);
+    QString tranceiversTxt = uncompressData(data, Q_FUNC_INFO, true /* utf8 */);
 
 #ifdef DEBUG_INFORMATION_ONLINE
     atools::strToFile(QDir::tempPath() + "/lnm_tranceivers.json", tranceiversTxt);
@@ -371,7 +371,7 @@ void OnlinedataController::downloadFinished(const QByteArray& data, QString url)
     bool vatsimJson = format == atools::fs::online::VATSIM_JSON3;
     bool ivaoJson = format == atools::fs::online::IVAO_JSON2;
 
-    QString whazzupTxt = uncompress(data, Q_FUNC_INFO, ivaoJson || vatsimJson /* utf8 */);
+    QString whazzupTxt = uncompressData(data, Q_FUNC_INFO, ivaoJson || vatsimJson /* utf8 */);
 
 #ifdef DEBUG_INFORMATION_ONLINE
     atools::strToFile(QDir::tempPath() + "/lnm_whazzup." + (ivaoJson || vatsimJson ? "json" : "txt"), whazzupTxt);
@@ -421,7 +421,7 @@ void OnlinedataController::downloadFinished(const QByteArray& data, QString url)
     if(verbose)
       qDebug() << Q_FUNC_INFO << "DOWNLOADING_WHAZZUP_SERVERS";
 
-    QString serversTxt = uncompress(data, Q_FUNC_INFO, false /* utf8 */);
+    QString serversTxt = uncompressData(data, Q_FUNC_INFO, false /* utf8 */);
     atools::fs::online::Format format = convertFormat(OptionData::instance().getOnlineFormat());
 
 #ifdef DEBUG_INFORMATION_ONLINE
@@ -502,9 +502,9 @@ void OnlinedataController::statusBarMessage()
 {
   QString net = getNetworkTranslated();
   if(!net.isEmpty())
-    NavApp::getStatusBar()->setOnlineConnectionStatusMessageText(QStringLiteral(), tr("Connected to %1.").arg(net));
+    NavApp::getStatusBar()->setOnlineConnectionStatusMessageText(QString(), tr("Connected to %1.").arg(net));
   else
-    NavApp::getStatusBar()->setOnlineConnectionStatusMessageText(QStringLiteral(), QStringLiteral());
+    NavApp::getStatusBar()->setOnlineConnectionStatusMessageText(QString(), QString());
 }
 
 void OnlinedataController::stopAllProcesses()
@@ -582,7 +582,7 @@ QString OnlinedataController::getNetworkTranslated() const
   switch(onlineNetwork)
   {
     case opts::ONLINE_NONE:
-      return QStringLiteral();
+      return QString();
 
     case opts::ONLINE_VATSIM:
       return tr("VATSIM");
@@ -597,7 +597,7 @@ QString OnlinedataController::getNetworkTranslated() const
     case opts::ONLINE_CUSTOM:
       return tr("Custom Network");
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString OnlinedataController::getNetwork() const
@@ -606,7 +606,7 @@ QString OnlinedataController::getNetwork() const
   switch(onlineNetwork)
   {
     case opts::ONLINE_NONE:
-      return QStringLiteral();
+      return QString();
 
     case opts::ONLINE_VATSIM:
       return QStringLiteral("VATSIM");
@@ -621,7 +621,7 @@ QString OnlinedataController::getNetwork() const
     case opts::ONLINE_CUSTOM:
       return QStringLiteral("Custom Network");
   }
-  return QStringLiteral();
+  return QString();
 }
 
 bool OnlinedataController::isNetworkActive() const
@@ -830,8 +830,9 @@ void OnlinedataController::updateShadowIndex()
   if(OptionData::instance().getFlags().testFlag(opts::ONLINE_REMOVE_SHADOW) && !currentDataPacketMap.isEmpty())
   {
     const QDateTime lastUpdateTimeWhazzup = manager->getLastUpdateTimeFromWhazzup();
-    const auto upper = currentDataPacketMap.upperBound(lastUpdateTimeWhazzup);
-    const auto lower = currentDataPacketMap.lowerBound(lastUpdateTimeWhazzup);
+    // First entry at or after update time and last entry before
+    const auto upper = currentDataPacketMap.lowerBound(lastUpdateTimeWhazzup);
+    const auto lower = upper != currentDataPacketMap.begin() ? std::prev(upper) : currentDataPacketMap.end();
     QMap<QDateTime, atools::fs::sc::SimConnectData>::iterator entry = currentDataPacketMap.end();
 
     if(upper != currentDataPacketMap.end() && lower != currentDataPacketMap.end())
@@ -1037,7 +1038,7 @@ QString OnlinedataController::stateAsStr(OnlinedataController::State state)
     case OnlinedataController::DOWNLOADING_WHAZZUP_SERVERS:
       return QStringLiteral("Downloading Servers");
   }
-  return QStringLiteral();
+  return QString();
 }
 
 void OnlinedataController::debugDumpContainerSizes() const

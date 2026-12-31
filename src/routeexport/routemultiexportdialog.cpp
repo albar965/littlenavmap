@@ -285,14 +285,16 @@ void RouteMultiExportDialog::fontChanged(const QFont&)
 
 void RouteMultiExportDialog::saveDialogState()
 {
-  atools::gui::WidgetState widgetState(lnm::ROUTE_EXPORT_DIALOG);
-  widgetState.save(this);
+  atools::gui::WidgetState state(lnm::ROUTE_EXPORT_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save(this);
 }
 
 void RouteMultiExportDialog::saveState() const
 {
-  atools::gui::WidgetState widgetState(lnm::ROUTE_EXPORT_DIALOG);
-  widgetState.save({this, ui->comboBoxRouteExportOptions});
+  atools::gui::WidgetState state(lnm::ROUTE_EXPORT_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save({this, ui->comboBoxRouteExportOptions});
 }
 
 void RouteMultiExportDialog::updateLabel()
@@ -333,9 +335,9 @@ void RouteMultiExportDialog::updateLabel()
     texts.append(tr("Click on a row in the table above to see the resulting filename, path and other information."));
 
   // Remove empty string and append empty to avoid label resizing while scrolling
-  texts.removeAll(QStringLiteral());
+  texts.removeAll(QString());
   for(int i = texts.size(); i < LABEL_LINES; i++)
-    texts.append(QStringLiteral());
+    texts.append(QString());
 
   ui->labelRouteExportPath->setText(texts.join("<br/>"));
 }
@@ -497,7 +499,7 @@ void RouteMultiExportDialog::updateModel()
     connect(checkBox, &QCheckBox::toggled, this, &RouteMultiExportDialog::selectForExportToggled);
     selectCheckBoxIndex.insert(format.getType(), checkBox);
 
-    QPushButton *selectButton = new QPushButton(QIcon(":/littlenavmap/resources/icons/fileopen.svg"), QStringLiteral(), cellWidget);
+    QPushButton *selectButton = new QPushButton(QIcon(":/littlenavmap/resources/icons/fileopen.svg"), QString(), cellWidget);
     selectButton->setObjectName(OBJ_NAME_EXP_SELECT);
     selectButton->setToolTip(tr("Select %1 that will be used to export the flight plan").
                              arg(format.isAppendToFile() ? tr("an existing file") : tr("a directory")));
@@ -506,7 +508,7 @@ void RouteMultiExportDialog::updateModel()
     selectButton->setAutoFillBackground(true);
     connect(selectButton, &QPushButton::clicked, this, &RouteMultiExportDialog::selectPathClicked);
 
-    QPushButton *saveButton = new QPushButton(QIcon(":/littlenavmap/resources/icons/filesaveas.svg"), QStringLiteral(), cellWidget);
+    QPushButton *saveButton = new QPushButton(QIcon(":/littlenavmap/resources/icons/filesaveas.svg"), QString(), cellWidget);
     saveButton->setObjectName(OBJ_NAME_EXP_SAVE);
     saveButton->setToolTip(tr("Export flight plan now"));
     saveButton->setProperty(FORMAT_PROP_NAME, userdata);
@@ -514,7 +516,7 @@ void RouteMultiExportDialog::updateModel()
     saveButton->setAutoFillBackground(true);
     connect(saveButton, &QPushButton::clicked, this, &RouteMultiExportDialog::saveNowClicked);
 
-    QPushButton *resetButton = new QPushButton(QIcon(":/littlenavmap/resources/icons/reset.svg"), QStringLiteral(), cellWidget);
+    QPushButton *resetButton = new QPushButton(QIcon(":/littlenavmap/resources/icons/reset.svg"), QString(), cellWidget);
     resetButton->setObjectName(OBJ_NAME_EXP_RESET);
     resetButton->setToolTip(tr("Reset path back to default.\n"
                                "The default path is determined by the current scenery library or simulator selection.\n"
@@ -648,11 +650,11 @@ void RouteMultiExportDialog::selectPath(rexp::RouteExportFormatType type, int ro
   if(format.isAppendToFile())
     // Format use a file to append plan
     filepath = atools::gui::Dialog(this).openFileDialog(tr("Select Export File for %1").arg(format.getComment()),
-                                                        filter, QStringLiteral(), format.getPath());
+                                                        filter, QString(), format.getPath());
   else
     // Format uses a directory to save a file
     filepath = atools::gui::Dialog(this).openDirectoryDialog(tr("Select Export Directory for %1").
-                                                             arg(format.getComment()), QStringLiteral(), format.getPath());
+                                                             arg(format.getComment()), QString(), format.getPath());
 
   if(!filepath.isEmpty())
   {
@@ -939,6 +941,7 @@ void RouteMultiExportDialog::tableContextMenu(const QPoint&)
   menu.addAction(noneDebugAction);
 #endif
 
+  NavApp::applyStyleSheetMenu(&menu);
   QAction *action = menu.exec(menuPos);
 
   // Handle actions which are not connected to methods

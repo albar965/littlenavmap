@@ -206,7 +206,7 @@ void ParkingDialog::updateTable()
       items[internal::TYPE] = new QTableWidgetItem(map::parkingTypeName(startPos.parking.parkingType));
       items[internal::SIZE] = new QTableWidgetItem(Unit::distShortFeet(startPos.parking.getRadius() * 2));
       items[internal::CODES] = new QTableWidgetItem(startPos.parking.airlineCodes.split(",").join(tr(", ")));
-      items[internal::FACILITIES] = new QTableWidgetItem(startPos.parking.jetway ? tr("Has Jetway") : QStringLiteral());
+      items[internal::FACILITIES] = new QTableWidgetItem(startPos.parking.jetway ? tr("Has Jetway") : QString());
     }
     else if(startPos.start.isValid())
     {
@@ -251,7 +251,7 @@ void ParkingDialog::updateTable()
               for(const map::MapIls& ils : queries->getMapQuery()->getIlsByAirportAndRunway(departureAirport.ident, runwayEnd.name))
                 atts.append(map::ilsTypeShort(ils));
             }
-            atts.removeAll(QStringLiteral());
+            atts.removeAll(QString());
             atts.removeDuplicates();
             items[internal::FACILITIES] = new QTableWidgetItem(atts.join(tr(",")));
           }
@@ -378,12 +378,16 @@ bool ParkingDialog::isAirportSelected() const
 
 void ParkingDialog::saveState() const
 {
-  atools::gui::WidgetState(lnm::ROUTE_PARKING_DIALOG).save({this, ui->tableWidgetSelectParking});
+  atools::gui::WidgetState state(lnm::ROUTE_PARKING_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save({this, ui->tableWidgetSelectParking});
 }
 
 void ParkingDialog::restoreState()
 {
-  atools::gui::WidgetState(lnm::ROUTE_PARKING_DIALOG).restore({this, ui->tableWidgetSelectParking});
+  atools::gui::WidgetState state(lnm::ROUTE_PARKING_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore({this, ui->tableWidgetSelectParking});
 }
 
 void ParkingDialog::updateButtonsAndHeader()

@@ -231,7 +231,7 @@ public:
   }
 
   /* Great circle distance to this route map object from the predecessor in nautical miles or 0 if first in route */
-  float getDistanceTo() const
+  float getDistanceToNm() const
   {
     return distanceTo;
   }
@@ -287,7 +287,7 @@ public:
     return isRoute();
   }
 
-  /* Alterante airport */
+  /* Alternate airport */
   bool isAlternate() const
   {
     return alternate;
@@ -302,6 +302,24 @@ public:
   bool isAnyProcedure() const
   {
     return type & map::PROCEDURE;
+  }
+
+  /* Approach missed procedure */
+  bool isMissed() const
+  {
+    return isAnyProcedure() && procedureLeg.isMissed();
+  }
+
+  /* SID or SID/transition */
+  bool isAnyDeparture() const
+  {
+    return isAnyProcedure() && procedureLeg.isAnyDeparture();
+  }
+
+  /* STAR or STAR/transition and/or approach or approach/transition */
+  bool isAnyArrival() const
+  {
+    return isAnyProcedure() && procedureLeg.isAnyArrival();
   }
 
   /* User defined waypoint */

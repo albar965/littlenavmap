@@ -627,7 +627,7 @@ QString MapResult::getRegion(const std::initializer_list<MapType>& types) const
         return userpoints.constFirst().region;
     }
   }
-  return QStringLiteral();
+  return QString();
 }
 
 bool MapResult::getIdAndType(int& id, MapType& type, const std::initializer_list<MapType>& types) const

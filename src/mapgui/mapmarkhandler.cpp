@@ -42,7 +42,7 @@ MapMarkHandler::MapMarkHandler(MainWindow *mainWindowParam)
 MapMarkHandler::~MapMarkHandler()
 {
   delete buttonHandler;
-  delete toolButton;
+  delete toolButtonMapMarks;
 }
 
 void MapMarkHandler::saveState()
@@ -126,32 +126,33 @@ void MapMarkHandler::addToolbarButton()
 {
   Ui::MainWindow *ui = NavApp::getMainUi();
 
-  toolButton = new QToolButton(ui->toolBarMapOptions);
+  toolButtonMapMarks = new QToolButton(ui->toolBarMapOptions);
+  toolButtonMapMarks->setObjectName(QStringLiteral("toolButtonMapMarks"));
 
   // Create and add toolbar button =====================================
-  toolButton->setIcon(QIcon(":/littlenavmap/resources/icons/userfeatures.svg"));
-  toolButton->setPopupMode(QToolButton::InstantPopup);
-  toolButton->setToolTip(tr("Select map markers like range rings or holdings for display"));
-  toolButton->setStatusTip(toolButton->toolTip());
-  toolButton->setCheckable(true);
+  toolButtonMapMarks->setIcon(QIcon(":/littlenavmap/resources/icons/userfeatures.svg"));
+  toolButtonMapMarks->setPopupMode(QToolButton::InstantPopup);
+  toolButtonMapMarks->setToolTip(tr("Select map markers like range rings or holdings for display"));
+  toolButtonMapMarks->setStatusTip(toolButtonMapMarks->toolTip());
+  toolButtonMapMarks->setCheckable(true);
 
   // Add tear off menu to button =======
-  toolButton->setMenu(new QMenu(toolButton));
-  QMenu *buttonMenu = toolButton->menu();
+  toolButtonMapMarks->setMenu(new QMenu(toolButtonMapMarks));
+  QMenu *buttonMenu = toolButtonMapMarks->menu();
   buttonMenu->setToolTipsVisible(true);
   buttonMenu->setTearOffEnabled(true);
 
-  ui->toolBarMapOptions->addWidget(toolButton);
+  ui->toolBarMapOptions->addWidget(toolButtonMapMarks);
 
   // Create and add actions to toolbar and menu =================================
-  actionAll = new QAction(tr("&All Map Markers"), buttonMenu);
+  actionAll = new QAction(tr("&All Markers"), buttonMenu);
   actionAll->setToolTip(tr("Toggle all / current selection of map markers"));
   actionAll->setStatusTip(actionAll->toolTip());
   buttonMenu->addAction(actionAll);
   buttonHandler->setAllAction(actionAll);
   ui->menuViewMarkers->addAction(actionAll);
 
-  actionNone = new QAction(tr("&No Map Markers"), buttonMenu);
+  actionNone = new QAction(tr("&No Markers"), buttonMenu);
   actionNone->setToolTip(tr("Toggle none / current selection of map markers"));
   actionNone->setStatusTip(actionNone->toolTip());
   buttonMenu->addAction(actionNone);
@@ -177,13 +178,13 @@ void MapMarkHandler::addToolbarButton()
 
 QAction *MapMarkHandler::addAction(const QString& icon, const QString& text, const QString& tooltip)
 {
-  QAction *action = new QAction(QIcon(icon), text, toolButton->menu());
+  QAction *action = new QAction(QIcon(icon), text, toolButtonMapMarks->menu());
   action->setToolTip(tooltip);
   action->setStatusTip(tooltip);
   action->setCheckable(true);
 
   buttonHandler->addOtherAction(action);
-  toolButton->menu()->addAction(action);
+  toolButtonMapMarks->menu()->addAction(action);
   NavApp::getMainUi()->menuViewMarkers->addAction(action);
 
   return action;
@@ -192,7 +193,7 @@ QAction *MapMarkHandler::addAction(const QString& icon, const QString& text, con
 void MapMarkHandler::toolbarActionTriggered(QAction *)
 {
   actionsToFlags();
-  toolButton->setChecked(markTypes & map::MARK_ALL);
+  toolButtonMapMarks->setChecked(markTypes & map::MARK_ALL);
   emit updateMarkTypes(markTypes);
 }
 
@@ -200,7 +201,7 @@ void MapMarkHandler::toolbarActionAllTriggered(QAction *)
 {
   markTypes = map::MARK_ALL;
   flagsToActions();
-  toolButton->setChecked(true);
+  toolButtonMapMarks->setChecked(true);
   emit updateMarkTypes(markTypes);
 }
 
@@ -208,7 +209,7 @@ void MapMarkHandler::toolbarActionNoneTriggered(QAction *)
 {
   markTypes = map::NONE;
   flagsToActions();
-  toolButton->setChecked(false);
+  toolButtonMapMarks->setChecked(false);
   emit updateMarkTypes(markTypes);
 }
 
@@ -219,7 +220,7 @@ void MapMarkHandler::flagsToActions()
   actionHolds->setChecked(markTypes.testFlag(map::MARK_HOLDING));
   actionAirportMsa->setChecked(markTypes.testFlag(map::MARK_MSA));
   actionPatterns->setChecked(markTypes.testFlag(map::MARK_PATTERNS));
-  toolButton->setChecked(markTypes & map::MARK_ALL);
+  toolButtonMapMarks->setChecked(markTypes & map::MARK_ALL);
 }
 
 void MapMarkHandler::actionsToFlags()
@@ -237,29 +238,38 @@ void MapMarkHandler::actionsToFlags()
     markTypes |= map::MARK_PATTERNS;
 }
 
-QStringList MapMarkHandler::mapFlagTexts(map::MapTypes types) const
+QStringList MapMarkHandler::mapFlagTextsNumbered(map::MapTypes types) const
 {
+  const MapMarkers *markers = NavApp::getMapMarkers();
+
   QStringList featureStr;
-  if(types.testFlag(map::MARK_RANGE))
-    featureStr.append(tr("range rings"));
+  if(types.testFlag(map::MARK_RANGE) && !markers->getRangeMarkers().isEmpty())
+    featureStr.append(markers->getRangeMarkers().size() == 1 ?
+                      tr("one range ring") : tr("%1 range rings").arg(markers->getRangeMarkers().size()));
 
-  if(types.testFlag(map::MARK_DISTANCE))
-    featureStr.append(tr("measurement lines"));
+  if(types.testFlag(map::MARK_DISTANCE) && !markers->getDistanceMarkers().isEmpty())
+    featureStr.append(markers->getDistanceMarkers().size() == 1 ?
+                      tr("one measurement line") : tr("%1 measurement lines").arg(markers->getDistanceMarkers().size()));
 
-  if(types.testFlag(map::MARK_PATTERNS))
-    featureStr.append(tr("traffic patterns"));
+  if(types.testFlag(map::MARK_PATTERNS) && !markers->getPatternMarkers().isEmpty())
+    featureStr.append(markers->getPatternMarkers().size() == 1 ?
+                      tr("one traffic pattern") : tr("%1 traffic patterns").arg(markers->getPatternMarkers().size()));
 
-  if(types.testFlag(map::MARK_HOLDING))
-    featureStr.append(tr("holdings"));
+  if(types.testFlag(map::MARK_HOLDING) && !markers->getHoldingMarkers().isEmpty())
+    featureStr.append(markers->getHoldingMarkers().size() == 1 ?
+                      tr("one holding") : tr("%1 holdings").arg(markers->getHoldingMarkers().size()));
 
-  if(types.testFlag(map::MARK_MSA))
-    featureStr.append(tr("MSA diagrams"));
+  if(types.testFlag(map::MARK_MSA) && !markers->getMsaMarkers().isEmpty())
+    featureStr.append(markers->getMsaMarkers().size() == 1 ?
+                      tr("one MSA diagram") : tr("%1 MSA diagrams").arg(markers->getMsaMarkers().size()));
 
   return featureStr;
 }
 
 void MapMarkHandler::clearMarkers(bool quiet, map::MapType types) const
 {
+  MapMarkers *markers = NavApp::getMapMarkers();
+
   if(!quiet)
   {
     QString settingsKey;
@@ -277,20 +287,22 @@ void MapMarkHandler::clearMarkers(bool quiet, map::MapType types) const
     else if(types == map::MARK_MSA)
       settingsKey = lnm::ACTIONS_SHOW_DELETE_MSAMARKS;
 
-    QString text = atools::strJoin(mapFlagTexts(types), tr(", "), tr(" and "));
-    int result = atools::gui::Dialog(mainWindow).showQuestionMsgBox(settingsKey,
-                                                                    tr("Delete all %1 from map?\n\n"
-                                                                       "Note that this cannot be undone.").arg(text),
-                                                                    tr("Do not &show this dialog again."),
-                                                                    QMessageBox::Yes | QMessageBox::No,
-                                                                    QMessageBox::No, QMessageBox::Yes);
+    QString text = atools::strJoin(mapFlagTextsNumbered(types), tr(", "), tr(" and "));
+    int result = atools::gui::Dialog(mainWindow).
+                 showQuestionMsgBox(settingsKey,
+                                    tr("Delete %1 from the map?\n\n"
+                                       "Note that this cannot be undone.\n"
+                                       "You can save your current map markers from menu \"Markers\" to a file.").arg(text),
+                                    tr("Do not &show this dialog again."),
+                                    QMessageBox::Yes | QMessageBox::No,
+                                    QMessageBox::No, QMessageBox::Yes);
 
     if(result == QMessageBox::Yes)
-      NavApp::getMapMarkers()->clear(types);
+      markers->clear(types);
   }
   else
     // More than one type from choice dialog
-    NavApp::getMapMarkers()->clear(types);
+    markers->clear(types);
 
   mainWindow->updateMarkActionStates();
 }
@@ -311,7 +323,7 @@ void MapMarkHandler::routeResetAll()
   choiceDialog.setHelpOnlineUrl(lnm::helpOnlineUrl);
   choiceDialog.setHelpLanguageOnline(lnm::helpLanguageOnline());
 
-  choiceDialog.addCheckBox(EMPTY_FLIGHT_PLAN, tr("&Create an empty flight plan"), QStringLiteral(), true /* checked */);
+  choiceDialog.addCheckBox(EMPTY_FLIGHT_PLAN, tr("&Create an empty flight plan"), QString(), true /* checked */);
 
   choiceDialog.addLine();
   choiceDialog.addCheckBox(DELETE_TRAIL, tr("&Delete user aircraft trail"),
@@ -325,11 +337,11 @@ void MapMarkHandler::routeResetAll()
 
   choiceDialog.addLine();
   choiceDialog.addLabel(tr("Remove map markers placed on map:"));
-  choiceDialog.addCheckBox(REMOVE_MARK_RANGE, tr("&Range rings"), QStringLiteral(), false /* checked */);
-  choiceDialog.addCheckBox(REMOVE_MARK_DISTANCE, tr("&Measurement lines"), QStringLiteral(), false /* checked */);
-  choiceDialog.addCheckBox(REMOVE_MARK_HOLDING, tr("&Holdings"), QStringLiteral(), false /* checked */);
-  choiceDialog.addCheckBox(REMOVE_MARK_PATTERNS, tr("&Traffic patterns"), QStringLiteral(), false /* checked */);
-  choiceDialog.addCheckBox(REMOVE_MARK_MSA, tr("&MSA diagrams"), QStringLiteral(), false /* checked */);
+  choiceDialog.addCheckBox(REMOVE_MARK_RANGE, tr("&Range rings"), QString(), false /* checked */);
+  choiceDialog.addCheckBox(REMOVE_MARK_DISTANCE, tr("&Measurement lines"), QString(), false /* checked */);
+  choiceDialog.addCheckBox(REMOVE_MARK_HOLDING, tr("&Holdings"), QString(), false /* checked */);
+  choiceDialog.addCheckBox(REMOVE_MARK_PATTERNS, tr("&Traffic patterns"), QString(), false /* checked */);
+  choiceDialog.addCheckBox(REMOVE_MARK_MSA, tr("&MSA diagrams"), QString(), false /* checked */);
   choiceDialog.addSpacer();
   choiceDialog.setRequiredAnyChecked({EMPTY_FLIGHT_PLAN, DELETE_TRAIL, DELETE_ACTIVE_LEG, RESTART_PERF, RESTART_LOGBOOK, REMOVE_MARK_RANGE,
                                       REMOVE_MARK_DISTANCE, REMOVE_MARK_HOLDING, REMOVE_MARK_PATTERNS, REMOVE_MARK_MSA});

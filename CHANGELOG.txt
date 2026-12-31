@@ -1,19 +1,1145 @@
 ﻿Numbers (#) refer to GitHub issues.
 For example: #3 is https://github.com/albar965/littlenavmap/issues/3.
-This text is partially Markdown, so the formatting is sometimes strange.
+This text is partially Markdown, so the formatting might look strange.
 
 ==>>=============================================================================
 
-# Version 3.0.18
 
 ## Notes
 
-**This is a stable release of Little Navmap that fixes small issues.**
+**This is a stable release of Little Navmap which fixes several bugs and adds improvements as well
+as new features.**
 
-**macOS users:** Keep in mind that you have to clear the quarantine flag when updating Little Xpconnect.
-See [Clearing the Quarantine Flag on macOS](https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/XPCONNECT.html#clearing-the-quarantine-flag-on-macos).
+**Little Navmap is now based on Qt 6.12.1 library, which means that a new foundation is used. This
+port was needed to solve problems and adapt to new operating system features. Note that tshe slow
+shutdown of the recent beta versions was fixed.**
 
-Thanks to everyone who reported issues!
+**Compared to Version 3.0.18, the menu layout and settings pages have been partially modified,
+refined, and restructured to ensure a more logical arrangement. See below in the sections
+`User Interface` and `Options` for more information. Use the search function in the options dialog
+window on the top left if you cannot find a setting.**
+
+**Editing of features on the map has been improved and simplified. See section `Markers and Userpoints`
+below.**
+
+**Also update Little Navconnect and Little Xpconnect if you're using one of these.**
+
+**Look at
+[Frequently asked Questions - The program is slow or the map stutters](https://albar965.github.io/littlenavmap-faq.html#slow)
+if you see performance issues when moving the map.**
+
+**macOS:** Little Navmap is now built into a universal binary containing Intel and Arm architectures.
+Rosetta is not needed anymore to run Little Navmap or Little Navconnect.
+
+**macOS:** Keep in mind that you have to **clear the quarantine flag** when updating Little Xpconnect. See
+[Little Navmap - User Manual - Clearing the Quarantine Flag on macOS](https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/XPCONNECT.html#clearing-the-quarantine-flag-on-macos).
+
+**FSX or Prepar3D:** You have to download and install the 32-bit version of Little Navconnect
+[LittleNavconnect-win32-3.0.17 - Zip](https://github.com/albar965/littlenavmap/releases/download/v3.2.1.beta/LittleNavconnect-win32-3.0.17.zip)
+and connect through it to FSX or Prepar3D. See the file `README.txt` included in `LittleNavconnect-win32-3.0.17.zip`.
+
+## The Little Navmap Handbook
+
+**[Flying Low: The Little Navmap Handbook - Updated for Little Navmap 3.2 Versions](https://flying-low.net/product/littlenavmap/)**
+
+Master Your Flight Planning: The Comprehensive Illustrated Guide to Little Navmap by Dave Britzius: 570+ Pages – Version 1.2
+
+## Changes from 3.0.18 to 3.2.5
+
+### User Manual
+
+Updated chapters:
+
+* [Options](https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/OPTIONS.html)
+* [Elevation](Profile https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/PROFILE.html)
+* [Markers](https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/MAPMARKER.html)
+* [Map Drag and Drop Edit Mode](https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/MAPFPEDIT.html)
+* [Departure and Destination Runway](https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/CUSTOMPROCEDURE.html)
+
+### User Interface
+
+* Little Navmap now enters a safe mode when pressing `Ctrl` on startup. Use this to disable any
+  features in that you think might cause problems when loading.
+* Most dialog windows now have scroll bars similar to the options dialog. Enlarge a window if it is
+  too small and keep in mind that you probably have to scroll down to see all content of a dialog
+  window. This fixes issues with dialogs having off-screen buttons on low resolution displays or
+  when using a high user interface scale factor.
+* Added automatic style change for dark or light system styles in menu `Window` -> `Style`.
+  The default `Select automatically` uses system colors while `Fusion` uses its own light colors.
+  Style `Dark` did not change.
+* Little Navmap now comes with a timezone database that is used to show time zones and
+  countries for airports in information, tooltips and the status bar.
+* Time zone and country are now shown in the status bar while hovering the map.
+* Corrected and reorganized time display in status bar.
+* Added configuration options for status bar. Individual fields and the status bar can now be
+  hidden in the context menu. Four different time display options can be selected.
+* Added small hints and help texts in status bar and other tooltips. These can be disabled in
+  options on page `Display and Text` by deselecting
+  `Add hints to tooltips and show tooltips for links`.
+* Using black (★) and white (☆) star to indicate star rating for airports to avoid the sometimes
+  confusing dashes.
+* Links are now underlined throughout the application to make them easier to recognize.
+* All table views for flight plan, search and logbook stats are reset. Adjust the tables by
+  resizing and dragging the columns in the header as needed.
+* Changed flight plan and other editing actions. Changed shortcut from `Return` to `Ctrl+E` to edit
+  flight plan waypoints, userpoints and logbook entries in tables.
+* The shortcut `Return` is now consistent across all tables and shows items on the map
+  and in the information window.
+* Double click a table cell in the remarks column in the flight plan table to edit it inline.
+* Links like `Remove highlights` in information are now grayed out (disabled) if no highlights are
+  present.
+* Added information tooltips for airports and departure parking in the flight plan header and
+  the procedure search tab links. Hover the mouse over one of the blue underlined links to
+  see airport or parking information.
+* Adjusted keyboard modifiers for macOS and fixed tooltips to indicate `Ctrl` or `Command`.
+* Now adding an `A` to the window title bar to indicate the recommended automatic navdata selection.
+* Shortcut behavior has changed: pressing a function key a second time closes the active dock again.
+  Example: pressing F4 shows the search dock window, activates the airport search tab and focuses
+  the topmost input field. Pressing F4 again closes the dock window. #1314
+* Changed shortcuts for more logic: `Ctrl+Alt+A` is now menu `View` -> `Airports` -> `Show Airports`
+  and `Ctrl+Alt+H` is now menu `Map` -> `Map Follows User Aircraft`.
+* Added startup messages to splash screen to indicate progress.
+* Changelog now opens the Github release page when a version change is detected.
+* Improvements for tooltips. Fixed misplaced information, wrong line breaks and more. Reduced
+  tooltip size and added help hints.
+* Updated Brazilian Portuguese translation by Ricardo.
+* Updated Italian translation by Flavio.
+* Added Russian translation by Victor and Spanish translation by José.
+* Other improvements to menus, tooltips and display.
+
+### Options
+
+* The option dialog window no longer blocks the main application. This means that you can move it
+  aside and test your changes immediately. The button `Close` in options will ask to apply changes
+  if there are any. Option changes which require a restart are detected and Little Navmap will ask
+  for a restart when applying changes.
+* Added `Map Display Scaling` on options page `Map Display` to change the scale of all features,
+  labels and symbols. This helps to avoid issues with high density displays and allows you to change
+  the map scale independently from the operating system scales.
+* A separate map scale for web display can be found in options on page `Web Server`. This can help if
+  you use the web server with a browser on high density displays while running Little Navmap on a
+  normal display.
+* Added option for enhanced accuracy for scenery and procedure developers on options page `Units`.
+  This shows more decimal places for measurement lines, flight plan lines and range rings. #1249
+* Added line width setting for MORA grid in options on page `Map Display Features`.
+* Reorganized option pages for a more logical layout. Moved map theme path setting to page
+  `Map Themes`. Moved `Cache and Files` options to `Advanced`, `Map Options` to
+  `Map Options and Labels` and `Map Keys` to `Map Theme Keys`. Added new pages `Map Font and Scale`,
+  `Elevation Profile` and `Elevation Data`. Use the search function in the options dialog window on
+  the top left if you cannot find a setting.
+* Moved advanced and rarely used settings for map display cache, GLOBE cache, weather addresses,
+  user agent and more to options page `Advanced`.
+* Added new airport display options page `Map Display Airports` including label and feature option
+  tree. This has all airport display related settings on one page now.
+* Added text background option for airspaces on page `Map Display Features`. #1313
+* Added text background option for taxiways and runways in airport diagram on page
+  `Map Display Airports`. #1313
+* Added option for buffer radius in elevation profile on page `Elevation Profile`. This is used to
+  calculate the lighter green background in the elevation profile. See section `Elevation Profile`
+  below.
+* Added option for separate flight plan symbol size on page `Map Flight Plan`. Flight plan and
+  label symbol sizes are now combined with general airport and navaid symbol and label sizes.
+* Added option to hide nearest and interpolated METAR reports from tooltips or information in
+  options on page `Weather`.
+* Refined texts and added more hints and other user interface improvements.
+
+### Flight Plan
+
+* Edit dialog window for flight plan waypoints (`Edit Flight Plan Position` and
+  `Edit Flight Plan Position Remarks` from context menus) does not block application now. The
+  changes are applied when closing or leaving the window.
+* Flight plan waypoints are now editable by using `Alt+Click` or from the map context
+  menu. `Delete+Click` deletes waypoints from the map. #1168
+* Added inline editing of remarks in flight plan table. Double click on remarks column opens the
+  inline editor in the table. Leaving the edit field or pressing `Esc` saves the changes. Pressing the
+  edit shortcut `Ctrl+E` opens the edit dialog window. Note that the dialog window is cleared
+  for certain flight plan changes. #1350 and #1349
+* Changed editing of multiexport configuration. The table can now select cells instead of rows.
+  Functions `Reset ...` and `Edit ...` are now based on the selected cell. Press the edit shortcut
+  `Ctrl+E` or double click a cell to edit a path or pattern inline.
+* Added CSV flight plan export format to multi export, menu `File` -> `Export Flight Plan to Other Formats`
+  and the flight plan table context menu under `More` -> `Export Flight Plan as CSV`. This saves all
+  information independent of column order and visibility in the flight plan table. Copying the
+  table to the clipboard still uses the old behavior and omits hidden columns. #1345
+* Added a dedicated SimBrief export dialog window with flight plan summary, optional airline and
+  flight number fields, and clipboard export. Thanks to Justin [6639835](https://github.com/6639835) for
+  the change.
+* Added real local time indication in aircraft progress tab. Real local time can be shown for
+  destination, top of climb, top of descent and the next waypoint. The display is off by default.
+  Enable it in menu `Tools` -> `Aircraft Progress Display Options` or the configuration button in the
+  progress tab.
+* Route string description can now match userpoints besides normal navaids. Reading and writing a
+  description now considers userpoints of type `DME`, `NDB`, `Radio Range`, `TACAN`, `VORDME`,
+  `VORTAC`, `VOR`, `VRP` and `Waypoint`. Added option `Read and Write Userpoints` in sub-menu
+  `More`. #1288
+* Reworked context menus for flight plan departure and destination related actions. Removed
+  `Select Runway ...` menu items. Runways can now be selected in a dialog window after picking an
+  airport using `Select Airport ... as Departure ...` or `Select Airport ... as Destination ...`.
+  This will include extra waypoints for departure and approach guidance. Do not mistake this with the
+  departure parking position.
+* The runway selection dialog now always shows the airport which can be used to clear a departure
+  runway, approach runway or procedures. The option `Do not Show again` in runway selection dialog
+  can be used to skip the dialog window. Departure or approach runways can still be selected
+  from the map context menu after assigning a departure or arrival airport.
+* Adapted download for for North American Tracks to new URL and JSON format changed by the FAA.
+* Added parameter `AIRCRAFTTYPE` to flight plan file name pattern which can be changed in options
+  on page `Files`. The `AIRCRAFTTYPE` keyword is replaced with the ICAO type designator like `B738`
+  for aircraft in the filename pattern. Click `Full pattern` in options on page `File` to
+  select a file pattern containing all flight plan parameters.
+* Added automatic saving for aircraft trail. The time interval can be changed in options on page
+  `Files`. #1366
+* Fixed loading of GFP flight plans. Now detecting procedures and runways. Resolving airports from
+  user waypoint saved formats now.
+* Export `GTNXi with user defined waypoints.gfp` now also saves departure and destination as
+  coordinates now.
+* Reduced waypoint name to 7 characters for MSFS to avoid the magenta line not showing up. Now
+  omitting region and airport from userpoints in MSFS export.
+* Fixed issue where procedures were wrongly found for helipads. Example: WN70 selected accidentally
+  procedures from KOLM. Now excluding helipads and closed airports when trying to match airports
+  between simulator and navdata.
+* Fixed airport missing procedures for UBBQ where reference points in simulator and navdata are
+  far away.
+* Cleanup in context menu: added sub menus `Files` and `More` to flight plan table and moved less
+  used menu items to it.
+
+### Aircraft Performance
+
+* A saved performance collection is now continued, even if Little Navmap is restarted. Once a
+  session is finished, it won't be changed when doing a new flight, even after changing the
+  aircraft or restarting Little Navmap. The performance collection session has to be
+  reset manually to start the collection.
+* The fuel counter in the tab `Fuel Report` now stops after touchdown when state `Finished` has
+  been reached, and keeps its value, even when restarting Little Navmap.
+* Updated broken link to ICAO aircraft designator search in the dialog window
+  `Edit Aircraft Performance`. #1311
+* Now adding navdata and simulator metadata to header in LNMPERF files.
+* Fixed problem where performance files containing extra elements were not loaded.
+
+### Map
+
+See also section `Options` above for new map display related settings.
+
+* Added new simpler drag and drop mode. This mode also replaces the flight plan drag and drop mode
+  but covers markers and userpoints too. Enable this in menu `Map` -> `Map Drag and Drop Edit Mode`
+  or on the toolbar. This mode allows to move flight plan waypoints, flight plan legs, most markers
+  and all userpoints. Drag and drop means now: keep the mouse button pressed while moving a feature
+  and release the button to place it. See also section `Markers and Userpoints` below.
+* Improved drawing of taxiway labels. #1290
+* Added maximum runway length slider to drop down menu in airport toolbar filter to limit display
+  to smaller airports.
+* Runway ends now have a hotspot which allows to select the ends as start position similar to parking
+  spots. Right-click on the small black and white circle. The ends now also show a tooltip with runway
+  information.
+* Now using DME location instead of LOC location for distance related procedure legs. Thanks to
+  Justin [6639835](https://github.com/6639835) for the change.
+* Added display for waypoint names on lower zoom levels.
+* Using long name `Danger` for airspaces now where needed. #1312
+* Changed drawing of regions for touch screen map mode and removed crosses. Removed option
+  `Screen Areas Marks` from options page `Map Options and Labels`.
+* The number of visible user aircraft trail points is now reset to 5000. You can adjust the value on
+  options page `Map Aircraft Trail`, if needed but keep in mind that bigger values can make the
+  map movement stuttery.
+* Fixed turn rendering when the previous procedure leg has no drawable distance, such as a
+  zero-length IF leg, and the current leg has an explicit turn direction indicator. The change is
+  limited to procedure legs where the previous leg cannot provide a valid inbound course for the turn
+  calculation. Thanks to Justin [6639835](https://github.com/6639835) for the change.
+* VOR, NDB and waypoints are now filled white for better visibility. This is enabled per default
+  and can be disabled in options on page `Map Display Features` below
+  `Navaids, VOR, NDB, Waypoints and more` by deselecting `Fill Symbol`.
+* Added `Delete+Click` or `Ctrl+Alt+Shift+Click` for marker, flight plan waypoint and userpoint
+  deletion. See chapter `Markers and Userpoints` below for details.
+* Added map overlay showing help for map actions to aid new users. You can hide this by
+  right-clicking on it and select `Hide` from the context menu or unlock it to move it around on
+  the map. Enable it again in the map context menu in sub-menu `Map Overlays`.
+* Added map overlay configuration options to menu `Tools`.
+* Moved menus for map overlays from menu `Window` to `Map` and to the map context menu.
+* A cross mouse cursor indicates moveable features now. A pointing hand mouse cursor
+  indicates editable or removable features. This depends if `Map Drag and Drop Edit Mode` is
+  enabled or not. See more below in section `Markers and Userpoints`.
+* Better display of short measurement lines across the anti-meridian. #1381
+* More map display improvements and performance optmizations.
+
+### Map Themes
+
+* CARTO maps now require an API key which can be requested at
+  [CARTO API Key](https://carto.com/basemaps/apikey/). Enter the key in the field `Carto API Key` in
+  options page `Map Theme Keys` to use the three CARTO maps `CARTO Dark Matter`,
+  `CARTO Positron` and the new `CARTO Voyager`. Note that all included CARTO maps use the same API key.
+* Added free stock map themes `OpenStreetMap German` and `OpenStreetMap French`. These provide a
+  better display of names by using Latin synonyms in some regions of the world and do not need an
+  API key or an account.
+* Added user indication `(user)` to map theme name in menus to indicate a user installed map theme.
+* Now showing a description for map themes including the path in tooltips in menu and toolbar
+  drop down button menu.
+* Now limiting maximum parallel connections for map tile downloads to two to avoid server overload.
+  This avoids Little Navmap from being blocked by map providers like OpenStreetMap or OpenTopoMap.
+
+### Elevation Profile
+
+* Display options for the elevation profile are reset back to defaults. Right-click into the
+  profile and adjust as needed in the context menu. More settings can be found in options on page
+  `Elevation Profile` and `Map Flight Plan`.
+* Added elevation display for the area surrounding the flight plan using a light green color.
+  This shows the maximum elevation within a buffer area around the plan. The buffer radius can be
+  changed in options on page `Elevation Profile`. The dark green area shows the elevation below
+  the flight plan without buffer as before.
+* Added separate font setting for elevation profile in options on page `Elevation Profile`.
+* Optimizations to speed up profile calculation and increased profile accuracy.
+
+### Weather
+
+See also section `Options` above for related settings.
+
+* X-Plane: Fixed wrong UTC time and timezone calculation resulting in wrong time and date in
+  progress tab. #1125
+* Fixed METAR parser and date correction which could result in wrong date in some cases.
+
+### Search
+
+* Restore the last search parameters in airport, navaid, procedure, userpoint now set to off to
+  avoid confusion of new users. Enable this again on option page `Startup and Updates`, if needed.
+* Added drop down lists storing the search history to airport and navaid search ident
+  fields. Click the down arrow to see the list. Right-click into the search input field to delete
+  the current entry or to clear the whole history from the context menu. #1335
+* Added full CSV export for all search result tables. You can save a CSV file from the search
+  result table context menu in the sub-menu `More`. `Export Search Results as CSV` exports the whole
+  dataset after filtering using all columns independently of selection of column order.
+  The function `Copy Selection as CSV` did not change and uses the same order as in the result table,
+  copies only the selection, and omits collapsed columns.
+* Fixed broken shortcuts in navaid search ident field. Pressing `Return` in the input opens
+  the first result in the information window and shows it on the map. Pressing the key `Down`
+  goes to the result list and select the first entry.
+* The pattern `""` (two double quotes) can now be used to search for empty fields (`is null`) and
+  `-` (minus) can be used to search for not empty fields (`is not null`).
+* More corrections and fixes for update issues.
+
+### Markers and Userpoints
+
+The term Map Markers (previously User Features or User Markers) covers measurement lines, range
+rings, traffic patterns, holdings and MSA diagrams. These are all objects which can be created,
+customized and placed on the map by the user. You can save, load and delete markers from the
+main menu `Markers`.
+
+* Combined all edit and delete actions for markers and userpoints into two map context menu items
+  `Edit Feature` and `Delete Feature`. The menu item label is adapted to related features.
+* All markers except MSA diagrams are now editable by using `Alt+Click` or from the map context
+  menu. `Delete+Click` deletes markers from the map. #1168
+* Colors can now be set or changed individually for markers when creating or editing one.
+* Moving userpoints now uses the cursor center as a hotspot instead of the icon for easier placement.
+* All markers like range rings or measurement lines are now saved into a XML text file
+  `little_navmap.lnmmarker` in the settings folder of Little Navmap. Markers saved previously in
+  `little_navmap.ini` are now imported once after updating and are then redirected to the XML file.
+* Added top level menu `Markers` which allows to delete, load, append and save all markers on the
+  map. A sub-menu `Recent` shows recently used files.
+* You can now hide the distance search center marker (yellow cross) from the map in menu
+  `View` -> `Markers` -> `Show Distance Search Center Marker`. It is re-enabled if you place
+  the marker.
+* The center marker for the home view (house) can be hidden from the map in menu
+  `View` -> `Markers` -> `Show Home View Marker`. It is enabled again if you assign the
+  home view.
+* Added folder `Markers` to directory structure. Use menu `Tools` -> `Create Directory Structure`
+  to add missing folders.
+
+### Information
+
+* Added pages `METAR & TAF` and `metar.cloud` to airport information tab.
+* Removed link `AirNav.com` from airport link list since data is not global.
+* Several display and formatting issues in information and map tooltips corrected.
+
+### Web server
+
+* Added QR code display for web server address in options on page `Web Server` and menu `Tools`.
+  This opens a dialog window showing a QR code for the computer name or the IP address (select
+  either one from the drop down list button). Take a photo with a smartphone or tablet to open
+  the address.
+* Fixed broken wind arrows in flight plan table and more on web interface when accessing it
+  from macOS. #1318
+
+### Scenery Library
+
+* The country field is now set for all airports based on third-party data (the included timezone
+  database) when loading the scenery library of a simulator. Please note that all country names are
+  listed in English. Now also correcting all misspelled country names. This is applied when
+  loading scenery library data of all simulators.
+* Skipping airways without name now to avoid exception in SQL script. #1386
+* Fixed issue when calculating airways using ambiguous navaids for X-Plane and other simulators.
+  Example: H84 started wrongly at IM/ZM at ZMUB while the correct one is IM/ZM at ZMKD. Note that
+  this does not fix all related issues. #1332
+* Corrected airport procedure display. Example: airport XZ001I/ZSQD (XP12 no Navigraph used) did
+  not show procedures since Qingdao Liuting was wrongly detected. #1337
+* Now skipping the loading of all navdata and all procedures if a Navigraph update is detected in
+  the scenery library of MSFS 2024. This is done by checking for folder names starting with
+  `navigraph-...`. This speeds up loading significantly if an update is installed in MSFS 2024
+  but requires the additional installation of the Navigraph update in Little Navmap.
+* Updated navaid reference file for MSFS 2024.
+
+### General
+
+* Optimizations to speed up loading GLOBE elevation data. Now caching files in memory. Added cache
+  size on option page `Advanced`. Increased resolution and accuracy when calculating elevation.
+* Avoiding crashes now when reporting connection errors. #1336
+* Fixed several issues with application restart.
+
+### Command Line
+
+* Added more command line functions for user features. Added `--force` option to avoid any
+  `has changed` questions. Be careful with this options since it can result in data loss.
+* Added options to load GPX and marker files. Start the program with option `-h` or `--help` for
+  more information.
+
+### Internal / Development
+
+* Changed style handling. Renamed `little_navmap_nightstyle.ini` to `little_navmap_darkstyle.ini`.
+  Styles `Fusion` and `Dark` are now loaded from resources embedded in the program. You can still
+  override the styles by placing a copy if the `.ini` files in the settings folder.
+* Added options to load runway taxipaths and omit navaids for MSFS 2024 and 2020.
+  NAVAIDS: MSFS 2024 and MSFS 2020 only - disables complete navaid loading. Will skip waypoints,
+           VOR, NDB and ILS to speed up loading.
+           Add `NAVAIDS` to `ExcludeBglObjectFilter` to skip navaid loading.
+  TAXIWAYRUNWAY: MSFS 2024 and MSFS 2020 only - excludes or includes taxiways of type runway.
+                 Remove `TAXIWAYRUNWAY` from `ExcludeBglObjectFilter` to include these.
+* Cleanup in Marble library. Removed all unneeded code, astro library, plugins, QML, QtQuick and
+  more.
+* Fixed issues in Marble map overlays where settings were not saved.
+* Added translations to Marble.
+* Ported all to Qt 6.12.1.
+* Updated to standard C++20 to allow compilation with Qt 6.12.
+* Minimum macOS is now 11. Now building Intel and Arm architectures into a universal binary.
+* Added Wayland libraries for Linux.
+* Updated all used libraries like OpenSSL, Zip, SDKs and more to the latest.
+
+==<<=============================================================================
+
+# Version 3.2.4.beta
+
+**This is a beta/test release of Little Navmap which fixes several crashes compared to recent betas,
+has a lot of small improvements and a complete German program translation.**
+
+**Little Navmap for Windows and Linux is now based on Qt 6.12.0 library which means that a new
+foundation is used. This port was needed to avoid the numerous bugs in Qt 6.5 which caused crashes
+on Windows and Linux. As a result the program startup is now a bit slower but the general
+performance did not change. Note that the program takes some time to shutdown. Application windows
+will disappear immediately when closing but Qt needs some time in the background for cleanup. Keep
+this in mind when restarting the program.**
+
+**Note that except German no program translations have been updated yet.
+The user manual has not been updated yet either.**
+
+**The menu layout and option pages have changed compared to 3.0.18. See the three links below in
+sections `User Interface` and `Options` in the version 3.2.1.beta announcement for more information.
+Use the search function in the options dialog window on the top left if you cannot find a setting.**
+
+**Editing of features on the map has changed. See section `Markers and Userpoints` the
+version 3.2.1.beta announcement. See links below.**
+
+**See
+[Version 3.2.1.beta](https://github.com/albar965/littlenavmap/releases/tag/v3.2.1.beta),
+[Version 3.2.2.beta](https://github.com/albar965/littlenavmap/releases/tag/v3.2.2.beta) and
+[Version 3.2.3.beta](https://github.com/albar965/littlenavmap/releases/tag/v3.2.3.beta) for
+recent changelogs.**
+
+**FSX or Prepar3D: You have to download and install the 32 bit version of Little Navconnect
+[LittleNavconnect-win32-3.0.17.zip](https://github.com/albar965/littlenavmap/releases/download/v3.2.1.beta/LittleNavconnect-win32-3.0.17.zip)
+and connect through it to FSX or Prepar3D. See the included file `README.txt`.**
+
+**See here if you would like to run the beta release fully independent besides your
+stable installation:
+[Little Navmap - User Manual - Portable Execution](https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/INSTALLATION.html#portable-execution).**
+
+**Also update Little Navconnect and Little Xpconnect if you're using one of these.**
+
+**macOS: Little Navmap is now built into a universal binary containing Intel and Arm architectures.
+Rosetta is not needed anymore to run Little Navmap and Little Navconnect.**
+
+**macOS: Keep in mind that you have to clear the quarantine flag when updating Little Xpconnect. See
+[Little Navmap - User Manual - Clearing the Quarantine Flag on macOS](https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/XPCONNECT.html#clearing-the-quarantine-flag-on-macos).**
+
+**Please note that when reverting to Little Navmap 3.0.18, file names may appear garbled and
+corresponding error messages may be shown if the paths contain special characters such as
+umlauts or accents. This can happen when loading files from one of the menus `Recent`, for example.
+You can ignore the error messages and adjust paths in options and simply reload the affected files
+normally to fix this.**
+
+## Changes from 3.2.3.beta to 3.2.4.beta
+
+### User Interface
+
+* Finished German translation.
+* Fixed crashes on exit with active simulator connection.
+* Removed macOS and Windows user interface styles since they cause problems.
+* Fixed texts and wrong menu references in dialog windows. Removed wrong offline help manual menu item.
+* Several issues with styles, colors, information and tooltip formatting fixed around the program.
+* Removed update menu item from `Help` since the same can be done in options on
+  page `Startup and Updates`.
+* Now hiding windows early on shutdown. The program can be still active in the background for a
+  few seconds up to half a minute.
+* Added wait dialog when closing to indicate slow shutdown when restarting program.
+* Changed application font now also applied to performance tabs in flight plan window.
+* Changed overlapping keyboard shortcuts.
+  `Ctrl+F` is now used for `Map` -> `Go to last user aircraft tail position`.
+* Better crash detection dialog window. Now offering options to skip the loading of certain
+  settings to avoid loss of all settings. As a first start use the default settings after a crash.
+
+### Elevation Profile
+
+* Fixed several issues in elevation profile which resulted in randomly missing elevation tiles
+  when using the offline GLOBE elevation data.
+* Fixed Crash in elevation profile when using long flight plan segments with online elevation data.
+  Now avoiding profile calculation with message when plan segments are longer than 1000 NM. Note
+  that this does not affect the offline GLOBE data. #1403
+* Showing tri-color VASI in correct layout and colors in elevation profile now.
+
+### Options
+
+* Renamed option page `Connections and Cache` to `Advanced`.
+* Moved the trail auto save option to page `Files`.
+* Option `Add departure and start position to flight plan after connecting to simulator` moved
+  to page `Simulator Aircraft`.
+* Now building search index late on first search for a faster startup.
+
+### Map
+
+* Added Top-O-Map and Top-O-Map relief map themes which both require a key.
+  See [Top-O-Map](https://top-o-map.com).
+* Fixed disappearing flight plan segments on the map when zooming in.
+* Better text placement for ILS labels and fixed wrong text placement in some cases around ILS.
+* Fixed map server returning PNG for JPG image requests. #1398
+* Fixed issue with map missing in full screen mode.
+* Cleanup in DGML map theme files and example. Removed unused elements.
+* More map and tooltip related improvements and fixes.
+
+### Scenery Library
+
+* Fixed detection of Navigraph update which resulted in all airports marked as add-on. Navigraph
+  update is now detected if a folder starting with `navigraph-navdata` was found.
+* Added AIRAC validity time to menu 'Scenery Library`.
+* The included 1801 database is now updated silently without question dialog.
+
+### X-Plane
+
+* Now also reading X-Plane historical wind data according to simulator settings
+  `Simulator time` or `Real time`.
+* Fixed Linux build of Little Xpconnect where too many shared libraries were used.
+* Fixed potential crash in X-Plane connection handler in Little Navmap. Note that this did not
+  affect X-Plane.
+
+### Development
+
+* Now using Qt 6.12.0 to build for Windows and Linux. Added several workarounds for performance issues
+  in Qt 6.12.
+
+=================================================================================
+
+# Version 3.2.3.beta
+
+## Changes from 3.2.2.beta to 3.2.3.beta
+
+### X-Plane
+
+* The minimum recommended version for Little Xpconnect is now 1.4.3.beta. Although you can still
+  use older versions, Little Navmap will display a warning in this case. Reinstall
+  Little Xpconnect from the menu `Tools` in Little Navmap to enable X-Plane historical weather.
+* Now reading X-Plane historical weather. Winds aloft and METAR files are loaded depending on
+  simulator settings and time. This might also improve #1353. Note that some inaccuracies cannot
+  be avoided. The weather is reset to the current time when disconnecting the simulator.
+* Added indicator `Historical weather using simulator time.` for X-Plane 12 weather in the airport
+  information and in tooltips.
+* Fixed wrong date and time calculation for X-Plane 12. This requires X-Plane version 12.4.1 or
+  later.
+* Note that custom weather is not detected for now. Little Navmap will still show real weather from
+  the X-Plane METAR files if you build your own weather.
+* Calculated simulator time can be off for an hour for X-Plane 11 since datarefs are missing for a
+  precise calculation.
+
+### Markers
+
+* Magnetic declination is now correctly saved with holding and measurement markers which resulted
+  in a wrong course display. To fix this, any previously created markers must be deleted and
+  added again.
+
+### Map
+
+* Offline maps have been updated and display issues on Windows, such as missing country borders
+  and city centers, have been fixed. Also corrected wrong cities shown in higher zoom levels
+  on offline maps.
+* Removed overlay plugins for maps drawn in background like web or printing. This fixes
+  the crashes on startup when running the web server.
+* Now reverting back to the previous map theme after showing an information dialog window
+  if API keys or other required information is missing. This avoids polluting the map tile cache
+  with watermarked tiles like `API Key Required`. Go to menu
+  `Tools` -> `Files and Directories` -> `Show Map Cache` and delete the related map
+  cache directory if needed.
+
+### Aircraft Trail
+
+* Added function `Go to last Aircraft Trail Position` in menu `Map`. Use this to go to the last
+  saved position of your aircraft.
+* Added information dialog window on loading GPX files that shows the number of visible and the
+  number of loaded trail points if points are hidden due to the setting
+  `Maximum number of aircraft trail points shown` on options page `Map Aircraft Trail`.
+* Corrected display of aircraft trail. Small segments are now shown when zooming out in
+  spherical projection.
+* Fixed issue where last trail position was invalid after loading from a GPX file.
+* Lowered maximum number of shown trail points for new installations to 5,000 points to avoid
+  performance issues. Note that points above this number are not deleted but only hidden.
+  Internally up to 5,000,000 points are saved. Change the setting in options on page
+  `Map Aircraft Trail`.
+* Applied several optimizations to speed up drawing of the aircraft trail and other lines.
+
+### User Interface
+
+* Changes in automatic waypoint numbering to start from zero similar to Garmin units.
+* Added hint about automatic waypoint numbering in dialog window `Edit Flight Plan Position`
+  window. User waypoints having idents like `WP0` or `WP10` are renumbered automatically in
+  flight plan order.
+* Now hiding the navaid numbers when loading the MSFS 2024 scenery library database with the
+  Navigraph navdata update installed in the simulator. Also showing an indication
+  `Navigraph navdata update found in simulator. No navaids loaded.` for installed navdata update.
+  Install the navdata update directly in Little Navmap using the Navigraph FMS Data Manager if
+  you see missing navaids. Also enable `Select Automatically` in menu
+  `Scenery Library` -> `Navigraph`.
+* Change timezone indication (`CEST` and others) to an offset based indication like `+01:30`
+  since the Qt library gives wrong timezone names.
+* Timezones and offsets in the status bar and the airport information now consider daylight
+  savings time. This is calculated based on real time or simulator time. Removed `(no DST)`
+  indication in all timezone displays.
+* Avoiding `Empty Flight Plan` when saving GPX without a plan.
+* Now showing country when entering coordinates in several dialog windows like from
+  menu `Map` -> `Go to coordinates`.
+* Unused base path in load scenery library dialog window is now blank for MSFS 2024 to
+  avoid confusion.
+* Corrected missing cross map cursor on Linux Wayland.
+* More user interface improvements and optimizations.
+
+### Development
+
+* Fixed compilation for Qt versions later than 6.5. Lowered deprecation level to 6.5 and fixed
+  `map::MapBase`. The program can now be compiled using Qt 6.5 to 6.12. #1343
+* Added include to allow compilation on macOS 27. #1394
+* Fixed debugging build on Windows to allow the use of the Marble library again.
+
+=================================================================================
+
+# Version 3.2.2.beta
+
+**This is a beta/test release of Little Navmap which fixes several crashes on startup which
+first appeared in the release 3.2.1.beta.**
+
+**See [Version 3.2.1.beta](https://github.com/albar965/littlenavmap/releases/tag/v3.2.1.beta) for
+the full changelog.**
+
+## Changes from 3.2.1.beta to 3.2.2.beta
+
+* Several crashes on startup have been fixed. The window layout will be reset to the default settings
+  on update, so you will need to rearrange the windows manually to your liking. See
+  [Little Navmap User Manual - Dock Windows](https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/DOCKWINDOWS.html)
+  for more information. Previously saved old window layout files can still be used in most cases.
+  Note that layouts cannot always be restored to 100 percent. You might see slightly shifted dock
+  windows and other differences. #1389
+* The setting `Load window layout from last used file` on options page `Startup and Updates` is now
+  reset to off on update to avoid potential crashes when loading incompatible layout files. Enable
+  it again if you do not see issues loading your preferred window layout.
+* Fixed crash with setting `Load window layout from last used file` enabled.
+* Removed the option `Allow to undock Map Window` in options. This is now default and gives
+  more flexibility. This means that you can move and detach the map window like any other dock
+  window now. See the link to the user manual about dock windows above. Note that a warning can
+  show up when trying to load incompatible layout files which can result in a garbled layout.
+  Use the the function `Reset Window layout to default` (`Ctrl+Alt+Shift+W`) if you broke your
+  layout.
+* Now setting departure or destination (parking and others) also when selecting `Showing Procedures`
+  from dialog window `Select Destination Airport or Runway` and `Select Departure Airport or Runway`.
+* Fixed crash on startup with enabled web server.
+* Eliminated crash when hovering above the airport link in procedure search tab after flight plan
+  changes.
+* Fixed crash with invalid procedures from broken add-on airports without legs on MSFS 2024. The
+  damaged procedures are now logged and otherwise ignored.
+* Fixed status bar fields all hidden after update.
+* The visibility of the status bar fields is now saved correctly. Right click on the status bar
+  to change visible fields.
+* Map detail level is reset to default to avoid loading wrong values from previous versions.
+* Reduced the number of parallel connections to one for CARTO maps to avoid temporary blocks. The maps
+  can load a bit slower but more reliably now.
+* Adjusted performance collection to use indicated or actual altitude altitude to detect cruise
+  phase more reliably.
+* Removed old Ubuntu 22.04 build and added new Ubuntu 26.04 build. Now providing two builds for
+  Ubuntu 24.04 and 26.04. Ubuntu 26.04 users have to install additional libraries using the
+  following command:
+  `sudo apt install libopengl0 libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-xkb1 libxkbcommon0 libxkbcommon-x11-0`.
+* Removed options page `Map` and put settings for empty airports to page `Map Display Airports`.
+* Renamed page `Map Font and Scale` to `Map Display` and put map shading options for dark mode and
+  sun shading there.
+* Reduced default window size for smaller screens.
+* Small text corrections in user interface.
+
+=================================================================================
+
+# Version 3.2.1.beta
+
+**This is a beta/test release of Little Navmap which adds new features, user interface improvements
+and fixes bugs.**
+
+**Note that neither the program translations nor the user manual have been updated yet.**
+
+**The menu layout and option pages have changed. See below in sections `User Interface` and
+`Options` for more information. Use the search function in the options dialog window if you cannot
+find a setting.**
+
+**Editing of features on the map has changed. See section `Markers and Userpoints`.**
+
+**FSX or Prepar3D: There will no longer be any 32-bit versions of Little Navmap. This means that you
+need to download and install the 32 bit version of Little Navconnect
+[LittleNavconnect-win32-3.0.17.zip](https://github.com/albar965/littlenavmap/releases/download/v3.2.1.beta/LittleNavconnect-win32-3.0.17.zip)
+and connect through it to FSX or Prepar3D. See the included file `README.txt`.**
+
+**See here if you would like to run the beta release besides your stable installation:
+[Little Navmap - User Manual - Portable Execution](https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/INSTALLATION.html#portable-execution).**
+
+**Also update Little Navconnect and Little Xpconnect if you're using one of these.
+Little Navmap will show a notification dialog if you use an outdated version of Little Xpconnect.
+You can still continue to use it, though.**
+
+**macOS: Keep in mind that you have to clear the quarantine flag when updating
+Little Xpconnect. See
+[Little Navmap - User Manual - Clearing the Quarantine Flag on macOS](https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/XPCONNECT.html#clearing-the-quarantine-flag-on-macos).**
+
+**macOS: Little Navmap is now built into a universal binary containing Intel and Arm architectures.
+Rosetta is not needed anymore to run Little Navmap and Little Navconnect.**
+
+Note that the font handling has changed. You probably have to adapt font sizes in the information
+display, the map display and the rest of the application.
+
+Thank you very much to everyone who reported bugs and issues!
+
+## Notes
+
+**Context menus, the main menu and the options dialog were reorganized for greater consistency and
+logic. Use the search in options on the top left to find options.**
+
+**Drag and drop editing of markers, userpoints and the flight plan on the map has been changed for
+simplicity and consistency. Please refer to section `Map` below for details.**
+
+**Features can now be changed by pressing `Ctrl+E` in a table or `Alt+Click` on the map in the
+whole program.**
+
+## Known Issues so far
+
+* X-Plane historical weather is not supported yet. Little Navmap will always show the
+  latest weather.
+* Loading of the MSFS scenery library takes at least 15 minutes. I cannot change this as long as
+  SimConnect is required to load the scenery library.
+* PACOTS (Pacific tracks system) are not available anymore since the FAA is hiding it
+  behind an inaccessible web interface.
+
+## Changes from 3.0.18 to 3.2.1.beta
+
+### Flight Plan
+
+* Added inline editing of remarks in flight plan table. Double click on remarks column opens the
+  inline editor in the table. Lost focus or pressing `Esc` saves the changes. Pressing the edit
+  shortcut `Ctrl+E` still opens the edit dialog window. Note that the dialog window is cleared for
+  certain flight plan changes. #1350 and #1349
+* Edit dialog window for flight plan waypoints (`Edit Flight Plan Position` and
+  `Edit Flight Plan Position Remarks` from context menus) does not block application now. The
+  changes are applied when closing or leaving the window.
+* Changed editing on multiexport configuration. The table can now select cells instead of rows.
+  Functions `Reset ...` and `Edit ...` are now based on the selected cell. Press the edit shortcut
+  `Ctrl+E` or double click a cell for inline editing paths and patterns directly in the table.
+* Added CSV flight plan export format to multi export, menu `File` and the flight plan table
+  context menu under `More` -> `Export Flight Plan as CSV`. This saves all information independent of
+  column order and visibility in the flight plan table. Copying the table to the clipboard still uses
+  the old behavior and omits hidden columns. #1345
+* Added a dedicated SimBrief export dialog window with flight plan summary, optional airline and
+  flight number fields, and clipboard export. Thanks to [6639835](https://github.com/6639835) for the
+  change.
+* Added tooltips for airport links, parking links and more in flight plan header, procedure search
+  and information windows. The tooltips can be enabled or disabled in options on
+  page `Display and Text`.
+* Added real local time indication in aircraft progress tab. Real local time can be shown for
+  destination, top of climb, top of descent and the next waypoint. The display is off by default.
+  Enable it in menu `Tools` -> `Aircraft display options` or the configuration button in the
+  progress tab.
+* Route string description can now match userpoints besides normal navaids. Reading and writing a
+  description now considers userpoints of type `Waypoint`, `VOR`, `NDB` or `VRP`. Changed
+  sub-menu `Advanced` in drop down dialog menu to `More` like other menus. Added option
+  `Read and Write Userpoints` in sub-menu `More`. #1288
+* Reworked context menus for flight plan departure and destination related actions. Removed
+  `Select Runway ...` menu items. Runways can now be selected in a dialog window after picking an
+  airport using `Select Airport ... as Departure ...` or `Select Airport ... as Destination ...`.
+  This will include extra waypoints for departure and approach. Do not mistake this with the
+  departure parking position.
+* The runway selection dialog now always shows the airport which can be used to clear a departure
+  runway, approach runway or procedures. The option `Do not Show again` in runway selection dialog
+  can be used to skip the dialog window. Departure or approach runways can be selected from the map
+  context menu after assigning an departure or arrival airport.
+* Adapted download for for North American Tracks to new URL and JSON format changed by the FAA.
+* Added parameter `AIRCRAFTTYPE` to flight plan file name pattern which can be changed in options
+  on page `Files`. The `AIRCRAFTTYPE` keyword is replaced with the ICAO type designator like `B738`
+  for aircraft in the filename pattern. Click `Full pattern` in options on page `File` to
+  preselect a file pattern containing all flight plan parameters.
+* Added automatic saving for aircraft trail. The time interval can be changed in options on page
+  `Map Aircraft Trail`. #1366
+* Added map link for logbook entries in information window on tab `Logbook`. This shows the whole
+  flight on the map.
+* Fixed loading of GFP flight plans. Now detecting procedures and runways. Resolving airports from
+  user waypoint saved formats now.
+* Export `GTNXi with user defined waypoints.gfp` now also saves departure and destination as
+  coordinates now.
+* Fixed issue where procedures were wrongly found for helipads. Example: WN70 selected accidentally
+  procedures from KOLM. Now excluding helipads and closed airports when trying to match airports
+  between simulator and navdata.
+* Reduced waypoint name to 7 characters for MSFS to avoid the magenta line not showing up. Now
+  omitting region and airport from userpoints in MSFS export.
+* Fixed airport missing procedures. Airport reference points for UBBQ in simulator and navdata are
+  too far away to detect the renamed airport.
+* Cleanup in context menu: added sub menus `Files` and `More` to flight plan table.
+
+### Aircraft Performance
+
+* A saved performance collection is now continued, even if Little Navmap is restarted. Once a
+  session is finished, it won't be changed when doing a new flight, even after changing the
+  aircraft or restarting Little Navmap. Note that the performance collection session has to be
+  reset manually to start collection. This fixes several issues where a collection would not start.
+* The fuel counter in the tab `Fuel Report` now stops after touchdown when state `Finished` has
+  been achieved, and keeps its value, even when restarting Little Navmap.
+* Updated broken link to ICAO aircraft designator search in the dialog window
+  `Edit Aircraft Performance`. #1311
+
+### Map
+
+See also section `Options` below for new map display related settings.
+
+* Improved drawing of taxiway labels. Labels are now better placed and avoid clustering. Also
+  avoiding taxiway label overlap with runways now. #1290
+* Added maximum runway length slider to drop down menu in airport toolbar filter to limit display
+  to smaller airports.
+* Runway ends now have a hotspot which allows to select them as start position similar to parking
+  spots. Hotspot for runway end  right-click is a small black and white circle.
+* Now using DME location instead of LOC location for distance related procedure legs. Thanks to
+  [6639835](https://github.com/6639835) for the change.
+* Added display for waypoint names on lower zoom levels.
+* Using long name `Danger` for airspaces now where needed. #1312
+* Changed drawing of regions for touch screen map mode and removed crosses. Removed option
+  `Screen Areas Marks`.
+* Fixed turn rendering when the previous procedure leg has no drawable distance, such as a
+  zero-length IF leg, and the current leg has an explicit turn direction indicator. The change is
+  limited to procedure legs where the previous leg cannot provide a valid inbound course for the turn
+  calculation. Thanks to [6639835](https://github.com/6639835) for the change.
+* Disabled wrongly included touch screen marks for map image saving and clipboard copy.
+* VOR, NDB and waypoints are now filled white for better visibility. This is enabled per default
+  and can be disabled in options on page `Map Display Features` below
+  `Navaids, VOR, NDB, Waypoints and more` by deselecting `Fill Symbol`.
+* Airports are now also drawn with yellow fill if they are a part of the flight plan.
+* Added `Delete+Click` or `Ctrl+Alt+Shift+Click` for marker and userpoint deletion. See chapter
+  `Markers and Userpoints` below for details.
+* Added map overlay showing help for map actions. You can hide this by right-clicking on it and
+  select `Hide` from the context menu. Enable it again in the map context menu in sub-menu
+  `Map Overlays`.
+* Added map overlay configuration options to menu `Tools`.
+* Moved menus for map overlays from menu `Window` to `Map` and the map context menu.
+* Cross mouse cursor indicates moveable or editable features now. Pointing hand mouse cursor
+  indicates editable or removable features. This depends if `Map Drag and Drop Edit Mode` is
+  enabled or not. See more below in section `Markers and Userpoints`.
+* Better display of short measurement lines across the anti-meridian. Problems can still appear
+  near the poles. Short measurement lines crossing the anti-meridian can still appear squiggly in
+  some cases. In any case, the shown distance and headings are correct. #1381
+* Changed draw order for navaids by importance: VOR, NDB, DME and waypoints.
+* Fixed issues with map features not resized according to global scale and web server scale. Line
+  widths are now scaled too. This applies to scaling settings on option pages `Map Font and Scale`
+  and `Web Server`.
+* Added line width setting for MORA grid in options on page `Map Display Features`.
+* Disabled sun shading for offline maps.
+* Limiting size of aircraft icons since some add-ons return invalid large values.
+* Removed useless configuration options for the map scale and compass overlays.
+* Fixed program freeze when drawing map near airport OINN using the map theme `Atlas`.
+* Corrected several map overlay settings not saved.
+* Corrected too large weather symbols. The symbol size can be changed in options on
+  page `Map Display Features`.
+* Removed bad file reference in DGML files describing map themes. The file `DATELINE.PNT` not
+  needed. This resulted in endless loading messages in the status bar and performance degradation.
+* More drawing accuracy to avoid jumping map features.
+* More display and performance improvements.
+
+### Map Themes
+
+* Added user indication `(user)` to map theme name in menus to indicate a user installed map theme.
+* Now showing a description for map themes including the path in tooltips in menu and toolbar
+  drop down button menu.
+* CARTO maps now require an API key which can be requested at
+  [CARTO API Key](https://carto.com/basemaps/apikey/). Enter the key in the field `Carto API Key` in
+  options on page `Map Theme Keys` to use the three CARTO maps `CARTO Dark Matter`,
+  `CARTO Positron` and the new `CARTO Voyager` in Little Navmap. Note that all included CARTO
+  maps use the same API key.
+* Added free stock map themes `OpenStreetMap German` and `OpenStreetMap French`. These provide a
+  better display of names by using Latin synonyms in some regions of the world and do not need an
+  API key or an account.
+* Now limiting maximum parallel connections for map tile downloads to two to avoid server overload.
+  Adapted maximum connections in DGML files. This avoids Little Navmap from being blocked by map
+  providers like OpenStreetMap or OpenTopoMap. As a result the loading speed of maps is slightly
+  lower. Also set expiry time for map tiles to two weeks for all included map themes.
+
+### Elevation Profile
+
+* Display options for the elevation profile are reset back to defaults. Right-click into the
+  profile and adjust as needed. More settings can be found in options on page `Elevation Profile` and
+  other pages. Use the search function in the options dialog window on the top left to find related
+  settings.
+* Added elevation display for a buffer area surrounding the flight plan using a light green color.
+  This shows the maximum elevation within the buffer area around the flight plan. The buffer
+  radius can be changed in options on page `Elevation Profile`. The dark green area shows the
+  elevation below the flight plan without buffer as before.
+* Fixed issues with cut-off text at departure and destination.
+* Changed order or sliders in profile. The more often used horizontal zoom is now at the left.
+* Added separate font setting for elevation profile in options on page `Elevation Profile`.
+* Optimizations to speed up calculation and increased profile accuracy.
+
+### Options
+
+* The option dialog window is now non-modal. This means that it does not block the main application
+  and you can move it aside and test your changes immediately. The button `Close` in options will
+  ask to apply changes if there are any.
+* Option changes which require a restart are detected and Little Navmap will ask for a restart when
+  applying changes.
+* Improved search function (top left input field). List items are now highlighted for matches.
+  The selection is now restored when clearing the search. Showing a message now if nothing matches
+  or if search string is too short.
+* Added `Map Display Scaling` on options page `Map Display` to change the scale of all features,
+  labels and symbols. This helps to avoid issues with high density displays and allows you to change
+  the map scale independently from the operating system scales.
+* Separate scaling for web display can be found in options on page `Web Server`. This can help if
+  you use the web server with a browser on high density displays while running Little Navmap on a
+  normal display.
+* Added option for enhanced accuracy for scenery and procedure developers. This shows more decimal
+  places for measurement lines, flight plan lines and range rings, if enabled. #1249
+* Reorganized option pages. Moved map theme path setting to page `Map Themes`. Renamed
+  `Cache and Files` to `Map Cache`, `Map Options` to  `Map Options and Labels` and
+  `Map Keys` to `Map Theme Keys`. Added new pages `Map Font and Scale`. `Elevation Profile` and
+  `Elevation Data`. Use the search function in the options dialog window on the top left if you
+  cannot find a setting.
+* Moved advanced and rarely used settings for map display cache, GLOBE cache, weather addresses,
+  user agent and more to options page `Connections and Cache`.
+* Added new airport display options page `Map Display Airports` including label and feature option
+  tree. This has all airport display related settings now on one page.
+* Added text background option for airspaces on page `Map Display Features` and for taxiways and
+  runways in airport diagram on page `Map Display Airports`. #1313
+* Fixed slow updates when applying option changes. Now updating only relevant parts of the program
+  after applying changes.
+* Added option for buffer radius in elevation profile on page `Elevation Profile`. This is used to
+  calculate the lighter green background in the elevation profile. See section `Elevation Profile`
+  above.
+* Added option for separate flight plan symbol size on page `Map Flight Plan`. Flight plan and
+  label symbol sizes are now combined with general airport and navaid symbol and label sizes.
+* Added option to hide or show nearest and interpolated METAR reports in options on page `Weather`.
+* Added tooltips for all links in options dialog.
+* Refined texts and added more hints.
+
+### X-Plane
+
+* Fixed wrong UTC time and timezone calculation which appeared some cases. #1125
+* Now correcting scenery library selection in automatic mode if navdata is newer than simulator.
+
+### Weather
+
+See also section `Options` above for related settings.
+
+* Fixed METAR parser and date correction which could result in wrong date in some cases.
+* Added option to hide or show nearest and interpolated METAR reports in options on page `Weather`.
+  This can be set separately for information and tooltips.
+* Optimizations for weather loading. Short freezes when loading METARs should be reduced.
+
+### Search
+
+* Added drop down lists storing the search history to airport and navaid search ident
+  fields. Right-click into the search input field to delete the current entry or to clear the whole
+  history. #1335
+* Added full CSV export for all search result tables. You can save a CSV file from the result table
+  context menu in the sub-menu `More`. `Export Search Results as CSV` exports the whole result using
+  all columns independently of selection of column order.
+  The function `Copy Selection as CSV` did not change behavior and uses the same order as in the
+  result table, copies only the selection, and omits collapsed columns.
+* Fixed broken shortcuts in navaid search ident field. Pressing `Return` in the input should open
+  the first result in the information window and show it on the map. Pressing the key `Down` should
+  go to the result list and select the first entry.
+* The pattern `""` (two double quotes) can now be used to search for empty fields (`is null`) and
+  `-` (minus) can be used to search for not empty fields (`is not null`).
+* More corrections and fixes for update issues.
+
+### Markers and Userpoints
+
+The term Map Markers (previously User Features or User Markers) covers measurement lines, range
+rings, traffic patterns, holdings and MSA diagrams. These are all objects which can be created and
+placed on the map by the user.
+
+* Added new simpler drag and drop mode. This mode also replaces the flight plan drag and drop mode
+  but includes markers and userpoints. Enable this in menu `Map` -> `Map Drag and Drop Edit Mode`
+  or on the toolbar. This mode allows to move flight plan waypoints, flight plan legs, most markers
+  and all userpoints.
+* Now using drag and drop instead of click and drag. This means: keep the mouse button pressed
+  while moving a feature and release the button to place it.
+* All markers except MSA diagrams are now editable by using `Alt+Click` or from the map context
+  menu. `Delete+Click` deletes features from the map. This applies to flight plan legs and
+  waypoints too. #1168
+* Colors can now be set or changed individually for markers when creating or editing one.
+* Moving userpoints now uses the cursor center as a hotspot instead of the icon for easier placement.
+* Combined all edit and delete actions for markers and userpoints into two map context menu items.
+* All markers like range rings or measurement lines are now saved into a XML (text) file
+  `little_navmap.lnmmarker` in the settings folder of Little Navmap. Markers saved previously in
+  `little_navmap.ini` are now loaded once after updating and are then redirected to the XML file.
+* Added top level menu `Markers` which allows to delete, load, append and save all markers on the
+  map. A sub-menu `Recent` shows recently used files.
+* You can now hide the distance search center marker (yellow cross) from the map in menu
+  `View` -> `Map Markers` -> `Show Distance Search Center Marker`. It is re-enabled if you set
+  the marker again.
+* The center marker for the home view (house) can be hidden from the map in menu
+  `View` -> `Map Markers` -> `Show Home View Marker`. It is enabled again if you set the
+  home view again.
+* Added folder `Map Markers` to directory structure. Use menu
+  `Tools` -> `Create Directory Structure` to add missing folders.
+
+### Information
+
+* Added pages `METAR & TAF` and `metar.cloud` to airport information tab.
+* Removed link `AirNav.com` from airport link list since data is not global.
+* Several display and formatting issues in information and map tooltips corrected.
+
+### User Interface
+
+* Most dialog windows now have scroll bars similar to the options dialog. Enlarge a window if it is
+  too small and keep in mind that you have to scroll down to see all content of a dialog window in
+  some cases. This should fix issues with dialogs having off-screen buttons on low resolution
+  displays or when using a high user interface scale factor.
+* Added automatic style change for dark or light system styles in menu `Window` -> `Style`.
+  `Select automatically` now uses system colors while `Fusion` uses its own light colors and is
+  now default. Disable this to select a style manually.
+* Corrected time display in status bar. Removed GMT and added time zone for local time.
+* Added configuration options for status bar. Individual fields and the status bar can now be
+  hidden in the status bar context menu (right-click on it). Four different time display options
+  can be selected now.
+* Added small hints and help texts in status bar and other tooltips. These can be disabled in
+  options on page `Display and Text`.
+* Little Navmap now comes with its own timezone database that is used to show time zones and
+  countries for airports in information, tooltips and the status bar. Note that daylight saving time
+  is not used which is indicated by `(no DST)`.
+* Added time zone and country display to status bar. Time zone and country are now shown while
+  hovering the map.
+* Omitting updates if status bar is not visible and for minor position changes. This should reduce
+  CPU load on some systems when hovering the mouse on the map.
+* Using black (★) and white (☆) star to indicate star rating for airports to avoid the sometimes
+  confusing dashes.
+* Links are now underlined throughout the application to make them easier to recognise.
+* Resetting all table views for flight plan, search and logbook stats now. Fixed saving and
+  resetting of table state. Adjust the tables by resizing and dragging the columns in the header
+  as needed.
+* Changed flight plan and other editing actions. Changed shortcut from `Return` to `Ctrl+E` to edit
+  flight plan waypoints, userpoint notes in search and logbook entry notes in the search result.
+  Double click a field with the mouse to edit it inline in the table. A tooltip shows the available
+  options. The shortcut `Return` is now consistent across all tables and shows items on the map
+  and in the information window.
+* Links like `Remove highlights` are now grayed out (disabled) in information if no highlights are
+  present. Online and normal airspaces are now cleared separately as indicated in the tabs.
+* Added airport information tooltips for the flight plan header and the procedure search tab. Hover
+  the mouse over one of the blue links to see airport or parking information.
+* Adjusted keyboard modifiers for macOS and fixed tooltips to indicate `Ctrl` or `Command`.
+* Now adding an `A` to the window title bar to indicate automatic navdata selection. Filenames are
+  now shortened in the title bar.
+* Changed shortcut menu texts in menu `Window` -> `Shortcuts` to clarify which shortcut toggles
+  or activates a window.
+* Shortcut behavior has changed: pressing a function key a second time closes the active dock.
+  Example: pressing F4 shows the search dock window, activates the airport search tab and focuses
+  the ident input field. Pressing F4 again closes the dock window. #1314
+* Changed shortcuts: `Ctrl+Alt+A` is now menu `View` -> `Airports` -> `Show Airports` and
+  `Ctrl+Alt+H` is now menu `Map` -> `Map Follows User Aircraft`.
+* Added startup messages to splash screen to indicate progress.
+* Loading and canceling out when opening KML files produced a wrong error message.
+* Changelog now opens the Github release page. It is now opened automatically when a version change
+  is detected.
+* Fixed placement of main window when last saved position is off-screen.
+* Fix for broken table display in printing and PDF export.
+* Improvements for tooltips. Fixed misplaced information, wrong line breaks and more. Reduced
+  tooltip size and added help hints.
+* Fixed several issues when changing user interface style, colors or font and color.
+* Improved menus, tooltips and display.
+
+### Web server
+
+* Added QR code display for web server address in options on page `Web Server` and menu `Tools`.
+  This opens a dialog window showing a QR code for the computer name or the IP address (select
+  either one from the dropdown list button). Take a photo with your smartphone or tablet to open
+  the address.
+* Fixed broken wind arrows in flight plan table and more on web interface when accessing it
+  from macOS. #1318
+
+### Scenery Library
+
+* The country field is now set for all airports based on third-party data (the timezone database)
+  when loading the scenery library of a simulator. Please note that all country names are listed in
+  English.
+* P3D scenery configuration files `add-on.xml` with broken encoding are not supported anymore due
+  to limitations in Qt 6. Correct the files or contact the add-on author if you see issues with this.
+* Skipping and logging airways without name now to avoid exception in SQL script. #1386
+* Workaround for null waypoint positions in MSFS 2024. These are logged and skipped now.
+* Fixed issue when calculating airways using ambiguous navaids for X-Plane and other simulators.
+  Example: H84 started wrongly at IM/ZM at ZMUB while the correct one is IM/ZM at ZMKD. #1332
+* Fixed issue where helipads and other small airports got a too large bounding rectangle.
+* Corrected airport procedure display. Example: airport XZ001I/ZSQD (XP12 no Navigraph used) did
+  not show procedures since Qingdao Liuting was wrongly detected. #1337
+* Now correcting all country names which are missing or misspelled. This is applied when loading
+  scenery library data of all simulators.
+* Now skipping the loading of all navdata and all procedures if a Navigraph update is detected in
+  the scenery library. This is done by checking for the manifest files in `Community` for creator
+  and other attributes. This speeds up loading significantly if a Navigraph update is installed in
+  MSFS 2024 but requires the additional installation of the Navigraph update in Little Navmap.
+  Note that you will see zero for navaid numbers in the load scenery library dialog window with
+  Navigraph and MSFS 2024.
+
+### General
+
+* Optimizations to speed up loading GLOBE elevation data. Now caching files in memory. Keeping a
+  maximum of eight files in cache (around 1 GB RAM) as default which can be changed in options on
+  page `Connections and Cache`. Increased resolution and accuracy when calculating elevation.
+* Fixed issue where program froze when quitting early during startup.
+* Fixed several issues with application restart.
+* Removed World Magnetic Model and navdata from embedded resources. These are now stored in the
+  installation folder to speed up program start.
+* Moved translation files to sub-folder `translations`.
+* Fixed crash when disconnecting connection from Little Navconnect.
+* Avoiding crashes now when reporting connection errors. #1336
+
+### Command Line
+
+* Reworked command line options and added more functions for user features Added `--force` option
+  to avoid any `has changed` dialog windows. Note that this can result in data loss.
+* Added options to load GPX and marker files. Start the program with option `-h` or `--help` for
+  more information.
+
+### Internal / Development
+
+* Changed style handling. Renamed `little_navmap_nightstyle.ini` to `little_navmap_darkstyle.ini`.
+  Styles `Fusion` and `Dark` are now loaded from resources embedded in the program. You can still
+  override the styles by placing a copy if the `.ini` files in the settings folder.
+* Added options to load runway taxipaths and omit navaids for MSFS 2024 and 2020.
+  NAVAIDS: MSFS 2024 and MSFS 2020 only - disables complete navaid loading. Will skip waypoints,
+           VOR, NDB and ILS to speed up loading.
+           Add `NAVAIDS` to `ExcludeBglObjectFilter` to skip navaid loading.
+  TAXIWAYRUNWAY: MSFS 2024 and MSFS 2020 only - excludes or includes taxiways of type runway.
+                 Remove `TAXIWAYRUNWAY` from `ExcludeBglObjectFilter` to include these.
+* Cleanup in Marble library. Removed all unneeded code, astro library, plugins, QML, QtQuick and
+  more.
+* Changes in Marble to reduce map server load. A hard-coded maximum number of two parallel
+  connections can now be set in the DGML configuration to avoid being blocked by map providers.
+* Fixed issues in Marble map overlays where settings were not saved.
+* Added translations to Marble.
+* Ported all to Qt 6. Currently using 6.5 but all up to 6.11 should compile as well.
+* Updated to standard C++20 to allow compilation with Qt 6.10.
+* Minimum macOS is now 11. Now building Intel and Arm architectures into a universal binary.
+  Rosetta is not needed anymore to run Little Navmap and Little Navconnect.
+* Added Wayland libraries for Linux.
+* Updated translation files.
+* Updated Chinese translation by Eyderoe.
+* Updated all used libraries like OpenSSL, Zip, SDKs and more to the latest.
+
+=================================================================================
+
+# Version 3.0.18
 
 ## Changes from 3.0.17 to 3.0.18
 
@@ -75,7 +1201,7 @@ Changes by [u-an-i](https://github.com/u-an-i).
 * Updated German translation.
 * Updated Brazilian Portuguese translation by Ricardo.
 
-==<<=============================================================================
+=================================================================================
 
 # Version 3.0.17
 
@@ -8862,7 +9988,9 @@ Little Navconnect is only needed for remote connections now.
 * Solved old problem that caused airways split into fragments during loading.
 * Fixed problem that recognized too many add-on runway surfaces as `invalid.`
 
-Version 1.0.5 - Stable Release
+=================================================================================
+
+Version 1.0.5 - Stable Release - Nov 10, 2016
 
 Little Navmap
 * Fixed error in flight plan order when adding waypoints to first entry.

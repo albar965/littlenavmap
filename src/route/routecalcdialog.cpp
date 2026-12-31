@@ -53,7 +53,7 @@ RouteCalcDialog::RouteCalcDialog(QWidget *parent)
   addActions(NavApp::getMainWindowActions());
 
   preferenceTexts = QStringList({
-    tr("Airways and tracks only.\nFastest calculation."),
+    tr("Airways and tracks only."),
     tr("More airways and few direct."),
     tr("More airways and few direct."),
     tr("More airways and less direct."),
@@ -100,6 +100,7 @@ RouteCalcDialog::RouteCalcDialog(QWidget *parent)
 
   // Add to dock handler to enable auto raise and closing on exit
   NavApp::registerDialogInDockHandler(this);
+  NavApp::applyStyleSheet(this);
 
   ui->buttonBox->button(QDialogButtonBox::Apply)->setDefault(true);
 }
@@ -404,6 +405,7 @@ void RouteCalcDialog::adjustAltitudePressed()
 void RouteCalcDialog::showEvent(QShowEvent *)
 {
   restoreState();
+  // QTimer::singleShot(10, this, &RouteCalcDialog::restoreState);
 }
 
 void RouteCalcDialog::hideEvent(QHideEvent *)

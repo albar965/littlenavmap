@@ -77,6 +77,7 @@
 #include <QClipboard>
 #include <QPushButton>
 #include <QStringBuilder>
+#include <QPainterPath>
 
 #include <marble/AbstractFloatItem.h>
 #include <marble/MarbleWidgetInputHandler.h>
@@ -180,9 +181,21 @@ const static QSet<Qt::Key> MOVE_KEYS({Qt::Key_Left, Qt::Key_Right, Qt::Key_Up, Q
 /* All types that can be used in the route or can be source for range rings or measurment lines */
 const static map::MapType MAP_EDIT_TYPES = map::AIRPORT | map::VOR | map::NDB | map::WAYPOINT | map::USERPOINT;
 
-/* Keyboard modifiers =============================================================== */
+/* Keyboard modifiers ===============================================================
+ *
+ * On macOS, the ControlModifier value corresponds to the Command keys on the keyboard,
+ * and the MetaModifier value corresponds to the Control keys.
+ * The KeypadModifier value will also be set when an arrow key is pressed as the arrow keys are considered part of the keypad.
+ *
+ * On Windows Keyboards, Qt::MetaModifier and Qt::Key_Meta are mapped to the Windows key.
+*/
+
 /* Keep only three relevant modifiers */
+#ifdef Q_OS_MACOS
+const static Qt::KeyboardModifiers MODIFIER_FILTER(Qt::ControlModifier | Qt::ShiftModifier | Qt::AltModifier | Qt::MetaModifier);
+#else
 const static Qt::KeyboardModifiers MODIFIER_FILTER(Qt::ControlModifier | Qt::ShiftModifier | Qt::AltModifier);
+#endif
 
 /* General edit function */
 const static Qt::KeyboardModifiers MODIFIER_EDIT(Qt::AltModifier);
@@ -202,8 +215,9 @@ const static double CLICK_MOVE_MIN_DISTANCE_PIXEL = 5.f;
 
 using atools::geo::Pos;
 
-MapWidget::MapWidget(MainWindow *parent)
-  : MapPaintWidget(parent, QueryManager::instance()->getQueriesGui(), true /* visible */, false /* web */), mainWindow(parent)
+MapWidget::MapWidget(MainWindow *parentMainWindow, QWidget *parentWidget)
+  : MapPaintWidget(parentWidget, QueryManager::instance()->getQueriesGui(), true /* visible */, false /* web */),
+  mainWindow(parentMainWindow)
 {
   takeoffLandingLastAircraft = new atools::fs::sc::SimConnectUserAircraft;
   resultTooltip = new map::MapResult;
@@ -337,7 +351,7 @@ void MapWidget::addFullScreenExitButton()
   pushButtonExitFullscreen->setStatusTip(pushButtonExitFullscreen->toolTip());
 
   // Need to set palette since button inherits an empty one from the mapwidget
-  pushButtonExitFullscreen->setPalette(QApplication::palette());
+  pushButtonExitFullscreen->setPalette(mainWindow->palette());
   pushButtonExitFullscreen->setFont(QApplication::font());
   pushButtonExitFullscreen->adjustSize();
   pushButtonExitFullscreen->move(size().width() / 8, 0);
@@ -355,7 +369,7 @@ void MapWidget::removeFullScreenExitButton()
   }
 }
 
-void MapWidget::getUserpointDragPoints(QPoint& cur, QPixmap& pixmap)
+void MapWidget::getUserpointDragPoints(QPoint& cur, QPixmap& pixmap) const
 {
   cur = userpointDragCurrrent;
   pixmap = userpointDragPixmap;
@@ -366,7 +380,7 @@ map::MapWeatherSource MapWidget::getMapWeatherSource() const
   return paintLayer->getMapWeatherSource();
 }
 
-void MapWidget::getRouteDragPoints(atools::geo::LineString& fixedPos, QPoint& cur)
+void MapWidget::getRouteDragPoints(atools::geo::LineString& fixedPos, QPoint& cur) const
 {
   fixedPos = routeDragFixed;
   cur = routeDragCurrrent;
@@ -377,6 +391,7 @@ void MapWidget::historyNext()
   const atools::gui::MapPosHistoryEntry& entry = history.next();
   if(entry.isValid())
   {
+    // Reset timer
     jumpBackToAircraftStart();
 
     // Do not fix zoom - display as is
@@ -393,6 +408,7 @@ void MapWidget::historyBack()
   const atools::gui::MapPosHistoryEntry& entry = history.back();
   if(entry.isValid())
   {
+    // Reset timer
     jumpBackToAircraftStart();
 
     // Do not fix zoom - display as is
@@ -513,6 +529,11 @@ void MapWidget::fuelOnOffTimeout()
   }
 }
 
+int MapWidget::getJumpBackRemainingTime() const
+{
+  return jumpBack->getRemainingTimeMs();
+}
+
 void MapWidget::jumpBackToAircraftStart()
 {
 #ifdef DEBUG_INFORMATION_JUMPBACK
@@ -522,7 +543,7 @@ void MapWidget::jumpBackToAircraftStart()
   if(NavApp::getMainUi()->actionMapAircraftCenter->isChecked() && NavApp::isConnectedAndAircraft())
   {
     if(jumpBack->isActive())
-      // Simply restart
+      // Simply restart using same coordinates
       jumpBack->restart();
     else
       // Start and save coordinates
@@ -554,6 +575,7 @@ void MapWidget::jumpBackToAircraftTimeout(const atools::geo::Pos& pos)
       jumpBack->restart();
     else
     {
+      // Cancel. Next map movement will save the position
       jumpBack->cancel();
 
       hideTooltip();
@@ -614,15 +636,6 @@ void MapWidget::updateTooltipResult()
   NavApp::getOnlinedataController()->removeOnlineShadowedAircraft(resultTooltip->onlineAircraft, resultTooltip->aiAircraft);
 }
 
-void MapWidget::hideTooltip()
-{
-  // Passing empty string hides tooltip
-  // This affects and hides tooltips across the whole application
-  QToolTip::showText(tooltipGlobalPos, QStringLiteral(), this);
-
-  tooltipGlobalPos = QPoint();
-}
-
 void MapWidget::handleHistory()
 {
   if(!noStoreInHistory)
@@ -635,6 +648,19 @@ void MapWidget::handleHistory()
 void MapWidget::updateTooltip()
 {
   showTooltip(true /* update */);
+}
+
+void MapWidget::hideTooltip()
+{
+  if(QToolTip::isVisible())
+    // Tooltip now hidden. Reset timer.
+    jumpBackToAircraftStart();
+
+  // Passing empty string hides tooltip
+  // This affects and hides tooltips across the whole application
+  QToolTip::showText(tooltipGlobalPos, QString(), this);
+
+  tooltipGlobalPos = QPoint();
 }
 
 void MapWidget::showTooltip(bool update)
@@ -652,6 +678,7 @@ void MapWidget::showTooltip(bool update)
   // Position is set by MapWidget::event() on tooltip event
   if(!tooltipGlobalPos.isNull())
   {
+    const QCursor savedCursor = cursor();
     map::AircraftTrailSegment trailSegment;
     Pos pos = getGeoPos(mapFromGlobal(tooltipGlobalPos));
     if(pos.isValid())
@@ -664,7 +691,8 @@ void MapWidget::showTooltip(bool update)
                                         OptionData::instance().getDisplayTooltipOptions());
 
       if(!text.isEmpty())
-        QToolTip::showText(tooltipGlobalPos, text, this);
+        // Show for forever (one day) to allow us to hide it manually
+        QToolTip::showText(tooltipGlobalPos, text, this, QRect(), 24 * 3600 * 1000);
       else
         // No text - hide
         hideTooltip();
@@ -672,6 +700,8 @@ void MapWidget::showTooltip(bool update)
     else
       // Outside of globe
       hideTooltip();
+
+    QTimer::singleShot(0, this, [this, savedCursor]()->void {setCursor(savedCursor);});
   }
 }
 
@@ -928,7 +958,6 @@ void MapWidget::mousePressEvent(QMouseEvent *event)
   }
 
   hideTooltip();
-  jumpBackToAircraftCancel();
 
   // Avoid repaints
   resetPaintForDragTimer.stop();
@@ -974,59 +1003,56 @@ void MapWidget::mousePressEvent(QMouseEvent *event)
 
         // Route drag and drop ===================================================================================
         const Route& route = NavApp::getRouteConst();
-        if(route.size() > 1)
+        if(currentRoutePointIndexEditable != -1)
         {
-          if(currentRoutePointIndexEditable != -1)
+          // Drag a flight plan waypoint ==============================================
+          routeDragPoint = currentRoutePointIndexEditable;
+          // Found a leg - start dragging
+          mouseState = ms::DRAG_ROUTE_POINT;
+
+          routeDragCurrrent = QPoint(event->pos().x(), event->pos().y());
+          routeDragFixed.clear();
+
+          if(currentRoutePointIndexEditable > 0 && route.value(currentRoutePointIndexEditable).isAlternate())
+            // Alternate airports are treated as endpoints
+            routeDragFixed.append(route.getDestinationAirportLeg().getPosition());
+          else if(currentRoutePointIndexEditable == route.getDestinationAirportLegIndex() && route.hasAlternates())
           {
-            // Drag a flight plan waypoint ==============================================
-            routeDragPoint = currentRoutePointIndexEditable;
-            // Found a leg - start dragging
-            mouseState = ms::DRAG_ROUTE_POINT;
-
-            routeDragCurrrent = QPoint(event->pos().x(), event->pos().y());
-            routeDragFixed.clear();
-
-            if(currentRoutePointIndexEditable > 0 && route.value(currentRoutePointIndexEditable).isAlternate())
-              // Alternate airports are treated as endpoints
-              routeDragFixed.append(route.getDestinationAirportLeg().getPosition());
-            else if(currentRoutePointIndexEditable == route.getDestinationAirportLegIndex() && route.hasAlternates())
-            {
-              // Add all lines to alternates as fixed lines if moving destination with alternates
-              if(currentRoutePointIndexEditable > 0)
-                routeDragFixed.append(route.value(currentRoutePointIndexEditable - 1).getPosition());
-              for(int i = route.getAlternateLegsOffset(); i < route.size(); i++)
-                routeDragFixed.append(route.value(i).getPosition());
-            }
-            else
-            {
-              if(currentRoutePointIndexEditable > 0)
-                // First point of route
-                routeDragFixed.append(route.value(currentRoutePointIndexEditable - 1).getPosition());
-
-              if(currentRoutePointIndexEditable < route.size() - 1)
-                // Last point of plan
-                routeDragFixed.append(route.value(currentRoutePointIndexEditable + 1).getPosition());
-            }
-
-            clickHandled = true;
+            // Add all lines to alternates as fixed lines if moving destination with alternates
+            if(currentRoutePointIndexEditable > 0)
+              routeDragFixed.append(route.value(currentRoutePointIndexEditable - 1).getPosition());
+            for(int i = route.getAlternateLegsOffset(); i < route.size(); i++)
+              routeDragFixed.append(route.value(i).getPosition());
           }
           else
           {
-            // Drag a route leg ===================================================
-            if(currentRouteLegIndex != -1)
-            {
-              routeDragLeg = currentRouteLegIndex;
+            if(currentRoutePointIndexEditable > 0)
+              // First point of route
+              routeDragFixed.append(route.value(currentRoutePointIndexEditable - 1).getPosition());
 
-              // Found a leg - start dragging
-              mouseState = ms::DRAG_ROUTE_LEG;
-              routeDragCurrrent = QPoint(event->pos().x(), event->pos().y());
-              routeDragFixed.clear();
-              routeDragFixed.append(route.value(currentRouteLegIndex).getPosition());
-              routeDragFixed.append(route.value(currentRouteLegIndex + 1).getPosition());
-              clickHandled = true;
-            }
+            if(currentRoutePointIndexEditable < route.size() - 1)
+              // Last point of plan
+              routeDragFixed.append(route.value(currentRoutePointIndexEditable + 1).getPosition());
           }
-        } // if(route.size() > 1)
+
+          clickHandled = true;
+        }
+        else
+        {
+          // Drag a route leg ===================================================
+          if(currentRouteLegIndex != -1)
+          {
+            routeDragLeg = currentRouteLegIndex;
+
+            // Found a leg - start dragging
+            mouseState = ms::DRAG_ROUTE_LEG;
+            routeDragCurrrent = QPoint(event->pos().x(), event->pos().y());
+            routeDragFixed.clear();
+            routeDragFixed.append(route.value(currentRouteLegIndex).getPosition());
+            routeDragFixed.append(route.value(currentRouteLegIndex + 1).getPosition());
+            clickHandled = true;
+          }
+        }
 
         // Start map marker drag and drop ===================================================================================
         currentResultIndex->removeAllBut(map::MARK_ALL | map::USERPOINT);
@@ -1118,6 +1144,9 @@ void MapWidget::mouseReleaseEvent(QMouseEvent *event)
     return;
   }
 
+  // Start aircraft centering, etc. again
+  jumpBackToAircraftStart();
+
   // Check if mouse was moved between down and up which can happen while dragging overlays
   bool clickInRange = QLineF(buttonDownPoint, event->position()).length() < CLICK_MOVE_MIN_DISTANCE_PIXEL;
 
@@ -1140,9 +1169,6 @@ void MapWidget::mouseReleaseEvent(QMouseEvent *event)
   }
 
   hideTooltip();
-
-  // Start aircraft centering, etc. again
-  jumpBackToAircraftStart();
 
   // Avoid unneeded repaints
   resetPaintForDragTimer.stop();
@@ -1235,7 +1261,7 @@ void MapWidget::mouseReleaseEvent(QMouseEvent *event)
 
       if(!canceled && mouseState.testFlag(ms::DRAG_DIST_NEW_TO))
       {
-        DistanceMarkerDialog dialog(this, markerRef, result, false /* editMode */);
+        DistanceMarkerDialog dialog(mainWindow, markerRef, result, false /* editMode */);
         dialog.restoreState();
 
         int retval = dialog.execMarkerDialog(distanceDragShowDialog, &contextMenuActive);
@@ -1310,7 +1336,7 @@ void MapWidget::mouseDoubleClickEvent(QMouseEvent *event)
   if(noRender())
   {
     // Zoomed to far out - reset cursor and ignore input
-    setCursor(Qt::ArrowCursor);
+    setMouseCursor(Qt::ArrowCursor);
     return;
   }
 
@@ -1369,9 +1395,10 @@ void MapWidget::wheelEvent(QWheelEvent *event)
   static const int ANGLE_THRESHOLD = 120;
 
 #ifdef DEBUG_INFORMATION_WHEEL
-  qDebug() << Q_FUNC_INFO << "pixelDelta" << event->pixelDelta() << "angleDelta" << event->angleDelta()
+  qDebug() << Q_FUNC_INFO
+           << "pixelDelta" << event->pixelDelta() << "angleDelta" << event->angleDelta()
            << "lastWheelAngleY" << lastWheelAngleY << "lastWheelAngleX" << lastWheelAngleX
-           << event->source() << "geometry()" << geometry() << "rect()" << rect() << "event->pos()" << event->pos()
+           << event->source() << "geometry()" << geometry() << "rect()" << rect() << "event->pos()" << event->position()
            << "event->angleDelta()" << event->angleDelta() << "event->modifiers()" << event->modifiers();
 #endif
 
@@ -1426,7 +1453,11 @@ void MapWidget::wheelEvent(QWheelEvent *event)
       else if(angleDeltaY < 0)
         NavApp::getMapDetailHandler()->decreaseMapDetail();
     }
+#ifdef Q_OS_MACOS
+    else if(modifiers == (Qt::ControlModifier | Qt::MetaModifier))
+#else
     else if(modifiers == (Qt::ControlModifier | Qt::ShiftModifier))
+#endif
     {
       // Adjust map label detail ===================================================================
       if(angleDeltaY > 0)
@@ -1434,7 +1465,11 @@ void MapWidget::wheelEvent(QWheelEvent *event)
       else if(angleDeltaY < 0)
         NavApp::getMapDetailHandler()->decreaseMapDetailText();
     }
+#ifdef Q_OS_MACOS
+    else if(modifiers == Qt::NoModifier || modifiers == Qt::MetaModifier)
+#else
     else if(modifiers == Qt::NoModifier || modifiers == Qt::ShiftModifier)
+#endif
     {
       // Zoom in/out ========================================================================
       // Check for threshold
@@ -1445,7 +1480,11 @@ void MapWidget::wheelEvent(QWheelEvent *event)
         qreal centerLat = centerLatitude();
         qreal centerLon = centerLongitude();
 
+#ifdef Q_OS_MACOS
+        zoomInOut(directionIn, modifiers == Qt::MetaModifier /* smooth */);
+#else
         zoomInOut(directionIn, modifiers == Qt::ShiftModifier /* smooth */);
+#endif
 
         // Get global coordinates of cursor in new zoom level
         qreal lon2, lat2;
@@ -1477,7 +1516,7 @@ MapWidget::TouchArea MapWidget::touchArea(QMouseEvent *event)
 {
   if(event != nullptr && OptionData::instance().getMapNavigation() == opts::MAP_NAV_TOUCHSCREEN)
   {
-    int areaSize = OptionData::instance().getMapNavTouchArea();
+    int areaSize = OptionData::instance().getMapNavTouchAreaSize();
     int w = width() * areaSize / 100;
     int h = height() * areaSize / 100;
 
@@ -1624,8 +1663,8 @@ bool MapWidget::eventFilter(QObject *obj, QEvent *event)
 
         // Build HTML
         showTooltip(false /* update */);
-        event->accept();
-        return true;
+        event->accept(); // Call own event handler
+        return true; // Do not process further
       }
     }
   }
@@ -1667,14 +1706,11 @@ bool MapWidget::eventFilter(QObject *obj, QEvent *event)
          (modifiers == Qt::ControlModifier || modifiers == (Qt::ControlModifier | Qt::ShiftModifier)))
         consumeEvent = true;
 
-      // Movement starts delay every time
-      if(!consumeEvent && MOVE_KEYS.contains(key))
-        jumpBackToAircraftStart();
+      // Any key input starts delay again
+      jumpBackToAircraftStart();
 
       if(!consumeEvent && ZOOM_KEYS.contains(key))
       {
-        jumpBackToAircraftStart();
-
         // Pass to key event handler for zooming
         event->accept(); // Do not propagate further
         QWidget::event(event); // Call own event handler
@@ -1690,10 +1726,6 @@ bool MapWidget::eventFilter(QObject *obj, QEvent *event)
     }
   }
 
-  // Wheel =============================================
-  if(event->type() == QEvent::Wheel)
-    jumpBackToAircraftStart();
-
   if(mouseEvent != nullptr && !isPointVisible(mouseEvent->pos()))
   {
     // Filter any obscure Marble actions around the visible globe =========================================
@@ -1707,6 +1739,8 @@ bool MapWidget::eventFilter(QObject *obj, QEvent *event)
   // Catch the double click event to avoid Marble actions =========================================
   if(event->type() == QEvent::MouseButtonDblClick)
   {
+    jumpBackToAircraftStart();
+
     event->accept(); // Do not propagate further
     QWidget::event(event); // Call own event handler
     updateHelpOverlayLabel();
@@ -1716,6 +1750,8 @@ bool MapWidget::eventFilter(QObject *obj, QEvent *event)
   // Catch the wheel event and do own zooming since Marble is buggy =========================================
   if(event->type() == QEvent::Wheel)
   {
+    jumpBackToAircraftStart();
+
     event->accept(); // Do not propagate further
     QWidget::event(event); // Call own event handler
     updateHelpOverlayLabel();
@@ -1768,7 +1804,7 @@ void MapWidget::cancelDragUserpoint()
   if(mouseState & ms::DRAG_USER_POINT)
   {
     if(cursor().shape() != Qt::ArrowCursor)
-      setCursor(Qt::ArrowCursor);
+      setMouseCursor(Qt::ArrowCursor);
 
     userpointDragCurrrent = QPoint();
     *userpointBackup = map::MapUserpoint();
@@ -1868,11 +1904,13 @@ void MapWidget::mouseMoveEvent(QMouseEvent *event)
     }
     else if(mouseState.testFlag(ms::DRAG_HOLDING))
     {
+      // Dragging a holding ==========================================
       markers->updateHoldingMarkerPosAndAlt(holdingMarkerBackup->id, pos.alt(holdingMarkerBackup->getAltitude()));
       update();
     }
     else if(mouseState.testFlag(ms::DRAG_RANGE))
     {
+      // Dragging range rings ==========================================
       markers->updateRangeMarkerPos(rangeMarkerBackup->id, pos);
       update();
     }
@@ -1908,8 +1946,6 @@ void MapWidget::mouseMoveEvent(QMouseEvent *event)
           // Normal mode change cursor over route waypoints or legs and others  =====================================
           // No dragging going on now - update cursor over flight plan legs or markers
           // Get nearest features and keep result for help overlay
-          const Route& route = NavApp::getRouteConst();
-
           // Make distance a bit larger to prefer points
           // Get all points - also procedures
           currentRoutePointIndexAll =
@@ -1923,9 +1959,13 @@ void MapWidget::mouseMoveEvent(QMouseEvent *event)
 
           currentRouteLegIndex = screenIndex->getNearestRouteLegIndex(event->pos().x(), event->pos().y(), screenSearchDistance);
 
-          if(route.size() > 1 && isDragAndDropEditActive() && (currentRoutePointIndexEditable != -1 || currentRouteLegIndex != -1))
-            // Change cursor at one route point or change cursor above a route line
+          // Change cursor at one route point to indicate editing
+          if(currentRoutePointIndexEditable != -1)
             cursor = Qt::PointingHandCursor;
+
+          // Change cursor at one route point or change cursor above a route line to indicate editing or moving
+          if((currentRoutePointIndexEditable != -1 || currentRouteLegIndex != -1) && isDragAndDropEditActive())
+            cursor = Qt::CrossCursor; // SizeAllCursor does not work on Linux
 
           // Other markers =======================================================================
           // Get all features since these are also used as a template for userpoints
@@ -1937,18 +1977,22 @@ void MapWidget::mouseMoveEvent(QMouseEvent *event)
             index.sort(pos);
             *currentResultIndex = index;
 
-            index.eraseRangeMarkerAttachedToNavaid();
-            const map::MapBase *base = index.constFirstOrNull();
-            if(base != nullptr && isDragAndDropEditActive() && map::MapTypes(base->type).testAnyFlag(map::MARK_ALL | map::USERPOINT))
+            // First check for editable objects and change cursor
+            if((index.getResult().hasAnyRemovableMarker() || index.getResult().hasUserpoints()))
               cursor = Qt::PointingHandCursor;
+
+            // Check for moveable objects and maybe override cursor
+            if(isDragAndDropEditActive() && (index.getResult().hasAnyMovableMarker() || index.getResult().hasUserpoints()))
+              cursor = Qt::CrossCursor; // SizeAllCursor does not work on Linux
           }
+
+          // Before measurement line mode shows always a cross
+          if(mouseState.testFlag(ms::DRAG_DIST_PRE))
+            cursor = Qt::CrossCursor; // SizeAllCursor does not work on Linux
         }
 
-        setCursor(cursor);
+        setMouseCursor(cursor);
       } // if(event->buttons() == Qt::NoButton)
-      else
-        // A mouse button is pressed
-        jumpBackToAircraftCancel();
     }
   }
   else
@@ -1957,7 +2001,6 @@ void MapWidget::mouseMoveEvent(QMouseEvent *event)
   // Change cursor and keep aircraft from centering if moving in any drag and drop mode ================
   if(mouseState.testAnyFlag(ms::DRAG_ANY))
   {
-    jumpBackToAircraftCancel();
     setMouseCursor(Qt::CrossCursor);
 
     // Set context for fast redraw
@@ -2015,12 +2058,14 @@ void MapWidget::fillFromResult(QString& text, map::MapNav& nav, atools::geo::Pos
 
   // Fill nav and pos
   result.getParams({map::AIRPORT, map::VOR, map::NDB, map::WAYPOINT, map::USERPOINT}, nullptr, &pos, &nav);
-  if(!(nav.magvar < map::INVALID_MAGVAR))
-    nav.magvar = NavApp::getMagVar(pos, 0.f);
 
   // Fallback to given position
   if(!pos.isValidRange())
     pos = currentPos;
+
+  // Calculate declination if not given
+  if(!(nav.magvar < map::INVALID_MAGVAR))
+    nav.magvar = NavApp::getMagVar(pos, 0.f);
 
   // Build distance line depending on selected airport or navaid (color, magvar, etc.)
   text = result.markerLabel();
@@ -2094,7 +2139,7 @@ int MapWidget::addDistanceMarker(const map::MapResult& result, const atools::geo
   // Distance line
   map::DistanceMarker distanceMarker;
   distanceMarker.id = NavApp::getMapMarkers()->getNextMapMarkerId();
-  distanceMarker.position = distanceMarker.to = pos;
+  distanceMarker.position = distanceMarker.from = pos;
 
   fillDistanceMarkerMenu(distanceMarker, pos, result, false /* showMenu */);
 
@@ -2111,6 +2156,7 @@ void MapWidget::contextMenuEvent(QContextMenuEvent *event)
     return;
 
   // Disable any automatic scrolling and focus lost actions resulting in drag cancellation
+  // Enabled early after successfull contextMenu.exec()
   atools::util::ContextSaverBool saver(contextMenuActive);
 
   QPoint point;
@@ -2147,7 +2193,7 @@ void MapWidget::contextMenuEvent(QContextMenuEvent *event)
   // Open menu - use null point if cursor is outside of map window
   if(contextMenu.exec(menuPoint, notInViewport ? QPoint() : point))
   {
-    // Enable map updates again
+    // Enable map updates again for most actions
     contextMenuActive = false;
     connectGlobalActions();
 
@@ -2242,13 +2288,20 @@ void MapWidget::contextMenuEvent(QContextMenuEvent *event)
         case mc::PROCEDUREADD:
           if(legs != nullptr)
           {
+            // Disable any automatic scrolling and focus lost actions resulting in drag cancellation
+            // This is required for all actions which open a dialog window
+            atools::util::ContextSaverBool saver(contextMenuActive);
+
             emit routeInsertProcedure(*legs);
             NavApp::getSearchController()->clearProcedureSelectionAndPreviews();
           }
           break;
 
         case mc::DESTINATION:
-          emit showCustomApproach(airport);
+          {
+            atools::util::ContextSaverBool saver(contextMenuActive);
+            emit showCustomApproach(airport);
+          }
           break;
 
         case mc::DEPARTURE:
@@ -2302,20 +2355,32 @@ void MapWidget::contextMenuEvent(QContextMenuEvent *event)
           break;
 
         case mc::CONVERTPROCEDURE:
-          emit convertProcedure(contextMenu.getSelectedRouteIndex());
+          {
+            // Disable any automatic scrolling and focus lost actions resulting in drag cancellation
+            atools::util::ContextSaverBool saver(contextMenuActive);
+            emit convertProcedure(contextMenu.getSelectedRouteIndex());
+          }
           break;
 
         case mc::MARKAIRPORTADDON:
-          if(NavApp::isGlobeOfflineProvider())
-            pos.setAltitude(NavApp::getElevationProvider()->getElevationFt(pos));
-          emit addUserpointFromMap(result, pos, true /* airportAddon */);
+          {
+            // Disable any automatic scrolling and focus lost actions resulting in drag cancellation
+            atools::util::ContextSaverBool saver(contextMenuActive);
+            if(NavApp::isGlobeOfflineProvider())
+              pos.setAltitude(NavApp::getElevationProvider()->getElevationFt(pos));
+            emit addUserpointFromMap(result, pos, true /* airportAddon */);
+          }
           break;
 
         case mc::USERPOINTADD:
-          if(NavApp::isGlobeOfflineProvider())
-            pos.setAltitude(NavApp::getElevationProvider()->getElevationFt(pos));
-          emit addUserpointFromMap(result, pos, false /* airportAddon */);
-          break;
+          {
+            // Disable any automatic scrolling and focus lost actions resulting in drag cancellation
+            // This is required for all actions which open a dialog window
+            atools::util::ContextSaverBool saver(contextMenuActive);
+            if(NavApp::isGlobeOfflineProvider())
+              pos.setAltitude(NavApp::getElevationProvider()->getElevationFt(pos));
+            emit addUserpointFromMap(result, pos, false /* airportAddon */);
+          }          break;
 
         case mc::SHOWINSEARCH:
           showResultInSearch(base);
@@ -2331,12 +2396,19 @@ void MapWidget::contextMenuEvent(QContextMenuEvent *event)
     connectGlobalActions();
 
   updateHelpOverlayLabel();
+
+  // Reset timer once done with the context menu
+  jumpBackToAircraftStart();
 }
 
 void MapWidget::editAny(const map::MapBase *base)
 {
   if(base != nullptr)
   {
+    // Disable any automatic scrolling and focus lost actions resulting in drag cancellation
+    // This is required for all actions which open a dialog window
+    atools::util::ContextSaverBool saver(contextMenuActive);
+
     int routeIndex = map::routeIndex(base);
     if(routeIndex != -1)
       emit editUserWaypointName(routeIndex);
@@ -2359,6 +2431,9 @@ void MapWidget::removeAny(const map::MapBase *base)
 {
   if(base != nullptr)
   {
+    // Disable any automatic scrolling and focus lost actions resulting in drag cancellation
+    atools::util::ContextSaverBool saver(contextMenuActive);
+
     int routeIndex = map::routeIndex(base);
     if(routeIndex != -1)
       emit routeDelete(routeIndex, true /* selectCurrent */);
@@ -2387,9 +2462,9 @@ void MapWidget::editRangeMark(int id)
 
   // Get related navaid if applicable
   map::MapResult result;
-  queries->getMapQuery()->getMapObjectByIdent(result, markerRef.nav.type, markerRef.nav.ident, QStringLiteral(),
-                                              QStringLiteral(), markerRef.position, 2000);
-  RangeMarkerDialog dialog(this, markerRef, result, true /* editMode */);
+  queries->getMapQuery()->getMapObjectByIdent(result, markerRef.nav.type, markerRef.nav.ident, QString(),
+                                              QString(), markerRef.position, 2000);
+  RangeMarkerDialog dialog(mainWindow, markerRef, result, true /* editMode */);
   dialog.restoreState();
 
   // Disable focus loss messages using contextMenuActive canceling dragging
@@ -2406,9 +2481,9 @@ void MapWidget::editDistanceMark(int id)
 
   // Get related navaid if applicable
   map::MapResult result;
-  queries->getMapQuery()->getMapObjectByIdent(result, markerRef.nav.type, markerRef.nav.ident, QStringLiteral(),
-                                              QStringLiteral(), markerRef.from, 2000);
-  DistanceMarkerDialog dialog(this, markerRef, result, true /* editMode */);
+  queries->getMapQuery()->getMapObjectByIdent(result, markerRef.nav.type, markerRef.nav.ident, QString(),
+                                              QString(), markerRef.from, 2000);
+  DistanceMarkerDialog dialog(mainWindow, markerRef, result, true /* editMode */);
   dialog.restoreState();
 
   // Disable focus loss messages using contextMenuActive canceling dragging
@@ -2426,8 +2501,8 @@ void MapWidget::editHoldingMark(int id)
   // Get related navaid if applicable
   map::MapResult result;
   queries->getMapQuery()->getMapObjectByIdent(result, markerRef.holding.nav.type, markerRef.holding.nav.ident,
-                                              QStringLiteral(), QStringLiteral(), markerRef.position, 2000);
-  HoldingMarkerDialog dialog(this, markerRef, result, true /* editMode */);
+                                              QString(), QString(), markerRef.position, 2000);
+  HoldingMarkerDialog dialog(mainWindow, markerRef, result, true /* editMode */);
   dialog.restoreState();
 
   // Disable focus loss messages using contextMenuActive canceling dragging
@@ -2444,12 +2519,12 @@ void MapWidget::editPatternMark(int id)
 
   // Get related navaid if applicable
   map::MapResult result;
-  queries->getMapQuery()->getMapObjectByIdent(result, map::AIRPORT, markerRef.airportIdent, QStringLiteral(), QStringLiteral(),
+  queries->getMapQuery()->getMapObjectByIdent(result, map::AIRPORT, markerRef.airportIdent, QString(), QString(),
                                               markerRef.position, 10000);
 
   if(result.hasAirports())
   {
-    PatternMarkerDialog dialog(this, markerRef, result, true /* editMode */);
+    PatternMarkerDialog dialog(mainWindow, markerRef, result, true /* editMode */);
     dialog.restoreState();
 
     // Disable focus loss messages using contextMenuActive canceling dragging
@@ -2467,6 +2542,9 @@ void MapWidget::addDeparture(const map::MapBase *base)
 {
   if(base != nullptr)
   {
+    // Disable any automatic scrolling and focus lost actions resulting in drag cancellation
+    atools::util::ContextSaverBool saver(contextMenuActive);
+
     map::MapAirport airport = base->asObj<map::MapAirport>();
     const map::MapParking parking = base->asObj<map::MapParking>();
     const map::MapHelipad helipad = base->asObj<map::MapHelipad>();
@@ -2662,6 +2740,7 @@ bool MapWidget::showFeatureSelectionMenu(map::MapRef& mapRef, const map::MapResu
   menu.addAction(new QAction(QIcon(":/littlenavmap/resources/icons/cancel.svg"), tr("&Cancel"), this));
 
   // Execute the menu
+  NavApp::applyStyleSheetMenu(&menu);
   QAction *action = menu.exec(QCursor::pos() + QPoint(3, 3));
 
   bool retval = false;
@@ -2671,6 +2750,7 @@ bool MapWidget::showFeatureSelectionMenu(map::MapRef& mapRef, const map::MapResu
     mapRef = action->data().value<map::MapRef>();
     retval = true;
   }
+
   return retval;
 }
 
@@ -2803,7 +2883,7 @@ int MapWidget::getCurrentRangeMarkerId() const
   return rangeMarkerBackup->id;
 }
 
-void MapWidget::updateHelpOverlayLabel()
+void MapWidget::updateHelpOverlayLabel(bool force)
 {
   if(!isOverlayVisible("label"))
     return;
@@ -2816,7 +2896,7 @@ void MapWidget::updateHelpOverlayLabel()
   const map::MapType type = base != nullptr ? base->type : map::NONE;
 
   // Check if any state has changed and update only if this is the case
-  if(type != mapTypeHelp || currentRouteLegIndex != routeLegIndexHelp ||
+  if(force || type != mapTypeHelp || currentRouteLegIndex != routeLegIndexHelp ||
      mouseState != mouseStateHelp ||
      routePointIndexHelpAll != currentRoutePointIndexAll ||
      routePointIndexHelpEditable != currentRoutePointIndexEditable ||
@@ -2925,7 +3005,7 @@ void MapWidget::updateHelpOverlayLabel()
     backgroundColor.setAlpha(140);
 
     // Set text into floating item / overlay
-    setLabelText(text, QStringLiteral(), QApplication::palette().color(QPalette::Normal, QPalette::Text), backgroundColor);
+    setLabelText(text, QString(), QApplication::font(), QApplication::palette().color(QPalette::Normal, QPalette::Text), backgroundColor);
 
     update();
   }
@@ -3367,7 +3447,7 @@ void MapWidget::simDataChanged(const atools::fs::sc::SimConnectData& simulatorDa
     if(!updatesEnabled())
       // Re-enabling updates implicitly calls update() on the widget
       setUpdatesEnabled(true);
-    else if((dataHasChanged || aiVisible || trailTruncated) && !contextMenuActive)
+    else if(dataHasChanged || aiVisible || trailTruncated)
       // Not scrolled or zoomed but needs a redraw
       update();
 
@@ -3550,6 +3630,61 @@ void MapWidget::overlayStateFromMenu()
   }
 }
 
+void MapWidget::correctOverlayPositions()
+{
+  // These are used as anchor for alternative positions
+  QRect overviewRect, scaleRect;
+
+  // Collect a overlay rectangles in a path
+  QPainterPath overlayRectsPath;
+  for(auto it = mapOverlays.constBegin(); it != mapOverlays.constEnd(); ++it)
+  {
+    // Add all visible except the label ===================
+    const Marble::AbstractFloatItem *overlay = floatItem(it.key());
+    if(overlay->nameId() != QStringLiteral("label") && overlay->visible())
+    {
+      overlayRectsPath.addRect(QRect(overlay->positivePosition().toPoint(), overlay->size().toSize()));
+
+      if(overlay->nameId() == QStringLiteral("overviewmap"))
+        overviewRect = QRect(overlay->positivePosition().toPoint(), overlay->size().toSize());
+      else if(overlay->nameId() == QStringLiteral("scalebar"))
+        scaleRect = QRect(overlay->positivePosition().toPoint(), overlay->size().toSize());
+    }
+  }
+
+  // Try to find alternative positions for the overlay ==================
+  for(auto it = mapOverlays.constBegin(); it != mapOverlays.constEnd(); ++it)
+  {
+    Marble::AbstractFloatItem *labelOverlay = floatItem(it.key());
+    if(labelOverlay->nameId() == QStringLiteral("label") && labelOverlay->visible())
+    {
+      // Original rect ========================
+      const QSize labelOverlaySize = labelOverlay->size().toSize();
+      QRect labelOverlayRect(labelOverlay->positivePosition().toPoint(), labelOverlaySize);
+
+      if(overlayRectsPath.intersects(labelOverlayRect))
+      {
+        // Try right of overview ========================
+        labelOverlayRect = QRect(QPoint(overviewRect.right() + 5, overviewRect.top()), labelOverlaySize);
+
+        if(overlayRectsPath.intersects(labelOverlayRect))
+        {
+          // Try below overview ========================
+          labelOverlayRect = QRect(QPoint(overviewRect.left(), overviewRect.bottom() + 5), labelOverlaySize);
+
+          if(overlayRectsPath.intersects(labelOverlayRect))
+            // Above scale ========================
+            labelOverlayRect = QRect(QPoint(scaleRect.left(), scaleRect.top() - labelOverlaySize.height() - 5), labelOverlaySize);
+        }
+
+        // At least one position was not valid and corrected
+        labelOverlay->setPosition(labelOverlayRect.topLeft());
+        update();
+      }
+    }
+  }
+}
+
 void MapWidget::connectOverlayMenus()
 {
   for(QAction *action : std::as_const(mapOverlays))
@@ -3587,7 +3722,15 @@ void MapWidget::optionsChanged(const optc::OptionChangeFlags& changeFlags)
 
   // aircraftTrailLogbook uses AircraftTrail::MAX_TRACK_ENTRIES which is the maximum
 
+  updateHelpOverlayLabel(true /* force */);
+
   MapPaintWidget::optionsChanged(changeFlags);
+}
+
+void MapWidget::styleChanged()
+{
+  updateHelpOverlayLabel(true /* force */);
+  update();
 }
 
 void MapWidget::saveTrailState() const
@@ -3673,7 +3816,7 @@ void MapWidget::restoreState()
     homeDistance = DEFAULT_MAP_DISTANCE_KM;
   }
 
-  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_KML) && !atools::gui::Application::isSafeMode())
+  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_KML) && !NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_ROUTE_PERF_TRAIL))
   {
     kmlFilePaths = settings.valueStrList(lnm::MAP_KMLFILES);
     for(QString& path : kmlFilePaths)
@@ -3684,7 +3827,8 @@ void MapWidget::restoreState()
   getScreenIndex()->restoreState();
 
   aircraftTrail->setMaxNumShownEntries(OptionData::instance().getAircraftTrailMaxPoints());
-  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_TRAIL) && !atools::gui::Application::isSafeMode())
+  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_TRAIL) &&
+     !NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_ROUTE_PERF_TRAIL))
     aircraftTrail->restoreState(lnm::AIRCRAFT_TRACK_SUFFIX);
 
   // aircraftTrailLogbook uses AircraftTrail::MAX_TRACK_ENTRIES
@@ -3821,6 +3965,7 @@ void MapWidget::resetSettingActionsToDefault()
                                       ui->actionShowAirspaces, ui->actionMapShowRoute, ui->actionMapShowTocTod, ui->actionMapShowAlternate,
                                       ui->actionMapShowAircraft, ui->actionMapShowCompassRose, ui->actionMapShowCompassRoseAttach,
                                       ui->actionMapShowEndurance, ui->actionMapShowSelectedAltRange, ui->actionMapShowTurnPath,
+                                      ui->actionShowDistanceSearchCenterMarker, ui->actionShowHomeViewMarker,
                                       ui->actionMapShowAircraftAi, ui->actionMapShowAircraftOnline, ui->actionShowDirectToRunway,
                                       ui->actionMapShowAircraftAiBoat, ui->actionMapShowAircraftTrack, ui->actionInfoApproachShowMissedAppr,
                                       ui->actionMapShowGrid, ui->actionMapShowCities, ui->actionMapShowMinimumAltitude,
@@ -3869,6 +4014,10 @@ void MapWidget::resetSettingActionsToDefault()
   ui->actionMapShowCities->setChecked(true);
   ui->actionMapShowMinimumAltitude->setChecked(true);
   // --
+
+  ui->actionShowDistanceSearchCenterMarker->setChecked(false);
+  ui->actionShowHomeViewMarker->setChecked(false);
+
   ui->actionMapShowAirportWeather->setChecked(true);
   // Weather sources unmodified
   // --
@@ -3895,7 +4044,6 @@ void MapWidget::updateMapVisibleUi() const
 
 void MapWidget::updateMapVisibleUiPostDatabaseLoad() const
 {
-  mapVisible->postDatabaseLoad();
   mapVisible->updateVisibleObjectsStatusBar();
 }
 
@@ -3953,6 +4101,8 @@ void MapWidget::updateMapObjectsShown()
   setShowMapObjectDisplay(map::AIRCRAFT_SELECTED_ALT_RANGE, ui->actionMapShowSelectedAltRange->isChecked());
   setShowMapObjectDisplay(map::AIRCRAFT_TURN_PATH, ui->actionMapShowTurnPath->isChecked());
   setShowMapObjectDisplay(map::DIRECT_TO_DEPARTURE, ui->actionShowDirectToRunway->isChecked());
+  setShowMapObjectDisplay(map::MARK_HOME, ui->actionShowHomeViewMarker->isChecked());
+  setShowMapObjectDisplay(map::MARK_SEARCH_CENTER, ui->actionShowDistanceSearchCenterMarker->isChecked());
   setShowMapObject(map::AIRCRAFT, ui->actionMapShowAircraft->isChecked());
   setShowMapObject(map::AIRCRAFT_TRAIL, ui->actionMapShowAircraftTrack->isChecked());
   setShowMapObject(map::AIRCRAFT_AI, ui->actionMapShowAircraftAi->isChecked());
@@ -4058,7 +4208,7 @@ void MapWidget::showResultInSearch(const map::MapBase *base)
     map::MapWaypoint waypoint = base->asObj<map::MapWaypoint>();
     SqlRecord rec;
     rec.appendFieldAndValue("ident", QString("\"" % waypoint.ident % "\""));
-    rec.appendFieldAndValueIf("name", QStringLiteral());
+    rec.appendFieldAndValueIf("name", QString());
     rec.appendFieldAndValueIf("region", waypoint.region);
 
     emit showInSearch(map::WAYPOINT, rec, true /* select */);
@@ -4097,12 +4247,15 @@ void MapWidget::addPatternMarker(const map::MapAirport& airport)
 {
   qDebug() << Q_FUNC_INFO;
 
+  // Disable any automatic scrolling and focus lost actions resulting in drag cancellation
+  atools::util::ContextSaverBool saver(contextMenuActive);
+
   // Create new marker with new id
   map::PatternMarker marker;
   marker.id = NavApp::getMapMarkers()->getNextMapMarkerId();
   marker.position = airport.position;
 
-  PatternMarkerDialog dialog(this, marker, map::MapResult::createFromMapBase(&airport), false /* editMode */);
+  PatternMarkerDialog dialog(mainWindow, marker, map::MapResult::createFromMapBase(&airport), false /* editMode */);
   dialog.restoreState();
 
   if(dialog.execMarkerDialog(true /* forceShow */, &contextMenuActive) == QDialog::Accepted)
@@ -4113,7 +4266,7 @@ void MapWidget::addPatternMarker(const map::MapAirport& airport)
     getMapMarkers()->addPatternMark(dialog.getMarker());
     mainWindow->updateMarkActionStates();
     update();
-    NavApp::getStatusBar()->setStatusMessage(tr("Added airport traffic pattern for %1.").arg(airport.displayIdent()));
+    NavApp::getStatusBar()->setStatusMessage(tr("Added traffic pattern for %1.").arg(airport.displayIdent()));
   }
 }
 
@@ -4131,11 +4284,14 @@ void MapWidget::addHoldingMarker(const map::MapResult& result, const atools::geo
 {
   qDebug() << Q_FUNC_INFO;
 
+  // Disable any automatic scrolling and focus lost actions resulting in drag cancellation
+  atools::util::ContextSaverBool saver(contextMenuActive);
+
   // Create new marker with new id
   map::HoldingMarker marker;
   marker.id = NavApp::getMapMarkers()->getNextMapMarkerId();
   marker.position = marker.holding.position = position;
-  HoldingMarkerDialog dialog(this, marker, result, false /* editMode */);
+  HoldingMarkerDialog dialog(mainWindow, marker, result, false /* editMode */);
   dialog.restoreState();
 
   if(dialog.execMarkerDialog(true /* forceShow */, &contextMenuActive) == QDialog::Accepted)
@@ -4199,9 +4355,28 @@ void MapWidget::resetSettingsToDefault()
   NavApp::getMapDetailHandler()->defaultMapDetail();
 }
 
+void MapWidget::showLastTrackPos()
+{
+  qDebug() << Q_FUNC_INFO;
+
+  hideTooltip();
+  showAircraft(false);
+
+  if(!aircraftTrail->isEmpty())
+  {
+#ifdef DEBUG_INFORMATION
+    qDebug() << Q_FUNC_INFO << aircraftTrail->constLast().getPosition();
+#endif
+    jumpBackToAircraftStart();
+    centerPosOnMap(aircraftTrail->constLast().getPosition());
+    setDistanceToMap(atools::geo::nmToKm(Unit::rev(OptionData::instance().getMapZoomShowMenu(), Unit::distNmF)));
+    NavApp::getStatusBar()->setStatusMessage(tr("Showing last aircraft trail position."));
+  }
+}
+
 void MapWidget::showSearchMark()
 {
-  qDebug() << "NavMapWidget::showMark" << searchMarkPos;
+  qDebug() << Q_FUNC_INFO << searchMarkPos;
 
   hideTooltip();
   showAircraft(false);
@@ -4267,7 +4442,11 @@ void MapWidget::jumpToCoordinatesCenter()
 void MapWidget::jumpToCoordinatesPos(const atools::geo::Pos& pos)
 {
   qDebug() << Q_FUNC_INFO << pos;
-  CoordinateDialog dialog(this, pos);
+
+  // Disable any automatic scrolling and focus lost actions resulting in drag cancellation
+  atools::util::ContextSaverBool saver(contextMenuActive);
+
+  CoordinateDialog dialog(mainWindow, pos);
   if(dialog.exec() == QDialog::Accepted)
   {
     showPos(dialog.getPosition(), dialog.getZoomDistanceKm(), false /* doubleClick */);
@@ -4284,6 +4463,8 @@ void MapWidget::changeSearchMark(const atools::geo::Pos& pos)
 {
   searchMarkPos = pos;
 
+  NavApp::getMainUi()->actionShowDistanceSearchCenterMarker->setChecked(true);
+
   // Will update any active distance search
   emit searchMarkChanged(searchMarkPos);
   update();
@@ -4294,6 +4475,7 @@ void MapWidget::changeHome()
 {
   homePos = getCenterPos();
   homeDistance = distance();
+  NavApp::getMainUi()->actionShowHomeViewMarker->setChecked(true);
   update();
   NavApp::getStatusBar()->setStatusMessage(tr("Changed home position."));
 }
@@ -4352,6 +4534,9 @@ void MapWidget::addNavRangeMark(const map::MapResult& result, const atools::geo:
 
 void MapWidget::addRangeMarkFromMap(const atools::geo::Pos& pos, bool showDialog)
 {
+  // Disable any automatic scrolling and focus lost actions resulting in drag cancellation
+  atools::util::ContextSaverBool saver(contextMenuActive);
+
   // Create new marker with new id
   map::RangeMarker marker;
   marker.position = pos;
@@ -4359,9 +4544,9 @@ void MapWidget::addRangeMarkFromMap(const atools::geo::Pos& pos, bool showDialog
 
   // Get related object information
   map::MapResult result;
-  queries->getMapQuery()->getMapObjectByIdent(result, marker.nav.type, marker.nav.ident, QStringLiteral(),
-                                              QStringLiteral(), marker.position, 2000);
-  RangeMarkerDialog dialog(this, marker, result, false /* editMode */);
+  queries->getMapQuery()->getMapObjectByIdent(result, marker.nav.type, marker.nav.ident, QString(),
+                                              QString(), marker.position, 2000);
+  RangeMarkerDialog dialog(mainWindow, marker, result, false /* editMode */);
   dialog.restoreState();
 
   if(dialog.execMarkerDialog(showDialog, &contextMenuActive) != QDialog::Accepted)
@@ -4385,6 +4570,9 @@ void MapWidget::addRangeMarkFromMap(const atools::geo::Pos& pos, bool showDialog
 
 void MapWidget::addRangeMark(const atools::geo::Pos& pos, const map::MapResult& result, bool showDialog)
 {
+  // Disable any automatic scrolling and focus lost actions resulting in drag cancellation
+  atools::util::ContextSaverBool saver(contextMenuActive);
+
   // Pre-fill the marker object with waypoint information before opening dialog
   map::RangeMarker marker;
   marker.id = NavApp::getMapMarkers()->getNextMapMarkerId();
@@ -4392,7 +4580,7 @@ void MapWidget::addRangeMark(const atools::geo::Pos& pos, const map::MapResult& 
 
   // Create dialog which also loads the defaults from settings
   // Use the determined position (may have been snapped to waypoint/navaid)
-  RangeMarkerDialog dialog(this, marker, result, false /* editMode */);
+  RangeMarkerDialog dialog(mainWindow, marker, result, false /* editMode */);
   dialog.restoreState();
 
   if(dialog.execMarkerDialog(showDialog, &contextMenuActive) != QDialog::Accepted)
@@ -4520,7 +4708,7 @@ void MapWidget::loadAircraftTrail(const QString& filename, int& numLoaded, int& 
     qDebug() << Q_FUNC_INFO << "Num points" << gpxData.getNumPoints() << "numTruncated" << numTruncated;
 
     if(OptionData::instance().getFlags().testFlag(opts::GUI_CENTER_ROUTE))
-      showRect(gpxData.getTrailRect(), false /* doubleClick */);
+      showRect(gpxData.getTrailRect(OptionData::instance().getAircraftTrailMaxPoints()), false /* doubleClick */);
 
     update();
     emit updateActionStates();
@@ -4616,7 +4804,7 @@ void MapWidget::debugMovingAircraft(QInputEvent *event, int upDown)
   if(!(altInit < map::INVALID_ALTITUDE_VALUE))
   {
     map::MapAirport departureAirport = route.getDepartureAirportLeg().getAirport();
-    map::MapAirport destinationAirport = route.getDepartureAirportLeg().getAirport();
+    map::MapAirport destinationAirport = route.getDestinationAirportLeg().getAirport();
     map::MapAirport nearestAirport;
 
     if(departureAirport.isValid() && destinationAirport.isValid())

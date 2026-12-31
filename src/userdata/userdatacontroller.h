@@ -150,7 +150,7 @@ public:
   map::MapUserpoint getUserpointById(int id);
 
   /* Get a list of userpoints sorted by distance to pos */
-  QList<map::MapUserpoint> getUserpointsByIdent(const QString& ident, const QStringList& types);
+  QList<map::MapUserpoint> getUserpointsByIdent(const QString& ident, const QSet<QString>& types);
 
   /* Show choice dialog with options to remove empty or duplicate userpoints */
   void cleanupUserdata();
@@ -158,8 +158,8 @@ public:
   /* true if any entries are present */
   bool hasUserdata() const;
 
-  /* Lookup userpoints of these types as navaids: "Waypoint", "VOR", "NDB", "VRP" */
-  const static QStringList USERPOINT_NAV_TYPES;
+  /* Lookup userpoints of these types as navaids: "DME", "NDB", "Radio Range", "TACAN", "VORDME", "VORTAC", "VOR", "VRP", "Waypoint" */
+  const static QSet<QString> USERPOINT_NAV_TYPES;
 
 signals:
   /* Sent after database modification to update the search result table */

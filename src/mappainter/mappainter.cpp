@@ -121,7 +121,7 @@ bool MapPainter::wToSBuf(const atools::geo::Pos& coords, QPointF& point, const Q
   return retval;
 }
 
-void MapPainter::paintArc(GeoPainter *painter, const Pos& centerPos, float radiusNm, float angleDegStart, float angleDegEnd,
+void MapPainter::paintArc(GeoPainter *painter, const Pos& centerPos, float radiusNm, int angleDegStart, int angleDegEnd,
                           bool fast) const
 {
   if(radiusNm > atools::geo::EARTH_CIRCUMFERENCE_METER / 4.)
@@ -147,7 +147,7 @@ void MapPainter::paintArc(GeoPainter *painter, const Pos& centerPos, float radiu
   if(angleDegEnd < angleDegStart)
     angleDegEnd += 360.f;
 
-  for(float angle = angleDegStart; angle <= angleDegEnd; angle += step)
+  for(int angle = angleDegStart; angle <= angleDegEnd; angle += step)
   {
     // Line segment from p1 to p2
     Pos p2 = centerPos.endpoint(radiusMeter, atools::geo::normalizeCourse(angle));
@@ -350,6 +350,11 @@ void MapPainter::paintCircleLargeInternal(GeoPainter *painter, const Pos& center
   }
 }
 
+int MapPainter::touchIconSize(Marble::GeoPainter *painter) const
+{
+  return atools::minmax(10, 30, std::max(painter->viewport().height(), painter->viewport().width()) / 20);
+}
+
 void MapPainter::drawLineStraight(Marble::GeoPainter *painter, const atools::geo::Line& line) const
 {
   double x1, y1, x2, y2;
@@ -414,12 +419,13 @@ void MapPainter::drawPolyline(Marble::GeoPainter *painter, const QPolygonF& poly
 #ifdef DEBUG_INFORMATION_PAINT_POLYGON
   {
     atools::util::PainterContextSaver save(painter);
-    painter->setPen(Qt::black);
+    painter->setPen(Qt::white);
     for(int i = 0; i < polygon.size(); i++)
     {
       QPointF pt = polygon.at(i);
-      painter->drawEllipse(pt, 3, 3);
+      painter->drawEllipse(pt, 2, 2);
 
+#ifdef DEBUG_INFORMATION_PAINT_POLYGON_NUM
       if((i % 4) == 0)
         pt.rx() += 10;
       else if((i % 4) == 1)
@@ -429,6 +435,7 @@ void MapPainter::drawPolyline(Marble::GeoPainter *painter, const QPolygonF& poly
       else if((i % 4) == 3)
         pt.ry() -= 10;
       painter->drawText(pt, QString::number(i));
+#endif
     }
   }
 #endif
@@ -455,12 +462,13 @@ void MapPainter::drawPolygon(Marble::GeoPainter *painter, const QPolygonF& polyg
 #ifdef DEBUG_INFORMATION_PAINT_POLYGON
   {
     atools::util::PainterContextSaver save(painter);
-    painter->setPen(Qt::black);
+    painter->setPen(Qt::white);
     for(int i = 0; i < polygon.size(); i++)
     {
       QPointF pt = polygon.at(i);
-      painter->drawEllipse(pt, 3, 3);
+      painter->drawEllipse(pt, 2, 2);
 
+#ifdef DEBUG_INFORMATION_PAINT_POLYGON_NUM
       if((i % 4) == 0)
         pt.rx() += 10;
       else if((i % 4) == 1)
@@ -470,14 +478,15 @@ void MapPainter::drawPolygon(Marble::GeoPainter *painter, const QPolygonF& polyg
       else if((i % 4) == 3)
         pt.ry() -= 10;
       painter->drawText(pt, QString::number(i));
+#endif
     }
   }
 #endif
 }
 
-void MapPainter::drawLine(Marble::GeoPainter *painter, const atools::geo::Line& line, bool forceDraw) const
+void MapPainter::drawLine(Marble::GeoPainter *painter, const atools::geo::Pos& pos1, const atools::geo::Pos& pos2, bool forceDraw) const
 {
-  LineString linestring(line.getPos1(), line.getPos2());
+  LineString linestring(pos1, pos2);
 
   // Move latitude values slightly up and down to workaround Marble drawing straight lines
   maptools::correctLatY(linestring, false /* polygon */);
@@ -491,15 +500,20 @@ void MapPainter::drawLine(Marble::GeoPainter *painter, const atools::geo::Line& 
   else if(forceDraw)
   {
     // Avoid disappearing line segments due to Marble
-    for(const Line& splitLine : line.splitAtAntiMeridian())
+    for(const Line& splitLine : atools::geo::splitAtAntiMeridian(pos1, pos2))
     {
       bool visible1, visible2, hidden1, hidden2;
-      QPointF pt1 = wToSF(splitLine.getPos1(), DEFAULT_WTOS_SIZE, &visible1, &hidden1);
-      QPointF pt2 = wToSF(splitLine.getPos2(), DEFAULT_WTOS_SIZE, &visible2, &hidden2);
+      const QPointF pt1 = wToSF(splitLine.getPos1(), DEFAULT_WTOS_SIZE, &visible1, &hidden1);
+      const QPointF pt2 = wToSF(splitLine.getPos2(), DEFAULT_WTOS_SIZE, &visible2, &hidden2);
       if(!hidden1 && !hidden2)
         drawLine(context->painter, pt1, pt2);
     }
   }
+}
+
+void MapPainter::drawLine(Marble::GeoPainter *painter, const atools::geo::Line& line, bool forceDraw) const
+{
+  drawLine(painter, line.getPos1(), line.getPos2(), forceDraw);
 }
 
 void MapPainter::paintArc(QPainter *painter, const QPointF& p1, const QPointF& p2, const QPointF& center, bool left) const
@@ -745,52 +759,91 @@ void MapPainter::paintProcedureTurnWithText(QPainter *painter, float x, float y,
 void MapPainter::paintAircraftTrail(const QList<LineString>& lineStrings, float minAlt, float maxAlt,
                                     const atools::geo::Pos& aircraftPos) const
 {
+  Marble::GeoPainter *painter = context->painter;
+  float lineWidth = context->szF(context->thicknessTrail, 2.f);
   if(!lineStrings.isEmpty())
   {
     // Add aircraft position to avoid gap to current position
-    Line lastToAircraft;
+    Line lastPosToAircraft;
     if(aircraftPos.isValid() && !lineStrings.constLast().isEmpty())
-      lastToAircraft = Line(lineStrings.constLast().constLast(), aircraftPos);
+      lastPosToAircraft = Line(lineStrings.constLast().constLast(), aircraftPos);
 
-    if(OptionData::instance().getFlags().testFlag(opts::MAP_TRAIL_GRADIENT))
+    if(context->flags.testFlag(opts::MAP_TRAIL_GRADIENT))
     {
+#ifdef DEBUG_INFORMATION_TRAIL_PERF_DEBUG
+      context->startTimer("Trail Gradient Back");
+#endif
       // Draw black or white background as one single line ==========================
-      context->painter->setPen(mapcolors::aircraftTrailPenOuter(context->szF(context->thicknessTrail, 2.f)));
+      painter->setPen(mapcolors::aircraftTrailPenOuter(lineWidth));
       for(const LineString& lineString : lineStrings)
-        drawPolyline(context->painter, lineString);
+        drawPolyline(painter, lineString);
 
-      if(lastToAircraft.isValid())
-        drawLine(context->painter, lastToAircraft);
+      if(lastPosToAircraft.isValid())
+        drawLine(painter, lastPosToAircraft);
 
-      // Split linestring and draw single line segments using different colors for gradient ==========================
-      for(const LineString& lineString : lineStrings)
+#ifdef DEBUG_INFORMATION_TRAIL_PERF_DEBUG
+      context->endTimer("Trail Gradient Back");
+#endif
+
+      if(context->lazyUpdate)
       {
-        for(int i = 0; i < lineString.size() - 1; i++)
-        {
-          Line line(lineString.at(i), lineString.at(i + 1));
+#ifdef DEBUG_INFORMATION_TRAIL_PERF_DEBUG
+        context->startTimer("Trail Gradient Lazy");
+#endif
+        // Set single color based on lowest altitude
+        painter->setPen(mapcolors::aircraftTrailPen(lineWidth, minAlt, maxAlt, minAlt));
 
-          // Average altitude between start and end point
-          float alt = static_cast<float>((line.getPos1().getAltitude() + line.getPos2().getAltitude()) / 2.);
+        for(const LineString& lineString : lineStrings)
+          drawPolyline(painter, lineString);
 
-          context->painter->setPen(mapcolors::aircraftTrailPen(context->szF(context->thicknessTrail, 2.f), minAlt, maxAlt, alt));
+        if(lastPosToAircraft.isValid())
+          drawLine(painter, lastPosToAircraft);
 
-          // Draw line and force drawing also for very short segments
-          drawLine(context->painter, line, true /* forceDraw */);
-        }
+#ifdef DEBUG_INFORMATION_TRAIL_PERF_DEBUG
+        context->endTimer("Trail Gradient Lazy");
+#endif
       }
+      else
+      {
+#ifdef DEBUG_INFORMATION_TRAIL_PERF_DEBUG
+        context->startTimer("Trail Gradient Center");
+#endif
 
-      if(lastToAircraft.isValid())
-        drawLine(context->painter, lastToAircraft);
+        // Split linestring and draw single line segments using different colors for gradient ==========================
+        for(const LineString& lineString : lineStrings)
+        {
+          for(int i = 0; i < lineString.size() - 1; i++)
+          {
+            // Average altitude between start and end point
+            float altitude = static_cast<float>((lineString.at(i).getAltitude() + lineString.at(i + 1).getAltitude()) / 2.);
+
+            const QPen pen = mapcolors::aircraftTrailPen(lineWidth, minAlt, maxAlt, altitude);
+
+            if(pen.color() != painter->pen().color())
+              painter->setPen(pen);
+
+            // Draw line and force drawing also for very short segments
+            drawLine(painter, lineString.at(i), lineString.at(i + 1), true /* forceDraw */);
+          }
+        }
+
+        if(lastPosToAircraft.isValid())
+          drawLine(painter, lastPosToAircraft);
+
+#ifdef DEBUG_INFORMATION_TRAIL_PERF_DEBUG
+        context->endTimer("Trail Gradient Center");
+#endif
+      }
     }
     else
     {
       // Styled pen - no gradient ==================================
-      context->painter->setPen(mapcolors::aircraftTrailPen(context->szF(context->thicknessTrail, 2.f)));
+      painter->setPen(mapcolors::aircraftTrailPen(lineWidth));
       for(const LineString& lineString : lineStrings)
-        drawPolyline(context->painter, lineString);
+        drawPolyline(painter, lineString);
 
-      if(lastToAircraft.isValid())
-        drawLine(context->painter, lastToAircraft);
+      if(lastPosToAircraft.isValid())
+        drawLine(painter, lastPosToAircraft);
     }
   }
 }
@@ -907,7 +960,7 @@ void MapPainter::paintMsaMarkers(const QList<const map::MapAirportMsa *>& airpor
       gridCol.setAlphaF(atools::minmax(0., 1., 1. - context->transparencyAirportMsa));
       QPen pen = context->darkMap ? mapcolors::msaDiagramLinePenDark : mapcolors::msaDiagramLinePen;
       pen.setColor(gridCol);
-      context->painter->setPen(pen);
+      context->painter->setPen(context->szPen(pen));
 
       // Fill color for circle
       painter->setBrush(context->darkMap ? mapcolors::msaDiagramFillColorDark : mapcolors::msaDiagramFillColor);
@@ -934,7 +987,7 @@ void MapPainter::paintMsaMarkers(const QList<const map::MapAirportMsa *>& airpor
         }
 
         // Calculate font size from radius
-        float fontSize = scale->getPixelForNm(msa->radius) / 8.f * context->textSizeAirportMsa * context->sizeAll;
+        float fontSize = scale->getPixelForNm(msa->radius) / 8.f * context->textSizeAirportMsa * context->scaleAll;
 
         if(msa->altitudes.size() == 1)
           // Larger font for full circle restriction
@@ -1015,7 +1068,7 @@ void MapPainter::paintHoldings(const QList<const map::MapHolding *>& holdings, c
   for(int i = 0; i < holdings.size(); i++)
   {
     const map::MapHolding *holding = holdings.at(i);
-    const QString& text = texts.isEmpty() ? QStringLiteral() : texts.at(i);
+    const QString& text = texts.isEmpty() ? QString() : texts.at(i);
     bool visible, hidden;
     QPointF pt = wToS(holding->getPosition(), DEFAULT_WTOS_SIZE, &visible, &hidden);
     if(hidden)
@@ -1025,7 +1078,10 @@ void MapPainter::paintHoldings(const QList<const map::MapHolding *>& holdings, c
 
     float dist = holding->distance();
     float distPixel = scale->getPixelForNm(dist);
-    float lineWidth = user ? context->szF(context->thicknessMapMarker, (detail ? 2.5f : 1.5f)) : (detail2 ? 2.5f : 1.5f);
+
+    float lineWidth = user ?
+                      context->szF(context->thicknessMapMarker, (detail ? 2.5f : 1.5f)) :
+                      context->szF(detail2 ? 2.5f : 1.5f);
 
     if(layer->isApproach() && distPixel > 10.f)
     {

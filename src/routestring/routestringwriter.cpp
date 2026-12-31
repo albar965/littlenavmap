@@ -70,7 +70,7 @@ QString RouteStringWriter::createGfpStringForFlightplan(const atools::fs::pln::F
                                                        props.value(atools::fs::pln::APPROACH_ARINC)}, '.')}, '/'));
 
   // Remove empty strings - allow duplicates
-  routeString.removeAll(QStringLiteral());
+  routeString.removeAll(QString());
 
   // Try to resolve departure and destination airport if given as coordinates by formats save as waypoints =========
   // Get the nearest airport at the coordinate
@@ -97,7 +97,7 @@ QString RouteStringWriter::createGfpStringForFlightplan(const atools::fs::pln::F
 QString RouteStringWriter::createStringForRoute(const Route& route, float speedKts, rs::RouteStringOptions options) const
 {
   if(route.isEmpty())
-    return QStringLiteral();
+    return QString();
 
 #ifdef DEBUG_INFORMATION_ROUTE_STRING
 
@@ -136,7 +136,7 @@ QString RouteStringWriter::createGfpStringForRoute(const Route& route, bool proc
                                                    bool departDestAsCoords) const
 {
   if(route.isEmpty())
-    return QStringLiteral();
+    return QString();
 
   if(procedures)
     return createGfpStringForRouteInternalProc(route, userWaypointOption, gfpCoordinates, departDestAsCoords);
@@ -220,8 +220,8 @@ QString RouteStringWriter::createGfpStringForRouteInternalProc(const Route& rout
 
     // Add SID and departure airport
     retval.prepend(QStringLiteral("FPN/RI:DA:") % route.getDepartureAirportLeg().getIdent() %
-                   QStringLiteral(":D:") % sid % (sidTrans.isEmpty() ? QStringLiteral() : '.' % sidTrans) %
-                   (departureRw.isEmpty() ? QStringLiteral() : QStringLiteral(":R:") % departureRw));
+                   QStringLiteral(":D:") % sid % (sidTrans.isEmpty() ? QString() : '.' % sidTrans) %
+                   (departureRw.isEmpty() ? QString() : QStringLiteral(":R:") % departureRw));
   }
   else
   {
@@ -240,8 +240,8 @@ QString RouteStringWriter::createGfpStringForRouteInternalProc(const Route& rout
     {
       if(!starRw.isEmpty() && !(starRw.endsWith('L') || starRw.endsWith('C') || starRw.endsWith('R')))
         starRw.append('O');
-      retval.append(QStringLiteral(":A:") % star % (starTrans.isEmpty() ? QStringLiteral() : '.' % starTrans) %
-                    (starRw.isEmpty() ? QStringLiteral() : '(' % starRw % ')'));
+      retval.append(QStringLiteral(":A:") % star % (starTrans.isEmpty() ? QString() : '.' % starTrans) %
+                    (starRw.isEmpty() ? QString() : '(' % starRw % ')'));
     }
 
     // Approach ===============================
@@ -249,7 +249,7 @@ QString RouteStringWriter::createGfpStringForRouteInternalProc(const Route& rout
     {
       QString apprArinc, apprTrans, appSuffixDummy;
       route.getApproachNames(apprArinc, apprTrans, appSuffixDummy);
-      retval.append(QStringLiteral(":AP:") % apprArinc % (apprTrans.isEmpty() ? QStringLiteral() : '.' % apprTrans));
+      retval.append(QStringLiteral(":AP:") % apprArinc % (apprTrans.isEmpty() ? QString() : '.' % apprTrans));
     }
   }
   else
@@ -379,7 +379,7 @@ QStringList RouteStringWriter::createStringForRouteInternal(const Route& routePa
         if(userWpt && lastIndex > 0)
           items.append(coords::toGfpFormat(lastPos));
         else
-          items.append(lastId % (gfpCoords && lastType != map::USERPOINTROUTE ? ',' % coords::toGfpFormat(lastPos) : QStringLiteral()));
+          items.append(lastId % (gfpCoords && lastType != map::USERPOINTROUTE ? ',' % coords::toGfpFormat(lastPos) : QString()));
 
         if(lastIndex == 0 && options.testFlag(rs::WRITE_CORTEIN_DEPARTURE_RUNWAY) && !departureRunway.isEmpty() &&
            !route.hasCustomDeparture())
@@ -403,7 +403,7 @@ QStringList RouteStringWriter::createStringForRouteInternal(const Route& routePa
         if(userWpt && lastIndex > 0)
           items.append(coords::toGfpFormat(lastPos));
         else
-          items.append(lastId % (gfpCoords && lastType != map::USERPOINTROUTE ? ',' % coords::toGfpFormat(lastPos) : QStringLiteral()));
+          items.append(lastId % (gfpCoords && lastType != map::USERPOINTROUTE ? ',' % coords::toGfpFormat(lastPos) : QString()));
 
         // Convert track characters into NAT notation like "A" to "NATA" if tracks are available, enabled and if
         // the coordinates are in the right range
@@ -461,7 +461,7 @@ QStringList RouteStringWriter::createStringForRouteInternal(const Route& routePa
         items.insert(insertPosition, sid);
       }
       else
-        items.insert(insertPosition, sid % (sidTrans.isEmpty() ? QStringLiteral() : '.' % sidTrans));
+        items.insert(insertPosition, sid % (sidTrans.isEmpty() ? QString() : '.' % sidTrans));
     }
   }
   else if(options.testFlag(rs::WRITE_SID_STAR_GENERIC))
@@ -494,7 +494,7 @@ QStringList RouteStringWriter::createStringForRouteInternal(const Route& routePa
           items.append(star);
         }
         else
-          items.append((starTrans.isEmpty() ? QStringLiteral() : starTrans % '.') % star);
+          items.append((starTrans.isEmpty() ? QString() : starTrans % '.') % star);
       }
     }
     else
@@ -507,7 +507,7 @@ QStringList RouteStringWriter::createStringForRouteInternal(const Route& routePa
           items.append(starTrans);
       }
       else
-        items.append(star % (starTrans.isEmpty() ? QStringLiteral() : '.' % starTrans));
+        items.append(star % (starTrans.isEmpty() ? QString() : '.' % starTrans));
     }
   }
   else if(options.testFlag(rs::WRITE_SID_STAR_GENERIC))
@@ -542,7 +542,7 @@ QStringList RouteStringWriter::createStringForRouteInternal(const Route& routePa
       }
     }
 
-    items.append(lastId % approachDest % (gfpCoords ? ',' % coords::toGfpFormat(lastPos) : QStringLiteral()));
+    items.append(lastId % approachDest % (gfpCoords ? ',' % coords::toGfpFormat(lastPos) : QString()));
   }
 
   if(!route.hasCustomApproach()) // Do not add custom approach
@@ -562,7 +562,7 @@ QStringList RouteStringWriter::createStringForRouteInternal(const Route& routePa
     items.append(QStringLiteral("FL%1").arg(static_cast<int>(route.getCruiseAltitudeFt()) / 100));
 
   // Remove empty and consecutive duplicates ===========================
-  items.removeAll(QStringLiteral());
+  items.removeAll(QString());
   items.erase(std::unique(items.begin(), items.end()), items.end());
 
   qDebug() << Q_FUNC_INFO << items;

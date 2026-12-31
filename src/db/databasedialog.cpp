@@ -42,8 +42,10 @@ DatabaseDialog::DatabaseDialog(QWidget *parent, const SimulatorTypeMap& pathMap)
 
   ui->setupUi(this);
 
-  ui->buttonBoxDatabase->button(QDialogButtonBox::Ok)->setText(tr("&Load"));
-  ui->buttonBoxDatabase->button(QDialogButtonBox::Ok)->setDefault(true);
+  QPushButton *okButton = ui->buttonBoxDatabase->button(QDialogButtonBox::Ok);
+  okButton->setText(tr("&Load"));
+  okButton->setDefault(true);
+  okButton->setFocus();
 
   // Sort keys to avoid random order
   QList<FsPaths::SimulatorType> keys = simulators.getAllInstalled();
@@ -93,7 +95,8 @@ DatabaseDialog::~DatabaseDialog()
 
 void DatabaseDialog::basePathEdited(const QString& text)
 {
-  simulators[currentFsType].basePath = fixBasePath(text);
+  if(currentFsType != atools::fs::FsPaths::MSFS_2024)
+    simulators[currentFsType].basePath = fixBasePath(text);
 }
 
 void DatabaseDialog::sceneryConfigFileEdited(const QString& text)
@@ -130,8 +133,7 @@ void DatabaseDialog::simComboChanged(int index)
 void DatabaseDialog::selectBasePathClicked()
 {
   QString path = atools::gui::Dialog(this).openDirectoryDialog(
-    tr("Select Flight Simulator Basepath"), QStringLiteral() /* lnm::DATABASE_BASEPATH */,
-    ui->lineEditDatabaseBasePath->text());
+    tr("Select Flight Simulator Basepath"), QString() /* lnm::DATABASE_BASEPATH */, ui->lineEditDatabaseBasePath->text());
 
   if(!path.isEmpty())
   {
@@ -145,7 +147,7 @@ void DatabaseDialog::selectSceneryConfigClicked()
   QString path = atools::gui::Dialog(this).openFileDialog(
     tr("Open Scenery Configuration File"),
     tr("Scenery Configuration Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_SCENERYCONFIG),
-    QStringLiteral() /* lnm::DATABASE_SCENERYCONFIG */, ui->lineEditDatabaseSceneryFile->text());
+    QString() /* lnm::DATABASE_SCENERYCONFIG */, ui->lineEditDatabaseSceneryFile->text());
 
   if(!path.isEmpty())
   {
@@ -206,19 +208,22 @@ int DatabaseDialog::exec()
 
 void DatabaseDialog::restoreState()
 {
-  atools::gui::WidgetState dialogState(lnm::DATABASE_DIALOG);
-  if(!dialogState.contains(this))
+  atools::gui::WidgetState state(lnm::DATABASE_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  if(!state.contains(this))
   {
     QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
     adjustSize();
   }
   else
-    dialogState.restore(this);
+    state.restore(this);
 }
 
 void DatabaseDialog::saveState() const
 {
-  atools::gui::WidgetState(lnm::DATABASE_DIALOG).save(this);
+  atools::gui::WidgetState state(lnm::DATABASE_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save(this);
 }
 
 void DatabaseDialog::updateComboBox()
@@ -247,7 +252,7 @@ void DatabaseDialog::updateWidgets()
   ui->pushButtonDatabaseBasePath->setDisabled(showMsfs24);
 
   ui->lineEditDatabaseBasePath->blockSignals(true);
-  ui->lineEditDatabaseBasePath->setText(simulators.value(currentFsType).basePath);
+  ui->lineEditDatabaseBasePath->setText(showMsfs24 ? QString() : simulators.value(currentFsType).basePath);
   ui->lineEditDatabaseBasePath->blockSignals(false);
 
   // Scenery Configuration File:

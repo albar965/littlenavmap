@@ -132,7 +132,7 @@ public:
   void loadAircraftIndex();
 
   /* Open a writeable database for userpoints or online network data. Automatic transactions are off.  */
-  void openWriteableDatabase(atools::sql::SqlDatabase *database, const QString& name, bool backup);
+  void openWriteableDatabase(atools::sql::SqlDatabase *database, const QString& name, const QStringList& tables, bool backup);
   void closeLogDatabase();
   void closeUserDatabase();
   void closeTrackDatabase();
@@ -196,7 +196,8 @@ public:
   /* Only true if airports come from X-Plane database as default */
   bool isAirportDatabaseXPlane(bool navdata) const;
 
-  bool isDatabaseXPlane() const;
+  bool isDatabaseAnyXPlane() const;
+  bool isDatabaseAnyMsfs() const;
 
   /* Base paths which might also be changed by the user */
   QString getCurrentSimulatorBasePath() const;
@@ -212,6 +213,11 @@ public:
   navdb::Status getNavDatabaseStatus() const
   {
     return navDatabaseStatus;
+  }
+
+  bool isNavDatabaseAuto() const
+  {
+    return navDatabaseAuto;
   }
 
   atools::fs::userdata::UserdataManager *getUserdataManager() const
@@ -273,7 +279,7 @@ public:
   void checkForChangedNavAndSimDatabases();
 
   /* Checks if version of database is smaller than application database version and shows a warning dialog if it is */
-  void checkDatabaseVersion();
+  void checkCurrentDatabase();
 
   /* Validate scenery library mode and show warning dialogs which allow to set the recommended mode */
   void checkSceneryOptionsManual()
@@ -282,7 +288,8 @@ public:
   }
 
   /* Checks the simulator database independent of scenery library settings. Expensive since it opens the file */
-  bool hasDataInSimDatabase();
+  bool hasAirportsInSimDatabase();
+  bool hasWaypointsInSimDatabase();
 
   /* Switch to simulator database */
   void setCurrentDatabase(atools::fs::FsPaths::SimulatorType type);
@@ -304,9 +311,6 @@ signals:
 private:
   void restoreState();
 
-  /* Checks if the current database is compatible with this program. Exits program if this fails */
-  bool hasData(atools::sql::SqlDatabase *db) const;
-
   /* Correct navdata selection according to simulator, AIRAC cycle and other. Updates simulators and navDatabaseStatus */
   void assignSceneryCorrection();
 
@@ -321,6 +325,7 @@ private:
   /* Called by loadSceneryInternalPost() */
   void loadSceneryPost();
 
+  /* Updates metadata, version and object counts in the scenery loading dialog */
   void updateDialogInfo(atools::fs::FsPaths::SimulatorType value);
 
   /* Database stored in settings directory */

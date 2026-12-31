@@ -430,8 +430,9 @@ void RouteExportFormatMap::updateDefaultPaths()
   QString fsxP3dBasePath;
 
   // Get for current database selection if not X-Plane or MSFS
-  if(curDb != FsPaths::XPLANE_11 && curDb != FsPaths::XPLANE_12 && curDb != FsPaths::MSFS && curDb != FsPaths::NAVIGRAPH)
-    fsxP3dBasePath = NavApp::getSimulatorFilesPathBest({curDb}, QStringLiteral());
+  if(curDb != FsPaths::XPLANE_11 && curDb != FsPaths::XPLANE_12 && curDb != FsPaths::MSFS &&
+     curDb != FsPaths::MSFS_2024 && curDb != FsPaths::NAVIGRAPH)
+    fsxP3dBasePath = NavApp::getSimulatorFilesPathBest({curDb}, QString());
 
   // Get best installed simulator
   if(fsxP3dBasePath.isEmpty())

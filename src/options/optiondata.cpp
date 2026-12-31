@@ -17,7 +17,6 @@
 
 #include "optiondata.h"
 
-#include "atools.h"
 #include "common/constants.h"
 #include "exception.h"
 #include "gui/application.h"
@@ -30,7 +29,6 @@
 #include <QSettings>
 #include <QSize>
 
-QString OptionData::userAgentRandom;
 QString OptionData::userAgentDefault;
 
 OptionData *OptionData::optionData = nullptr;
@@ -46,7 +44,7 @@ OptionData::OptionData()
 {
 }
 
-void OptionData::initUa()
+void OptionData::initDefaultUserAgent()
 {
   // Old default
   // Mozilla/5.0 (compatible; Marble/0.25.5 (stable release for Little Navmap); DesktopDevice; Browser; QNamNetworkPlugin)
@@ -56,31 +54,6 @@ void OptionData::initUa()
     userAgentDefault = QStringLiteral("%1/%2 (+https://www.littlenavmap.org; contact: %3)").
                        arg(QCoreApplication::applicationName(), QCoreApplication::applicationVersion(),
                            atools::gui::Application::getEmailAddresses().constFirst());
-
-  if(userAgentRandom.isEmpty())
-  {
-    QRandomGenerator random(QDateTime::currentSecsSinceEpoch());
-    QStringList list = atools::strFromCryptFile(QStringLiteral(":/littlenavmap/little_navmap_ua/ua.bin"), 0x2B1A96468EB62460).split('|');
-    list.removeAll(QStringLiteral());
-
-    if(list.isEmpty())
-      userAgentRandom = userAgentDefault;
-    else
-    {
-      // range between lowest (inclusive) and highest (exclusive)
-      int index = random.bounded(0, list.size());
-
-      const QString agent = list.at(index).simplified();
-
-      if(index == 0)
-        userAgentRandom = agent.arg(QStringLiteral("%1.%2.%3").
-                                    arg(QString::number(random.bounded(22, 25)), QString::number(random.bounded(0, 9)),
-                                        QString::number(random.bounded(0, 9))),
-                                    QStringList({"Marble Virtual Globe", "marble"}).at(random.bounded(0, 2)));
-      else
-        userAgentRandom = agent;
-    }
-  }
 }
 
 QString OptionData::getLanguageFromConfigFile()
@@ -129,7 +102,7 @@ QString OptionData::getOnlineStatusUrl() const
     case opts::ONLINE_CUSTOM:
     case opts::ONLINE_NONE:
     case opts::ONLINE_IVAO:
-      return QStringLiteral();
+      return QString();
 
     case opts::ONLINE_VATSIM:
       return onlineVatsimStatusUrl;
@@ -140,7 +113,7 @@ QString OptionData::getOnlineStatusUrl() const
     case opts::ONLINE_CUSTOM_STATUS:
       return onlineStatusUrl;
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString OptionData::getOnlineTransceiverUrl() const
@@ -152,12 +125,12 @@ QString OptionData::getOnlineTransceiverUrl() const
     case opts::ONLINE_IVAO:
     case opts::ONLINE_PILOTEDGE:
     case opts::ONLINE_CUSTOM_STATUS:
-      return QStringLiteral();
+      return QString();
 
     case opts::ONLINE_VATSIM:
       return onlineVatsimTransceiverUrl;
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString OptionData::getOnlineWhazzupUrl() const
@@ -174,9 +147,9 @@ QString OptionData::getOnlineWhazzupUrl() const
     case opts::ONLINE_VATSIM:
     case opts::ONLINE_PILOTEDGE:
     case opts::ONLINE_CUSTOM_STATUS:
-      return QStringLiteral();
+      return QString();
   }
-  return QStringLiteral();
+  return QString();
 }
 
 const QFont OptionData::getMapFont() const
@@ -268,7 +241,7 @@ OptionData& OptionData::instanceInternal()
   {
     qDebug() << "Creating new OptionData";
     optionData = new OptionData();
-    OptionData::initUa();
+    OptionData::initDefaultUserAgent();
   }
 
   return *optionData;

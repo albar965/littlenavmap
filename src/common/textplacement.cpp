@@ -123,7 +123,7 @@ void TextPlacement::calculateTextAlongLines(const QList<atools::geo::Line>& line
         // No text - append all dummy values
         textCoords.append(QPointF());
         textBearings.append(0.f);
-        texts.append(QStringLiteral());
+        texts.append(QString());
         textLineLengths.append(0.f);
         if(!colors.isEmpty())
           colors2.append(QColor());
@@ -157,7 +157,7 @@ QString TextPlacement::elideText(const QString& text, const QString& arrow, cons
   return txts.join('\n');
 }
 
-void TextPlacement::drawTextAlongOneLine(QString text, float bearing, const QPointF& textCoord, float textLineLength, Side side,
+void TextPlacement::drawTextAlongOneLine(QString text, float bearing, const QPointF& textCoord, float textLineLength, TextSide side,
                                          float offset) const
 {
   if(!text.isEmpty() || arrowForEmpty)
@@ -205,10 +205,13 @@ void TextPlacement::drawTextAlongOneLine(QString text, float bearing, const QPoi
 
     // Add arrow to center line ================================
     int mid = txts.size() / 2;
-    if(bearing < 180.)
-      txts[mid].append(arrow);
-    else
-      txts[mid] = arrow % txts.at(mid);
+    if(rotateText)
+    {
+      if(bearing < 180.)
+        txts[mid].append(arrow);
+      else
+        txts[mid].prepend(arrow);
+    }
 
     // Remove all too short texts which contain only "..." but keep arrows
     txts.erase(std::remove_if(txts.begin(), txts.end(), [&arrow](const QString& txt) -> bool {
@@ -224,15 +227,18 @@ void TextPlacement::drawTextAlongOneLine(QString text, float bearing, const QPoi
       double yoffsetAbove = -(lineWidth / 2. + offset + metrics.height() * txts.size() - metrics.ascent());
       double yoffset = 0.; // Negative moves up
 
-      if(side == CENTER || textOnLineCenter)
+      if(side == CENTER_SIDE || textPosition == ON_LINE)
         yoffset = -metrics.height() * txts.size() / 2. + metrics.ascent();
-      else if(side != NONE)
-        yoffset = (side == LEFT && bearing >= 180.) || (side == RIGHT && bearing < 180.) ? yoffsetBelow : yoffsetAbove;
-      else
-        yoffset = textOnTopOfLine || bearing >= 180. ? yoffsetAbove : yoffsetBelow;
+      else if(side != NO_SIDE)
+        yoffset = (side == LEFT_SIDE && bearing >= 180.) || (side == RIGHT_SIDE && bearing < 180.) ? yoffsetBelow : yoffsetAbove;
+      else if(textPosition == ABOVE_LINE)
+        yoffset = yoffsetAbove;
+      else if(textPosition == BELOW_LINE)
+        yoffset = yoffsetBelow;
 
       painter->translate(textCoord.x(), textCoord.y());
-      painter->rotate(rotate);
+      if(rotateText)
+        painter->rotate(rotate);
 
       for(int i = 0; i < txts.size(); i++)
       {
@@ -242,7 +248,8 @@ void TextPlacement::drawTextAlongOneLine(QString text, float bearing, const QPoi
       }
 
       // Bug in resetTransform() doubles the viewport size - therefore, use the inverse here
-      painter->rotate(-rotate);
+      if(rotateText)
+        painter->rotate(-rotate);
       painter->translate(-textCoord.x(), -textCoord.y());
     }
   }

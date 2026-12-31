@@ -94,7 +94,7 @@ public:
   int execMarkerDialog(bool forceShow, bool *disableUpdates)
   {
     // Show if forced or if "do not show box" is not clicked
-    if(forceShow || !isDoNoShowEnabled())
+    if(forceShow || !isDoNotShowEnabled())
     {
       p->dialogOpened = true;
 
@@ -171,7 +171,7 @@ protected:
     p->updateHeader(marker->getNav().type, marker->position);
   }
 
-  bool isDoNoShowEnabled()
+  bool isDoNotShowEnabled()
   {
     return p->doNotShowCheckbox != nullptr ? p->doNotShowCheckbox->isChecked() : false;
   }

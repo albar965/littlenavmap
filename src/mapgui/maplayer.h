@@ -275,6 +275,21 @@ public:
     return holdingInfo2;
   }
 
+  bool isPattern() const
+  {
+    return pattern;
+  }
+
+  bool isPatternInfo() const
+  {
+    return patternInfo;
+  }
+
+  bool isPatternInfo2() const
+  {
+    return patternInfo2;
+  }
+
   bool isMarker() const
   {
     return marker;
@@ -682,8 +697,7 @@ private:
 
   int airportSymbolSize = 3, airportWeatherSymbolSize = 3, airportMinorSymbolSize = 3, minRunwayLength = 0;
 
-  int windBarbs = 1;
-  int windBarbsSymbolSize = 6;
+  int windBarbs = 1, windBarbsSymbolSize = 6;
 
   float airportMsaSymbolScale = 6.f;
   float airportMinorFontScale = 1.f, airportFontScale = 1.f, routeFontScale = 1.f, airspaceFontScale = 1.f;
@@ -693,13 +707,13 @@ private:
        ndb = true, ndbIdent = true, ndbInfo = true,
        marker = true, markerInfo = true, userpointInfo = true, ils = true, ilsIdent = true, ilsInfo = true,
        ilsDetail = true, airway = true, airwayDetails = true, airwayWaypoint = true, airwayIdent = true, airwayInfo = true, track = true,
-       trackWaypoint = true, trackIdent = true, trackInfo = true, mora = true, holding = true, holdingInfo = true, holdingInfo2 = true;
+       trackWaypoint = true, trackIdent = true, trackInfo = true, mora = true, holding = true, holdingInfo = true, holdingInfo2 = true,
+       pattern = true, patternInfo = true, patternInfo2 = true;
 
   bool airportRouteInfo = true, vorRouteIdent = true, vorRouteInfo = true, ndbRouteIdent = true, ndbRouteInfo = true,
        waypointRouteIdent = true, waypointRouteName = true;
 
-  int waypointSymbolSize = 3, vorSymbolSize = 3, ndbSymbolSize = 4,
-      markerSymbolSize = 8, userpointSymbolSize = 12;
+  int waypointSymbolSize = 3, vorSymbolSize = 3, ndbSymbolSize = 4, markerSymbolSize = 8, userpointSymbolSize = 12;
 
   int maximumTextLengthAirport = 16, maximumTextLengthAirportMinor = 16, maximumTextLengthUserpoint = 10;
 

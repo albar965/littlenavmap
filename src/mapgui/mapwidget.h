@@ -63,7 +63,7 @@ class MapWidget :
   Q_OBJECT
 
 public:
-  explicit MapWidget(MainWindow *parent);
+  explicit MapWidget(MainWindow *parentMainWindow, QWidget *parentWidget);
   virtual ~MapWidget() override;
 
   MapWidget(const MapWidget& other) = delete;
@@ -88,10 +88,12 @@ public:
 
   /* If currently dragging flight plan: start, mouse and end position of the moving line. Start of end might be omitted
    * if dragging departure or destination */
-  void getRouteDragPoints(atools::geo::LineString& fixedPos, QPoint& cur);
+  void getRouteDragPoints(atools::geo::LineString& fixedPos, QPoint& cur) const;
 
   /* Get source and current position while dragging a userpoint */
-  void getUserpointDragPoints(QPoint& cur, QPixmap& pixmap);
+  void getUserpointDragPoints(QPoint& cur, QPixmap& pixmap) const;
+
+  int getJumpBackRemainingTime() const;
 
   map::MapWeatherSource getMapWeatherSource() const;
 
@@ -145,6 +147,9 @@ public:
 
   /* Jump to the search center mark using default zoom */
   void showSearchMark();
+
+  /* Jump to the last track position */
+  void showLastTrackPos();
 
   /* Zoom to home position using default zoom */
   void showHome();
@@ -246,12 +251,18 @@ public:
   void printMapTypesToLog();
 
   /* Updates the label floating item */
-  void updateHelpOverlayLabel();
+  void updateHelpOverlayLabel(bool force = false);
 
   void mapDragAndDropEditModeToggled();
 
   /* MapPaintWidget overrides for UI updates mostly ============================================================ */
   virtual void optionsChanged(const optc::OptionChangeFlags& changeFlags) override;
+
+  /* GUI style has changed */
+  void styleChanged();
+
+  /* Adjust position of help label */
+  void correctOverlayPositions();
 
 signals:
   /* Emitted when connection is established and user aircraft turned from invalid to valid */
@@ -420,9 +431,6 @@ private:
   void simDataCalcFuelOnOff(const atools::fs::sc::SimConnectUserAircraft& aircraft,
                             const atools::fs::sc::SimConnectUserAircraft& last);
 
-  /* Center aircraft again after scrolling or zooming */
-  void jumpBackToAircraftTimeout(const atools::geo::Pos& pos);
-
   /* Needed filter to avoid and/or disable some Marble pecularities */
   bool eventFilter(QObject *obj, QEvent *event) override;
 
@@ -452,11 +460,15 @@ private:
   virtual void updateMapVisibleUi() const override;
   virtual void updateMapVisibleUiPostDatabaseLoad() const override;
 
-  /* Called at start of user interaction like moving or scrolling */
+  /* Called at start of user interaction like moving or scrolling.
+   * Restarts with unchanged position if active. Saves position and starts if inactive. */
   virtual void jumpBackToAircraftStart() override;
 
-  /* From center button. Stops timer. */
+  /* Stops timer and sets to inactive. */
   virtual void jumpBackToAircraftCancel() override;
+
+  /* Timeout. Center aircraft again after scrolling or zooming. */
+  void jumpBackToAircraftTimeout(const atools::geo::Pos& pos);
 
   /* Hide and prevent re-show */
   virtual void hideTooltip() override;
@@ -521,7 +533,8 @@ private:
   ms::MouseStates mouseState = ms::DRAG_NONE;
   bool noInfoClick = false;
   bool scrolling = false;
-  bool contextMenuActive = false, distanceDragShowDialog = false,
+  bool contextMenuActive = false, /* Set if context menu or dialog windows are open and avoids jump back to aircraft */
+       distanceDragShowDialog = false, /* Show dialog window if distance drag is finished */
        deletePressed = false /* Detect delete key status for Delete+Mouse+Click */;
 
   /* Current moving position when dragging a flight plan point or leg */

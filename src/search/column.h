@@ -124,18 +124,11 @@ public:
     return colName;
   }
 
-  const QString getCleanDisplayName() const
-  {
-    QString dispName = getDisplayName();
-    return dispName.replace(QStringLiteral("-\n"), QStringLiteral()).replace('\n', ' ');
-  }
+  const QString getCleanDisplayName() const;
 
   const QString& getDisplayName() const
   {
-    if(colDisplayName.isEmpty())
-      return colName;
-    else
-      return colDisplayName;
+    return colDisplayName.isEmpty() ? colName : colDisplayName;
   }
 
   bool isIncludesName() const

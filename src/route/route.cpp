@@ -36,7 +36,6 @@
 #include "route/routealtitude.h"
 
 #include <QBitArray>
-#include <QRegularExpression>
 #include <QStringBuilder>
 
 using atools::geo::Pos;
@@ -55,7 +54,26 @@ const float MAX_FLIGHT_PLAN_DIST_FOR_CENTER_NM = 40.f;
 // Invalid leg as default value
 const static RouteLeg EMPTY_ROUTELEG;
 
-const static QRegularExpression USER_WP_ID("^WP([0-9]+)$");
+/* Extract waypoint number for standard waypoint names. Returns -1 if not a standard name. */
+int standardWaypointIdent(const QString& ident)
+{
+  if(ident.startsWith(QStringLiteral("WP")))
+  {
+    QString num;
+    for(int i = 2; i < ident.size(); i++)
+    {
+      if(!ident.at(i).isDigit())
+        return -1;
+      else
+        num += ident.at(i);
+    }
+
+    if(!num.isEmpty())
+      return num.toInt();
+  }
+
+  return -1;
+}
 
 Route::Route()
 {
@@ -169,12 +187,12 @@ void Route::clearAll()
 int Route::getNextUserWaypointNumber() const
 {
   /* Get number from user waypoint from user defined waypoint in fs flight plan */
-  int nextNum = 0;
+  int nextNum = -1;
 
   for(const FlightplanEntry& entry : flightplan)
   {
     if(entry.getWaypointType() == atools::fs::pln::entry::USER && entry.getIdent().startsWith("WP"))
-      nextNum = std::max(QString(USER_WP_ID.match(entry.getIdent()).captured(1)).toInt(), nextNum);
+      nextNum = std::max(standardWaypointIdent(entry.getIdent()), nextNum);
   }
   return nextNum + 1;
 }
@@ -206,6 +224,15 @@ bool Route::canEditComment(int index) const
   return value(index).isRoute() && !value(index).isAlternate();
 }
 
+bool Route::isComplete() const
+{
+  return !(size() == 1 ||
+           // Plan containy only a SID
+           (hasAnySidProcedure() && getDestinationLeg().isAnyDeparture()) ||
+           // Contains only an approach or an arrival
+           (hasAnyArrivalProcedure() && value(0).isAnyArrival()));
+}
+
 void Route::getSidStarNames(QString& sid, QString& sidTrans, QString& star, QString& starTrans) const
 {
   sid = sidLegs.procedureFixIdent;
@@ -221,7 +248,7 @@ QString Route::getArrivalRunwayName() const
   else if(hasAnyStarProcedure())
     return starLegs.runwayEnd.name;
 
-  return QStringLiteral();
+  return QString();
 }
 
 QString Route::getDepartureRunwayName() const
@@ -604,7 +631,7 @@ bool Route::getRouteDistances(float *distFromStart, float *distToDest,
     for(int i = 0; i <= routeIndex; i++)
     {
       if(!value(i).getProcedureLeg().isMissed() || activeIsMissed || !value(i).isAlternate() || activeIsAlternate)
-        fromStart += value(i).getDistanceTo();
+        fromStart += value(i).getDistanceToNm();
       else
         break;
     }
@@ -633,7 +660,7 @@ bool Route::getRouteDistances(float *distFromStart, float *distToDest,
           for(int i = routeIndex + 1; i < size(); i++)
           {
             if(value(i).getProcedureLeg().isMissed())
-              toDest += value(i).getDistanceTo();
+              toDest += value(i).getDistanceToNm();
           }
           toDest += distToCurrent;
         }
@@ -643,7 +670,7 @@ bool Route::getRouteDistances(float *distFromStart, float *distToDest,
           for(int i = routeIndex + 1; i < size(); i++)
           {
             if(value(i).isAlternate())
-              toDest += value(i).getDistanceTo();
+              toDest += value(i).getDistanceToNm();
           }
           toDest += distToCurrent;
         }
@@ -653,11 +680,11 @@ bool Route::getRouteDistances(float *distFromStart, float *distToDest,
           for(int i = routeIndex; i <= destLegIdx; i++)
           {
             if(!value(i).getProcedureLeg().isMissed() || activeIsMissed || !value(i).isAlternate() || activeIsAlternate)
-              toDest += value(i).getDistanceTo();
+              toDest += value(i).getDistanceToNm();
             else
               break;
           }
-          toDest = toDest - value(routeIndex).getDistanceTo() + distToCurrent;
+          toDest = toDest - value(routeIndex).getDistanceToNm() + distToCurrent;
         }
       }
       if(getSizeWithoutAlternates() > 1)
@@ -697,7 +724,7 @@ float Route::getDistanceFromStart(const Pos& pos) const
     {
       float fromstart = 0.f;
       for(int i = 1; i <= legIndex; i++)
-        fromstart += value(i).getDistanceTo();
+        fromstart += value(i).getDistanceToNm();
 
       return projectedDistance(result, fromstart, legIndex);
     }
@@ -717,7 +744,7 @@ float Route::projectedDistance(const atools::geo::LineDistance& result, float le
     projectionDistance = legFromStart + meterToNm(std::abs(result.distanceFrom2));
   else
     // Middle of flight plan between legs
-    projectionDistance = legFromStart - value(legIndex).getDistanceTo();
+    projectionDistance = legFromStart - value(legIndex).getDistanceToNm();
 
   if(value(legIndex).isAnyProcedure() && value(legIndex).getProcedureLeg().isMissed())
     // Hide aircraft if missed is active
@@ -822,7 +849,7 @@ Pos Route::getPositionAtDistance(float distFromStartNm) const
   int foundIndex = map::INVALID_INDEX_VALUE; // Found leg is from this index to index + 1
   for(int i = 0; i <= getDestinationAirportLegIndex(); i++)
   {
-    total += value(i + 1).getDistanceTo();
+    total += value(i + 1).getDistanceToNm();
     if(total >= distFromStartNm)
     {
       // Distance already within leg
@@ -846,8 +873,8 @@ Pos Route::getPositionAtDistance(float distFromStartNm) const
     }
     else
     {
-      float base = distFromStartNm - (total - leg.getDistanceTo());
-      float fraction = base / leg.getDistanceTo();
+      float base = distFromStartNm - (total - leg.getDistanceToNm());
+      float fraction = base / leg.getDistanceToNm();
       retval = getPrevPositionAt(foundIndex).interpolate(leg.getPosition(), fraction);
     }
   }
@@ -873,7 +900,7 @@ void Route::clearAirportRouteIndex(map::MapResult& result) const
 
 bool Route::isStandardWaypointIdent(const QString& ident)
 {
-  return USER_WP_ID.match(ident).hasMatch();
+  return standardWaypointIdent(ident) != -1;
 }
 
 void Route::updateApproachIls()
@@ -1429,7 +1456,7 @@ void Route::eraseAirwayFlightplan(int i)
 {
   if(0 <= i && i < getFlightplanConst().size())
   {
-    getFlightplan()[i].setAirway(QStringLiteral());
+    getFlightplan()[i].setAirway(QString());
     getFlightplan()[i].setFlag(atools::fs::pln::entry::TRACK, false);
   }
 }
@@ -1941,7 +1968,7 @@ void Route::updateDepartureAndDestination(bool clearInvalidStart)
     else if(clearInvalidStart) // Clear only if requested - otherwise leave parking and/or start intact
     {
       // No start position and no parking - use airport/navaid position
-      flightplan.setDepartureParkingName(QStringLiteral());
+      flightplan.setDepartureParkingName(QString());
       flightplan.setDepartureParkingPosition(departure.getPosition(),
                                              atools::fs::pln::INVALID_ALTITUDE, atools::fs::pln::INVALID_HEADING);
       flightplan.setDepartureParkingType(atools::fs::pln::AIRPORT);
@@ -1971,13 +1998,12 @@ void Route::updateAll()
 
 void Route::updateWaypointNames()
 {
-  int num = 1;
+  int num = 0;
   for(FlightplanEntry& entry : flightplan)
   {
     if(entry.getWaypointType() == atools::fs::pln::entry::USER && entry.getIdent().startsWith("WP"))
     {
-      QRegularExpressionMatch match = USER_WP_ID.match(entry.getIdent());
-      if(match.hasMatch())
+      if(standardWaypointIdent(entry.getIdent()) != -1)
         entry.setIdent(QStringLiteral("WP%1").arg(num++));
     }
   }
@@ -2207,7 +2233,7 @@ void Route::updateDistancesAndCourse()
 
       if(!leg.getProcedureLeg().isMissed())
         // Do not sum up missed legs
-        totalDistance += leg.getDistanceTo();
+        totalDistance += leg.getDistanceToNm();
       else if(beforeDestAirport == nullptr)
         // Remember leg before airport (usually runway if procedure is used)
         beforeDestAirport = last;
@@ -2242,13 +2268,29 @@ void Route::updateBoundingRect()
   atools::geo::LineString positions;
   for(const RouteLeg& leg : std::as_const(*this))
   {
-    positions.append(leg.getPosition());
+    // Get full geometry also for procedures
+    const atools::geo::LineString& geo = leg.getGeometry();
 
     if(leg.isAnyProcedure())
     {
       positions.append(leg.getProcedureLeg().navaids.getPosition(TYPES));
       positions.append(leg.getProcedureLeg().recNavaids.getPosition(TYPES));
     }
+    else if(leg.getDistanceToNm() > 100)
+    {
+      // No procedure and long leg - split at about every 100 NM and add points for bounding
+      for(int i = 0; i < geo.size() - 1; i++)
+      {
+        atools::geo::LineString posInterpolated;
+        int numPoints = atools::roundToInt(leg.getDistanceToNm() / 100.f);
+        if(numPoints > 0)
+          // positions includes at(i) if numPoints > 0 but not at(i+1)
+          geo.at(i).interpolatePoints(geo.at(i + 1), numPoints, posInterpolated);
+        positions.append(posInterpolated);
+      }
+    }
+
+    positions.append(geo);
   }
 
   if(hasDepartureParking())
@@ -2258,7 +2300,6 @@ void Route::updateBoundingRect()
     positions.append(getDepartureStart().position);
 
   boundingRect = atools::geo::bounding(positions);
-
 }
 
 void Route::nearestAllLegIndex(const map::PosCourse& pos, float& crossTrackDistanceMeter,
@@ -2622,7 +2663,7 @@ void Route::validateAirways()
     return;
 
   if(first().getFlightplanEntry() != nullptr)
-    first().getFlightplanEntry()->setAirway(QStringLiteral());
+    first().getFlightplanEntry()->setAirway(QString());
   first().setAirway(map::MapAirway());
 
   // Check arrival airway ===========================================================================
@@ -2656,7 +2697,7 @@ void Route::validateAirways()
       atools::fs::pln::FlightplanEntry *entry = arrivalLeg.getFlightplanEntry();
       if(entry != nullptr)
       {
-        entry->setAirway(QStringLiteral());
+        entry->setAirway(QString());
         entry->setFlag(atools::fs::pln::entry::TRACK, false);
       }
       else
@@ -2677,7 +2718,7 @@ void Route::validateAirways()
                                                                                                       departureLeg.getIdent(),
                                                                                                       routeLeg.getIdent()))
       // Airway not valid for changed waypoints - erase
-      flightplan[startIndexAfterProcedure].setAirway(QStringLiteral());
+      flightplan[startIndexAfterProcedure].setAirway(QString());
   }
 }
 
@@ -2917,7 +2958,7 @@ Route Route::adjustedToOptions(const Route& origRoute, rf::RouteAdjustOptions op
           FlightplanEntry entry;
           entryBuilder.buildFlightplanEntry(departureLeg.getProcedureLeg(), entry,
                                             true /* resolve waypoints to VOR and others*/);
-          entry.setAirway(QStringLiteral());
+          entry.setAirway(QString());
           entry.setFlag(atools::fs::pln::entry::PROCEDURE, false);
           entry.setAltitude(altList.value(startIndexAfterProcedure - 1, 0.f));
 
@@ -3097,7 +3138,7 @@ Route Route::adjustedToOptions(const Route& origRoute, rf::RouteAdjustOptions op
       if(route.value(i).isTrack())
       {
         route[i].clearAirwayOrTrack();
-        plan[i].setAirway(QStringLiteral());
+        plan[i].setAirway(QString());
       }
     }
   }
@@ -3110,7 +3151,7 @@ Route Route::adjustedToOptions(const Route& origRoute, rf::RouteAdjustOptions op
       if(route.value(i).isAirway())
       {
         route[i].clearAirwayOrTrack();
-        plan[i].setAirway(QStringLiteral());
+        plan[i].setAirway(QString());
       }
     }
     plan.getProperties().remove(atools::fs::pln::PROCAIRWAY);
@@ -3148,8 +3189,8 @@ Route Route::adjustedToOptions(const Route& origRoute, rf::RouteAdjustOptions op
         // Entry is one of the category which have to be replaced
         // Information is updated further down - clear here
         /// Coordinates are already set ok
-        entry.setIdent(QStringLiteral());
-        entry.setRegion(QStringLiteral());
+        entry.setIdent(QString());
+        entry.setRegion(QString());
         entry.setAirway(leg.getAirwayName());
 
         // Copy restrictions to the remarks section
@@ -3158,13 +3199,13 @@ Route Route::adjustedToOptions(const Route& origRoute, rf::RouteAdjustOptions op
           QStringList comment;
           // Add procedure name
           if(anySid)
-            comment.append(atools::strJoin({sidName, procedureType & proc::PROCEDURE_SID_TRANSITION ? sidTransName : QStringLiteral()},
+            comment.append(atools::strJoin({sidName, procedureType & proc::PROCEDURE_SID_TRANSITION ? sidTransName : QString()},
                                            '.'));
           else if(anyStar)
-            comment.append(atools::strJoin({starName, procedureType & proc::PROCEDURE_STAR_TRANSITION ? starTransName : QStringLiteral()},
+            comment.append(atools::strJoin({starName, procedureType & proc::PROCEDURE_STAR_TRANSITION ? starTransName : QString()},
                                            '.'));
           else if(anyAppr)
-            comment.append(atools::strJoin({apprArincName, procedureType & proc::PROCEDURE_TRANSITION ? apprTransName : QStringLiteral()},
+            comment.append(atools::strJoin({apprArincName, procedureType & proc::PROCEDURE_TRANSITION ? apprTransName : QString()},
                                            '.'));
 
           // Add restrictions
@@ -3303,7 +3344,7 @@ Route Route::adjustedToOptions(const Route& origRoute, rf::RouteAdjustOptions op
         FlightplanEntry& entry = plan[i];
 
         if(lastEntry == nullptr || !lastEntry->getStar().isEmpty())
-          entry.setAirway(QStringLiteral());
+          entry.setAirway(QString());
       }
 
       // MSFS: Add approach information to destination airport ==============================
@@ -3508,7 +3549,7 @@ Route Route::adjustedToOptions(const Route& origRoute, rf::RouteAdjustOptions op
             if(useAirportKeys)
               plan.getProperties().remove(atools::fs::pln::AIRPORT_DEPARTURE_NO_AIRPORT); // ADEP
             else
-              plan.getProperties().insert(atools::fs::pln::AIRPORT_DEPARTURE_NO_AIRPORT, QStringLiteral()); // DEP
+              plan.getProperties().insert(atools::fs::pln::AIRPORT_DEPARTURE_NO_AIRPORT, QString()); // DEP
           }
           else if(i == plan.size() - 1)
           {
@@ -3519,7 +3560,7 @@ Route Route::adjustedToOptions(const Route& origRoute, rf::RouteAdjustOptions op
             if(useAirportKeys)
               plan.getProperties().remove(atools::fs::pln::AIRPORT_DESTINATION_NO_AIRPORT); // ADES
             else
-              plan.getProperties().insert(atools::fs::pln::AIRPORT_DESTINATION_NO_AIRPORT, QStringLiteral()); // DES
+              plan.getProperties().insert(atools::fs::pln::AIRPORT_DESTINATION_NO_AIRPORT, QString()); // DES
           }
         } // if(i == 0 || i == entries.size() - 1)
       } // if(entry.getWaypointType() == atools::fs::pln::entry::AIRPORT)
@@ -3600,7 +3641,7 @@ void Route::updateAirways(float& minAltitudeFt, float& maxAltitudeFt, bool adjus
 
         if(flightplanEntry != nullptr)
         {
-          flightplanEntry->setAirway(QStringLiteral());
+          flightplanEntry->setAirway(QString());
           flightplanEntry->setFlag(atools::fs::pln::entry::TRACK, false);
         }
         continue;
@@ -3735,7 +3776,10 @@ void Route::updateAirwaysAndAltitude(bool adjustRouteAltitude)
       float adjusted = getAdjustedAltitude(cruisingAltitudeLocal);
 
       if(adjusted > maxAltitudeLocal)
-        adjusted = getAdjustedAltitude(cruisingAltitudeLocal) - 1000.f;
+        adjusted = getAdjustedAltitude(cruisingAltitudeLocal) - 2000.f;
+      if(adjusted < minAltitudeLocal)
+        // No level for this direction between minimum and maximum - keep altitude above minimum
+        adjusted = cruisingAltitudeLocal;
       cruisingAltitudeLocal = adjusted;
     }
 
@@ -3836,7 +3880,7 @@ QString Route::getProcedureLegText(proc::MapProcedureTypes mapType, bool include
   if(procLegs != nullptr)
     return proc::procedureLegsText(*procLegs, mapType, false /* narrow */, includeRunway, missedAsApproach, transitionAsProcedure);
   else
-    return QStringLiteral();
+    return QString();
 }
 
 void Route::getVerticalPathDeviationTexts(QString *descentDeviation, QString *verticalAngle, bool *verticalRequired,
@@ -3904,15 +3948,10 @@ void Route::getVerticalPathDeviationTexts(QString *descentDeviation, QString *ve
 
 }
 
-QString Route::buildDefaultFilename(const QString& suffix) const
-{
-  return buildDefaultFilename(QStringLiteral(), suffix);
-}
-
-QString Route::buildDefaultFilename(QString pattern, QString suffix) const
+QString Route::buildDefaultFilename(QString pattern, QString suffix, const QString& emptyText) const
 {
   if(isEmpty())
-    return tr("Empty Flight Plan") + suffix;
+    return emptyText + suffix;
 
   QString type = flightplan.getFlightplanTypeStr();
   QString departName = getDepartureAirportLeg().getName(), departIdent = getDepartureAirportLeg().getDisplayIdent(),
@@ -3934,12 +3973,12 @@ QString Route::buildDefaultFilename(QString pattern, QString suffix) const
 QString Route::buildDefaultFilenameShort(const QString& separator, const QString& suffix) const
 {
   if(isEmpty())
-    return tr("EMPTY") + suffix;
+    return tr("FLIGHTPLAN") + suffix;
 
   QString departIdent = getDepartureAirportLeg().getDisplayIdent(), destIdent = getDestinationAirportLeg().getDisplayIdent();
 
   return Flightplan::getFilenamePattern(atools::fs::pln::pattern::DEPARTIDENT % separator % atools::fs::pln::pattern::DESTIDENT,
-                                        QStringLiteral(), QStringLiteral(), departIdent, QStringLiteral(), destIdent,
+                                        QString(), QString(), departIdent, QString(), destIdent,
                                         NavApp::getCurrentAircraftPerfAircraftType(), suffix,
                                         atools::roundToInt(Unit::altFeetF(flightplan.getCruiseAltitudeFt())));
 }

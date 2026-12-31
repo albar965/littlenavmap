@@ -314,7 +314,7 @@ void checkAndMigrateSettings()
         QSettings registrySettings("HKEY_CURRENT_USER\\SOFTWARE\\ABarthel", QSettings::NativeFormat);
         if(registrySettings.contains("Little Navmap/cleanupInterval"))
         {
-          registrySettings.remove(QStringLiteral());
+          registrySettings.remove(QString());
           registrySettings.clear();
           registrySettings.sync();
         }
@@ -358,6 +358,31 @@ void checkAndMigrateSettings()
         removeAndLog("Track/NatUrlParam");
         removeAndLog("Track/PacotsUrl");
         removeAndLog("Track/PacotsUrlParam");
+      }
+
+      if(optionsVersion <= Version("3.2.1.beta"))
+      {
+        removeAndLog("OptionsDialog/Widget_checkBoxOptionsStartupLoadLayout");
+        removeAndLog("MainWindow/WidgetDockHandler");
+        removeAndLog("MainWindow/WidgetDockHandler32");
+        removeAndLog("StatusBar/Label_visible_connectStatusLabel");
+        removeAndLog("StatusBar/Label_visible_mapDetailLabel");
+        removeAndLog("StatusBar/Label_visible_mapDistanceLabel");
+        removeAndLog("StatusBar/Label_visible_mapMagvarLabel");
+        removeAndLog("StatusBar/Label_visible_mapPositionLabel");
+        removeAndLog("StatusBar/Label_visible_mapRenderStatusLabel");
+        removeAndLog("StatusBar/Label_visible_mapVisibleLabel");
+        removeAndLog("StatusBar/Label_visible_timeLabel");
+        removeAndLog("StatusBar/Label_visible_timeZoneLabel");
+        removeAndLog("StatusBar/TimeType");
+        removeAndLog("Map/DetailLevel2");
+        removeAndLog("Map/DetailLevelText2");
+      }
+
+      if(optionsVersion <= Version("3.2.4.beta"))
+      {
+        removeAndLog("OptionsDialog/Widget_checkBoxOptionsStartupLoadSearch");
+        removeAndLog("OptionsDialog/Widget_checkBoxOptionsFreetype");
       }
 
       qInfo() << Q_FUNC_INFO << "Clearing all essential messages since version differs";

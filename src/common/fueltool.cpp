@@ -83,7 +83,7 @@ QString FuelTool::fuelWeightVol(opts::UnitFuelAndWeight unitFuelAndWeight, float
                // liter
                arg(gallonToLiter(fromLbsToGal(jetfuel, valueLbsGal)), 0, 'f', 0).arg(Unit::getSuffixFuelVolLiter());
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString FuelTool::weightVolLocal(float valueLbsGal) const
@@ -106,7 +106,7 @@ QString FuelTool::weightVolOther(float valueLbsGal) const
         return fuelWeightVol(opts::FUEL_WEIGHT_GAL_LBS, valueLbsGal);
     }
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString FuelTool::flowWeightVolLocal(float valueLbsGal) const

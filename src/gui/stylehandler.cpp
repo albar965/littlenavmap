@@ -21,6 +21,7 @@
 #include "common/constants.h"
 #include "gui/application.h"
 #include "gui/palettesettings.h"
+#include "gui/simplewaitdialog.h"
 #include "settings/settings.h"
 
 #include <QStyle>
@@ -35,11 +36,18 @@
 #include <QWindow>
 #include <QStringBuilder>
 #include <QStyleHints>
+#include <QToolTip>
+#include <QToolBar>
+#include <QAbstractButton>
+#include <QPushButton>
+#include <QToolButton>
+#include <QMenuBar>
 
 const QLatin1String StyleHandler::STYLE_FUSION("Fusion");
 const QLatin1String StyleHandler::STYLE_DARK("Dark");
 const QLatin1String StyleHandler::STYLE_WINDOWSVISTA("windowsvista");
 const QLatin1String StyleHandler::STYLE_WINDOWS("Windows");
+const QLatin1String StyleHandler::STYLE_MACOS("macOS");
 
 const static QLatin1String STYLE_COLOR_GROUP("StyleColors");
 
@@ -119,36 +127,18 @@ StyleHandler::StyleHandler(QMainWindow *mainWindowParam)
   // Send void styleChanged() on palette changes
   connect(atools::gui::Application::applicationInstance(), &atools::gui::Application::paletteChanged, this, &StyleHandler::paletteChanged);
 
-  QString fusionStyleSheet(
-    "QTabBar::close-button { image: url(:/littlenavmap/resources/icons/close.svg); } "
-    "QTabBar::close-button:hover { image: url(:/littlenavmap/resources/icons/close_hover.svg); }"
-
-    // Separator lines =================
-    // "QFrame[frameShape=\"4\"], QFrame[frameShape=\"5\"] { color: #b8b8b8; }"
-    );
-
-  // Override checked menu items style with icons for windows
-#if defined(Q_OS_WIN32)
-  QString vistaStyleSheet =
-    "QMenu::icon:checked:enabled { background: #90c8f6; border: 2px solid #90c8f6; border-radius: 2px; }"
-    "QMenu::icon:checked:disabled { background: #90c8f6; border: 2px solid #90c8f6; border-radius: 2px; }"
-    // "QMenu::icon:unchecked:enabled { background: lightgray; border: 2px solid lightgray; border-radius: 2px; }"
-    // "QMenu::icon:unchecked:disabled { background: lightgray; border: 2px solid lightgray; border-radius: 2px; }"
-    // "QMenu::item:checked { border-color: lightgray; background: #6f6fda; color: white; }"
-    "QMenu::item:selected { border-color: #91c9f7; background: #91c9f7; color: black; }"
-    "QMenu::item { padding: 2px 2px; }";
-#else
-  QString vistaStyleSheet;
-#endif
-
   // Collect names and palettes from all system styles ===================================
-  for(const QString& styleName : QStyleFactory::keys())
+  const QStringList keys = QStyleFactory::keys();
+  for(const QString& styleName : keys)
   {
     qDebug() << Q_FUNC_INFO << "Found style" << styleName;
     const QStyle *style = QStyleFactory::create(styleName);
 
     if(style != nullptr)
     {
+      if(styleName == STYLE_WINDOWS || styleName == STYLE_WINDOWSVISTA || styleName == STYLE_MACOS)
+        continue;
+
       if(styleName == STYLE_FUSION)
       {
         // Try to load fusion palette settings from a ini file in settings
@@ -175,13 +165,11 @@ StyleHandler::StyleHandler(QMainWindow *mainWindowParam)
           stylePalette = brightFusionPalette;
         }
 
-        styleDescriptions.append(StyleDescription(styleName, styleName, fusionStyleSheet, stylePalette, false /* dark */));
+        styleDescriptions.append(StyleDescription(styleName, styleName, QString(), stylePalette, false /* dark */));
         fusionStyleIndex = styleDescriptions.size() - 1;
       }
-      else if(styleName == STYLE_WINDOWSVISTA || styleName == STYLE_WINDOWS)
-        styleDescriptions.append(StyleDescription(styleName, styleName, vistaStyleSheet, false /* dark */));
       else
-        styleDescriptions.append(StyleDescription(styleName, styleName, QStringLiteral(), false /* dark */));
+        styleDescriptions.append(StyleDescription(styleName, styleName, QString(), false /* dark */));
 
       delete style;
     }
@@ -211,68 +199,20 @@ StyleHandler::StyleHandler(QMainWindow *mainWindowParam)
     PaletteSettings(lnm::DARKSTYLE_INI, STYLE_COLOR_GROUP).loadPalette(darkPalette);
   }
 
-  // Add stylesheet for better checkbox radio button and toolbutton visibility
-  QString darkStyleSheet(
-    // Menu item separator ===============
-    QStringLiteral("QMenu::separator { background-color: %1; }").arg(darkPalette.color(QPalette::Light).name()) %
-
-    // Toolbutton checked background ===============
-    QStringLiteral("QToolButton:checked { background-color: %1; }").arg(darkPalette.color(QPalette::Light).name()) %
-    QStringLiteral("QPushButton:checked { background-color: %1; }").arg(darkPalette.color(QPalette::Light).name()) %
-    QStringLiteral("QMenu::item:selected { border-color: lightgray; background: %1; }").arg(darkPalette.color(QPalette::Highlight).name()) %
-    QStringLiteral("QGroupBox {background-color: %2; }").arg(darkPalette.color(QPalette::Mid).name()) %
-
-    // Separator lines =================
-    // QStringLiteral("QFrame[frameShape=\"4\"], QFrame[frameShape=\"5\"] { color: #555555; }") %
-
-    // Menu padding ====================
-    "QMenu::item { padding: 2px 2px; }"
-
-    // Thicker frame for selected menu items with icons ====================
-    "QMenu::icon:checked:enabled { background: #808080; border: 2px solid darkgray; border-radius: 2px; }"
-    "QMenu::icon:checked:disabled { background: #808080; border: 2px solid dimgray; border-radius: 2px; }"
-
-    // Checkbox images ====================
-    "QCheckBox::indicator:checked { image: url(:/littlenavmap/resources/icons/checkbox_dark_checked.png); }"
-    "QCheckBox::indicator:checked:!enabled { image: url(:/littlenavmap/resources/icons/checkbox_dark_checked_disabled.png); }"
-
-    "QCheckBox::indicator:unchecked { image: url(:/littlenavmap/resources/icons/checkbox_dark_unchecked.png); }"
-    "QCheckBox::indicator:unchecked:!enabled { image: url(:/littlenavmap/resources/icons/checkbox_dark_unchecked_disabled.png); }"
-
-    // Tree view checkboxes ====================
-    "QTreeView::indicator:checked {image: url(:/littlenavmap/resources/icons/checkbox_dark_checked.png);}"
-    "QTreeView::indicator:checked:!enabled {image: url(:/littlenavmap/resources/icons/checkbox_dark_checked_disabled.png);}"
-
-    "QTreeView::indicator:unchecked {image: url(:/littlenavmap/resources/icons/checkbox_dark_unchecked.png);}"
-    "QTreeView::indicator:unchecked:!enabled {image: url(:/littlenavmap/resources/icons/checkbox_dark_unchecked_disabled.png);}"
-
-    // Radio button images ====================
-    "QRadioButton::indicator:checked { image: url(:/littlenavmap/resources/icons/radiobutton_dark_checked.png); }"
-    "QRadioButton::indicator:checked:!enabled { image: url(:/littlenavmap/resources/icons/radiobutton_dark_checked_disabled.png); }"
-
-    "QRadioButton::indicator:unchecked { image: url(:/littlenavmap/resources/icons/radiobutton_dark_unchecked.png); }"
-    "QRadioButton::indicator:unchecked:!enabled { image: url(:/littlenavmap/resources/icons/radiobutton_dark_unchecked_disabled.png); }"
-
-#if !defined(Q_OS_MACOS)
-    // Night mode shows bright tab bars with this change in macOS
-    "QTabBar::close-button { image: url(:/littlenavmap/resources/icons/close_dark.svg); }"
-    "QTabBar::close-button:hover { image: url(:/littlenavmap/resources/icons/close_dark_hover.svg); }"
-#endif
-    );
-
-  styleDescriptions.append(StyleDescription(STYLE_DARK, STYLE_FUSION, darkStyleSheet, darkPalette, true /* dark */));
+  styleDescriptions.append(StyleDescription(STYLE_DARK, STYLE_FUSION, QString(), darkPalette, true /* dark */));
   darkStyleIndex = styleDescriptions.size() - 1;
 }
 
 StyleHandler::~StyleHandler()
 {
   ATOOLS_DELETE(styleActionGroup);
+  ATOOLS_DELETE_LOG(currentStyle);
 }
 
-void StyleHandler::logPalette(const QPalette& palette) const
+void StyleHandler::logPalette(const QPalette& palette)
 {
   qDebug() << "Palette =========================================";
-
+  qDebug() << "Active ====================";
   qDebug() << Q_FUNC_INFO << "Window" << palette.color(QPalette::Active, QPalette::Window).name(QColor::HexRgb)
            << "WindowText" << palette.color(QPalette::Active, QPalette::WindowText).name(QColor::HexRgb)
            << "Base" << palette.color(QPalette::Active, QPalette::Base).name(QColor::HexRgb)
@@ -286,6 +226,33 @@ void StyleHandler::logPalette(const QPalette& palette) const
            << "Button" << palette.color(QPalette::Active, QPalette::Button).name(QColor::HexRgb)
            << "ButtonText" << palette.color(QPalette::Active, QPalette::ButtonText).name(QColor::HexRgb)
            << "BrightText" << palette.color(QPalette::Active, QPalette::BrightText).name(QColor::HexRgb);
+
+  qDebug() << "Inactive ====================";
+  qDebug() << Q_FUNC_INFO << "Window" << palette.color(QPalette::Inactive, QPalette::Window).name(QColor::HexRgb)
+           << "WindowText" << palette.color(QPalette::Inactive, QPalette::WindowText).name(QColor::HexRgb)
+           << "Base" << palette.color(QPalette::Inactive, QPalette::Base).name(QColor::HexRgb)
+           << "AlternateBase" << palette.color(QPalette::Inactive, QPalette::AlternateBase).name(QColor::HexRgb);
+
+  qDebug() << Q_FUNC_INFO << "ToolTipBase" << palette.color(QPalette::Inactive, QPalette::ToolTipBase).name(QColor::HexRgb)
+           << "ToolTipText" << palette.color(QPalette::Inactive, QPalette::ToolTipText).name(QColor::HexRgb)
+           << "PlaceholderText" << palette.color(QPalette::Inactive, QPalette::PlaceholderText).name(QColor::HexRgb);
+
+  qDebug() << Q_FUNC_INFO << "Text" << palette.color(QPalette::Inactive, QPalette::Text).name(QColor::HexRgb)
+           << "Button" << palette.color(QPalette::Inactive, QPalette::Button).name(QColor::HexRgb)
+           << "ButtonText" << palette.color(QPalette::Inactive, QPalette::ButtonText).name(QColor::HexRgb)
+           << "BrightText" << palette.color(QPalette::Inactive, QPalette::BrightText).name(QColor::HexRgb);
+}
+
+void StyleHandler::applyCurrentStyleInitial()
+{
+  applyCurrentStyle(true /* initial */);
+  updateMenuStatus();
+}
+
+void StyleHandler::initStyle()
+{
+  // Application takes ownership
+  QApplication::setStyle(QStyleFactory::create(STYLE_FUSION));
 }
 
 QString StyleHandler::getCurrentGuiStyleDisplayName() const
@@ -317,6 +284,99 @@ bool StyleHandler::isGuiStyleAnyFusion() const
 {
   const QString& name = styleDescriptions.at(styleIndex()).getStyleName();
   return name == STYLE_FUSION || name == STYLE_DARK;
+}
+
+void StyleHandler::applyMenuStyleSheet(QMenu *menu, QString menuStylesheet) const
+{
+  if(menu != nullptr)
+  {
+    if(menuStylesheet.isEmpty())
+      menuStylesheet = buildMenuStyleSheet();
+
+#ifdef DEBUG_INFORMATION
+    qDebug() << Q_FUNC_INFO << menu->objectName() << menu->title();
+#endif
+
+    // Tool bar menu button =====================================
+    menu->setStyleSheet(menuStylesheet);
+    menu->setPalette(QApplication::palette());
+  }
+}
+
+void StyleHandler::applyStyleSheet(QWidget *parentWidget) const
+{
+#ifdef DEBUG_INFORMATION
+  qDebug() << Q_FUNC_INFO << isGuiStyleAnyFusion();
+#endif
+
+  QString menuStylesheet = buildMenuStyleSheet();
+
+  // Get all toolbars and widgets to the respective actions
+  if(parentWidget != nullptr)
+  {
+    const QList<QToolBar *> toolBars = parentWidget->findChildren<QToolBar *>();
+    for(QToolBar *toolBar : toolBars)
+    {
+#ifdef DEBUG_INFORMATION
+      qDebug() << Q_FUNC_INFO << toolBar->objectName();
+#endif
+
+      // All toolbar actions =====================================
+      const QList<QAction *> actions = toolBar->actions();
+      for(QAction *action : actions)
+      {
+#ifdef DEBUG_INFORMATION
+        qDebug() << Q_FUNC_INFO << ".." << action->objectName() << action->text();
+#endif
+        QWidget *widgetForAction = toolBar->widgetForAction(action);
+
+        QToolButton *toolButton = dynamic_cast<QToolButton *>(widgetForAction);
+        if(toolButton != nullptr)
+        {
+#ifdef DEBUG_INFORMATION
+          qDebug() << Q_FUNC_INFO << "...." << toolButton->objectName() << toolButton->text();
+#endif
+          applyMenuStyleSheet(toolButton->menu(), menuStylesheet);
+        }
+      }
+    }
+
+    // Set style to all menus =================================================
+    const QList<QMenu *> menus = parentWidget->findChildren<QMenu *>();
+    for(QMenu *menu : menus)
+      applyMenuStyleSheet(menu, menuStylesheet);
+  }
+
+#ifdef DEBUG_INFORMATION
+  qDebug() << Q_FUNC_INFO << "done";
+#endif
+}
+
+QString StyleHandler::buildMenuStyleSheet() const
+{
+  if(isGuiStyleAnyFusion())
+  {
+    // Build stylesheet with colors
+    // Limit to QAbstractButton to avoid changing the menu items
+    QPalette palette = QGuiApplication::palette();
+
+    if(isGuiStyleDark())
+    {
+      return
+        // Menu item separator ===============
+        QStringLiteral("QMenu::separator { background-color: %1; }").arg(palette.color(QPalette::Light).name()) %
+        QStringLiteral("QMenu::item:selected { border-color: lightgray; background: %1; }").
+        arg(palette.color(QPalette::Highlight).name()) %
+        // Menu padding (internal) ====================
+        "QMenu::item { padding: 3px 3px; margin-left: 3px; }"
+
+        // Thicker frame for selected menu items with icons ====================
+        "QMenu::icon:checked:enabled { background: #808080; border: 1px solid darkgray; border-radius: none; }"
+        "QMenu::icon:checked:disabled { background: #808080; border: 1px solid dimgray; border-radius: none; }";
+    }
+  }
+
+  return QString();
 }
 
 int StyleHandler::styleIndex() const
@@ -382,10 +442,7 @@ void StyleHandler::menuItemAutoTriggered()
 {
   automaticStyle = menuItemAuto->isChecked();
   updateMenuStatus();
-
-  QGuiApplication::setOverrideCursor(Qt::WaitCursor);
-  applyCurrentStyle();
-  QGuiApplication::restoreOverrideCursor();
+  applyStyleInternal();
 }
 
 void StyleHandler::menuItemTriggered()
@@ -395,18 +452,20 @@ void StyleHandler::menuItemTriggered()
   if(action != nullptr && currentStyleIndex != action->data().toInt())
   {
     currentStyleIndex = action->data().toInt();
-    QGuiApplication::setOverrideCursor(Qt::WaitCursor);
-    applyCurrentStyle();
-    QGuiApplication::restoreOverrideCursor();
+    applyStyleInternal();
   }
 }
 
 void StyleHandler::colorSchemeChanged(Qt::ColorScheme colorScheme)
 {
   qDebug() << Q_FUNC_INFO << colorScheme;
-  QGuiApplication::setOverrideCursor(Qt::WaitCursor);
-  applyCurrentStyle();
-  QGuiApplication::restoreOverrideCursor();
+  applyStyleInternal();
+}
+
+void StyleHandler::applyStyleInternal()
+{
+  atools::gui::SimpleWaitDialog simpleWaitDialog(mainWindow, tr("Applying style ..."));
+  applyCurrentStyle(false /* initial */);
 }
 
 void StyleHandler::paletteChanged(const QPalette&)
@@ -415,9 +474,9 @@ void StyleHandler::paletteChanged(const QPalette&)
     emit styleChanged();
 }
 
-void StyleHandler::applyCurrentStyle()
+void StyleHandler::applyCurrentStyle(bool initial)
 {
-  qDebug() << Q_FUNC_INFO << "index" << currentStyleIndex;
+  qDebug() << Q_FUNC_INFO << "index" << currentStyleIndex << "automaticStyle" << automaticStyle;
 
   // Avoid recursion through palette signal when applying style
   applyingStyle = true;
@@ -425,32 +484,69 @@ void StyleHandler::applyCurrentStyle()
   const StyleDescription& styleDescription = styleDescriptions.at(styleIndex());
   emit preStyleChange();
 
+  if(initial)
+    atools::gui::Application::showSplashScreenMessage(tr("Applying style ... "));
+
   // Ownership of the style object is transferred to QApplication
   QStyle *style = QStyleFactory::create(styleDescription.getStyleName());
 
-  if(style != nullptr)
+  if(style != nullptr && (!automaticStyle || !initial))
   {
-    QApplication::setStyle(style);
+    qDebug() << Q_FUNC_INFO << "setStyle()" << "automaticStyle" << automaticStyle << "initial" << initial
+             << "name" << style->name() << "display name" << styleDescription.getDisplayName();
+
+    // Sets the widget's GUI style to style. The ownership of the style object is not transferred
+    mainWindow->setStyle(style);
+    ATOOLS_DELETE_LOG(currentStyle);
+    currentStyle = style;
 
     // Set palette sends a signal which is blocked above in paletteChanged()
+    QPalette palette;
     if(automaticStyle)
       // Unchanged system palette
-      QApplication::setPalette(systemPalette);
+      palette = systemPalette;
     else
     {
       if(styleDescription.isPaletteValid())
-        QApplication::setPalette(styleDescription.getPalette());
+        palette = styleDescription.getPalette();
       else
-        QApplication::setPalette(style->standardPalette());
+        palette = style->standardPalette();
     }
+
+    qDebug() << Q_FUNC_INFO << "setPalette()";
+    QApplication::setPalette(palette);
+    QToolTip::setPalette(palette);
+    mainWindow->setPalette(palette);
+    logPalette(palette);
   }
   else
     qWarning() << Q_FUNC_INFO << "Style is null" << styleDescription.getStyleName();
 
-  atools::gui::Application::applicationInstance()->setStyleSheet(styleDescription.getStylesheet());
-
   // Need to clear due to Qt bug
   QPixmapCache::clear();
+
+#if defined(Q_OS_WIN32)
+  // Workaround for Windows using automatic style and dark. Avoid dark links and blue alternate base.
+  if(QApplication::styleHints()->colorScheme() == Qt::ColorScheme::Dark && automaticStyle)
+  {
+    qDebug() << Q_FUNC_INFO << "Is Dark";
+    QPalette palette = QApplication::palette();
+    palette.setColor(QPalette::AlternateBase, palette.color(QPalette::Base).lighter(150));
+    palette.setColor(QPalette::Link, palette.color(QPalette::Link).lighter(150));
+    palette.setColor(QPalette::LinkVisited, palette.color(QPalette::LinkVisited).lighter(150));
+    QApplication::setPalette(palette);
+  }
+#elif defined(Q_OS_MACOS)
+  if(QApplication::styleHints()->colorScheme() == Qt::ColorScheme::Dark && automaticStyle)
+  {
+    qDebug() << Q_FUNC_INFO << "Is Dark";
+    QPalette palette = QApplication::palette();
+    palette.setColor(QPalette::AlternateBase, palette.color(QPalette::Base).lighter(150));
+    palette.setColor(QPalette::ToolTipText, palette.color(QPalette::WindowText));
+    QApplication::setPalette(palette);
+  }
+#endif
+
   applyingStyle = false;
 
   emit styleChanged();
@@ -498,11 +594,7 @@ void StyleHandler::restoreState()
     currentStyleIndex = -1;
 
     // Use Fusion on macOS since the Qt apple style is a mess
-#ifdef Q_OS_MACOS
     QString currentStyleName = STYLE_FUSION;
-#else
-    QString currentStyleName = QApplication::style()->objectName();
-#endif
     const QStringList keys = QStyleFactory::keys();
     for(const QString& styleName : keys)
     {
@@ -531,7 +623,4 @@ void StyleHandler::restoreState()
     else
       qDebug() << Q_FUNC_INFO << "Default style" << currentStyleName;
   }
-
-  applyCurrentStyle();
-  updateMenuStatus();
 }

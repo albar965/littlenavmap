@@ -101,7 +101,8 @@ LogdataDialog::LogdataDialog(QWidget *parent, ld::LogdataDialogMode mode)
     ui->labelFuelUsed->setVisible(false);
     ui->labelFuelUnits->setVisible(false);
     ui->labelFuelGrossweight->setVisible(false);
-    ui->lineFuelWeight->setVisible(false);
+    ui->groupBoxWeight->setVisible(false);
+    ui->groupBoxTrail->setVisible(false);
 
     ui->labelAttachedPlan->setVisible(false);
     ui->pushButtonAttachedPlanOpen->setVisible(false);
@@ -342,7 +343,7 @@ void LogdataDialog::airportUpdated(QLineEdit *lineEdit, QLabel *label)
       if(!airports.isEmpty())
         label->setText(tr("%1,   elevation %2%3").
                        arg(airports.constFirst().name, Unit::altFeet(airports.constFirst().position.getAltitude()),
-                           airports.size() > 1 ? tr(" (more found)") : QStringLiteral()));
+                           airports.size() > 1 ? tr(" (more found)") : QString()));
       else
         label->setText(atools::util::HtmlBuilder::errorMessage(tr("No airport found.").arg(ident)));
     }
@@ -495,6 +496,8 @@ void LogdataDialog::valueDateTime(QDateTimeEdit *edit, const QString& name) cons
 {
   QDateTime dateTime = record->valueDateTime(name);
   edit->setDateTime(dateTime.isValid() ? dateTime : QDateTime::currentDateTime());
+  edit->setProperty("wasNull", !dateTime.isValid());
+  edit->setProperty("initial", edit->dateTime());
 }
 
 void LogdataDialog::dialogToRecord()
@@ -523,6 +526,13 @@ void LogdataDialog::dialogToRecord()
   helper.dialogToRecordFuel(ui->spinBoxFuelBlock, "block_fuel", nullptr, Unit::fuelLbsGallonF, fuelAsVolume); // double
   helper.dialogToRecordFuel(ui->spinBoxFuelTrip, "trip_fuel", nullptr, Unit::fuelLbsGallonF, fuelAsVolume); // double
   helper.dialogToRecordFuel(ui->spinBoxFuelUsed, "used_fuel", nullptr, Unit::fuelLbsGallonF, fuelAsVolume); // double
+  if(fuelAsVolume && editMode != ld::EDIT_MULTIPLE)
+  {
+    // Logbook always keeps pounds - convert from gallons
+    bool jetfuel = ui->comboBoxFuelType->currentIndex();
+    for(const char *name : {"block_fuel", "trip_fuel", "used_fuel"})
+      record->setValue(name, atools::geo::fromGalToLbs(jetfuel, record->valueFloat(name)));
+  }
   helper.dialogToRecordInt(ui->spinBoxFuelGrossweight, "grossweight", nullptr, Unit::weightLbsF); // double
 
   helper.dialogToRecordInt(ui->comboBoxFuelType, "is_jetfuel", ui->checkBoxFuelType); // int
@@ -532,10 +542,17 @@ void LogdataDialog::dialogToRecord()
   helper.dialogToRecordInt(ui->spinBoxFlightDistanceFlown, "distance_flown", nullptr, Unit::distNmF); // double
 
   // Date and time ========================================================
-  helper.dialogToRecordDateTime(ui->dateTimeEditDepartureDateTimeReal, "departure_time", nullptr, true /* local */); // varchar(100)
-  helper.dialogToRecordDateTime(ui->dateTimeEditDepartureDateTimeSim, "departure_time_sim", nullptr, false /* local */); // varchar(100)
-  helper.dialogToRecordDateTime(ui->dateTimeEditDestinationDateTimeReal, "destination_time", nullptr, true /* local */); // varchar(100)
-  helper.dialogToRecordDateTime(ui->dateTimeEditDestinationDateTimeSim, "destination_time_sim", nullptr, false /* local */); // varchar(100)
+  auto dateChanged = [](const QDateTimeEdit *edit) -> bool {
+    return !edit->property("wasNull").toBool() || edit->dateTime() != edit->property("initial").toDateTime();
+  };
+  if(dateChanged(ui->dateTimeEditDepartureDateTimeReal))
+    helper.dialogToRecordDateTime(ui->dateTimeEditDepartureDateTimeReal, "departure_time", nullptr, true /* local */); // varchar(100)
+  if(dateChanged(ui->dateTimeEditDepartureDateTimeSim))
+    helper.dialogToRecordDateTime(ui->dateTimeEditDepartureDateTimeSim, "departure_time_sim", nullptr, false /* local */); // varchar(100)
+  if(dateChanged(ui->dateTimeEditDestinationDateTimeReal))
+    helper.dialogToRecordDateTime(ui->dateTimeEditDestinationDateTimeReal, "destination_time", nullptr, true /* local */); // varchar(100)
+  if(dateChanged(ui->dateTimeEditDestinationDateTimeSim))
+    helper.dialogToRecordDateTime(ui->dateTimeEditDestinationDateTimeSim, "destination_time_sim", nullptr, false /* local */); // varchar(100)
 
   // Runways ============================================================
   helper.dialogToRecordStr(ui->lineEditDepartureRunway, "departure_runway");
@@ -714,12 +731,16 @@ void LogdataDialog::updateAttachementWidgets()
 
 void LogdataDialog::saveState() const
 {
-  atools::gui::WidgetState(lnm::LOGDATA_EDIT_ADD_DIALOG).save({this, ui->tabWidgetLogbook});
+  atools::gui::WidgetState state(lnm::LOGDATA_EDIT_ADD_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save({this, ui->tabWidgetLogbook});
 }
 
 void LogdataDialog::restoreState()
 {
-  atools::gui::WidgetState(lnm::LOGDATA_EDIT_ADD_DIALOG).restore({this, ui->tabWidgetLogbook});
+  atools::gui::WidgetState state(lnm::LOGDATA_EDIT_ADD_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore({this, ui->tabWidgetLogbook});
 }
 
 void LogdataDialog::planOpenClicked()

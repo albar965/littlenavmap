@@ -78,7 +78,7 @@ public:
 
   /* Default file dialogs for opening and saving.
    *  Offers the INI format as alternative if oldFormat is not null. */
-  QString saveAsFileDialog(const QString& filepath, bool *oldFormat = nullptr) const;
+  QString saveAsFileDialog(const QString& filepath) const;
   QString openFileDialog() const;
 
   /* Ask user if data can be deleted when quitting.
@@ -183,6 +183,8 @@ public:
   /* Update tooltips showing the file path. Set "setToolTipsVisible" for menu always to true */
   void updateMenuTooltips();
 
+  void fontChanged();
+
 signals:
   /* Sent if performance or wind has changed */
   void aircraftPerformanceChanged(const atools::fs::perf::AircraftPerf *perf);
@@ -250,6 +252,8 @@ private:
   void updateTabTiltle();
 
   void windText(atools::util::HtmlBuilder& html, const QString& label, float windSpeed, float windDirection, float headWind) const;
+
+  void updateTextBrowserFontSizes();
 
   MainWindow *mainWindow;
 

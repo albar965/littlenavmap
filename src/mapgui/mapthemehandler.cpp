@@ -141,7 +141,7 @@ void MapThemeHandler::loadThemes()
         for(auto conflictIt = conflictSourceDirKeys.begin(); conflictIt != conflictSourceDirKeys.end(); ++conflictIt)
         {
           auto foundIt = sourceDirs.constFind(*conflictIt);
-          while(foundIt != sourceDirs.end() && foundIt.key() == *conflictIt)
+          while(foundIt != sourceDirs.constEnd() && foundIt.key() == *conflictIt)
           {
             otherThemes.append(foundIt.value());
             ++foundIt;
@@ -152,7 +152,7 @@ void MapThemeHandler::loadThemes()
         QStringList otherDgmlFilepaths;
         for(const MapTheme& t : otherThemes)
           otherDgmlFilepaths.append(t.displayPath());
-        otherDgmlFilepaths.removeAll(QStringLiteral());
+        otherDgmlFilepaths.removeAll(QString());
         otherDgmlFilepaths.removeDuplicates();
 
         QStringList otherDgmlFilepathsText;
@@ -259,7 +259,7 @@ void MapThemeHandler::loadThemes()
 
       // Collect all keys and insert with empty value
       for(const QString& key : std::as_const(theme.keys))
-        mapThemeKeys.insert(key, QStringLiteral());
+        mapThemeKeys.insert(key, QString());
     }
     else
       qInfo() << Q_FUNC_INFO << "Theme" << theme.theme << "not visible";
@@ -288,6 +288,8 @@ void MapThemeHandler::loadThemes()
   // Fall back to first if default OSM was not found
   if(!defaultTheme.isValid() && !themes.isEmpty())
     defaultTheme = themes.constFirst();
+
+  savedTheme = defaultTheme;
 }
 
 void MapThemeHandler::showThemeLoadingErrors()
@@ -339,7 +341,7 @@ QString MapThemeHandler::currentThemeId() const
   if(actionGroupMapTheme->checkedAction() == nullptr)
   {
     qWarning() << Q_FUNC_INFO << "checkedAction is null";
-    return QStringLiteral();
+    return QString();
   }
   else
     return actionGroupMapTheme->checkedAction()->data().toString();
@@ -428,7 +430,7 @@ void MapThemeHandler::restoreState()
   atools::settings::Settings& settings = atools::settings::Settings::instance();
 
   // Load Current theme ===================================================
-  QString themeId = defaultTheme.getThemeId();
+  QString themeId = defaultTheme.getId();
   if(settings.contains(lnm::MAP_THEME) && getTheme(settings.valueStr(lnm::MAP_THEME)).isValid())
     // Restore map theme selection
     themeId = settings.valueStr(lnm::MAP_THEME);
@@ -618,7 +620,7 @@ MapTheme MapThemeHandler::loadTheme(const QFileInfo& dgml)
   qDebug() << Q_FUNC_INFO << theme;
 #endif
 
-  theme.sourceDirs.removeAll(QStringLiteral());
+  theme.sourceDirs.removeAll(QString());
   theme.sourceDirs.sort();
   return theme;
 }
@@ -705,6 +707,7 @@ void MapThemeHandler::setupMapThemesUi()
   // Map themes =========================================
   delete toolButtonMapTheme;
   toolButtonMapTheme = new QToolButton(ui->toolBarMapOptions);
+  toolButtonMapTheme->setObjectName(QStringLiteral("toolButtonMapTheme"));
 
   // Create and add toolbar button =====================================
   toolButtonMapTheme->setIcon(QIcon(":/littlenavmap/resources/icons/map.svg"));
@@ -752,7 +755,7 @@ void MapThemeHandler::setupMapThemesUi()
   for(const MapTheme& theme : std::as_const(themes))
   {
     // Check if offline map come after online and add separators
-    if(!theme.isOnline() && online)
+    if(theme.isOffline() && online)
     {
       // Add separator between online and offline maps
       ui->menuViewTheme->addSeparator();
@@ -794,7 +797,7 @@ void MapThemeHandler::setupMapThemesUi()
     action->setActionGroup(actionGroupMapTheme);
 
     // Attach theme name for theme in MapThemeHandler
-    action->setData(theme.getThemeId());
+    action->setData(theme.getId());
     action->setShortcut(theme.getShortcut());
 
     buttonMenu->addAction(action);
@@ -844,53 +847,61 @@ void MapThemeHandler::changeMapTheme()
     qDebug() << Q_FUNC_INFO << "Falling back to default theme due to invalid index" << themeId;
     // No theme for index found - use default OSM
     theme = defaultTheme;
-    themeId = theme.getThemeId();
+    themeId = theme.getId();
   }
 
   // Check if theme needs API keys, usernames or tokens ======================================
-  if(theme.hasKeys())
+  // Check if all required values are set
+  bool allKeysSet = true;
+  for(const QString& key : theme.getKeys())
   {
-    // Check if all required values are set
-    bool allValid = true;
-    for(const QString& key : theme.getKeys())
+    if(mapThemeKeys.value(key).isEmpty())
     {
-      if(mapThemeKeys.value(key).isEmpty())
-      {
-        allValid = false;
-        break;
-      }
-    }
-
-    if(!allValid)
-    {
-      // One or more keys are not present or empty - show info dialog =================================
-      // Fetch all keys for map theme
-      QString url;
-      if(!theme.getUrlRef().isEmpty())
-        url = tr("<p>Click here to create an account: <a href=\"%1\">%2</a></p>").
-              arg(theme.getUrlRef(), theme.getUrlName().isEmpty() ? tr("Link") : theme.getUrlName());
-
-      atools::gui::Dialog(mainWindow).
-      showInfoMsgBox(lnm::ACTIONS_SHOW_MAPTHEME_REQUIRES_KEY,
-                     tr("<p>The map theme \"%1\" requires additional information.</p>"
-                          "<p>You have to create an user account at the related website and then create an username, an access key or a token.<br/>"
-                          "Most of these services offer a free plan for hobbyists.</p>"
-                          "<p>Then go to menu \"Tools\" -> \"Options\" and to page \"Map Theme Keys\" in Little Navmap and "
-                            "enter the information for the key(s) below:</p>"
-                            "<ul><li>%2</li></ul>"
-                              "<p>The map will not show correctly until this is done.</p>%3").
-                     arg(theme.getName(), theme.getKeys().join(tr("</li><li>")), url),
-                     tr("Do not &show this dialog again."));
+      allKeysSet = false;
+      break;
     }
   }
 
-  qDebug() << Q_FUNC_INFO << themeId << theme;
+  if(!allKeysSet)
+  {
+    // One or more keys are not present or empty - show info dialog =================================
+    // Fetch all keys for map theme
+    QString url;
+    if(!theme.getUrlRef().isEmpty())
+      url = tr("<p style='white-space:pre'>Click here to create an account or to request a key:<br/>"
+               "<a href=\"%1\"><b><big>%2</big></b></a></p>").
+            arg(theme.getUrlRef(), theme.getUrlName().isEmpty() ? tr("Link") : theme.getUrlName());
 
-  mapWidget->setTheme(theme);
-  if(NavApp::getMapPaintWidgetWeb() != nullptr)
-    NavApp::getMapPaintWidgetWeb()->setTheme(theme);
+    atools::gui::Dialog(mainWindow).information(
+      tr("<p>The map theme \"%1\" requires additional information.</p>"
+           "<p>You have to create an account at the related website and then create an username, "
+             "an access key, API key or a token.<br/>"
+             "Most of these services offer a free plan, while others require a small fee.</p>"
+             "<p>Then go to menu \"Tools\" -> \"Options\" and to page \"Map Theme Keys\" in Little Navmap and "
+               "enter the information for the key or keys below:</p>"
+               "<ul><li>%2</li></ul>"
+                 "<p>You cannot use the map until this is done.</p>%3").
+      arg(theme.getName(), theme.getKeys().join(tr("</li><li>")), url));
 
-  NavApp::setStatusMessage(tr("Map theme changed to %1.").arg(actionGroupMapTheme->checkedAction()->text()));
+    changeMapThemeActions(savedTheme.getId());
+
+    mapWidget->setTheme(savedTheme);
+    if(NavApp::getMapPaintWidgetWeb() != nullptr)
+      NavApp::getMapPaintWidgetWeb()->setTheme(savedTheme);
+
+    NavApp::setStatusMessage(tr("Map theme reverted to %1.").arg(actionGroupMapTheme->checkedAction()->text()));
+  }
+  else
+  {
+    qDebug() << Q_FUNC_INFO << themeId << theme;
+
+    savedTheme = theme;
+    mapWidget->setTheme(theme);
+    if(NavApp::getMapPaintWidgetWeb() != nullptr)
+      NavApp::getMapPaintWidgetWeb()->setTheme(theme);
+
+    NavApp::setStatusMessage(tr("Map theme changed to %1.").arg(actionGroupMapTheme->checkedAction()->text()));
+  }
 }
 
 void MapThemeHandler::changeMapProjection()
@@ -944,7 +955,7 @@ void MapThemeHandler::optionsChanged(const optc::OptionChangeFlags& changeFlags)
     if(!getTheme(curThemeId).isValid())
     {
       // Assign the default theme if the current one was removed
-      curThemeId = defaultTheme.getThemeId();
+      curThemeId = defaultTheme.getId();
       NavApp::getMapWidgetGui()->setTheme(defaultTheme);
 
       if(NavApp::getMapPaintWidgetWeb() != nullptr)
@@ -1003,14 +1014,14 @@ void MapThemeHandler::validateMapThemeDirectories(QWidget *parent)
     msg.append(atools::checkDirMsg(mapThemeUserDir()));
 
   // Remove empty error messages
-  msg.removeAll(QStringLiteral());
+  msg.removeAll(QString());
 
   if(!msg.isEmpty())
     atools::gui::Dialog::warning(parent, tr("Base path(s) for map themes not found.\n%1\n\n"
                                             "Go to menu \"Tools\" -> \"Options\" and then to page \"Map Themes\". "
                                             "Clear the input field \"Directory for additional map themes\" "
                                             "with the wrong path to disable themes or "
-                                            "click \"Select Themes Directory\" and select the correct folder.",
+                                            "click \"Select Directory\" and select the correct folder.",
                                             "Syncronize with texts in menu and options dialog").arg(msg.join(tr(",\n"))));
 }
 
@@ -1023,7 +1034,7 @@ void MapThemeHandler::resetToDefault()
   const QList<QAction *> actions = toolButtonMapTheme->menu()->actions();
   for(QAction *action : actions)
   {
-    if(action->data().toString() == defaultTheme.getThemeId())
+    if(action->data().toString() == defaultTheme.getId())
     {
       action->setChecked(true);
       break;

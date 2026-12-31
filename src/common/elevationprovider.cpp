@@ -32,7 +32,6 @@
 #include "common/constants.h"
 #endif
 
-
 #include <marble/GeoDataCoordinates.h>
 #include <marble/ElevationModel.h>
 
@@ -57,18 +56,21 @@ ElevationProvider::ElevationProvider(QObject *parent)
 
 ElevationProvider::~ElevationProvider()
 {
-  delete globeReader;
+  ATOOLS_DELETE_LOG(globeReader);
 }
 
 void ElevationProvider::clearCache()
 {
   if(isGlobeOfflineProvider())
+  {
+    QMutexLocker locker(&mutex);
     globeReader->clearCache();
+  }
 }
 
 void ElevationProvider::marbleUpdateAvailable()
 {
-  if(!isGlobeOfflineProvider())
+  if(!isGlobeOfflineProvider() && !NavApp::isShuttingDown())
     emit updateAvailable();
 }
 
@@ -162,7 +164,6 @@ void ElevationProvider::getElevationsMeter(atools::geo::LineString& elevations, 
   for(Pos& pos : elevations)
     // Limit ground altitude
     pos.setAltitude(std::min(pos.getAltitude(), ALTITUDE_LIMIT_METER));
-
 }
 
 bool ElevationProvider::isGlobeOfflineProvider() const
@@ -188,7 +189,10 @@ void ElevationProvider::optionsChanged(const optc::OptionChangeFlags& changeFlag
     updateReader(false /* startup */);
 
     if(isGlobeOfflineProvider())
+    {
+      QMutexLocker locker(&mutex);
       globeReader->setCacheMaxBytes(OptionData::instance().getCacheSizeMemoryProfileMb() * 1000000L);
+    }
   }
 }
 
@@ -230,7 +234,7 @@ void ElevationProvider::updateReader(bool startupParam)
 
         qDebug() << Q_FUNC_INFO << "Opening GLOBE files";
 
-        if(!globeReader->openFiles())
+        if(!globeReader->collectFileNames())
         {
           delete globeReader;
           globeReader = nullptr;
@@ -253,7 +257,6 @@ void ElevationProvider::updateReader(bool startupParam)
 void ElevationProvider::showErrors()
 {
   const QString& path = OptionData::instance().getOfflineElevationPath();
-  bool useOffline = OptionData::instance().getFlags().testFlag(opts::CACHE_USE_OFFLINE_ELEVATION);
 
   // Show this warning at startup and when changing options
   if(warnOpenFiles)
@@ -264,20 +267,26 @@ void ElevationProvider::showErrors()
     // Warn outside the mutex lock to avoid deadlocks
     atools::gui::Dialog::warning(NavApp::getQMainWidget(),
                                  tr("GLOBE elevation data directory is not valid:<br/>\"%1\"<br/><br/>"
-                                    "Go to main menu -&gt; \"Tools\" -&gt; \"Options\" and then<br/>"
-                                    "to page \"Elevation Data\". Then click \"Select GLOBE Directory\" and<br/>"
+                                    "Go to menu \"Tools\" -&gt; \"Options\" and then<br/>"
+                                    "to page \"Elevation Data\". Then click \"Select Directory\" and<br/>"
                                     "select the correct place with the GLOBE elevation files.",
                                     "Keep instructions in sync with translated menus").arg(path));
+}
 
+void ElevationProvider::showOnlineNote()
+{
+  bool useOffline = OptionData::instance().getFlags().testFlag(opts::CACHE_USE_OFFLINE_ELEVATION);
   // Show this only on startup
   if(!useOffline && startup)
   {
 #ifndef DEBUG_INFORMATION_NO_STARTUP_MESSAGES
     QUrl url = atools::gui::HelpHandler::getHelpUrlWeb(lnm::helpOnlineInstallGlobeUrl, lnm::helpLanguageOnline());
     QString message = tr(
-      "<p>The online elevation data which is used by default for the elevation profile is limited and has some small issues.<br/>"
-      "Therefore, it is recommended to download and use the offline GLOBE elevation data which provides world wide coverage.</p>"
-      "<p>Go to the main menu -&gt; \"Tools\" -&gt; \"Options\" and then to page \"Elevation Data\" to add the GLOBE data.</p>"
+      "<p>The online elevation data which is used by default for the elevation profile is limited and has issues.<br/>"
+      "Therefore, it is strongly recommended to download and use the offline GLOBE elevation data which provides world wide "
+      "coverage and significantly faster calculation.</p>"
+      "<p>Go to the main menu -&gt; \"Tools\" -&gt; \"Options\" and then to page \"Elevation Data\". "
+        "Follow the instructions on the options page to add the GLOBE data.</p>"
         "<p><a href=\"%1\">Click here for more information in the Little Navmap online manual</a></p>",
       "Keep instructions in sync with translated menus").arg(url.toString());
 
@@ -285,4 +294,5 @@ void ElevationProvider::showErrors()
                                                                  tr("Do not &show this dialog again."));
 #endif
   }
+
 }

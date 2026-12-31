@@ -94,8 +94,11 @@ void MapPainterMark::render()
 {
   atools::util::PainterContextSaver saver(context->painter);
 
-  paintSearchCenterMarker();
-  paintHome();
+  if(context->objectDisplayTypes.testFlag(map::MARK_SEARCH_CENTER))
+    paintSearchCenterMarker();
+
+  if(context->objectDisplayTypes.testFlag(map::MARK_HOME))
+    paintHome();
 
   // Traffic patterns
   if(context->objectTypes.testFlag(map::MARK_PATTERNS))
@@ -148,10 +151,10 @@ void MapPainterMark::paintSearchCenterMarker()
   float x, y;
   if(wToS(mapPaintWidget->getSearchMarkPos(), x, y))
   {
-    context->painter->setPen(mapcolors::searchCenterBackPen);
+    context->painter->setPen(context->szPen(mapcolors::searchCenterBackPen));
     drawCross(painter, x, y, context->szF(context->symbolSizeAirport, 10.f));
 
-    context->painter->setPen(mapcolors::searchCenterFillPen);
+    context->painter->setPen(context->szPen(mapcolors::searchCenterFillPen));
     drawCross(painter, x, y, context->szF(context->symbolSizeAirport, 8.f));
   }
 }
@@ -189,6 +192,7 @@ void MapPainterMark::paintHighlights()
   {
     if(entry.departurePos.isValid())
       logIds.insert(entry.departure.id);
+
     if(entry.destinationPos.isValid())
       logIds.insert(entry.destination.id);
   }
@@ -263,10 +267,8 @@ void MapPainterMark::paintHighlights()
     if(wToS(posSize.first, x, y))
     {
       // Adjust to highlight size in options
-      float size = context->szF(context->symbolSizeHighlight, posSize.second);
-
       // Make radius a bit bigger and set minimum
-      float radius = std::max(size / 2.f * 1.4f, 6.f);
+      float radius = std::max(context->szF(context->symbolSizeHighlight, posSize.second), 6.f);
 
       if(!context->drawFast && !transparent)
       {
@@ -369,11 +371,11 @@ void MapPainterMark::paintHighlights()
   }
 
   // Draw highlights from the flight plan view =====================================================
-  if(mapLayer->isAirport())
-    radius = std::max(radius, static_cast<float>(mapLayer->getAirportSymbolSize()));
 
-  if(transparent)
-    radius *= 0.75f;
+  // Make circle size dependent on flight plan line width
+  radius = context->flags2.testFlag(opts2::MAP_ROUTE_TRANSPARENT) ?
+           context->szF(context->thicknessFlightplan, 10) :
+           context->szF(context->thicknessFlightplan, 7);
 
   atools::geo::LineString positions;
   const Route& route = NavApp::getRouteConst();
@@ -435,7 +437,7 @@ void MapPainterMark::paintLogEntries(const QList<map::MapLogbookEntry>& entries)
   painter->setBrush(Qt::NoBrush);
   context->szFont(context->textSizeRoute);
 
-  float minAltitude = std::numeric_limits<float>::max(), maxAltitude = std::numeric_limits<float>::min();
+  float minAltitude = std::numeric_limits<float>::max(), maxAltitude = std::numeric_limits<float>::lowest();
   // Collect visible feature parts ==========================================================================
   atools::fs::userdata::LogdataManager *logdataManager = NavApp::getLogdataManager();
   QList<const MapLogbookEntry *> visibleLogEntries, allLogEntries;
@@ -488,7 +490,7 @@ void MapPainterMark::paintLogEntries(const QList<map::MapLogbookEntry>& entries)
             {
               ageo::LineString lineString;
               for(const atools::fs::gpx::TrailPoint& point : points)
-                lineString.append(point.pos.asPos());
+                lineString.append(point.getPos());
 
               if(context->visibleAndResolves(lineString.boundingRect()))
                 visibleTrailGeometries.append(lineString);
@@ -641,11 +643,11 @@ void MapPainterMark::paintLogEntries(const QList<map::MapLogbookEntry>& entries)
         // text.append(atools::elideTextShort(entry->aircraftRegistration, 7));
         if(entry->distanceGcNm > 0.f)
           text.append(Unit::distNm(entry->distanceGcNm, true /* unit */, 20, true /* narrow */));
-        text.removeAll(QStringLiteral());
+        text.removeAll(QString());
 
         if(positions.size() >= 2)
         {
-          textPlacement.calculateTextAlongLines({positions.toLine()}, {text.join(tr(","))});
+          textPlacement.calculateTextAlongLine(positions.toLine(), {text.join(tr(","))});
           textPlacement.drawTextAlongLines();
         }
       }
@@ -890,6 +892,10 @@ void MapPainterMark::paintRangeMarkers()
 
         if(context->visibleAndResolves(rect))
         {
+          QList<QStringList> textList;
+          QPolygonF textPositionList;
+          painter->setBrush(Qt::transparent);
+
           // Draw all rings
           for(double radius : marker->ranges)
           {
@@ -909,13 +915,20 @@ void MapPainterMark::paintRangeMarkers()
 
               textPos.ry() += painter->fontMetrics().height() / 2 - painter->fontMetrics().descent();
 
-              painter->setPen(mapcolors::markerTextColor);
-              painter->setBackground(mapcolors::markerTextBackgroundColor);
-              painter->setBrush(mapcolors::markerTextBackgroundColor);
-
-              symbolPainter->textBoxF(painter, texts, painter->pen(), textPos.x(), textPos.y(), text::CENTER,
-                                      mapcolors::markerTextBackgroundColor.alpha(), mapcolors::markerTextBackgroundColor);
+              textList.append(texts);
+              textPositionList.append(textPos);
             }
+          }
+
+          // Draw all rings
+          painter->setPen(mapcolors::markerTextColor);
+          painter->setBackground(mapcolors::markerTextBackgroundColor);
+          painter->setBrush(mapcolors::markerTextBackgroundColor);
+          for(int i = 0; i < textList.size(); i++)
+          {
+            const QPointF& textPos = textPositionList.at(i);
+            symbolPainter->textBoxF(painter, textList.at(i), painter->pen(), textPos.x(), textPos.y(), text::CENTER,
+                                    mapcolors::markerTextBackgroundColor.alpha(), mapcolors::markerTextBackgroundColor);
           }
         }
       }
@@ -954,8 +967,8 @@ void MapPainterMark::paintSelectedAltitudeRange()
             context->szFont(context->textSizeRangeMarker);
 
             // Draw arc
-            float arcAngleStart = ageo::normalizeCourse(userAircraft.getTrackDegTrue() - 45.f);
-            float arcAngleEnd = ageo::normalizeCourse(userAircraft.getTrackDegTrue() + 45.f);
+            int arcAngleStart = atools::roundToInt(ageo::normalizeCourse(userAircraft.getTrackDegTrue() - 45.f));
+            int arcAngleEnd = atools::roundToInt(ageo::normalizeCourse(userAircraft.getTrackDegTrue() + 45.f));
             paintArc(painter, pos, rangeDistanceNm, arcAngleStart, arcAngleEnd, context->drawFast);
           }
         }
@@ -1019,7 +1032,7 @@ void MapPainterMark::paintEnduranceRing(float enduranceHours, float enduranceNm,
       QStringList texts;
 
       texts.append(Unit::distNm(enduranceNm, true, 5,
-                                true) + (critical ? QStringLiteral() : tr(" (RSV)", "Acronym for reserve on the map")));
+                                true) + (critical ? QString() : tr(" (RSV)", "Acronym for reserve on the map")));
 
       if(enduranceHours < map::INVALID_TIME_VALUE)
         texts.append(formatter::formatMinutesHoursLong(enduranceHours));
@@ -1168,7 +1181,7 @@ void MapPainterMark::paintCompassRose()
       {
         float trackTrue = aircraft.getTrackDegTrue();
         ageo::Pos trueTrackPos = pos.endpoint(radiusMeter, trackTrue);
-        drawLine(painter, ageo::Line(pos, trueTrackPos));
+        drawLine(painter, pos, trueTrackPos);
       }
 
       // Dotted heading line
@@ -1177,7 +1190,7 @@ void MapPainterMark::paintCompassRose()
         float headingTrue = aircraft.getHeadingDegTrue();
         ageo::Pos trueHeadingPos = pos.endpoint(radiusMeter, headingTrue);
         painter->setPen(headingLinePen);
-        drawLine(painter, ageo::Line(pos, trueHeadingPos));
+        drawLine(painter, pos, trueHeadingPos);
       }
       painter->setPen(rosePen);
     }
@@ -1408,7 +1421,7 @@ QStringList MapPainterMark::distanceMarkText(const map::DistanceMarker& marker, 
     texts << atools::strJoin({textStr, radialStr, distStr}, tr(" / "));
 
   texts.append(trueStr);
-  texts.removeAll(QStringLiteral());
+  texts.removeAll(QString());
 
 #ifdef DEBUG_INFORMATION_MEASUREMENT
   texts.append("[" + QString::number(distanceMeter, 'f', 0) + " m]");
@@ -1425,6 +1438,7 @@ void MapPainterMark::paintDistanceMarkers()
   atools::util::PainterContextSaver saver(context->painter);
   GeoPainter *painter = context->painter;
   context->szFont(context->textSizeRangeMeasurement);
+  bool rotateText = context->viewContext == Marble::Still;
 
   // Sort markers into a list of pointers where the last one is the one currently edited and drawn on top
   auto distanceMarkers = putMarkerToFront(context->currentDistanceMarkerId, mapPaintWidget->getMapMarkers()->getDistanceMarkers());
@@ -1483,8 +1497,9 @@ void MapPainterMark::paintDistanceMarkers()
         textPlacement.setArrowForEmpty(true);
         textPlacement.setMinLengthForText(painter->fontMetrics().averageCharWidth() * 2);
         textPlacement.setDrawFast(context->drawFast);
+        textPlacement.setRotateText(rotateText);
         textPlacement.setLineWidth(lineWidth);
-        textPlacement.setTextOnLineCenter(true);
+        textPlacement.setTextPosition(TextPlacement::ON_LINE);
         textPlacement.calculateTextAlongLine(line, texts.join('\n'));
         textPlacement.drawTextAlongLines();
       }
@@ -1497,8 +1512,12 @@ void MapPainterMark::paintPatternMarkers()
 {
   atools::util::PainterContextSaver saver(context->painter);
   GeoPainter *painter = context->painter;
+
+  bool detail = context->mapLayerText->isPatternInfo();
+  bool detail2 = context->mapLayerText->isPatternInfo2();
+
   const QList<PatternMarker>& patternMarkers = mapPaintWidget->getMapMarkers()->getPatternMarkers().values();
-  float lineWidth = context->szF(context->thicknessMapMarker, (context->mapLayerText->isAirportDiagramRunway() ? 2.5f : 1.5f));
+  float lineWidth = context->szF(context->thicknessMapMarker, (context->mapLayer->isPatternInfo() ? 2.5f : 1.5f));
   context->szFont(context->textSizeRangeMarker);
 
   TextPlacement textPlacement(painter, this, context->screenRect);
@@ -1526,27 +1545,23 @@ void MapPainterMark::paintPatternMarkers()
                           ageo::nmToMeter(marker.departureDistance);
     float finalDist = ageo::nmToMeter(marker.base45Degree ? marker.downwindParallelDistance : marker.finalDistance);
 
-    if(context->mapLayer->isApproach() && scale->getPixelForNm(finalDist) > 5.f)
+    if(context->mapLayer->isPattern() && scale->getPixelForNm(finalDist) > 5.f)
     {
       // Turn point base to final - extend from runway
-      ageo::Pos baseToFinal =
-        marker.position.endpoint(finalDist, ageo::opposedCourseDeg(marker.courseTrue));
+      ageo::Pos baseToFinal = marker.position.endpoint(finalDist, ageo::opposedCourseDeg(marker.courseTrue));
 
       // Turn point downwind to base
-      ageo::Pos downwindToBase =
-        baseToFinal.endpoint(parallelDist, marker.courseTrue + (marker.turnRight ? 90.f : -90.f));
+      ageo::Pos downwindToBase = baseToFinal.endpoint(parallelDist, marker.courseTrue + (marker.turnRight ? 90.f : -90.f));
 
       // Turn point departure to crosswind
-      ageo::Pos departureToCrosswind =
-        marker.position.endpoint(departureDist, marker.courseTrue);
+      ageo::Pos departureToCrosswind = marker.position.endpoint(departureDist, marker.courseTrue);
 
       // Turn point crosswind to downwind
-      ageo::Pos crosswindToDownwind =
-        departureToCrosswind.endpoint(parallelDist, marker.courseTrue + (marker.turnRight ? 90.f : -90.f));
+      ageo::Pos crosswindToDownwind = departureToCrosswind.endpoint(parallelDist, marker.courseTrue + (marker.turnRight ? 90.f : -90.f));
 
       // Calculate bounding rectangle and check if it is at least partially visible
-      ageo::Rect rect =
-        atools::geo::bounding(atools::geo::LineString({baseToFinal, downwindToBase, departureToCrosswind, crosswindToDownwind}));
+      ageo::Rect rect = atools::geo::bounding(atools::geo::LineString({baseToFinal, downwindToBase, departureToCrosswind,
+                                                                       crosswindToDownwind}));
 
       // Expand rect by approximately 2 NM
       rect.inflateMeter(ageo::nmToMeter(2.f), ageo::nmToMeter(2.f));
@@ -1585,7 +1600,7 @@ void MapPainterMark::paintPatternMarkers()
         float angle = static_cast<float>(ageo::angleFromQt(downwind.angle()));
         float oppositeAngle = static_cast<float>(ageo::opposedCourseDeg(ageo::angleFromQt(downwind.angle())));
 
-        if(marker.showEntryExit && context->mapLayerText->isApproachText())
+        if(marker.showEntryExit && detail)
         {
           // Draw a line below to fill the gap because of round edges
           painter->setBrush(Qt::white);
@@ -1622,7 +1637,7 @@ void MapPainterMark::paintPatternMarkers()
         painter->setBrush(Qt::NoBrush);
         painter->drawPath(polygon.getPainterPath());
 
-        if(drawDetails && context->mapLayerText->isApproachText())
+        if(drawDetails && detail2)
         {
           QLineF finalLine(baseFinalPoint, originPoint);
 
@@ -1712,11 +1727,11 @@ void MapPainterMark::paintRouteDrag()
     ageo::Pos curGeo;
     if(sToW(cur.x(), cur.y(), curGeo))
     {
-      context->painter->setPen(QPen(mapcolors::mapDragColor, 3, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+      context->painter->setPen(QPen(mapcolors::mapDragColor, context->szF(3), Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
 
       // Draw lines from current mouse position to all fixed points which can be waypoints or several alternates
       for(const ageo::Pos& pos : std::as_const(fixed))
-        drawLine(context->painter, ageo::Line(curGeo, pos));
+        drawLine(context->painter, curGeo, pos);
     }
   }
 }

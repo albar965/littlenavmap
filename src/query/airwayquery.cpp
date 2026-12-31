@@ -73,7 +73,7 @@ void AirwayQuery::getAirwaysForWaypoints(QList<map::MapAirway>& airways, int way
   QList<map::MapAirway> temp;
   getAirwaysForWaypoint(temp, waypointId1);
 
-  for(const map::MapAirway& a : std::as_const(airways))
+  for(const map::MapAirway& a : std::as_const(temp))
   {
     if((airwayName.isEmpty() || a.name == airwayName) &&
        (waypointId2 == a.fromWaypointId || waypointId2 == a.toWaypointId))
@@ -241,7 +241,7 @@ void AirwayQuery::getAirwaysByNameAndWaypoint(QList<map::MapAirway>& airways, co
   }
 
   // Return copy - never nullptr since either found in cache or added
-  airways = *airwayByNameCache.object({airwayName, waypoint1, waypoint2});
+  airways.append(*airwayByNameCache.object({airwayName, waypoint1, waypoint2}));
 }
 
 const QList<map::MapAirway> *AirwayQuery::getAirways(const GeoDataLatLonBox& rect, const MapLayer *mapLayer, bool lazy)

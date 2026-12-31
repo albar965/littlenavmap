@@ -23,20 +23,12 @@
    <string>Little Navmap</string>
   </property>
   <property name="dockOptions">
-   <set>QMainWindow::AllowNestedDocks|QMainWindow::AllowTabbedDocks|QMainWindow::AnimatedDocks</set>
+   <set>QMainWindow::DockOption::AllowNestedDocks|QMainWindow::DockOption::AllowTabbedDocks</set>
   </property>
   <widget class="QWidget" name="centralWidget">
    <layout class="QVBoxLayout" name="verticalLayout_10"/>
   </widget>
   <widget class="QMenuBar" name="menuBar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>1261</width>
-     <height>22</height>
-    </rect>
-   </property>
    <widget class="QMenu" name="menuFile">
     <property name="title">
      <string>&amp;File</string>
@@ -218,7 +210,6 @@
      <addaction name="actionHelpUserManualLegend"/>
     </widget>
     <addaction name="actionHelpUserManualContents"/>
-    <addaction name="actionHelpContentsOffline"/>
     <addaction name="menuHelpUserManualImportantChapters"/>
     <addaction name="separator"/>
     <addaction name="actionHelpFaq"/>
@@ -227,13 +218,11 @@
     <addaction name="separator"/>
     <addaction name="actionHelpChangelog"/>
     <addaction name="separator"/>
-    <addaction name="actionHelpAbout"/>
-    <addaction name="separator"/>
-    <addaction name="actionAboutMarble"/>
-    <addaction name="actionHelpAboutQt"/>
-    <addaction name="separator"/>
     <addaction name="actionHelpDonate"/>
-    <addaction name="actionHelpCheckUpdates"/>
+    <addaction name="separator"/>
+    <addaction name="actionHelpAbout"/>
+    <addaction name="actionHelpAboutQt"/>
+    <addaction name="actionAboutMarble"/>
    </widget>
    <widget class="QMenu" name="menuTools">
     <property name="title">
@@ -300,6 +289,7 @@
     <addaction name="actionRouteCenter"/>
     <addaction name="actionMapShowMark"/>
     <addaction name="actionMapJumpCoordinates"/>
+    <addaction name="actionMapGotoAircraftTrackPos"/>
     <addaction name="separator"/>
     <addaction name="actionMapDragAndDropEditMode"/>
     <addaction name="separator"/>
@@ -458,8 +448,11 @@
     </widget>
     <widget class="QMenu" name="menuViewMarkers">
      <property name="title">
-      <string>Map &amp;Markers</string>
+      <string>&amp;Markers</string>
      </property>
+     <addaction name="actionShowHomeViewMarker"/>
+     <addaction name="actionShowDistanceSearchCenterMarker"/>
+     <addaction name="separator"/>
     </widget>
     <widget class="QMenu" name="menuAircraft">
      <property name="title">
@@ -631,7 +624,7 @@
   </widget>
   <widget class="QStatusBar" name="statusBar">
    <property name="contextMenuPolicy">
-    <enum>Qt::CustomContextMenu</enum>
+    <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
    </property>
    <property name="sizeGripEnabled">
     <bool>false</bool>
@@ -674,10 +667,10 @@
         </size>
        </property>
        <property name="contextMenuPolicy">
-        <enum>Qt::CustomContextMenu</enum>
+        <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
        </property>
        <property name="tabShape">
-        <enum>QTabWidget::Rounded</enum>
+        <enum>QTabWidget::TabShape::Rounded</enum>
        </property>
        <property name="currentIndex">
         <number>0</number>
@@ -730,7 +723,7 @@
                 </sizepolicy>
                </property>
                <property name="contextMenuPolicy">
-                <enum>Qt::CustomContextMenu</enum>
+                <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
                </property>
                <property name="toolTip">
                 <string>Airport ident (ICAO, IATA, FAA or local), name, city, state, province, country or area code.
@@ -749,7 +742,7 @@ Searches for partial text in all fields. Note that not all fields are available 
                 <number>20</number>
                </property>
                <property name="insertPolicy">
-                <enum>QComboBox::InsertAtTop</enum>
+                <enum>QComboBox::InsertPolicy::InsertAtTop</enum>
                </property>
                <property name="placeholderText">
                 <string>Ident, name, city, state, province, country or area code</string>
@@ -826,10 +819,10 @@ Searches for partial text in all fields. Note that not all fields are available 
                  <normaloff>:/littlenavmap/resources/icons/menubutton.svg</normaloff>:/littlenavmap/resources/icons/menubutton.svg</iconset>
                </property>
                <property name="popupMode">
-                <enum>QToolButton::InstantPopup</enum>
+                <enum>QToolButton::ToolButtonPopupMode::InstantPopup</enum>
                </property>
                <property name="toolButtonStyle">
-                <enum>Qt::ToolButtonTextBesideIcon</enum>
+                <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
                </property>
               </widget>
              </item>
@@ -844,7 +837,7 @@ Searches for partial text in all fields. Note that not all fields are available 
               <number>2</number>
              </property>
              <property name="orientation">
-              <enum>Qt::Horizontal</enum>
+              <enum>Qt::Orientation::Horizontal</enum>
              </property>
             </widget>
            </item>
@@ -982,7 +975,7 @@ Not available for all simulators.</string>
               <number>2</number>
              </property>
              <property name="orientation">
-              <enum>Qt::Horizontal</enum>
+              <enum>Qt::Orientation::Horizontal</enum>
              </property>
             </widget>
            </item>
@@ -1197,7 +1190,7 @@ Not available for all simulators.</string>
               <number>2</number>
              </property>
              <property name="orientation">
-              <enum>Qt::Horizontal</enum>
+              <enum>Qt::Orientation::Horizontal</enum>
              </property>
             </widget>
            </item>
@@ -1320,7 +1313,7 @@ Not available for all simulators.</string>
               <number>2</number>
              </property>
              <property name="orientation">
-              <enum>Qt::Horizontal</enum>
+              <enum>Qt::Orientation::Horizontal</enum>
              </property>
             </widget>
            </item>
@@ -1344,7 +1337,7 @@ Not available for all simulators.</string>
                 <string>&amp;Rwy:</string>
                </property>
                <property name="alignment">
-                <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
                </property>
                <property name="buddy">
                 <cstring>spinBoxAirportRunwaysMinSearch</cstring>
@@ -1465,7 +1458,7 @@ Not available for all simulators.</string>
               <number>2</number>
              </property>
              <property name="orientation">
-              <enum>Qt::Horizontal</enum>
+              <enum>Qt::Orientation::Horizontal</enum>
              </property>
             </widget>
            </item>
@@ -1557,7 +1550,7 @@ Not available for all simulators.</string>
            <item>
             <widget class="Line" name="lineAirportDistSearch">
              <property name="frameShadow">
-              <enum>QFrame::Sunken</enum>
+              <enum>QFrame::Shadow::Sunken</enum>
              </property>
              <property name="lineWidth">
               <number>4</number>
@@ -1566,7 +1559,7 @@ Not available for all simulators.</string>
               <number>2</number>
              </property>
              <property name="orientation">
-              <enum>Qt::Horizontal</enum>
+              <enum>Qt::Orientation::Horizontal</enum>
              </property>
             </widget>
            </item>
@@ -1699,7 +1692,7 @@ Not available for all simulators.</string>
            <item>
             <widget class="Line" name="lineAirportFlightplanSearch">
              <property name="frameShadow">
-              <enum>QFrame::Sunken</enum>
+              <enum>QFrame::Shadow::Sunken</enum>
              </property>
              <property name="lineWidth">
               <number>4</number>
@@ -1708,7 +1701,7 @@ Not available for all simulators.</string>
               <number>2</number>
              </property>
              <property name="orientation">
-              <enum>Qt::Horizontal</enum>
+              <enum>Qt::Orientation::Horizontal</enum>
              </property>
             </widget>
            </item>
@@ -1810,7 +1803,7 @@ Not available for all simulators.</string>
            <item>
             <widget class="Line" name="lineAirportScenerySearch">
              <property name="frameShadow">
-              <enum>QFrame::Sunken</enum>
+              <enum>QFrame::Shadow::Sunken</enum>
              </property>
              <property name="lineWidth">
               <number>4</number>
@@ -1819,7 +1812,7 @@ Not available for all simulators.</string>
               <number>2</number>
              </property>
              <property name="orientation">
-              <enum>Qt::Horizontal</enum>
+              <enum>Qt::Orientation::Horizontal</enum>
              </property>
             </widget>
            </item>
@@ -1876,10 +1869,10 @@ Not available for all simulators.</string>
               </font>
              </property>
              <property name="contextMenuPolicy">
-              <enum>Qt::CustomContextMenu</enum>
+              <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
              </property>
              <property name="editTriggers">
-              <set>QAbstractItemView::NoEditTriggers</set>
+              <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
              </property>
              <property name="tabKeyNavigation">
               <bool>false</bool>
@@ -1894,13 +1887,13 @@ Not available for all simulators.</string>
               <bool>true</bool>
              </property>
              <property name="selectionMode">
-              <enum>QAbstractItemView::ExtendedSelection</enum>
+              <enum>QAbstractItemView::SelectionMode::ExtendedSelection</enum>
              </property>
              <property name="selectionBehavior">
-              <enum>QAbstractItemView::SelectRows</enum>
+              <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
              </property>
              <property name="horizontalScrollMode">
-              <enum>QAbstractItemView::ScrollPerPixel</enum>
+              <enum>QAbstractItemView::ScrollMode::ScrollPerPixel</enum>
              </property>
              <property name="sortingEnabled">
               <bool>true</bool>
@@ -1931,7 +1924,7 @@ Not available for all simulators.</string>
               <bool>true</bool>
              </property>
              <property name="textInteractionFlags">
-              <set>Qt::TextSelectableByMouse</set>
+              <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
              </property>
             </widget>
            </item>
@@ -1944,7 +1937,7 @@ Not available for all simulators.</string>
               <bool>true</bool>
              </property>
              <property name="textInteractionFlags">
-              <set>Qt::TextSelectableByMouse</set>
+              <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
              </property>
             </widget>
            </item>
@@ -2006,7 +1999,7 @@ Not available for all simulators.</string>
                 </size>
                </property>
                <property name="contextMenuPolicy">
-                <enum>Qt::CustomContextMenu</enum>
+                <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
                </property>
                <property name="toolTip">
                 <string>Navaid ICAO ident</string>
@@ -2024,7 +2017,7 @@ Not available for all simulators.</string>
                 <number>20</number>
                </property>
                <property name="insertPolicy">
-                <enum>QComboBox::InsertAtTop</enum>
+                <enum>QComboBox::InsertPolicy::InsertAtTop</enum>
                </property>
                <property name="placeholderText">
                 <string>Ident</string>
@@ -2170,10 +2163,10 @@ Not available for all simulators.</string>
                  <normaloff>:/littlenavmap/resources/icons/menubutton.svg</normaloff>:/littlenavmap/resources/icons/menubutton.svg</iconset>
                </property>
                <property name="popupMode">
-                <enum>QToolButton::InstantPopup</enum>
+                <enum>QToolButton::ToolButtonPopupMode::InstantPopup</enum>
                </property>
                <property name="toolButtonStyle">
-                <enum>Qt::ToolButtonTextBesideIcon</enum>
+                <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
                </property>
               </widget>
              </item>
@@ -2188,7 +2181,7 @@ Not available for all simulators.</string>
               <number>2</number>
              </property>
              <property name="orientation">
-              <enum>Qt::Horizontal</enum>
+              <enum>Qt::Orientation::Horizontal</enum>
              </property>
             </widget>
            </item>
@@ -2394,7 +2387,7 @@ Not available for all simulators.</string>
               <number>2</number>
              </property>
              <property name="orientation">
-              <enum>Qt::Horizontal</enum>
+              <enum>Qt::Orientation::Horizontal</enum>
              </property>
             </widget>
            </item>
@@ -2536,7 +2529,7 @@ Not available for all simulators.</string>
               <number>2</number>
              </property>
              <property name="orientation">
-              <enum>Qt::Horizontal</enum>
+              <enum>Qt::Orientation::Horizontal</enum>
              </property>
             </widget>
            </item>
@@ -2596,10 +2589,10 @@ Not available for all simulators.</string>
               </font>
              </property>
              <property name="contextMenuPolicy">
-              <enum>Qt::CustomContextMenu</enum>
+              <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
              </property>
              <property name="editTriggers">
-              <set>QAbstractItemView::NoEditTriggers</set>
+              <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
              </property>
              <property name="tabKeyNavigation">
               <bool>false</bool>
@@ -2614,13 +2607,13 @@ Not available for all simulators.</string>
               <bool>true</bool>
              </property>
              <property name="selectionMode">
-              <enum>QAbstractItemView::ExtendedSelection</enum>
+              <enum>QAbstractItemView::SelectionMode::ExtendedSelection</enum>
              </property>
              <property name="selectionBehavior">
-              <enum>QAbstractItemView::SelectRows</enum>
+              <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
              </property>
              <property name="horizontalScrollMode">
-              <enum>QAbstractItemView::ScrollPerPixel</enum>
+              <enum>QAbstractItemView::ScrollMode::ScrollPerPixel</enum>
              </property>
              <property name="sortingEnabled">
               <bool>true</bool>
@@ -2651,7 +2644,7 @@ Not available for all simulators.</string>
               <bool>true</bool>
              </property>
              <property name="textInteractionFlags">
-              <set>Qt::TextSelectableByMouse</set>
+              <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
              </property>
             </widget>
            </item>
@@ -2664,7 +2657,7 @@ Not available for all simulators.</string>
               <bool>true</bool>
              </property>
              <property name="textInteractionFlags">
-              <set>Qt::TextSelectableByMouse</set>
+              <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
              </property>
             </widget>
            </item>
@@ -2785,9 +2778,6 @@ Hides all items not beginning with the specified search term.</string>
              <property name="checked">
               <bool>false</bool>
              </property>
-             <property name="flat">
-              <bool>false</bool>
-             </property>
             </widget>
            </item>
            <item>
@@ -2852,7 +2842,7 @@ Hides all items not beginning with the specified search term.</string>
             <bool>true</bool>
            </property>
            <property name="textInteractionFlags">
-            <set>Qt::LinksAccessibleByMouse|Qt::TextSelectableByMouse</set>
+            <set>Qt::TextInteractionFlag::LinksAccessibleByMouse|Qt::TextInteractionFlag::TextSelectableByMouse</set>
            </property>
           </widget>
          </item>
@@ -2865,7 +2855,7 @@ Hides all items not beginning with the specified search term.</string>
             <bool>true</bool>
            </property>
            <property name="textInteractionFlags">
-            <set>Qt::LinksAccessibleByMouse|Qt::TextSelectableByMouse</set>
+            <set>Qt::TextInteractionFlag::LinksAccessibleByMouse|Qt::TextInteractionFlag::TextSelectableByMouse</set>
            </property>
           </widget>
          </item>
@@ -2878,10 +2868,10 @@ Hides all items not beginning with the specified search term.</string>
             </size>
            </property>
            <property name="contextMenuPolicy">
-            <enum>Qt::CustomContextMenu</enum>
+            <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
            </property>
            <property name="editTriggers">
-            <set>QAbstractItemView::NoEditTriggers</set>
+            <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
            </property>
            <property name="showDropIndicator" stdset="0">
             <bool>false</bool>
@@ -3001,7 +2991,7 @@ Hides all items not beginning with the specified search term.</string>
               <number>30</number>
              </property>
              <property name="insertPolicy">
-              <enum>QComboBox::NoInsert</enum>
+              <enum>QComboBox::InsertPolicy::NoInsert</enum>
              </property>
              <property name="frame">
               <bool>true</bool>
@@ -3062,7 +3052,7 @@ Hides all items not beginning with the specified search term.</string>
            <item>
             <widget class="Line" name="line">
              <property name="orientation">
-              <enum>Qt::Vertical</enum>
+              <enum>Qt::Orientation::Vertical</enum>
              </property>
             </widget>
            </item>
@@ -3133,10 +3123,10 @@ Hides all items not beginning with the specified search term.</string>
                <normaloff>:/littlenavmap/resources/icons/menubutton.svg</normaloff>:/littlenavmap/resources/icons/menubutton.svg</iconset>
              </property>
              <property name="popupMode">
-              <enum>QToolButton::InstantPopup</enum>
+              <enum>QToolButton::ToolButtonPopupMode::InstantPopup</enum>
              </property>
              <property name="toolButtonStyle">
-              <enum>Qt::ToolButtonTextBesideIcon</enum>
+              <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
              </property>
             </widget>
            </item>
@@ -3151,7 +3141,7 @@ Hides all items not beginning with the specified search term.</string>
             <number>2</number>
            </property>
            <property name="orientation">
-            <enum>Qt::Horizontal</enum>
+            <enum>Qt::Orientation::Horizontal</enum>
            </property>
           </widget>
          </item>
@@ -3249,10 +3239,10 @@ Hides all items not beginning with the specified search term.</string>
             </font>
            </property>
            <property name="contextMenuPolicy">
-            <enum>Qt::CustomContextMenu</enum>
+            <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
            </property>
            <property name="editTriggers">
-            <set>QAbstractItemView::NoEditTriggers</set>
+            <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
            </property>
            <property name="tabKeyNavigation">
             <bool>false</bool>
@@ -3267,13 +3257,13 @@ Hides all items not beginning with the specified search term.</string>
             <bool>true</bool>
            </property>
            <property name="selectionMode">
-            <enum>QAbstractItemView::ExtendedSelection</enum>
+            <enum>QAbstractItemView::SelectionMode::ExtendedSelection</enum>
            </property>
            <property name="selectionBehavior">
-            <enum>QAbstractItemView::SelectRows</enum>
+            <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
            </property>
            <property name="horizontalScrollMode">
-            <enum>QAbstractItemView::ScrollPerPixel</enum>
+            <enum>QAbstractItemView::ScrollMode::ScrollPerPixel</enum>
            </property>
            <property name="sortingEnabled">
             <bool>true</bool>
@@ -3301,7 +3291,7 @@ Hides all items not beginning with the specified search term.</string>
             <bool>true</bool>
            </property>
            <property name="textInteractionFlags">
-            <set>Qt::TextSelectableByMouse</set>
+            <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
            </property>
           </widget>
          </item>
@@ -3437,7 +3427,7 @@ Matches any visited airport.</string>
            <item>
             <widget class="Line" name="line_5">
              <property name="orientation">
-              <enum>Qt::Vertical</enum>
+              <enum>Qt::Orientation::Vertical</enum>
              </property>
             </widget>
            </item>
@@ -3508,10 +3498,10 @@ Matches any visited airport.</string>
                <normaloff>:/littlenavmap/resources/icons/menubutton.svg</normaloff>:/littlenavmap/resources/icons/menubutton.svg</iconset>
              </property>
              <property name="popupMode">
-              <enum>QToolButton::InstantPopup</enum>
+              <enum>QToolButton::ToolButtonPopupMode::InstantPopup</enum>
              </property>
              <property name="toolButtonStyle">
-              <enum>Qt::ToolButtonTextBesideIcon</enum>
+              <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
              </property>
             </widget>
            </item>
@@ -3526,7 +3516,7 @@ Matches any visited airport.</string>
             <number>2</number>
            </property>
            <property name="orientation">
-            <enum>Qt::Horizontal</enum>
+            <enum>Qt::Orientation::Horizontal</enum>
            </property>
           </widget>
          </item>
@@ -3695,7 +3685,7 @@ Matches any visited airport.</string>
             <number>2</number>
            </property>
            <property name="orientation">
-            <enum>Qt::Horizontal</enum>
+            <enum>Qt::Orientation::Horizontal</enum>
            </property>
           </widget>
          </item>
@@ -3786,10 +3776,10 @@ Matches any visited airport.</string>
             </font>
            </property>
            <property name="contextMenuPolicy">
-            <enum>Qt::CustomContextMenu</enum>
+            <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
            </property>
            <property name="editTriggers">
-            <set>QAbstractItemView::NoEditTriggers</set>
+            <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
            </property>
            <property name="tabKeyNavigation">
             <bool>false</bool>
@@ -3804,13 +3794,13 @@ Matches any visited airport.</string>
             <bool>true</bool>
            </property>
            <property name="selectionMode">
-            <enum>QAbstractItemView::ExtendedSelection</enum>
+            <enum>QAbstractItemView::SelectionMode::ExtendedSelection</enum>
            </property>
            <property name="selectionBehavior">
-            <enum>QAbstractItemView::SelectRows</enum>
+            <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
            </property>
            <property name="horizontalScrollMode">
-            <enum>QAbstractItemView::ScrollPerPixel</enum>
+            <enum>QAbstractItemView::ScrollMode::ScrollPerPixel</enum>
            </property>
            <property name="sortingEnabled">
             <bool>true</bool>
@@ -3838,7 +3828,7 @@ Matches any visited airport.</string>
             <bool>true</bool>
            </property>
            <property name="textInteractionFlags">
-            <set>Qt::TextSelectableByMouse</set>
+            <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
            </property>
           </widget>
          </item>
@@ -4049,10 +4039,10 @@ Matches any visited airport.</string>
             </font>
            </property>
            <property name="contextMenuPolicy">
-            <enum>Qt::CustomContextMenu</enum>
+            <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
            </property>
            <property name="editTriggers">
-            <set>QAbstractItemView::NoEditTriggers</set>
+            <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
            </property>
            <property name="tabKeyNavigation">
             <bool>false</bool>
@@ -4067,10 +4057,10 @@ Matches any visited airport.</string>
             <bool>true</bool>
            </property>
            <property name="selectionBehavior">
-            <enum>QAbstractItemView::SelectRows</enum>
+            <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
            </property>
            <property name="horizontalScrollMode">
-            <enum>QAbstractItemView::ScrollPerPixel</enum>
+            <enum>QAbstractItemView::ScrollMode::ScrollPerPixel</enum>
            </property>
            <property name="sortingEnabled">
             <bool>true</bool>
@@ -4095,7 +4085,7 @@ Matches any visited airport.</string>
             <bool>true</bool>
            </property>
            <property name="textInteractionFlags">
-            <set>Qt::TextSelectableByMouse</set>
+            <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
            </property>
           </widget>
          </item>
@@ -4310,10 +4300,10 @@ Matches any visited airport.</string>
             </font>
            </property>
            <property name="contextMenuPolicy">
-            <enum>Qt::CustomContextMenu</enum>
+            <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
            </property>
            <property name="editTriggers">
-            <set>QAbstractItemView::NoEditTriggers</set>
+            <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
            </property>
            <property name="tabKeyNavigation">
             <bool>false</bool>
@@ -4328,10 +4318,10 @@ Matches any visited airport.</string>
             <bool>true</bool>
            </property>
            <property name="selectionBehavior">
-            <enum>QAbstractItemView::SelectRows</enum>
+            <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
            </property>
            <property name="horizontalScrollMode">
-            <enum>QAbstractItemView::ScrollPerPixel</enum>
+            <enum>QAbstractItemView::ScrollMode::ScrollPerPixel</enum>
            </property>
            <property name="sortingEnabled">
             <bool>true</bool>
@@ -4356,7 +4346,7 @@ Matches any visited airport.</string>
             <bool>true</bool>
            </property>
            <property name="textInteractionFlags">
-            <set>Qt::TextSelectableByMouse</set>
+            <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
            </property>
           </widget>
          </item>
@@ -4399,10 +4389,10 @@ Matches any visited airport.</string>
             </font>
            </property>
            <property name="contextMenuPolicy">
-            <enum>Qt::CustomContextMenu</enum>
+            <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
            </property>
            <property name="editTriggers">
-            <set>QAbstractItemView::NoEditTriggers</set>
+            <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
            </property>
            <property name="tabKeyNavigation">
             <bool>false</bool>
@@ -4417,10 +4407,10 @@ Matches any visited airport.</string>
             <bool>true</bool>
            </property>
            <property name="selectionBehavior">
-            <enum>QAbstractItemView::SelectRows</enum>
+            <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
            </property>
            <property name="horizontalScrollMode">
-            <enum>QAbstractItemView::ScrollPerPixel</enum>
+            <enum>QAbstractItemView::ScrollMode::ScrollPerPixel</enum>
            </property>
            <property name="sortingEnabled">
             <bool>true</bool>
@@ -4676,7 +4666,7 @@ Matches any visited airport.</string>
               <bool>true</bool>
              </property>
              <property name="textInteractionFlags">
-              <set>Qt::LinksAccessibleByMouse|Qt::TextSelectableByMouse</set>
+              <set>Qt::TextInteractionFlag::LinksAccessibleByMouse|Qt::TextInteractionFlag::TextSelectableByMouse</set>
              </property>
             </widget>
            </item>
@@ -4712,7 +4702,7 @@ Matches any visited airport.</string>
             </font>
            </property>
            <property name="editTriggers">
-            <set>QAbstractItemView::NoEditTriggers</set>
+            <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
            </property>
            <property name="tabKeyNavigation">
             <bool>false</bool>
@@ -4721,22 +4711,22 @@ Matches any visited airport.</string>
             <bool>false</bool>
            </property>
            <property name="dragDropMode">
-            <enum>QAbstractItemView::NoDragDrop</enum>
+            <enum>QAbstractItemView::DragDropMode::NoDragDrop</enum>
            </property>
            <property name="defaultDropAction">
-            <enum>Qt::IgnoreAction</enum>
+            <enum>Qt::DropAction::IgnoreAction</enum>
            </property>
            <property name="alternatingRowColors">
             <bool>true</bool>
            </property>
            <property name="selectionMode">
-            <enum>QAbstractItemView::ExtendedSelection</enum>
+            <enum>QAbstractItemView::SelectionMode::ExtendedSelection</enum>
            </property>
            <property name="selectionBehavior">
-            <enum>QAbstractItemView::SelectRows</enum>
+            <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
            </property>
            <property name="horizontalScrollMode">
-            <enum>QAbstractItemView::ScrollPerPixel</enum>
+            <enum>QAbstractItemView::ScrollMode::ScrollPerPixel</enum>
            </property>
            <property name="wordWrap">
             <bool>false</bool>
@@ -4798,7 +4788,7 @@ Matches any visited airport.</string>
             <bool>true</bool>
            </property>
            <property name="textInteractionFlags">
-            <set>Qt::LinksAccessibleByMouse|Qt::TextSelectableByMouse</set>
+            <set>Qt::TextInteractionFlag::LinksAccessibleByMouse|Qt::TextInteractionFlag::TextSelectableByMouse</set>
            </property>
           </widget>
          </item>
@@ -4884,17 +4874,17 @@ Matches any visited airport.</string>
                 <bool>true</bool>
                </property>
                <property name="popupMode">
-                <enum>QToolButton::InstantPopup</enum>
+                <enum>QToolButton::ToolButtonPopupMode::InstantPopup</enum>
                </property>
                <property name="toolButtonStyle">
-                <enum>Qt::ToolButtonTextBesideIcon</enum>
+                <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
                </property>
               </widget>
              </item>
              <item>
               <spacer name="horizontalSpacer_2">
                <property name="orientation">
-                <enum>Qt::Horizontal</enum>
+                <enum>Qt::Orientation::Horizontal</enum>
                </property>
                <property name="sizeHint" stdset="0">
                 <size>
@@ -4930,7 +4920,7 @@ Matches any visited airport.</string>
              <item>
               <widget class="Line" name="line_4">
                <property name="orientation">
-                <enum>Qt::Vertical</enum>
+                <enum>Qt::Orientation::Vertical</enum>
                </property>
               </widget>
              </item>
@@ -4983,7 +4973,7 @@ Matches any visited airport.</string>
              <item>
               <widget class="Line" name="line_3">
                <property name="orientation">
-                <enum>Qt::Vertical</enum>
+                <enum>Qt::Orientation::Vertical</enum>
                </property>
               </widget>
              </item>
@@ -5223,7 +5213,7 @@ Wind speed will be interpolated between this altitude and ground level.</string>
            <item>
             <spacer name="horizontalSpacer_3">
              <property name="orientation">
-              <enum>Qt::Horizontal</enum>
+              <enum>Qt::Orientation::Horizontal</enum>
              </property>
              <property name="sizeHint" stdset="0">
               <size>
@@ -5330,13 +5320,13 @@ Wind speed will be interpolated between this altitude and ground level.</string>
         <string/>
        </property>
        <property name="alignment">
-        <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+        <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
        </property>
        <property name="wordWrap">
         <bool>true</bool>
        </property>
        <property name="textInteractionFlags">
-        <set>Qt::TextSelectableByMouse</set>
+        <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
        </property>
       </widget>
      </item>
@@ -5346,13 +5336,13 @@ Wind speed will be interpolated between this altitude and ground level.</string>
         <string/>
        </property>
        <property name="alignment">
-        <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+        <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
        </property>
        <property name="wordWrap">
         <bool>true</bool>
        </property>
        <property name="textInteractionFlags">
-        <set>Qt::TextSelectableByMouse</set>
+        <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
        </property>
       </widget>
      </item>
@@ -5390,7 +5380,7 @@ Wind speed will be interpolated between this altitude and ground level.</string>
      <item>
       <widget class="QTabWidget" name="tabWidgetInformation">
        <property name="tabShape">
-        <enum>QTabWidget::Rounded</enum>
+        <enum>QTabWidget::TabShape::Rounded</enum>
        </property>
        <property name="currentIndex">
         <number>0</number>
@@ -5989,7 +5979,7 @@ relation to shown airport</string>
      <item>
       <widget class="QSplitter" name="splitterProfile">
        <property name="orientation">
-        <enum>Qt::Horizontal</enum>
+        <enum>Qt::Orientation::Horizontal</enum>
        </property>
        <widget class="QWidget" name="layoutWidgetProfileDrawing">
         <layout class="QGridLayout" name="gridLayoutProfileDrawing">
@@ -6005,7 +5995,7 @@ relation to shown airport</string>
             </size>
            </property>
            <property name="focusPolicy">
-            <enum>Qt::StrongFocus</enum>
+            <enum>Qt::FocusPolicy::StrongFocus</enum>
            </property>
           </widget>
          </item>
@@ -6024,7 +6014,7 @@ relation to shown airport</string>
             <bool>true</bool>
            </property>
            <property name="textInteractionFlags">
-            <set>Qt::LinksAccessibleByMouse|Qt::TextSelectableByMouse</set>
+            <set>Qt::TextInteractionFlag::LinksAccessibleByMouse|Qt::TextInteractionFlag::TextSelectableByMouse</set>
            </property>
           </widget>
          </item>
@@ -6040,13 +6030,13 @@ relation to shown airport</string>
             <number>1</number>
            </property>
            <property name="verticalScrollBarPolicy">
-            <enum>Qt::ScrollBarAlwaysOn</enum>
+            <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOn</enum>
            </property>
            <property name="horizontalScrollBarPolicy">
-            <enum>Qt::ScrollBarAlwaysOn</enum>
+            <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOn</enum>
            </property>
            <property name="alignment">
-            <set>Qt::AlignBottom|Qt::AlignLeading|Qt::AlignLeft</set>
+            <set>Qt::AlignmentFlag::AlignBottom|Qt::AlignmentFlag::AlignLeft</set>
            </property>
            <widget class="QWidget" name="scrollAreaWidgetContentsProfile">
             <property name="geometry">
@@ -6086,7 +6076,7 @@ relation to shown airport</string>
             </size>
            </property>
            <property name="focusPolicy">
-            <enum>Qt::StrongFocus</enum>
+            <enum>Qt::FocusPolicy::StrongFocus</enum>
            </property>
           </widget>
          </item>
@@ -6111,7 +6101,7 @@ relation to shown airport</string>
            <item>
             <spacer name="horizontalSpacer_5">
              <property name="orientation">
-              <enum>Qt::Horizontal</enum>
+              <enum>Qt::Orientation::Horizontal</enum>
              </property>
              <property name="sizeHint" stdset="0">
               <size>
@@ -6203,7 +6193,7 @@ relation to shown airport</string>
            <item>
             <widget class="Line" name="line_6">
              <property name="orientation">
-              <enum>Qt::Horizontal</enum>
+              <enum>Qt::Orientation::Horizontal</enum>
              </property>
             </widget>
            </item>
@@ -6215,22 +6205,6 @@ relation to shown airport</string>
              <property name="topMargin">
               <number>0</number>
              </property>
-             <item>
-              <widget class="QLabel" name="labelProfileVerticalSlider">
-               <property name="sizePolicy">
-                <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                 <horstretch>0</horstretch>
-                 <verstretch>0</verstretch>
-                </sizepolicy>
-               </property>
-               <property name="text">
-                <string/>
-               </property>
-               <property name="pixmap">
-                <pixmap resource="../../littlenavmap.qrc">:/littlenavmap/resources/icons/viewvert.svg</pixmap>
-               </property>
-              </widget>
-             </item>
              <item>
               <widget class="QLabel" name="labelProfileHorizontalSlider">
                <property name="sizePolicy">
@@ -6247,6 +6221,22 @@ relation to shown airport</string>
                </property>
               </widget>
              </item>
+             <item>
+              <widget class="QLabel" name="labelProfileVerticalSlider">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+               <property name="pixmap">
+                <pixmap resource="../../littlenavmap.qrc">:/littlenavmap/resources/icons/viewvert.svg</pixmap>
+               </property>
+              </widget>
+             </item>
             </layout>
            </item>
            <item>
@@ -6257,37 +6247,6 @@ relation to shown airport</string>
              <property name="topMargin">
               <number>0</number>
              </property>
-             <item>
-              <widget class="QSlider" name="verticalSliderProfileZoom">
-               <property name="toolTip">
-                <string>Zoom vertically into the elevation profile (Shift+Mouse Wheel)</string>
-               </property>
-               <property name="statusTip">
-                <string>Zoom vertically into the elevation profile</string>
-               </property>
-               <property name="minimum">
-                <number>1</number>
-               </property>
-               <property name="maximum">
-                <number>40</number>
-               </property>
-               <property name="singleStep">
-                <number>1</number>
-               </property>
-               <property name="pageStep">
-                <number>1</number>
-               </property>
-               <property name="orientation">
-                <enum>Qt::Vertical</enum>
-               </property>
-               <property name="tickPosition">
-                <enum>QSlider::NoTicks</enum>
-               </property>
-               <property name="tickInterval">
-                <number>4</number>
-               </property>
-              </widget>
-             </item>
              <item>
               <widget class="QSlider" name="horizontalSliderProfileZoom">
                <property name="toolTip">
@@ -6309,10 +6268,41 @@ relation to shown airport</string>
                 <number>1</number>
                </property>
                <property name="orientation">
-                <enum>Qt::Vertical</enum>
+                <enum>Qt::Orientation::Vertical</enum>
                </property>
                <property name="tickPosition">
-                <enum>QSlider::NoTicks</enum>
+                <enum>QSlider::TickPosition::NoTicks</enum>
+               </property>
+               <property name="tickInterval">
+                <number>4</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QSlider" name="verticalSliderProfileZoom">
+               <property name="toolTip">
+                <string>Zoom vertically into the elevation profile (%1+Mouse Wheel)</string>
+               </property>
+               <property name="statusTip">
+                <string>Zoom vertically into the elevation profile</string>
+               </property>
+               <property name="minimum">
+                <number>1</number>
+               </property>
+               <property name="maximum">
+                <number>40</number>
+               </property>
+               <property name="singleStep">
+                <number>1</number>
+               </property>
+               <property name="pageStep">
+                <number>1</number>
+               </property>
+               <property name="orientation">
+                <enum>Qt::Orientation::Vertical</enum>
+               </property>
+               <property name="tickPosition">
+                <enum>QSlider::TickPosition::NoTicks</enum>
                </property>
                <property name="tickInterval">
                 <number>4</number>
@@ -6451,7 +6441,7 @@ relation to shown airport</string>
             </size>
            </property>
            <property name="contextMenuPolicy">
-            <enum>Qt::CustomContextMenu</enum>
+            <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
            </property>
            <property name="readOnly">
             <bool>true</bool>
@@ -6509,12 +6499,12 @@ relation to shown airport</string>
   <widget class="QDockWidget" name="dockWidgetMap">
    <property name="minimumSize">
     <size>
-     <width>50</width>
+     <width>99</width>
      <height>50</height>
     </size>
    </property>
    <property name="features">
-    <set>QDockWidget::DockWidgetFloatable|QDockWidget::DockWidgetMovable</set>
+    <set>QDockWidget::DockWidgetFeature::DockWidgetFloatable|QDockWidget::DockWidgetFeature::DockWidgetMovable</set>
    </property>
    <property name="windowTitle">
     <string>Map</string>
@@ -6537,9 +6527,9 @@ relation to shown airport</string>
       <number>0</number>
      </property>
      <item>
-      <widget class="QWidget" name="widgetDummyMap" native="true">
-       <property name="toolTip">
-        <string>Delete the current airport search term from the list.</string>
+      <widget class="QLabel" name="labelMap">
+       <property name="text">
+        <string>Map Placeholder</string>
        </property>
       </widget>
      </item>
@@ -7073,7 +7063,7 @@ relation to shown airport</string>
     <string>Ctrl+Q</string>
    </property>
    <property name="menuRole">
-    <enum>QAction::QuitRole</enum>
+    <enum>QAction::MenuRole::QuitRole</enum>
    </property>
   </action>
   <action name="actionShowStatusbar">
@@ -7126,7 +7116,7 @@ relation to shown airport</string>
     <string>About Little Navmap</string>
    </property>
    <property name="menuRole">
-    <enum>QAction::AboutRole</enum>
+    <enum>QAction::MenuRole::AboutRole</enum>
    </property>
   </action>
   <action name="actionHelpAboutQt">
@@ -7144,7 +7134,7 @@ relation to shown airport</string>
     <string>About Qt</string>
    </property>
    <property name="menuRole">
-    <enum>QAction::AboutQtRole</enum>
+    <enum>QAction::MenuRole::AboutQtRole</enum>
    </property>
   </action>
   <action name="actionOptions">
@@ -7165,7 +7155,7 @@ relation to shown airport</string>
     <string>Ctrl+Shift+,</string>
    </property>
    <property name="menuRole">
-    <enum>QAction::PreferencesRole</enum>
+    <enum>QAction::MenuRole::PreferencesRole</enum>
    </property>
   </action>
   <action name="actionAirportSearchShowAllOptions">
@@ -7959,7 +7949,7 @@ relation to shown airport</string>
     <string>About the Marble Widget</string>
    </property>
    <property name="menuRole">
-    <enum>QAction::ApplicationSpecificRole</enum>
+    <enum>QAction::MenuRole::NoRole</enum>
    </property>
   </action>
   <action name="actionMapShowGrid">
@@ -8572,21 +8562,6 @@ relation to shown airport</string>
     <string>Show or hide the navigation map floating overlay</string>
    </property>
   </action>
-  <action name="actionHelpContentsOffline">
-   <property name="icon">
-    <iconset resource="../../littlenavmap.qrc">
-     <normaloff>:/littlenavmap/resources/icons/help.svg</normaloff>:/littlenavmap/resources/icons/help.svg</iconset>
-   </property>
-   <property name="text">
-    <string>&amp;User Manual (Offline, PDF)</string>
-   </property>
-   <property name="toolTip">
-    <string>Show the offline help also including the legend in a PDF viewer</string>
-   </property>
-   <property name="statusTip">
-    <string>Show the offline help also including the legend in a PDF viewer</string>
-   </property>
-  </action>
   <action name="actionInfoApproachExpandAll">
    <property name="text">
     <string>&amp;Expand All</string>
@@ -8997,16 +8972,16 @@ relation to shown airport</string>
     <string>Check for Updates</string>
    </property>
    <property name="menuRole">
-    <enum>QAction::NoRole</enum>
+    <enum>QAction::MenuRole::NoRole</enum>
    </property>
   </action>
   <action name="actionHelpDonate">
    <property name="icon">
     <iconset resource="../../littlenavmap.qrc">
-     <normaloff>:/littlenavmap/resources/icons/about.svg</normaloff>:/littlenavmap/resources/icons/about.svg</iconset>
+     <normaloff>:/littlenavmap/resources/icons/donatehelp.svg</normaloff>:/littlenavmap/resources/icons/donatehelp.svg</iconset>
    </property>
    <property name="text">
-    <string>&amp;Donate for this Program</string>
+    <string>&amp;Support Little Navmap with a donation</string>
    </property>
    <property name="toolTip">
     <string>If you would like show your appreciation you can donate here</string>
@@ -9015,7 +8990,7 @@ relation to shown airport</string>
     <string>If you would like show your appreciation you can donate here</string>
    </property>
    <property name="menuRole">
-    <enum>QAction::NoRole</enum>
+    <enum>QAction::MenuRole::NoRole</enum>
    </property>
   </action>
   <action name="actionRouteSaveAsFms11">
@@ -9311,7 +9286,7 @@ relation to shown airport</string>
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>&amp;Create Logbook entries</string>
+    <string>&amp;Create Logbook entries for Flights</string>
    </property>
    <property name="toolTip">
     <string>Create a Logbook entry including flight information on takeoff and landing</string>
@@ -9635,10 +9610,10 @@ relation to shown airport</string>
     <string>Add &amp;Traffic Pattern at %1 ...</string>
    </property>
    <property name="toolTip">
-    <string>Show Airport traffic pattern for a runway at this airport</string>
+    <string>Add traffic pattern for a runway at this airport</string>
    </property>
    <property name="statusTip">
-    <string>Show Airport traffic pattern for a runway at this airport</string>
+    <string>Add traffic pattern for a runway at this airport</string>
    </property>
   </action>
   <action name="actionMapHideTrafficPattern">
@@ -9650,10 +9625,10 @@ relation to shown airport</string>
     <string>Delete &amp;Traffic Pattern</string>
    </property>
    <property name="toolTip">
-    <string>Delete this airport traffic pattern</string>
+    <string>Delete this traffic pattern</string>
    </property>
    <property name="statusTip">
-    <string>Delete this airport traffic pattern</string>
+    <string>Delete this traffic pattern</string>
    </property>
   </action>
   <action name="actionRouteInsert">
@@ -10035,7 +10010,7 @@ relation to shown airport</string>
     <string>F4</string>
    </property>
    <property name="shortcutContext">
-    <enum>Qt::ApplicationShortcut</enum>
+    <enum>Qt::ShortcutContext::ApplicationShortcut</enum>
    </property>
   </action>
   <action name="actionShortcutNavaidSearch">
@@ -10052,7 +10027,7 @@ relation to shown airport</string>
     <string>F5</string>
    </property>
    <property name="shortcutContext">
-    <enum>Qt::ApplicationShortcut</enum>
+    <enum>Qt::ShortcutContext::ApplicationShortcut</enum>
    </property>
   </action>
   <action name="actionShortcutUserpointSearch">
@@ -10069,7 +10044,7 @@ relation to shown airport</string>
     <string>F6</string>
    </property>
    <property name="shortcutContext">
-    <enum>Qt::ApplicationShortcut</enum>
+    <enum>Qt::ShortcutContext::ApplicationShortcut</enum>
    </property>
   </action>
   <action name="actionShortcutFlightPlan">
@@ -10086,7 +10061,7 @@ relation to shown airport</string>
     <string>F7</string>
    </property>
    <property name="shortcutContext">
-    <enum>Qt::ApplicationShortcut</enum>
+    <enum>Qt::ShortcutContext::ApplicationShortcut</enum>
    </property>
   </action>
   <action name="actionShortcutAirportInformation">
@@ -10103,7 +10078,7 @@ relation to shown airport</string>
     <string>F9</string>
    </property>
    <property name="shortcutContext">
-    <enum>Qt::ApplicationShortcut</enum>
+    <enum>Qt::ShortcutContext::ApplicationShortcut</enum>
    </property>
   </action>
   <action name="actionShortcutAirportWeather">
@@ -10120,7 +10095,7 @@ relation to shown airport</string>
     <string>F10</string>
    </property>
    <property name="shortcutContext">
-    <enum>Qt::ApplicationShortcut</enum>
+    <enum>Qt::ShortcutContext::ApplicationShortcut</enum>
    </property>
   </action>
   <action name="actionShortcutNavaidInformation">
@@ -10137,7 +10112,7 @@ relation to shown airport</string>
     <string>Shift+F11</string>
    </property>
    <property name="shortcutContext">
-    <enum>Qt::ApplicationShortcut</enum>
+    <enum>Qt::ShortcutContext::ApplicationShortcut</enum>
    </property>
   </action>
   <action name="actionShortcutAircraftPerformance">
@@ -10154,7 +10129,7 @@ relation to shown airport</string>
     <string>F8</string>
    </property>
    <property name="shortcutContext">
-    <enum>Qt::ApplicationShortcut</enum>
+    <enum>Qt::ShortcutContext::ApplicationShortcut</enum>
    </property>
   </action>
   <action name="actionShortcutAircraftProgress">
@@ -10171,7 +10146,7 @@ relation to shown airport</string>
     <string>F12</string>
    </property>
    <property name="shortcutContext">
-    <enum>Qt::ApplicationShortcut</enum>
+    <enum>Qt::ShortcutContext::ApplicationShortcut</enum>
    </property>
   </action>
   <action name="actionRouteSaveAsFlightGear">
@@ -10228,7 +10203,7 @@ relation to shown airport</string>
     <string>F2</string>
    </property>
    <property name="shortcutContext">
-    <enum>Qt::ApplicationShortcut</enum>
+    <enum>Qt::ShortcutContext::ApplicationShortcut</enum>
    </property>
   </action>
   <action name="actionShortcutProfile">
@@ -10245,7 +10220,7 @@ relation to shown airport</string>
     <string>F3</string>
    </property>
    <property name="shortcutContext">
-    <enum>Qt::ApplicationShortcut</enum>
+    <enum>Qt::ShortcutContext::ApplicationShortcut</enum>
    </property>
   </action>
   <action name="actionSaveMapAsImageAviTab">
@@ -10519,7 +10494,7 @@ relation to shown airport</string>
     <string>Shift+F6</string>
    </property>
    <property name="shortcutContext">
-    <enum>Qt::ApplicationShortcut</enum>
+    <enum>Qt::ShortcutContext::ApplicationShortcut</enum>
    </property>
   </action>
   <action name="actionLogdataRouteOpen">
@@ -10564,17 +10539,6 @@ relation to shown airport</string>
    </property>
    <property name="statusTip">
     <string>Shows the logbook statistics window</string>
-   </property>
-  </action>
-  <action name="actionLogdataConvertUserdata">
-   <property name="text">
-    <string>Convert Logbook Entries from &amp;Userpoints</string>
-   </property>
-   <property name="toolTip">
-    <string>Convert legacy logbook entries from userpoints to the new logbook</string>
-   </property>
-   <property name="statusTip">
-    <string>Convert legacy logbook entries from userpoints to the new logbook</string>
    </property>
   </action>
   <action name="actionViewAirspaceSrcSimulator">
@@ -10855,7 +10819,7 @@ relation to shown airport</string>
     <string>Shift+F7</string>
    </property>
    <property name="shortcutContext">
-    <enum>Qt::ApplicationShortcut</enum>
+    <enum>Qt::ShortcutContext::ApplicationShortcut</enum>
    </property>
   </action>
   <action name="actionMapShowTracks">
@@ -11206,7 +11170,7 @@ relation to shown airport</string>
      <normaloff>:/littlenavmap/resources/icons/fullscreen.svg</normaloff>:/littlenavmap/resources/icons/fullscreen.svg</iconset>
    </property>
    <property name="text">
-    <string>&amp;Fullscreen Map</string>
+    <string>Toggle &amp;Fullscreen Mode</string>
    </property>
    <property name="toolTip">
     <string>Maximize the map and hide all other dock windows and the toolbar</string>
@@ -11513,7 +11477,7 @@ relation to shown airport</string>
      <normaloff>:/littlenavmap/resources/icons/airportroutestart.svg</normaloff>:/littlenavmap/resources/icons/airportroutestart.svg</iconset>
    </property>
    <property name="text">
-    <string>Set %1 as &amp;Departure</string>
+    <string>Set %1 as &amp;Departure ...</string>
    </property>
    <property name="toolTip">
     <string>Set this as departure for the flight plan</string>
@@ -11528,7 +11492,7 @@ relation to shown airport</string>
      <normaloff>:/littlenavmap/resources/icons/airportroutedest.svg</normaloff>:/littlenavmap/resources/icons/airportroutedest.svg</iconset>
    </property>
    <property name="text">
-    <string>Set %1 as &amp;Destination</string>
+    <string>Set %1 as &amp;Destination ...</string>
    </property>
    <property name="toolTip">
     <string>Set this as destination for the flight plan</string>
@@ -11702,7 +11666,7 @@ relation to shown airport</string>
      <normaloff>:/littlenavmap/resources/icons/zoomin.svg</normaloff>:/littlenavmap/resources/icons/zoomin.svg</iconset>
    </property>
    <property name="text">
-    <string>&amp;Jump to Coordinates ...</string>
+    <string>&amp;Go to Coordinates ...</string>
    </property>
    <property name="toolTip">
     <string>Jump to coordinates and zoom distance on the map</string>
@@ -12240,13 +12204,13 @@ relation to shown airport</string>
      <normaloff>:/littlenavmap/resources/icons/help.svg</normaloff>:/littlenavmap/resources/icons/help.svg</iconset>
    </property>
    <property name="text">
-    <string>&amp;Changelog (Offline, Text)</string>
+    <string>&amp;Changelog (Online)</string>
    </property>
    <property name="toolTip">
-    <string>Open changelog in text editor</string>
+    <string>Open changelog in web browser</string>
    </property>
    <property name="statusTip">
-    <string>Open changelog in text editor</string>
+    <string>Open changelog in web browser</string>
    </property>
   </action>
   <action name="actionShowMapInstallation">
@@ -12582,7 +12546,7 @@ relation to shown airport</string>
     <string>Shift+F5</string>
    </property>
    <property name="shortcutContext">
-    <enum>Qt::ApplicationShortcut</enum>
+    <enum>Qt::ShortcutContext::ApplicationShortcut</enum>
    </property>
   </action>
   <action name="actionRouteRandom">
@@ -12648,38 +12612,38 @@ from either the departure parking or the user aircraft while taxiing.</string>
   </action>
   <action name="actionMapSaveMarkers">
    <property name="text">
-    <string>&amp;Save Map Markers ...</string>
+    <string>&amp;Save Markers ...</string>
    </property>
    <property name="toolTip">
-    <string>Save Map Markers to file</string>
+    <string>Save Markers to file</string>
    </property>
    <property name="statusTip">
-    <string>Save Map Markers to file</string>
+    <string>Save Markers to file</string>
    </property>
   </action>
   <action name="actionMapLoadMarkers">
    <property name="text">
-    <string>&amp;Load Map Markers ...</string>
+    <string>&amp;Load Markers ...</string>
    </property>
    <property name="toolTip">
-    <string>Load Map Markers from file</string>
+    <string>Load Markers from file</string>
    </property>
    <property name="statusTip">
-    <string>Load Map Markers from file</string>
+    <string>Load Markers from file</string>
    </property>
   </action>
   <action name="actionMapAppendMarkers">
    <property name="text">
-    <string>Load and &amp;Append Map Markers ...</string>
+    <string>Load and &amp;Append Markers ...</string>
    </property>
    <property name="iconText">
-    <string>Load and Append Map Markers from file</string>
+    <string>Load and Append Markers from file</string>
    </property>
    <property name="toolTip">
-    <string>Load and Append Map Markers from file</string>
+    <string>Load and Append Markers from file</string>
    </property>
    <property name="statusTip">
-    <string>Load and Append Map Markers from file</string>
+    <string>Load and Append Markers from file</string>
    </property>
   </action>
   <action name="actionMapHideAllMarkers">
@@ -12688,13 +12652,13 @@ from either the departure parking or the user aircraft while taxiing.</string>
      <normaloff>:/littlenavmap/resources/icons/routedeleteleg.svg</normaloff>:/littlenavmap/resources/icons/routedeleteleg.svg</iconset>
    </property>
    <property name="text">
-    <string>Delete &amp;all Map Markers</string>
+    <string>Delete &amp;all Markers</string>
    </property>
    <property name="toolTip">
-    <string>Delete all Map Markers from the map</string>
+    <string>Delete all Markers from the map</string>
    </property>
    <property name="statusTip">
-    <string>Delete all Map Markers from the map</string>
+    <string>Delete all Markers from the map</string>
    </property>
   </action>
   <action name="actionRouteSaveAsCsv">
@@ -12822,6 +12786,63 @@ from either the departure parking or the user aircraft while taxiing.</string>
    </property>
    <property name="statusTip">
     <string>Delete all recent flight plans from the menu</string>
+   </property>
+  </action>
+  <action name="actionShowHomeViewMarker">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="../../littlenavmap.qrc">
+     <normaloff>:/littlenavmap/resources/icons/home.svg</normaloff>:/littlenavmap/resources/icons/home.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Show &amp;Home View Marker</string>
+   </property>
+   <property name="toolTip">
+    <string>Show the center of the home view</string>
+   </property>
+   <property name="statusTip">
+    <string>Show the center of the home view</string>
+   </property>
+  </action>
+  <action name="actionShowDistanceSearchCenterMarker">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="../../littlenavmap.qrc">
+     <normaloff>:/littlenavmap/resources/icons/mark.svg</normaloff>:/littlenavmap/resources/icons/mark.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Show &amp;Distance Search Center Marker</string>
+   </property>
+   <property name="toolTip">
+    <string>Show the center for the airport and navaid distance search</string>
+   </property>
+   <property name="statusTip">
+    <string>Show the center for the airport and navaid distance search</string>
+   </property>
+  </action>
+  <action name="actionMapGotoAircraftTrackPos">
+   <property name="checked">
+    <bool>false</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="../../littlenavmap.qrc">
+     <normaloff>:/littlenavmap/resources/icons/aircrafttrailgoto.svg</normaloff>:/littlenavmap/resources/icons/aircrafttrailgoto.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Go to &amp;last User Aircraft Trail Position</string>
+   </property>
+   <property name="toolTip">
+    <string>Go to the last position of the flown aircraft trail</string>
+   </property>
+   <property name="statusTip">
+    <string>Go to the last position of the flown aircraft trail</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+F</string>
    </property>
   </action>
  </widget>
@@ -12986,7 +13007,6 @@ from either the departure parking or the user aircraft while taxiing.</string>
   <tabstop>widgetProfileLabelVert</tabstop>
   <tabstop>widgetProfileLabelHoriz</tabstop>
   <tabstop>scrollAreaProfile</tabstop>
-  <tabstop>verticalSliderProfileZoom</tabstop>
   <tabstop>horizontalSliderProfileZoom</tabstop>
   <tabstop>pushButtonProfileExpand</tabstop>
   <tabstop>pushButtonProfileSettings</tabstop>

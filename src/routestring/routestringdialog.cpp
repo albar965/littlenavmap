@@ -206,6 +206,7 @@ RouteStringDialog::RouteStringDialog(QWidget *parent, const QString& settingsSuf
   ui->textEditRouteString->installEventFilter(eventFilter);
 
   NavApp::registerDialogInDockHandler(this);
+  NavApp::applyStyleSheet(this);
 
   // Apply splitter and text formats
   styleChanged();
@@ -377,7 +378,8 @@ void RouteStringDialog::buildButtonMenu()
 
     action = new QAction(tr("Read and Write &Userpoints"), advancedMenu);
     action->setObjectName("actionUserpoints");
-    action->setToolTip(tr("Use userpoints of type \"Waypoint\", \"VOR\", \"NDB\" as \"VRP\" like navaids."));
+    action->setToolTip(tr("Use userpoints of type \"DME\", \"NDB\", \"Radio Range\", \"TACAN\", \"VORDME\", "
+                          "\"VORTAC\", \"VOR\", \"VRP\" and \"Waypoint\" like navaids."));
     action->setCheckable(true);
     action->setData(static_cast<int>(rs::READ_WRITE_USERPOINT_IDENT));
     advancedMenu->addAction(action);
@@ -638,11 +640,11 @@ void RouteStringDialog::textChangedInternal(bool forceUpdate)
     QString messages;
     lastCleanRouteString = currentRouteString;
 
+    flightplan->clearAll();
     if(!currentRouteString.isEmpty())
     {
       if(currentRouteString.size() < 2048)
       {
-        flightplan->clearAll();
         flightplan->setFlightplanType(atools::fs::pln::NO_TYPE); // Set type to none to take it from GUI when creating plan
 
         QGuiApplication::setOverrideCursor(Qt::WaitCursor);
@@ -666,7 +668,7 @@ void RouteStringDialog::textChangedInternal(bool forceUpdate)
                                     true /* keepSelection */);
     }
     else
-      atools::gui::updateTextEdit(ui->textEditRouteStringErrors, QStringLiteral(), false /* scrollToTop */, true /* keepSelection */);
+      atools::gui::updateTextEdit(ui->textEditRouteStringErrors, QString(), false /* scrollToTop */, true /* keepSelection */);
   }
 
   // Avoid update issues with macOS and mac style - force repaint
@@ -693,6 +695,14 @@ void RouteStringDialog::buttonBoxClicked(QAbstractButton *button)
   if(button == ui->buttonBoxRouteString->button(QDialogButtonBox::Ok))
   {
     // Create and close button =====================================
+    if(textUpdateTimer.isActive())
+    {
+      textUpdateTimer.stop();
+      textChangedInternal(false /* forceUpdate */);
+    }
+
+    if(flightplan->isEmpty())
+      return;
     // Plan type from combo box
     updateTypeToFlightplan();
 
@@ -721,6 +731,14 @@ void RouteStringDialog::buttonBoxClicked(QAbstractButton *button)
 
 void RouteStringDialog::createPlanAndKeepOpen()
 {
+  if(textUpdateTimer.isActive())
+  {
+    textUpdateTimer.stop();
+    textChangedInternal(false /* forceUpdate */);
+  }
+  if(flightplan->isEmpty())
+    return;
+
   // Plan type from combo box
   updateTypeToFlightplan();
 
@@ -791,6 +809,7 @@ void RouteStringDialog::updateButtonState()
 void RouteStringDialog::showEvent(QShowEvent *)
 {
   restoreStateWidget();
+  // QTimer::singleShot(10, this, &RouteStringDialog::restoreStateWidget);
 }
 
 void RouteStringDialog::hideEvent(QHideEvent *)

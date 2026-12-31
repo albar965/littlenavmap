@@ -104,7 +104,7 @@ LogdataSearch::LogdataSearch(MainWindow *parent, QTableView *tableView, si::TabS
   append(Column("simulator", ui->lineEditLogdataSimulator, tr("Simulator")).filter(true, ui->actionLogdataSearchShowMoreOptions)).
   append(Column("performance_file").hidden()).
   append(Column("flightplan_file").hidden()).
-  append(Column("distance", tr("Distance\nPlan %dist%"))).
+  append(Column("distance", tr("Distance\nPlan %dist%")).convertFunction(Unit::distNmF)).
   append(Column("distance_flown", tr("Distance\nFlown %dist%"))).
   append(Column("flightplan_cruise_altitude", tr("Cruise\nAltitude %alt%"))).
   append(Column("route_string").hidden()).
@@ -207,10 +207,12 @@ void LogdataSearch::saveState()
 void LogdataSearch::restoreState()
 {
   atools::gui::WidgetState widgetState(lnm::SEARCHTAB_LOGDATA_VIEW_WIDGET);
-  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_SEARCH) && !atools::gui::Application::isSafeMode())
+  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_SEARCH) && !NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_INFO_SEARCH))
+    // Load saved search parameters ========================
     widgetState.restore(logdataSearchWidgets);
   else
   {
+    // Skip loading parameters ========================
     QList<QObject *> objList;
     atools::convertList(objList, logdataSearchMenuActions);
     widgetState.restore(objList);
@@ -294,7 +296,7 @@ QString LogdataSearch::formatModelData(const Column *col, const QVariant& displa
   {
     // Virtual columns from SQL functions
     if(displayRoleValue.isNull())
-      return QStringLiteral();
+      return QString();
     else
       return formatter::formatMinutesHours(displayRoleValue.toDouble() / 3600.);
   }
@@ -303,7 +305,7 @@ QString LogdataSearch::formatModelData(const Column *col, const QVariant& displa
   else if(col->getColumnName() == QStringLiteral("flightplan_cruise_altitude"))
   {
     if(displayRoleValue.isNull())
-      return QStringLiteral();
+      return QString();
     else
       return Unit::altFeet(displayRoleValue.toFloat(), false, 0);
   }

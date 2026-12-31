@@ -97,14 +97,14 @@ private:
   void actionsToFlags();
   QAction *addAction(const QString& icon, const QString& text, const QString& tooltip);
 
-  QStringList mapFlagTexts(map::MapTypes types) const;
+  QStringList mapFlagTextsNumbered(map::MapTypes types) const;
 
   /* Actions for toolbar button and menu */
   QAction *actionAll = nullptr, *actionNone = nullptr, *actionRangeRings = nullptr, *actionMeasurementLines = nullptr,
           *actionHolds = nullptr, *actionAirportMsa = nullptr, *actionPatterns = nullptr;
 
   /* Toolbutton getting all actions for dropdown menu */
-  QToolButton *toolButton = nullptr;
+  QToolButton *toolButtonMapMarks = nullptr;
   map::MapTypes markTypes = map::MARK_ALL;
   MainWindow *mainWindow;
 

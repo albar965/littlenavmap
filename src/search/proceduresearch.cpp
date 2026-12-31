@@ -394,7 +394,11 @@ void ProcedureSearch::showProceduresInternal(const map::MapAirport& airportSim, 
 
   savedDepartureFilter = departureFilter;
   savedArrivalFilter = arrivalFilter;
+
   *savedAirportSim = airportSim;
+
+  // routeIndex can get out of sync if flight plan changes - ignore it here
+  savedAirportSim->routeIndex = -1;
 
   if(!silent)
   {
@@ -445,6 +449,10 @@ void ProcedureSearch::showProceduresInternal(const map::MapAirport& airportSim, 
   // Update fields with new data ===================
   *currentAirportSim = airportSim;
   *currentAirportNav = navAirport;
+
+  // routeIndex can get out of sync if flight plan changes - ignore it here
+  currentAirportSim->routeIndex = currentAirportNav->routeIndex = -1;
+
   ui->comboBoxProcedureSearchFilter->setCurrentIndex(searchFilterIndex);
   ui->comboBoxProcedureRunwayFilter->setCurrentIndex(runwayFilterIndex);
   ui->lineEditProcedureSearchIdentFilter->clear();
@@ -791,7 +799,7 @@ void ProcedureSearch::updateFilterBoxes()
           types.append(recApp.valueStr("type"));
       }
 
-      types.removeAll(QStringLiteral());
+      types.removeAll(QString());
       types.removeDuplicates();
       if(types.size() > 1)
       {
@@ -859,7 +867,7 @@ void ProcedureSearch::fillProcedureTreeWidget()
         QStringList sidStarArincDispNames, sidStarRunways;
         QString allRunwayDispText(tr("All"));
         if(type & proc::PROCEDURE_SID_STAR_ALL)
-          atools::fs::util::sidStarMultiRunways(runwayNames, procedureRec.valueStr("arinc_name", QStringLiteral()),
+          atools::fs::util::sidStarMultiRunways(runwayNames, procedureRec.valueStr("arinc_name", QString()),
                                                 &sidStarRunways, allRunwayDispText, &sidStarArincDispNames);
 
         QString runwayName;
@@ -980,7 +988,7 @@ void ProcedureSearch::fillProcedureTreeWidget()
 
             // Check text filter for transitions ==========================================
             if(filter.isEmpty() || procFilterMatch || transitionRec.valueStr("fix_ident").startsWith(filter, Qt::CaseInsensitive) ||
-               firstTransFix.startsWith(filter, Qt::CaseInsensitive) || firstTransFix.startsWith(filter, Qt::CaseInsensitive))
+               firstTransFix.startsWith(filter, Qt::CaseInsensitive) || lastTransFix.startsWith(filter, Qt::CaseInsensitive))
             {
               transitionRec.appendFieldAndValue("fix_first", firstTransFix);
               transitionRec.appendFieldAndValue("fix_last", lastTransFix);
@@ -1082,7 +1090,8 @@ void ProcedureSearch::saveState()
 void ProcedureSearch::restoreState()
 {
   atools::settings::Settings& settings = atools::settings::Settings::instance();
-  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_SEARCH) && !atools::gui::Application::isSafeMode())
+  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_SEARCH) &&
+     !NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_INFO_SEARCH))
   {
     if(NavApp::hasDataInDatabase())
     {
@@ -1094,10 +1103,14 @@ void ProcedureSearch::restoreState()
       *currentAirportNav = *currentAirportSim = map::MapAirport();
   }
 
+  // routeIndex can get out of sync if flight plan changes - ignore it here
+  currentAirportSim->routeIndex = currentAirportNav->routeIndex = -1;
+
   updateFilterBoxes();
 
   QSet<int> state;
-  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_SEARCH) && !atools::gui::Application::isSafeMode())
+  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_SEARCH) &&
+     !NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_INFO_SEARCH))
   {
     atools::gui::WidgetState(lnm::APPROACHTREE_WIDGET).restore({ui->comboBoxProcedureSearchFilter, ui->comboBoxProcedureRunwayFilter,
                                                                 ui->actionSearchProcedureFollowSelection,
@@ -1114,7 +1127,8 @@ void ProcedureSearch::restoreState()
   updateTreeHeader();
   atools::gui::WidgetState(lnm::APPROACHTREE_WIDGET).restore(treeWidget);
 
-  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_SEARCH) && !atools::gui::Application::isSafeMode())
+  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_SEARCH) &&
+     !NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_INFO_SEARCH))
   {
     // Restoring state will emit above signal
     if(currentAirportNav->isValid() && currentAirportNav->procedure())
@@ -1537,6 +1551,7 @@ void ProcedureSearch::contextMenu(const QPoint& pos)
   menu.addAction(ui->actionSearchResetView);
 
   // Execute menu =============================================================
+  NavApp::applyStyleSheetMenu(&menu);
   QAction *action = menu.exec(menuPos);
 
   if(action == ui->actionInfoApproachExpandAll)
@@ -1765,16 +1780,16 @@ void ProcedureSearch::procedureDisplayText(QString& procTypeText, QString& heade
       attText.append(tr("GPS Overlay"));
   }
 
-  if(!recProcedure.valueStr("airport_runway_name", QStringLiteral()).isEmpty())
+  if(!recProcedure.valueStr("airport_runway_name", QString()).isEmpty())
   {
     procTypeText.append(tr(" %1").arg(recProcedure.valueStr("airport_runway_name")));
     headerText.append(tr(" <b>%1</b>").arg(recProcedure.valueStr("airport_runway_name")));
   }
 
-  if(!recProcedure.valueStr("sid_star_arinc_name", QStringLiteral()).isEmpty())
+  if(!recProcedure.valueStr("sid_star_arinc_name", QString()).isEmpty())
   {
-    procTypeText.append(tr(" %1").arg(recProcedure.valueStr("sid_star_arinc_name", QStringLiteral())));
-    headerText.append(tr(" <b>%1</b>").arg(recProcedure.valueStr("sid_star_arinc_name", QStringLiteral())));
+    procTypeText.append(tr(" %1").arg(recProcedure.valueStr("sid_star_arinc_name", QString())));
+    headerText.append(tr(" <b>%1</b>").arg(recProcedure.valueStr("sid_star_arinc_name", QString())));
   }
 
   // Menu text is no HTML and same as row text
@@ -1784,7 +1799,7 @@ void ProcedureSearch::procedureDisplayText(QString& procTypeText, QString& heade
   // if(recApp.valueBool("has_vertical_angle", false))
   // attText.append(tr("VNAV"));
 
-  QString cat = proc::aircraftCategoryText(recProcedure.valueStr("aircraft_category", QStringLiteral()));
+  QString cat = proc::aircraftCategoryText(recProcedure.valueStr("aircraft_category", QString()));
   if(!cat.isEmpty())
     attText.append(cat);
 
@@ -1831,11 +1846,11 @@ QTreeWidgetItem *ProcedureSearch::buildProcedureItem(QTreeWidgetItem *rootItem, 
   QStringList firstLastWp = firstLastWaypoint(recProcedure);
   QTreeWidgetItem *item = new QTreeWidgetItem({procTypeText, // COL_DESCRIPTION
                                                ident, // COL_IDENT
-                                               QStringLiteral(), // COL_RESTR
+                                               QString(), // COL_RESTR
                                                atools::strJoin(tr(" "), firstLastWp, tr(", "), tr(" to ")), // COL_FROMTO
-                                               QStringLiteral(), // COL_COURSE
-                                               QStringLiteral(), // COL_DISTANCE
-                                               QStringLiteral(), // COL_WIND
+                                               QString(), // COL_COURSE
+                                               QString(), // COL_DISTANCE
+                                               QString(), // COL_WIND
                                                attStr.join(tr(", ")) // COL_REMARKS
                                               }, nextIndexId++);
 
@@ -1874,11 +1889,11 @@ QTreeWidgetItem *ProcedureSearch::buildTransitionItem(QTreeWidgetItem *procItem,
   QStringList firstLastWp = firstLastWaypoint(recTrans);
   QTreeWidgetItem *item = new QTreeWidgetItem({tr("Transition"), // COL_DESCRIPTION
                                                recTrans.valueStr("fix_ident"), // COL_IDENT
-                                               QStringLiteral(), // COL_RESTR
+                                               QString(), // COL_RESTR
                                                atools::strJoin(tr(" "), firstLastWp, tr(", "), tr(" to ")), // COL_FROMTO
-                                               QStringLiteral(), // COL_COURSE
-                                               QStringLiteral(), // COL_DISTANCE
-                                               QStringLiteral(), // COL_WIND
+                                               QString(), // COL_COURSE
+                                               QString(), // COL_DISTANCE
+                                               QString(), // COL_WIND
                                                attStr.join(tr(", ")) // COL_REMARKS
                                               }, nextIndexId++);
 
@@ -1912,10 +1927,10 @@ QTreeWidgetItem *ProcedureSearch::buildLegItem(const MapProcedureLeg& leg)
   texts.append(proc::procedureLegTypeStr(leg.type));
   texts.append(proc::procedureLegFixStr(leg));
   texts.append(proc::restrictionText(leg).join(tr(", ")));
-  texts.append(QStringLiteral()); // From to not shown
+  texts.append(QString()); // From to not shown
   texts.append(proc::procedureLegCourse(leg));
   texts.append(proc::procedureLegDistance(leg));
-  texts.append(QStringLiteral()); // Wind filled in updateProcedureWind()
+  texts.append(QString()); // Wind filled in updateProcedureWind()
 
   QStringList remarkStr = proc::procedureLegRemark(leg);
 
@@ -2215,7 +2230,7 @@ QStringList ProcedureSearch::firstLastWaypoint(const atools::sql::SqlRecord& rec
 
   if(record.contains("fix_last"))
     fromToString.append(record.valueStr("fix_last"));
-  fromToString.removeAll(QStringLiteral());
+  fromToString.removeAll(QString());
 
   return fromToString;
 }

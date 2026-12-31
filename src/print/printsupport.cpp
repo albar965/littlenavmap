@@ -125,6 +125,7 @@ void PrintSupport::printFlightplanClicked()
 {
   qDebug() << Q_FUNC_INFO;
 
+  buildPrinter();
   QPrintDialog dialog(printer, printDialog);
 
   dialog.setWindowTitle(tr("Print Flight Plan"));
@@ -212,8 +213,7 @@ void PrintSupport::createFlightplanDocuments()
     html.h2(tr("Flight Plan"));
     cursor.insertHtml(html.getHtml());
 
-    float fontPointSize = static_cast<float>(printDocumentFont.pointSizeF()) *
-                          printDialog->getPrintTextSizeFlightplan() / 100.f;
+    float fontPointSize = static_cast<float>(printDocumentFont.pointSizeF()) * printDialog->getPrintTextSizeFlightplan() / 100.f;
     NavApp::getRouteController()->flightplanTableAsTextTable(cursor, printDialog->getSelectedRouteTableColumns(), fontPointSize);
     if(newPage)
       cursor.insertBlock(pageBreakBlock);
@@ -232,7 +232,7 @@ void PrintSupport::createFlightplanDocuments()
   setPrintTextSize(printDialog->getPrintTextSize());
   cursor.insertText(tr("\n\n%1 Version %2 (revision %3) on %4 ").
                     arg(QCoreApplication::applicationName(), QApplication::applicationVersion(), GIT_REVISION_LITTLENAVMAP,
-                        QLocale().toString(QDateTime::currentDateTime())));
+                        QLocale().toString(QDateTime::currentDateTime(), QLocale::ShortFormat)));
 
   printDocument->adjustSize();
 }
@@ -422,6 +422,7 @@ void PrintSupport::drawWatermark(const QPoint& pos, QPixmap *pixmap)
   painter.begin(pixmap);
   QFont font = painter.font();
   font.setPixelSize(9);
+  font.setBold(true);
   painter.setFont(font);
   drawWatermarkInternal(pos, &painter);
   painter.end();
@@ -431,6 +432,7 @@ void PrintSupport::drawWatermark(const QPoint& pos, QPainter *painter)
 {
   QFont font = painter->font();
   font.setPointSize(11);
+  font.setBold(true);
   painter->setFont(font);
   drawWatermarkInternal(pos, painter);
 }
@@ -447,5 +449,5 @@ void PrintSupport::drawWatermarkInternal(const QPoint& pos, QPainter *painter)
                     pos.y() - painter->fontMetrics().descent(),
                     tr("%1 Version %2 (revision %3) on %4 ").
                     arg(QCoreApplication::applicationName(), QApplication::applicationVersion(), GIT_REVISION_LITTLENAVMAP,
-                        QLocale().toString(QDateTime::currentDateTime())));
+                        QLocale().toString(QDateTime::currentDateTime(), QLocale::ShortFormat)));
 }

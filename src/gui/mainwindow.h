@@ -85,6 +85,7 @@ class HelpHandler;
 class DesktopServices;
 class FileHistoryHandler;
 class DockWidgetHandler;
+class SimpleWaitDialogWidget;
 }
 }
 
@@ -304,9 +305,6 @@ public:
   /* called by StyleHandler for style or palette changes */
   void styleChanged();
 
-  /* Style for toolbar and other buttons */
-  void applyButtonStylesheet();
-
   /* Start installation for Little Xpconnect */
   void installXpconnect();
 
@@ -316,6 +314,9 @@ public:
 
   /* Called from route context menu */
   void routeSaveCsv();
+
+  /* Shutdown all services after close with following application exit */
+  void deInit();
 
 signals:
   /* Emitted when window is shown the first time */
@@ -330,14 +331,30 @@ private:
   virtual void dragEnterEvent(QDragEnterEvent *event) override;
   virtual void dropEvent(QDropEvent *event) override;
 
-  /* Shutdown all services after close with following application exit */
-  void deInit();
+  /* Call hierarchy on startup =========================================================================
+   * 1. showEvent(QShowEvent *event) -> emit windowShown() -> Qt::QueuedConnection -> mainWindowShown()
+   * 2. mainWindowShown() -> QTimer::singleShot(timeout1, this, &restoreMainWindowLayoutInitial)
+   * 3. restoreMainWindowLayoutInitial() -> restoreMainWindowLayout() -> QTimer::singleShot(timeout2, this, &restoreMainWindowLayoutFinal)
+   * 4. restoreMainWindowLayoutFinal() -> restoreMainWindowLayout() -> QTimer::singleShot(1000, this, &mainWindowShownDelayed)
+   * 5. mainWindowShownDelayed() Does all checks and dialog windows */
+  virtual void showEvent(QShowEvent *event) override;
+
+  /* Called by window shown event using a queued connection when the main window is visible the first time */
+  void mainWindowShown();
+
+  /* First to restore window size */
+  void restoreMainWindowLayoutInitial();
+
+  /* Second call to restore dock windows */
+  void restoreMainWindowLayoutFinal();
+
+  /* Does all checks and dialog windows */
+  void mainWindowShownDelayed();
+
+  /* Called by QTimer::singleShot() in restoreStateMain() */
+  void restoreMainWindowLayout();
 
   void connectAllSlots();
-
-  /* Called by window shown event when the main window is visible the first time */
-  void mainWindowShown();
-  void mainWindowShownDelayed();
 
   void loadWindowState();
 
@@ -519,15 +536,13 @@ private:
 
   void showOfflineHelp();
   void showOnlineDownloads();
-  void showChangelog();
+  void showChangelogFile();
+  void showChangelogOnline();
   bool openInSkyVector();
   void clearProcedureCache();
 
   void openLogFile();
   void openConfigFile();
-
-  /* Emit a signal windowShown after first appearance */
-  virtual void showEvent(QShowEvent *event) override;
 
   /* Update the info weather */
   void weatherUpdateTimeout();
@@ -538,6 +553,7 @@ private:
   void updateAirspaceTypes(const map::MapAirspaceFilter& filter);
   void updateAirspaceSources();
   void resetWindowLayout();
+  void resetWindowLayoutInternal();
   void resetTabLayout();
 
   /* Check manually for updates as triggered by the action */
@@ -573,7 +589,9 @@ private:
   void toggleWebserver(bool checked);
   void webserverStatusChanged(bool running);
   void openWebserver();
-  void openWebserverQrCode();
+  void openWebserverQrCodeAction();
+  void openWebserverQrCodeOptions();
+  void openWebserverQrCode(QWidget *parent);
   void saveStateNow();
   void optionsChanged(const optc::OptionChangeFlags& changeFlags);
   void optionsChangedInitial();
@@ -603,11 +621,7 @@ private:
   void debugActionTriggeredThrowException();
   void debugActionTriggeredSegfault();
   void debugActionTriggeredAssert();
-
-#ifdef DEBUG_DUMP_SHORTCUTS
-  void printShortcuts();
-
-#endif
+  void debugPrintShortcuts();
 
 #ifdef DEBUG_SIZE_INFORMATION
   virtual void resizeEvent(QResizeEvent *event) override;
@@ -620,6 +634,8 @@ private:
   RouteController *routeController = nullptr;
   atools::gui::FileHistoryHandler *routeFileHistory = nullptr, *kmlFileHistory = nullptr, *layoutFileHistory = nullptr,
                                   *markerFileHistory = nullptr;
+
+  QString markerFile;
 
   /* Filepath of the inline nav map legend */
   QString legendFile;
@@ -688,11 +704,13 @@ private:
           *debugActionPerfEdit = nullptr, *debugActionDumpLayers = nullptr, *debugActionResetUpdate = nullptr,
           *debugActionThrowException = nullptr, *debugActionSegfault = nullptr,
           *debugActionAssert = nullptr, *debugActionMoveAircraft = nullptr, *debugActionExportPlans = nullptr,
-          *debugActionMapPaint = nullptr;
+          *debugActionMapPaint = nullptr, *debugActionRestartApplication = nullptr;
 
   /* Widgets that have to adapted on font change */
   QList<QTabWidget *> tabbarsToResize;
   QList<QWidget *> widgetsToResize;
+
+  atools::gui::SimpleWaitDialogWidget *shutdownWaitDialog = nullptr, *startupWaitDialog = nullptr;
 };
 
 #endif // LITTLENAVMAP_MAINWINDOW_H

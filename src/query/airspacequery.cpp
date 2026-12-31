@@ -215,10 +215,10 @@ const QList<map::MapAirspace> *AirspaceQuery::getAirspaces(const GeoDataLatLonBo
                 if(hasMultipleCode && query->valueStr(QStringLiteral("multiple_code")) == QStringLiteral("Z"))
                   continue;
 
-                if(atools::contains(query->valueStr(QStringLiteral("restrictive_type"), QStringLiteral()),
+                if(atools::contains(query->valueStr(QStringLiteral("restrictive_type"), QString()),
                                     {QStringLiteral("T"), QStringLiteral("D"), QStringLiteral("R")}) &&
-                   (REGEXP_FBZ_RESTR_DESIG.match(query->valueStr(QStringLiteral("restrictive_designation"), QStringLiteral())).hasMatch() ||
-                    REGEXP_FBZ_NAME.match(query->valueStr(QStringLiteral("name"), QStringLiteral())).hasMatch()))
+                   (REGEXP_FBZ_RESTR_DESIG.match(query->valueStr(QStringLiteral("restrictive_designation"), QString())).hasMatch() ||
+                    REGEXP_FBZ_NAME.match(query->valueStr(QStringLiteral("name"), QString())).hasMatch()))
                   continue;
               }
 

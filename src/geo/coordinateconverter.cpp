@@ -35,6 +35,9 @@ using namespace atools::geo;
 
 const QSize CoordinateConverter::DEFAULT_WTOS_SIZE(100, 100);
 
+// Maximum polyline length for createPolylinesInternal()
+const int MAX_SCREEN_LINE_LENGTH = 1000;
+
 bool CoordinateConverter::isHidden(const atools::geo::Pos& coords) const
 {
   qreal xr, yr;
@@ -218,7 +221,7 @@ QPoint CoordinateConverter::wToS(const Marble::GeoDataCoordinates& coords, const
 
 QPointF CoordinateConverter::wToSF(const Marble::GeoDataCoordinates& coords, const QSize& size, bool *visible, bool *isHidden) const
 {
-  double xr, yr;
+  double xr = 0.f, yr = 0.f;
   bool isVisible = wToS(coords, xr, yr, size, isHidden);
 
   if(visible != nullptr)
@@ -253,7 +256,7 @@ QList<QPolygonF> CoordinateConverter::wToS(const atools::geo::LineString& linest
 QList<QPolygonF> CoordinateConverter::wToS(const Marble::GeoDataLineString& line) const
 {
   QList<QPolygonF *> polygons;
-  viewport->screenCoordinates(line, polygons);
+  viewport->screenCoordinates(line, polygons, false /* checkResolves */);
 
   // Copy polygons and delete pointers
   QList<QPolygonF> retval;
@@ -422,7 +425,7 @@ const QList<QPolygonF *> CoordinateConverter::createPolygonsInternal(const atool
   if(viewport->viewLatLonAltBox().intersects(linearRing.latLonAltBox()) && viewport->resolves(linearRing.latLonAltBox()))
     // Function might return two polygons in Mercator where one is not visible on the screen
     // Polygons will contain more points than the world coordinate polygon
-    viewport->screenCoordinates(linearRing, polygons);
+    viewport->screenCoordinates(linearRing, polygons, false /* checkResolves */);
 
   if(polygons.size() > 1)
   {
@@ -443,7 +446,7 @@ const QList<QPolygonF *> CoordinateConverter::createPolygonsInternal(const atool
     {
       // Remove all consecutive duplicate points from the range
       polygon->erase(std::unique(polygon->begin(), polygon->end(), [](const QPointF& p1, const QPointF& p2) -> bool {
-        return atools::almostEqual(p1.x(), p2.x(), 0.5) && atools::almostEqual(p1.y(), p2.y(), 0.5);
+        return atools::almostEqual(p1.x(), p2.x(), 2.) && atools::almostEqual(p1.y(), p2.y(), 2.);
       }), polygon->end());
 
       // Close again
@@ -460,6 +463,11 @@ bool CoordinateConverter::resolves(const atools::geo::Rect& rect) const
   return viewport->resolves(mconvert::toGdc(rect));
 }
 
+bool CoordinateConverter::resolvesRelaxed(const atools::geo::Rect& rect) const
+{
+  return viewport->resolvesRelaxed(mconvert::toGdc(rect));
+}
+
 bool CoordinateConverter::resolves(const atools::geo::Line& line) const
 {
   return viewport->resolves(mconvert::toGdc(line.getPos1()), mconvert::toGdc(line.getPos2()));
@@ -468,45 +476,43 @@ bool CoordinateConverter::resolves(const atools::geo::Line& line) const
 const QList<QPolygonF *> CoordinateConverter::createPolylinesInternal(const atools::geo::LineString& linestring,
                                                                       const QRectF& screenRect, bool splitLongLines) const
 {
+  const Rect viewRect = mconvert::fromGdc(viewport->viewLatLonAltBox());
   QList<QPolygonF *> polylineList;
 
-  // Build Marble geometry object
   if(!linestring.isEmpty())
   {
-    GeoDataLineString geoLineStr;
-    geoLineStr.setTessellate(true);
+    // Build Marble geometry objects from anti-meridian split
+    QList<LineString> lineStrList;
 
-    if(splitLongLines)
+    for(int i = 0; i < linestring.size() - 1; i++)
     {
-      for(int i = 0; i < linestring.size() - 1; i++)
+      for(const Line& splitLine : atools::geo::splitAtAntiMeridian(linestring.at(i), linestring.at(i + 1)))
       {
-        for(const Line& splitLine : atools::geo::splitAtAntiMeridian(linestring.at(i), linestring.at(i + 1)))
-        {
-          // Split long lines to work around the buggy visibility check in Marble resulting in disappearing line segments
-          // Do a quick check using Manhattan distance in degree
-          LineString lines;
-          if(splitLine.lengthSimple() > 30.f)
-            splitLine.interpolatePoints(splitLine.lengthMeter(), 20, lines);
-          else if(splitLine.lengthSimple() > 5.f)
-            splitLine.interpolatePoints(splitLine.lengthMeter(), 5, lines);
-          else
-            lines.append(splitLine.getPos1());
+        if(splitLine.isPoint())
+          continue;
 
-          // Append split points or single point
-          for(const Pos& pos : std::as_const(lines))
-            geoLineStr << mconvert::toGdc(pos);
-        }
+        // Split long lines to work around the buggy visibility check in Marble resulting in disappearing line segments
+        // Do a quick check using Manhattan distance in degree
+        LineString lines;
+        if(splitLongLines && splitLine.lengthSimple() > 30.f)
+          splitLine.interpolatePoints(splitLine.lengthMeter(), 20, lines);
+        else if(splitLongLines && splitLine.lengthSimple() > 5.f)
+          splitLine.interpolatePoints(splitLine.lengthMeter(), 5, lines);
+        else
+          lines.append(splitLine.getPos1());
+
+        // Append split points or single point
+        LineString lineStr;
+        for(const Pos& pos : std::as_const(lines))
+          lineStr.append(pos);
+
+        // Add last missing point
+        lineStr.append(splitLine.getPos2());
+
+        if(!lineStr.isPoint())
+          lineStrList.append(lineStr);
       }
     }
-    else
-    {
-      // Skip generation if intermediate points and create direct
-      for(const Pos& pos : linestring)
-        geoLineStr << mconvert::toGdc(pos);
-    }
-
-    // Add last point
-    geoLineStr << mconvert::toGdc(linestring.constLast());
 
 #ifdef DEBUG_INFORMATION_LINERENDER
     qDebug() << Q_FUNC_INFO << "=========================================";
@@ -514,14 +520,13 @@ const QList<QPolygonF *> CoordinateConverter::createPolylinesInternal(const atoo
       qDebug() << Q_FUNC_INFO << "long" << c.longitude(GeoDataCoordinates::Degree) << "lat" << c.latitude(GeoDataCoordinates::Degree);
 #endif
 
-    // Build polyline vector ==============================================
-    QList<GeoDataLineString *> geoLineStrCorrected = geoLineStr.toDateLineCorrected();
-    for(const GeoDataLineString *geoLine : std::as_const(geoLineStrCorrected))
+    for(const LineString& lineStr : lineStrList)
     {
-      if(viewport->viewLatLonAltBox().intersects(geoLine->latLonAltBox()))
+      // Build polyline vector ==============================================
+      if(viewRect.overlaps(lineStr.boundingRect()))
       {
         QList<QPolygonF *> polygons;
-        viewport->screenCoordinates(*geoLine, polygons);
+        viewport->screenCoordinates(mconvert::toGdcStr(lineStr), polygons, false /* checkResolves */);
 
         if(!polygons.isEmpty())
         {
@@ -556,7 +561,48 @@ const QList<QPolygonF *> CoordinateConverter::createPolylinesInternal(const atoo
         }
       }
     }
-    qDeleteAll(geoLineStrCorrected);
   }
-  return polylineList;
+
+  // Merge polygon parts into longer strings ==============================
+  QList<QPolygonF *> polylineListMerged;
+  int mergedManhattanLength = 0;
+
+  for(int i = 0; i < polylineList.size(); i++)
+  {
+    QPolygonF *polygon = polylineList.at(i);
+
+    // Either first polygon, start/end points do not match or too long
+    if(polylineListMerged.isEmpty() ||
+       polygon->constFirst() != polylineListMerged.last()->constLast() || mergedManhattanLength > MAX_SCREEN_LINE_LENGTH)
+    {
+      // No overlap or too long - redirect pointer and null it in the source list to allow qDeleteAll
+      // Start new polygon
+      polylineListMerged.append(polygon);
+      mergedManhattanLength = atools::geo::manhattanLength(*polygon);
+      polylineList[i] = nullptr;
+    }
+    else
+    {
+      // Points overlap and line is not too long - copy rest of current into the last polygon - leave in source list for qDeleteAll
+      const QPolygonF poly = polygon->mid(1);
+      polylineListMerged.last()->append(poly);
+      mergedManhattanLength += atools::geo::manhattanLength(poly);
+    }
+  }
+
+  releasePolylines(polylineList);
+
+  if(polylineListMerged.size() > 2)
+  {
+    // Remove all points which are too close together
+    for(QPolygonF *polygon : std::as_const(polylineListMerged))
+    {
+      // Remove all consecutive duplicate points from the range
+      polygon->erase(std::unique(polygon->begin(), polygon->end(), [](const QPointF& p1, const QPointF& p2) -> bool {
+        return atools::almostEqual(p1.x(), p2.x(), 2.) && atools::almostEqual(p1.y(), p2.y(), 2.);
+      }), polygon->end());
+    }
+  }
+
+  return polylineListMerged;
 }

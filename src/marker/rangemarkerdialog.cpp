@@ -33,8 +33,6 @@
 #include "settings/settings.h"
 #include "ui_rangemarkerdialog.h"
 
-#include <QRegularExpressionValidator>
-
 using atools::geo::Pos;
 
 // Also adjust text in options dialog if changing these numbers
@@ -140,7 +138,7 @@ RangeMarkerDialog::RangeMarkerDialog(QWidget *parent, const map::RangeMarker& ma
     ui->labelRangeMarkerAircraft->setText(tr("%1Estimated range not valid.").arg(header));
 
   ui->lineEditRangeMarkerLatLon->setText(Unit::coords(marker->position));
-  coordinatesEdited(QStringLiteral());
+  coordinatesEdited(QString());
 }
 
 RangeMarkerDialog::~RangeMarkerDialog()
@@ -171,7 +169,7 @@ void RangeMarkerDialog::buttonBoxClicked(QAbstractButton *button)
   {
     // Reset all back to default
     ui->lineEditRangeMarkerLatLon->setText(Unit::coords(marker->position));
-    coordinatesEdited(QStringLiteral());
+    coordinatesEdited(QString());
     ui->lineEditRangeMarkerRadii->setText(rangeDoubleToString(MAP_RANGERINGS_DEFAULT));
     ui->lineEditRangeMarkerLabel->clear();
 
@@ -183,14 +181,15 @@ void RangeMarkerDialog::buttonBoxClicked(QAbstractButton *button)
 void RangeMarkerDialog::restoreState()
 {
 
-  atools::gui::WidgetState widgetState(lnm::RANGE_MARKER_DIALOG);
+  atools::gui::WidgetState state(lnm::RANGE_MARKER_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
 
   // Load dialog position and size
-  widgetState.restore(this);
+  state.restore(this);
 
   if(isEditMode())
   {
-    widgetState.restore(ui->checkBoxRangeMarkerDoNotShow);
+    state.restore(ui->checkBoxRangeMarkerDoNotShow);
     markerToWidgets();
   }
   else
@@ -199,11 +198,11 @@ void RangeMarkerDialog::restoreState()
 
     if(textPreFilled)
       // Text already given by navaid - do note restore line edit
-      widgetState.restore({ui->buttonGroupRangeMarker, ui->lineEditRangeMarkerRadii, ui->checkBoxRangeMarkerDoNotShow});
+      state.restore({ui->buttonGroupRangeMarker, ui->lineEditRangeMarkerRadii, ui->checkBoxRangeMarkerDoNotShow});
     else
       // Also restore default text for line edit
-      widgetState.restore({ui->buttonGroupRangeMarker, ui->lineEditRangeMarkerRadii, ui->lineEditRangeMarkerLabel,
-                           ui->checkBoxRangeMarkerDoNotShow});
+      state.restore({ui->buttonGroupRangeMarker, ui->lineEditRangeMarkerRadii, ui->lineEditRangeMarkerLabel,
+                     ui->checkBoxRangeMarkerDoNotShow});
 
     atools::settings::Settings& settings = atools::settings::Settings::instance();
     // Color is save directly in marker
@@ -226,14 +225,15 @@ void RangeMarkerDialog::restoreState()
 
 void RangeMarkerDialog::saveState() const
 {
-  atools::gui::WidgetState widgetState(lnm::RANGE_MARKER_DIALOG);
+  atools::gui::WidgetState state(lnm::RANGE_MARKER_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
 
   if(textPreFilled)
     // Do not save pre-filled text from navaid
-    widgetState.save({this, ui->buttonGroupRangeMarker, ui->lineEditRangeMarkerRadii, ui->checkBoxRangeMarkerDoNotShow});
+    state.save({this, ui->buttonGroupRangeMarker, ui->lineEditRangeMarkerRadii, ui->checkBoxRangeMarkerDoNotShow});
   else
-    widgetState.save({this, ui->buttonGroupRangeMarker, ui->lineEditRangeMarkerRadii, ui->lineEditRangeMarkerLabel,
-                      ui->checkBoxRangeMarkerDoNotShow});
+    state.save({this, ui->buttonGroupRangeMarker, ui->lineEditRangeMarkerRadii, ui->lineEditRangeMarkerLabel,
+                ui->checkBoxRangeMarkerDoNotShow});
 
   atools::settings::Settings& settings = atools::settings::Settings::instance();
   settings.setValue(lnm::RANGE_MARKER_DIALOG_COLOR, marker->color.name(QColor::HexArgb));
@@ -286,7 +286,7 @@ void RangeMarkerDialog::coordinatesEdited(const QString&)
 {
   QString message;
   atools::geo::Pos pos;
-  bool valid = formatter::checkCoordinates(message, ui->lineEditRangeMarkerLatLon->text(), &pos);
+  bool valid = formatter::checkCoordinates(&message, ui->lineEditRangeMarkerLatLon->text(), true /* country */, &pos);
 
   // Disable ok for invalid coordinates
   ui->buttonBoxRangeMarker->button(QDialogButtonBox::Ok)->setEnabled(valid);
@@ -354,7 +354,7 @@ void RangeMarkerDialog::widgetsToMarker()
     marker->manualLabel = false;
   }
 
-  // Ignore aircraft option if dialog was not opened (i.e. Ctrl+Click into map)
+  // Ignore aircraft option if dialog was not opened (i.e. Shift+Click into map)
   if(ui->radioButtonRangeMarkerRadii->isChecked())
   {
     marker->ranges.clear();

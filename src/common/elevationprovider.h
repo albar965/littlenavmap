@@ -86,6 +86,9 @@ public:
   /* Show errors after init() */
   void showErrors();
 
+  /* Show note about bad online elevation data */
+  void showOnlineNote();
+
   bool isValid() const
   {
     return isGlobeOfflineProvider() || marbleModel != nullptr;
@@ -109,8 +112,7 @@ private:
   bool warnWrongGlobePath = false, warnOpenFiles = false, startup = false;
 
   /* Need to synchronize here since it is called from profile widget thread */
-  mutable QMutex mutex;
-
+  QMutex mutex;
 };
 
 #endif // LITTLENAVMAP_ELEVATIONPROVIDER_H

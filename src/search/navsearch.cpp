@@ -126,7 +126,7 @@ NavSearch::NavSearch(MainWindow *parent, QTableView *tableView, si::TabSearchId 
   // WU      W
   // Build SQL query conditions
   QStringList typeCondMap;
-  typeCondMap << QStringLiteral()
+  typeCondMap << QString()
               << "type = 'VH'"  // VOR/VORTAC - High
               << "type = 'VL'"  // VOR/VORTAC - Low
               << "type = 'VT'"  // VOR/VORTAC - Terminal
@@ -139,7 +139,7 @@ NavSearch::NavSearch(MainWindow *parent, QTableView *tableView, si::TabSearchId 
               << "type in ('WN', 'WU', 'FAF', 'IAF', 'VFR', 'RNAV', 'OA')"; // Waypoint - Other
 
   QStringList navTypeCondMap;
-  navTypeCondMap << QStringLiteral()
+  navTypeCondMap << QString()
                  << "(nav_type like ('V%') or nav_type in ('D', 'TC'))"      // All VOR/VORTAC/TACAN
                  << "(nav_type like ('V%') or nav_type in ('D', 'TC', 'N'))" // All VOR/VORTAC/TACAN/NDB
                  << "nav_type = 'VD'"                                        // Only VOR-DME
@@ -191,7 +191,9 @@ NavSearch::NavSearch(MainWindow *parent, QTableView *tableView, si::TabSearchId 
   iconDelegate = new NavIconDelegate(columns);
   view->setItemDelegateForColumn(columns->getColumn("ident")->getIndex(), iconDelegate);
 
-  comboBoxHandler = new atools::gui::ComboBoxHandler(ui->comboBoxNavIcaoSearch, nullptr, lnm::SEARCHTAB_NAV_ICAO_COMBOBOX_HISTORY);
+  comboBoxHandler = new atools::gui::ComboBoxHandler(ui->comboBoxNavIcaoSearch, nullptr, tr("ICAO"),
+                                                     lnm::SEARCHTAB_NAV_ICAO_COMBOBOX_HISTORY);
+  comboBoxHandler->setStyleCallback(std::bind(&NavApp::applyStyleSheetMenu, std::placeholders::_1));
   comboBoxHandler->setMenuTooltipsVisible(NavApp::isMenuToolTipsVisible());
 
   // Assign the callback which builds a part of the where clause for the airport search ======================
@@ -266,8 +268,9 @@ void NavSearch::saveState()
 void NavSearch::restoreState()
 {
   atools::gui::WidgetState widgetState(lnm::SEARCHTAB_NAV_WIDGET);
-  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_SEARCH) && !atools::gui::Application::isSafeMode())
+  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_SEARCH) && !NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_INFO_SEARCH))
   {
+    // Load saved search parameters ========================
     widgetState.restore(navSearchWidgets);
 
     QSpinBox *minDistanceWidget = columns->getMinDistanceWidget();
@@ -277,6 +280,7 @@ void NavSearch::restoreState()
   }
   else
   {
+    // Skip loading parameters ========================
     QList<QObject *> objList;
     atools::convertList(objList, navSearchMenuActions);
     widgetState.restore(objList);
@@ -292,7 +296,8 @@ void NavSearch::restoreState()
     ui->actionNavSearchShowSceneryOptions->setChecked(false);
   }
 
-  comboBoxHandler->restoreState();
+  comboBoxHandler->restoreState(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_SEARCH) &&
+                                !NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_INFO_SEARCH));
 
   finishRestore();
 }
@@ -372,7 +377,7 @@ QString NavSearch::formatModelData(const Column *col, int row, const QVariant& d
     return Unit::distNm(displayRoleValue.toFloat(), false);
   else if(col->getColumnName() == QStringLiteral("altitude"))
     return !displayRoleValue.isNull() && displayRoleValue.toFloat() < map::INVALID_ALTITUDE_VALUE ?
-           Unit::altFeet(displayRoleValue.toFloat(), false) : QStringLiteral();
+           Unit::altFeet(displayRoleValue.toFloat(), false) : QString();
   else if(col->getColumnName() == QStringLiteral("frequency") && !displayRoleValue.isNull())
   {
     // VOR and/or DME

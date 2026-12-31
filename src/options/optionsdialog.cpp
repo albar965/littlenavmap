@@ -39,7 +39,6 @@
 #include "mapgui/mapthemehandler.h"
 #include "mapgui/mapwidget.h"
 #include "options/optiondata.h"
-#include "qrcode/qrcodegenerator.h"
 #include "settings/settings.h"
 #include "ui_optionsdialog.h"
 #include "util/htmlbuilder.h"
@@ -116,20 +115,370 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
   setWindowModality(Qt::NonModal);
 
   p = new OptionsPrivate();
+
+  qDebug() << Q_FUNC_INFO << "before setupUi()";
   ui->setupUi(this);
+  qDebug() << Q_FUNC_INFO << "after setupUi()";
 
   savedOptionData = new OptionData;
 
   defaultSize = size();
 
 #ifndef QT_NO_DEBUG
-  ui->spinBoxSimMaxTrailPoints->setMinimum(10);
+  ui->spinBoxSimMaximumTrailPoints->setMinimum(10);
 #endif
+
+  // Linux/Win macOS
+  // Shift -> Meta (Ctrl)
+  // Ctrl -> Command
+#ifdef Q_OS_MACOS
+  ui->labelOptionsUnitsTextSizeHint->setText(
+    tr("<p><img src=\":/littlenavmap/resources/icons/bulb.svg\"/>"
+       "<span style=\" font-style:italic;\">"
+         "You can temporarily change the text size for information and progress pages using Command+Mouse Wheel.</span></p>"));
+
+  ui->checkBoxOptionsGuiWheel->setToolTip(tr("Reverses mouse wheel function for map zoom (Wheel and Ctrl+Mouse Wheel), "
+                                             "map details (Command+Mouse Wheel), map label details (Command+Ctrl+Mouse Wheel) "
+                                             "and elevation profile (Wheel and Ctrl+Wheel)."));
+#else
+  ui->labelOptionsUnitsTextSizeHint->setText(
+    tr("<p><img src=\":/littlenavmap/resources/icons/bulb.svg\"/>"
+       "<span style=\" font-style:italic;\">"
+         "You can temporarily change the text size for information and progress pages using Ctrl+Mouse Wheel.</span></p>"));
+
+  ui->checkBoxOptionsGuiWheel->setToolTip(tr("Reverses mouse wheel function for map zoom (Wheel and Shift+Mouse Wheel), "
+                                             "map details (Ctrl+Mouse Wheel), map label details (Ctrl+Shift+Mouse Wheel) "
+                                             "and elevation profile (Wheel and Shift+Wheel)."));
+#endif
+
+  // Do manual widget focus selection due to performance issues when calling setTabOrder().
+  // List of all widgets and an index mapping the pointer to index in the list to select next or prev.
+  // The widgets are in tab order
+  tabstops.append({
+    ui->lineEditOptionSearch,
+    ui->listWidgetOptionPages,
+    ui->scrollArea_2,
+    ui->checkBoxOptionsStartupLoadRoute,
+    ui->checkBoxOptionsStartupLoadMapSettings,
+    ui->checkBoxOptionsStartupLoadPerf,
+    ui->checkBoxOptionsStartupLoadInfoContent,
+    ui->checkBoxOptionsStartupLoadKml,
+    ui->checkBoxOptionsStartupLoadSearch,
+    ui->checkBoxOptionsStartupLoadTrail,
+    ui->checkBoxOptionsStartupLoadLayout,
+    ui->checkBoxOptionsStartupShowSplash,
+    ui->radioButtonOptionsStartupShowLast,
+    ui->radioButtonOptionsStartupShowHome,
+    ui->radioButtonOptionsStartupShowFlightplan,
+    ui->comboBoxOptionsStartupUpdateRate,
+    ui->comboBoxOptionsStartupUpdateChannels,
+    ui->pushButtonOptionsStartupCheckUpdate,
+    ui->scrollArea_3,
+    ui->comboBoxOptionsGuiLanguage,
+    ui->checkBoxOptionsGuiOverrideLocale,
+    ui->checkBoxOptionsGuiRaiseWindows,
+    ui->checkBoxOptionsGuiRaiseDockWindows,
+    ui->checkBoxOptionsGuiRaiseMainWindow,
+    ui->scrollArea_4,
+    ui->pushButtonOptionsGuiSelectFont,
+    ui->pushButtonOptionsGuiResetFont,
+    ui->lineEditOptionsGuiFont,
+    ui->checkBoxOptionsFreetype,
+    ui->checkBoxOptionsGuiTooltipsAll,
+    ui->checkBoxOptionsGuiTooltipsLink,
+    ui->checkBoxOptionsGuiTooltipsMenu,
+    ui->checkBoxOptionsGuiToolbarSize,
+    ui->spinBoxOptionsGuiToolbarSize,
+    ui->spinBoxOptionsGuiRouteText,
+    ui->spinBoxOptionsGuiRouteInfoText,
+    ui->spinBoxOptionsGuiRouteRemarksText,
+    ui->spinBoxOptionsGuiAircraftPerf,
+    ui->spinBoxOptionsGuiSearchText,
+    ui->spinBoxOptionsGuiInfoText,
+    ui->spinBoxOptionsGuiSimInfoText,
+    ui->scrollArea_8,
+    ui->comboBoxOptionsUnitDistance,
+    ui->comboBoxOptionsUnitShortDistance,
+    ui->comboBoxOptionsUnitAlt,
+    ui->comboBoxOptionsUnitSpeed,
+    ui->comboBoxOptionsUnitVertSpeed,
+    ui->comboBoxOptionsUnitFuelWeight,
+    ui->checkBoxOptionsUnitFuelOther,
+    ui->comboBoxOptionsUnitCoords,
+    ui->checkBoxOptionsUnitTrueCourse,
+    ui->checkBoxOptionsUnitEnhancedAccuracy,
+    ui->scrollArea_18,
+    ui->checkBoxOptionsGuiCenterRoute,
+    ui->checkBoxOptionsGuiAvoidOverwrite,
+    ui->lineEditOptionsRouteFilename,
+    ui->pushButtonOptionsRouteFilenameShort,
+    ui->pushButtonOptionsRouteFilenameLong,
+    ui->pushButtonOptionsRouteFilenameFull,
+    ui->checkBoxOptionsGuiCenterKml,
+    ui->spinBoxSimSaveTrackMinutes,
+    ui->scrollArea_5,
+    ui->radioButtonOptionsMapNavDragMove,
+    ui->radioButtonOptionsMapNavClickCenter,
+    ui->radioButtonOptionsMapNavTouchscreen,
+    ui->spinBoxOptionsMapNavTouchArea,
+    ui->doubleSpinBoxOptionsMapZoomShowMap,
+    ui->doubleSpinBoxOptionsMapZoomShowMapMenu,
+    ui->checkBoxOptionsMapZoomAvoidBlurred,
+    ui->comboBoxMapScrollZoomDetails,
+    ui->checkBoxOptionsGuiWheel,
+    ui->scrollArea_20,
+    ui->spinBoxOptionsMapTooltipRect,
+    ui->spinBoxOptionsMapClickRect,
+    ui->checkBoxOptionsMapTooltipVerbose,
+    ui->checkBoxOptionsMapTooltipDistBrgFlightplan,
+    ui->checkBoxOptionsMapTooltipDistBrgUser,
+    ui->checkBoxOptionsMapTooltipUserAircraft,
+    ui->checkBoxOptionsMapTooltipTrail,
+    ui->checkBoxOptionsMapTooltipAiAircraft,
+    ui->checkBoxOptionsMapTooltipAirport,
+    ui->checkBoxOptionsMapTooltipNavaid,
+    ui->checkBoxOptionsMapTooltipAirspace,
+    ui->checkBoxOptionsMapTooltipWind,
+    ui->checkBoxOptionsMapTooltipUser,
+    ui->checkBoxOptionsMapClickUserAircraft,
+    ui->checkBoxOptionsMapClickAiAircraft,
+    ui->checkBoxOptionsMapClickAirport,
+    ui->checkBoxOptionsMapClickNavaid,
+    ui->checkBoxOptionsMapClickAirspace,
+    ui->checkBoxOptionsMapClickAirportProcs,
+    ui->checkBoxOptionsMapClickFlightplan,
+    ui->scrollArea_25,
+    ui->pushButtonOptionsDisplaySelectFont,
+    ui->pushButtonOptionsDisplayResetFont,
+    ui->lineEditOptionsDisplayFont,
+    ui->spinBoxOptionsDisplayScaleAll,
+    ui->spinBoxOptionsDisplaySunShadeDarkness,
+    ui->spinBoxOptionsGuiThemeMapDimming,
+    ui->scrollArea_27,
+    ui->spinBoxOptionsDisplaySymbolSizeAirport,
+    ui->spinBoxOptionsDisplayTextSizeAirport,
+    ui->checkBoxOptionsMapAirportText,
+    ui->checkBoxOptionsMapAirportAddon,
+    ui->spinBoxOptionsDisplayTextSizeAirportRunway,
+    ui->checkBoxOptionsMapAirportTextRunway,
+    ui->spinBoxOptionsDisplayTextSizeAirportTaxiway,
+    ui->checkBoxOptionsMapAirportTextTaxiway,
+    ui->treeWidgetOptionsDisplayTextOptionsAirport,
+    ui->checkBoxOptionsMapEmptyAirports,
+    ui->checkBoxOptionsMapEmptyAirports3D,
+    ui->scrollAreaMapDisplay,
+    ui->spinBoxOptionsDisplaySymbolSizeNavaid,
+    ui->spinBoxOptionsDisplayTextSizeNavaid,
+    ui->checkBoxOptionsMapNavaidText,
+    ui->checkBoxOptionsMapNavaidFill,
+    ui->spinBoxOptionsDisplayThicknessAirway,
+    ui->spinBoxOptionsDisplayTextSizeAirway,
+    ui->checkBoxOptionsMapAirwayText,
+    ui->spinBoxOptionsDisplayThicknessAirspace,
+    ui->spinBoxOptionsDisplayTextSizeAirspace,
+    ui->spinBoxOptionsDisplayTransparencyAirspace,
+    ui->checkBoxOptionsMapAirspaceText,
+    ui->checkBoxOptionsMapAirspaceNoMultZ,
+    ui->spinBoxOptionsDisplayThicknessMora,
+    ui->spinBoxOptionsDisplayTextSizeMora,
+    ui->spinBoxOptionsDisplayTransparencyMora,
+    ui->spinBoxOptionsDisplaySymbolSizeAirportWeather,
+    ui->spinBoxOptionsDisplaySymbolSizeWindBarbs,
+    ui->spinBoxOptionsDisplaySymbolSizeAircraftUser,
+    ui->spinBoxOptionsDisplayTextSizeAircraftUser,
+    ui->checkBoxOptionsMapUserAircraftText,
+    ui->spinBoxOptionsDisplaySymbolSizeAircraftAi,
+    ui->spinBoxOptionsDisplayTextSizeAircraftAi,
+    ui->checkBoxOptionsMapAiAircraftText,
+    ui->checkBoxOptionsMapAiAircraftHideGround,
+    ui->scrollArea_17,
+    ui->spinBoxOptionsDisplayThicknessFlightplan,
+    ui->spinBoxOptionsDisplaySymbolSizeFlightplan,
+    ui->spinBoxOptionsDisplayTextSizeFlightplan,
+    ui->checkBoxOptionsMapFlightplanText,
+    ui->spinBoxOptionsDisplayThicknessFlightplanProfile,
+    ui->spinBoxOptionsDisplayTextSizeFlightplanProfile,
+    ui->pushButtonOptionsDisplayFlightplanColor,
+    ui->pushButtonOptionsDisplayFlightplanProcedureColor,
+    ui->checkBoxOptionsMapFlightplanHighlightActive,
+    ui->pushButtonOptionsDisplayFlightplanActiveColor,
+    ui->checkBoxOptionsMapFlightplanDimPassed,
+    ui->pushButtonOptionsDisplayFlightplanPassedColor,
+    ui->checkBoxOptionsMapFlightplanTransparent,
+    ui->spinBoxOptionsDisplayTransparencyFlightplan,
+    ui->pushButtonOptionsDisplayFlightplanOutlineColor,
+    ui->scrollArea_19,
+    ui->spinBoxOptionsDisplayThicknessTrail,
+    ui->pushButtonOptionsDisplayTrailColor,
+    ui->comboBoxOptionsDisplayTrailType,
+    ui->checkBoxOptionsDisplayTrailGradient,
+    ui->comboBoxOptionsDisplayTrailGradient,
+    ui->spinBoxSimMaximumTrailPoints,
+    ui->scrollArea_6,
+    ui->spinBoxOptionsDisplayThicknessUserFeature,
+    ui->spinBoxOptionsDisplayTextSizeUserFeature,
+    ui->spinBoxOptionsDisplayThicknessMeasurement,
+    ui->spinBoxOptionsDisplayTextSizeMeasurement,
+    ui->spinBoxOptionsDisplayTransparencyAirportMsa,
+    ui->spinBoxOptionsDisplayTextSizeAirportMsa,
+    ui->spinBoxOptionsDisplaySymbolSizeUserpoint,
+    ui->spinBoxOptionsDisplayTextSizeUserpoint,
+    ui->checkBoxOptionsMapUserpointText,
+    ui->spinBoxOptionsDisplayThicknessCompassRose,
+    ui->spinBoxOptionsDisplayTextSizeCompassRose,
+    ui->spinBoxOptionsDisplaySymbolSizeHighlight,
+    ui->spinBoxOptionsMapHighlightTransparent,
+    ui->checkBoxOptionsMapHighlightTransparent,
+    ui->pushButtonOptionsMapHighlightFlightPlanColor,
+    ui->pushButtonOptionsMapHighlightSearchColor,
+    ui->pushButtonOptionsMapHighlightProfileColor,
+    ui->scrollArea_22,
+    ui->treeWidgetOptionsDisplayTextOptions,
+    ui->scrollArea_23,
+    ui->lineEditCacheMapThemeDir,
+    ui->pushButtonCacheMapThemeDir,
+    ui->scrollArea_24,
+    ui->tableWidgetOptionsMapKeys,
+    ui->pushButtonOptionsMapboxUser,
+    ui->scrollArea_7,
+    ui->checkBoxDisplayOnlineNameLookup,
+    ui->checkBoxDisplayOnlineFileLookup,
+    ui->spinBoxDisplayOnlineObserver,
+    ui->checkBoxDisplayOnlineObserverRange,
+    ui->spinBoxDisplayOnlineFir,
+    ui->checkBoxDisplayOnlineFirRange,
+    ui->spinBoxDisplayOnlineClearance,
+    ui->checkBoxDisplayOnlineClearanceRange,
+    ui->spinBoxDisplayOnlineGround,
+    ui->checkBoxDisplayOnlineGroundRange,
+    ui->spinBoxDisplayOnlineTower,
+    ui->checkBoxDisplayOnlineTowerRange,
+    ui->spinBoxDisplayOnlineApproach,
+    ui->checkBoxDisplayOnlineApproachRange,
+    ui->spinBoxDisplayOnlineArea,
+    ui->checkBoxDisplayOnlineAreaRange,
+    ui->spinBoxDisplayOnlineDeparture,
+    ui->checkBoxDisplayOnlineDepartureRange,
+    ui->scrollArea_26,
+    ui->pushButtonOptionsProfileSelectFont,
+    ui->pushButtonOptionsProfileResetFont,
+    ui->lineEditOptionsProfileFont,
+    ui->doubleSpinBoxOptionsProfileBuffer,
+    ui->scrollArea_21,
+    ui->radioButtonCacheUseOnlineElevation,
+    ui->radioButtonCacheUseOffineElevation,
+    ui->lineEditCacheOfflineDataPath,
+    ui->pushButtonCacheOfflineDataSelect,
+    ui->scrollArea_9,
+    ui->radioButtonOptionsSimUpdateLow,
+    ui->radioButtonOptionsSimUpdateMedium,
+    ui->radioButtonOptionsSimUpdateFast,
+    ui->checkBoxOptionsSimCenterLeg,
+    ui->spinBoxOptionsSimCenterLegZoom,
+    ui->checkBoxOptionsSimUpdatesConstant,
+    ui->spinBoxOptionsSimUpdateBox,
+    ui->checkBoxOptionsSimDoNotFollowScroll,
+    ui->spinBoxOptionsSimDoNotFollowScrollTime,
+    ui->checkBoxOptionsSimZoomOnTakeoff,
+    ui->spinBoxOptionsSimZoomOnTakeoff,
+    ui->checkBoxOptionsSimZoomOnLanding,
+    ui->doubleSpinBoxOptionsSimZoomOnLanding,
+    ui->checkBoxOptionsGuiAddDeparture,
+    ui->checkBoxOptionsSimHighlightActiveTable,
+    ui->checkBoxOptionsSimClearSelection,
+    ui->checkBoxOptionsSimCenterLegTable,
+    ui->spinBoxOptionsSimCleanupTableTime,
+    ui->scrollArea_10,
+    ui->checkBoxOptionsRouteEastWestRule,
+    ui->comboBoxOptionsRouteAltitudeRuleType,
+    ui->spinBoxOptionsRouteGroundBuffer,
+    ui->scrollArea_11,
+    ui->checkBoxOptionsWeatherInfoFs,
+    ui->checkBoxOptionsWeatherInfoAsn,
+    ui->checkBoxOptionsWeatherInfoNoaa,
+    ui->checkBoxOptionsWeatherInfoVatsim,
+    ui->checkBoxOptionsWeatherInfoIvao,
+    ui->checkBoxOptionsWeatherInfoNearest,
+    ui->checkBoxOptionsWeatherInfoInterpolated,
+    ui->checkBoxOptionsWeatherTooltipFs,
+    ui->checkBoxOptionsWeatherTooltipAsn,
+    ui->checkBoxOptionsWeatherTooltipNoaa,
+    ui->checkBoxOptionsWeatherTooltipVatsim,
+    ui->checkBoxOptionsWeatherTooltipIvao,
+    ui->checkBoxOptionsWeatherTooltipNearest,
+    ui->checkBoxOptionsWeatherTooltipInterpolated,
+    ui->scrollArea_12,
+    ui->lineEditOptionsWeatherXplanePath,
+    ui->pushButtonOptionsWeatherXplanePathSelect,
+    ui->lineEditOptionsWeatherXplaneWind,
+    ui->pushButtonOptionsWeatherXplaneWindPathSelect,
+    ui->lineEditOptionsWeatherXplane12Path,
+    ui->pushButtonOptionsWeatherXplane12DirSelect,
+    ui->lineEditOptionsWeatherAsnPath,
+    ui->pushButtonOptionsWeatherAsnPathSelect,
+    ui->scrollArea_13,
+    ui->radioButtonOptionsOnlineNone,
+    ui->radioButtonOptionsOnlineVatsim,
+    ui->radioButtonOptionsOnlineIvao,
+    ui->radioButtonOptionsOnlinePilotEdge,
+    ui->radioButtonOptionsOnlineCustomStatus,
+    ui->radioButtonOptionsOnlineCustom,
+    ui->checkBoxOptionsOnlineRemoveShadow,
+    ui->lineEditOptionsOnlineStatusUrl,
+    ui->pushButtonOptionsOnlineTestStatusUrl,
+    ui->lineEditOptionsOnlineWhazzupUrl,
+    ui->pushButtonOptionsOnlineTestWhazzupUrl,
+    ui->spinBoxOptionsOnlineUpdate,
+    ui->comboBoxOptionsOnlineFormat,
+    ui->scrollArea_14,
+    ui->lineEditOptionsWebDocroot,
+    ui->pushButtonOptionsWebSelectDocroot,
+    ui->spinBoxOptionsWebPort,
+    ui->checkBoxOptionsWebEncrypted,
+    ui->pushButtonOptionsWebStart,
+    ui->pushButtonOptionsWebQrCode,
+    ui->spinBoxOptionsDisplayScaleAllWeb,
+    ui->checkBoxOptionsWebScale,
+    ui->scrollArea_16,
+    ui->tableWidgetOptionsDatabaseInclude,
+    ui->pushButtonOptionsDatabaseAddIncludeDir,
+    ui->pushButtonOptionsDatabaseRemoveInclude,
+    ui->tableWidgetOptionsDatabaseExclude,
+    ui->pushButtonOptionsDatabaseAddExcludeDir,
+    ui->pushButtonOptionsDatabaseAddExcludeFile,
+    ui->pushButtonOptionsDatabaseRemoveExclude,
+    ui->tableWidgetOptionsDatabaseExcludeAddon,
+    ui->pushButtonOptionsDatabaseAddAddon,
+    ui->pushButtonOptionsDatabaseRemoveAddon,
+    ui->scrollArea_28,
+    ui->spinBoxOptionsCacheMemoryMap,
+    ui->pushButtonOptionsCacheClearMemory,
+    ui->spinBoxOptionsCacheDiskMap,
+    ui->pushButtonOptionsCacheShow,
+    ui->spinBoxOptionsCacheMemoryProfile,
+    ui->pushButtonOptionsCacheClearProfile,
+    ui->lineEditOptionsWeatherNoaaStationsUrl,
+    ui->pushButtonOptionsWeatherNoaaTest,
+    ui->pushButtonOptionsWeatherNoaaReset,
+    ui->lineEditOptionsWeatherNoaaWindUrl,
+    ui->pushButtonOptionsWeatherNoaaWindTest,
+    ui->pushButtonOptionsWeatherNoaaWindReset,
+    ui->lineEditOptionsWeatherVatsimUrl,
+    ui->pushButtonOptionsWeatherVatsimTest,
+    ui->pushButtonOptionsWeatherVatsimReset,
+    ui->lineEditOptionsWeatherIvaoUrl,
+    ui->pushButtonOptionsWeatherIvaoTest,
+    ui->pushButtonOptionsWeatherIvaoReset,
+    ui->lineEditOptionsUserAgent
+  });
+
+  for(int i = 0; i < tabstops.size(); i++)
+    tabstopIndex.insert(tabstops.at(i), i);
 
   // Labels showing a hint and probably having a internal link to a page ============================================
   hintLabels.append({ui->labelOptionsUpdatesHint, ui->labelOptionsUnitsHint, ui->labelOptionsGuiFontHint, ui->labelOptionsFreetypeHint,
                      ui->labelOptionsGuiTooltipHint, ui->labelOptionsUnitsTextSizeHint, ui->labelOptionsFilePatternsHint,
-                     ui->labelOptionsResetLayoutHint, ui->labelOptionsRestartWebServer, ui->labelOptionsResetEmptyHint,
+                     ui->labelOptionsRestartWebServer, ui->labelOptionsResetEmptyHint,
                      ui->labelOptionsNavigationAidsHint, ui->labelOptionsAppFontHint, ui->labelOptionsAppFontHintProfile,
                      ui->labelOptionsAirportSettingsHint, ui->labelOptionsAirspaceSettingsHint, ui->labelOptionsUserAircraftSettingsHint,
                      ui->labelOptionsAiHint, ui->labelOptionsLabelHint, ui->labelOptionsProfileHint, ui->labelOptionsFlightPlanLabelHint,
@@ -205,6 +554,7 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
   ui->treeWidgetOptionsDisplayTextOptionsAirport->setItemDelegate(gridDelegateAirport);
 
   listWidgetIndex = new atools::gui::ListWidgetIndex(ui->splitterOptions, ui->listWidgetOptionPages, ui->stackedWidgetOptions);
+  listWidgetIndex->styleChanged();
 
   // Add option pages with text, icon and tooltip ========================================
   // The title has to match all text references in the program
@@ -235,24 +585,19 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
                   tr("Edit flight plan file pattern and more file related actions."),
                   QStringLiteral(":/littlenavmap/resources/icons/fileopen.svg"));
 
-  addPageListItem(QStringLiteral("map"),
-                  tr("Map"),
-                  tr("Change map window behavior, handling of empty airports, and general display options."),
-                  QStringLiteral(":/littlenavmap/resources/icons/mapsettings.svg"));
+  addPageListItem(QStringLiteral("mapnavigation"),
+                  tr("Map Navigation"),
+                  tr("Zoom, click, screen navigation and mouse wheel settings."),
+                  QStringLiteral(":/littlenavmap/resources/icons/mapnavigation.svg"));
 
   addPageListItem(QStringLiteral("maptooltipsandclicks"),
                   tr("Map Tooltips and Clicks"),
                   tr("Tooltip and map click settings."),
                   QStringLiteral(":/littlenavmap/resources/icons/mapclick.svg"));
 
-  addPageListItem(QStringLiteral("mapnavigation"),
-                  tr("Map Navigation"),
-                  tr("Zoom, click, screen navigation and mouse wheel settings."),
-                  QStringLiteral(":/littlenavmap/resources/icons/mapnavigation.svg"));
-
-  addPageListItem(QStringLiteral("mapdisplayfont"),
-                  tr("Map Font and Scale"),
-                  tr("Change the map display font and overall scale for symbols and labels."),
+  addPageListItem(QStringLiteral("mapdisplay"),
+                  tr("Map Display"),
+                  tr("Change the map display font, overall scale for symbols and labels and shading."),
                   QStringLiteral(":/littlenavmap/resources/icons/mapfont.svg"));
 
   addPageListItem(QStringLiteral("mapdisplayairports"),
@@ -346,10 +691,10 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
                   tr("Exclude scenery files from loading and\nadd-on recognition."),
                   QStringLiteral(":/littlenavmap/resources/icons/database.svg"));
 
-  addPageListItem(QStringLiteral("connections"),
-                  tr("Connections and Cache"),
+  addPageListItem(QStringLiteral("advanced"),
+                  tr("Advanced"),
                   tr("Change cache parameters and connection parameters."),
-                  QStringLiteral(":/littlenavmap/resources/icons/network.svg"));
+                  QStringLiteral(":/littlenavmap/resources/icons/settings.svg"));
 
   // Build tree settings to map tab =====================================================
   // Airport =====================================================
@@ -359,9 +704,9 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
                                         tr("Airport name and ident in brackets depending on zoom factor.\n"
                                            "Ident can be internal, ICAO, FAA, IATA or local depending on availability."),
                                         optsd::ITEM_AIRPORT_NAME, true /* checked */);
-  addItem<optsd::DisplayOptionsAirport>(airport, p->displayOptItemIndexAirport, tr("Tower Frequency"), QStringLiteral(),
+  addItem<optsd::DisplayOptionsAirport>(airport, p->displayOptItemIndexAirport, tr("Tower Frequency"), QString(),
                                         optsd::ITEM_AIRPORT_TOWER, true /* checked */);
-  addItem<optsd::DisplayOptionsAirport>(airport, p->displayOptItemIndexAirport, tr("ATIS / ASOS / AWOS Frequency"), QStringLiteral(),
+  addItem<optsd::DisplayOptionsAirport>(airport, p->displayOptItemIndexAirport, tr("ATIS / ASOS / AWOS Frequency"), QString(),
                                         optsd::ITEM_AIRPORT_ATIS, true /* checked */);
   addItem<optsd::DisplayOptionsAirport>(airport, p->displayOptItemIndexAirport, tr("Runway Information"),
                                         tr("Show runway elevation, light indicator \"L\" and length text."),
@@ -401,19 +746,19 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
                                               optsac::ITEM_USER_AIRCRAFT_WIND_POINTER, true /* checked */);
 
   // Map Navigation Aids =====================================================
-  QTreeWidgetItem *navAids = addTopItem(ui->treeWidgetOptionsDisplayTextOptions, tr("Map Navigation Aids"), QStringLiteral());
+  QTreeWidgetItem *navAids = addTopItem(ui->treeWidgetOptionsDisplayTextOptions, tr("Map Navigation Aids"), QString());
   addItem<optsd::DisplayOptionsNavAid>(navAids, p->displayOptItemIndexNavAid, tr("Center Cross"),
                                        tr("Shows the map center. Useful if \"Click map to center position\"\n"
                                           "on page \"Map Navigation\" is enabled."),
                                        optsd::NAVAIDS_CENTER_CROSS);
   addItem<optsd::DisplayOptionsNavAid>(navAids, p->displayOptItemIndexNavAid, tr("Screen Area"),
                                        tr("Highlight click- or touchable areas on screen.\nOnly shown if \"Use map areas\"\n"
-                                          "on page \"Map Navigation\" is enabled as well."),
+                                          "on page \"Map Navigation\" is enabled."),
                                        optsd::NAVAIDS_TOUCHSCREEN_REGIONS);
   addItem<optsd::DisplayOptionsNavAid>(navAids, p->displayOptItemIndexNavAid, tr("Screen Area Icons"),
                                        tr("Shows icons for the screen areas.\n"
                                           "Useful if map areas are used for touchscreen navigation.\n"
-                                          "Only shown if \"Use map areas\" on page \"Map Navigation\" is enabled as well."),
+                                          "Only shown if \"Use map areas\" on page \"Map Navigation\" is enabled."),
                                        optsd::NAVAIDS_TOUCHSCREEN_ICONS);
 
   // Flight plan =====================================================
@@ -452,7 +797,7 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
                                       optsd::ROUTE_INITIAL_FINAL_TRUE_COURSE);
 
   // Airspace =====================================================
-  QTreeWidgetItem *airspaces = addTopItem(ui->treeWidgetOptionsDisplayTextOptions, tr("Airspace Labels"), QStringLiteral());
+  QTreeWidgetItem *airspaces = addTopItem(ui->treeWidgetOptionsDisplayTextOptions, tr("Airspace Labels"), QString());
   addItem<optsd::DisplayOptionsAirspace>(airspaces, p->displayOptItemIndexAirspace, tr("Name"),
                                          tr("Shows the airspace name."),
                                          optsd::AIRSPACE_NAME);
@@ -497,7 +842,7 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
   addItem<optsac::DisplayOptionsUserAircraft>(userAircraft, p->displayOptItemIndexUser, tr("True Airspeed"),
                                               tr("Value prefixed with \"TAS\" on the map."),
                                               optsac::ITEM_USER_AIRCRAFT_TAS);
-  addItem<optsac::DisplayOptionsUserAircraft>(userAircraft, p->displayOptItemIndexUser, tr("Climb- and Sinkrate"), QStringLiteral(),
+  addItem<optsac::DisplayOptionsUserAircraft>(userAircraft, p->displayOptItemIndexUser, tr("Climb- and Sinkrate"), QString(),
                                               optsac::ITEM_USER_AIRCRAFT_CLIMB_SINK);
   addItem<optsac::DisplayOptionsUserAircraft>(userAircraft, p->displayOptItemIndexUser, tr("Heading"),
                                               tr("Aircraft magnetic heading prefixed with \"HDG\" on the map."),
@@ -551,7 +896,7 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
   addItem<optsac::DisplayOptionsAiAircraft>(aiAircraft, p->displayOptItemIndexAi, tr("True Airspeed"),
                                             tr("Value prefixed with \"TAS\" on the map"),
                                             optsac::ITEM_AI_AIRCRAFT_TAS);
-  addItem<optsac::DisplayOptionsAiAircraft>(aiAircraft, p->displayOptItemIndexAi, tr("Climb- and Sinkrate"), QStringLiteral(),
+  addItem<optsac::DisplayOptionsAiAircraft>(aiAircraft, p->displayOptItemIndexAi, tr("Climb- and Sinkrate"), QString(),
                                             optsac::ITEM_AI_AIRCRAFT_CLIMB_SINK);
   addItem<optsac::DisplayOptionsAiAircraft>(aiAircraft, p->displayOptItemIndexAi, tr("Heading"),
                                             tr("Aircraft magnetic heading prefixed with \"HDG\" on the map"),
@@ -679,7 +1024,6 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
     ui->checkBoxOptionsMapClickNavaid,
     ui->checkBoxOptionsMapClickAirspace,
     ui->checkBoxOptionsMapClickFlightplan,
-    ui->checkBoxOptionsMapUndock,
     ui->checkBoxOptionsRouteEastWestRule,
     ui->comboBoxOptionsRouteAltitudeRuleType,
     ui->checkBoxOptionsStartupLoadKml,
@@ -701,6 +1045,10 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
     ui->checkBoxOptionsWeatherTooltipVatsim,
     ui->checkBoxOptionsWeatherTooltipIvao,
     ui->checkBoxOptionsWeatherTooltipFs,
+    ui->checkBoxOptionsWeatherTooltipNearest,
+    ui->checkBoxOptionsWeatherTooltipInterpolated,
+    ui->checkBoxOptionsWeatherInfoNearest,
+    ui->checkBoxOptionsWeatherInfoInterpolated,
     // ui->lineEditOptionsMapRangeRings, // Saved separately lnm::OPTIONS_DIALOG_RANGE_DISTANCES
     ui->lineEditOptionsWeatherAsnPath,
     ui->lineEditOptionsWeatherXplanePath,
@@ -724,7 +1072,7 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
     ui->checkBoxOptionsSimUpdatesConstant,
     ui->spinBoxOptionsSimUpdateBox,
     ui->spinBoxOptionsSimCenterLegZoom,
-    ui->spinBoxSimMaxTrailPoints,
+    ui->spinBoxSimMaximumTrailPoints,
     ui->spinBoxSimSaveTrackMinutes,
     ui->radioButtonOptionsStartupShowHome,
     ui->radioButtonOptionsStartupShowLast,
@@ -796,6 +1144,7 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
     ui->spinBoxOptionsDisplayTextSizeAirway,
     ui->spinBoxOptionsDisplayThicknessAirway,
     ui->spinBoxOptionsDisplayThicknessAirspace,
+    ui->spinBoxOptionsDisplayThicknessMora,
     ui->spinBoxOptionsDisplayTextSizeMora,
     ui->spinBoxOptionsDisplayTransparencyMora,
     ui->spinBoxOptionsDisplayTextSizeAirportMsa,
@@ -970,9 +1319,6 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
   connect(ui->pushButtonOptionsCacheShow, &QPushButton::clicked, this, &OptionsDialog::showDiskCacheClicked);
 
   connect(ui->checkBoxOptionsSimUpdatesConstant, &QCheckBox::toggled, this, &OptionsDialog::updateWhileFlyingWidgets);
-
-  // ===========================================================================
-  // Cache
   connect(ui->pushButtonOptionsCacheClearProfile, &QPushButton::clicked, this, &OptionsDialog::clearMemCacheProfileClicked);
 
   // ===========================================================================
@@ -1037,6 +1383,7 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
   connect(ui->pushButtonOptionsWebSelectDocroot, &QPushButton::clicked, this, &OptionsDialog::selectWebDocrootClicked);
   connect(ui->lineEditOptionsWebDocroot, &QLineEdit::textEdited, this, &OptionsDialog::updateWebDocrootStatus);
   connect(ui->pushButtonOptionsWebStart, &QPushButton::clicked, this, &OptionsDialog::startStopWebServerClicked);
+  connect(ui->pushButtonOptionsWebQrCode, &QPushButton::clicked, this, &OptionsDialog::showQrCodeClicked);
 
   // Flight plan =======================================================================
   connect(ui->checkBoxOptionsRouteEastWestRule, &QPushButton::clicked, this, &OptionsDialog::eastWestRuleClicked);
@@ -1062,15 +1409,25 @@ OptionsDialog::OptionsDialog(QMainWindow *parentWindow)
   for(auto it = listWidgetItemIndex.begin(); it != listWidgetItemIndex.end(); ++it)
     // "lnm://units": key is "units" and tooltip is "Open options page "Units""
     linkTooltipHandler->addUrlTooltip(it.key(), tr("Open options page \"%1\"").arg(it.value()->text()));
+
+  restoreDialogState();
 }
 
 /* called at program end */
 OptionsDialog::~OptionsDialog()
 {
+  qDebug() << Q_FUNC_INFO << "Enter";
   NavApp::unregisterDialogInDockHandler(this);
 
   ui->treeWidgetOptionsDisplayTextOptions->setItemDelegate(nullptr);
   ui->treeWidgetOptionsDisplayTextOptionsAirport->setItemDelegate(nullptr);
+
+  tabstops.clear();
+  tabstopIndex.clear();
+  listWidgetItemIndex.clear();
+  widgets.clear();
+  hintLabels.clear();
+  linkLabels.clear();
 
   ATOOLS_DELETE_LOG(gridDelegate);
   ATOOLS_DELETE_LOG(gridDelegateAirport);
@@ -1086,7 +1443,15 @@ OptionsDialog::~OptionsDialog()
   ATOOLS_DELETE_LOG(linkTooltipHandler);
   ATOOLS_DELETE_LOG(savedOptionData);
   ATOOLS_DELETE_LOG(p);
+
+  // This causes a memory leak to avoid long shutdown times due to buggy Qt
+  // It is acceptable at shutdown since the OS clears the memory
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+  ui->splitterOptions->setParent(nullptr);
+#endif
+
   ATOOLS_DELETE_LOG(ui);
+  qDebug() << Q_FUNC_INFO << "Exit";
 }
 
 void OptionsDialog::hintLinkActivated(const QString& link)
@@ -1101,7 +1466,7 @@ void OptionsDialog::hintLinkActivated(const QString& link)
     if(item != nullptr)
     {
       ui->lineEditOptionSearch->clear();
-      searchTextEdited(QStringLiteral());
+      searchTextEdited(QString());
       ui->listWidgetOptionPages->setCurrentItem(item);
     }
     else
@@ -1122,8 +1487,9 @@ void OptionsDialog::styleChanged()
   gridDelegateAirport->styleChanged();
 
   // Update potential search hightlights with new color
+  listWidgetIndex->styleChanged();
   listWidgetIndex->setHighlightColor(NavApp::isGuiStyleDark() ? QColor(200, 0, 0, 200) : QColor(255, 255, 0, 200));
-  listWidgetIndex->find(QStringLiteral());
+  listWidgetIndex->find(QString());
   listWidgetIndex->find(ui->lineEditOptionSearch->text());
 
   atools::gui::updateAllPalette(this, QApplication::palette());
@@ -1177,7 +1543,8 @@ void OptionsDialog::showEvent(QShowEvent *)
 {
   qDebug() << Q_FUNC_INFO;
 
-  QTimer::singleShot(50, this, &OptionsDialog::restoreDialogState);
+  restoreDialogState();
+  // QTimer::singleShot(10, this, &OptionsDialog::restoreDialogState);
 
   // Fetch keys from handler
   OptionData::instanceInternal().mapThemeKeys = NavApp::getMapThemeHandler()->getMapThemeKeys();
@@ -1320,9 +1687,6 @@ void OptionsDialog::buttonBoxHandler(QDialogButtonBox::StandardButton button, bo
       for(auto it = defaultOpts.mapThemeKeys.begin(); it != defaultOpts.mapThemeKeys.end(); ++it)
         it.value().clear();
 
-      // Keep the undock map window state to avoid a messed up layout after restart
-      defaultOpts.flags2.setFlag(opts2::MAP_ALLOW_UNDOCK, optionDataRef.getFlags2().testFlag(opts2::MAP_ALLOW_UNDOCK));
-
       optionDataToWidgets(defaultOpts);
       updateWidgetStates();
       updateWebOptionsFromData();
@@ -1380,7 +1744,8 @@ optc::OptionChangeFlags OptionsDialog::buildFlagsFromChange(const OptionData& sa
 
   changeFlags.setFlag(optc::OPTION_CHANGE_OTHER, saved != changed);
   changeFlags.setFlag(optc::OPTION_CHANGE_UI_FONT, saved.guiFont != changed.guiFont);
-  changeFlags.setFlag(optc::OPTION_CHANGE_LANGUAGE, saved.guiLanguage != changed.guiLanguage);
+  changeFlags.setFlag(optc::OPTION_CHANGE_LANGUAGE, saved.guiLanguage != changed.guiLanguage ||
+                      saved.flags.testFlag(opts::GUI_OVERRIDE_LOCALE) != changed.flags.testFlag(opts::GUI_OVERRIDE_LOCALE));
 
   changeFlags.setFlag(optc::OPTION_CHANGE_UNITS,
                       saved.unitDist != changed.unitDist ||
@@ -1390,9 +1755,6 @@ optc::OptionChangeFlags OptionsDialog::buildFlagsFromChange(const OptionData& sa
                       saved.unitVertSpeed != changed.unitVertSpeed ||
                       saved.unitCoords != changed.unitCoords ||
                       saved.unitFuelWeight != changed.unitFuelWeight);
-
-  changeFlags.setFlag(optc::OPTION_CHANGE_UNDOCKMAP,
-                      saved.flags2.testFlag(opts2::MAP_ALLOW_UNDOCK) != changed.flags2.testFlag(opts2::MAP_ALLOW_UNDOCK));
 
   changeFlags.setFlag(optc::OPTION_CHANGE_MAPTHEMES,
                       saved.cacheMapThemeDir != changed.cacheMapThemeDir ||
@@ -1418,6 +1780,9 @@ optc::OptionChangeFlags OptionsDialog::buildFlagsFromChange(const OptionData& sa
                       saved.cacheSizeMemoryProfile != changed.cacheSizeMemoryProfile ||
                       saved.profileBuffer != changed.profileBuffer);
 
+  changeFlags.setFlag(optc::OPTION_CHANGE_FONT_ENGINE,
+                      saved.flags.testFlag(opts::GUI_FREETYPE_FONT_ENGINE) != changed.flags.testFlag(opts::GUI_FREETYPE_FONT_ENGINE));
+
   changeFlags.setFlag(optc::OPTION_CHANGE_WEBSERVER, saved.webDocumentRoot != changed.webDocumentRoot);
 
   changeFlags.setFlag(optc::OPTION_CHANGE_CONNECTION, saved.userAgent != changed.userAgent);
@@ -1437,17 +1802,7 @@ void OptionsDialog::emitOptionsChanged()
   Dialog dialog(this);
   if(changeFlags != optc::OPTION_CHANGE_NONE)
   {
-    bool load = false, restart = false, resetLayout = false;
-
-    if(changeFlags.testFlag(optc::OPTION_CHANGE_UNDOCKMAP))
-    {
-      int retval = dialog.question(tr("You changed the option \"Allow to undock the map window\".\n\n"
-                                      "This will reset the window layout back to default after a restart.\n"
-                                      "You window layout might break if you do not restart now."
-                                      "Restart %1 now?").arg(QCoreApplication::applicationName()),
-                                   QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
-      resetLayout = restart = retval == QDialogButtonBox::Yes;
-    }
+    bool load = false, restart = false;
 
     if(!restart && changeFlags.testAnyFlag(optc::OPTION_CHANGE_RESTART_NEEDED))
     {
@@ -1494,7 +1849,7 @@ void OptionsDialog::emitOptionsChanged()
       emit loadSceneryLibrary();
 
     if(restart)
-      emit restartApplication(resetLayout);
+      emit restartApplication(false /* resetLayout */);
   }
 }
 
@@ -1550,7 +1905,7 @@ void OptionsDialog::onlineTestUrl(const QString& url, bool statusFile)
   qDebug() << Q_FUNC_INFO << url;
   QStringList result;
 
-  if(atools::fs::weather::testUrl(result, url, QStringLiteral(), QHash<QString, QString>(), 250))
+  if(atools::fs::weather::testUrl(result, url, QString(), QHash<QString, QString>(), 250))
   {
     bool ok = false;
     for(const QString& str : std::as_const(result))
@@ -1861,13 +2216,13 @@ void OptionsDialog::restoreState()
   highlightProfileColor = settings.valueVar(lnm::OPTIONS_DIALOG_PROFILE_HIGHLIGHT_COLOR,
                                             defaultData.highlightProfileColor).value<QColor>();
 
-  mapFont = settings.valueStr(lnm::OPTIONS_DIALOG_MAP_FONT, QStringLiteral());
+  mapFont = settings.valueStr(lnm::OPTIONS_DIALOG_MAP_FONT, QString());
   adjustFont(mapFont);
 
-  profileFont = settings.valueStr(lnm::OPTIONS_DIALOG_PROFILE_FONT, QStringLiteral());
+  profileFont = settings.valueStr(lnm::OPTIONS_DIALOG_PROFILE_FONT, QString());
   adjustFont(profileFont);
 
-  guiFont = settings.valueStr(lnm::OPTIONS_DIALOG_GUI_FONT, QStringLiteral());
+  guiFont = settings.valueStr(lnm::OPTIONS_DIALOG_GUI_FONT, QString());
   adjustFont(guiFont);
 
   guiLanguage = settings.valueStr(lnm::OPTIONS_DIALOG_LANGUAGE, QLocale().name());
@@ -2145,7 +2500,7 @@ void OptionsDialog::testWeatherNoaaUrlClicked()
   datetime.setTime(QTime(datetime.time().hour(), 0, 0));
   QString url = ui->lineEditOptionsWeatherNoaaStationsUrl->text().arg(datetime.time().hour(), 2, 10, QChar('0')).trimmed();
 
-  bool result = WeatherReporter::testUrl(resultStr, url, QStringLiteral());
+  bool result = WeatherReporter::testUrl(resultStr, url, QString());
 
   QGuiApplication::restoreOverrideCursor();
 
@@ -2163,7 +2518,7 @@ void OptionsDialog::testWeatherVatsimUrlClicked()
   QStringList resultStr;
 
   QGuiApplication::setOverrideCursor(Qt::WaitCursor);
-  bool result = WeatherReporter::testUrl(resultStr, ui->lineEditOptionsWeatherVatsimUrl->text().trimmed(), QStringLiteral());
+  bool result = WeatherReporter::testUrl(resultStr, ui->lineEditOptionsWeatherVatsimUrl->text().trimmed(), QString());
   QGuiApplication::restoreOverrideCursor();
 
   if(result)
@@ -2180,7 +2535,7 @@ void OptionsDialog::testWeatherIvaoUrlClicked()
   QStringList resultStr;
 
   QGuiApplication::setOverrideCursor(Qt::WaitCursor);
-  bool result = WeatherReporter::testUrl(resultStr, ui->lineEditOptionsWeatherIvaoUrl->text().trimmed(), QStringLiteral(), {
+  bool result = WeatherReporter::testUrl(resultStr, ui->lineEditOptionsWeatherIvaoUrl->text().trimmed(), QString(), {
     {QStringLiteral("accept"), QStringLiteral("application/json")},
     {QStringLiteral("apiKey"),
      atools::strFromCryptFile(QStringLiteral(":/littlenavmap/little_navmap_keys/ivao_weather_api_key.bin"), 0x2B1A96468EB62460)}
@@ -2201,7 +2556,7 @@ void OptionsDialog::testWeatherNoaaWindUrlClicked()
   qDebug() << Q_FUNC_INFO;
   QStringList resultStr;
   QGuiApplication::setOverrideCursor(Qt::WaitCursor);
-  bool result = WeatherReporter::testUrl(resultStr, ui->lineEditOptionsWeatherNoaaWindUrl->text().trimmed(), QStringLiteral());
+  bool result = WeatherReporter::testUrl(resultStr, ui->lineEditOptionsWeatherNoaaWindUrl->text().trimmed(), QString());
   QGuiApplication::restoreOverrideCursor();
   if(result)
     Dialog::information(this, tr("Success."));
@@ -2264,7 +2619,7 @@ void OptionsDialog::addDatabaseExcludeFileClicked()
   qDebug() << Q_FUNC_INFO;
 
   const QStringList paths = Dialog(this).openFileDialogMulti(tr("Open Files to exclude from Scenery Loading"),
-                                                             QStringLiteral(), // filter lnm::OPTIONS_DIALOG_DB_FILE_DLG,
+                                                             QString(), // filter lnm::OPTIONS_DIALOG_DB_FILE_DLG,
                                                              NavApp::getCurrentSimulatorBasePath());
 
   for(const QString& path : paths)
@@ -2415,10 +2770,14 @@ void OptionsDialog::widgetsToOptionData(OptionData& data)
   toFlags(data.flagsWeather, ui->checkBoxOptionsWeatherTooltipVatsim, optsw::WEATHER_TOOLTIP_VATSIM);
   toFlags(data.flagsWeather, ui->checkBoxOptionsWeatherTooltipIvao, optsw::WEATHER_TOOLTIP_IVAO);
   toFlags(data.flagsWeather, ui->checkBoxOptionsWeatherTooltipFs, optsw::WEATHER_TOOLTIP_FS);
-  toFlags(data.flags, ui->checkBoxOptionsSimUpdatesConstant, opts::SIM_UPDATE_MAP_CONSTANTLY);
 
+  toFlags(data.flagsWeather, ui->checkBoxOptionsWeatherTooltipNearest, optsw::WEATHER_TOOLTIP_NEAREST);
+  toFlags(data.flagsWeather, ui->checkBoxOptionsWeatherTooltipInterpolated, optsw::WEATHER_TOOLTIP_INTERPOLATED);
+  toFlags(data.flagsWeather, ui->checkBoxOptionsWeatherInfoNearest, optsw::WEATHER_INFO_NEAREST);
+  toFlags(data.flagsWeather, ui->checkBoxOptionsWeatherInfoInterpolated, optsw::WEATHER_INFO_INTERPOLATED);
+
+  toFlags(data.flags, ui->checkBoxOptionsSimUpdatesConstant, opts::SIM_UPDATE_MAP_CONSTANTLY);
   toFlags(data.flags2, ui->checkBoxOptionsMapZoomAvoidBlurred, opts2::MAP_AVOID_BLURRED_MAP);
-  toFlags(data.flags2, ui->checkBoxOptionsMapUndock, opts2::MAP_ALLOW_UNDOCK);
   toFlags(data.flags2, ui->checkBoxOptionsGuiToolbarSize, opts2::OVERRIDE_TOOLBAR_SIZE);
   toFlags(data.flags, ui->checkBoxOptionsFreetype, opts::GUI_FREETYPE_FONT_ENGINE);
 
@@ -2545,7 +2904,7 @@ void OptionsDialog::widgetsToOptionData(OptionData& data)
 
   data.simUpdateBox = ui->spinBoxOptionsSimUpdateBox->value();
   data.simUpdateBoxCenterLegZoom = ui->spinBoxOptionsSimCenterLegZoom->value();
-  data.aircraftTrailMaxPoints = ui->spinBoxSimMaxTrailPoints->value();
+  data.aircraftTrailMaxPoints = ui->spinBoxSimMaximumTrailPoints->value();
   data.aircraftTrailSaveMinutes = ui->spinBoxSimSaveTrackMinutes->value();
 
   data.cacheSizeDisk = ui->spinBoxOptionsCacheDiskMap->value();
@@ -2580,6 +2939,7 @@ void OptionsDialog::widgetsToOptionData(OptionData& data)
   data.displayTextSizeUserpoint = ui->spinBoxOptionsDisplayTextSizeUserpoint->value();
   data.displayThicknessAirway = ui->spinBoxOptionsDisplayThicknessAirway->value();
   data.displayThicknessAirspace = ui->spinBoxOptionsDisplayThicknessAirspace->value();
+  data.displayThicknessMora = ui->spinBoxOptionsDisplayThicknessMora->value();
   data.displayTextSizeAirway = ui->spinBoxOptionsDisplayTextSizeAirway->value();
   data.displayThicknessFlightplan = ui->spinBoxOptionsDisplayThicknessFlightplan->value();
   data.displayThicknessFlightplanProfile = ui->spinBoxOptionsDisplayThicknessFlightplanProfile->value();
@@ -2610,7 +2970,7 @@ void OptionsDialog::widgetsToOptionData(OptionData& data)
   data.displayTransparencyAirspace = ui->spinBoxOptionsDisplayTransparencyAirspace->value();
   data.displayTextSizeAirportMsa = ui->spinBoxOptionsDisplayTextSizeAirportMsa->value();
 
-  data.mapNavTouchArea = ui->spinBoxOptionsMapNavTouchArea->value();
+  data.mapNavTouchAreaSize = ui->spinBoxOptionsMapNavTouchArea->value();
 
   data.displayTextSizeMapMarker = ui->spinBoxOptionsDisplayTextSizeUserFeature->value();
   data.displayTextSizeMeasurement = ui->spinBoxOptionsDisplayTextSizeMeasurement->value();
@@ -2763,10 +3123,14 @@ void OptionsDialog::optionDataToWidgets(const OptionData& data)
   fromFlags(data.flagsWeather, ui->checkBoxOptionsWeatherTooltipVatsim, optsw::WEATHER_TOOLTIP_VATSIM);
   fromFlags(data.flagsWeather, ui->checkBoxOptionsWeatherTooltipIvao, optsw::WEATHER_TOOLTIP_IVAO);
   fromFlags(data.flagsWeather, ui->checkBoxOptionsWeatherTooltipFs, optsw::WEATHER_TOOLTIP_FS);
-  fromFlags(data.flags, ui->checkBoxOptionsSimUpdatesConstant, opts::SIM_UPDATE_MAP_CONSTANTLY);
 
+  fromFlags(data.flagsWeather, ui->checkBoxOptionsWeatherTooltipNearest, optsw::WEATHER_TOOLTIP_NEAREST);
+  fromFlags(data.flagsWeather, ui->checkBoxOptionsWeatherTooltipInterpolated, optsw::WEATHER_TOOLTIP_INTERPOLATED);
+  fromFlags(data.flagsWeather, ui->checkBoxOptionsWeatherInfoNearest, optsw::WEATHER_INFO_NEAREST);
+  fromFlags(data.flagsWeather, ui->checkBoxOptionsWeatherInfoInterpolated, optsw::WEATHER_INFO_INTERPOLATED);
+
+  fromFlags(data.flags, ui->checkBoxOptionsSimUpdatesConstant, opts::SIM_UPDATE_MAP_CONSTANTLY);
   fromFlags(data.flags2, ui->checkBoxOptionsMapZoomAvoidBlurred, opts2::MAP_AVOID_BLURRED_MAP);
-  fromFlags(data.flags2, ui->checkBoxOptionsMapUndock, opts2::MAP_ALLOW_UNDOCK);
   fromFlags(data.flags2, ui->checkBoxOptionsGuiToolbarSize, opts2::OVERRIDE_TOOLBAR_SIZE);
   fromFlags(data.flags, ui->checkBoxOptionsFreetype, opts::GUI_FREETYPE_FONT_ENGINE);
 
@@ -2897,7 +3261,7 @@ void OptionsDialog::optionDataToWidgets(const OptionData& data)
   ui->spinBoxOptionsSimCleanupTableTime->setValue(data.simCleanupTableTime);
   ui->spinBoxOptionsSimUpdateBox->setValue(data.simUpdateBox);
   ui->spinBoxOptionsSimCenterLegZoom->setValue(data.simUpdateBoxCenterLegZoom);
-  ui->spinBoxSimMaxTrailPoints->setValue(data.aircraftTrailMaxPoints);
+  ui->spinBoxSimMaximumTrailPoints->setValue(data.aircraftTrailMaxPoints);
   ui->spinBoxSimSaveTrackMinutes->setValue(data.aircraftTrailSaveMinutes);
   ui->spinBoxOptionsCacheDiskMap->setValue(data.cacheSizeDisk);
   ui->spinBoxOptionsCacheMemoryMap->setValue(data.cacheSizeMemoryMap);
@@ -2926,6 +3290,7 @@ void OptionsDialog::optionDataToWidgets(const OptionData& data)
   ui->spinBoxOptionsDisplayTextSizeAirspace->setValue(data.displayTextSizeAirspace);
   ui->spinBoxOptionsDisplayThicknessAirway->setValue(data.displayThicknessAirway);
   ui->spinBoxOptionsDisplayThicknessAirspace->setValue(data.displayThicknessAirspace);
+  ui->spinBoxOptionsDisplayThicknessMora->setValue(data.displayThicknessMora);
   ui->spinBoxOptionsDisplayTextSizeAirway->setValue(data.displayTextSizeAirway);
   ui->spinBoxOptionsDisplayThicknessFlightplan->setValue(data.displayThicknessFlightplan);
   ui->spinBoxOptionsDisplayThicknessFlightplanProfile->setValue(data.displayThicknessFlightplanProfile);
@@ -2953,7 +3318,7 @@ void OptionsDialog::optionDataToWidgets(const OptionData& data)
   ui->spinBoxOptionsDisplayTransparencyAirportMsa->setValue(data.displayTransparencyAirportMsa);
   ui->spinBoxOptionsDisplayTransparencyAirspace->setValue(data.displayTransparencyAirspace);
   ui->spinBoxOptionsDisplayTextSizeAirportMsa->setValue(data.displayTextSizeAirportMsa);
-  ui->spinBoxOptionsMapNavTouchArea->setValue(data.mapNavTouchArea);
+  ui->spinBoxOptionsMapNavTouchArea->setValue(data.mapNavTouchAreaSize);
   ui->spinBoxOptionsDisplayTextSizeUserFeature->setValue(data.displayTextSizeMapMarker);
   ui->spinBoxOptionsDisplayTextSizeMeasurement->setValue(data.displayTextSizeMeasurement);
   ui->spinBoxOptionsDisplayTextSizeCompassRose->setValue(data.displayTextSizeCompassRose);
@@ -3087,7 +3452,7 @@ void OptionsDialog::mapThemeDirSelectClicked()
   qDebug() << Q_FUNC_INFO;
 
   QString path = Dialog(this).
-                 openDirectoryDialog(tr("Select directory for map themes"), QStringLiteral(), ui->lineEditCacheMapThemeDir->text());
+                 openDirectoryDialog(tr("Select directory for map themes"), QString(), ui->lineEditCacheMapThemeDir->text());
 
   if(!path.isEmpty())
     ui->lineEditCacheMapThemeDir->setText(atools::nativeCleanPath(path));
@@ -3116,7 +3481,7 @@ void OptionsDialog::offlineDataSelectClicked()
   qDebug() << Q_FUNC_INFO;
 
   QString path = Dialog(this).
-                 openDirectoryDialog(tr("Open GLOBE data directory"), QStringLiteral(), ui->lineEditCacheOfflineDataPath->text());
+                 openDirectoryDialog(tr("Open GLOBE data directory"), QString(), ui->lineEditCacheOfflineDataPath->text());
 
   if(!path.isEmpty())
     ui->lineEditCacheOfflineDataPath->setText(atools::nativeCleanPath(path));
@@ -3429,17 +3794,20 @@ void OptionsDialog::addPageListItem(const QString& id, const QString& text, cons
   item->setData(PAGE_LIST_ITEM_DATA_ID, id);
 
   if(!tooltip.isEmpty())
+  {
+
+#ifdef DEBUG_INFORMATION
+    item->setToolTip(tooltip % QStringLiteral("\n[%1, %2]").arg(id, iconPath));
+#else
     item->setToolTip(tooltip);
+#endif
+  }
 
   if(!iconPath.isEmpty())
     item->setIcon(QIcon(iconPath));
 
   ui->listWidgetOptionPages->addItem(item);
   listWidgetItemIndex.insert(id, item);
-
-#ifdef DEBUG_INFORMATION
-  qDebug() << Q_FUNC_INFO << id << item->text();
-#endif
 }
 
 void OptionsDialog::changePage(QListWidgetItem *current, QListWidgetItem *previous)
@@ -3478,27 +3846,13 @@ void OptionsDialog::updateWebServerStatus()
                                              arg(urls.join(QStringLiteral("<br/>"))));
 
         ui->pushButtonOptionsWebStart->setText(tr("&Stop Web Server"));
-
-        if(ui->labelOptionsWebQrCode->isVisible())
-        {
-          // Generate QR code if widget is visible and server running
-          QString urlString = webController->getUrl(false /* useIpAddress */).toString();
-
-          // Use widget height or at least 5 timess the height of a combo box
-          QImage img = atools::qrcode::QrCodeGenerator(this).generateQr(urlString, NavApp::getMinButtonSize().height() * 5);
-          ui->labelOptionsWebQrCode->setPixmap(QPixmap::fromImage(img));
-          ui->labelOptionsWebQrCode->setToolTip(tr("Scan QR code to open web address %1.").arg(urlString));
-        }
+        ui->pushButtonOptionsWebQrCode->setEnabled(true);
       }
       else
       {
         ui->labelOptionsWebStatus->setText(tr("Web Server is not running."));
         ui->pushButtonOptionsWebStart->setText(tr("&Start Web Server"));
-
-        // Empty QR code widget
-        ui->labelOptionsWebQrCode->setPixmap(QPixmap());
-        ui->labelOptionsWebQrCode->setText(tr("Start server to see QR code."));
-        ui->labelOptionsWebQrCode->setToolTip(ui->labelOptionsWebQrCode->text());
+        ui->pushButtonOptionsWebQrCode->setEnabled(false);
       }
     }
   }
@@ -3870,7 +4224,7 @@ void OptionsDialog::mapboxUserMapClicked()
   if(userNameItem != nullptr && userStyleItem != nullptr && tokenItem != nullptr)
   {
     TextEditDialog dialog(this, QCoreApplication::applicationName() % tr(" - Enter Mapbox Keys"), label, label2, label3,
-                          QStringLiteral("OPTIONS.html#mapboxtheme"));
+                          QStringLiteral("OPTIONS.html#options-map-keys"));
 
     // Prefill with present keys ==============
     dialog.setText(QStringLiteral("mapbox://styles/%1/%2").arg(userNameItem->text(), userStyleItem->text()));
@@ -3883,7 +4237,7 @@ void OptionsDialog::mapboxUserMapClicked()
 
       if(url.startsWith(QStringLiteral("mapbox://styles/"), Qt::CaseInsensitive))
       {
-        url.replace(QStringLiteral("mapbox://styles/"), QStringLiteral(), Qt::CaseInsensitive);
+        url.replace(QStringLiteral("mapbox://styles/"), QString(), Qt::CaseInsensitive);
         // Now "USERNAME/STYLEID"
 
         QString userName = url.section('/', 0, 0);
@@ -3946,4 +4300,51 @@ void OptionsDialog::addDatabaseTableItems(QTableWidget *widget, const QStringLis
   for(int row = 0; row < strings.size(); row++)
     widget->setItem(row, 0, new QTableWidgetItem(strings.at(row)));
   widget->resizeColumnToContents(0);
+}
+
+/*
+ * Copy this back into optionsdialog.ui, adjust tab order and copy it back to list tabstops
+ <tabstops>
+  <tabstop>lineEditOptionSearch</tabstop>
+  <tabstop>listWidgetOptionPages</tabstop>
+  <tabstop>scrollArea_2</tabstop>
+  <tabstop>checkBoxOptionsStartupLoadRoute</tabstop>
+  <tabstop>checkBoxOptionsStartupLoadMapSettings</tabstop>
+  <tabstop>checkBoxOptionsStartupLoadPerf</tabstop>
+  ...
+  <tabstop>lineEditOptionsWeatherIvaoUrl</tabstop>
+  <tabstop>pushButtonOptionsWeatherIvaoTest</tabstop>
+  <tabstop>pushButtonOptionsWeatherIvaoReset</tabstop>
+  <tabstop>lineEditOptionsUserAgent</tabstop>
+ </tabstops>
+*/
+bool OptionsDialog::focusNextPrevChild(bool next)
+{
+  int index = tabstopIndex.value(focusWidget(), -1);
+  if(index != -1)
+  {
+    const QMetaType scrollAreaType = QScrollArea::staticMetaObject.metaType();
+    for(int i = 1; i < tabstops.size(); i++)
+    {
+      QWidget *widget = atools::atRoll(tabstops, (next ? ++index : --index));
+
+      // Focus only if visible, enable and not a scroll area
+      if(widget->isVisible() && widget->isEnabled() && widget->metaObject()->metaType() != scrollAreaType)
+      {
+#ifdef DEBUG_INFORMATION
+        qDebug() << Q_FUNC_INFO << widget->objectName() << widget->isVisible();
+#endif
+
+        widget->setFocus(next ? Qt::TabFocusReason : Qt::BacktabFocusReason);
+        widget->activateWindow();
+        widget->raise();
+
+        // We handled the focus change
+        return true;
+      }
+    }
+  }
+
+  // For all other cases, fall back to Qt default focus logic
+  return QDialog::focusNextPrevChild(next);
 }

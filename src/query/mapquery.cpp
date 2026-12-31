@@ -291,51 +291,51 @@ map::MapResultIndex *MapQuery::nearestNavaidsInternal(const Pos& pos, float dist
 {
   query::NearestCacheKeyNavaid key = {pos, distanceNm, type};
 
-  map::MapResultIndex *result = nearestNavaidCache.object(key);
+  map::MapResultIndex *resultIndex = nearestNavaidCache.object(key);
 
-  if(result == nullptr)
+  if(resultIndex == nullptr)
   {
-    map::MapResult res;
+    map::MapResult result;
 
     // Create a rectangle that roughly covers the requested region
     atools::geo::Rect rect(pos, atools::geo::nmToMeter(distanceNm), true /* fast */);
 
     if(type & map::VOR)
     {
-      query::fetchObjectsForRect(rect, vorsByRectQuery, [this, &res](atools::sql::SqlQuery *query) -> void {
+      query::fetchObjectsForRect(rect, vorsByRectQuery, [this, &result](atools::sql::SqlQuery *query) -> void {
         MapVor obj;
         mapTypesFactory->fillVor(query->record(), obj);
-        res.vors.append(obj);
+        result.vors.append(obj);
       });
     }
 
     if(type & map::NDB)
     {
-      query::fetchObjectsForRect(rect, ndbsByRectQuery, [this, &res](atools::sql::SqlQuery *query) -> void {
+      query::fetchObjectsForRect(rect, ndbsByRectQuery, [this, &result](atools::sql::SqlQuery *query) -> void {
         MapNdb obj;
         mapTypesFactory->fillNdb(query->record(), obj);
-        res.ndbs.append(obj);
+        result.ndbs.append(obj);
       });
     }
 
     if(type & map::WAYPOINT)
     {
       query::fetchObjectsForRect(rect, queries->getWaypointTrackQuery()->getWaypointsByRectQueryTrack(),
-                                 [this, &res](atools::sql::SqlQuery *query) -> void {
+                                 [this, &result](atools::sql::SqlQuery *query) -> void {
         MapWaypoint obj;
         mapTypesFactory->fillWaypoint(query->record(), obj, true /* track database */);
-        res.waypoints.append(obj);
+        result.waypoints.append(obj);
       });
 
       query::fetchObjectsForRect(rect, queries->getWaypointTrackQuery()->getWaypointsByRectQuery(),
-                                 [this, &res](atools::sql::SqlQuery *query) -> void {
+                                 [this, &result](atools::sql::SqlQuery *query) -> void {
         MapWaypoint obj;
         mapTypesFactory->fillWaypoint(query->record(), obj, false /* track database */);
 
-        if(!res.waypoints.contains(obj))
-          res.waypoints.append(obj);
+        if(!result.waypoints.contains(obj))
+          result.waypoints.append(obj);
       });
-      maptools::removeDuplicatesById(res.waypoints);
+      maptools::removeDuplicatesById(result.waypoints);
     }
 
     if(type & map::ILS)
@@ -353,20 +353,20 @@ map::MapResultIndex *MapQuery::nearestNavaidsInternal(const Pos& pos, float dist
         });
         maptools::removeByDistance(ilsRes, pos, atools::geo::nmToMeter(maxIlsDist));
         maptools::sortByDistance(ilsRes, pos);
-        res.ils.append(ilsRes.mid(0, maxIls));
+        result.ils.append(ilsRes.mid(0, maxIls));
       }
     }
 
-    result = new map::MapResultIndex;
-    result->add(res);
+    resultIndex = new map::MapResultIndex;
+    resultIndex->add(result);
 
     // Remove all that are too far away
-    result->remove(pos, distanceNm);
+    resultIndex->remove(pos, distanceNm);
 
     // Sort the rest by distance
-    result->sort(pos);
+    resultIndex->sort(pos);
 
-    nearestNavaidCache.insert(key, result);
+    nearestNavaidCache.insert(key, resultIndex);
   }
 
   return nearestNavaidCache.object(key);
@@ -1062,7 +1062,7 @@ const QList<map::MapUserpoint>& MapQuery::getUserdataPoints(const GeoDataLatLonB
       if(unknownType || (allTypesSelected && unknownType))
       {
         // Either query all unknowns too and filter later or all and unknown are selected
-        queryTypes.insert(QStringLiteral("%"), QStringLiteral()); // Only one query type "%"
+        queryTypes.insert(QStringLiteral("%"), QString()); // Only one query type "%"
         sqlQueries.append(userdataPointByRectQueryNullType); // Extra for null types
       }
       else
@@ -1284,7 +1284,7 @@ const QList<map::MapIls> *MapQuery::getIls(GeoDataLatLonBox rect, const MapLayer
       {
         // ILS is always loaded from nav except if all is off
         map::MapRunwayEnd end;
-        if(mapLayer->isIlsDetail() && !NavApp::isNavdataOff())
+        if(mapLayer->isIlsDetail() && !NavApp::isNavDataOff())
           // Get the runway end to fix graphical alignment issues in map
           end = queries->getAirportQueryNav()->getRunwayEndById(ilsByRectQuery->valueInt(QStringLiteral("loc_runway_end_id")));
 
@@ -1315,7 +1315,7 @@ const QList<map::MapAirport> *MapQuery::fetchAirports(const Marble::GeoDataLatLo
 
   if(airportCache.list.isEmpty() && !lazy)
   {
-    bool navdata = NavApp::isNavdataAll();
+    bool navdata = NavApp::isNavDataAll();
 
     for(const GeoDataLatLonBox& box : query::splitAtAntiMeridian(rect, queryRectInflationFactor, queryRectInflationIncrement))
     {
@@ -1369,9 +1369,7 @@ const QList<map::MapRunway> *MapQuery::getRunwaysForOverview(int airportId)
   if(!query::valid(Q_FUNC_INFO, runwayOverviewQuery))
     return nullptr;
 
-  if(runwayOverwiewCache.contains(airportId))
-    return runwayOverwiewCache.object(airportId);
-  else
+  if(!runwayOverwiewCache.contains(airportId))
   {
     using atools::geo::Pos;
 
@@ -1386,8 +1384,9 @@ const QList<map::MapRunway> *MapQuery::getRunwaysForOverview(int airportId)
       runways->append(runway);
     }
     runwayOverwiewCache.insert(airportId, runways);
-    return runwayOverwiewCache.object(airportId);
   }
+
+  return runwayOverwiewCache.object(airportId);
 }
 
 /* Get runway end and try lower and higher numbers if nothing was found - adds a dummy entry with airport
@@ -1413,7 +1412,7 @@ void MapQuery::runwayEndByNameFuzzy(QList<map::MapRunwayEnd>& runwayEnds, const 
     QString bestRunway = atools::fs::util::runwayBestFit(name, queries->getAirportQuery(navdata)->getRunwayNames(airport.id));
 
     if(!bestRunway.isEmpty())
-      getMapObjectByIdent(result, map::RUNWAYEND, bestRunway, QStringLiteral(), airport.ident,
+      getMapObjectByIdent(result, map::RUNWAYEND, bestRunway, QString(), airport.ident,
                           navdata /* airport or runway from nav database */);
   }
 
@@ -1484,12 +1483,12 @@ void MapQuery::initQueries()
 
   // Check for holding table in nav (Navigraph) database and then in simulator database (X-Plane only)
   // Reverse search order depending on scenery library settings
-  SqlDatabase *holdingDb = NavApp::isNavdataOff() ?
+  SqlDatabase *holdingDb = NavApp::isNavDataOff() ?
                            SqlUtil::getDbWithTableAndRows("holding", {dbSim, dbNav}) :
                            SqlUtil::getDbWithTableAndRows("holding", {dbNav, dbSim});
 
   // Same as above for airport MSA table
-  SqlDatabase *msaDb = NavApp::isNavdataOff() ?
+  SqlDatabase *msaDb = NavApp::isNavDataOff() ?
                        SqlUtil::getDbWithTableAndRows("airport_msa", {dbSim, dbNav}) :
                        SqlUtil::getDbWithTableAndRows("airport_msa", {dbNav, dbSim});
 

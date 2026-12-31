@@ -43,6 +43,14 @@ DistanceMarkerDialog::DistanceMarkerDialog(QWidget *parent, const map::DistanceM
   setPushButtonColor(ui->pushButtonDistanceMarkerColor);
   setLabelHeader(ui->labelDistanceMarkerHeader);
 
+#ifdef Q_OS_MACOS
+  ui->checkBoxDistanceMarkerDoNotShow->setText(tr("&Do not show this dialog when using \"Command+Click\" in the map\n"
+                                                  "and use color and label as above."));
+#else
+  ui->checkBoxDistanceMarkerDoNotShow->setText(tr("&Do not show this dialog when using \"Ctrl+Click\" in the map\n"
+                                                  "and use color and label as above."));
+#endif
+
   // Default is OK button
   ui->buttonBoxDistanceMarker->button(QDialogButtonBox::Ok)->setDefault(true);
 
@@ -85,14 +93,15 @@ void DistanceMarkerDialog::buttonBoxClicked(QAbstractButton *button)
 
 void DistanceMarkerDialog::restoreState()
 {
-  atools::gui::WidgetState widgetState(lnm::DISTANCE_MARKER_DIALOG);
+  atools::gui::WidgetState state(lnm::DISTANCE_MARKER_DIALOG);
 
   // Load dialog position and size
-  widgetState.restore(this);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore(this);
 
   if(isEditMode())
   {
-    widgetState.restore(ui->checkBoxDistanceMarkerDoNotShow);
+    state.restore(ui->checkBoxDistanceMarkerDoNotShow);
     markerToWidgets();
   }
   else
@@ -101,10 +110,10 @@ void DistanceMarkerDialog::restoreState()
 
     if(textPreFilled)
       // Text already given by navaid - do note restore line edit
-      widgetState.restore(ui->checkBoxDistanceMarkerDoNotShow);
+      state.restore(ui->checkBoxDistanceMarkerDoNotShow);
     else
       // Also restore default text for line edit
-      widgetState.restore({ui->checkBoxDistanceMarkerDoNotShow, ui->lineEditDistanceMarkerLabel});
+      state.restore({ui->checkBoxDistanceMarkerDoNotShow, ui->lineEditDistanceMarkerLabel});
 
     // Color is save directly in marker
     marker->color = getSavedColor();
@@ -122,13 +131,14 @@ void DistanceMarkerDialog::restoreState()
 
 void DistanceMarkerDialog::saveState() const
 {
-  atools::gui::WidgetState widgetState(lnm::DISTANCE_MARKER_DIALOG);
+  atools::gui::WidgetState state(lnm::DISTANCE_MARKER_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
 
   if(textPreFilled)
     // Do not save pre-filled text from navaid
-    widgetState.save({this, ui->checkBoxDistanceMarkerDoNotShow});
+    state.save({this, ui->checkBoxDistanceMarkerDoNotShow});
   else
-    widgetState.save({this, ui->lineEditDistanceMarkerLabel, ui->checkBoxDistanceMarkerDoNotShow});
+    state.save({this, ui->lineEditDistanceMarkerLabel, ui->checkBoxDistanceMarkerDoNotShow});
 
   atools::settings::Settings::instance().setValue(lnm::DISTANCE_MARKER_DIALOG_COLOR, marker->color.name(QColor::HexArgb));
 }

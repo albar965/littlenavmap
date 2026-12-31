@@ -64,6 +64,7 @@ SearchController::SearchController(MainWindow *parent, QTabWidget *tabWidgetSear
   tabHandlerSearch = new atools::gui::TabWidgetHandler(ui->tabWidgetSearch, {}, QIcon(":/littlenavmap/resources/icons/tabbutton.svg"),
                                                        tr("Open or close tabs"));
   tabHandlerSearch->init(si::TabSearchIds, lnm::SEARCHTAB_WIDGET_TABS);
+  tabHandlerSearch->setStyleCallback(std::bind(&NavApp::applyStyleSheetMenu, std::placeholders::_1));
 
   connect(tabHandlerSearch, &atools::gui::TabWidgetHandler::tabChanged, this, &SearchController::tabChanged);
 }
@@ -440,18 +441,18 @@ void SearchController::searchSelectionChanged(const SearchBaseTable *source, int
   if(tabIndex == si::SEARCH_ONLINE_CLIENT || tabIndex == si::SEARCH_ONLINE_CENTER)
   {
     lastUpdate = NavApp::getOnlinedataController()->getLastUpdateTime().isValid() ?
-                 tr(" Last Update: %1").arg(QLocale().toString(QLocale::ShortFormat)) : QStringLiteral();
+                 tr(" Last Update: %1").arg(QLocale().toString(QLocale::ShortFormat)) : QString();
   }
 
   if(tabIndex == si::SEARCH_AIRPORT)
     ui->labelAirportSearchStatus->setText(selectionLabelText.arg(selected).arg(total).
-                                          arg(tr("Airports")).arg(visible).arg(QStringLiteral()));
+                                          arg(tr("Airports")).arg(visible).arg(QString()));
   else if(tabIndex == si::SEARCH_NAV)
     ui->labelNavSearchStatus->setText(selectionLabelText.arg(selected).arg(total).
-                                      arg(tr("Navaids")).arg(visible).arg(QStringLiteral()));
+                                      arg(tr("Navaids")).arg(visible).arg(QString()));
   else if(tabIndex == si::SEARCH_USER)
     ui->labelUserdata->setText(selectionLabelText.arg(selected).arg(total).
-                               arg(tr("Userpoints")).arg(visible).arg(QStringLiteral()));
+                               arg(tr("Userpoints")).arg(visible).arg(QString()));
   else if(tabIndex == si::SEARCH_LOG)
   {
     updateLogEntries = true;

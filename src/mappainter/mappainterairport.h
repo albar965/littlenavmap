@@ -72,17 +72,6 @@ private:
   /* Draw simple FSX/P3D aprons */
   void drawFsApron(const map::MapApron& apron);
   void drawXplaneApron(const map::MapApron& apron, bool fast);
-  QString parkingNameForSize(const map::MapParking& parking, float width);
-
-  /* Replace or erase parking keywords */
-  QString parkingReplaceKeywords(QString parkingName, bool erase);
-
-  /* Remove space between prefix and digits */
-  QString parkingCompressDigits(const QString& parkingName);
-
-  /* Extract a single number */
-  QString parkingExtractNumber(const QString& parkingName);
-
 };
 
 #endif // LITTLENAVMAP_MAPPAINTERAIRPORT_H

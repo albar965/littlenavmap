@@ -43,9 +43,10 @@
 #include "gui/errorhandler.h"
 #include "gui/filehistoryhandler.h"
 #include "gui/helphandler.h"
-#include "gui/imagedialog.h"
 #include "gui/messagebox.h"
 #include "gui/messagesettings.h"
+#include "gui/qrcodedialog.h"
+#include "gui/simplewaitdialog.h"
 #include "gui/statusbar.h"
 #include "gui/stylehandler.h"
 #include "gui/tabwidgethandler.h"
@@ -71,7 +72,6 @@
 #include "perf/aircraftperfcontroller.h"
 #include "print/printsupport.h"
 #include "profile/profilewidget.h"
-#include "qrcode/qrcodegenerator.h"
 #include "query/airportquery.h"
 #include "query/procedurequery.h"
 #include "route/routecontroller.h"
@@ -99,10 +99,11 @@
 #include "weather/windreporter.h"
 #include "web/webcontroller.h"
 
-#include <marble/MarbleAboutDialog.h>
-#include <marble/MarbleModel.h>
 #include <marble/HttpDownloadManager.h>
+#include <marble/MarbleAboutDialog.h>
 #include <marble/MarbleDirs.h>
+#include <marble/MarbleModel.h>
+#include <marble/PluginManager.h>
 
 #include <QCloseEvent>
 #include <QScreen>
@@ -122,6 +123,9 @@
 
 // Shutdown will be delayed if closing early to avoid deadlocks in Marble
 const static int SHUTDOWN_DELAY_PERIOD_MS = 3000;
+
+// Reminder every half a year
+const static qint64 DONATION_TIMEOUT_SECONDS = 180 * 24 * 3600;
 
 using namespace Marble;
 using atools::settings::Settings;
@@ -175,7 +179,9 @@ MainWindow::MainWindow()
   {
     // Have to handle exceptions here since no message handler is active yet and no atools::Application method can catch it
 
+    qDebug() << Q_FUNC_INFO << "before setupUi()";
     ui->setupUi(this);
+    qDebug() << Q_FUNC_INFO << "after setupUi()";
 
     // All tabbars =======================================================================
     tabbarsToResize.append({ui->tabWidgetSearch, ui->tabWidgetRoute, ui->tabWidgetInformation, ui->tabWidgetAirport,
@@ -200,9 +206,7 @@ MainWindow::MainWindow()
 
     // setAttribute(Qt::WA_DeleteOnClose);
 
-    QString helpFileOffline = HelpHandler::getHelpFile(lnm::helpOfflineFile, OptionData::getLanguageFromConfigFile());
-    qDebug() << Q_FUNC_INFO << "Offline help" << helpFileOffline;
-    ui->actionHelpContentsOffline->setVisible(!helpFileOffline.isEmpty() && QFile::exists(helpFileOffline));
+    // QString helpFileOffline = HelpHandler::getHelpFile(lnm::helpOfflineFile, OptionData::getLanguageFromConfigFile());
 
 #if defined(Q_OS_MACOS)
     // Reset menu roles to no role if not manually set to avoid side effects from goofy Qt behavior on macOS
@@ -254,10 +258,15 @@ MainWindow::MainWindow()
 
     // Create dock and mainwindow handler ============================================
     atools::settings::Settings& settings = atools::settings::Settings::instance();
+
+    // Clear all settings if user requested after a crash =================
+    if(NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_ALL))
+      settings.clearSettings();
+
     dockHandler = new atools::gui::DockWidgetHandler(this,
                                                      // Add all available dock widgets here ==========================
                                                      {ui->dockWidgetAircraft, ui->dockWidgetSearch, ui->dockWidgetProfile,
-                                                      ui->dockWidgetInformation, ui->dockWidgetRoute},
+                                                      ui->dockWidgetInformation, ui->dockWidgetRoute, ui->dockWidgetMap},
                                                      // Add all available toolbars  here =============================
                                                      {ui->toolBarMain, ui->toolBarMap, ui->toolBarMapOptions,
                                                       ui->toolBarMapOptionsRouteAircraft, ui->toolBarMapOptionsOther,
@@ -290,18 +299,10 @@ MainWindow::MainWindow()
         statusBar->setStatusMessage(tr("Options changed."));
     });
 
-    // Setup central widget ==================================================
-    // Set one pixel fixed width
-    // QWidget *centralWidget = new QWidget(this);
-    // centralWidget->setWindowFlags(windowFlags() & ~(Qt::WindowTransparentForInput | Qt::WindowDoesNotAcceptFocus));
-    // centralWidget->setMinimumSize(1, 1);
-    // centralWidget->resize(1, 1);
-    // centralWidget->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred);
-    // centralWidget->hide(); // Potentially messes up docking windows (i.e. Profile dock cannot be shrinked) in certain configurations.
-    // setCentralWidget(centralWidget);
-    if(OptionData::instance().getFlags2().testFlag(opts2::MAP_ALLOW_UNDOCK))
-      centralWidget()->hide();
+    // Remove central widget ==================================================
+    centralWidget()->hide();
 
+    // Create toolbar and dock actions
     setupUi();
 
     // Load all map feature colors
@@ -324,9 +325,11 @@ MainWindow::MainWindow()
     // Initialize and connect the data exchange which sends properties from other started instances
     connect(NavApp::getDataExchangeConst(), &atools::gui::DataExchange::dataFetched, this, &MainWindow::dataExchangeDataFetched);
 
-    Application::showSplashScreenMessage(tr("Loading style ... "));
     NavApp::getStyleHandler()->insertMenuItems(ui->menuWindowStyle);
     NavApp::getStyleHandler()->restoreState();
+    NavApp::getStyleHandler()->applyCurrentStyleInitial();
+
+    // Load colors for map features
     mapcolors::init();
 
     // Add actions for flight simulator database switch in main menu
@@ -365,24 +368,25 @@ MainWindow::MainWindow()
     // Create map widget and replace dummy widget in window
     Application::showSplashScreenMessage(tr("Creating map ... "));
     qDebug() << Q_FUNC_INFO << "Creating MapWidget";
-    mapWidget = new MapWidget(this);
-    if(OptionData::instance().getFlags2().testFlag(opts2::MAP_ALLOW_UNDOCK))
-    {
-      // Map widget is a normal dock window
-      ui->verticalLayoutMap->replaceWidget(ui->widgetDummyMap, mapWidget);
-      ui->dockWidgetMap->show();
-    }
-    else
-    {
-      // Map widget is a fixed central widget
-      setCentralWidget(mapWidget);
-      ui->dockWidgetMap->hide();
-    }
+    mapWidget = new MapWidget(this, ui->dockWidgetMap);
+
+    // All marble widget instances from now on are for web and printing
+    // disable all not needed plugins in the static list in PluginManager
+    PluginManager *pluginManager = mapWidget->model()->pluginManager();
+    pluginManager->blacklistPlugin("AtmospherePlugin");
+    pluginManager->blacklistPlugin("CompassFloatItem");
+    pluginManager->blacklistPlugin("LabelFloatItem");
+    pluginManager->blacklistPlugin("MapScaleFloatItem");
+    pluginManager->blacklistPlugin("NavigationFloatItem");
+    pluginManager->blacklistPlugin("OverviewMap");
+
+    // Map widget is a normal dock window
+    ui->verticalLayoutMap->addWidget(mapWidget);
+    ui->labelMap->hide();
+    // ui->dockWidgetMap->show();
 
     statusBar = new StatusBar(ui->statusBar);
     statusBar->init();
-
-    applyButtonStylesheet();
 
     // Connect route controlle to newly created map widget
     routeController->connectMapWidget();
@@ -488,6 +492,9 @@ MainWindow::MainWindow()
       debugDumpContainerSizesTimer.start();
     }
 
+    atools::gui::Application::showSplashScreenMessage(tr("Applying menu styles ... "));
+    NavApp::getStyleHandler()->applyStyleSheet(this);
+
     qDebug() << Q_FUNC_INFO << "Constructor done";
   }
   // Exit application if something goes wrong
@@ -528,6 +535,9 @@ MainWindow::MainWindow()
     debugActionResetUpdate = new QAction("DEBUG - Reset update timestamp to -2 days", ui->menuHelp);
     this->addAction(debugActionResetUpdate);
 
+    debugActionRestartApplication = new QAction("DEBUG - Restart application", ui->menuHelp);
+    this->addAction(debugActionRestartApplication);
+
     debugActionThrowException = new QAction("DEBUG - Crash by throwing an exception", ui->menuHelp);
     this->addAction(debugActionThrowException);
 
@@ -559,6 +569,7 @@ MainWindow::MainWindow()
     ui->menuHelp->addAction(debugActionPerfEdit);
     ui->menuHelp->addAction(debugActionDumpLayers);
     ui->menuHelp->addAction(debugActionResetUpdate);
+    ui->menuHelp->addAction(debugActionRestartApplication);
 
     QMenu *crashMenu = new QMenu("DEBUG - Crash", ui->menuHelp);
     crashMenu->addAction(debugActionThrowException);
@@ -579,6 +590,7 @@ MainWindow::MainWindow()
     connect(debugActionPerfEdit, &QAction::triggered, this, &MainWindow::debugActionTriggeredPerfEdit);
     connect(debugActionDumpLayers, &QAction::triggered, this, &MainWindow::debugActionTriggeredDumpLayers);
     connect(debugActionResetUpdate, &QAction::triggered, this, &MainWindow::debugActionTriggeredResetUpdate);
+    connect(debugActionRestartApplication, &QAction::triggered, this, [this]()->void {restartApplication(false);});
     connect(debugActionThrowException, &QAction::triggered, this, &MainWindow::debugActionTriggeredThrowException);
     connect(debugActionSegfault, &QAction::triggered, this, &MainWindow::debugActionTriggeredSegfault);
     connect(debugActionAssert, &QAction::triggered, this, &MainWindow::debugActionTriggeredAssert);
@@ -590,7 +602,7 @@ MainWindow::MainWindow()
   // Set font for user interface ====================================================
   // Signal font change is sent again manually later in mainWindowShown()
   Application::showSplashScreenMessage(tr("Setting user interface font ... "));
-  QString fontString = settings.valueStr(lnm::OPTIONS_DIALOG_GUI_FONT, QStringLiteral());
+  QString fontString = settings.valueStr(lnm::OPTIONS_DIALOG_GUI_FONT, QString());
   QFont font;
   if(!fontString.isEmpty())
   {
@@ -606,6 +618,7 @@ MainWindow::MainWindow()
   // else use default if not set
 
   // Update manually since no fontChanged is sent on startup for unchanged application font
+  Application::showSplashScreenMessage(tr("Initializing pointers ... "));
   TextPointer::initPointerCharacters(QApplication::font());
   TextPointer::printDebug();
 
@@ -614,8 +627,9 @@ MainWindow::MainWindow()
 
 MainWindow::~MainWindow()
 {
-  qDebug() << Q_FUNC_INFO;
+  qDebug() << Q_FUNC_INFO << "Enter";
   delete ui;
+  qDebug() << Q_FUNC_INFO << "Exit";
 }
 
 void MainWindow::deInit()
@@ -626,6 +640,10 @@ void MainWindow::deInit()
   {
     deInitCalled = true;
     Application::setShuttingDown();
+
+    if(Application::isRestartApplication())
+      // Dialog will be deleted by its parent
+      shutdownWaitDialog = new atools::gui::SimpleWaitDialogWidget(this, tr("Restarting ..."));
 
     qDebug() << Q_FUNC_INFO << "stopping timers";
     statusBar->deInit();
@@ -655,7 +673,6 @@ void MainWindow::deInit()
     ATOOLS_DELETE_LOG(kmlFileHistory);
     ATOOLS_DELETE_LOG(layoutFileHistory);
     ATOOLS_DELETE_LOG(markerFileHistory);
-    ATOOLS_DELETE_LOG(optionsDialog);
     ATOOLS_DELETE_LOG(mapWidget);
     ATOOLS_DELETE_LOG(dialog);
     ATOOLS_DELETE_LOG(errorHandler);
@@ -670,6 +687,14 @@ void MainWindow::deInit()
     ATOOLS_DELETE_LOG(simbriefHandler);
     ATOOLS_DELETE_LOG(mapThemeHandler);
     ATOOLS_DELETE_LOG(statusBar);
+
+    // Hide all windows and continue long running shutdown in the background =============
+    QToolTip::hideText();
+
+    if(!Application::isRestartApplication())
+      dockHandler->hideAllWindows();
+
+    ATOOLS_DELETE_LOG(optionsDialog);
 
     // Delete NavApp members
     NavApp::deInit();
@@ -693,7 +718,10 @@ void MainWindow::deInit()
 #endif
 
     qDebug() << Q_FUNC_INFO << "About to exit";
+
+    // Remove lock file
     atools::gui::Application::recordExit();
+
     atools::logging::LoggingGuiAbortHandler::resetGuiAbortFunction();
   }
   else
@@ -748,8 +776,10 @@ void MainWindow::dataExchangeDataFetched(atools::util::Properties dataExchangePr
       if(dataExchangeProperties.contains(lnm::STARTUP_COMMAND_ACTIVATE))
       {
         setWindowState((windowState() & ~Qt::WindowMinimized) | Qt::WindowActive);
-        activateWindow();
-        raise();
+
+        QWidget *widget = QApplication::activeModalWidget() != nullptr ? QApplication::activeModalWidget() : this;
+        widget->activateWindow();
+        widget->raise();
       }
     }
   }
@@ -806,19 +836,26 @@ void MainWindow::debugActionTriggeredResetUpdate()
 
 void MainWindow::debugActionTriggeredThrowException()
 {
-  throw std::exception();
+  if(QMessageBox::question(this, QApplication::applicationName(), "This will crash the application.\n\nContinue?") == QMessageBox::Ok)
+    throw std::exception();
 }
 
 void MainWindow::debugActionTriggeredSegfault()
 {
-  char *ptr = nullptr;
-  *ptr = '\0';
+  if(QMessageBox::question(this, QApplication::applicationName(), "This will crash the application.\n\nContinue?") == QMessageBox::Ok)
+  {
+    char *ptr = nullptr;
+    *ptr = '\0';
+  }
 }
 
 void MainWindow::debugActionTriggeredAssert()
 {
-  QList<int> list;
-  list.constFirst();
+  if(QMessageBox::question(this, QApplication::applicationName(), "This will crash the application.\n\nContinue?") == QMessageBox::Ok)
+  {
+    QList<int> list;
+    list.constFirst();
+  }
 }
 
 bool MainWindow::isDebugMovingAircraft() const
@@ -846,9 +883,17 @@ void MainWindow::showOnlineDownloads()
   helpHandler->openHelpUrlWeb(lnm::helpOnlineDownloadsUrl, lnm::helpLanguageOnline());
 }
 
-void MainWindow::showChangelog()
+void MainWindow::showChangelogFile()
 {
   desktopServices->openFile(QApplication::applicationDirPath() % atools::SEP % "CHANGELOG.txt");
+}
+
+void MainWindow::showChangelogOnline()
+{
+  desktopServices->openUrl(atools::replaceVar(lnm::helpOnlineChangelogUrl,
+  {
+    {QStringLiteral("VERSION"), QApplication::applicationVersion()}
+  }));
 }
 
 void MainWindow::showDonationPage()
@@ -999,7 +1044,6 @@ void MainWindow::setupUi()
   ui->toolBarView->addAction(ui->dockWidgetAircraft->toggleViewAction());
   ui->toolBarView->addAction(ui->dockWidgetProfile->toggleViewAction());
   ui->toolBarView->addAction(ui->dockWidgetInformation->toggleViewAction());
-
 }
 
 void MainWindow::clearProcedureCache()
@@ -1036,6 +1080,7 @@ void MainWindow::connectAllSlots()
     connect(app, &Application::fontChanged, infoController, &InfoController::fontChanged);
     connect(app, &Application::fontChanged, optionsDialog, &OptionsDialog::fontChanged);
     connect(app, &Application::fontChanged, profileWidget, &ProfileWidget::fontChanged);
+    connect(app, &Application::fontChanged, NavApp::getAircraftPerfController(), &AircraftPerfController::fontChanged);
     connect(app, &Application::fontChanged, NavApp::getDatabaseManager(), &DatabaseManager::fontChanged);
     connect(app, &Application::fontChanged, NavApp::getConnectClient(), &ConnectClient::fontChanged);
   }
@@ -1177,8 +1222,8 @@ void MainWindow::connectAllSlots()
   connect(logSearch, &SearchBaseTable::showRect, mapWidget, &MapPaintWidget::showRect);
   connect(logSearch, &SearchBaseTable::showInformation, infoController, &InfoController::showInformation);
   connect(logSearch, &SearchBaseTable::selectionChanged, searchController, &SearchController::searchSelectionChanged);
-  connect(logSearch, &SearchBaseTable::routeSetDeparture, routeController, &RouteController::routeSetDeparture);
-  connect(logSearch, &SearchBaseTable::routeSetDestination, routeController, &RouteController::routeSetDestination);
+  connect(logSearch, &SearchBaseTable::showCustomApproach, routeController, &RouteController::showCustomApproach);
+  connect(logSearch, &SearchBaseTable::showCustomDeparture, routeController, &RouteController::showCustomDeparture);
   connect(logSearch, &SearchBaseTable::routeAddAlternate, routeController, &RouteController::routeAddAlternate);
   connect(logSearch, &SearchBaseTable::addRangeMark, mapWidget, &MapWidget::addRangeMark);
   connect(logSearch, &SearchBaseTable::addPatternMark, mapWidget, &MapWidget::addPatternMarker);
@@ -1227,8 +1272,6 @@ void MainWindow::connectAllSlots()
   connect(ui->actionLogdataImportCsv, &QAction::triggered, logdataController, &LogdataController::importCsv);
   connect(ui->actionLogdataExportCsv, &QAction::triggered, logdataController, &LogdataController::exportCsv);
   connect(ui->actionLogdataImportXplane, &QAction::triggered, logdataController, &LogdataController::importXplane);
-  connect(ui->actionLogdataConvertUserdata, &QAction::triggered,
-          logdataController, &LogdataController::convertUserdata);
 
   connect(searchController->getLogdataSearch(), &SearchBaseTable::loadRouteFile,
           std::bind(&MainWindow::routeOpenFile, this, std::placeholders::_1 /* filepath */, false /* forceLoading */));
@@ -1309,6 +1352,7 @@ void MainWindow::connectAllSlots()
 
   // Scenery library menu ============================================================
   DatabaseManager *databaseManager = NavApp::getDatabaseManager();
+  connect(optionsDialog, &OptionsDialog::showQrCodeClicked, this, &MainWindow::openWebserverQrCodeOptions);
   connect(optionsDialog, &OptionsDialog::loadSceneryLibrary, databaseManager, &DatabaseManager::loadScenery, Qt::QueuedConnection);
   connect(ui->actionLoadAirspaces, &QAction::triggered, NavApp::getAirspaceController(), &AirspaceController::loadAirspaces);
   connect(ui->actionReloadScenery, &QAction::triggered, databaseManager, &DatabaseManager::loadScenery);
@@ -1443,9 +1487,8 @@ void MainWindow::connectAllSlots()
     helpHandler->openHelpUrlWeb(lnm::helpOnlineLegendUrl, lnm::helpLanguageOnline());
   });
 
-  connect(ui->actionHelpContentsOffline, &QAction::triggered, this, &MainWindow::showOfflineHelp);
   connect(ui->actionHelpDownloads, &QAction::triggered, this, &MainWindow::showOnlineDownloads);
-  connect(ui->actionHelpChangelog, &QAction::triggered, this, &MainWindow::showChangelog);
+  connect(ui->actionHelpChangelog, &QAction::triggered, this, &MainWindow::showChangelogOnline);
   connect(ui->actionHelpAbout, &QAction::triggered, helpHandler, &atools::gui::HelpHandler::about);
   connect(ui->actionHelpAboutQt, &QAction::triggered, helpHandler, &atools::gui::HelpHandler::aboutQt);
   connect(ui->actionHelpCheckUpdates, &QAction::triggered, this, &MainWindow::checkForUpdates);
@@ -1555,6 +1598,10 @@ void MainWindow::connectAllSlots()
   connect(ui->actionMapShowAircraftOnline, &QAction::toggled, this, &MainWindow::updateMapObjectsShownMap);
   connect(ui->actionMapShowAircraftAiBoat, &QAction::toggled, this, &MainWindow::updateMapObjectsShownMap);
   connect(ui->actionMapShowAircraftTrack, &QAction::toggled, this, &MainWindow::updateMapObjectsShown);
+
+  connect(ui->actionShowHomeViewMarker, &QAction::toggled, this, &MainWindow::updateMapObjectsShown);
+  connect(ui->actionShowDistanceSearchCenterMarker, &QAction::toggled, this, &MainWindow::updateMapObjectsShown);
+
   connect(ui->actionShowAirspaces, &QAction::toggled, this, &MainWindow::updateMapObjectsShownMap);
   connect(ui->actionMapResetSettings, &QAction::triggered, this, &MainWindow::resetMapObjectsShown);
 
@@ -1621,6 +1668,7 @@ void MainWindow::connectAllSlots()
           this, [this]() {
     deleteAircraftTrail(false /* quiet */);
   });
+  connect(ui->actionMapGotoAircraftTrackPos, &QAction::triggered, mapWidget, &MapWidget::showLastTrackPos);
 
   connect(ui->actionMapShowMark, &QAction::triggered, mapWidget, &MapWidget::showSearchMark);
   connect(ui->actionMapShowHome, &QAction::triggered, mapWidget, &MapWidget::showHome);
@@ -1684,6 +1732,16 @@ void MainWindow::connectAllSlots()
   connect(connectClient, &ConnectClient::dataPacketReceived, profileWidget, &ProfileWidget::simDataChanged);
   connect(connectClient, &ConnectClient::dataPacketReceived, infoController, &InfoController::simDataChanged);
   connect(connectClient, &ConnectClient::dataPacketReceived, perfController, &AircraftPerfController::simDataChanged);
+
+  // Update time for X-Plane historical weather
+  connect(connectClient, &ConnectClient::dataPacketReceived, weatherReporter, &WeatherReporter::simDataChanged);
+  connect(connectClient, &ConnectClient::connectedToSimulator, weatherReporter, &WeatherReporter::connectedToSimulator);
+  connect(connectClient, &ConnectClient::disconnectedFromSimulator, weatherReporter, &WeatherReporter::disconnectedFromSimulator);
+
+  // Update time for X-Plane historical wind
+  connect(connectClient, &ConnectClient::dataPacketReceived, windReporter, &WindReporter::simDataChanged);
+  connect(connectClient, &ConnectClient::connectedToSimulator, windReporter, &WindReporter::connectedToSimulator);
+  connect(connectClient, &ConnectClient::disconnectedFromSimulator, windReporter, &WindReporter::disconnectedFromSimulator);
 
   connect(connectClient, &ConnectClient::validAircraftReceived, routeController, &RouteController::validAircraftReceived);
   connect(connectClient, &ConnectClient::validAircraftReceived, this, &MainWindow::checkSceneryLibrary);
@@ -1749,7 +1807,7 @@ void MainWindow::connectAllSlots()
   // Webserver
   connect(ui->actionRunWebserver, &QAction::toggled, this, &MainWindow::toggleWebserver);
   connect(ui->actionOpenWebserver, &QAction::triggered, this, &MainWindow::openWebserver);
-  connect(ui->actionOpenWebserverQrCode, &QAction::triggered, this, &MainWindow::openWebserverQrCode);
+  connect(ui->actionOpenWebserverQrCode, &QAction::triggered, this, &MainWindow::openWebserverQrCodeAction);
   connect(NavApp::getWebController(), &WebController::webserverStatusChanged, this, &MainWindow::webserverStatusChanged);
   connect(NavApp::getWebController(), &WebController::webserverStatusChanged, optionsDialog, &OptionsDialog::webserverStatusChanged);
 
@@ -1777,12 +1835,10 @@ void MainWindow::connectAllSlots()
 void MainWindow::actionShortcutMapTriggered()
 {
   qDebug() << Q_FUNC_INFO;
-  if(OptionData::instance().getFlags2().testFlag(opts2::MAP_ALLOW_UNDOCK))
-  {
-    ui->dockWidgetMap->show();
-    ui->dockWidgetMap->activateWindow();
-    dockHandler->raiseFloatingDockWidget(ui->dockWidgetMap);
-  }
+  ui->dockWidgetMap->show();
+  ui->dockWidgetMap->activateWindow();
+  dockHandler->raiseFloatingDockWidget(ui->dockWidgetMap);
+
   mapWidget->activateWindow();
   mapWidget->setFocus();
 }
@@ -1847,6 +1903,9 @@ void MainWindow::actionShortcutLogbookSearchTriggered()
 void MainWindow::actionShortcutRouteTriggered(QWidget *focusWidget, int tabId, bool forceShow)
 {
   atools::gui::TabWidgetHandler *routeTabHandler = NavApp::getRouteTabHandler();
+  if(routeTabHandler == nullptr)
+    return;
+
   if(forceShow || routeTabHandler->getCurrentTabId() != tabId || !atools::gui::hasAnyChildFocus(ui->dockWidgetRoute))
   {
     dockHandler->activateWindow(ui->dockWidgetRoute);
@@ -2034,13 +2093,18 @@ void MainWindow::updateWindowTitle()
   if((navDbStatus == navdb::ALL || navDbStatus == navdb::MIXED) && !NavApp::getDatabaseAiracCycleNav().isEmpty())
     title += tr(" ") % NavApp::getDatabaseAiracCycleNav();
 
+  if(NavApp::isNavDataAuto())
+    title += tr(" / A");
+
   // Flight plan name  ==========================================
   if(!routeController->getRouteFilePath().isEmpty())
   {
+    QString name = atools::elideTextShortMiddle(QFileInfo(routeController->getRouteFilePath()).fileName(), 80);
+
     if(routeController->hasChanged())
-      title += tr(" — %1 *").arg(QFileInfo(routeController->getRouteFilePath()).fileName());
+      title += tr(" — %1 *").arg(name);
     else
-      title += tr(" — %1").arg(QFileInfo(routeController->getRouteFilePath()).fileName());
+      title += tr(" — %1").arg(name);
   }
   else if(routeController->hasChanged())
     title += tr(" — *");
@@ -2048,8 +2112,8 @@ void MainWindow::updateWindowTitle()
   // Performance name  ==========================================
   if(!NavApp::getCurrentAircraftPerfFilePath().isEmpty())
     title += tr(" — %1%2").
-             arg(QFileInfo(NavApp::getCurrentAircraftPerfFilePath()).fileName(),
-                 NavApp::getAircraftPerfController()->hasChanged() ? tr(" *") : QStringLiteral());
+             arg(atools::elideTextShortMiddle(QFileInfo(NavApp::getCurrentAircraftPerfFilePath()).fileName(), 60),
+                 NavApp::getAircraftPerfController()->hasChanged() ? tr(" *") : QString());
   else if(NavApp::getAircraftPerfController()->hasChanged())
     title += tr(" — *");
 
@@ -2158,7 +2222,7 @@ void MainWindow::routeFromStringCurrent()
   if(routeStringDialog == nullptr)
   {
     // No parent to create non-modal dialog
-    routeStringDialog = new RouteStringDialog(nullptr, QStringLiteral());
+    routeStringDialog = new RouteStringDialog(nullptr, QString());
 
     // Load last content
     routeStringDialog->restoreState();
@@ -2212,7 +2276,7 @@ void MainWindow::routeFromFlightplan(const atools::fs::pln::Flightplan& flightpl
   {
     // Transfer flag to new flightplan to avoid silently overwriting non LNMPLN files with own format
     bool lnmpln = routeController->getRouteConst().getFlightplanConst().isLnmFormat();
-    routeController->loadFlightplan(flightplan, atools::fs::pln::LNM_PLN, QStringLiteral(), changed, adjustAltitude, undo, correctProfile,
+    routeController->loadFlightplan(flightplan, atools::fs::pln::LNM_PLN, QString(), changed, adjustAltitude, undo, correctProfile,
                                     false /* clearUndoState */);
     routeController->getRoute().getFlightplan().setLnmFormat(lnmpln);
     if(OptionData::instance().getFlags().testFlag(opts::GUI_CENTER_ROUTE))
@@ -2380,6 +2444,13 @@ void MainWindow::trailLoadGpxFile(const QString& file, bool forceLoading)
         else if(!forceLoading)
           warnTrailPoints(numTruncated, false /* doNotShowAgain */);
       }
+
+      if(NavApp::getStoredTrailEntries() > OptionData::instance().getAircraftTrailMaxPoints())
+        dialog->showInfoMsgBox(lnm::ACTIONS_SHOW_TRAIL_NUM_SHOWN,
+                               tr("Showing %1 of %2 trail points due to limit set "
+                                  "in options on page \"Map Aircraft Trail\".").
+                               arg(OptionData::instance().getAircraftTrailMaxPoints()).arg(NavApp::getStoredTrailEntries()),
+                               tr("Do not &show this dialog again."));
     }
     else
       atools::gui::Dialog::warning(this, tr("The file \"%1\" is no valid GPX file.").arg(file));
@@ -2454,19 +2525,19 @@ void MainWindow::copyMarkersSelection(const MapMarkers& markers, bool append, bo
     choiceDialog.setHelpLanguageOnline(lnm::helpLanguageOnline());
     choiceDialog.setRequiredAnyChecked({CHOICE_RANGE, CHOICE_DISTANCE, CHOICE_HOLDING, CHOICE_PATTERNS, CHOICE_MSA});
 
-    choiceDialog.addCheckBox(CHOICE_RANGE, tr("&Range Rings"), QStringLiteral(),
+    choiceDialog.addCheckBox(CHOICE_RANGE, tr("&Range Rings"), QString(),
                              markers.hasRangeMarkers(), /* checked */
                              !markers.hasRangeMarkers() /* disabled */);
-    choiceDialog.addCheckBox(CHOICE_DISTANCE, tr("&Measurement Lines"), QStringLiteral(),
+    choiceDialog.addCheckBox(CHOICE_DISTANCE, tr("&Measurement Lines"), QString(),
                              markers.hasDistanceMarkers(), /* checked */
                              !markers.hasDistanceMarkers() /* disabled */);
-    choiceDialog.addCheckBox(CHOICE_HOLDING, tr("&Holdings"), QStringLiteral(),
+    choiceDialog.addCheckBox(CHOICE_HOLDING, tr("&Holdings"), QString(),
                              markers.hasHoldingMarkers(), /* checked */
                              !markers.hasHoldingMarkers() /* disabled */);
-    choiceDialog.addCheckBox(CHOICE_PATTERNS, tr("&Traffic Patterns"), QStringLiteral(),
+    choiceDialog.addCheckBox(CHOICE_PATTERNS, tr("&Traffic Patterns"), QString(),
                              markers.hasPatternMarkers(), /* checked */
                              !markers.hasPatternMarkers() /* disabled */);
-    choiceDialog.addCheckBox(CHOICE_MSA, tr("&MSA Diagrams"), QStringLiteral(),
+    choiceDialog.addCheckBox(CHOICE_MSA, tr("&MSA Diagrams"), QString(),
                              markers.hasMsaMarkers(), /* checked */
                              !markers.hasMsaMarkers() /* disabled */);
     choiceDialog.addSpacer();
@@ -2504,8 +2575,8 @@ void MainWindow::loadMarkersRecent(const QString& filename)
 
 void MainWindow::loadMarkers()
 {
-  QString file = dialog->openFileDialog(tr("Open and Replace Map Markers"),
-                                        tr("Map Markers Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_LNM_MAPMARKERS),
+  QString file = dialog->openFileDialog(tr("Open and Replace Markers"),
+                                        tr("Marker Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_LNM_MAPMARKERS),
                                         "Map/Markers", atools::documentsDir());
 
   if(!file.isEmpty())
@@ -2533,8 +2604,9 @@ void MainWindow::loadMarkersFile(const QString& filename, bool forceLoading)
       updateMarkActionStates();
 
       markerFileHistory->addFile(filename);
+      markerFile = filename;
 
-      statusBar->setStatusMessage(tr("Map Markers loaded."));
+      statusBar->setStatusMessage(tr("Markers loaded."));
     }
     else
     {
@@ -2546,20 +2618,20 @@ void MainWindow::loadMarkersFile(const QString& filename, bool forceLoading)
 
 void MainWindow::appendMarkers()
 {
-  QString file = dialog->openFileDialog(tr("Open and Append Map Markers"),
-                                        tr("Map Marker Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_LNM_MAPMARKERS),
-                                        "Map/Markers", atools::documentsDir());
+  QString filename = dialog->openFileDialog(tr("Open and Append Markers"),
+                                            tr("Marker Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_LNM_MAPMARKERS),
+                                            "Map/Markers", atools::documentsDir());
 
-  qDebug() << Q_FUNC_INFO << file;
+  qDebug() << Q_FUNC_INFO << filename;
 
-  if(!file.isEmpty())
+  if(!filename.isEmpty())
   {
-    if(MapMarkers::isMarkersFile(file))
+    if(MapMarkers::isMarkersFile(filename))
     {
       // Load into temporary lists
       QGuiApplication::setOverrideCursor(Qt::WaitCursor);
       MapMarkers markers;
-      markers.restore(file);
+      markers.restore(filename);
       QGuiApplication::restoreOverrideCursor();
 
       // Append selected
@@ -2568,14 +2640,15 @@ void MainWindow::appendMarkers()
       updateActionStates();
       updateMarkActionStates();
 
-      markerFileHistory->addFile(file);
+      markerFileHistory->addFile(filename);
+      markerFile = filename;
 
-      statusBar->setStatusMessage(tr("Map Markers loaded."));
+      statusBar->setStatusMessage(tr("Markers loaded."));
     }
     else
     {
-      markerFileHistory->removeFile(file);
-      atools::gui::Dialog::warning(this, tr("The file \"%1\" is no valid map markers file.").arg(file));
+      markerFileHistory->removeFile(filename);
+      atools::gui::Dialog::warning(this, tr("The file \"%1\" is no valid markers file.").arg(filename));
     }
   }
 }
@@ -2584,10 +2657,12 @@ void MainWindow::saveMarkers()
 {
   qDebug() << Q_FUNC_INFO;
 
+  QString filenameDefault = markerFile.isEmpty() ? tr("Markers.lnmmarker") : markerFileHistory->getTopFile();
+
   QString filename = dialog->saveFileDialog(
-    tr("Save Map Markers"),
-    tr("Map Markers Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_LNM_MAPMARKERS), "lnmmarker", "Map/Markers",
-    atools::documentsDir(), tr("Map Markers.lnmmarker"));
+    tr("Save Markers"),
+    tr("Markers Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_LNM_MAPMARKERS), "lnmmarker", "Map/Markers",
+    atools::documentsDir(), filenameDefault);
 
   if(!filename.isEmpty())
   {
@@ -2596,9 +2671,9 @@ void MainWindow::saveMarkers()
     QGuiApplication::restoreOverrideCursor();
 
     markerFileHistory->addFile(filename);
-
+    markerFile = filename;
     updateActionStates();
-    statusBar->setStatusMessage(tr("Map Markers saved."));
+    statusBar->setStatusMessage(tr("Markers saved."));
   }
 }
 
@@ -2607,7 +2682,7 @@ bool MainWindow::routeSaveSelection()
   // Have to get a simple copy of the plan to be able to extract new name
   const Route routeForSelection = routeController->getRouteForSelection();
 
-  QString routeFile = routeSaveFileDialogLnm(routeForSelection.buildDefaultFilename(".lnmpln"));
+  QString routeFile = routeSaveFileDialogLnm(routeForSelection.buildDefaultFilename(QString(), ".lnmpln", tr("Flight Plan")));
 
   if(!routeFile.isEmpty())
   {
@@ -2714,9 +2789,9 @@ bool MainWindow::routeSaveLnm()
     // Forbid saving of other formats than LNMPLN directly =========================================
     atools::gui::DialogButtonList buttonList =
     {
-      atools::gui::DialogButton(QStringLiteral(), QMessageBox::Cancel),
+      atools::gui::DialogButton(QString(), QMessageBox::Cancel),
       atools::gui::DialogButton(tr("Save &as LNMPLN ..."), QMessageBox::Save),
-      atools::gui::DialogButton(QStringLiteral(), QMessageBox::Help)
+      atools::gui::DialogButton(QString(), QMessageBox::Help)
     };
 
     // Ask before saving file
@@ -2761,7 +2836,7 @@ QString MainWindow::routeSaveFileDialogLnm(const QString& filename)
   return dialog->saveFileDialog(
     tr("Save Flight Plan as LNMPLN Format"),
     tr("Flight Plan Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_LNMPLN), "lnmpln", "Route/LnmPln", atools::documentsDir(),
-    filename.isEmpty() ? NavApp::getRouteConst().buildDefaultFilename(".lnmpln") : filename);
+    filename.isEmpty() ? NavApp::getRouteConst().buildDefaultFilename(QString(), ".lnmpln", tr("Flight Plan")) : filename);
 }
 
 bool MainWindow::routeSaveAsLnm()
@@ -2809,7 +2884,7 @@ void MainWindow::kmlClear()
 void MainWindow::kmlOpen()
 {
   QString kmlFile = dialog->openFileDialog(tr("Google Earth KML"), tr("Google Earth KML %1;;All Files (*)").arg(lnm::FILE_PATTERN_KML),
-                                           "Kml/", QStringLiteral());
+                                           "Kml/", QString());
 
   if(!kmlFile.isEmpty())
   {
@@ -2855,10 +2930,12 @@ void MainWindow::layoutOpen()
 {
   QString layoutFile = dialog->openFileDialog(tr("Window Layout"),
                                               tr("Window Layout Files %1;;All Files (*)").
-                                              arg(lnm::FILE_PATTERN_LAYOUT), "WindowLayout/", QStringLiteral());
+                                              arg(lnm::FILE_PATTERN_LAYOUT), "WindowLayout/", QString());
 
   if(!layoutFile.isEmpty())
   {
+    saveStateMain();
+
     if(layoutOpenInternal(layoutFile))
       layoutFileHistory->addFile(layoutFile);
   }
@@ -2876,7 +2953,7 @@ void MainWindow::layoutSaveAs()
   {
     try
     {
-      dockHandler->saveWindowState(layoutFile, OptionData::instance().getFlags2().testFlag(opts2::MAP_ALLOW_UNDOCK));
+      dockHandler->saveWindowState(layoutFile, true /* allowUndockCentral */);
       layoutFileHistory->addFile(layoutFile);
       statusBar->setStatusMessage(tr("Window layout saved."));
     }
@@ -2905,7 +2982,7 @@ bool MainWindow::layoutOpenInternal(const QString& layoutFile)
 {
   try
   {
-    if(dockHandler->loadWindowState(layoutFile, OptionData::instance().getFlags2().testFlag(opts2::MAP_ALLOW_UNDOCK), layoutWarnText))
+    if(dockHandler->loadWindowState(layoutFile, true /* allowUndockCentral */, layoutWarnText))
     {
       dockHandler->currentStateToWindow();
 
@@ -3037,7 +3114,7 @@ void MainWindow::mapSaveImage()
     QString imageFile = dialog->saveFileDialog(
       tr("Save Map as Image"),
       tr("JPG Image Files (*.jpg *.jpeg);;PNG Image Files (*.png);;BMP Image Files (*.bmp);;All Files (*)"),
-      QStringLiteral(), "MainWindow/MapSaveImage",
+      QString(), "MainWindow/MapSaveImage",
       atools::fs::FsPaths::getFilesPath(NavApp::getCurrentSimulatorDb()), tr("Little Navmap Map %1.jpg").
       arg(QDateTime::currentDateTime().toString("yyyyMMdd-HHmmss")),
       false /* dontComfirmOverwrite */,
@@ -3100,7 +3177,7 @@ void MainWindow::mapSaveImageAviTab()
 
         QString imageFile = dialog->saveFileDialog(tr("Save Map as Image for AviTab"),
                                                    tr("PNG Image Files (*.png);;JPG Image Files (*.jpg *.jpeg);;All Files (*)"),
-                                                   QStringLiteral(), "MainWindow/MapSaveImageAviTab",
+                                                   QString(), "MainWindow/MapSaveImageAviTab",
                                                    path, defaultFileName, false /* dontComfirmOverwrite */, false /* autoNumber */,
                                                    &filterIndex);
 
@@ -3404,7 +3481,9 @@ void MainWindow::openOptionsDialog()
 
     // Add to dock handler to enable auto raise and closing on exit
     // Needs late registration since constructed too early
-    dockHandler->registerDialog(optionsDialog); // unregistered in destructor
+    registerDialogInDockHandler(optionsDialog); // unregistered in destructor
+    NavApp::applyStyleSheet(optionsDialog);
+
     optionsDialog->show();
   }
 }
@@ -3425,7 +3504,7 @@ void MainWindow::resetMessages()
                                                            "\"Do not show again\"\n"
                                                            "button to be displayed again.\n\n"
                                                            "Reset all messages to show up again now?"),
-                                                        QMessageBox::Yes | QMessageBox::No | QMessageBox::Help);
+                                                        QMessageBox::Yes | QMessageBox::No | QMessageBox::Help, QMessageBox::No);
   if(result == QMessageBox::Yes)
   {
     messages::resetAllMessages();
@@ -3435,19 +3514,39 @@ void MainWindow::resetMessages()
     atools::gui::HelpHandler::openHelpUrlWeb(this, lnm::helpOnlineUrl % "MENUS.html#reset-all-messages", lnm::helpLanguageOnline());
 }
 
+void MainWindow::showEvent(QShowEvent *event)
+{
+  // Call hierarchy on startup =========================================================================
+  //
+  // 1. showEvent(QShowEvent *event) -> emit windowShown() -> Qt::QueuedConnection -> mainWindowShown()
+  // 2. mainWindowShown() -> QTimer::singleShot(timeout1, this, &restoreMainWindowLayoutInitial)
+  // 3. restoreMainWindowLayoutInitial() -> restoreMainWindowLayout() -> QTimer::singleShot(timeout2, this, &restoreMainWindowLayoutFinal)
+  // 4. restoreMainWindowLayoutFinal() -> restoreMainWindowLayout() -> QTimer::singleShot(1000, this, &mainWindowShownDelayed)
+  // 5. mainWindowShownDelayed() Does all checks and dialog windows
+
+  if(firstStart)
+  {
+    Application::showSplashScreenMessage(tr("Showing main window ... "));
+    emit windowShown(); // calls mainWindowShown() below via Qt::QueuedConnection
+    firstStart = false;
+  }
+
+  event->ignore();
+}
+
 void MainWindow::mainWindowShown()
 {
   qDebug() << Q_FUNC_INFO << "enter";
 
-  Application::showSplashScreenMessage(tr("Showing main window ... "));
-  dockHandler->normalStateToWindow();
+  // Hide splash once main window is shown
+  NavApp::finishSplashScreen(this);
 
   // Emit program wide font change signal again to update all widgets
   if(fontChangedFromDefault)
     emit Application::applicationInstance()->fontChanged(QGuiApplication::font());
 
   // Set empty to disable arbitrary messages from map view changes
-  statusBar->setStatusMessage(QStringLiteral());
+  statusBar->setStatusMessage(QString());
 
   // Enable dock handler
   dockHandler->setHandleDockViews(true);
@@ -3461,8 +3560,11 @@ void MainWindow::mainWindowShown()
 
   statusBar->renderStatusUpdateLabel(Marble::Complete, true /* forceUpdate */);
 
-  // Do delayed dock window formatting and fullscreen state after widget layout is done ================================
-  QTimer::singleShot(10, this, &MainWindow::mainWindowShownDelayed);
+  // Restore window state in main event loop after constructor is finished
+  // This is the first shot to adjust the main window size
+  int timeout1 = Settings::instance().getAndStoreValue("Options/LoadLayoutTimeout1", 10).toInt();
+  if(timeout1 > 0)
+    QTimer::singleShot(timeout1, this, &MainWindow::restoreMainWindowLayoutInitial);
 
   // Log screen information ==============
   const QList<QScreen *> screens = QGuiApplication::screens();
@@ -3476,61 +3578,52 @@ void MainWindow::mainWindowShown()
   qDebug() << Q_FUNC_INFO << "leave";
 }
 
-void MainWindow::loadLayoutDelayed(const QString& filename)
+void MainWindow::restoreMainWindowLayoutInitial()
 {
-  qDebug() << Q_FUNC_INFO << filename;
-  Application::showSplashScreenMessage(tr("Loading layout ... "));
+  qDebug() << Q_FUNC_INFO;
+  startupWaitDialog = new atools::gui::SimpleWaitDialogWidget(this, tr("Applying layout ..."));
+  restoreMainWindowLayout();
+  atools::gui::setWidgetAndIconSize(widgetsToResize, NavApp::getMinButtonSize());
 
-  try
-  {
-    // Load layout file delayed - does not apply state
-    if(dockHandler->loadWindowState(filename, OptionData::instance().getFlags2().testFlag(opts2::MAP_ALLOW_UNDOCK), layoutWarnText))
-      dockHandler->currentStateToWindow();
-  }
-  catch(atools::Exception& e)
-  {
-    atools::gui::ErrorHandler(this).handleException(e);
-  }
+  // Restore window state in main event loop after constructor is finished
+  // Second shot to arrange the dock window layout
+  int timeout2 = Settings::instance().getAndStoreValue("Options/LoadLayoutTimeout2", 500).toInt();
+  if(timeout2 > 0)
+    QTimer::singleShot(timeout2, this, &MainWindow::restoreMainWindowLayoutFinal);
 }
 
-void MainWindow::loadWindowState()
+void MainWindow::restoreMainWindowLayoutFinal()
 {
-  // Apply layout again to avoid issues with formatting
-  if(!dockHandler->isDelayedFullscreen())
-    dockHandler->normalStateToWindow();
-  else
+  qDebug() << Q_FUNC_INFO;
+  restoreMainWindowLayout();
+  Application::closeSplashScreen();
+
+  if(!Settings::instance().valueBool(lnm::OPTIONS_MAP_OVERLAY_CORRECTED, false))
   {
-    // Started with normal screen layout but was saved as fullscreen - restore full now
-    // Switch to fullscreen now after applying normal layout to avoid a distorted layout
-    dockHandler->fullscreenStateToWindow();
-
-    if(centralWidget() != ui->dockWidgetMap)
-      // Hide the map window title bar if map is undockable
-      ui->dockWidgetMap->setTitleBarWidget(new QWidget(ui->dockWidgetMap));
-
-    // Update action
-    ui->actionShowFullscreenMap->blockSignals(true);
-    ui->actionShowFullscreenMap->setChecked(dockHandler->isFullScreen());
-    ui->actionShowFullscreenMap->blockSignals(false);
-
-    mapWidget->addFullScreenExitButton();
-    mapWidget->setFocus();
+    Settings::instance().setValue(lnm::OPTIONS_MAP_OVERLAY_CORRECTED, true);
+    QTimer::singleShot(100, mapWidget, &MapWidget::correctOverlayPositions);
   }
+
+  ATOOLS_DELETE_LOG(startupWaitDialog);
+
+  // Do delayed dock window formatting and fullscreen state after widget layout is done ================================
+  QTimer::singleShot(100, this, &MainWindow::mainWindowShownDelayed);
+
+  statusBar->setStatusMessage(tr("Started."));
 }
 
 void MainWindow::mainWindowShownDelayed()
 {
   qDebug() << Q_FUNC_INFO << "enter";
 
-  Application::showSplashScreenMessage(tr("Main window shown ... "));
-  statusBar->setStatusMessage(tr("Started."));
-
-  loadWindowState();
+  Settings& settings = Settings::instance();
 
   // Center flight plan after loading - do this delayed to consider window size changes
   const OptionData& optionData = OptionData::instance();
   if(optionData.getFlags().testFlag(opts::STARTUP_SHOW_ROUTE) && !NavApp::isRouteEmpty())
     NavApp::getMapPaintWidgetGui()->showRect(routeController->getBoundingRect(), false);
+
+  bool firstStartup = settings.valueBool(lnm::MAINWINDOW_FIRSTAPPLICATIONSTART, true);
 
   // Set window flag
   stayOnTop();
@@ -3538,7 +3631,7 @@ void MainWindow::mainWindowShownDelayed()
   if(Application::getStartupOptions().contains(lnm::STARTUP_RESET_LAYOUT))
   {
     qDebug() << Q_FUNC_INFO << "resetWindowLayout";
-    resetWindowLayout();
+    resetWindowLayoutInternal();
   }
 
   // Raise all floating docks and focus map widget
@@ -3548,11 +3641,10 @@ void MainWindow::mainWindowShownDelayed()
   profileWidget->mainWindowShown();
 
   // Set theme later to avoid window jumping when loading offline themes - no theme results in blank window
+  // Sets status messages - overwrite with "Started" below
   mapThemeHandler->changeMapTheme();
   mapThemeHandler->changeMapProjection();
   mapWidget->showSavedPosOnStartup();
-
-  Application::closeSplashScreen();
 
   if(migrate::getOptionsVersion().isValid() && migrate::getOptionsVersion() <= atools::util::Version("3.0.9"))
   {
@@ -3572,10 +3664,6 @@ void MainWindow::mainWindowShownDelayed()
   // Draw map ============================================================================
   // Map widget draws gray rectangle until main window is visible
   mapWidget->update();
-
-  // ========================================================================================
-  // Initialize all late after reopening main window =======================================
-  NavApp::getConnectClient()->tryConnectOnStartup();
 
   // Start weather downloads
   weatherUpdateTimeout();
@@ -3616,9 +3704,6 @@ void MainWindow::mainWindowShownDelayed()
   MapThemeHandler::validateMapThemeDirectories(this);
   mapThemeHandler->showThemeLoadingErrors();
 
-  if(ui->actionRouteDownloadTracks->isChecked())
-    QTimer::singleShot(1000, NavApp::getTrackController(), &TrackController::startDownloadStartup);
-
   warnTrailPoints(0, true /* doNotShowAgain */);
 
   // Check for missing simulators and databases ====================================================
@@ -3653,19 +3738,31 @@ void MainWindow::mainWindowShownDelayed()
     dialog->showWarnMsgBox(lnm::ACTIONS_SHOW_APPLE_TRANSLOCATION, message, tr("Do not &show this dialog again."));
   }
 #endif
+
+  // Version change actions ====================================================
+  // Show changelog if not done before ===========================
+  QStringList versionsUsed = settings.valueStrList(lnm::OPTIONS_VERSIONS_USED);
+  if(!versionsUsed.contains(QApplication::applicationVersion()))
+  {
+    versionsUsed.append(QApplication::applicationVersion());
+    settings.setValue(lnm::OPTIONS_VERSIONS_USED, versionsUsed);
+
+    // Open online changelog for this version on Github
+    showChangelogOnline();
+  }
+
   // First installation actions ====================================================
 
-  Settings& settings = Settings::instance();
 #ifdef DEBUG_INFORMATION_NO_STARTUP_MESSAGES
   if(false)
 #else
-  if(settings.valueBool(lnm::MAINWINDOW_FIRSTAPPLICATIONSTART, true))
+  if(firstStartup)
 #endif
   {
     settings.setValue(lnm::MAINWINDOW_FIRSTAPPLICATIONSTART, false);
 
     QString text = tr("<html>"
-                        "<head><style>body { font-size: large; white-space: pre; }</style></head>"
+                        "<head><style>body { font-size: large; }</style></head>"
                           "<body>"
                             "<h2>Welcome to Little Navmap</h2>"
                               "<p>This seems to be the first time you are installing the program.</p>"
@@ -3721,15 +3818,52 @@ void MainWindow::mainWindowShownDelayed()
     if(databaseManager->hasInstalledSimulators())
       databaseManager->loadScenery();
   }
+  else
+  {
+    // Show donation dialog if not first start and if the version is neither beta nor development
+#ifndef DEBUG_INFORMATION_NO_DONATION_REMINDER
+    if(atools::util::Version(Application::applicationVersion()).isStable())
+#endif
+    {
+      // Check if it is time to show a new note
+      qint64 timestampSeconds = settings.valueLongLong(lnm::OPTIONS_DONATION_TIMESTAMP_SEC, 0LL);
+      if(QDateTime::currentSecsSinceEpoch() > timestampSeconds + DONATION_TIMEOUT_SECONDS)
+      {
+        QString text = tr("<p style=\"font-size: large; font-weight: 900;\">"
+                            "Donate to keep Little Navmap running!</p>"
+                            "<p style=\"font-size: medium; font-weight: 700;\">"
+                              "If Little Navmap has guided you through more flights than you can count, "
+                              "maybe it is time to return a small favor. "
+                              "Donate a bit and help Little Navmap stay airborne!</p>"
+                              "<p style=\"font-size: medium; font-weight: 700;\">"
+                                "Already donated?<br/>"
+                                "Just ignore this, feel proud and press \"Do not show this again for a while\".</p>"
+                                "<p style=\"font-size: medium; font-weight: 700;\">"
+                                  "<a href=\"%1\">Click here to go to the donations page</a></p>").arg(lnm::helpDonateUrl);
+        Application::closeSplashScreen();
 
-  // Checks if version of database is smaller than application database version and shows a warning dialog if it is
-  databaseManager->checkDatabaseVersion();
+        QMessageBox box(QMessageBox::Information, QCoreApplication::applicationName(), text, QMessageBox::Ok, this);
+        box.setIconPixmap(QIcon(":/littlenavmap/resources/icons/donate.svg").pixmap(QSize(NavApp::getMinButtonSize() * 4)));
+        box.setDefaultButton(QMessageBox::Ok);
+        box.setWindowFlag(Qt::WindowContextHelpButtonHint, false);
+        box.setWindowModality(Qt::ApplicationModal);
+        box.setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::LinksAccessibleByMouse);
+        box.setCheckBox(new QCheckBox(tr("&Do not show this again for a while"), &box));
+        box.exec();
 
-  // Check for updates once main window is visible
-  NavApp::checkForUpdates(optionData.getUpdateChannels(), false /* manual */, true /* startup */, false /* forceDebug */);
+        if(box.checkBox()->isChecked())
+          // Hide for half a year
+          settings.setValue(lnm::OPTIONS_DONATION_TIMESTAMP_SEC, QDateTime::currentSecsSinceEpoch());
+      }
+    }
 
-  // Update the information display later delayed to avoid long loading times due to weather timeout
-  QTimer::singleShot(100, infoController, &InfoController::restoreInformation);
+    // Show note about bad online elevation data but not at first start
+    NavApp::getElevationProvider()->showOnlineNote();
+  }
+
+  // Checks if version of current database is smaller than application database version and shows a warning dialog if it is
+  if(!firstStartup)
+    databaseManager->checkCurrentDatabase();
 
   statusBar->printDebugInformation();
 
@@ -3738,6 +3872,19 @@ void MainWindow::mainWindowShownDelayed()
 
   mapWidget->printMapTypesToLog();
 
+  // ========================================================================================
+  // Initialize all late after reopening main window =======================================
+  NavApp::getConnectClient()->tryConnectOnStartup();
+
+  // Update the information display later delayed to avoid long loading times due to weather timeout
+  QTimer::singleShot(100, infoController, &InfoController::restoreInformation);
+
+  if(ui->actionRouteDownloadTracks->isChecked())
+    QTimer::singleShot(1000, NavApp::getTrackController(), &TrackController::startDownloadStartup);
+
+  // Check for updates once main window is visible
+  NavApp::checkForUpdates(optionData.getUpdateChannels(), false /* manual */, true /* startup */, false /* forceDebug */);
+
   // Delay shutdown in closeEvent() if timer is still active to
   // avoid dead locks in Marble while it is still loading files
   shutdownDelayTimer.setSingleShot(true);
@@ -3745,6 +3892,46 @@ void MainWindow::mainWindowShownDelayed()
   shutdownDelayTimer.start();
 
   qDebug() << Q_FUNC_INFO << "leave";
+}
+
+void MainWindow::loadLayoutDelayed(const QString& filename)
+{
+  qDebug() << Q_FUNC_INFO << filename;
+  Application::showSplashScreenMessage(tr("Loading layout ... "));
+
+  try
+  {
+    if(dockHandler->loadWindowState(filename, true /* allowUndockCentral */, layoutWarnText))
+      dockHandler->currentStateToWindow();
+  }
+  catch(atools::Exception& e)
+  {
+    atools::gui::ErrorHandler(this).handleException(e);
+  }
+}
+
+void MainWindow::loadWindowState()
+{
+  // Apply layout again to avoid issues with formatting
+  if(!dockHandler->isFullScreen())
+    dockHandler->normalStateToWindow();
+  else
+  {
+    // Started with normal screen layout but was saved as fullscreen - restore full now
+    // Switch to fullscreen now after applying normal layout to avoid a distorted layout
+    dockHandler->fullscreenStateToWindow();
+
+    // Hide the map window title bar
+    ui->dockWidgetMap->setTitleBarWidget(new QWidget(ui->dockWidgetMap));
+
+    // Update action
+    ui->actionShowFullscreenMap->blockSignals(true);
+    ui->actionShowFullscreenMap->setChecked(dockHandler->isFullScreen());
+    ui->actionShowFullscreenMap->blockSignals(false);
+
+    mapWidget->addFullScreenExitButton();
+    mapWidget->setFocus();
+  }
 }
 
 void MainWindow::runDirToolManual()
@@ -3801,11 +3988,10 @@ void MainWindow::fullScreenOn()
   qDebug() << Q_FUNC_INFO << "setFullScreenOn";
 
   // Hide toolbars and docks initially - user can open again if needed and state is saved then
-  dockHandler->setFullScreenOn(atools::gui::HIDE_TOOLBARS | atools::gui::HIDE_DOCKS);
+  dockHandler->setFullScreenOn(atools::gui::HIDE_TOOLBARS | atools::gui::HIDE_DOCKS, ui->dockWidgetMap);
 
-  if(centralWidget() != ui->dockWidgetMap)
-    // Add a dummy widget to erase the title bar if map is inside a dock widget
-    ui->dockWidgetMap->setTitleBarWidget(new QWidget(ui->dockWidgetMap));
+  // Add a dummy widget to erase the title bar if map is inside a dock widget
+  ui->dockWidgetMap->setTitleBarWidget(new QWidget(ui->dockWidgetMap));
 
   mapWidget->addFullScreenExitButton();
   mapWidget->setFocus();
@@ -3821,13 +4007,11 @@ void MainWindow::fullScreenOff()
 
   dockHandler->setFullScreenOff();
 
-  if(centralWidget() != ui->dockWidgetMap)
-  {
-    // Delete dummy widget to restore title bar
-    QWidget *oldTitleBar = ui->dockWidgetMap->titleBarWidget();
-    ui->dockWidgetMap->setTitleBarWidget(nullptr);
-    delete oldTitleBar;
-  }
+  // Delete dummy widget to restore title bar
+  QWidget *oldTitleBar = ui->dockWidgetMap->titleBarWidget();
+  ui->dockWidgetMap->setTitleBarWidget(nullptr);
+  delete oldTitleBar;
+
   ui->actionShowStatusbar->blockSignals(true);
   ui->actionShowStatusbar->setChecked(!ui->statusBar->isHidden());
   ui->actionShowStatusbar->blockSignals(false);
@@ -3867,9 +4051,8 @@ void MainWindow::allowMovingWindows()
   qDebug() << Q_FUNC_INFO;
   dockHandler->setMovingAllowed(ui->actionShowAllowMoving->isChecked());
 
-  if(OptionData::instance().getFlags2().testFlag(opts2::MAP_ALLOW_UNDOCK))
-    // Undockable map widget is not registered in handler
-    dockHandler->setMovingAllowed(ui->dockWidgetMap, ui->actionShowAllowMoving->isChecked());
+  // Undockable map widget is not registered in handler
+  dockHandler->setMovingAllowed(ui->dockWidgetMap, ui->actionShowAllowMoving->isChecked());
 }
 
 void MainWindow::windowFrameDocking()
@@ -3886,9 +4069,8 @@ void MainWindow::allowDockingWindows()
   qDebug() << Q_FUNC_INFO;
   dockHandler->setDockingAllowed(ui->actionShowAllowDocking->isChecked());
 
-  if(OptionData::instance().getFlags2().testFlag(opts2::MAP_ALLOW_UNDOCK))
-    // Undockable map widget is not registered in handler
-    dockHandler->setDockingAllowed(ui->dockWidgetMap, ui->actionShowAllowDocking->isChecked());
+  // Undockable map widget is not registered in handler
+  dockHandler->setDockingAllowed(ui->dockWidgetMap, ui->actionShowAllowDocking->isChecked());
 }
 
 void MainWindow::hideTitleBar()
@@ -3896,22 +4078,21 @@ void MainWindow::hideTitleBar()
   qDebug() << Q_FUNC_INFO;
   dockHandler->setHideTitleBar(!ui->actionShowWindowTitleBar->isChecked());
 
-  if(OptionData::instance().getFlags2().testFlag(opts2::MAP_ALLOW_UNDOCK))
-    // Undockable map widget is not registered in handler
-    dockHandler->setHideTitleBar(ui->dockWidgetMap, !ui->actionShowWindowTitleBar->isChecked());
+  // Undockable map widget is not registered in handler
+  dockHandler->setHideTitleBar(ui->dockWidgetMap, !ui->actionShowWindowTitleBar->isChecked());
 }
 
 void MainWindow::mapDockVisibilityChanged(bool visible)
 {
   // Map widget changed visbility
-  if(!NavApp::isCloseCalled() && OptionData::instance().getFlags2().testFlag(opts2::MAP_ALLOW_UNDOCK))
+  if(!NavApp::isCloseCalled())
     dockHandler->setDockWindowFrame(ui->dockWidgetMap, dockHandler->getWindowFrame() && visible);
 }
 
 void MainWindow::mapDockTopLevelChanged(bool topLevel)
 {
   // Map widget changed floating state
-  if(!NavApp::isCloseCalled() && OptionData::instance().getFlags2().testFlag(opts2::MAP_ALLOW_UNDOCK))
+  if(!NavApp::isCloseCalled())
     dockHandler->setHideTitleBar(ui->dockWidgetMap, dockHandler->getHideTitleBar() && !topLevel);
 }
 
@@ -3920,9 +4101,8 @@ void MainWindow::raiseFloatingWindows()
   qDebug() << Q_FUNC_INFO;
   dockHandler->raiseWindows();
 
-  if(OptionData::instance().getFlags2().testFlag(opts2::MAP_ALLOW_UNDOCK))
-    // Map window is not registered in dockHandler
-    dockHandler->raiseFloatingDockWidget(ui->dockWidgetMap);
+  // Map window is not registered in dockHandler
+  dockHandler->raiseFloatingDockWidget(ui->dockWidgetMap);
 
   // Avoid having random widget focus
   mapWidget->setFocus();
@@ -4009,8 +4189,8 @@ void MainWindow::updateActionStates()
   ui->actionRouteSelectParking->setEnabled(route.hasValidDeparture());
   ui->actionMapShowRoute->setEnabled(true);
   ui->actionMapShowTocTod->setEnabled(true);
-  ui->actionMapShowAlternate->setEnabled(true);
-  ui->actionInfoApproachShowMissedAppr->setEnabled(true);
+  ui->actionMapShowAlternate->setEnabled(ui->actionMapShowRoute->isChecked());
+  ui->actionInfoApproachShowMissedAppr->setEnabled(ui->actionMapShowRoute->isChecked());
   ui->actionMapDragAndDropEditMode->setEnabled(hasFlightplan || hasUserdata || hasAnyMapMarkers);
   ui->actionPrintFlightplan->setEnabled(hasFlightplan);
   ui->actionRouteCopyString->setEnabled(hasFlightplan);
@@ -4051,6 +4231,7 @@ void MainWindow::updateActionStates()
 
   ui->actionMapShowAircraftTrack->setEnabled(true);
   ui->actionMapDeleteAircraftTrack->setEnabled(mapWidget->getAircraftTrailSize() > 0 || profileWidget->hasTrailPoints());
+  ui->actionMapGotoAircraftTrackPos->setEnabled(mapWidget->getAircraftTrailSize() > 0);
 
   bool canCalcRoute = route.canCalcRoute();
   ui->actionRouteCalcDirect->setEnabled(canCalcRoute && NavApp::getRouteConst().hasEntries());
@@ -4159,7 +4340,7 @@ void MainWindow::checkSceneryLibrary(const atools::fs::sc::SimConnectUserAircraf
 
 void MainWindow::updateXpconnectInstallOptions()
 {
-  ui->actionInstallXpconnect->setEnabled(NavApp::hasAnyXplaneSimulator() && NavApp::isDatabaseXPlane() &&
+  ui->actionInstallXpconnect->setEnabled(NavApp::hasAnyXplaneSimulator() && NavApp::isDatabaseAnyXPlane() &&
                                          XpconnectInstaller::isXpconnectAvailable());
 }
 
@@ -4210,8 +4391,8 @@ void MainWindow::resetAllSettings()
   atools::gui::MessageBox box(this);
   box.setMessage(tr("<p><b>This will reset all options, window layout, dialog layout, "
                       "aircraft trail, map position history and file histories "
-                      "back to default and restart %1.</b></p>"
-                      "<p>Map Markers like range rings or traffic patterns as well as "
+                      "back to default and will restart %1.</b></p>"
+                      "<p>Markers like range rings or traffic patterns as well as "
                         "scenery, logbook and userpoint databases are not affected.</p>"
                         "<p>A copy of the settings file</p>"
                           "%2&nbsp;(click to open)"
@@ -4241,14 +4422,29 @@ void MainWindow::resetAllSettings()
 void MainWindow::resetWindowLayout()
 {
   qDebug() << Q_FUNC_INFO;
+  QMessageBox::StandardButton result = dialog->question(tr("This will restore the size, position and state (maximized, floating or docked) "
+                                                           "of the main window and all dock windows back to the default layout\n"
+                                                           "Reset the layout now?"),
+                                                        QMessageBox::Yes | QMessageBox::No | QMessageBox::Help, QMessageBox::No);
+  if(result == QMessageBox::Yes)
+  {
+    saveStateMain();
+    resetWindowLayoutInternal();
+    saveStateMain();
+  }
+  else if(result == QMessageBox::Help)
+    atools::gui::HelpHandler::openHelpUrlWeb(this, lnm::helpOnlineUrl % "LAYOUT.html", lnm::helpLanguageOnline());
+}
+
+void MainWindow::resetWindowLayoutInternal()
+{
+  qDebug() << Q_FUNC_INFO;
 
   mapWidget->removeFullScreenExitButton();
 
-  bool allowUndockMap = OptionData::instance().getFlags2().testFlag(opts2::MAP_ALLOW_UNDOCK);
-  dockHandler->resetWindowState(lnm::DEFAULT_MAINWINDOW_SIZE, lnm::MAINWINDOW_STATE_BIN.
-                                arg(allowUndockMap ? lnm::MAINWINDOW_STATE_DOCK : lnm::MAINWINDOW_STATE_NODOCK));
+  dockHandler->resetWindowState(lnm::DEFAULT_MAINWINDOW_SIZE, lnm::MAINWINDOW_STATE_BIN);
 
-  ui->dockWidgetMap->setVisible(allowUndockMap);
+  ui->dockWidgetMap->setVisible(true);
 
   ui->actionShowFullscreenMap->blockSignals(true);
   ui->actionShowFullscreenMap->setChecked(false);
@@ -4259,18 +4455,72 @@ void MainWindow::resetWindowLayout()
   ui->menuBar->setVisible(true);
 
   // Reset non modal dialogs and center them on the main screen again
-  RouteStringDialog::resetWindowLayout(routeStringDialog, QStringLiteral()); // RouteStringDialog is created on demand
+  RouteStringDialog::resetWindowLayout(routeStringDialog, QString()); // RouteStringDialog is created on demand
   routeController->resetWindowLayout(); // RouteCalcDialog is permanent
   optionsDialog->resetWindowLayout();
   NavApp::getLogdataController()->resetWindowLayout(); // LogStatisticsDialog is permanent
+
+  atools::gui::WidgetState::clearAllDialogPositions();
 }
 
 void MainWindow::resetTabLayout()
 {
   qDebug() << Q_FUNC_INFO;
+  saveStateMain();
   searchController->resetTabLayout();
   infoController->resetTabLayout();
   routeController->resetTabLayout();
+}
+
+void MainWindow::restoreMainWindowLayout()
+{
+  qDebug() << Q_FUNC_INFO << "Enter" << size() << pos();
+
+  if(!NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_LAYOUT))
+  {
+    const FileCheck *files = NavApp::getCommandLineFiles();
+    if(!files->getLayoutFile().isEmpty())
+    {
+      // Load from command line ==============================
+      qDebug() << Q_FUNC_INFO << "Restoring layout from command line" << files->getLayoutFile();
+      loadLayoutDelayed(files->getLayoutFile());
+    }
+    else if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_LAYOUT) && !layoutFileHistory->isEmpty())
+    {
+      // Load recent by option ==============================
+      qDebug() << Q_FUNC_INFO << "Restoring layout from recent file" << layoutFileHistory->getTopFile();
+      loadLayoutDelayed(layoutFileHistory->getTopFile());
+    }
+    else
+    {
+      // Load from settings file ==============================
+      const QByteArray dockSettings = Settings::instance().valueVar(lnm::MAINWINDOW_WIDGET_DOCKHANDLER).toByteArray();
+
+      // Check for valid dock settings array from ini file
+      if(dockSettings.size() > 256)
+      {
+        qDebug() << Q_FUNC_INFO << "Restoring layout from settings";
+        dockHandler->restoreState(dockSettings);
+        loadWindowState();
+      }
+      else
+        // Use default state embedded in application resources
+        resetWindowLayoutInternal();
+    }
+  }
+  else
+    // Safe mode - use default state embedded in application resources
+    resetWindowLayoutInternal();
+
+  ui->actionShowFullscreenMap->blockSignals(true);
+  ui->actionShowFullscreenMap->setChecked(dockHandler->isFullScreen());
+  ui->actionShowFullscreenMap->blockSignals(false);
+
+  ui->actionShowStatusbar->blockSignals(true);
+  ui->actionShowStatusbar->setChecked(!ui->statusBar->isHidden());
+  ui->actionShowStatusbar->blockSignals(false);
+
+  qDebug() << Q_FUNC_INFO << "Exit" << size() << pos();
 }
 
 void MainWindow::restoreStateMain()
@@ -4279,28 +4529,7 @@ void MainWindow::restoreStateMain()
 
   atools::gui::WidgetState widgetState(lnm::MAINWINDOW_WIDGET);
 
-  Settings& settings = Settings::instance();
-
   applyToolBarSize();
-
-  if(!Application::isSafeMode() && settings.contains(lnm::MAINWINDOW_WIDGET_DOCKHANDLER))
-  {
-    dockHandler->restoreState(settings.valueVar(lnm::MAINWINDOW_WIDGET_DOCKHANDLER).toByteArray());
-
-    // Start with normal state - apply fullscreen later to avoid layout mess up
-    // This does not set or change fullscreen flags
-    dockHandler->normalStateToWindowInitial();
-    ui->actionShowFullscreenMap->blockSignals(true);
-    ui->actionShowFullscreenMap->setChecked(dockHandler->isFullScreen());
-    ui->actionShowFullscreenMap->blockSignals(false);
-
-    ui->actionShowStatusbar->blockSignals(true);
-    ui->actionShowStatusbar->setChecked(!ui->statusBar->isHidden());
-    ui->actionShowStatusbar->blockSignals(false);
-  }
-  else
-    // Use default state saved in application resources
-    resetWindowLayout();
 
   // Need to be loaded in constructor first since it reads all options
   // optionsDialog->restoreState();
@@ -4379,7 +4608,8 @@ void MainWindow::restoreStateMain()
   updateMapKeys();
 
   widgetState.setBlockSignals(true);
-  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_MAP_SETTINGS))
+  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_MAP_SETTINGS) &&
+     !NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_MAP_MARKERS))
   {
     // Restore map settings if requested by the user
     widgetState.restore({ui->actionMapShowVor, ui->actionMapShowNdb, ui->actionMapShowWp,
@@ -4388,6 +4618,7 @@ void MainWindow::restoreStateMain()
                          ui->actionMapShowRoute, ui->actionMapShowTocTod, ui->actionMapShowAlternate, ui->actionMapShowAircraft,
                          ui->actionShowDirectToRunway, ui->actionMapShowCompassRose, ui->actionMapShowCompassRoseAttach,
                          ui->actionMapShowEndurance, ui->actionMapShowSelectedAltRange, ui->actionMapShowTurnPath,
+                         ui->actionShowDistanceSearchCenterMarker, ui->actionShowHomeViewMarker,
                          ui->actionMapShowAircraftAi, ui->actionMapShowAircraftOnline, ui->actionMapShowAircraftAiBoat,
                          ui->actionMapShowAircraftTrack, ui->actionInfoApproachShowMissedAppr, ui->actionSearchLogdataShowDirect,
                          ui->actionSearchLogdataShowRoute, ui->actionSearchLogdataShowTrack});
@@ -4408,23 +4639,12 @@ void MainWindow::restoreStateMain()
   // Already loaded in constructor early to allow database creations
   // databaseLoader->restoreState();
 
-  if(!(OptionData::instance().getFlags2().testFlag(opts2::MAP_ALLOW_UNDOCK)))
-    ui->dockWidgetMap->hide();
-  else
-    ui->dockWidgetMap->show();
-
-  // Load layout file from either command line or recent list ===============================
-  const OptionData& optionData = OptionData::instance();
-  const FileCheck *files = NavApp::getCommandLineFiles();
-
-  if(!files->getLayoutFile().isEmpty())
-    loadLayoutDelayed(files->getLayoutFile());
-  else if(optionData.getFlags().testFlag(opts::STARTUP_LOAD_LAYOUT) && !layoutFileHistory->isEmpty() && !Application::isSafeMode())
-    loadLayoutDelayed(layoutFileHistory->getTopFile());
-  // else layout was already loaded from settings earlier
+  ui->dockWidgetMap->show();
 
   // Load files passed from the command line =============================
   // Other command line passed files are loaded in route controller and perf controller
+  // Layout is loaded in restoreMainWindowLayout()
+  const FileCheck *files = NavApp::getCommandLineFiles();
   if(!files->getGpxFile().isEmpty())
     trailLoadGpxFile(files->getGpxFile(), files->isForceLoading());
 
@@ -4450,6 +4670,10 @@ void MainWindow::optionsChangedInitial()
 
 void MainWindow::optionsChanged(const optc::OptionChangeFlags& changeFlags)
 {
+  qDebug() << Q_FUNC_INFO;
+
+  saveStateMain();
+
   autoSaveTrailTimer.setInterval(OptionData::instance().getAircraftTrailSaveMinutes() * 60 * 1000);
 
   // The units need to be called before all others
@@ -4507,18 +4731,19 @@ void MainWindow::optionsChanged(const optc::OptionChangeFlags& changeFlags)
 
 void MainWindow::fontChanged(const QFont& font)
 {
-  qDebug() << Q_FUNC_INFO << font;
+  qDebug() << Q_FUNC_INFO << font << NavApp::getMinButtonSize();
 
   // Only apply this when changing from options - not on startup
   if(!Application::isStartingUp())
   {
     // Update menu bar, statusbar and toolbar =============================================
-    atools::gui::updateAllFonts(ui->menuBar, font, atools::gui::WidgetZoomHandler::getRegisteredWidgets());
-    atools::gui::updateAllFonts(ui->statusBar, font, atools::gui::WidgetZoomHandler::getRegisteredWidgets());
-    atools::gui::updateAllFonts(ui->toolBarMain, font, atools::gui::WidgetZoomHandler::getRegisteredWidgets());
+    const QSet<QObject *> widgets = atools::gui::WidgetZoomHandler::getRegisteredWidgets();
+    atools::gui::updateAllFonts(ui->menuBar, font, widgets);
+    atools::gui::updateAllFonts(ui->statusBar, font, widgets);
+    atools::gui::updateAllFonts(ui->toolBarMain, font, widgets);
 
     for(QDockWidget *dock : dockHandler->getDockWidgets())
-      atools::gui::updateAllFonts(dock, font, atools::gui::WidgetZoomHandler::getRegisteredWidgets());
+      atools::gui::updateAllFonts(dock, font, widgets);
 
     // Update the map widget title bar
     DockWidgetHandler::fontChangedWidget(ui->dockWidgetMap, font);
@@ -4530,59 +4755,6 @@ void MainWindow::fontChanged(const QFont& font)
 
   // Set all image buttons height and width
   atools::gui::setWidgetAndIconSize(widgetsToResize, NavApp::getMinButtonSize());
-}
-
-void MainWindow::applyButtonStylesheet()
-{
-#ifdef DEBUG_INFORMATION
-  qDebug() << Q_FUNC_INFO << NavApp::isGuiStyleAnyFusion();
-#endif
-  QString stylesheet;
-  if(NavApp::isGuiStyleAnyFusion())
-  {
-    // Build stylesheet with colors
-    // Limit to QAbstractButton to avoid changing the menu items
-    QPalette palette = QGuiApplication::palette();
-    stylesheet = QStringLiteral(
-      "QAbstractButton { border: 1px solid transparent; padding: 1px; margin: 1px; }"
-      "QAbstractButton:checked { border: 1px solid %1; padding: 1px; background: %2; margin: 1px; }"
-      "QAbstractButton:hover { border: 1px solid %3; padding: 1px; margin: 1px; }").
-                 arg(palette.color(QPalette::Active, QPalette::Mid).name(),
-                     palette.color(QPalette::Active, QPalette::Mid).lighter(NavApp::isGuiStyleDark() ? 400 : 160).name(),
-                     palette.color(QPalette::Active, QPalette::Highlight).name());
-
-  }
-
-  // Get all toolbars and widgets to the respective actions
-  for(QToolBar *toolBar : findChildren<QToolBar *>())
-  {
-    for(QAction *action : toolBar->actions())
-    {
-      QAbstractButton *widget = dynamic_cast<QAbstractButton *>(toolBar->widgetForAction(action));
-      if(widget != nullptr)
-      {
-        widget->setStyleSheet(stylesheet);
-
-        QPushButton *button = dynamic_cast<QPushButton *>(widget);
-        if(button != nullptr && !button->icon().isNull())
-          button->setFlat(true);
-      }
-    }
-  }
-
-  // Get all other toolbar-like buttons
-  for(QWidget *widget : std::as_const(widgetsToResize))
-  {
-    QPushButton *button = dynamic_cast<QPushButton *>(widget);
-    if(button != nullptr && !button->icon().isNull())
-    {
-      button->setStyleSheet(stylesheet);
-      button->setFlat(true);
-    }
-  }
-#ifdef DEBUG_INFORMATION
-  qDebug() << Q_FUNC_INFO << "done";
-#endif
 }
 
 void MainWindow::styleChanged()
@@ -4614,7 +4786,7 @@ void MainWindow::styleChanged()
   statusBar->styleChanged();
   NavApp::getLogdataController()->styleChanged();
 
-  applyButtonStylesheet();
+  NavApp::getStyleHandler()->applyStyleSheet(this);
 
 #ifdef DEBUG_INFORMATION
   qDebug() << Q_FUNC_INFO << "Done";
@@ -4649,8 +4821,7 @@ void MainWindow::saveStateMain()
 #ifdef DEBUG_CREATE_WINDOW_STATE
     // Save the state into a binary file to be used for reset window layout
     // One state is needed with undockable map window and one without
-    QFile stateFile(QStringLiteral("mainwindow_state_%1.bin").
-                    arg(OptionData::instance().getFlags2().testFlag(opts2::MAP_ALLOW_UNDOCK) ? "dock" : "nodock"));
+    QFile stateFile(atools::settings::Settings::getPath() + atools::SEP + QStringLiteral("mainwindow_state.bin"));
     if(stateFile.open(QFile::WriteOnly))
     {
       stateFile.write(saveState());
@@ -4658,9 +4829,7 @@ void MainWindow::saveStateMain()
     }
 #endif
 
-#ifdef DEBUG_DUMP_SHORTCUTS
-    printShortcuts();
-#endif
+    debugPrintShortcuts();
 
     // About to reset all settings and restart application
     if(Application::isRestartApplication() && Application::isResetSettings())
@@ -4826,6 +4995,7 @@ void MainWindow::saveActionStates()
                                            ui->actionMapShowVictorAirways, ui->actionMapShowJetAirways, ui->actionMapShowTracks,
                                            ui->actionShowAirspaces, ui->actionMapShowRoute, ui->actionMapShowTocTod,
                                            ui->actionMapShowAlternate, ui->actionMapShowAircraft, ui->actionMapShowCompassRose,
+                                           ui->actionShowDistanceSearchCenterMarker, ui->actionShowHomeViewMarker,
                                            ui->actionMapShowCompassRoseAttach, ui->actionMapShowEndurance, ui->actionShowDirectToRunway,
                                            ui->actionMapShowSelectedAltRange, ui->actionMapShowTurnPath, ui->actionMapAircraftCenter,
                                            ui->actionMapShowAircraftAi, ui->actionMapShowAircraftOnline, ui->actionMapShowAircraftAiBoat,
@@ -4873,16 +5043,17 @@ QList<QAction *> MainWindow::getMainWindowActions()
   return actions;
 }
 
-#ifdef DEBUG_DUMP_SHORTCUTS
-void MainWindow::printShortcuts()
+void MainWindow::debugPrintShortcuts()
 {
+#ifdef DEBUG_DUMP_SHORTCUTS
   // Print all main menu and sub menu shortcuts ==============================================
   qDebug() << "===============================================================================";
 
   QString outShortcuts, outItems;
   QTextStream streamShortcuts(&outShortcuts, QIODevice::WriteOnly);
   QTextStream streamItems(&outItems, QIODevice::WriteOnly);
-  QSet<std::pair<QKeySequence, QString> > keys;
+  QSet<std::pair<QKeySequence, QString> > keyActionMap;
+  QSet<QKeySequence> keySet;
   QStringList warnings;
 
   int c1 = 80, c2 = 25;
@@ -4916,7 +5087,7 @@ void MainWindow::printShortcuts()
           {
             if(!subAction->text().isEmpty() && !subAction->shortcut().isEmpty())
             {
-              if(keys.contains(std::make_pair(subAction->shortcut(), subAction->objectName())))
+              if(keySet.contains(subAction->shortcut()))
                 warnings.append(QStringLiteral("Duplicate shortcut \"%1\"").arg(subAction->shortcut().toString()));
 
               streamShortcuts << "| "
@@ -4925,13 +5096,14 @@ void MainWindow::printShortcuts()
                               << ("``" + subAction->shortcut().toString() + "``").leftJustified(c2 - 1)
                               << "|" << Qt::endl;
               streamShortcuts << "+" << QString("-").repeated(c1) << "+" << QString("-").repeated(c2) << "+" << Qt::endl;
-              keys.insert(std::make_pair(subAction->shortcut(), subAction->objectName()));
+              keyActionMap.insert(std::make_pair(subAction->shortcut(), subAction->objectName()));
+              keySet.insert(subAction->shortcut());
             }
 
             if(!submenu.startsWith("Recent") && !subAction->text().isEmpty())
             {
               QString actionText = subAction->text().remove(QChar('&')).simplified().remove(" ...").remove("...");
-              QString imageName = subAction->icon().name().isEmpty() ? QStringLiteral() : QFileInfo(subAction->icon().name()).baseName() %
+              QString imageName = subAction->icon().name().isEmpty() ? QString() : QFileInfo(subAction->icon().name()).baseName() %
                                   ".png";
 
               streamItems << (".. ===== " % mainmenu % " -> " % submenu % " -> " % subAction->text().remove(QChar('&'))) << Qt::endl;
@@ -4964,7 +5136,7 @@ void MainWindow::printShortcuts()
         {
           if(!mainAction->text().isEmpty() && !mainAction->shortcut().isEmpty())
           {
-            if(keys.contains(std::make_pair(mainAction->shortcut(), mainAction->objectName())))
+            if(keySet.contains(mainAction->shortcut()))
               warnings.append(QStringLiteral("Duplicate shortcut \"%1\"").arg(mainAction->shortcut().toString()));
 
             streamShortcuts << "| "
@@ -4973,14 +5145,15 @@ void MainWindow::printShortcuts()
                             << ("``" + mainAction->shortcut().toString() + "``").leftJustified(c2 - 1)
                             << "|" << Qt::endl;
             streamShortcuts << "+" << QString("-").repeated(c1) << "+" << QString("-").repeated(c2) << "+" << Qt::endl;
-            keys.insert(std::make_pair(mainAction->shortcut(), mainAction->objectName()));
+            keyActionMap.insert(std::make_pair(mainAction->shortcut(), mainAction->objectName()));
+            keySet.insert(mainAction->shortcut());
           }
 
           if(!mainAction->text().isEmpty())
           {
             streamItems << (".. ===== " % mainmenu % " -> " % mainAction->text().remove(QChar('&'))) << Qt::endl;
             QString actionText = mainAction->text().remove(QChar('&')).simplified().remove(" ...").remove("...");
-            QString imageName = mainAction->icon().name().isEmpty() ? QStringLiteral() : QFileInfo(mainAction->icon().name()).baseName() %
+            QString imageName = mainAction->icon().name().isEmpty() ? QString() : QFileInfo(mainAction->icon().name()).baseName() %
                                 ".png";
 
             // if(imageName.isEmpty())
@@ -5019,16 +5192,15 @@ void MainWindow::printShortcuts()
   qDebug() << "===============================================================================";
 
   QStringList keysStr;
-  for(const std::pair<QKeySequence, QString>& key: keys)
+  for(const std::pair<QKeySequence, QString>& key: keyActionMap)
     keysStr.append(key.first.toString() % " " % key.second);
   std::sort(keysStr.begin(), keysStr.end());
 
   qInfo().nospace().noquote() << Q_FUNC_INFO << " " << keysStr.join("\n") << Qt::endl;
 
   qDebug() << "===============================================================================";
-}
-
 #endif
+}
 
 void MainWindow::closeEvent(QCloseEvent *event)
 {
@@ -5054,7 +5226,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
     statusBar->setStatusMessage(tr("Closing ..."));
 
     // Send a close again once the remaining time is over
-    QTimer::singleShot(remaining, [this]() -> void {
+    QTimer::singleShot(remaining, this, [this]() -> void {
       delayedShutdownInProgress = false;
       close();
     });
@@ -5123,6 +5295,10 @@ void MainWindow::closeEvent(QCloseEvent *event)
         {
           // Do not exit
           event->ignore();
+
+          // Cancel restart
+          Application::setRestartApplication(false /* restartApplicationParam */, false /* resetSettingsParam */,
+                                             false /* resetWindowLayoutParam */);
           NavApp::getDatabaseManager()->showProgressWindow();
         }
         else
@@ -5137,8 +5313,14 @@ void MainWindow::closeEvent(QCloseEvent *event)
                                                 QMessageBox::Yes | QMessageBox::No, QMessageBox::No, QMessageBox::Yes);
 
         if(result != QMessageBox::Yes)
+        {
           // Do not exit
           event->ignore();
+
+          // Cancel restart
+          Application::setRestartApplication(false /* restartApplicationParam */, false /* resetSettingsParam */,
+                                             false /* resetWindowLayoutParam */);
+        }
         else
 #endif
         quit = true;
@@ -5151,7 +5333,9 @@ void MainWindow::closeEvent(QCloseEvent *event)
       NavApp::getDatabaseManager()->loadSceneryStop();
 
       // Close all registerd non-modal dialogs to allow application to close
+      QToolTip::hideText();
       dockHandler->closeAllDialogs();
+      QApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
     }
 
     if(!Application::isResetSettings())
@@ -5167,22 +5351,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
   else
     qWarning() << Q_FUNC_INFO << "close called after deInit";
 
-  // All databases and settings file should be closed by now
-  if(Application::isRestartApplication())
-    NavApp::restartApplication(true /* noDataExchange */, Application::isResetWindowLayout());
-
   qDebug() << Q_FUNC_INFO << "Exit quit is" << quit;
-}
-
-void MainWindow::showEvent(QShowEvent *event)
-{
-  if(firstStart)
-  {
-    emit windowShown();
-    firstStart = false;
-  }
-
-  event->ignore();
 }
 
 void MainWindow::preDatabaseLoad()
@@ -5429,17 +5598,33 @@ void MainWindow::openWebserver()
   NavApp::getWebController()->openPage();
 }
 
-void MainWindow::openWebserverQrCode()
+void MainWindow::openWebserverQrCodeAction()
+{
+  openWebserverQrCode(this);
+}
+
+void MainWindow::openWebserverQrCodeOptions()
+{
+  openWebserverQrCode(optionsDialog);
+}
+
+void MainWindow::openWebserverQrCode(QWidget *parent)
 {
   // Generate QR code if widget is visible and server running
   QString urlString = NavApp::getWebController()->getUrl(false /* useIpAddress */).toString();
+  QString urlStringIp = NavApp::getWebController()->getUrl(true /* useIpAddress */).toString();
 
-  // Use widget height or at least 10 timess the height of a combo box
-  QImage img = atools::qrcode::QrCodeGenerator(this).generateQr(urlString, NavApp::getMinButtonSize().height() * 10);
+  atools::gui::QrCodeDialog dialog(parent, {urlString, urlStringIp}, {tr("Computer Name"), tr("IP Address")},
+                                   {tr("Scan the QR code to open the web address<br/>"
+                                       "<a href=\"%1\">%1</a>.").arg(urlString),
+                                    tr("Scan QR code to open web address<br/>"
+                                       "<a href=\"%1\">%1</a>.<br/>"
+                                       "Note that the IP Address can change between reboots.").arg(urlStringIp)},
+                                   QApplication::applicationName() % tr(" - QR code for Web Server"),
+                                   "WEBSERVER.html#qrcode");
+  dialog.setHelpOnlineUrl(lnm::helpOnlineUrl);
+  dialog.setHelpLanguageOnline(lnm::helpLanguageOnline());
 
-  atools::gui::ImageDialog dialog(this, QPixmap::fromImage(img),
-                                  QApplication::applicationName() % tr(" - QR code for Web Server"),
-                                  tr("Scan QR code to open web address %1.").arg(urlString));
   dialog.exec();
 }
 

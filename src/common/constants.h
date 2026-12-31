@@ -57,6 +57,7 @@ extern QString helpOnlineInstallGlobeUrl;
 extern QString helpOnlineInstallDirUrl;
 extern QString helpOnlineNavdatabasesUrl;
 extern QString helpOnlineStartUrl;
+extern QString helpOnlineChangelogUrl;
 extern QString helpOfflineFile;
 extern QString helpDonateUrl;
 extern QString helpManualDownloadUrl;
@@ -110,7 +111,6 @@ const QLatin1String ACTIONS_SHOW_WEATHER_DOWNLOAD_FAIL("Actions/DownloadFailed")
 const QLatin1String ACTIONS_SHOW_TRACK_DOWNLOAD_FAIL("Actions/TrackDownloadFailed");
 const QLatin1String ACTIONS_SHOW_LOGBOOK_CONVERSION("Actions/LogbookConversion");
 const QLatin1String ACTIONS_SHOW_SEND_SIMBRIEF("Actions/SendSimBrief");
-const QLatin1String ACTIONS_SHOW_MAPTHEME_REQUIRES_KEY("Actions/MapThemeRequiresKey");
 const QLatin1String ACTIONS_SHOW_FILE_EXPORT_OPTIONS_WARN("Actions/FileExportOptionsWarn");
 const QLatin1String ACTIONS_SHOW_FILE_EXPORT_OPTIONS_WARN_EXP("Actions/FileExportOptionsWarnExp");
 const QLatin1String ACTIONS_SHOW_FLIGHTPLAN_WARN_CONVERT("Actions/FlightplanWarnConvert");
@@ -119,6 +119,7 @@ const QLatin1String ACTIONS_SHOW_XP12_WEATHER_FILE_INVALID("Actions/Xplane12Weat
 const QLatin1String ACTIONS_SHOW_XP11_WEATHER_FILE_NO_SIM("Actions/Xplane11WeatherFileNoSim");
 const QLatin1String ACTIONS_SHOW_XP12_WEATHER_FILE_NO_SIM("Actions/Xplane12WeatherFileNoSim");
 const QLatin1String ACTIONS_SHOW_REPLACE_TRAIL("Actions/ReplaceTrail");
+const QLatin1String ACTIONS_SHOW_TRAIL_NUM_SHOWN("Actions/TrailNumInfoShown");
 const QLatin1String ACTIONS_SHOW_REPLACE_MARKERS("Actions/ReplaceMarkers");
 const QLatin1String ACTIONS_SHOW_TRAIL_POINTS("Actions/TrailPoints");
 const QLatin1String ACTIONS_SHOW_CONNECTION_SCENERYLIBRARY("Actions/SimSceneryLibraryWarn");
@@ -127,6 +128,8 @@ const QLatin1String ACTIONS_SHOW_CONNECTION_SCENERYLIBRARY_HINT("Actions/SimScen
 const QLatin1String ACTIONS_SHOW_CONNECTION_SCENERYLIBRARY_HINT_NO_DB("Actions/SimSceneryLibraryWarnHintNoDb");
 const QLatin1String ACTIONS_SHOW_DATABASE_HINTS("Actions/DatabaseLoadShowHints");
 const QLatin1String ACTIONS_SHOW_DATABASE_OLD("Actions/DatabaseOld");
+const QLatin1String ACTIONS_SHOW_DATABASE_NO_UPDATE("Actions/DatabaseNoUpdate");
+const QLatin1String ACTIONS_SHOW_DATABASE_EMPTY("Actions/DatabaseEmpty");
 const QLatin1String ACTIONS_SHOW_DATABASE_SIMCONNECT("Actions/DatabaseSimConnect");
 const QLatin1String ACTIONS_SHOW_CORRECT_MSFS_HAS_NAVIGRAPH("Actions/DatabaseMsfsNavigraph");
 const QLatin1String ACTIONS_SHOW_CORRECT_MSFS_NO_NAVIGRAPH("Actions/DatabaseMsfsNavigraphOff");
@@ -152,6 +155,7 @@ const QLatin1String ACTIONS_SHOW_INSTALL_XPCONNECT_WARN_XPL("Actions/ShowInstall
 const QLatin1String ACTIONS_SHOW_INSTALL_XPCONNECT_INFO("Actions/ShowInstallXpconnectInfo");
 const QLatin1String ACTIONS_SHOW_OPTIONS_RELOAD_SCENERY_LIBRARY("Actions/ShowOptionsReloadSceneryLibrary");
 const QLatin1String ACTIONS_SHOW_CUSTOM_PROCEDURE_DIALOG("Actions/ShowCustomProcedureDialog");
+const QLatin1String ACTIONS_SHOW_STATUSBAR_INFO("Actions/ShowStatusBarInfo");
 
 /* Other setting key names =============================================================== */
 const QLatin1String DATABASE_BASEPATH("Database/BasePath");
@@ -180,7 +184,7 @@ const QLatin1String INFOWINDOW_PROGRESS_FIELDS("InfoWindow/ProgressFields");
 const QLatin1String MAINWINDOW_FIRSTAPPLICATIONSTART("MainWindow/FirstApplicationStart");
 const QLatin1String MAINWINDOW_WIDGET("MainWindow/Widget");
 const QLatin1String MAINWINDOW_WIDGET_MAPTHEME("MainWindow/WidgetMapTheme");
-const QLatin1String MAINWINDOW_WIDGET_DOCKHANDLER("MainWindow/WidgetDockHandler");
+const QLatin1String MAINWINDOW_WIDGET_DOCKHANDLER("MainWindow/WidgetDockHandler33");
 const QLatin1String MAINWINDOW_PRINT_SIZE("MainWindow/PrintPreviewSize");
 
 const QLatin1String MAP_AIRSPACES("Map/AirspaceFilter3");
@@ -218,8 +222,8 @@ const QLatin1String MAP_MARK_DISPLAY("Map/MarkDisplay1");
 const QLatin1String MAP_AIRPORT("Map/Airports3");
 const QLatin1String MAP_AIRPORT_RUNWAY_LENGTH_MIN("Map/AirportsRunwayLengthMin");
 const QLatin1String MAP_AIRPORT_RUNWAY_LENGTH_MAX("Map/AirportsRunwayLengthMax");
-const QLatin1String MAP_DETAIL_LEVEL("Map/DetailLevel2");
-const QLatin1String MAP_DETAIL_LEVEL_TEXT("Map/DetailLevelText2");
+const QLatin1String MAP_DETAIL_LEVEL("Map/DetailLevel3");
+const QLatin1String MAP_DETAIL_LEVEL_TEXT("Map/DetailLevelText3");
 
 const QLatin1String LAYOUT_RECENT("WindowLayout/FilenamesRecent");
 
@@ -318,6 +322,7 @@ const QLatin1String AIRCRAFT_PERF_WIDGETS("AircraftPerformance/Widget");
 const QLatin1String AIRCRAFT_PERF_FILENAMESRECENT("AircraftPerformance/FilenamesRecent");
 const QLatin1String AIRCRAFT_PERF_EDIT_DIALOG("AircraftPerformance/EditDialog");
 const QLatin1String AIRCRAFT_PERF_MERGE_DIALOG("AircraftPerformance/MergeDialog");
+const QLatin1String AIRCRAFT_PERF_PREFIX("AircraftPerformance/PerfHandler");
 
 const QLatin1String AIRSPACE_CONTROLLER_WIDGETS("AirspaceController/Widget");
 
@@ -419,6 +424,7 @@ const QLatin1String OPTIONS_MAP_JUMP_BACK_DEBUG("Options/MapJumpBackDebug");
 const QLatin1String OPTIONS_PROFILE_JUMP_BACK_DEBUG("Options/ProfileJumpBackDebug");
 const QLatin1String OPTIONS_MAP_LAYER_DEBUG("Options/MapLayerDebug");
 const QLatin1String OPTIONS_MAP_LAYER_DEBUG_TILE_SIZE("Options/MapLayerDebugTileSize");
+const QLatin1String OPTIONS_MAP_OVERLAY_CORRECTED("Options/OverlayCorrected");
 
 const QLatin1String OPTIONS_DEBUG_MENU("Options/DebugMenu");
 
@@ -434,10 +440,13 @@ const QLatin1String OPTIONS_WEBSERVER_DEBUG("Options/WebserverDebug");
 const QLatin1String OPTIONS_DATAEXCHANGE_DEBUG("Options/DataExchangeDebug");
 const QLatin1String OPTIONS_PROCEDURE_DEBUG("Options/ProcedureDebug");
 const QLatin1String OPTIONS_STORAGE_DEBUG("Options/StorageDebug");
-const QLatin1String OPTIONS_VERSION("Options/Version");
 const QLatin1String OPTIONS_NO_USER_AGENT("Options/NoUserAgent");
 const QLatin1String OPTIONS_WEATHER_UPDATE("Options/WeatherUpdate");
 const QLatin1String OPTIONS_WEATHER_UPDATE_RATE_SIM("Options/WeatherUpdateRateSim");
+
+const QLatin1String OPTIONS_VERSION("Options/Version");
+const QLatin1String OPTIONS_VERSIONS_USED("Options/VersionsUsed");
+const QLatin1String OPTIONS_DONATION_TIMESTAMP_SEC("Options/DonationTimestamp");
 
 /* Track download URLs from track.cfg */
 const QLatin1String OPTIONS_TRACK_NAT_URL("Track/NatUrl");
@@ -509,10 +518,8 @@ const QLatin1String URLS_CONFIG(":/littlenavmap/resources/config/urls.cfg");
 /* Configuration for logging files and channels */
 const QLatin1String LOGGING_CONFIG(":/littlenavmap/resources/config/logging.cfg");
 
-/* Window state binary for undockable map window and dockable map window. %1 = "dock" or "nodock" */
-const QLatin1String MAINWINDOW_STATE_BIN(":/littlenavmap/resources/config/mainwindow_state_%1.bin");
-const QLatin1String MAINWINDOW_STATE_DOCK("dock");
-const QLatin1String MAINWINDOW_STATE_NODOCK("nodock");
+/* Window state binary for undockable map window */
+const QLatin1String MAINWINDOW_STATE_BIN(":/littlenavmap/resources/config/mainwindow_state.bin");
 
 /* Oceanic track configuration */
 const QLatin1String TRACK_CONFIG(":/littlenavmap/resources/config/track.cfg");

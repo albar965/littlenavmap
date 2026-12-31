@@ -166,14 +166,14 @@ bool SearchBaseTable::exportSelectedQuestion(bool& selected, bool& append, bool&
 
   atools::gui::ChoiceDialog choiceDialog(parentWidget, QCoreApplication::applicationName() + tr(" - Export Options for %1").arg(feature),
                                          tr("Select export options for %1.").arg(feature),
-                                         lnm::SEARCHTAB_EXPORT_CHOICE_DIALOG, "SEARCH.html#csvexport");
+                                         lnm::SEARCHTAB_EXPORT_CHOICE_DIALOG, "SEARCH.html#search-csvexport");
   choiceDialog.setHelpOnlineUrl(lnm::helpOnlineUrl);
   choiceDialog.setHelpLanguageOnline(lnm::helpLanguageOnline());
   choiceDialog.addCheckBox(APPEND, tr("&Append to an existing file"),
                            tr("File header will be ignored if this is enabled."), false);
-  choiceDialog.addCheckBox(SELECTED, tr("Export &selected entries only"), QStringLiteral(), true,
+  choiceDialog.addCheckBox(SELECTED, tr("Export &selected entries only"), QString(), true,
                            numSelected == 0 /* disabled */);
-  choiceDialog.addCheckBox(HEADER, tr("Add a &header to the first line"), QStringLiteral(), true);
+  choiceDialog.addCheckBox(HEADER, tr("Add a &header to the first line"), QString(), true);
   choiceDialog.addSpacer();
 
   choiceDialog.restoreState();
@@ -209,7 +209,7 @@ void SearchBaseTable::tableExportCsv()
       QString filename = atools::gui::Dialog(parentWidget).saveFileDialog(
         tr("Export %1 to a CSV File").arg(featureName),
         tr("CSV Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_CSV), ".csv", "SearchPane/CsvExport",
-        QStringLiteral(), featureName % ".csv", append /* dontComfirmOverwrite */);
+        QString(), featureName % ".csv", append /* dontComfirmOverwrite */);
 
       if(!filename.isEmpty())
       {
@@ -272,10 +272,9 @@ void SearchBaseTable::tableCopyClipboard()
   {
     qDebug() << Q_FUNC_INFO;
     atools::util::CsvExporter csvExporter(view);
-
+    QLocale locale;
     if(controller->hasColumn("lonx") && controller->hasColumn("laty"))
     {
-      QLocale locale;
       // Full CSV export including coordinates and full rows
       csvExporter.setAdditionalHeaders({tr("Longitude"), tr("Latitude")});
       csvExporter.setAdditionalFieldFunction([this, &locale](int index) -> QStringList {
@@ -382,7 +381,7 @@ QueryBuilderResult SearchBaseTable::queryBuilderFunc(const QueryWidget& queryWid
             clauses.append("coalesce(" % col % ", '') not like \''" % text % "\' escape '\\'");
           else
             clauses.append(col % " like " % '\'' % text % "\' escape '\\'");
-        clauses.removeAll(QStringLiteral());
+        clauses.removeAll(QString());
         clauses.removeDuplicates();
 
         QString query = joinQuery(clauses, exclude /* concatAnd */);
@@ -400,7 +399,7 @@ QueryBuilderResult SearchBaseTable::queryBuilderFunc(const QueryWidget& queryWid
     QStringList queryTextList;
     queryTextList.append(joinQuery(queryList, false /* concatAnd */));
     queryTextList.append(joinQuery(excludeQueryList, true /* concatAnd */));
-    queryTextList.removeAll(QStringLiteral());
+    queryTextList.removeAll(QString());
     queryTextList.removeDuplicates();
 
     QString query = joinQuery(queryTextList, false /* concatAnd */);
@@ -1129,10 +1128,8 @@ void SearchBaseTable::contextMenu(const QPoint& point)
   // Airport in airport search also used for airport below cursor in logbook
   map::MapAirport airport;
   map::MapLogbookEntry logEntry;
+  QString logAirportIdent;
   atools::sql::SqlRecord logRecord;
-
-  // True if airport below cursor in logbook and ident not empty
-  bool logAirport = false;
 
   int id = -1;
   const Column *columnDescriptor = nullptr;
@@ -1166,7 +1163,7 @@ void SearchBaseTable::contextMenu(const QPoint& point)
     // Fill result with map objects ===========================
     if(result.hasTypes(map::AIRPORT | map::VOR | map::NDB | map::WAYPOINT))
       mapQuery->getMapObjectByIdent(msaResult, map::AIRPORT_MSA, result.getIdent(MSA_TYPE_LIST),
-                                    result.getRegion(MSA_TYPE_LIST), QStringLiteral(), result.getPosition(MSA_TYPE_LIST));
+                                    result.getRegion(MSA_TYPE_LIST), QString(), result.getPosition(MSA_TYPE_LIST));
 
     if(mapObjType == map::AIRPORT && result.hasAirports())
       airport = result.airports.constFirst();
@@ -1179,15 +1176,18 @@ void SearchBaseTable::contextMenu(const QPoint& point)
       QString name = columnDescriptor->getColumnName();
       QList<map::MapAirport> airports;
       if(name == "destination_ident" || name == "destination_name")
+      {
         airports = airportQuery->getAirportsByOfficialIdent(logEntry.destinationIdent, &logEntry.destinationPos);
+        logAirportIdent = logEntry.destinationIdent;
+      }
       else if(name == "departure_ident" || name == "departure_name")
+      {
         airports = airportQuery->getAirportsByOfficialIdent(logEntry.departureIdent, &logEntry.departurePos);
+        logAirportIdent = logEntry.departureIdent;
+      }
 
       if(!airports.isEmpty())
-      {
         airport = airports.constFirst();
-        logAirport = true;
-      }
       else
         qWarning() << Q_FUNC_INFO << "No airport found";
     }
@@ -1210,7 +1210,7 @@ void SearchBaseTable::contextMenu(const QPoint& point)
     qDebug() << "Invalid index at" << point;
 
   // Add data to menu item text ======================================================================
-  QString filterText = fieldData.isEmpty() ? QStringLiteral() : tr("\"%1\"").arg(fieldData);
+  QString filterText = fieldData.isEmpty() ? QString() : tr("\"%1\"").arg(fieldData);
 
   ui->actionSearchFilterIncluding->setEnabled(!fieldData.isEmpty() && index.isValid() && columnCanFilter);
   ActionTool::setText(ui->actionSearchFilterIncluding, filterText);
@@ -1232,8 +1232,8 @@ void SearchBaseTable::contextMenu(const QPoint& point)
   ui->actionSearchDirectTo->setEnabled(validType && NavApp::isConnectedAndAircraft());
 
   // Airport actions ==============================================================
-  bool disableDepartDest = false, disableAlternate = false, disableDirectTo = false;
-  QString departDestSuffix = proc::procedureTextSuffixDepartDest(route, airport, &disableDepartDest);
+  bool disableDepartAndDest = false, disableAlternate = false, disableDirectTo = false;
+  QString departDestSuffix = proc::procedureTextSuffixDepartDest(route, airport, &disableDepartAndDest);
   QString directToSuffix = proc::procedureTextSuffixDirectTo(route, routeIndex, &airport, &disableDirectTo);
 
   // Need at least one airport or destination to add an alternate
@@ -1248,8 +1248,8 @@ void SearchBaseTable::contextMenu(const QPoint& point)
 
   bool departure, destination, alternate, roundtrip, noRunways = airport.noRunways();
   proc::procedureFlags(route, &airport, &departure, &destination, &alternate, &roundtrip);
-  QString alternateSuffix = ContextMenuTool::airportItemSuffix(departure, destination, alternate, roundtrip, noRunways,
-                                                               alternateSuffixList);
+  QString alternateSuffix = ContextMenuTool::airportItemAlternateSuffix(departure, destination, alternate, roundtrip, noRunways,
+                                                                        alternateSuffixList);
 
   // Airport search
   ui->actionSearchRouteAirportAlternate->setDisabled(disableAlternate);
@@ -1264,8 +1264,8 @@ void SearchBaseTable::contextMenu(const QPoint& point)
   }
 
   // Logbook airport sub-menu
-  ui->actionSearchLogRouteAirportStart->setDisabled(disableDepartDest);
-  ui->actionSearchLogRouteAirportDest->setDisabled(disableDepartDest);
+  ui->actionSearchLogRouteAirportStart->setDisabled(disableDepartAndDest);
+  ui->actionSearchLogRouteAirportDest->setDisabled(disableDepartAndDest);
   ui->actionSearchLogRouteAirportAlternate->setDisabled(disableAlternate);
 
   ui->actionSearchMarkAddon->setEnabled(airport.isValid());
@@ -1295,18 +1295,29 @@ void SearchBaseTable::contextMenu(const QPoint& point)
 
   if(tabIndex == si::SEARCH_LOG)
   {
-    QString airportText;
+    QString airportText, suffix;
     if(airport.isValid())
       airportText = map::airportTextShort(airport, NAVAID_NAMES_ELIDE);
-    else if(logAirport)
-      airportText = tr("(Airport not found)");
+    else
+    {
+      alternateSuffix.clear();
+      if(!logAirportIdent.isEmpty())
+        suffix = tr(" (%1 not found)").arg(logAirportIdent);
+      else
+        suffix = tr(" (no airport)");
+    }
 
-    ui->actionSearchLogRouteAirportStart->setText(ui->actionSearchLogRouteAirportStart->text().arg(airportText) + departDestSuffix);
-    ui->actionSearchLogRouteAirportDest->setText(ui->actionSearchLogRouteAirportDest->text().arg(airportText) + departDestSuffix);
-    ui->actionSearchLogRouteAirportAlternate->setText(ui->actionSearchLogRouteAirportAlternate->text().arg(airportText) + alternateSuffix);
+    ContextMenuTool menuTool;
+    menuTool.setActions(ui->actionSearchLogRouteAirportStart, ui->actionSearchLogRouteAirportDest, nullptr);
+    menuTool.initAirportActions(airport, route, -1, airportText);
 
-    ui->actionSearchLogShowInformationAirport->setText(ui->actionSearchLogShowInformationAirport->text().arg(airportText));
-    ui->actionSearchLogShowOnMapAirport->setText(ui->actionSearchLogShowOnMapAirport->text().arg(airportText));
+    ui->actionSearchLogRouteAirportStart->setText(ui->actionSearchLogRouteAirportStart->text() + suffix);
+    ui->actionSearchLogRouteAirportDest->setText(ui->actionSearchLogRouteAirportDest->text() + suffix);
+    ui->actionSearchLogRouteAirportAlternate->setText(ui->actionSearchLogRouteAirportAlternate->text().arg(airportText) + alternateSuffix +
+                                                      suffix);
+
+    ui->actionSearchLogShowInformationAirport->setText(ui->actionSearchLogShowInformationAirport->text().arg(airportText) + suffix);
+    ui->actionSearchLogShowOnMapAirport->setText(ui->actionSearchLogShowOnMapAirport->text().arg(airportText) + suffix);
   }
 
   ui->actionSearchTableCopy->setEnabled(index.isValid());
@@ -1399,7 +1410,7 @@ void SearchBaseTable::contextMenu(const QPoint& point)
         ui->actionLogdataRouteOpen->setText(ui->actionLogdataRouteOpen->text().arg(tr("(file not found)")));
     }
     else
-      ui->actionLogdataRouteOpen->setText(ui->actionLogdataRouteOpen->text().arg(QStringLiteral()));
+      ui->actionLogdataRouteOpen->setText(ui->actionLogdataRouteOpen->text().arg(QString()));
 
     ui->actionLogdataPerfLoad->setEnabled(false);
     if(!logEntry.performanceFile.isEmpty())
@@ -1414,7 +1425,7 @@ void SearchBaseTable::contextMenu(const QPoint& point)
         ui->actionLogdataPerfLoad->setText(ui->actionLogdataPerfLoad->text().arg(tr("(file not found)")));
     }
     else
-      ui->actionLogdataPerfLoad->setText(ui->actionLogdataPerfLoad->text().arg(QStringLiteral()));
+      ui->actionLogdataPerfLoad->setText(ui->actionLogdataPerfLoad->text().arg(QString()));
   }
 
   // Replace any left over placeholders ========================================================
@@ -1645,6 +1656,7 @@ void SearchBaseTable::contextMenu(const QPoint& point)
   }
 
   // Open menu ========================================================
+  NavApp::applyStyleSheetMenu(&menu);
   QAction *action = menu.exec(menuPos);
 
   if(action != nullptr)
@@ -1707,9 +1719,9 @@ void SearchBaseTable::contextMenu(const QPoint& point)
     }
     // Log airport actions are not connected to any method unlike airport search actions
     else if(action == ui->actionSearchLogRouteAirportStart)
-      emit routeSetDeparture(airport);
+      emit showCustomDeparture(airport, map::MapParking(), map::MapHelipad(), map::MapRunwayEnd());
     else if(action == ui->actionSearchLogRouteAirportDest)
-      emit routeSetDestination(airport);
+      emit showCustomApproach(airport);
     else if(action == ui->actionSearchLogRouteAirportAlternate)
       emit routeAddAlternate(airport);
     else if(action == ui->actionLogdataRouteOpen)

@@ -50,8 +50,9 @@ CustomProcedureDialog::CustomProcedureDialog(QWidget *parent, const map::MapAirp
   runwayTable->setPreSelectedRunwayEnd(preselectRunwayEndSim);
 
   // Yes is show procedures button
-  ui->buttonBoxCustomProc->button(QDialogButtonBox::Yes)->setText(departureParam ? tr("Show Departure &Procedures") :
-                                                                  tr("Show Arrival/Approach &Procedures"));
+  ui->buttonBoxCustomProc->button(QDialogButtonBox::Yes)->setText(departureParam ?
+                                                                  tr("Ok and Show Departure &Proc.") :
+                                                                  tr("Ok and Show Arrival/Approach &Proc."));
 
   if(!QueryManager::instance()->getQueriesGui()->getMapQuery()->hasDepartureProcedures(mapAirport) && departureParam)
     ui->buttonBoxCustomProc->button(QDialogButtonBox::Yes)->setDisabled(true);
@@ -118,9 +119,10 @@ void CustomProcedureDialog::doubleClicked()
 
 void CustomProcedureDialog::restoreState()
 {
-  atools::gui::WidgetState widgetState(departure ? lnm::CUSTOM_DEPARTURE_DIALOG : lnm::CUSTOM_APPROACH_DIALOG);
+  atools::gui::WidgetState state(departure ? lnm::CUSTOM_DEPARTURE_DIALOG : lnm::CUSTOM_APPROACH_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
   // Angle not saved on purpose
-  widgetState.restore({this, ui->doubleSpinBoxCustomProcDist, ui->spinBoxCustomProcAlt});
+  state.restore({this, ui->doubleSpinBoxCustomProcDist, ui->spinBoxCustomProcAlt});
 
   runwayTable->init();
   updateWidgets();
@@ -128,8 +130,9 @@ void CustomProcedureDialog::restoreState()
 
 void CustomProcedureDialog::saveState() const
 {
-  atools::gui::WidgetState widgetState(departure ? lnm::CUSTOM_DEPARTURE_DIALOG : lnm::CUSTOM_APPROACH_DIALOG);
-  widgetState.save({this, ui->doubleSpinBoxCustomProcDist, ui->spinBoxCustomProcAlt});
+  atools::gui::WidgetState state(departure ? lnm::CUSTOM_DEPARTURE_DIALOG : lnm::CUSTOM_APPROACH_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save({this, ui->doubleSpinBoxCustomProcDist, ui->spinBoxCustomProcAlt});
 }
 
 void CustomProcedureDialog::getSelected(map::MapRunway& runway, map::MapRunwayEnd& end, bool& airportSelected) const
@@ -238,7 +241,7 @@ void CustomProcedureDialog::updateWidgets()
         float angle = end.heading - runwayTable->getAirport().magvar + getLegOffsetAngle();
         ui->labelCustomProcAngle->setText(tr("Final course to runway %1 %2 is %3°M").
                                           arg(end.name,
-                                              atools::almostEqual(getLegOffsetAngle(), 0.f) ? QStringLiteral() : tr("with offset "),
+                                              atools::almostEqual(getLegOffsetAngle(), 0.f) ? QString() : tr("with offset "),
                                               QLocale().toString(angle, 'f', 0)));
       }
       else

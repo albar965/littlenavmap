@@ -43,7 +43,7 @@ using namespace stefanfrings;
 
 struct Host
 {
-  Host(QHostAddress addrParam, QString nameParam = QStringLiteral())
+  Host(QHostAddress addrParam, QString nameParam = QString())
     : addr(addrParam), name(nameParam)
   {
   }
@@ -382,5 +382,5 @@ QString WebController::hostName(const QHostAddress& hostAddr)
     return it->name;
   }
 
-  return QStringLiteral();
+  return QString();
 }

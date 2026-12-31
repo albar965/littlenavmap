@@ -196,15 +196,13 @@ public:
 
   /* Maximum entries stored in trail */
   int getMaxStoredTrailEntries() const;
+  int getStoredTrailEntries() const;
 
   /* Disconnect painter to avoid updates while no data is available */
   void preDatabaseLoad();
 
   /* Changes in options dialog */
   virtual void optionsChanged(const optc::OptionChangeFlags& changeFlags);
-
-  /* GUI style has changed */
-  void styleChanged();
 
   /* Update map */
   void postDatabaseLoad();

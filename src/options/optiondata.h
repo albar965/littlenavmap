@@ -151,7 +151,7 @@ public:
   }
 
   /* List of directories that excludes paths from being recognized as add-ons. Only for scenery database loading. */
-  const QStringList& getDatabaseAddonExclude() const
+  const QStringList& getDatabaseExcludeAddon() const
   {
     return databaseExcludeAddon;
   }
@@ -660,9 +660,9 @@ public:
     return displayTextSizeAirportMsa;
   }
 
-  int getMapNavTouchArea() const
+  int getMapNavTouchAreaSize() const
   {
-    return mapNavTouchArea;
+    return mapNavTouchAreaSize;
   }
 
   optsw::FlagsWeather getFlagsWeather() const
@@ -762,6 +762,11 @@ public:
     return displayThicknessAirspace;
   }
 
+  int getDisplayThicknessMora() const
+  {
+    return displayThicknessMora;
+  }
+
   int getDisplayTransparencyAirspace() const
   {
     return displayTransparencyAirspace;
@@ -795,8 +800,7 @@ private:
 
   OptionData();
   static OptionData& instanceInternal();
-
-  static void initUa();
+  static void initDefaultUserAgent();
 
   // Singleton instance
   static OptionData *optionData;
@@ -804,10 +808,9 @@ private:
   // Defines the defaults used for reset
   opts::Flags flags = opts::STARTUP_LOAD_KML | opts::STARTUP_LOAD_MAP_SETTINGS | opts::STARTUP_LOAD_ROUTE | opts::STARTUP_SHOW_LAST |
                       opts::GUI_CENTER_KML | opts::GUI_CENTER_ROUTE | opts::ROUTE_ALTITUDE_RULE | opts::CACHE_USE_ONLINE_ELEVATION |
-                      opts::STARTUP_LOAD_INFO | opts::STARTUP_LOAD_SEARCH | opts::STARTUP_LOAD_TRAIL | opts::STARTUP_SHOW_SPLASH |
+                      opts::STARTUP_LOAD_INFO | opts::STARTUP_LOAD_TRAIL | opts::STARTUP_SHOW_SPLASH |
                       opts::ONLINE_REMOVE_SHADOW | opts::ENABLE_TOOLTIPS_ALL | opts::ENABLE_TOOLTIPS_LINK | opts::STARTUP_LOAD_PERF |
-                      opts::GUI_AVOID_OVERWRITE_FLIGHTPLAN | opts::MAP_AIRSPACE_NO_MULT_Z | opts::GUI_FREETYPE_FONT_ENGINE |
-                      opts::MAP_TRAIL_GRADIENT;
+                      opts::GUI_AVOID_OVERWRITE_FLIGHTPLAN | opts::MAP_AIRSPACE_NO_MULT_Z | opts::MAP_TRAIL_GRADIENT;
 
   // Defines the defaults used for reset
   optsw::FlagsWeather flagsWeather = optsw::WEATHER_INFO_FS | optsw::WEATHER_INFO_ACTIVESKY | optsw::WEATHER_INFO_NOAA |
@@ -1044,7 +1047,7 @@ private:
   int displaySunShadingDimFactor = 40;
 
   // spinBoxSimMaxTrackPoints
-  int aircraftTrailMaxPoints = 20000;
+  int aircraftTrailMaxPoints = 5000;
 
   // spinBoxSimSaveTrackMinutes
   int aircraftTrailSaveMinutes = 5;
@@ -1110,10 +1113,13 @@ private:
   int displayTextSizeAirportMsa = 100;
 
   // spinBoxOptionsMapNavTouchscreenArea
-  int mapNavTouchArea = 10;
+  int mapNavTouchAreaSize = 10;
 
   // spinBoxOptionsDisplayThicknessAirspace
   int displayThicknessAirspace = 100;
+
+  // spinBoxOptionsDisplayThicknessMora
+  int displayThicknessMora = 100;
 
   // spinBoxOptionsDisplayTransparencyAirspace
   int displayTransparencyAirspace = 80;
@@ -1201,7 +1207,7 @@ private:
   QString userAgent;
 
   /* Make static to avoid compare when checking for option changes */
-  static QString userAgentRandom, userAgentDefault;
+  static QString userAgentDefault;
 
   /* Webserver values */
   QString webDocumentRoot;

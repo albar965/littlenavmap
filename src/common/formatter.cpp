@@ -17,6 +17,7 @@
 
 #include "common/formatter.h"
 
+#include "app/navapp.h"
 #include "atools.h"
 #include "common/mapinvalid.h"
 #include "fs/util/coordinates.h"
@@ -34,6 +35,7 @@
 #include <QLocale>
 #include <QRegularExpression>
 #include <QStringBuilder>
+#include <QTimeZone>
 
 namespace formatter {
 
@@ -49,6 +51,25 @@ QString formatMinutesHours(double timeHours)
     minutes = 0;
   }
   return QObject::tr("%L1:%L2").arg(hours).arg(minutes, 2, 10, QChar('0'));
+}
+
+QString formatTimeZoneTextShort(const QTimeZone& timezone, const QDateTime& offsetRefTime, const QString& separator)
+{
+  if(timezone.isValid())
+  {
+    QString timeZoneText;
+    const QString offset = formatter::formatTimeZoneOffset(timezone.offsetFromUtc(offsetRefTime));
+    QLocale::Territory territory = timezone.territory();
+    QString territoryStr = QLocale::territoryToString(territory);
+    if(territory != QLocale::AnyTerritory && !territoryStr.isEmpty() && territoryStr != QStringLiteral("Default"))
+      timeZoneText = atools::strJoin({territoryStr, offset}, separator);
+    else
+      timeZoneText = offset;
+
+    return timeZoneText;
+  }
+  else
+    return QObject::tr("Invalid time zone");
 }
 
 QString formatTimeZoneOffset(int seconds)
@@ -130,7 +151,7 @@ QString formatElapsed(const QElapsedTimer& timer)
   }
 }
 
-bool checkCoords(QString *message, const QString& text, atools::geo::Pos *pos)
+bool checkCoords(QString *message, const QString& text, bool country, atools::geo::Pos *pos)
 {
   bool hemisphere = false;
   atools::geo::Pos readPos = atools::fs::util::fromAnyFormat(text, &hemisphere);
@@ -150,13 +171,22 @@ bool checkCoords(QString *message, const QString& text, atools::geo::Pos *pos)
       if(coords.simplified() != text.simplified())
       {
         if(Unit::getUnitCoords() == opts::COORDS_LATY_LONX || Unit::getUnitCoords() == opts::COORDS_LONX_LATY)
-          *message = QObject::tr("Coordinates are valid: %1 (%2)").arg(coords, Unit::coords(readPos, opts::COORDS_DMS));
+          *message = QObject::tr("Valid: %1 (%2).").arg(coords, Unit::coords(readPos, opts::COORDS_DMS));
         else
-          *message = QObject::tr("Coordinates are valid: %1").arg(coords);
+          *message = QObject::tr("Valid: %1.").arg(coords);
       }
       else
         // Same as in line edit. No need to show again
-        *message = QObject::tr("Coordinates are valid.");
+        *message = QObject::tr("Valid.");
+
+      if(country)
+      {
+        const QString countryText = QLocale::territoryToString(NavApp::getTimeZone(readPos).territory());
+        if(!countryText.isEmpty() && countryText != QStringLiteral("Default"))
+          message->append(QObject::tr(" Country: %1").arg(countryText));
+        else
+          message->append(QObject::tr(" Not inside a country."));
+      }
     }
 
     return true;
@@ -168,14 +198,9 @@ bool checkCoords(QString *message, const QString& text, atools::geo::Pos *pos)
   return false;
 }
 
-bool checkCoordinates(const QString& text, atools::geo::Pos *pos)
+bool checkCoordinates(QString *message, const QString& text, bool country, atools::geo::Pos *pos)
 {
-  return checkCoords(nullptr, text, pos);
-}
-
-bool checkCoordinates(QString& message, const QString& text, atools::geo::Pos *pos)
-{
-  return checkCoords(&message, text, pos);
+  return checkCoords(message, text, country, pos);
 }
 
 QString yearVariant(QString dateTimeFormat)
@@ -256,7 +281,9 @@ QDateTime readDateTime(QString str)
 
 QString windInformationTailHead(float headWindKts, bool addUnit, bool simple)
 {
+#ifdef DEBUG_INFORMATION_WIND
   qDebug() << Q_FUNC_INFO << "simple" << simple;
+#endif
   if(std::abs(headWindKts) >= 1.0f)
   {
     QString windPtr;
@@ -268,12 +295,14 @@ QString windInformationTailHead(float headWindKts, bool addUnit, bool simple)
       windPtr += TextPointer::getWindPointerSouth(simple); // Headwind
     return QObject::tr(" %1").arg(windPtr);
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString windInformationCross(float crossWindKts, bool addUnit, bool simple)
 {
+#ifdef DEBUG_INFORMATION_WIND
   qDebug() << Q_FUNC_INFO << "simple" << simple;
+#endif
   QString windPtr;
   if(std::abs(crossWindKts) >= 0.5f) // Rounded up to 1
   {
@@ -353,7 +382,7 @@ QString courseText(float magCourse, float trueCourse, bool magBold, bool magBig,
   if(atools::almostEqual(magCourse, trueCourse, 1.5f))
   {
     if(magStr.isEmpty())
-      return QStringLiteral();
+      return QString();
 
     // Values are close - display only magnetic
     return QObject::tr("%1%2°M%3").arg(style, magStr, styleEnd);
@@ -368,7 +397,7 @@ QString courseText(float magCourse, float trueCourse, bool magBold, bool magBig,
 
       // Values differ and both are valid - display magnetic and true
       return QObject::tr("%1%2°M%3,%4%5%6°T%7").
-             arg(style, magStr, styleEnd, narrow ? QStringLiteral() : QObject::tr(" ", "Separator for mag/true course text")).
+             arg(style, magStr, styleEnd, narrow ? QString() : QObject::tr(" ", "Separator for mag/true course text")).
              arg(small).arg(trueStr).arg(smallEnd);
     }
     else if(!magStr.isEmpty())
@@ -378,7 +407,7 @@ QString courseText(float magCourse, float trueCourse, bool magBold, bool magBig,
       // Only true value is valid
       return QObject::tr("%1%2°T%3").arg(style, trueStr, styleEnd);
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString courseTextNarrow(float magCourse, float trueCourse)
@@ -436,14 +465,22 @@ QString directionStr(float directionDeg)
   return windDirStr;
 }
 
-QString formatDateTimeShortTz(const QDateTime& datetime)
+QString timezoneName(const QDateTime& datetime)
 {
-  return QObject::tr("%1 %2").arg(QLocale().toString(datetime, QLocale::ShortFormat), datetime.timeZoneAbbreviation());
+  if(datetime.offsetFromUtc() == 0)
+    return QObject::tr("UTC");
+  else
+    return formatTimeZoneOffset(datetime.offsetFromUtc());
 }
 
-QString formatTimeShortTz(const QDateTime& datetime)
+QString dateTimeShortTimezone(const QDateTime& datetime)
 {
-  return QObject::tr("%1 %2").arg(QLocale().toString(datetime.time(), QLocale::ShortFormat), datetime.timeZoneAbbreviation());
+  return QObject::tr("%1 %2").arg(QLocale().toString(datetime, QLocale::ShortFormat), timezoneName(datetime));
+}
+
+QString timeShortTimezone(const QDateTime& datetime)
+{
+  return QObject::tr("%1 %2").arg(QLocale().toString(datetime.time(), QLocale::ShortFormat), timezoneName(datetime));
 }
 
 } // namespace formatter

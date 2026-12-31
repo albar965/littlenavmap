@@ -20,6 +20,7 @@
 
 #include "gui/application.h"
 
+#include "app/navappsafemode.h"
 #include "common/mapflags.h"
 #include "fs/fspaths.h"
 
@@ -65,6 +66,8 @@ class QAction;
 class QTimeZone;
 
 class FileCheck;
+
+class QMenu;
 namespace map {
 struct MapAirport;
 }
@@ -240,7 +243,8 @@ public:
   /* Currently selected simulator database */
   static atools::fs::FsPaths::SimulatorType getCurrentSimulatorDb();
   static bool isAirportDatabaseXPlane(bool navdata);
-  static bool isDatabaseXPlane();
+  static bool isDatabaseAnyXPlane();
+  static bool isDatabaseAnyMsfs();
   static QString getCurrentSimulatorBasePath();
   static QString getSimulatorBasePath(atools::fs::FsPaths::SimulatorType type);
   static QString getSimulatorBasePathBest(const QList<atools::fs::FsPaths::SimulatorType>& types);
@@ -254,9 +258,10 @@ public:
   static bool hasXplane12Simulator();
 
   /* Selected navdatabase in menu */
-  static bool isNavdataAll();
-  static bool isNavdataOff();
-  static bool isNavdataMixed();
+  static bool isNavDataAll();
+  static bool isNavDataOff();
+  static bool isNavDataMixed();
+  static bool isNavDataAuto();
 
   static OptionsDialog *getOptionsDialog();
 
@@ -271,7 +276,8 @@ public:
   static bool hasSidStarInDatabase();
   static bool hasRouteTypeInDatabase();
   static bool hasDataInDatabase();
-  static bool hasDataInSimDatabase();
+  static bool hasAirportsInSimDatabase();
+  static bool hasWaypointsInSimDatabase();
 
   static void logDatabaseMeta();
 
@@ -315,6 +321,9 @@ public:
   static MainWindow *getMainWindow();
   static void registerDialogInDockHandler(QDialog *dialog);
   static void unregisterDialogInDockHandler(QDialog *dialog);
+  static void applyStyleSheet(QWidget *parentWidget);
+  static void applyStyleSheetMenu(QMenu *menu);
+
   static QList<QAction *> getMainWindowActions();
   static StatusBar *getStatusBar();
 
@@ -345,6 +354,8 @@ public:
 
   static QString getDatabaseAiracCycleSim();
   static QString getDatabaseAiracCycleNav();
+  static QString getDatabaseSourceSim();
+  static QString getDatabaseSourceNav();
 
   /* True if online data and ATC centers are available */
   static bool hasOnlineData();
@@ -356,6 +367,7 @@ public:
   static const AircraftTrail& getAircraftTrail();
 
   static int getMaxStoredTrailEntries();
+  static int getStoredTrailEntries();
 
   static const AircraftTrail& getAircraftTrailLogbook();
   static void deleteAircraftTrailLogbook();
@@ -391,7 +403,7 @@ public:
 
   static atools::fs::common::MoraReader *getMoraReader();
 
-  static const atools::timezone::TimeZoneManager *getTimeZoneManager();
+  static atools::timezone::TimeZoneManager *getTimeZoneManager();
   static QTimeZone getTimeZone(const atools::geo::Pos& position);
 
   /* Time from either simulator if connected or current time */
@@ -459,10 +471,24 @@ public:
   /* Get all valid files passed on the command line */
   static const FileCheck *getCommandLineFiles();
 
+  /* User decided to skip loading of files due to earlier crash or a total reset of all settings. */
+  static bool isSafeModeFlagSet(safemode::SafeModeFlag flag)
+  {
+    return safeModeFlags.testFlag(safemode::SAFE_MODE_ALL) || safeModeFlags.testFlag(flag);
+  }
+
 private:
   static void initApplication();
   static void readMagDecFromDatabase();
   static void getReportFiles(QStringList& crashReportFiles, QString& reportFilename, bool issueReport);
+
+  /* Creates a lock file and shows a warning dialog if this is already present from a former crash.
+   * Sets safe mode if user chooses to skip file loading.
+   * Always creates a crash report in case of previous unsafe exit.
+   * Specific version for LNM. */
+  static void recordStartAndDetectCrashNav(QWidget *parent, const QString& lockFileParam, const QString& crashReportFile,
+                                           const QStringList& filenames, const QString& helpOnlineUrl, const QString& helpDocument,
+                                           const QString& helpLanguageOnline);
 
   /* Database query helpers and caches */
   static ElevationProvider *elevationProvider;
@@ -505,6 +531,8 @@ private:
   static bool loadingDatabase;
   static bool closeCalled;
   static bool mainWindowVisible;
+
+  static safemode::SafeModeFlags safeModeFlags;
 };
 
 #endif // NAVAPPLICATION_H

@@ -155,6 +155,8 @@ public:
                                     const QString& suffix);
   void getParkingByName(QList<map::MapParking>& parkings, int airportId, const QString& name, const atools::geo::Pos& sortByDistancePos);
 
+  QString parkingNameForSize(const map::MapParking& parking, const QFontMetrics& metrics, float width, bool fast);
+
   /*
    * Get a start position of an airport (runway, helipad and water)
    * @param start result
@@ -242,6 +244,15 @@ private:
   /* Create and prepare all queries */
   void deInitQueries();
 
+  /* Replace or erase parking keywords */
+  QString parkingReplaceKeywords(QString parkingName, bool erase);
+
+  /* Remove space between prefix and digits */
+  QString parkingCompressDigits(const QString& parkingName);
+
+  /* Extract a single number */
+  QString parkingExtractNumber(const QString& parkingName);
+
   const map::MapResultIndex *nearestProcAirportsInternal(const atools::geo::Pos& pos, const QString& ident, float distanceNm);
 
   const QList<map::MapAirport> *fetchAirports(const Marble::GeoDataLatLonBox& rect, atools::sql::SqlQuery *query, bool reverse,
@@ -283,6 +294,9 @@ private:
   QCache<int, map::MapAirport> airportIdCache, airportFuzzyIdCache;
 
   QCache<NearestCacheKeyPosIdentDist, map::MapResultIndex> nearestAirportObjectCache, nearestAirportProcCache;
+
+  /* Maps full name and length to shortened name */
+  QCache<std::pair<int, QString>, QString> parkingNamesCache;
 
   QSet<QString> airportsWithProceduresIdent, airportsWithProceduresIata;
 

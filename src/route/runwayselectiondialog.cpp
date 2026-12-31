@@ -70,9 +70,11 @@ void RunwaySelectionDialog::doubleClicked()
 
 void RunwaySelectionDialog::restoreState()
 {
-  atools::gui::WidgetState widgetState(lnm::RUNWAY_SELECTION_DIALOG);
+  atools::gui::WidgetState state(lnm::RUNWAY_SELECTION_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+
   // Angle not saved on purpose
-  widgetState.restore(this);
+  state.restore(this);
 
   runwayTable->init();
   updateWidgets();
@@ -80,8 +82,9 @@ void RunwaySelectionDialog::restoreState()
 
 void RunwaySelectionDialog::saveState() const
 {
-  atools::gui::WidgetState widgetState(lnm::RUNWAY_SELECTION_DIALOG);
-  widgetState.save(this);
+  atools::gui::WidgetState state(lnm::RUNWAY_SELECTION_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save(this);
 }
 
 QString RunwaySelectionDialog::getSelectedName() const

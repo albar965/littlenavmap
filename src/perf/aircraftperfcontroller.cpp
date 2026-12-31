@@ -410,6 +410,8 @@ bool AircraftPerfController::save()
     bool retval = true;
     try
     {
+      perf->setMetadata(NavApp::getDatabaseSourceSim(), NavApp::getDatabaseAiracCycleSim(),
+                        NavApp::getDatabaseSourceNav(), NavApp::getDatabaseAiracCycleNav());
       perf->saveXml(currentFilename);
       fileHistory->addFile(currentFilename);
       changed = false;
@@ -472,23 +474,11 @@ bool AircraftPerfController::saveAsStr(const QString& string) const
   return retval;
 }
 
-QString AircraftPerfController::saveAsFileDialog(const QString& filepath, bool *oldFormat) const
+QString AircraftPerfController::saveAsFileDialog(const QString& filepath) const
 {
-  QString nameFilter;
-
-  if(oldFormat != nullptr)
-    nameFilter = tr("Aircraft Performance Files %1;;Aircraft Performance Files old Format %2;;All Files (*)").
-                 arg(lnm::FILE_PATTERN_AIRCRAFT_PERF).arg(lnm::FILE_PATTERN_AIRCRAFT_PERF_INI);
-  else
-    nameFilter = tr("Aircraft Performance Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_AIRCRAFT_PERF);
-
-  int nameFilterIndex = 0;
   QString file = atools::gui::Dialog(mainWindow).saveFileDialog(
-    tr("Save Aircraft Performance File"), nameFilter, "lnmperf", "AircraftPerformance/",
-    QStringLiteral(), filepath, false /* dontComfirmOverwrite */, false /* autoNumberFilename */, &nameFilterIndex);
-
-  if(oldFormat != nullptr)
-    *oldFormat = nameFilterIndex == 1;
+    tr("Save Aircraft Performance File"), tr("Aircraft Performance Files %1;;All Files (*)").arg(lnm::FILE_PATTERN_AIRCRAFT_PERF),
+    "lnmperf", "AircraftPerformance/", QString(), filepath, false /* dontComfirmOverwrite */, false /* autoNumberFilename */);
 
   return file;
 }
@@ -508,17 +498,15 @@ bool AircraftPerfController::saveAs()
 
   try
   {
-    bool oldFormat = false;
     QString perfFile = saveAsFileDialog(currentFilename.isEmpty() ?
                                         atools::cleanFilename(perf->getName()) % ".lnmperf" :
-                                        QFileInfo(currentFilename).fileName(), &oldFormat);
+                                        QFileInfo(currentFilename).fileName());
     if(!perfFile.isEmpty())
     {
       currentFilename = perfFile;
-      if(oldFormat)
-        perf->saveIni(perfFile);
-      else
-        perf->saveXml(perfFile);
+      perf->setMetadata(NavApp::getDatabaseSourceSim(), NavApp::getDatabaseAiracCycleSim(),
+                        NavApp::getDatabaseSourceNav(), NavApp::getDatabaseAiracCycleNav());
+      perf->saveXml(perfFile);
       changed = false;
       retval = true;
       fileHistory->addFile(perfFile);
@@ -717,6 +705,9 @@ void AircraftPerfController::connectAllSlots()
 
 void AircraftPerfController::updateTabTiltle()
 {
+  if(NavApp::getRouteTabHandler() == nullptr)
+    return;
+
   Ui::MainWindow *ui = NavApp::getMainUi();
   int idx = NavApp::getRouteTabHandler()->getIndexForId(rc::AIRCRAFT);
   if(idx != -1)
@@ -727,7 +718,7 @@ void AircraftPerfController::updateTabTiltle()
         ui->tabWidgetRoute->setTabText(idx, ui->tabWidgetRoute->tabText(idx) % tr(" *"));
     }
     else
-      ui->tabWidgetRoute->setTabText(idx, ui->tabWidgetRoute->tabText(idx).replace(tr(" *"), QStringLiteral()));
+      ui->tabWidgetRoute->setTabText(idx, ui->tabWidgetRoute->tabText(idx).replace(tr(" *"), QString()));
   }
 }
 
@@ -756,6 +747,9 @@ void AircraftPerfController::updateReport()
 {
   errorTooltips.clear();
 
+  if(NavApp::getRouteTabHandler() == nullptr)
+    return;
+
   Ui::MainWindow *ui = NavApp::getMainUi();
   HtmlBuilder html(true /* backgroundColorUsed */, NavApp::isGuiStyleDark());
 
@@ -766,42 +760,32 @@ void AircraftPerfController::updateReport()
 
     // Icon, name and aircraft type =======================================================
     QStringList headerList({perf->getName(), perf->getAircraftType(), perf->getSimulator()});
-    headerList.removeAll(QStringLiteral());
+    headerList.removeAll(QString());
     QString header = headerList.join(tr(" - "));
 
     if(!header.isEmpty())
-    {
-      html.img(QIcon(":/littlenavmap/resources/icons/aircraftperf.svg"), QStringLiteral(), QStringLiteral(), QSize(symbolSize, symbolSize));
-      html.nbsp().nbsp();
-
-      html.text(header, ahtml::BOLD | ahtml::BIG);
-    }
+      html.imgText(QStringLiteral(":/littlenavmap/resources/icons/aircraftperf.svg"), QSize(symbolSize, symbolSize), header,
+                   ahtml::BOLD | ahtml::BIG);
 
     // Display fuel estimates ==========================================================
     const RouteAltitude& altitudeLegs = NavApp::getAltitudeLegs();
-    if(NavApp::getRouteConst().isEmpty())
-      html.p().
-      warning(tr("No Flight Plan.")).
-      pEnd();
+    const Route& route = NavApp::getRouteConst();
+    if(route.isEmpty())
+      html.p().warning(tr("No Flight Plan.")).pEnd();
+    else if(!route.isComplete())
+      html.p().warning(tr("Cannot calculate fuel report. Flight Plan not complete.")).pEnd();
     else if(altitudeLegs.isEmpty())
-      html.p().
-      warning(tr("Cannot calculate fuel report.")).br().
-      warning(tr("Invalid Flight Plan.")).
-      pEnd();
+      html.p().warning(tr("Cannot calculate fuel report. Invalid Flight Plan.")).pEnd();
     else if(altitudeLegs.hasUnflyableLegs())
-      html.p().
-      warning(tr("Cannot calculate fuel report.")).br().
-      warning(tr("Flight plan has unflyable legs where head wind is larger than cruise speed.")).
-      pEnd();
+      html.p().warning(tr("Cannot calculate fuel report.")).br().
+      warning(tr("Flight plan has unflyable legs where head wind is larger than cruise speed.")).pEnd();
     else if(!altitudeLegs.isValidProfile())
-      html.p().
-      warning(tr("Cannot calculate fuel report.")).br().
+      html.p().warning(tr("Cannot calculate fuel report.")).br().
       warning(tr("Possible reasons:<br/>"
                  "- The flight plan is too short or the cruise altitude is too high.<br/>"
                  "- Climb and descent speeds in the aircraft performance data are too low.<br/>"
                  "- Departure or destination airport elevation is above cruise altitude.<br/>"
-                 "- Cruise altitude violates one or more procedure altitude restrictions.")).
-      pEnd();
+                 "- Cruise altitude violates one or more procedure altitude restrictions.")).pEnd();
   }
 
   // Fuel reports prints all or a part of it depending on valid altitude legs
@@ -863,6 +847,9 @@ void AircraftPerfController::updateReportCurrent()
 {
   Ui::MainWindow *ui = NavApp::getMainUi();
 
+  if(NavApp::getRouteTabHandler() == nullptr)
+    return;
+
   if(NavApp::getRouteTabHandler()->getCurrentTabId() == rc::COLLECTION && ui->dockWidgetRoute->isVisible())
   {
     // Write HTML report ================================================================
@@ -872,17 +859,14 @@ void AircraftPerfController::updateReportCurrent()
     atools::fs::perf::FlightSegment segment = perfHandler->getCurrentFlightSegment();
 
     // Icon, name and aircraft type =======================================================
-    html.img(QIcon(":/littlenavmap/resources/icons/aircraftperf.svg"), QStringLiteral(), QStringLiteral(),
-             QSize(symbolSize, symbolSize));
-    html.nbsp().nbsp();
-
     QStringList header({curPerfLbs.getName(), curPerfLbs.getAircraftType(), curPerfLbs.getSimulator()});
-    header.removeAll(QStringLiteral());
+    header.removeAll(QString());
 
-    if(!header.isEmpty())
-      html.text(header.join(tr(" - ")), ahtml::BOLD | ahtml::BIG);
-    else
-      html.text(tr("Unknown Aircraft"), ahtml::BOLD | ahtml::BIG);
+    if(header.isEmpty())
+      header.append(tr("Unknown Aircraft"));
+
+    html.imgText(QStringLiteral(":/littlenavmap/resources/icons/aircraftperf.svg"), QSize(symbolSize, symbolSize), header.join(tr(" - ")),
+                 ahtml::BOLD | ahtml::BIG);
 
     FuelTool ft(curPerfLbs);
 
@@ -901,9 +885,12 @@ void AircraftPerfController::updateReportCurrent()
 
       html.p().b(tr("Aircraft")).pEnd();
       html.table();
-      html.row2(tr("Current flight segment: "), perfHandler->getCurrentFlightSegmentString() %
-                (perfHandler->isFinished() ? tr(", <b>Finished.</b>") : QStringLiteral()), ahtml::NO_ENTITIES);
-      html.row2If(tr("Aircraft status: "), perfHandler->getAircraftStatusTexts().join(tr(", ")));
+      html.row2(tr("Flight segment:"), perfHandler->getCurrentFlightSegmentString() %
+                (perfHandler->isFinished() ? tr(", <b>Finished.</b>") : QString()), ahtml::NO_ENTITIES);
+
+      if(!perfHandler->isFinished())
+        html.row2If(tr("Aircraft status:"), perfHandler->getAircraftStatusTexts().join(tr(", ")));
+
       html.tableEnd();
       html.pEnd();
     }
@@ -915,8 +902,12 @@ void AircraftPerfController::updateReportCurrent()
       html.p().b(tr("Fuel")).pEnd();
       html.table();
       html.row2(tr("Fuel Type:"), curPerfLbs.isAvgas() ? tr("Avgas") : tr("Jetfuel"));
-      html.row2(tr("Total Fuel Consumed:"), ft.weightVolLocal(perfHandler->getTotalFuelConsumedLbs()));
-      html.row2(tr("Taxi Fuel:"), ft.weightVolLocal(curPerfLbs.getTaxiFuel()));
+
+      html.row2(tr("Total Fuel Consumed:"), perfHandler->getTotalFuelConsumedLbs() >= 0.f ?
+                ft.weightVolLocal(perfHandler->getTotalFuelConsumedLbs()) : tr("—"));
+
+      html.row2(tr("Taxi Fuel:"), curPerfLbs.getTaxiFuel() >= 0.f ? ft.weightVolLocal(curPerfLbs.getTaxiFuel()) : tr("—"));
+
       html.tableEnd();
     }
 
@@ -1215,7 +1206,7 @@ void AircraftPerfController::fuelReport(atools::util::HtmlBuilder& html, bool pr
     if(blockFuel > 0.f && valid)
     {
       QString percent = perf->getUsableFuel() > 1.f ? tr("<br/><b>%1 % of usable Fuel</b>").
-                        arg(100.f / perf->getUsableFuel() * blockFuel, 0, 'f', 0) : QStringLiteral();
+                        arg(100.f / perf->getUsableFuel() * blockFuel, 0, 'f', 0) : QString();
 
       QString block = HtmlBuilder::textStr(ft.weightVolLocalOther(blockFuel, true /* bold */),
                                            ahtml::BIG | ahtml::BOLD | ahtml::NO_ENTITIES);
@@ -1286,7 +1277,7 @@ void AircraftPerfController::fuelReport(atools::util::HtmlBuilder& html, bool pr
     if(print && !perf->getDescription().isEmpty())
     {
       html.p().b(tr("Remarks")).pEnd();
-      html.table(1).row2(QStringLiteral(), perf->getDescription()).tableEnd();
+      html.table(1).row2(QString(), perf->getDescription()).tableEnd();
     }
   }
 }
@@ -1379,7 +1370,7 @@ void AircraftPerfController::saveState() const
 
   try
   {
-    perfHandler->saveCollected(atools::settings::Settings::getConfigFilename(lnm::PERF_COLLECTED_SUFFIX));
+    perfHandler->saveState(atools::settings::Settings::getConfigFilename(lnm::PERF_COLLECTED_SUFFIX), lnm::AIRCRAFT_PERF_PREFIX);
   }
   catch(atools::Exception& e)
   {
@@ -1410,7 +1401,7 @@ void AircraftPerfController::restoreState()
   fileHistory->restoreState();
 
   // Load last used performance file or the one passed on the command line
-  if(!atools::gui::Application::isSafeMode())
+  if(!NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_ROUTE_PERF_TRAIL))
   {
     const FileCheck *files = NavApp::getCommandLineFiles();
     QString perfFile = files->getAircraftPerfFile();
@@ -1430,30 +1421,23 @@ void AircraftPerfController::restoreState()
 
   Ui::MainWindow *ui = NavApp::getMainUi();
   atools::gui::WidgetState state(lnm::AIRCRAFT_PERF_WIDGETS, false /* visibility */, true /* blockSignals */);
-  state.restore({ui->spinBoxAircraftPerformanceWindSpeed,
-                 ui->spinBoxAircraftPerformanceWindDirection,
+  state.restore({ui->spinBoxAircraftPerformanceWindSpeed, ui->spinBoxAircraftPerformanceWindDirection,
                  ui->spinBoxAircraftPerformanceWindAlt});
 
-  perfHandler->setCruiseAltitude(cruiseAlt());
-  perfHandler->start();
-
-  if(!atools::gui::Application::isSafeMode())
+  if(!NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_ROUTE_PERF_TRAIL))
   {
-    QString defaultFilename = atools::settings::Settings::getConfigFilename(lnm::PERF_COLLECTED_SUFFIX);
-    if(atools::checkFile(Q_FUNC_INFO, defaultFilename))
+    try
     {
-      try
-      {
-        perfHandler->restoreCollected(defaultFilename);
-      }
-      catch(atools::Exception& e)
-      {
-        atools::gui::ErrorHandler(mainWindow).handleException(e);
-      }
-      catch(...)
-      {
-        atools::gui::ErrorHandler(mainWindow).handleUnknownException();
-      }
+      perfHandler->restoreState(atools::settings::Settings::getConfigFilename(lnm::PERF_COLLECTED_SUFFIX), lnm::AIRCRAFT_PERF_PREFIX);
+      perfHandler->setCruiseAltitude(cruiseAlt());
+    }
+    catch(atools::Exception& e)
+    {
+      atools::gui::ErrorHandler(mainWindow).handleException(e);
+    }
+    catch(...)
+    {
+      atools::gui::ErrorHandler(mainWindow).handleUnknownException();
     }
   }
 
@@ -1470,18 +1454,26 @@ void AircraftPerfController::optionsChanged(const optc::OptionChangeFlags& chang
   linkTooltipHandler->setShowTooltips(OptionData::instance().getFlags().testFlag(opts::ENABLE_TOOLTIPS_LINK));
 
   if(changeFlags.testFlag(optc::OPTION_CHANGE_TEXT_SIZES) || changeFlags.testFlag(optc::OPTION_CHANGE_UI_FONT))
-  {
-    int sizePercent = OptionData::instance().getGuiPerfReportTextSize();
-    Ui::MainWindow *ui = NavApp::getMainUi();
-    atools::gui::setWidgetFontSize(ui->textBrowserAircraftPerformanceReport, sizePercent);
-    atools::gui::setWidgetFontSize(ui->textBrowserAircraftPerformanceCurrent, sizePercent);
-
-    symbolSize = ui->textBrowserAircraftPerformanceReport->fontMetrics().height() * 4 / 3;
-  }
+    updateTextBrowserFontSizes();
 
   updateActionStates();
   updateReport();
   updateReportCurrent();
+}
+
+void AircraftPerfController::fontChanged()
+{
+  updateTextBrowserFontSizes();
+}
+
+void AircraftPerfController::updateTextBrowserFontSizes()
+{
+  int sizePercent = OptionData::instance().getGuiPerfReportTextSize();
+  Ui::MainWindow *ui = NavApp::getMainUi();
+  atools::gui::setWidgetFontSize(ui->textBrowserAircraftPerformanceReport, sizePercent);
+  atools::gui::setWidgetFontSize(ui->textBrowserAircraftPerformanceCurrent, sizePercent);
+
+  symbolSize = ui->textBrowserAircraftPerformanceReport->fontMetrics().height() * 4 / 3;
 }
 
 void AircraftPerfController::connectedToSimulator()
@@ -1575,7 +1567,7 @@ void AircraftPerfController::windChangedDelayed()
 void AircraftPerfController::noPerfLoaded()
 {
   // Invalidate performance file after an error - state "none loaded"
-  perf->resetToDefault(QStringLiteral());
+  perf->resetToDefault(QString());
   changed = false;
   currentFilename.clear();
 }

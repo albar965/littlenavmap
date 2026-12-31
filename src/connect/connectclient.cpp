@@ -57,7 +57,7 @@ ConnectClient::ConnectClient(QWidget *parent)
   : QObject(parent), metarIdentCache(WEATHER_TIMEOUT_FS_SECS), parentWidget(parent), notAvailableStations(NOT_AVAILABLE_TIMEOUT_FS_SECS),
 
   // VERSION_NUMBER_TODO update minimum Xpconnect version
-  minimumXpconnectVersion("1.2.2")
+  minimumXpconnectVersion("1.4.3.beta")
 {
   // Create global context to load and unload DLLs
   activationContext = new atools::win::ActivationContext;
@@ -65,7 +65,7 @@ ConnectClient::ConnectClient(QWidget *parent)
   atools::settings::Settings& settings = atools::settings::Settings::instance();
   verbose = settings.getAndStoreValue(lnm::OPTIONS_CONNECTCLIENT_DEBUG, false).toBool();
 
-  errorMessageBox = new QMessageBox(QMessageBox::Critical, QCoreApplication::applicationName(), QStringLiteral(), QMessageBox::Ok,
+  errorMessageBox = new QMessageBox(QMessageBox::Critical, QCoreApplication::applicationName(), QString(), QMessageBox::Ok,
                                     parentWidget);
   errorMessageBox->setWindowFlag(Qt::WindowContextHelpButtonHint, false);
   errorMessageBox->setWindowModality(Qt::ApplicationModal);
@@ -219,7 +219,7 @@ QString ConnectClient::simName() const
 
 #endif
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString ConnectClient::simShortName() const
@@ -242,7 +242,7 @@ QString ConnectClient::simShortName() const
 #endif
     }
   }
-  return QStringLiteral();
+  return QString();
 }
 
 void ConnectClient::connectedToSimulatorDirect()
@@ -275,10 +275,10 @@ void ConnectClient::disconnectedFromSimulatorDirect()
   showTerminalError();
 
   // Try to reconnect if it was not unlinked by using the disconnect button
-  if(!errorState && connectDialog->isAutoConnect() && connectDialog->isAnyConnectDirect() && !manualDisconnect && !simconnectPaused)
-    connectInternal();
-  else
-    statusBar->setConnectionStatusMessageText(tr("Disconnected"), tr("Disconnected from local flight simulator."));
+  // if(!errorState && connectDialog->isAutoConnect() && connectDialog->isAnyConnectDirect() && !manualDisconnect && !simconnectPaused)
+  // connectInternal();
+  // else
+  statusBar->setConnectionStatusMessageText(tr("Disconnected"), tr("Disconnected from local flight simulator."));
   connectDialog->setConnected(isConnected());
 
   metarIdentCache.clear();
@@ -297,9 +297,11 @@ void ConnectClient::disconnectedFromSimulatorDirect()
   manualDisconnect = false;
 }
 
-/* Posts data received directly from simconnect or the socket and caches any metar reports */
 void ConnectClient::postSimConnectData(atools::fs::sc::SimConnectData dataPacket)
 {
+  if(NavApp::isShuttingDown())
+    return;
+
   if(dataPacket.getStatus() == atools::fs::sc::OK)
   {
     // Check for empty weather replies or metar replys. Aircraft is not valid in this case.
@@ -324,16 +326,17 @@ void ConnectClient::postSimConnectData(atools::fs::sc::SimConnectData dataPacket
       // Modify AI aircraft and set shadow flag if a online network aircraft is registered as shadowed in the index
       NavApp::getOnlinedataController()->updateAircraftShadowState(dataPacket);
 
-      if(userAircraft.isFullyValid() && userAircraft.isAnyXplane())
+      if(userAircraft.isAnyXplane() && userAircraft.isValid())
       {
-        int localDateDays;
-        float localTimeSec, zuluTimeSec;
-        userAircraft.getXPlaneDate(localDateDays, localTimeSec, zuluTimeSec);
+        int localDateDays, utcDateDays;
+        float localTimeSec, utcTimeSec;
+        userAircraft.getXPlaneDate(localDateDays, localTimeSec, utcDateDays, utcTimeSec);
+
         if(localDateDays != atools::fs::sc::SC_INVALID_INT)
         {
           QDateTime datetimeLocal, datetimeUtc;
-          NavApp::getTimeZoneManager()->correctDateLocal(datetimeLocal, datetimeUtc, localDateDays, localTimeSec, zuluTimeSec,
-                                                         userAircraft.getPosition().getLonX(), userAircraft.getPosition().getLatY());
+          atools::buildDateUtcAndLocal(datetimeLocal, datetimeUtc, localDateDays, localTimeSec, utcDateDays, utcTimeSec,
+                                       userAircraft.getPosition().getLonX());
           userAircraft.setDateTime(datetimeLocal, datetimeUtc);
         }
       }
@@ -483,7 +486,6 @@ void ConnectClient::postSimConnectData(atools::fs::sc::SimConnectData dataPacket
     disconnectClicked();
     handleError(status, statusText, xplane, network);
   }
-
 }
 
 void ConnectClient::handleError(atools::fs::sc::SimConnectStatus status, const QString& error, bool xplane, bool network)
@@ -529,7 +531,7 @@ void ConnectClient::statusPosted(atools::fs::sc::SimConnectStatus status, QStrin
   if(status != atools::fs::sc::OK)
     handleError(status, statusText, dataReader->isXplaneHandler(), isNetworkConnect());
   else
-    NavApp::getStatusBar()->setConnectionStatusMessageText(QStringLiteral(), statusText);
+    NavApp::getStatusBar()->setConnectionStatusMessageText(QString(), statusText);
 }
 
 void ConnectClient::saveState() const
@@ -744,24 +746,24 @@ void ConnectClient::showXpconnectVersionWarning(const QString& xpconnectVersion)
     message = tr("<p>You are using an outdated version of the X-Plane Little Xpconnect plugin.<br/>"
                  "Minimum recommended version is \"%1\".</p>"
                  "<p>It is recommended to remove the old plugin and "
-                   "install the included Little Xpconnect in the X-Plane directory \"plugins\".</p>").
+                   "install the plugin using the function \"Install Little Xpconnect in X-Plane Plugins\" in menu \"Tools\".</p>").
               arg(minimumXpconnectVersion.getVersionString());
   else
     message = tr("<p>You are using an outdated version \"%1\" of the X-Plane Little Xpconnect plugin.<br/>"
                  "Minimum recommended version is \"%2\".<p>"
                  "<p>It is recommended to remove the old plugin and "
-                   "install the included Little Xpconnect in X-Plane directory \"plugins\".</p>").
+                   "install the plugin using the function \"Install Little Xpconnect in X-Plane Plugins\" in menu \"Tools\".</p>").
               arg(xpconnectVersion, minimumXpconnectVersion.getVersionString());
 
   atools::gui::DialogButtonList buttonList =
   {
-    atools::gui::DialogButton(QStringLiteral(), QMessageBox::Ok),
+    atools::gui::DialogButton(QString(), QMessageBox::Ok),
     atools::gui::DialogButton(tr("&Install Now ..."), QMessageBox::Save),
-    atools::gui::DialogButton(QStringLiteral(), QMessageBox::Help)
+    atools::gui::DialogButton(QString(), QMessageBox::Help)
   };
 
-  int retval = atools::gui::Dialog(parentWidget).showQuestionMsgBox(QStringLiteral(), message,
-                                                                    QStringLiteral(), buttonList, QMessageBox::Ok, QMessageBox::Help);
+  int retval = atools::gui::Dialog(parentWidget).showQuestionMsgBox(QString(), message,
+                                                                    QString(), buttonList, QMessageBox::Ok, QMessageBox::Help);
 
   if(retval == QMessageBox::Help)
     atools::gui::HelpHandler::openHelpUrlWeb(parentWidget, lnm::helpOnlineUrl + "XPCONNECT.html", lnm::helpLanguageOnline());
@@ -796,7 +798,12 @@ void ConnectClient::connectInternal()
     qDebug() << Q_FUNC_INFO << "Starting direct connection";
 
     // Datareader has its own reconnect mechanism
-    dataReader->setHandler(handlerByDialogSettings());
+    atools::fs::sc::ConnectHandler *handler = handlerByDialogSettings();
+
+    // if(dataReader->getHandler() != handler)
+    // disconnectClicked();
+
+    dataReader->setHandler(handler);
 
     if(isXpConnect())
       dataReader->setReconnectRateSec(directReconnectXpSec);
@@ -816,14 +823,18 @@ void ConnectClient::connectInternal()
                                                 tr("Too many errors when trying to connect to simulator (%1).").arg(simName()));
     else
     {
-      dataReader->start();
       statusBar->setConnectionStatusMessageText(tr("Connecting (%1) ...").arg(simShortName()),
                                                 tr("Trying to connect to local flight simulator (%1).").arg(simName()));
+      dataReader->start();
     }
   }
   else if(socket == nullptr && !connectDialog->getRemoteHostname().isEmpty())
   {
     qDebug() << Q_FUNC_INFO << "Starting network connection";
+
+    statusBar->setConnectionStatusMessageText(tr("Connecting ..."),
+                                              tr("Trying to connect to remote flight simulator on \"%1\".").
+                                              arg(connectDialog->getRemoteHostname()));
 
     // Create new socket and connect signals
     socket = new QTcpSocket(this);
@@ -835,10 +846,6 @@ void ConnectClient::connectInternal()
     qDebug() << Q_FUNC_INFO << "Connecting to" << connectDialog->getRemoteHostname() << ":" << connectDialog->getRemotePort();
     socket->connectToHost(connectDialog->getRemoteHostname(), connectDialog->getRemotePort(),
                           QAbstractSocket::ReadWrite, QAbstractSocket::AnyIPProtocol);
-
-    statusBar->setConnectionStatusMessageText(tr("Connecting ..."),
-                                              tr("Trying to connect to remote flight simulator on \"%1\".").
-                                              arg(connectDialog->getRemoteHostname()));
   }
 }
 
@@ -907,7 +914,7 @@ void ConnectClient::readFromSocketError(QAbstractSocket::SocketError)
         atools::gui::Dialog::critical(parentWidget, tr("Error in server connection: %1 (%2).%3").
                                       arg(errorString).
                                       arg(error).
-                                      arg(connectDialog->isAutoConnect() ? tr("\nWill retry to connect.") : QStringLiteral()),
+                                      arg(connectDialog->isAutoConnect() ? tr("\nWill retry to connect.") : QString()),
                                       QMessageBox::Close);
       });
   }

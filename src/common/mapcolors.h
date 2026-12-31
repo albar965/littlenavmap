@@ -101,11 +101,11 @@ extern QColor weatherVfrColor;
 extern QColor weatherErrorColor;
 
 /* Minimum off route altitude (MORA) */
-extern QPen minimumAltitudeGridPen;
+extern QColor minimumAltitudeGridColor;
 extern QColor minimumAltitudeNumberColor;
 
 /* For dark map themes */
-extern QPen minimumAltitudeGridPenDark;
+extern QColor minimumAltitudeGridColorDark;
 extern QColor minimumAltitudeNumberColorDark;
 
 /* Elevation profile colors and pens */
@@ -115,6 +115,9 @@ extern QColor profileLandColorOuter;
 extern QColor profileLabelColor;
 extern QColor profileVasiAboveColor;
 extern QColor profileVasiBelowColor;
+extern QColor profileTricolorVasiAboveColor;
+extern QColor profileTricolorVasiCenterColor;
+extern QColor profileTricolorVasiBelowColor;
 extern QColor profileAltRestrictionFill;
 extern QColor profileAltRestrictionOutline;
 extern QPen profileVasiCenterPen;

@@ -111,7 +111,6 @@ void MapPainterRoute::render()
 
 void MapPainterRoute::paintDirectToDeparture()
 {
-
   if(context->mapLayer->isAirportDiagram() && context->objectDisplayTypes.testFlag(map::DIRECT_TO_DEPARTURE) &&
      !NavApp::hasAircraftPassedTakeoffPoint())
   {
@@ -189,7 +188,7 @@ void MapPainterRoute::paintDirectToDeparture()
 QString MapPainterRoute::buildLegText(const RouteLeg& leg, int distPrecision, int degPrecision)
 {
   if(mapPaintWidget->isDistanceCutOff())
-    return QStringLiteral();
+    return QString();
 
   QStringList texts;
   if(context->dOptRoute(optsd::ROUTE_AIRWAY) && !leg.getAirwayName().isEmpty())
@@ -204,7 +203,7 @@ QString MapPainterRoute::buildLegText(const RouteLeg& leg, int distPrecision, in
 QString MapPainterRoute::buildLegText(float distance, float courseMag, float courseTrue, int distPrecision, int degPrecision)
 {
   if(mapPaintWidget->isDistanceCutOff())
-    return QStringLiteral();
+    return QString();
 
   if(!context->dOptRoute(optsd::ROUTE_DISTANCE))
     distance = map::INVALID_DISTANCE_VALUE;
@@ -225,15 +224,20 @@ void MapPainterRoute::paintRoute()
   if(route->isEmpty())
     return;
 
-  // Avoid idents popping out at screen border
-  float meter = scale->getMeterPerPixel() * context->painter->fontMetrics().horizontalAdvance(QStringLiteral("XXXXX"));
-  Rect rect = route->getBoundingRect().inflatedMeter(meter, meter);
-  if(route->size() >= 2 && (!context->visibleAndResolves(rect)))
-    return;
+  const Rect rect = route->getBoundingRect();
 
-  atools::util::PainterContextSaver saver(context->painter);
+#ifdef DEBUG_ROUTE_PAINT_RECT
+  {
+    atools::util::PainterContextSaver saver(context->painter);
+    context->painter->setPen(Qt::black);
 
-  context->painter->setBrush(Qt::NoBrush);
+    bool visible, hidden;
+    QPoint pt1 = wToS(rect.getTopLeft(), DEFAULT_WTOS_SIZE, &visible, &hidden);
+    QPoint pt2 = wToS(rect.getBottomRight(), DEFAULT_WTOS_SIZE, &visible, &hidden);
+
+    context->painter->drawRect(QRect(pt1, pt2));
+  }
+#endif
 
   // Get active route leg
   // Active normally start at 1 - this will consider all legs as not passed
@@ -273,7 +277,7 @@ void MapPainterRoute::paintRoute()
       else
       {
         // Add empty texts to skip drawing
-        routeTexts.append(QStringLiteral());
+        routeTexts.append(QString());
         lines.append(Line());
       }
     }
@@ -288,53 +292,60 @@ void MapPainterRoute::paintRoute()
           routeTexts.append(buildLegText(leg, distPrecision, degPrecision));
         else
           // No texts for passed legs
-          routeTexts.append(QStringLiteral());
+          routeTexts.append(QString());
 
         lines.append(Line(last.getPosition(), leg.getPosition()));
       }
       else
       {
         // Text and lines are drawn by paintProcedure
-        routeTexts.append(QStringLiteral());
+        routeTexts.append(QString());
         lines.append(Line());
       }
     }
   }
 
-  paintRouteInternal(routeTexts, lines, passedRouteLeg);
+  atools::util::PainterContextSaver saver(context->painter);
+  context->painter->setBrush(Qt::NoBrush);
 
-  // Draw procedures ==========================================================================
-  if(context->mapLayerEffective->isApproach())
+  bool routeResolves = route->size() < 2 || context->visibleAndResolves(rect);
+  paintRouteInternal(routeTexts, lines, passedRouteLeg, routeResolves);
+
+  if(routeResolves)
   {
-    // Remember last point across procedures to avoid overlaying text
-    if(!mapPaintWidget->isDistanceCutOff())
+    // Draw procedures ==========================================================================
+    if(context->mapLayerEffective->isApproach())
     {
-      context->startTimer("Route Procedures");
+      // Remember last point across procedures to avoid overlaying text
+      if(!mapPaintWidget->isDistanceCutOff())
+      {
+        context->startTimer("Route Procedures");
 
-      // Draw in reverse flying order to have close legs on top
-      const QColor& flightplanProcedureColor = OptionData::instance().getFlightplanProcedureColor();
+        // Draw in reverse flying order to have close legs on top
+        const QColor& flightplanProcedureColor = OptionData::instance().getFlightplanProcedureColor();
 
-      // Keep de-duplication separate from approach and STAR to avoid lines overlaying symbols
-      QSet<map::MapRef> idMap(routeProcIdMap);
-      if(route->hasAnyApproachProcedure())
-        paintProcedure(idMap, route->getApproachLegs(), route->getApproachLegsOffset(),
-                       flightplanProcedureColor, false /* preview */, false /* previewAll */);
+        // Keep de-duplication separate from approach and STAR to avoid lines overlaying symbols
+        QSet<map::MapRef> idMap(routeProcIdMap);
+        if(route->hasAnyApproachProcedure())
+          paintProcedure(idMap, route->getApproachLegs(), route->getApproachLegsOffset(),
+                         flightplanProcedureColor, false /* preview */, false /* previewAll */);
 
-      if(route->hasAnyStarProcedure())
-        paintProcedure(routeProcIdMap, route->getStarLegs(), route->getStarLegsOffset(), flightplanProcedureColor,
-                       false /* preview */, false /* previewAll */);
-      routeProcIdMap.unite(idMap);
+        if(route->hasAnyStarProcedure())
+          paintProcedure(routeProcIdMap, route->getStarLegs(), route->getStarLegsOffset(), flightplanProcedureColor,
+                         false /* preview */, false /* previewAll */);
+        routeProcIdMap.unite(idMap);
 
-      if(route->hasAnySidProcedure())
-        paintProcedure(routeProcIdMap, route->getSidLegs(), route->getSidLegsOffset(), flightplanProcedureColor,
-                       false /* preview */, false /* previewAll */);
+        if(route->hasAnySidProcedure())
+          paintProcedure(routeProcIdMap, route->getSidLegs(), route->getSidLegsOffset(), flightplanProcedureColor,
+                         false /* preview */, false /* previewAll */);
 
-      context->endTimer("Route Procedures");
+        context->endTimer("Route Procedures");
+      }
     }
-  }
 
-  // Recommended navaids
-  paintRecommended(passedRouteLeg, routeProcIdMap, false /* preview */);
+    // Recommended navaids
+    paintRecommended(passedRouteLeg, routeProcIdMap, false /* preview */);
+  }
 
   // Draw highlight for departure start (parking, helipad or runway end) or airport  ==========================
   if(context->mapLayerRoute->isRouteTextAndDetail())
@@ -440,7 +451,7 @@ void MapPainterRoute::paintRecommended(int passedRouteLeg, QSet<map::MapRef>& id
   } // for(int i = passedRouteLeg; i < route.size(); i++)
 }
 
-void MapPainterRoute::paintRouteInternal(QStringList routeTexts, QList<Line> lines, int passedRouteLeg)
+void MapPainterRoute::paintRouteInternal(QStringList routeTexts, QList<atools::geo::Line> lines, int passedRouteLeg, bool routeResolves)
 {
   const static QMargins MARGINS(100, 100, 100, 100);
 
@@ -457,7 +468,7 @@ void MapPainterRoute::paintRouteInternal(QStringList routeTexts, QList<Line> lin
 
   int destAptIdx = route->getDestinationAirportLegIndex();
 
-  if(!lines.isEmpty())
+  if(routeResolves && !lines.isEmpty())
   {
     // Do not draw a line from runway end to airport center
     if(route->hasAnyApproachProcedure() && destAptIdx != map::INVALID_INDEX_VALUE)
@@ -539,6 +550,7 @@ void MapPainterRoute::paintRouteInternal(QStringList routeTexts, QList<Line> lin
       drawLine(painter, lines.at(activeRouteLeg - 1));
     }
   }
+
   context->szFont(context->textSizeRoute * context->mapLayerRouteText->getRouteFontScale());
 
   // Collect coordinates for text placement and lines first ============================
@@ -555,18 +567,17 @@ void MapPainterRoute::paintRouteInternal(QStringList routeTexts, QList<Line> lin
   painter->setBackground(mapcolors::routeTextBackgroundColor);
   painter->setPen(context->darkMap ? mapcolors::routeTextColorDarkMap : mapcolors::routeTextColor);
 
-  if(context->mapLayerRouteText->isRouteTextAndDetail())
+  if(routeResolves && context->mapLayerRouteText->isRouteTextAndDetail())
   {
     // Do not draw text on the color/black outline - on center only if transparent line or text background selected
-    bool textOnLineCenter = context->flags2.testFlag(opts2::MAP_ROUTE_TEXT_BACKGROUND) ||
-                            context->flags2.testFlag(opts2::MAP_ROUTE_TRANSPARENT);
+    bool textOnLine = context->flags2.testFlag(opts2::MAP_ROUTE_TEXT_BACKGROUND) || context->flags2.testFlag(opts2::MAP_ROUTE_TRANSPARENT);
 
     // Use a text placement configuration without screen buffer to have labels moving correctly
     TextPlacement textPlacement(painter, this, context->screenRect);
     textPlacement.setMinLengthForText(painter->fontMetrics().averageCharWidth() * 2);
     textPlacement.setDrawFast(context->drawFast);
     textPlacement.setLineWidth(outerlinewidth);
-    textPlacement.setTextOnLineCenter(textOnLineCenter);
+    textPlacement.setTextPosition(textOnLine ? TextPlacement::ON_LINE : TextPlacement::ABOVE_LINE);
 
     textPlacement.calculateTextPositions(positions);
     textPlacement.calculateTextAlongLines(lines, routeTexts);
@@ -600,7 +611,7 @@ void MapPainterRoute::paintRouteInternal(QStringList routeTexts, QList<Line> lin
       visibleStartPointsBuf.clearBit(i);
   }
   // Draw initial and final course arrows but not for VORs
-  if(context->mapLayerRouteText->isRouteTextAndDetail2())
+  if(routeResolves && context->mapLayerRouteText->isRouteTextAndDetail2())
     paintInboundOutboundTexts(textPlacementBuf, passedRouteLeg, false /* vor */);
 
   painter->restore();
@@ -612,7 +623,7 @@ void MapPainterRoute::paintRouteInternal(QStringList routeTexts, QList<Line> lin
   // Draw symbol text
   drawRouteSymbolText(visibleStartPointsBuf, textPlacementBuf.getStartPoints(), false /* preview */);
 
-  if(context->mapLayerRouteText->isRouteTextAndDetail2())
+  if(routeResolves && context->mapLayerRouteText->isRouteTextAndDetail2())
   {
     // Draw initial and final course arrows but VOR only to have text over VOR symbols
     painter->save();
@@ -627,7 +638,7 @@ void MapPainterRoute::paintRouteInternal(QStringList routeTexts, QList<Line> lin
     painter->restore();
   }
 
-  if(context->objectDisplayTypes.testFlag(map::WIND_BARBS_ROUTE) && NavApp::getWindReporter()->hasAnyWindData())
+  if(routeResolves && context->objectDisplayTypes.testFlag(map::WIND_BARBS_ROUTE) && NavApp::getWindReporter()->hasAnyWindData())
     paintWindBarbs(visibleStartPointsBuf, textPlacementBuf.getStartPoints());
 }
 
@@ -722,7 +733,7 @@ void MapPainterRoute::paintInboundOutboundTexts(const TextPlacement& textPlaceme
     // Extend towards the center to calculate rotation later - needed for spherical projection ============================
     Line line(lastLeg.getPosition(), curLeg.getPosition());
     QPointF first2, last2;
-    float lengthToMeter = atools::geo::nmToMeter(curLeg.getDistanceTo());
+    float lengthToMeter = atools::geo::nmToMeter(curLeg.getDistanceToNm());
     float fraction = scale->getMeterPerPixel() * 20.f / lengthToMeter; // Calculate fraction for roughly 20 pixels distance
     wToSBuf(line.interpolate(lengthToMeter, fraction), first2, MARGINS, &firstHidden);
     wToSBuf(line.interpolate(lengthToMeter, 1.f - fraction), last2, MARGINS, &lastHidden);
@@ -999,7 +1010,7 @@ void MapPainterRoute::paintProcedure(QSet<map::MapRef>& idMap, const proc::MapPr
         if((i < passedProcLeg && activeValid && !preview) || (previewAll && leg.isMissed()))
         {
           // No texts for passed legs and missed approach legs in mult preview
-          approachTexts.append(QStringLiteral());
+          approachTexts.append(QString());
           lines.append(leg.line);
           textColors.append(Qt::transparent);
         }
@@ -1026,7 +1037,7 @@ void MapPainterRoute::paintProcedure(QSet<map::MapRef>& idMap, const proc::MapPr
             approachTexts.append(buildLegText(dist, courseMag, courseTrue, distPrecision, degPrecision));
           }
           else
-            approachTexts.append(QStringLiteral() /*legs.approachFixIdent*/);
+            approachTexts.append(QString() /*legs.approachFixIdent*/);
 
           lines.append(leg.line);
           textColors.append(leg.missed ? mapcolors::routeProcedureMissedTextColor : mapcolors::routeProcedureTextColor);
@@ -1054,15 +1065,14 @@ void MapPainterRoute::paintProcedure(QSet<map::MapRef>& idMap, const proc::MapPr
       }
 
       // Do not draw text on the color/black outline - on center only if transparent line or text background selected
-      bool textOnLineCenter = context->flags2.testFlag(opts2::MAP_ROUTE_TEXT_BACKGROUND) ||
-                              context->flags2.testFlag(opts2::MAP_ROUTE_TRANSPARENT);
+      bool textOnLine = context->flags2.testFlag(opts2::MAP_ROUTE_TEXT_BACKGROUND) ||
+                        context->flags2.testFlag(opts2::MAP_ROUTE_TRANSPARENT);
 
       TextPlacement textPlacement(painter, this, context->screenRect);
       textPlacement.setMinLengthForText(painter->fontMetrics().averageCharWidth() * 2);
       textPlacement.setArrowForEmpty(previewAll); // Arrow for empty texts
-      textPlacement.setTextOnLineCenter(textOnLineCenter);
+      textPlacement.setTextPosition(textOnLine ? TextPlacement::ON_LINE : TextPlacement::ABOVE_LINE);
       textPlacement.setDrawFast(context->drawFast);
-      textPlacement.setTextOnTopOfLine(false); // Allow text below line to avoid cluttering up procedures
       textPlacement.setLineWidth(outerlinewidth);
       textPlacement.setColors(textColors);
       textPlacement.calculateTextPositions(positions);
@@ -1983,7 +1993,7 @@ void MapPainterRoute::paintProcedurePoint(QSet<map::MapRef>& idMap, const proc::
   texts.append(restrTexts);
 
   // Remove duplicates and empty strings
-  texts.removeAll(QStringLiteral());
+  texts.removeAll(QString());
   texts.removeDuplicates();
 
   const map::MapResult& navaids = leg.navaids;
@@ -2124,7 +2134,7 @@ void MapPainterRoute::paintWaypoint(const QColor& col, float x, float y, bool pr
   float size = context->szF(context->symbolSizeNavaid * context->symbolSizeRoute, context->mapLayerRoute->getWaypointSymbolSize());
   size = std::max(size, 8.f);
 
-  symbolPainter->drawWaypointSymbol(context->painter, col, x, y, size, preview ? sf::FILL_PREVIEW : sf::FILL_ROUTE);
+  symbolPainter->drawWaypointSymbol(context->painter, col, x, y, size, context->scaleAll, preview ? sf::FILL_PREVIEW : sf::FILL_ROUTE);
 }
 
 void MapPainterRoute::paintWaypointText(float x, float y, const map::MapWaypoint& waypoint, bool drawTextDetails,
@@ -2155,8 +2165,8 @@ void MapPainterRoute::paintVor(float x, float y, const map::MapVor& vor, bool pr
   context->routeDrawnNavaids->append(vor.getRef());
   float size = context->szF(context->symbolSizeNavaid * context->symbolSizeRoute, context->mapLayerRoute->getVorSymbolSizeRoute());
   float sizeLarge = context->szF(context->symbolSizeNavaid * context->symbolSizeRoute, context->mapLayerRoute->getVorSymbolSizeLarge());
-  symbolPainter->drawVorSymbol(context->painter, vor, x, y, size, sizeLarge, preview ? sf::FILL_PREVIEW : sf::FILL_ROUTE, false /* fast */,
-                               context->darkMap);
+  symbolPainter->drawVorSymbol(context->painter, vor, x, y, size, context->scaleAll, sizeLarge, preview ? sf::FILL_PREVIEW : sf::FILL_ROUTE,
+                               false /* fast */, context->darkMap);
 }
 
 void MapPainterRoute::paintVorText(float x, float y, const map::MapVor& vor, bool drawTextDetails, text::Attribute atts,
@@ -2189,8 +2199,8 @@ void MapPainterRoute::paintNdb(float x, float y, const map::MapNdb& ndb, bool pr
   context->routeDrawnNavaids->append(ndb.getRef());
   float size = context->szF(context->symbolSizeNavaid * context->symbolSizeRoute, context->mapLayerRoute->getNdbSymbolSize());
   size = std::max(size, 8.f);
-  symbolPainter->drawNdbSymbol(context->painter, x, y, size, preview ? sf::FILL_PREVIEW : sf::FILL_ROUTE, false /* fast */,
-                               context->darkMap);
+  symbolPainter->drawNdbSymbol(context->painter, x, y, size, context->scaleAll, preview ? sf::FILL_PREVIEW : sf::FILL_ROUTE,
+                               false /* fast */, context->darkMap);
 }
 
 void MapPainterRoute::paintNdbText(float x, float y, const map::MapNdb& ndb, bool drawTextDetails, text::Attribute atts,
@@ -2254,7 +2264,7 @@ void MapPainterRoute::paintText(const QColor& color, float x, float y, float siz
   context->szFont(context->textSizeRoute * context->textSizeNavaid * context->mapLayerRouteText->getRouteFontScale());
 
   texts.removeDuplicates();
-  texts.removeAll(QStringLiteral());
+  texts.removeAll(QString());
 
   // Move position according to text placement
   symbolPainter->adjustPos(x, y, size, atts);

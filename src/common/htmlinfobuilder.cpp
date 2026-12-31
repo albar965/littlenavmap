@@ -127,11 +127,15 @@ HtmlInfoBuilder::~HtmlInfoBuilder()
 
 void HtmlInfoBuilder::airportTitle(const MapAirport& airport, HtmlBuilder& html, int rating, bool procedures, const Route *route) const
 {
+  html.table(0, 0).tr().td();
+
   if(!print)
   {
-    html.img(SymbolPainter::createAirportIcon(airport, symbolSizeTitle.height()), QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+    html.img(SymbolPainter::createAirportIcon(airport, symbolSizeTitle.height()), symbolSizeTitle);
     html.nbsp().nbsp();
   }
+
+  html.tdEnd().td();
 
   // Adapt title to airport status
   Flags titleFlags = ahtml::BOLD;
@@ -165,6 +169,8 @@ void HtmlInfoBuilder::airportTitle(const MapAirport& airport, HtmlBuilder& html,
     if(rating != -1)
       html.nbsp().nbsp().text(atools::ratingString(rating, 5));
   }
+
+  html.tdEnd().trEnd().tableEnd();
 }
 
 void HtmlInfoBuilder::airportProcedureLinkTexts(QString& text, QString& href, const map::MapAirport& airport, const Route *route) const
@@ -244,15 +250,16 @@ void HtmlInfoBuilder::airportText(const MapAirport& airport, const map::WeatherC
   airportTitle(airport, html, rating, true /* procedures */, route);
 
   html.table();
-  if(!info && route != nullptr && !route->isEmpty() && airport.routeIndex != -1)
+  if(!info && route != nullptr && !route->isEmpty() && airport.routeIndex != -1 &&
+     atools::inRange(static_cast<qsizetype>(0), route->size(), static_cast<qsizetype>(airport.routeIndex)))
   {
     // Add flight plan information if airport is a part of it
     if(airport.routeIndex == route->getDestinationAirportLegIndex())
-      html.row2(tr("Destination Airport"), QStringLiteral(), ahtml::SMALL);
+      html.row2(tr("Destination Airport"), QString(), ahtml::SMALL);
     else if(airport.routeIndex == route->getDepartureAirportLegIndex())
-      html.row2(tr("Departure Airport"), QStringLiteral(), ahtml::SMALL);
+      html.row2(tr("Departure Airport"), QString(), ahtml::SMALL);
     else if(airport.routeIndex >= route->getAlternateLegsOffset())
-      html.row2(tr("Alternate Airport"), QStringLiteral(), ahtml::SMALL);
+      html.row2(tr("Alternate Airport"), QString(), ahtml::SMALL);
     else
       html.row2(tr("Flight Plan Position:"), locale.toString(airport.routeIndex + 1), ahtml::SMALL);
     flightplanWaypointRemarks(html, airport.routeIndex, route);
@@ -316,35 +323,35 @@ void HtmlInfoBuilder::airportText(const MapAirport& airport, const map::WeatherC
                 arg(Unit::altFeet(transitionLevel)).arg(transitionLevel / 100.f, 3, 'f', 0, QChar('0')));
   }
 
-  const QDateTime datetime = NavApp::getUtcDateTimeSimOrCurrent();
-  if(datetime.isValid())
+  const QDateTime datetimeCurrentOrSim = NavApp::getUtcDateTimeSimOrCurrent();
+  if(datetimeCurrentOrSim.isValid())
   {
     // Sunrise and sunset =======================================
     if(info)
-      html.row2(tr("Sunrise and sunset:"), sunriseSunsetText(airport.getPosition(), datetime));
+      html.row2(tr("Sunrise and sunset:"), sunriseSunsetText(airport.getPosition(), datetimeCurrentOrSim));
 
     // Time Zone ================================================
     const QTimeZone zone = NavApp::getTimeZone(airport.getPosition());
+    const QTimeZone::TimeType timeType = zone.isDaylightTime(datetimeCurrentOrSim) ? QTimeZone::DaylightTime : QTimeZone::StandardTime;
 
     // Use locale by UI language
     QLocale uiLanguagelocale(OptionData::getLanguageFromConfigFile());
 
-    QStringList timezoneText;
+    QStringList timezoneTexts;
 #ifdef DEBUG_INFORMATION
-    timezoneText.append("[" % QString(zone.id()) % "]");
-    timezoneText.append("[" % uiLanguagelocale.bcp47Name() % "]");
+    timezoneTexts.append("[" % QString(zone.id()) % "]");
+    timezoneTexts.append("[" % uiLanguagelocale.bcp47Name() % "]");
 #endif
 
     QString territory = QLocale::territoryToString(zone.territory());
     if(country != territory && territory != QStringLiteral("Default"))
-      timezoneText.append(territory);
+      timezoneTexts.append(territory);
 
     if(info)
-      timezoneText.append(zone.displayName(QTimeZone::StandardTime, QTimeZone::LongName, uiLanguagelocale));
+      timezoneTexts.append(zone.displayName(timeType, QTimeZone::LongName, uiLanguagelocale));
 
-    timezoneText.append(zone.displayName(QTimeZone::StandardTime, QTimeZone::OffsetName, uiLanguagelocale));
-    timezoneText.append(tr("(no DST)"));
-    html.row2(tr("Time Zone:"), atools::strJoin(timezoneText, tr(", ")));
+    timezoneTexts.append(zone.displayName(timeType, QTimeZone::OffsetName, uiLanguagelocale));
+    html.row2(tr("Time Zone:"), atools::strJoin(timezoneTexts, tr(", ")));
   }
 
   // Coordinates ===============================================
@@ -427,7 +434,7 @@ void HtmlInfoBuilder::airportText(const MapAirport& airport, const map::WeatherC
 
   facilities.sort();
 
-  html.row2(info ? QStringLiteral() : tr("Facilities:"), facilities.join(tr(", ")));
+  html.row2(info ? QString() : tr("Facilities:"), facilities.join(tr(", ")));
 
   html.tableEnd();
 
@@ -454,7 +461,7 @@ void HtmlInfoBuilder::airportText(const MapAirport& airport, const map::WeatherC
   else
     runways.append(tr("None"));
 
-  html.row2(info ? QStringLiteral() : tr("Runways:"), runways.join(tr(", ")));
+  html.row2(info ? QString() : tr("Runways:"), runways.join(tr(", ")));
   html.tableEnd();
 
   if(!info && !airport.noRunways())
@@ -475,15 +482,19 @@ void HtmlInfoBuilder::airportText(const MapAirport& airport, const map::WeatherC
 
     if(info || verbose)
     {
-      html.table();
-      html.row2(tr("Source for airport weather symbols on the map: "), map::mapWeatherSourceString(NavApp::getMapWeatherSource()),
-                ahtml::NONE, QColor(), QApplication::palette().color(QPalette::Active, info ? QPalette::Base : QPalette::ToolTipBase));
-      html.tableEnd();
+      html.p().b(tr("Source for airport weather symbols on the map: ")).
+      text(map::mapWeatherSourceString(NavApp::getMapWeatherSource()), ahtml::NOBR);
+
+      const atools::fs::sc::SimConnectUserAircraft& userAircraft = NavApp::getUserAircraft();
+      if(NavApp::getCurrentSimulatorDb() == atools::fs::FsPaths::XPLANE_12 &&
+         userAircraft.isValid() && userAircraft.isXplane12() &&
+         userAircraft.getXPlaneWeatherSource() != atools::fs::sc::WEATHER_SOURCE_REAL_WEATHER)
+        html.br().b(tr("Cannot show current X-Plane 12 weather which is generated by %1. "
+                       "Showing closest real time weather.").arg(getXplaneWeatherSource()));
+      html.pEnd();
     }
 
     html.table();
-
-    // Source for map icon display
     addMetarLines(html, weatherContext, NavApp::getMapWeatherSource(), airport);
     html.tableEnd();
   }
@@ -564,7 +575,7 @@ void HtmlInfoBuilder::airportText(const MapAirport& airport, const map::WeatherC
         html.row2(tr("Helipads:"), numHelipad);
     }
     else
-      html.row2(QStringLiteral(), tr("None"));
+      html.row2(QString(), tr("None"));
     html.tableEnd();
   } // if(info)
 
@@ -584,10 +595,12 @@ void HtmlInfoBuilder::airportText(const MapAirport& airport, const map::WeatherC
   {
     MapAirport airportNav = mapQuery->getAirportNav(airport);
 
-    html.small(QStringLiteral("Database: airport_id = %1, ident = %2, navdata %3, xp %4, magvar %5").
-               arg(airport.getId()).arg(airport.ident).arg(airport.navdata).arg(airport.xplane).arg(airport.magvar)).br();
-    html.small(QStringLiteral("Navdatabase: airport_id = %1, ident = %2, navdata %3, xp %4, magvar %5").
-               arg(airportNav.getId()).arg(airportNav.ident).arg(airportNav.navdata).arg(airportNav.xplane).arg(airport.magvar)).br();
+    html.small(QStringLiteral("Database: airport_id = %1, ident = %2, navdata %3, xp %4, magvar %5, routeIndex %6").
+               arg(airport.getId()).arg(airport.ident).arg(airport.navdata).arg(airport.xplane).arg(airport.magvar).
+               arg(airport.routeIndex)).br();
+    html.small(QStringLiteral("Navdatabase: airport_id = %1, ident = %2, navdata %3, xp %4, magvar %5, routeIndex %6").
+               arg(airportNav.getId()).arg(airportNav.ident).arg(airportNav.navdata).arg(airportNav.xplane).arg(airport.magvar).
+               arg(airportNav.routeIndex)).br();
   }
 #endif
 }
@@ -702,8 +715,8 @@ bool HtmlInfoBuilder::nearestMapObjectsText(const MapAirport& airport, HtmlBuild
         // Omit center airport used as reference
         if(apSim.isValid() && apSim.id != airport.id)
         {
-          nearestMapObjectsTextRow(airport, html, QStringLiteral(), apSim.displayIdent(), apSim.name,
-                                   QStringLiteral(), &apSim, airportMagvar, frequencyCol, airportCol);
+          nearestMapObjectsTextRow(airport, html, QString(), apSim.displayIdent(), apSim.name,
+                                   QString(), &apSim, airportMagvar, frequencyCol, airportCol);
           row++;
         }
       }
@@ -727,8 +740,8 @@ bool HtmlInfoBuilder::nearestMapObjectsText(const MapAirport& airport, HtmlBuild
       const map::MapWaypoint *waypoint = baseNav->asPtr<map::MapWaypoint>();
       if(waypoint != nullptr)
       {
-        nearestMapObjectsTextRow(airport, html, tr("Waypoint"), waypoint->ident, QStringLiteral(),
-                                 QStringLiteral(), waypoint, airportMagvar, frequencyCol, airportCol);
+        nearestMapObjectsTextRow(airport, html, tr("Waypoint"), waypoint->ident, QString(),
+                                 QString(), waypoint, airportMagvar, frequencyCol, airportCol);
         row++;
       }
 
@@ -1005,7 +1018,7 @@ void HtmlInfoBuilder::runwayText(const MapAirport& airport, HtmlBuilder& html, c
           html.table();
 
           html.row2(tr("Size:"), Unit::distShortFeet(helipad.width, false) % tr(" x ") % Unit::distShortFeet(helipad.length));
-          html.row2If(tr("Surface:"), map::surfaceName(helipad.surface) % (helipad.transparent ? tr(" (Transparent)") : QStringLiteral()));
+          html.row2If(tr("Surface:"), map::surfaceName(helipad.surface) % (helipad.transparent ? tr(" (Transparent)") : QString()));
           html.row2If(tr("Type:"), map::helipadTypeToStr(helipad.helipadType));
           html.row2(tr("Heading:", "runway heading"), courseTextFromTrue(helipad.heading, airport.magvar), ahtml::NO_ENTITIES);
           html.row2(tr("Elevation:"), Unit::altFeet(helipad.position.getAltitude()));
@@ -1049,10 +1062,10 @@ void HtmlInfoBuilder::runwayEndText(const MapAirport& airport, HtmlBuilder& html
 
   html.table();
   if(name.endsWith('T'))
-    html.row2(tr("Uses true course"), QStringLiteral());
+    html.row2(tr("Uses true course"), QString());
 
   if(closed)
-    html.row2(tr("Closed"), QStringLiteral());
+    html.row2(tr("Closed"), QString());
 
   bool forceBoth = std::abs(airport.magvar) > 90.f;
   html.row2(tr("Heading:", "runway heading"),
@@ -1149,15 +1162,16 @@ void HtmlInfoBuilder::ilsTextInternal(const map::MapIls& ils, atools::util::Html
   // Add ILS information
 
   // Prefix for procedure information
-  QString prefix = procInfo ? map::ilsTypeShort(ils) % tr(" ") : QStringLiteral();
+  QString prefix = procInfo ? map::ilsTypeShort(ils) % tr(" ") : QString();
   QString text = map::ilsTextShort(ils);
 
   // Check if text is to be generated for navaid or procedures tab
   if(infoOrTooltip)
   {
-    html.img(map::ilsIcon(ils), QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+    html.table(0, 0).tr().td();
+    html.img(map::ilsIcon(ils), symbolSizeTitle);
     html.nbsp().nbsp();
-
+    html.tdEnd().td();
     navaidTitle(html, text);
 
     if(info && !print)
@@ -1167,12 +1181,14 @@ void HtmlInfoBuilder::ilsTextInternal(const map::MapIls& ils, atools::util::Html
       html.a(tr("Map"), QStringLiteral("lnm://show?id=%1&type=%2&tooltip=showils").
              arg(ils.id).arg(map::ILS), LINK_FLAGS);
     }
+    html.tdEnd().trEnd().tableEnd();
+
     html.table();
   }
   else
   {
     if(procInfo)
-      html.row2(prefix % tr("Type: "), map::ilsType(ils, true /* gs */, true /* dme */, tr(", ")));
+      html.row2(prefix % tr("Type:"), map::ilsType(ils, true /* gs */, true /* dme */, tr(", ")));
     else
     {
       // Runway information
@@ -1213,7 +1229,7 @@ void HtmlInfoBuilder::ilsTextInternal(const map::MapIls& ils, atools::util::Html
 
       addMorse(html, tr("Morse:"), ils.ident);
       if(ils.hasBackcourse)
-        html.row2(tr("Has Backcourse"), QStringLiteral());
+        html.row2(tr("Has Backcourse"), QString());
     }
   }
 
@@ -1589,7 +1605,7 @@ void HtmlInfoBuilder::procedureText(const MapAirport& airport, HtmlBuilder& html
                 {
                   const map::MapIls& ils = ilsList.at(i);
                   ilsTextProcInfo(ils, html);
-                  html.row2(QStringLiteral(), QStringLiteral());
+                  html.row2(QString(), QString());
                 }
               }
               else
@@ -1611,7 +1627,7 @@ void HtmlInfoBuilder::procedureText(const MapAirport& airport, HtmlBuilder& html
               if(!ils.isAnyGlsRnp())
               {
                 ilsTextProcInfo(ils, html);
-                html.row2(QStringLiteral(), QStringLiteral());
+                html.row2(QString(), QString());
               }
             }
           }
@@ -1629,7 +1645,7 @@ void HtmlInfoBuilder::procedureText(const MapAirport& airport, HtmlBuilder& html
               if(ils.isAnyGlsRnp())
               {
                 ilsTextProcInfo(ils, html);
-                html.row2(QStringLiteral(), QStringLiteral());
+                html.row2(QString(), QString());
               }
             }
           }
@@ -1787,28 +1803,30 @@ void HtmlInfoBuilder::weatherText(const map::WeatherContext& context, const MapA
     float transitionAltitude = 0.f, transitionLevel = 0.f;
     queries->getMapQuery()->getAirportTransitionAltiudeAndLevel(airport, transitionAltitude, transitionLevel);
 
-    QColor baseColor = QApplication::palette().color(QPalette::Active, info ? QPalette::Base : QPalette::ToolTipBase);
     // Weather symbols =====================
-    html.table();
-    html.row2(tr("Source for airport weather symbols on the map: "), map::mapWeatherSourceString(NavApp::getMapWeatherSource()),
-              ahtml::NONE, QColor(), baseColor);
-    html.tableEnd();
+    html.br().br().b(tr("Source for airport weather symbols on the map: ")).
+    text(map::mapWeatherSourceString(NavApp::getMapWeatherSource()), ahtml::NOBR);
 
     // Transition =====================
-    html.table();
     if(transitionAltitude > 0.f)
-      html.row2(tr("Transition Altitude:"), Unit::altFeet(transitionAltitude), ahtml::NONE, QColor(), baseColor);
+      html.br().b(tr("Transition Altitude: ")).text(Unit::altFeet(transitionAltitude), ahtml::NOBR);
 
     if(transitionLevel > 0.f)
-      html.row2(tr("Transition Level:"),
-                tr("%1 (FL%2)").arg(Unit::altFeet(transitionLevel)).arg(transitionLevel / 100.f, 3, 'f', 0, QChar('0')),
-                ahtml::NONE, QColor(), baseColor);
+      html.br().b(tr("Transition Level: ")).
+      text(tr("%1 (FL%2)").arg(Unit::altFeet(transitionLevel)).arg(transitionLevel / 100.f, 3, 'f', 0, QChar('0')), ahtml::NOBR);
 
     // Sunrise and sunset ===========================
     QDateTime datetime = NavApp::getUtcDateTimeSimOrCurrent();
     if(datetime.isValid())
-      html.row2(tr("Sunrise and sunset:"), sunriseSunsetText(airport.position, datetime), ahtml::NONE, QColor(), baseColor);
-    html.tableEnd();
+      html.br().b(tr("Sunrise and sunset: ")).text(sunriseSunsetText(airport.position, datetime), ahtml::NOBR);
+
+    // X-Plane 12 notes =============================
+    const atools::fs::sc::SimConnectUserAircraft& userAircraft = NavApp::getUserAircraft();
+    if(NavApp::getCurrentSimulatorDb() == atools::fs::FsPaths::XPLANE_12 &&
+       userAircraft.isValid() && userAircraft.isXplane12() &&
+       userAircraft.getXPlaneWeatherSource() != atools::fs::sc::WEATHER_SOURCE_REAL_WEATHER)
+      html.br().b(tr("Cannot show current X-Plane 12 weather which is generated by a %1. "
+                     "Showing closest real time weather.").arg(getXplaneWeatherSource()));
 
     optsw::FlagsWeather weatherFlags = OptionData::instance().getFlagsWeather();
 
@@ -1832,7 +1850,8 @@ void HtmlInfoBuilder::weatherText(const map::WeatherContext& context, const MapA
         {
           html.text(tr("%1Station Weather").arg(sim), WEATHER_TITLE_FLAGS);
           decodedMetar(html, airport,
-                       map::MapAirport(), metar, mapSrc == WEATHER_SOURCE_SIMULATOR && weatherShown, atools::fs::weather::STATION);
+                       map::MapAirport(), metar, mapSrc == WEATHER_SOURCE_SIMULATOR && weatherShown, atools::fs::weather::STATION,
+                       true /* sim */);
         }
 
         bool nearestOk = false;
@@ -1848,7 +1867,7 @@ void HtmlInfoBuilder::weatherText(const map::WeatherContext& context, const MapA
           map::MapAirport reportAirport;
           queries->getAirportQuerySim()->getAirportByIdent(reportAirport, metar.getNearestIdent());
           decodedMetar(html, airport, reportAirport, metar, mapSrc == WEATHER_SOURCE_SIMULATOR && weatherShown,
-                       atools::fs::weather::NEAREST);
+                       atools::fs::weather::NEAREST, true /* sim */);
           nearestOk = true;
         }
 
@@ -1861,7 +1880,7 @@ void HtmlInfoBuilder::weatherText(const map::WeatherContext& context, const MapA
             html.nbsp().nbsp().a(tr("Map"), QStringLiteral("lnm://show?id=%1&type=%2&tooltip=showairport").
                                  arg(airport.id).arg(map::AIRPORT), LINK_FLAGS);
 
-          decodedMetar(html, airport, map::MapAirport(), metar, false, atools::fs::weather::INTERPOLATED);
+          decodedMetar(html, airport, map::MapAirport(), metar, false, atools::fs::weather::INTERPOLATED, true /* sim */);
         }
       } // if(context.fsMetar.isValid())
       else if(!print && weatherFlags.testFlag(optsw::WEATHER_INFO_FS))
@@ -1893,14 +1912,14 @@ void HtmlInfoBuilder::weatherText(const map::WeatherContext& context, const MapA
           html.text(context.asType, WEATHER_TITLE_FLAGS);
 
         decodedMetar(html, airport, map::MapAirport(), context.activeSkyMetar, mapSrc == WEATHER_SOURCE_ACTIVE_SKY && weatherShown,
-                     atools::fs::weather::STATION);
+                     atools::fs::weather::STATION, false /* sim */);
       }
 
       // NOAA, nearest and/or interpolated ===========================
       if(context.noaaMetar.hasAnyMetar())
       {
         html.hr();
-        decodedMetars(html, context.noaaMetar, airport, tr("NOAA"), mapSrc == WEATHER_SOURCE_NOAA && weatherShown);
+        decodedMetarOnline(html, context.noaaMetar, airport, tr("NOAA"), mapSrc == WEATHER_SOURCE_NOAA && weatherShown);
       }
       else if(!print && weatherFlags.testFlag(optsw::WEATHER_INFO_NOAA))
         html.p(tr("No NOAA weather station found nearby."), ahtml::BOLD);
@@ -1909,7 +1928,7 @@ void HtmlInfoBuilder::weatherText(const map::WeatherContext& context, const MapA
       if(context.vatsimMetar.hasAnyMetar())
       {
         html.hr();
-        decodedMetars(html, context.vatsimMetar, airport, tr("VATSIM"), mapSrc == WEATHER_SOURCE_VATSIM && weatherShown);
+        decodedMetarOnline(html, context.vatsimMetar, airport, tr("VATSIM"), mapSrc == WEATHER_SOURCE_VATSIM && weatherShown);
       }
       else if(!print && weatherFlags.testFlag(optsw::WEATHER_INFO_VATSIM))
         html.p(tr("No VATSIM weather station found nearby."), ahtml::BOLD);
@@ -1918,7 +1937,7 @@ void HtmlInfoBuilder::weatherText(const map::WeatherContext& context, const MapA
       if(context.ivaoMetar.hasAnyMetar())
       {
         html.hr();
-        decodedMetars(html, context.ivaoMetar, airport, tr("IVAO"), mapSrc == WEATHER_SOURCE_IVAO && weatherShown);
+        decodedMetarOnline(html, context.ivaoMetar, airport, tr("IVAO"), mapSrc == WEATHER_SOURCE_IVAO && weatherShown);
       }
       else if(!print && weatherFlags.testFlag(optsw::WEATHER_INFO_IVAO))
         html.p(tr("No IVAO weather station found nearby."), ahtml::BOLD);
@@ -1941,8 +1960,10 @@ void HtmlInfoBuilder::msaMarkerText(const map::MsaMarker& marker, atools::util::
 
 void HtmlInfoBuilder::airportMsaTextInternal(const map::MapAirportMsa& msa, atools::util::HtmlBuilder& html, bool user) const
 {
-  html.img(QIcon(":/littlenavmap/resources/icons/msa.svg"), QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+  html.table(0, 0).tr().td();
+  html.img(QStringLiteral(":/littlenavmap/resources/icons/msa.svg"), symbolSizeTitle);
   html.nbsp().nbsp();
+  html.tdEnd().td();
 
   QString title;
   if(msa.nav.type == map::AIRPORT)
@@ -1978,6 +1999,8 @@ void HtmlInfoBuilder::airportMsaTextInternal(const map::MapAirportMsa& msa, atoo
            arg(mapTypeToTooltip(msa.nav.type, QStringLiteral("show"))), LINK_FLAGS);
   }
 
+  html.tdEnd().trEnd().tableEnd();
+
   html.table();
   html.row2(tr("Radius:"), Unit::distNm(msa.radius));
 
@@ -1992,7 +2015,7 @@ void HtmlInfoBuilder::airportMsaTextInternal(const map::MapAirportMsa& msa, atoo
     html.row2(tr("Minimum altitude:"), Unit::altFeet(msa.altitudes.at(0)));
 
   if(user)
-    html.row2(tr("Diagram added by user"), QStringLiteral(), ahtml::SMALL);
+    html.row2(tr("Diagram added by user"), QString(), ahtml::SMALL);
   html.tableEnd();
 
   if(verbose)
@@ -2007,8 +2030,8 @@ void HtmlInfoBuilder::airportMsaTextInternal(const map::MapAirportMsa& msa, atoo
 
       int actualSize = 0;
       float sizeFactor = info ? (msa.altitudes.size() > 1 ? 5. : 2.) : (msa.altitudes.size() > 1 ? 4. : 2.);
-      QIcon icon = SymbolPainter::createAirportMsaIcon(msa, QToolTip::font(), sizeFactor, &actualSize);
-      html.p().img(icon, QStringLiteral(), QStringLiteral(), QSize(actualSize, actualSize)).pEnd();
+      html.p().img(SymbolPainter::createAirportMsaIcon(msa, QToolTip::font(), sizeFactor, &actualSize),
+                   QSize(actualSize, actualSize)).pEnd();
     }
   }
 
@@ -2030,15 +2053,15 @@ bool HtmlInfoBuilder::checkMetar(HtmlBuilder& html, const atools::fs::weather::M
   return metar.isParsed();
 }
 
-void HtmlInfoBuilder::decodedMetars(HtmlBuilder& html, const atools::fs::weather::Metar& metar,
-                                    const map::MapAirport& airport, const QString& weatherService, bool mapDisplay) const
+void HtmlInfoBuilder::decodedMetarOnline(HtmlBuilder& html, const atools::fs::weather::Metar& metar,
+                                         const map::MapAirport& airport, const QString& weatherService, bool mapDisplay) const
 {
   if(metar.hasAnyMetar())
   {
     if(checkMetar(html, metar.getStation()))
     {
       html.text(tr("%1 Station Weather").arg(weatherService), WEATHER_TITLE_FLAGS);
-      decodedMetar(html, airport, map::MapAirport(), metar, mapDisplay, atools::fs::weather::STATION);
+      decodedMetar(html, airport, map::MapAirport(), metar, mapDisplay, atools::fs::weather::STATION, false /* sim */);
     }
 
     bool nearestOk = false;
@@ -2056,7 +2079,7 @@ void HtmlInfoBuilder::decodedMetars(HtmlBuilder& html, const atools::fs::weather
                arg(reportAirport.id).arg(map::AIRPORT), LINK_FLAGS);
       }
 
-      decodedMetar(html, airport, reportAirport, metar, mapDisplay, atools::fs::weather::NEAREST);
+      decodedMetar(html, airport, reportAirport, metar, mapDisplay, atools::fs::weather::NEAREST, false /* sim */);
       nearestOk = true;
     }
 
@@ -2075,20 +2098,22 @@ void HtmlInfoBuilder::decodedMetars(HtmlBuilder& html, const atools::fs::weather
                arg(reportAirport.id).arg(map::AIRPORT), LINK_FLAGS);
       }
 
-      decodedMetar(html, airport, reportAirport, metar, mapDisplay, atools::fs::weather::INTERPOLATED);
+      decodedMetar(html, airport, reportAirport, metar, mapDisplay, atools::fs::weather::INTERPOLATED, false /* sim */);
     }
   }
 }
 
 void HtmlInfoBuilder::decodedMetar(HtmlBuilder& html, const map::MapAirport& airport, const map::MapAirport& reportAirport,
                                    const atools::fs::weather::Metar& metar,
-                                   bool mapDisplay, atools::fs::weather::MetarType type) const
+                                   bool mapDisplay, atools::fs::weather::MetarType type, bool sim) const
 {
   const MetarParser& parsed = metar.getMetarParser(type);
 
   QList<atools::fs::weather::MetarCloud> clouds = parsed.getClouds();
   bool hasClouds = !clouds.isEmpty() && clouds.constFirst().getCoverage() != atools::fs::weather::MetarCloud::COVERAGE_CLEAR &&
                    !parsed.isIncompleteInterpolation();
+  const atools::fs::sc::SimConnectUserAircraft& userAircraft = NavApp::getUserAircraft();
+  const atools::fs::sc::WeatherTimeSource weatherTimeSource = userAircraft.getXPlaneWeatherTimeSource();
 
   html.table();
   html.row2AlignFlags(atools::util::html::ALIGN_RIGHT);
@@ -2112,25 +2137,42 @@ void HtmlInfoBuilder::decodedMetar(HtmlBuilder& html, const map::MapAirport& air
   }
 
   // Time and date - not for FSX or P3D =============================================================
+  QDateTime compareTime = QDateTime::currentDateTimeUtc();
+
   if(!parsed.isFsxP3dFormat())
   {
     QDateTime time = parsed.getTimestamp();
-    QString text = formatter::formatDateTimeShortTz(time);
+    QString text = formatter::dateTimeShortTimezone(time);
+    QString timelabel(tr("Time:"));
+    if(weatherTimeSource == atools::fs::sc::WEATHER_TIME_SOURCE_SIMULATOR_TIME)
+    {
+      timelabel = tr("Simulator Time");
+      compareTime = userAircraft.getXPlaneWeatherTime();
+    }
+    else if(weatherTimeSource == atools::fs::sc::WEATHER_TIME_SOURCE_REAL_TIME)
+      timelabel = tr("Real Time");
 
-    qint64 secsTo = time.secsTo(QDateTime::currentDateTimeUtc());
-
+    qint64 secsTo = time.secsTo(compareTime);
     if(secsTo > WEATHER_MAX_AGE_HOURS_ERR_OUTDATED * 3600)
-      html.row2Error(tr("Time: "), text + tr(" (outdated)"));
+      html.row2Error(timelabel, text + tr(" (outdated)"));
     else if(secsTo > WEATHER_MAX_AGE_HOURS_ERR * 3600)
-      html.row2Error(tr("Time: "), text + tr(" (%1 hours old)").arg(secsTo / 3600));
+      html.row2Error(timelabel, text + tr(" (%1 hours old)").arg(secsTo / 3600));
     else if(secsTo > WEATHER_MAX_AGE_HOURS_WARN * 3600)
-      html.row2Warning(tr("Time: "), text + tr(" (%1 hours old)").arg(secsTo / 3600));
+      html.row2Warning(timelabel, text + tr(" (%1 hours old)").arg(secsTo / 3600));
     else
-      html.row2(tr("Time: "), text);
+      html.row2(timelabel, text);
   }
 
   if(!parsed.getReportTypeString().isEmpty())
     html.row2(tr("Report type: "), parsed.getReportTypeString());
+
+  if(NavApp::getCurrentSimulatorDb() == atools::fs::FsPaths::XPLANE_12 && sim && NavApp::getUserAircraft().isXplane12())
+  {
+    if(weatherTimeSource == atools::fs::sc::WEATHER_TIME_SOURCE_SIMULATOR_TIME)
+      html.row2(tr("Time Source:"), tr("Historical weather using simulator time."));
+    else if(weatherTimeSource == atools::fs::sc::WEATHER_TIME_SOURCE_REAL_TIME)
+      html.row2(tr("Time Source:"), tr("Real time"));
+  }
 
   HtmlBuilder flightRulesHtml = html.cleared();
   if(mapDisplay)
@@ -2310,9 +2352,10 @@ void HtmlInfoBuilder::vorText(const MapVor& vor, HtmlBuilder& html, const Route 
   if(info)
     rec = queries->getInfoQuery()->getVorInformation(vor.id);
 
-  QIcon icon = SymbolPainter::createVorIcon(vor, symbolSizeTitle.height(), NavApp::isGuiStyleDark());
-  html.img(icon, QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+  html.table(0, 0).tr().td();
+  html.img(SymbolPainter::createVorIcon(vor, symbolSizeTitle.height(), NavApp::isGuiStyleDark()), symbolSizeTitle);
   html.nbsp().nbsp();
+  html.tdEnd().td();
 
   QString type = map::vorType(vor);
   navaidTitle(html, type % ": " % capString(vor.name) % " (" % vor.ident % ")");
@@ -2324,6 +2367,7 @@ void HtmlInfoBuilder::vorText(const MapVor& vor, HtmlBuilder& html, const Route 
     html.a(tr("Map"), QStringLiteral("lnm://show?lonx=%1&laty=%2&tooltip=showvor").
            arg(vor.position.getLonX()).arg(vor.position.getLatY()), LINK_FLAGS);
   }
+  html.tdEnd().trEnd().tableEnd();
 
   html.table();
   routeInfoText(html, vor.routeIndex, vor.recommended, route);
@@ -2400,9 +2444,10 @@ void HtmlInfoBuilder::ndbText(const MapNdb& ndb, HtmlBuilder& html, const Route 
   if(info)
     rec = queries->getInfoQuery()->getNdbInformation(ndb.id);
 
-  QIcon icon = SymbolPainter::createNdbIcon(symbolSizeTitle.height(), NavApp::isGuiStyleDark());
-  html.img(icon, QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+  html.table(0, 0).tr().td();
+  html.img(SymbolPainter::createNdbIcon(symbolSizeTitle.height(), NavApp::isGuiStyleDark()), symbolSizeTitle);
   html.nbsp().nbsp();
+  html.tdEnd().td();
 
   navaidTitle(html, tr("NDB: ") % capString(ndb.name) % " (" % ndb.ident % ")");
 
@@ -2413,6 +2458,7 @@ void HtmlInfoBuilder::ndbText(const MapNdb& ndb, HtmlBuilder& html, const Route 
     html.a(tr("Map"), QStringLiteral("lnm://show?lonx=%1&laty=%2&tooltip=showndb").
            arg(ndb.position.getLonX()).arg(ndb.position.getLatY()), LINK_FLAGS);
   }
+  html.tdEnd().trEnd().tableEnd();
 
   html.table();
   routeInfoText(html, ndb.routeIndex, ndb.recommended, route);
@@ -2471,7 +2517,7 @@ void HtmlInfoBuilder::ndbText(const MapNdb& ndb, HtmlBuilder& html, const Route 
 
 void HtmlInfoBuilder::holdingText(const MapHolding& holding, HtmlBuilder& html, const Route *) const
 {
-  holdingTextInternal(holding, html, QStringLiteral(), false /* user */);
+  holdingTextInternal(holding, html, QString(), false /* user */);
 }
 
 void HtmlInfoBuilder::holdingMarkerText(const HoldingMarker& marker, HtmlBuilder& html, const Route *) const
@@ -2479,8 +2525,9 @@ void HtmlInfoBuilder::holdingMarkerText(const HoldingMarker& marker, HtmlBuilder
   holdingTextInternal(marker.holding, html, marker.text, true /* user */);
 
 #ifdef DEBUG_INFORMATION_INFO
-  html.small(QStringLiteral("[navtype = %1, navident = %2, text = %3, id = %4]").
-             arg(map::mapTypeToString(marker.holding.nav.type).join('|'), marker.holding.nav.ident, marker.text).arg(marker.id));
+  html.small(QStringLiteral("[navtype = %1, navident = %2, text = %3, id = %4, magvar = %5]").
+             arg(map::mapTypeToString(marker.holding.nav.type).join('|'), marker.holding.nav.ident, marker.text).
+             arg(marker.id).arg(marker.holding.nav.magvar));
 #endif
 }
 
@@ -2523,15 +2570,16 @@ void HtmlInfoBuilder::markerTitle(const QString& text, const map::MapNav& nav, f
   }
 
   navaidTitle(html, title, true /* noEntities */);
-
 }
 
 void HtmlInfoBuilder::holdingTextInternal(const MapHolding& holding, HtmlBuilder& html, const QString& userText, bool user) const
 {
-  html.img(QIcon(":/littlenavmap/resources/icons/enroutehold.svg"), QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+  html.table(0, 0).tr().td();
+  html.img(QStringLiteral(":/littlenavmap/resources/icons/enroutehold.svg"), symbolSizeTitle);
   html.nbsp().nbsp();
-
+  html.tdEnd().td();
   markerTitle(tr("Holding"), holding.nav, holding.courseTrue, html, user);
+  html.tdEnd().trEnd().tableEnd();
 
   html.table();
   // Add bearing/distance to table
@@ -2601,8 +2649,11 @@ void HtmlInfoBuilder::holdingTextInternal(const MapHolding& holding, HtmlBuilder
 
 void HtmlInfoBuilder::rangeMarkerText(const RangeMarker& marker, atools::util::HtmlBuilder& html, const Route *) const
 {
-  html.img(QIcon(":/littlenavmap/resources/icons/rangerings.svg"), QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+  html.table(0, 0).tr().td();
+
+  html.img(QStringLiteral(":/littlenavmap/resources/icons/rangerings.svg"), symbolSizeTitle);
   html.nbsp().nbsp();
+  html.tdEnd().td();
 
   QString title;
   if(marker.attachedToNavaid)
@@ -2611,6 +2662,7 @@ void HtmlInfoBuilder::rangeMarkerText(const RangeMarker& marker, atools::util::H
     title = marker.ranges.size() > 1 ? tr("Range Rings") : tr("Range Ring");
 
   markerTitle(title, marker.nav, map::INVALID_COURSE_VALUE, html, false /* user */);
+  html.tdEnd().trEnd().tableEnd();
 
   html.table();
   html.row2If(tr("Label:"), marker.text);
@@ -2625,21 +2677,25 @@ void HtmlInfoBuilder::rangeMarkerText(const RangeMarker& marker, atools::util::H
   html.tableEnd();
 
 #ifdef DEBUG_INFORMATION_INFO
-  html.small(QStringLiteral("[attachedToNavaid = %1, navtype = %2, navident = %3, manual label = %4, aircraft range = %5, id = %6]").
+  html.small(QStringLiteral("[attachedToNavaid = %1, navtype = %2, navident = %3, manual label = %4, "
+                            "aircraft range = %5, id = %6, magvar = %7]").
              arg(marker.attachedToNavaid).arg(map::mapTypeToString(marker.nav.type).join('|'), marker.nav.ident).arg(marker.manualLabel).
-             arg(marker.aircraftRange).arg(marker.id));
+             arg(marker.aircraftRange).arg(marker.id).arg(marker.nav.magvar));
 #endif
 }
 
 void HtmlInfoBuilder::distanceMarkerText(const DistanceMarker& marker, atools::util::HtmlBuilder& html, const Route *) const
 {
-  html.img(QIcon(":/littlenavmap/resources/icons/distancemeasure.svg"), QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+  html.table(0, 0).tr().td();
+  html.img(QStringLiteral(":/littlenavmap/resources/icons/distancemeasure.svg"), symbolSizeTitle);
   html.nbsp().nbsp();
+  html.tdEnd().td();
 
   float initTrue = marker.from.initialBearing(marker.to);
   float finalTrue = marker.from.finalBearing(marker.to);
 
   markerTitle(tr("Distance Measurement"), marker.nav, initTrue, html, false /* user */);
+  html.tdEnd().trEnd().tableEnd();
 
   QString initCourseStr = tr("%L1°M, %L2°T").arg(initTrue - marker.nav.magvar, 0, 'f', 0).arg(initTrue, 0, 'f', 0);
   QString finalCourseStr = tr("%L1°M, %L2°T").arg(finalTrue - marker.nav.magvar, 0, 'f', 0).arg(finalTrue, 0, 'f', 0);
@@ -2661,8 +2717,10 @@ void HtmlInfoBuilder::distanceMarkerText(const DistanceMarker& marker, atools::u
   html.tableEnd();
 
 #ifdef DEBUG_INFORMATION_INFO
-  html.small(QStringLiteral("[manualLabel = %1, navtype = %2, navident = %3, text = %4, id = %5]").
-             arg(marker.manualLabel).arg(map::mapTypeToString(marker.nav.type).join('|'), marker.nav.ident, marker.text).arg(marker.id));
+  html.small(QStringLiteral("[manualLabel = %1, navtype = %2, navident = %3, text = %4, id = %5, dx = %6, dy = %7, magvar = %8]").
+             arg(marker.manualLabel).arg(map::mapTypeToString(marker.nav.type).join('|'), marker.nav.ident, marker.text).
+             arg(marker.id).arg(std::abs(marker.from.getLonX() - marker.to.getLonX())).
+             arg(std::abs(marker.from.getLatY() - marker.to.getLatY())).arg(marker.nav.magvar));
 #endif
 }
 
@@ -2704,10 +2762,13 @@ void HtmlInfoBuilder::unlock()
 
 void HtmlInfoBuilder::patternMarkerText(const PatternMarker& marker, atools::util::HtmlBuilder& html, const Route *) const
 {
-  html.img(QIcon(":/littlenavmap/resources/icons/trafficpattern.svg"), QStringLiteral(), QStringLiteral(), symbolSizeTitle);
-  html.nbsp().nbsp();
+  html.table(0, 0).tr().td();
 
+  html.img(QStringLiteral(":/littlenavmap/resources/icons/trafficpattern.svg"), symbolSizeTitle);
+  html.nbsp().nbsp();
+  html.tdEnd().td();
   navaidTitle(html, tr("Traffic Pattern"), true /* noEntities */);
+  html.tdEnd().trEnd().tableEnd();
 
   html.table();
   html.row2If(tr("Airport:"), marker.airportIdent);
@@ -2717,6 +2778,12 @@ void HtmlInfoBuilder::patternMarkerText(const PatternMarker& marker, atools::uti
   html.row2(tr("Pattern altitude:"),
             Unit::altFeet(marker.position.getAltitude(), true /* addUnit */, false /* narrow */, 10.f /* round to */));
   html.tableEnd();
+
+#ifdef DEBUG_INFORMATION_INFO
+  html.small(QStringLiteral("[navtype = %1, navident = %2, id = %3, magvar = %4]").
+             arg(map::mapTypeToString(marker.nav.type).join('|'), marker.nav.ident).
+             arg(marker.id).arg(marker.nav.magvar));
+#endif
 }
 
 void HtmlInfoBuilder::userpointTextInfo(const MapUserpoint& userpoint, HtmlBuilder& html, const Route *) const
@@ -2737,11 +2804,13 @@ bool HtmlInfoBuilder::userpointText(MapUserpoint userpoint, HtmlBuilder& html) c
   // Check if userpoint still exists since it can be deleted in the background
   if(!rec.isEmpty() && userpoint.isValid())
   {
-    QIcon icon(NavApp::getUserdataIcons()->getIconPath(userpoint.userpointType));
-    html.img(icon, QStringLiteral(), QStringLiteral(), QSize(0, symbolSizeTitle.height())); // Pass only height over to avoid stretching the image
+    // Pass only height over to avoid stretching the image
+    html.table(0, 0).tr().td();
+    html.img(NavApp::getUserdataIcons()->getIconPath(userpoint.userpointType), QSize(0, symbolSizeTitle.height()));
     html.nbsp().nbsp();
-
-    navaidTitle(html, tr("Userpoint%1").arg(userpoint.temp ? tr(" (Temporary)") : QStringLiteral()));
+    html.tdEnd().td();
+    navaidTitle(html, tr("Userpoint%1").arg(userpoint.temp ? tr(" (Temporary)") : QString()));
+    html.tdEnd().trEnd().tableEnd();
 
     if(info && !print)
     {
@@ -2828,12 +2897,13 @@ bool HtmlInfoBuilder::logEntryText(MapLogbookEntry logEntry, HtmlBuilder& html) 
 
   if(!rec.isEmpty() && logEntry.isValid())
   {
-    html.img(QIcon(":/littlenavmap/resources/icons/logbook.svg"), QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+    html.table(0, 0).tr().td();
+    html.img(QStringLiteral(":/littlenavmap/resources/icons/logbook.svg"), symbolSizeTitle);
     html.nbsp().nbsp();
-
-    navaidTitle(html, tr("Logbook Entry: %1 to %2").
-                arg(logEntry.departureIdent.isEmpty() ? tr("-") : logEntry.departureIdent,
-                    logEntry.destinationIdent.isEmpty() ? tr("-") : logEntry.destinationIdent));
+    html.tdEnd().td();
+    navaidTitle(html, tr("Logbook Entry: %1 to %2").arg(logEntry.departureIdent.isEmpty() ? tr("-") : logEntry.departureIdent,
+                                                        logEntry.destinationIdent.isEmpty() ? tr("-") : logEntry.destinationIdent));
+    html.tdEnd().trEnd().tableEnd();
 
     if(info && !print)
     {
@@ -2852,13 +2922,13 @@ bool HtmlInfoBuilder::logEntryText(MapLogbookEntry logEntry, HtmlBuilder& html) 
     html.table();
     html.row2(tr("From:"),
               airportLink(html, logEntry.departureIdent, logEntry.departureName, logEntry.departurePos) %
-              (logEntry.departureIdent.isEmpty() ? QStringLiteral() :
+              (logEntry.departureIdent.isEmpty() ? QString() :
                tr(", %1").arg(Unit::altFeet(rec.valueFloat("departure_alt")))),
               ahtml::NO_ENTITIES | ahtml::BOLD);
 
     html.row2(tr("To:"),
               airportLink(html, logEntry.destinationIdent, logEntry.destinationName, logEntry.destinationPos) %
-              (logEntry.destinationIdent.isEmpty() ? QStringLiteral() :
+              (logEntry.destinationIdent.isEmpty() ? QString() :
                tr(", %1").arg(Unit::altFeet(rec.valueFloat("destination_alt")))),
               ahtml::NO_ENTITIES | ahtml::BOLD);
 
@@ -2948,11 +3018,11 @@ bool HtmlInfoBuilder::logEntryText(MapLogbookEntry logEntry, HtmlBuilder& html) 
     {
       QDateTime departTime = rec.valueDateTime("departure_time");
       if(departTime.isValid())
-        html.row2If(info ? tr("Real time:") : tr("Departure real time:"), formatter::formatDateTimeShortTz(departTime));
+        html.row2If(info ? tr("Real time:") : tr("Departure real time:"), formatter::dateTimeShortTimezone(departTime));
 
       QDateTime departTimeSim = rec.valueDateTime("departure_time_sim");
       if(departTimeSim.isValid())
-        html.row2If(info ? tr("Simulator time:") : tr("Departure simulator time:"), formatter::formatDateTimeShortTz(departTimeSim));
+        html.row2If(info ? tr("Simulator time:") : tr("Departure simulator time:"), formatter::dateTimeShortTimezone(departTimeSim));
     }
 
     if(info)
@@ -2969,11 +3039,11 @@ bool HtmlInfoBuilder::logEntryText(MapLogbookEntry logEntry, HtmlBuilder& html) 
       html.row2If(tr("Runway:"), rec.valueStr("destination_runway"));
       QDateTime destTime = rec.valueDateTime("destination_time");
       if(destTime.isValid())
-        html.row2If(tr("Real time:"), formatter::formatDateTimeShortTz(destTime));
+        html.row2If(tr("Real time:"), formatter::dateTimeShortTimezone(destTime));
 
       QDateTime destTimeSim = rec.valueDateTime("destination_time_sim");
       if(destTimeSim.isValid())
-        html.row2If(tr("Simulator time:"), formatter::formatDateTimeShortTz(destTimeSim));
+        html.row2If(tr("Simulator time:"), formatter::dateTimeShortTimezone(destTimeSim));
 
       if(grossWeight > 0.f)
         html.row2(tr("Gross Weight:"), Unit::weightLbs(grossWeight - usedFuel), ahtml::NO_ENTITIES);
@@ -3004,14 +3074,14 @@ bool HtmlInfoBuilder::logEntryText(MapLogbookEntry logEntry, HtmlBuilder& html) 
       {
         html.p(tr("Files"), ahtml::BOLD);
         html.table();
-        html.row2If(tr("Flight plan:"), atools::strJoin({(route ? tr("Attached") : QStringLiteral()),
+        html.row2If(tr("Flight plan:"), atools::strJoin({(route ? tr("Attached") : QString()),
                                                          filepathTextShow(rec.valueStr("flightplan_file"), tr("Referenced: "))},
                                                         tr("<br/>")), ahtml::NO_ENTITIES | ahtml::SMALL);
-        html.row2If(tr("Aircraft performance:"), atools::strJoin({(route ? tr("Attached") : QStringLiteral()),
+        html.row2If(tr("Aircraft performance:"), atools::strJoin({(route ? tr("Attached") : QString()),
                                                                   filepathTextShow(rec.valueStr("performance_file"), tr("Referenced: "))},
                                                                  tr("<br/>")),
                     ahtml::NO_ENTITIES | ahtml::SMALL);
-        html.row2If(tr("Aircraft trail:"), route ? tr("Attached") : QStringLiteral(), ahtml::NO_ENTITIES | ahtml::SMALL);
+        html.row2If(tr("Aircraft trail:"), route ? tr("Attached") : QString(), ahtml::NO_ENTITIES | ahtml::SMALL);
         html.tableEnd();
       }
 
@@ -3071,11 +3141,12 @@ void HtmlInfoBuilder::waypointText(const MapWaypoint& waypoint, HtmlBuilder& htm
   if(info)
     rec = queries->getWaypointTrackQuery()->getWaypointInformation(waypoint.id);
 
-  QIcon icon = SymbolPainter::createWaypointIcon(symbolSizeTitle.height());
-  html.img(icon, QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+  html.table(0, 0).tr().td();
+  html.img(SymbolPainter::createWaypointIcon(symbolSizeTitle.height()), symbolSizeTitle);
   html.nbsp().nbsp();
-
+  html.tdEnd().td();
   navaidTitle(html, tr("Waypoint: ") % waypoint.ident);
+  html.tdEnd().trEnd().tableEnd();
 
   if(info && !print)
   {
@@ -3276,12 +3347,13 @@ bool HtmlInfoBuilder::bearingToUserText(const ageo::Pos& pos, float magVar, Html
 void HtmlInfoBuilder::airspaceText(const MapAirspace& airspace, const atools::sql::SqlRecord& onlineRec, HtmlBuilder& html) const
 {
   const OptionData& optionData = OptionData::instance();
-  QIcon icon = SymbolPainter::createAirspaceIcon(airspace, symbolSizeTitle.height(),
-                                                 optionData.getDisplayThicknessAirspace(),
-                                                 optionData.getDisplayTransparencyAirspace());
 
-  html.img(icon, QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+  html.table(0, 0).tr().td();
+  html.img(SymbolPainter::createAirspaceIcon(airspace, symbolSizeTitle.height(),
+                                             optionData.getDisplayThicknessAirspace(),
+                                             optionData.getDisplayTransparencyAirspace()), symbolSizeTitle);
   html.nbsp().nbsp();
+  html.tdEnd().td();
 
   QString suffix;
   if(airspace.isOnline())
@@ -3299,7 +3371,7 @@ void HtmlInfoBuilder::airspaceText(const MapAirspace& airspace, const atools::sq
     if(!info)
       name = atools::elideTextShort(name, 40);
 
-    navaidTitle(html, ((info && !airspace.isOnline()) ? tr("Airspace: ") : QStringLiteral()) % name % suffix);
+    navaidTitle(html, ((info && !airspace.isOnline()) ? tr("Airspace: ") : QString()) % name % suffix);
   }
 
   if(info && !print && airspace.hasValidGeometry())
@@ -3309,6 +3381,7 @@ void HtmlInfoBuilder::airspaceText(const MapAirspace& airspace, const atools::sq
     html.a(tr("Map"), QStringLiteral("lnm://show?id=%1&type=%2&source=%3&tooltip=showairspace").
            arg(airspace.id).arg(map::AIRSPACE).arg(airspace.src), LINK_FLAGS);
   }
+  html.tdEnd().trEnd().tableEnd();
 
   QStringList header;
 
@@ -3538,7 +3611,7 @@ void HtmlInfoBuilder::airwayText(const MapAirway& airway, HtmlBuilder& html, con
           html.row2(tr("Track valid:"), tr("%1 UTC to<br/>%2 UTC%3").
                     arg(locale.toString(validFrom, QLocale::ShortFormat),
                         locale.toString(validTo, QLocale::ShortFormat),
-                        validNow >= validFrom && validNow <= validTo ? tr("<br/><b>Track is now valid.</b>") : QStringLiteral()),
+                        validNow >= validFrom && validNow <= validTo ? tr("<br/><b>Track is now valid.</b>") : QString()),
                     ahtml::NO_ENTITIES);
         else
           html.row2(tr("Track valid:"), tr("No validity period"));
@@ -3611,7 +3684,7 @@ void HtmlInfoBuilder::towerText(const MapAirport& airport, HtmlBuilder& html, co
 void HtmlInfoBuilder::parkingText(const MapParking& parking, HtmlBuilder& html, const Route *route) const
 {
   head(html, map::parkingName(parking.name) %
-       (parking.number != -1 ? " " % locale.toString(parking.number) % parking.suffix : QStringLiteral()));
+       (parking.number != -1 ? " " % locale.toString(parking.number) % parking.suffix : QString()));
 
   if(route != nullptr && !route->isEmpty() && route->getDepartureParking().id == parking.id)
     html.brText(tr("Flight plan departure parking"), ahtml::BOLD | ahtml::SMALL);
@@ -3644,11 +3717,12 @@ void HtmlInfoBuilder::userpointTextRoute(const MapUserpointRoute& userpoint, Htm
   qDebug() << Q_FUNC_INFO;
 #endif
 
-  QIcon icon = SymbolPainter::createUserpointIcon(symbolSizeTitle.height());
-  html.img(icon, QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+  html.table(0, 0).tr().td();
+  html.img(SymbolPainter::createUserpointIcon(symbolSizeTitle.height()), symbolSizeTitle);
   html.nbsp().nbsp();
-
+  html.tdEnd().td();
   navaidTitle(html, tr("Position: ") % userpoint.ident);
+  html.tdEnd().trEnd().tableEnd();
 
   if(!info && userpoint.routeIndex >= 0)
   {
@@ -3683,34 +3757,36 @@ void HtmlInfoBuilder::procedurePointText(const map::MapProcedurePoint& procPoint
   else
     header = map::procedurePointText(procPoint);
 
-  QIcon icon;
+  QString icon;
 
   if(legs->isAnyCustom())
   {
     if(legs->isCustomDeparture())
-      icon = QIcon(":/littlenavmap/resources/icons/runwaydepart.svg");
+      icon = QStringLiteral(":/littlenavmap/resources/icons/runwaydepart.svg");
     else
-      icon = QIcon(":/littlenavmap/resources/icons/runwaydest.svg");
+      icon = QStringLiteral(":/littlenavmap/resources/icons/runwaydest.svg");
   }
   else
   {
     if(leg.mapType.testFlag(proc::PROCEDURE_MISSED))
-      icon = QIcon(":/littlenavmap/resources/icons/missed.svg");
+      icon = QStringLiteral(":/littlenavmap/resources/icons/missed.svg");
     else
-      icon = QIcon(":/littlenavmap/resources/icons/approach.svg");
+      icon = QStringLiteral(":/littlenavmap/resources/icons/approach.svg");
   }
 
-  html.img(icon, QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+  html.table(0, 0).tr().td();
+  html.img(icon, symbolSizeTitle);
   html.nbsp().nbsp();
+  html.tdEnd().td();
 
   if(procPoint.legs->previewColor.isValid() && procPoint.previewAll)
   {
-    QIcon procIcon = SymbolPainter::createProcedurePreviewIcon(procPoint.legs->previewColor, symbolSizeTitle.height());
-    html.img(procIcon, QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+    html.img(SymbolPainter::createProcedurePreviewIcon(procPoint.legs->previewColor, symbolSizeTitle.height()), symbolSizeTitle);
     html.nbsp().nbsp();
   }
 
   navaidTitle(html, header);
+  html.tdEnd().trEnd().tableEnd();
 
   html.table();
 
@@ -3722,40 +3798,36 @@ void HtmlInfoBuilder::procedurePointText(const map::MapProcedurePoint& procPoint
 
   if(!procPoint.previewAll)
   {
-    // Add IAF, MAP, ...
+    // Add IAF, MAP, ... ========================================
+    const QString& type = proc::proceduresLegSpecialTypeLongStr(proc::specialType(leg.arincDescrCode));
+    html.row2If(type.isEmpty() ? tr("Fix:") : tr("%1:").arg(type), leg.fixIdent);
 
-    if(!legs->isCustomDeparture())
+    if(verbose)
     {
-      const QString& type = proc::proceduresLegSecialTypeLongStr(proc::specialType(leg.arincDescrCode));
-      html.row2If(type.isEmpty() ? tr("Fix:") : tr("%1:").arg(type), leg.fixIdent);
+      if(!legs->isAnyCustom())
+        html.row2If(tr("Leg Type:"), proc::procedureLegTypeStr(leg.type));
 
-      if(verbose)
-      {
-        if(!legs->isAnyCustom())
-          html.row2If(tr("Leg Type:"), proc::procedureLegTypeStr(leg.type));
+      if(leg.calculatedDistance > 0.f)
+        html.row2(tr("Distance:"), Unit::distNm(leg.calculatedDistance /*, true, 20, true*/));
 
-        if(leg.calculatedDistance > 0.f)
-          html.row2(tr("Distance:"), Unit::distNm(leg.calculatedDistance /*, true, 20, true*/));
+      if(leg.time > 0.f)
+        html.row2(tr("Time:"), locale.toString(leg.time, 'f', 0) % tr(" min"));
 
-        if(leg.time > 0.f)
-          html.row2(tr("Time:"), locale.toString(leg.time, 'f', 0) % tr(" min"));
+      if(leg.calculatedTrueCourse < map::INVALID_COURSE_VALUE)
+        html.row2(tr("Course:"), courseTextFromTrue(leg.calculatedTrueCourse, leg.magvar), ahtml::NO_ENTITIES);
 
-        if(leg.calculatedTrueCourse < map::INVALID_COURSE_VALUE)
-          html.row2(tr("Course:"), courseTextFromTrue(leg.calculatedTrueCourse, leg.magvar), ahtml::NO_ENTITIES);
+      if(leg.flyover)
+        html.row2(tr("Fly over"));
 
-        if(leg.flyover)
-          html.row2(tr("Fly over"));
-
-        if(!leg.remarks.isEmpty())
-          html.row2(leg.remarks.join(", "));
-      }
-
-      if(leg.altRestriction.isValid())
-        html.row2(tr("Altitude Restriction:"), proc::altRestrictionText(leg.altRestriction));
-
-      if(leg.speedRestriction.isValid())
-        html.row2(tr("Speed Restriction:"), proc::speedRestrictionText(leg.speedRestriction));
+      if(!leg.remarks.isEmpty())
+        html.row2(leg.remarks.join(", "));
     }
+
+    if(leg.altRestriction.isValid())
+      html.row2(tr("Altitude Restriction:"), proc::altRestrictionText(leg.altRestriction));
+
+    if(leg.speedRestriction.isValid())
+      html.row2(tr("Speed Restriction:"), proc::speedRestrictionText(leg.speedRestriction));
 
     if(!leg.turnDirection.isEmpty())
     {
@@ -3958,7 +4030,7 @@ void HtmlInfoBuilder::aircraftOnlineText(const atools::fs::sc::SimConnectAircraf
     // Decode speed and altitude
     float speed, altitude;
     bool speedOk, altitudeOk;
-    atools::fs::util::extractSpeedAndAltitude(spd % (alt == "VFR" ? QStringLiteral() : alt), speed, altitude, &speedOk, &altitudeOk);
+    atools::fs::util::extractSpeedAndAltitude(spd % (alt == "VFR" ? QString() : alt), speed, altitude, &speedOk, &altitudeOk);
 
     if(speedOk)
       html.row2If(tr("Cruising Speed"), tr("%1 (%2)").arg(spd, Unit::speedKts(speed)));
@@ -3998,7 +4070,7 @@ void HtmlInfoBuilder::aircraftOnlineText(const atools::fs::sc::SimConnectAircraf
 
     QStringList alternates({onlineRec.valueStr("flightplan_alternate_aerodrome"),
                             onlineRec.valueStr("flightplan_2nd_alternate_aerodrome")});
-    alternates.removeAll(QStringLiteral());
+    alternates.removeAll(QString());
     html.row2If(alternates.size() > 1 ? tr("Alternates:") : tr("Alternate:"), alternates.join(tr(", ")));
 
     QString route = onlineRec.valueStr("flightplan_route").trimmed();
@@ -4072,9 +4144,11 @@ void HtmlInfoBuilder::aircraftTextWeightAndFuel(const atools::fs::sc::SimConnect
 
 void HtmlInfoBuilder::aircraftTrailText(const AircraftTrailSegment& trailSegment, HtmlBuilder& html, bool logbook) const
 {
+  QIcon icon;
+
   if(logbook)
     // Prefix with logbook icon for logbook trails ===========================
-    html.img(QIcon(":/littlenavmap/resources/icons/logbook.svg"), QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+    icon = QIcon(QStringLiteral(":/littlenavmap/resources/icons/logbook.svg"));
 
   if(OptionData::instance().getFlags().testFlag(opts::MAP_TRAIL_GRADIENT))
   {
@@ -4082,15 +4156,15 @@ void HtmlInfoBuilder::aircraftTrailText(const AircraftTrailSegment& trailSegment
     switch(OptionData::instance().getDisplayTrailGradientType())
     {
       case opts::TRAIL_GRADIENT_COLOR_YELLOW_BLUE:
-        html.img(QIcon(":/littlenavmap/resources/icons/icongradientcolors2.svg"), QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+        icon = QIcon(QStringLiteral(":/littlenavmap/resources/icons/icongradientcolors2.svg"));
         break;
 
       case opts::TRAIL_GRADIENT_COLOR_RAINBOW:
-        html.img(QIcon(":/littlenavmap/resources/icons/icongradientcolors.svg"), QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+        icon = QIcon(QStringLiteral(":/littlenavmap/resources/icons/icongradientcolors.svg"));
         break;
 
       case opts::TRAIL_GRADIENT_BLACKWHITE:
-        html.img(QIcon(":/littlenavmap/resources/icons/icongradientblackwhite.svg"), QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+        icon = QIcon(QStringLiteral(":/littlenavmap/resources/icons/icongradientblackwhite.svg"));
         break;
     }
   }
@@ -4098,16 +4172,13 @@ void HtmlInfoBuilder::aircraftTrailText(const AircraftTrailSegment& trailSegment
   {
     // Create icon showing the same line style as configured by the user or logbook icon ==============
     float thicknessTrail = OptionData::instance().getDisplayThicknessTrail() / 100.f;
-    html.img(SymbolPainter::createAircraftTrailIcon(symbolSizeTitle.height(), mapcolors::aircraftTrailPen(thicknessTrail * 2.f)),
-             QStringLiteral(), QStringLiteral(), symbolSizeTitle);
+    icon = SymbolPainter::createAircraftTrailIcon(symbolSizeTitle.height(), mapcolors::aircraftTrailPen(thicknessTrail * 2.f));
   }
 
-  html.nbsp().nbsp();
-
   if(logbook)
-    html.text("Logbook Aircraft Trail", ahtml::BOLD);
+    html.imgText(icon, symbolSizeTitle, tr("Logbook Aircraft Trail"), ahtml::BOLD);
   else
-    html.text("User Aircraft Trail", ahtml::BOLD);
+    html.imgText(icon, symbolSizeTitle, tr("User Aircraft Trail"), ahtml::BOLD);
 
   html.table();
 
@@ -4115,7 +4186,7 @@ void HtmlInfoBuilder::aircraftTrailText(const AircraftTrailSegment& trailSegment
   QDateTime datetime = QDateTime::fromMSecsSinceEpoch(trailSegment.timestampPos, QTimeZone::UTC);
   bool overrideLocale = OptionData::instance().getFlags().testFlag(opts::GUI_OVERRIDE_LOCALE);
   html.row2(tr("Simulator Date and Time:"),
-            formatter::formatDateTimeSeconds(datetime, overrideLocale) % tr(" ") % datetime.timeZoneAbbreviation());
+            formatter::formatDateTimeSeconds(datetime, overrideLocale) % tr(" ") % formatter::timezoneName(datetime));
 
   // Speed through segment ==================================
   if(atools::geo::meterPerSecToKnots(trailSegment.speed) < 10000.f)
@@ -4155,21 +4226,24 @@ void HtmlInfoBuilder::aircraftTrailText(const AircraftTrailSegment& trailSegment
 
 void HtmlInfoBuilder::dateTimeAndFlown(const SimConnectUserAircraft *userAircraft, HtmlBuilder& html) const
 {
-  html.id(pid::DATE_TIME_REAL).row2(tr("Real Date and Time:"),
+  html.mark();
+  head(html, tr("Date and Time"));
+  html.table();
+  html.id(pid::DATE_TIME_REAL).row2(tr("Real:"),
                                     locale.toString(QDateTime::currentDateTimeUtc(), QLocale::ShortFormat) % tr(" ") %
-                                    QDateTime::currentDateTimeUtc().timeZoneAbbreviation());
+                                    formatter::timezoneName(QDateTime::currentDateTimeUtc()));
 
-  html.id(pid::LOCAL_TIME_REAL).row2(tr("Real Local Time:"),
+  html.id(pid::LOCAL_TIME_REAL).row2(tr("Real Local:"),
                                      locale.toString(QDateTime::currentDateTime(), QLocale::ShortFormat) % tr(" ") %
-                                     QDateTime::currentDateTime().timeZoneAbbreviation());
+                                     formatter::timezoneName(QDateTime::currentDateTime()));
 
-  html.id(pid::DATE_TIME).row2(tr("Simulator Date and Time:"),
+  html.id(pid::DATE_TIME).row2(tr("Simulator:"),
                                locale.toString(userAircraft->getZuluTime(), QLocale::ShortFormat) % tr(" ") %
-                               userAircraft->getZuluTime().timeZoneAbbreviation());
+                               formatter::timezoneName(userAircraft->getZuluTime()));
 
-  html.id(pid::LOCAL_TIME).row2(tr("Simulator Local Time:"),
-                                locale.toString(userAircraft->getLocalTime().time(), QLocale::ShortFormat) % tr(" ") %
-                                userAircraft->getLocalTime().timeZoneAbbreviation()
+  html.id(pid::LOCAL_TIME).row2(tr("Simulator Local:"),
+                                locale.toString(userAircraft->getLocalTime(), QLocale::ShortFormat) % tr(" ") %
+                                formatter::timezoneName(userAircraft->getLocalTime())
 
 #ifdef DEBUG_INFORMATION_INFO
                                 + "[" + locale.toString(userAircraft->getLocalTime(), QLocale::ShortFormat) + "]"
@@ -4184,7 +4258,8 @@ void HtmlInfoBuilder::dateTimeAndFlown(const SimConnectUserAircraft *userAircraf
     html.id(pid::FLOWN).row2(tr("Flown:"),
                              tr("%1 since takeoff at %2").
                              arg(Unit::distNm(distanceFlownNm), locale.toString(takeoffDateTime.time(), QLocale::ShortFormat)) %
-                             tr(" ") % takeoffDateTime.timeZoneAbbreviation());
+                             tr(" ") % formatter::timezoneName(takeoffDateTime));
+  html.tableEndIf();
 }
 
 void HtmlInfoBuilder::aircraftProgressText(const atools::fs::sc::SimConnectAircraft& aircraft, HtmlBuilder& html, const Route *route)
@@ -4252,9 +4327,7 @@ void HtmlInfoBuilder::aircraftProgressText(const atools::fs::sc::SimConnectAircr
 
       // ================================================================================
       // Current date and time ========================================
-      html.tableIf();
       dateTimeAndFlown(userAircraft, html);
-      html.tableEndIf();
 
       // Route distances ===============================================================
       if(distToDestNm < map::INVALID_DISTANCE_VALUE)
@@ -4264,7 +4337,7 @@ void HtmlInfoBuilder::aircraftProgressText(const atools::fs::sc::SimConnectAircr
         const RouteLeg& destLeg = alternate &&
                                   route->getActiveLeg() != nullptr ? *route->getActiveLeg() : route->getDestinationAirportLeg();
 
-        headText += tr(" - ") % destLeg.getDisplayIdent() % (destLeg.getMapTypeName().isEmpty() ? QStringLiteral() : tr(", ") %
+        headText += tr(" - ") % destLeg.getDisplayIdent() % (destLeg.getMapTypeName().isEmpty() ? QString() : tr(", ") %
                                                              destLeg.getMapTypeName());
 
         html.mark();
@@ -4288,7 +4361,7 @@ void HtmlInfoBuilder::aircraftProgressText(const atools::fs::sc::SimConnectAircr
 
           html.id(pid::DEST_DIST_TIME_ARR).row2(destinationText, strJoinVal({
             Unit::distNm(distToDestNm),
-            formatter::formatMinutesHoursLong(fuelTime.timeToDest), formatter::formatTimeShortTz(arrival)}));
+            formatter::formatMinutesHoursLong(fuelTime.timeToDest), formatter::timeShortTimezone(arrival)}));
 
           html.id(pid::DEST_TIME_REAL).row2(tr("Arrival Real Local Time:"),
                                             locale.toString(QDateTime::currentDateTime().
@@ -4336,11 +4409,11 @@ void HtmlInfoBuilder::aircraftProgressText(const atools::fs::sc::SimConnectAircr
         // ================================================================================
         // Top of climb  ===============================================================
         html.mark();
-        head(html, tr("Top of Climb%1").arg(distanceToToc < 0.01f ? tr(" (passed)") : QStringLiteral()), route->getTopOfClimbPos(), route);
+        head(html, tr("Top of Climb%1").arg(distanceToToc < 0.01f ? tr(" (passed)") : QString()), route->getTopOfClimbPos(), route);
         html.table();
 
         if(!(distanceToToc < map::INVALID_DISTANCE_VALUE))
-          html.id(pid::TOC_DIST_TIME_ARR).row2Error(QStringLiteral(), tr("Not valid."));
+          html.id(pid::TOC_DIST_TIME_ARR).row2Error(QString(), tr("Not valid."));
 
         if(distanceToToc > 0.f && distanceToToc < map::INVALID_DISTANCE_VALUE)
         {
@@ -4354,7 +4427,7 @@ void HtmlInfoBuilder::aircraftProgressText(const atools::fs::sc::SimConnectAircr
             tocHeader.append(tr("Time"));
 
             QDateTime arrival = userAircraft->getZuluTime().addSecs(atools::roundToInt(fuelTime.timeToToc * 3600.f));
-            tocValues.append(formatter::formatTimeShortTz(arrival));
+            tocValues.append(formatter::timeShortTimezone(arrival));
             tocHeader.append(tr("Arrival"));
 
             html.id(pid::TOC_DIST_TIME_ARR).row2(strJoinHdr(tocHeader), strJoinVal(tocValues));
@@ -4383,12 +4456,12 @@ void HtmlInfoBuilder::aircraftProgressText(const atools::fs::sc::SimConnectAircr
         // ================================================================================
         // Top of descent  ===============================================================
         html.mark();
-        head(html, tr("Top of Descent%1").arg(distanceToTod < 0.01f ? tr(" (passed)") : QStringLiteral()), route->getTopOfDescentPos(),
+        head(html, tr("Top of Descent%1").arg(distanceToTod < 0.01f ? tr(" (passed)") : QString()), route->getTopOfDescentPos(),
              route);
         html.table();
 
         if(!(distanceToTod < map::INVALID_DISTANCE_VALUE))
-          html.id(pid::TOD_DIST_TIME_ARR).row2Error(QStringLiteral(), tr("Not valid."));
+          html.id(pid::TOD_DIST_TIME_ARR).row2Error(QString(), tr("Not valid."));
 
         if(distanceToTod > 0.f && distanceToTod < map::INVALID_DISTANCE_VALUE)
         {
@@ -4402,7 +4475,7 @@ void HtmlInfoBuilder::aircraftProgressText(const atools::fs::sc::SimConnectAircr
             todHeader.append(tr("Time"));
 
             QDateTime arrival = userAircraft->getZuluTime().addSecs(atools::roundToInt(fuelTime.timeToTod * 3600.f));
-            todValues.append(formatter::formatTimeShortTz(arrival));
+            todValues.append(formatter::timeShortTimezone(arrival));
             todHeader.append(tr("Arrival"));
             html.id(pid::TOD_DIST_TIME_ARR).row2(strJoinHdr(todHeader), strJoinVal(todValues));
 
@@ -4456,7 +4529,7 @@ void HtmlInfoBuilder::aircraftProgressText(const atools::fs::sc::SimConnectAircr
       {
         if(!routeLegCorrected.getDisplayIdent().isEmpty())
           nextName = routeLegCorrected.getDisplayIdent() %
-                     (routeLegCorrected.getMapTypeName().isEmpty() ? QStringLiteral() : tr(", ") %
+                     (routeLegCorrected.getMapTypeName().isEmpty() ? QString() : tr(", ") %
                       routeLegCorrected.getMapTypeName());
       }
 
@@ -4573,8 +4646,7 @@ void HtmlInfoBuilder::aircraftProgressText(const atools::fs::sc::SimConnectAircr
 
             // ETA
             QDateTime arrivalNext = userAircraft->getZuluTime().addSecs(atools::roundToInt(fuelTime.timeToNext * 3600.f));
-            distTimeStr.append(locale.toString(arrivalNext.time(), QLocale::ShortFormat) % tr(" ") %
-                               arrivalNext.timeZoneAbbreviation());
+            distTimeStr.append(locale.toString(arrivalNext.time(), QLocale::ShortFormat) % tr(" ") % formatter::timezoneName(arrivalNext));
             distTimeHeader.append(tr("Arrival"));
           }
 
@@ -4726,17 +4798,13 @@ void HtmlInfoBuilder::aircraftProgressText(const atools::fs::sc::SimConnectAircr
         html.warning(tr("No Active Flight Plan Leg. Too far from flight plan."));
       else
         html.b(tr("No Active Flight Plan Leg."));
-      html.tableIf();
       dateTimeAndFlown(userAircraft, html);
-      html.tableEndIf();
     }
   } // if(!route->isEmpty() && userAircraft != nullptr && info)
   else if(info && userAircraft != nullptr)
   {
     html.warning(tr("No Flight Plan."));
-    html.tableIf();
     dateTimeAndFlown(userAircraft, html);
-    html.tableEndIf();
   }
 
   // Add departure and destination for AI ==================================================
@@ -4746,8 +4814,8 @@ void HtmlInfoBuilder::aircraftProgressText(const atools::fs::sc::SimConnectAircr
       head(html, tr("Flight Plan"));
 
     html.table();
-    html.row2(tr("Departure:"), airportLink(html, aircraft.getFromIdent(), QStringLiteral(), ageo::EMPTY_POS), ahtml::NO_ENTITIES);
-    html.row2(tr("Destination:"), airportLink(html, aircraft.getToIdent(), QStringLiteral(), ageo::EMPTY_POS), ahtml::NO_ENTITIES);
+    html.row2(tr("Departure:"), airportLink(html, aircraft.getFromIdent(), QString(), ageo::EMPTY_POS), ahtml::NO_ENTITIES);
+    html.row2(tr("Destination:"), airportLink(html, aircraft.getToIdent(), QString(), ageo::EMPTY_POS), ahtml::NO_ENTITIES);
     html.tableEnd();
     html.br();
   }
@@ -5033,7 +5101,7 @@ void HtmlInfoBuilder::aircraftProgressText(const atools::fs::sc::SimConnectAircr
     ageo::windForCourse(headWind, crossWind, windSpeed, windDir, userAircraft->getHeadingDegMag());
 
     // Keep an empty line to avoid flickering
-    html.id(pid::ENV_WIND_DIR_SPEED).row2(QStringLiteral(),
+    html.id(pid::ENV_WIND_DIR_SPEED).row2(QString(),
                                           formatter::windInformation(headWind, crossWind, tr(", "), true /* addUnit */, web),
                                           ahtml::NO_ENTITIES);
 
@@ -5146,11 +5214,11 @@ void HtmlInfoBuilder::aircraftProgressText(const atools::fs::sc::SimConnectAircr
       (distanceToTod > 0.f ?
        ("\ndistanceToTod " + QString::number(distanceToTod, 'f', 2) +
         " fuelToTodLbs " + QString::number(fuelTime.fuelLbsToTod, 'f', 2) +
-        " fuelToTodGal " + QString::number(fuelTime.fuelGalToTod, 'f', 2)) : QStringLiteral()) +
+        " fuelToTodGal " + QString::number(fuelTime.fuelGalToTod, 'f', 2)) : QString()) +
       (nextLegDistance > 0.f ?
        ("\nnextLegDistance " + QString::number(nextLegDistance, 'f', 2) +
         " fuelToNextLbs " + QString::number(fuelTime.fuelLbsToNext, 'f', 2) +
-        " fuelToNextGal " + QString::number(fuelTime.fuelGalToNext, 'f', 2)) : QStringLiteral())
+        " fuelToNextGal " + QString::number(fuelTime.fuelGalToNext, 'f', 2)) : QString())
       );
 
     html.pre();
@@ -5211,7 +5279,7 @@ QString HtmlInfoBuilder::airportLink(const HtmlBuilder& html, const QString& ide
 
 void HtmlInfoBuilder::aircraftTitle(const atools::fs::sc::SimConnectAircraft& aircraft, HtmlBuilder& html)
 {
-  QIcon icon = NavApp::getVehicleIcons()->iconFromCache(aircraft, symbolSizeVehicle.height(), 45);
+  const QIcon icon = NavApp::getVehicleIcons()->iconFromCache(aircraft, symbolSizeVehicle.height(), 45);
 
   html.tableAtts({
     {"width", "100%"}
@@ -5220,24 +5288,24 @@ void HtmlInfoBuilder::aircraftTitle(const atools::fs::sc::SimConnectAircraft& ai
   html.td();
   if(aircraft.isUser() && aircraft.isOnlineShadow())
     html.img(icon, tr("User Vehicle / Online Client (%1)").arg(NavApp::getOnlineNetworkTranslated()),
-             QStringLiteral(), symbolSizeVehicle);
+             QString(), symbolSizeVehicle);
   else if(aircraft.isUser())
-    html.img(icon, tr("User Vehicle"), QStringLiteral(), symbolSizeVehicle);
+    html.img(icon, tr("User Vehicle"), QString(), symbolSizeVehicle);
   else if(aircraft.isOnlineShadow())
     html.img(icon, tr("AI / Multiplayer / Online Client (%1)").arg(NavApp::getOnlineNetworkTranslated()),
-             QStringLiteral(), symbolSizeVehicle);
+             QString(), symbolSizeVehicle);
   else if(aircraft.isOnline())
-    html.img(icon, tr("Online Client (%1)").arg(NavApp::getOnlineNetworkTranslated()), QStringLiteral(), symbolSizeVehicle);
+    html.img(icon, tr("Online Client (%1)").arg(NavApp::getOnlineNetworkTranslated()), QString(), symbolSizeVehicle);
   else
-    html.img(icon, tr("AI / Multiplayer Vehicle"), QStringLiteral(), symbolSizeVehicle);
+    html.img(icon, tr("AI / Multiplayer Vehicle"), QString(), symbolSizeVehicle);
   html.nbsp().nbsp();
 
   QString title(aircraft.getAirplaneRegistration());
   QString title2 = map::aircraftType(aircraft);
-  QString title3 = aircraft.isOnline() ? NavApp::getOnlineNetworkTranslated() : QStringLiteral();
+  QString title3 = aircraft.isOnline() ? NavApp::getOnlineNetworkTranslated() : QString();
 
   if(!aircraft.getAirplaneModel().isEmpty())
-    title2 += (title2.isEmpty() ? QStringLiteral() : tr(", ")) % aircraft.getAirplaneModel();
+    title2 += (title2.isEmpty() ? QString() : tr(", ")) % aircraft.getAirplaneModel();
 
   if(!title2.isEmpty())
     title += tr(" - %1").arg(title2);
@@ -5279,18 +5347,18 @@ void HtmlInfoBuilder::addScenery(const atools::sql::SqlRecord *rec, HtmlBuilder&
   {
     case DATASOURCE_COM:
       // COM is used from sim except in Navigraph all - no file given
-      html.row2(NavApp::isNavdataAll() ? tr("Navigraph") : tr("Simulator"));
+      html.row2(NavApp::isNavDataAll() ? tr("Navigraph") : tr("Simulator"));
       break;
 
     case DATASOURCE_HOLD:
     case DATASOURCE_MSA:
     case DATASOURCE_NAV:
       if(rec != nullptr)
-        html.row2(rec->valueStr(QStringLiteral("title"), QStringLiteral()),
-                  filepathTextShow(rec->valueStr(QStringLiteral("filepath"), QStringLiteral())),
+        html.row2(rec->valueStr(QStringLiteral("title"), QString()),
+                  filepathTextShow(rec->valueStr(QStringLiteral("filepath"), QString())),
                   ahtml::NO_ENTITIES);
       else
-        html.row2(!NavApp::isNavdataOff() ? tr("Navigraph") : tr("Simulator"));
+        html.row2(!NavApp::isNavDataOff() ? tr("Navigraph") : tr("Simulator"));
       break;
   }
 
@@ -5311,7 +5379,7 @@ void HtmlInfoBuilder::addAirportFolder(const MapAirport& airport, HtmlBuilder& h
 
     int i = 0;
     for(const QFileInfo& file : airportFiles)
-      html.row2(i++ > 0 ? QStringLiteral() : tr("Files:"), filepathTextOpen(file, false),
+      html.row2(i++ > 0 ? QString() : tr("Files:"), filepathTextOpen(file, false),
                 ahtml::NO_ENTITIES | ahtml::SMALL);
     html.tableEnd();
   }
@@ -5332,9 +5400,9 @@ void HtmlInfoBuilder::addAirportSceneryAndLinks(const MapAirport& airport, HtmlB
     {
       QString title = rec.valueStr("title");
       if(airport.xplane)
-        title = i == 0 ? tr("X-Plane") : QStringLiteral();
+        title = i == 0 ? tr("X-Plane") : QString();
 
-      html.row2(title, filepathTextShow(rec.valueStr("filepath"), QStringLiteral(), true /* canonical */), ahtml::NO_ENTITIES);
+      html.row2(title, filepathTextShow(rec.valueStr("filepath"), QString(), true /* canonical */), ahtml::NO_ENTITIES);
       i++;
     }
     html.tableEnd();
@@ -5395,7 +5463,7 @@ void HtmlInfoBuilder::addAirportSceneryAndLinks(const MapAirport& airport, HtmlB
   {
     head(html, tr("Links"));
     html.table();
-    html.row2(QStringLiteral(), links.join(tr(",&nbsp;&nbsp; ")), ahtml::NO_ENTITIES);
+    html.row2(QString(), links.join(tr(",&nbsp;&nbsp; ")), ahtml::NO_ENTITIES);
     html.tableEnd();
   }
 }
@@ -5405,7 +5473,7 @@ QString HtmlInfoBuilder::filepathTextShow(const QString& filepath, const QString
   HtmlBuilder link(true /* backgroundColorUsed */, NavApp::isGuiStyleDark());
 
   if(filepath.isEmpty())
-    return QStringLiteral();
+    return QString();
 
   QFileInfo fileinfo(filepath);
 
@@ -5561,7 +5629,7 @@ void HtmlInfoBuilder::rowForBool(HtmlBuilder& html, const SqlRecord *rec, const 
   {
     bool i = rec->valueBool(colName);
     if(i != expected)
-      html.row2(msg, QStringLiteral());
+      html.row2(msg, QString());
   }
 }
 
@@ -5590,43 +5658,98 @@ void HtmlInfoBuilder::rowForStrCap(HtmlBuilder& html, const SqlRecord *rec, cons
 void HtmlInfoBuilder::addMetarLines(HtmlBuilder& html, const map::WeatherContext& weatherContext, MapWeatherSource src,
                                     const map::MapAirport& airport) const
 {
+  const optsw::FlagsWeather weatherFlags = OptionData::instance().getFlagsWeather();
+  bool nearest = weatherFlags.testFlag(info ? optsw::WEATHER_INFO_NEAREST : optsw::WEATHER_TOOLTIP_NEAREST);
+  bool interpolated = weatherFlags.testFlag(info ? optsw::WEATHER_INFO_INTERPOLATED : optsw::WEATHER_TOOLTIP_INTERPOLATED);
+
   const Metar& fsMetar = weatherContext.simMetar;
   if(fsMetar.hasAnyMetar())
   {
     // Simulator weather =====================================================
     bool mapDisplay = src == WEATHER_SOURCE_SIMULATOR;
-    QString sim = tr("%1 ").arg(NavApp::getCurrentSimulatorShortDisplayName());
-    addMetarLine(html, tr("%1Station").arg(sim), airport, fsMetar.getStation(), mapDisplay);
-    addMetarLine(html, tr("%1Nearest").arg(sim), airport, fsMetar.getNearest(), mapDisplay);
-    addMetarLine(html, tr("%1Interpolated").arg(sim), airport, fsMetar.getInterpolated(), mapDisplay);
+    const QString sim = tr("%1 ").arg(NavApp::getCurrentSimulatorShortDisplayName());
+    bool xp12 = NavApp::getUserAircraft().isXplane12();
+    addMetarLine(html, tr("%1Station").arg(sim), airport, fsMetar.getStation(), mapDisplay, xp12);
+
+    if(nearest)
+      addMetarLine(html, tr("%1Nearest").arg(sim), airport, fsMetar.getNearest(), mapDisplay, xp12);
+
+    if(interpolated)
+      addMetarLine(html, tr("%1Interpolated").arg(sim), airport, fsMetar.getInterpolated(), mapDisplay, xp12);
   }
 
   // Active Sky weather =====================================================
-  addMetarLine(html, weatherContext.asType, airport, weatherContext.activeSkyMetar.getStation(), src == WEATHER_SOURCE_ACTIVE_SKY);
+  addMetarLine(html, weatherContext.asType, airport, weatherContext.activeSkyMetar.getStation(), src == WEATHER_SOURCE_ACTIVE_SKY,
+               false /* sim */);
 
   // NOAA weather =====================================================
-  addMetarLine(html, tr("NOAA Station"), airport, weatherContext.noaaMetar.getStation(), src == WEATHER_SOURCE_NOAA);
-  addMetarLine(html, tr("NOAA Nearest"), airport, weatherContext.noaaMetar.getNearest(), src == WEATHER_SOURCE_NOAA);
-  addMetarLine(html, tr("NOAA Interpolated"), airport, weatherContext.noaaMetar.getInterpolated(), src == WEATHER_SOURCE_NOAA);
+  addMetarLine(html, tr("NOAA Station"), airport, weatherContext.noaaMetar.getStation(), src == WEATHER_SOURCE_NOAA, false /* xp12 */);
+
+  if(nearest)
+    addMetarLine(html, tr("NOAA Nearest"), airport, weatherContext.noaaMetar.getNearest(), src == WEATHER_SOURCE_NOAA, false /* xp12 */);
+
+  if(interpolated)
+    addMetarLine(html, tr("NOAA Interpolated"), airport, weatherContext.noaaMetar.getInterpolated(), src == WEATHER_SOURCE_NOAA,
+                 false /* sim */);
 
   // VATSIM weather =====================================================
-  addMetarLine(html, tr("VATSIM Station"), airport, weatherContext.vatsimMetar.getStation(), src == WEATHER_SOURCE_VATSIM);
-  addMetarLine(html, tr("VATSIM Nearest"), airport, weatherContext.vatsimMetar.getNearest(), src == WEATHER_SOURCE_VATSIM);
-  addMetarLine(html, tr("VATSIM Interpolated"), airport, weatherContext.vatsimMetar.getInterpolated(), src == WEATHER_SOURCE_VATSIM);
+  addMetarLine(html, tr("VATSIM Station"), airport, weatherContext.vatsimMetar.getStation(), src == WEATHER_SOURCE_VATSIM,
+               false /* xp12 */);
+
+  if(nearest)
+    addMetarLine(html, tr("VATSIM Nearest"), airport, weatherContext.vatsimMetar.getNearest(), src == WEATHER_SOURCE_VATSIM,
+                 false /* sim */);
+
+  if(interpolated)
+    addMetarLine(html, tr("VATSIM Interpolated"), airport, weatherContext.vatsimMetar.getInterpolated(), src == WEATHER_SOURCE_VATSIM,
+                 false /* sim */);
 
   // IVAO weather =====================================================
-  addMetarLine(html, tr("IVAO Station"), airport, weatherContext.ivaoMetar.getStation(), src == WEATHER_SOURCE_IVAO);
-  addMetarLine(html, tr("IVAO Nearest"), airport, weatherContext.ivaoMetar.getNearest(), src == WEATHER_SOURCE_IVAO);
-  addMetarLine(html, tr("IVAO Interpolated"), airport, weatherContext.ivaoMetar.getInterpolated(), src == WEATHER_SOURCE_IVAO);
+  addMetarLine(html, tr("IVAO Station"), airport, weatherContext.ivaoMetar.getStation(), src == WEATHER_SOURCE_IVAO, false /* xp12 */);
+
+  if(nearest)
+    addMetarLine(html, tr("IVAO Nearest"), airport, weatherContext.ivaoMetar.getNearest(), src == WEATHER_SOURCE_IVAO, false /* xp12 */);
+
+  if(interpolated)
+    addMetarLine(html, tr("IVAO Interpolated"), airport, weatherContext.ivaoMetar.getInterpolated(),
+                 src == WEATHER_SOURCE_IVAO, false /* xp12 */);
 }
 
-void HtmlInfoBuilder::addMetarLine(atools::util::HtmlBuilder& html, const QString& header,
-                                   const map::MapAirport& airport, const atools::fs::weather::MetarParser& metar, bool mapDisplay) const
+QString HtmlInfoBuilder::getXplaneWeatherSource() const
 {
-  // Show only if valid. METARS shown on map display are only shown in info and not tooltip
-  if(metar.hasMetarString() && (info || mapDisplay))
+  switch(NavApp::getUserAircraft().getXPlaneWeatherSource())
   {
+    case atools::fs::sc::WEATHER_SOURCE_PRESET:
+      return tr("Preset");
+
+    case atools::fs::sc::WEATHER_SOURCE_REAL_WEATHER:
+      return tr("Real Weather");
+
+    case atools::fs::sc::WEATHER_SOURCE_CONTROLPAD:
+      return tr("Controlpad");
+
+    case atools::fs::sc::WEATHER_SOURCE_PLUGIN:
+      return tr("Plugin");
+
+    case atools::fs::sc::WEATHER_SOURCE_INVALID:
+      return tr("Invalid");
+  }
+
+  return QString();
+}
+
+void HtmlInfoBuilder::addMetarLine(atools::util::HtmlBuilder& html, const QString& header, const map::MapAirport& airport,
+                                   const atools::fs::weather::MetarParser& metar, bool mapDisplay, bool sim) const
+{
+  // Show only if valid.
+  if(metar.hasMetarString() && (verbose || mapDisplay))
+  {
+    const atools::fs::sc::SimConnectUserAircraft& userAircraft = NavApp::getUserAircraft();
     HtmlBuilder weatherHtml = html.cleared();
+    QDateTime compareTime = QDateTime::currentDateTimeUtc();
+    QString metarLabel = header % (info ? tr(":") : tr(" METAR:"));
+    if(sim && userAircraft.getXPlaneWeatherTimeSource() == atools::fs::sc::WEATHER_TIME_SOURCE_SIMULATOR_TIME)
+      compareTime = userAircraft.getXPlaneWeatherTime();
 
     if(checkMetar(weatherHtml, metar))
     {
@@ -5634,7 +5757,7 @@ void HtmlInfoBuilder::addMetarLine(atools::util::HtmlBuilder& html, const QStrin
 
       if(!metar.isFsxP3dFormat())
       {
-        qint64 secsTo = metar.getTimestamp().secsTo(QDateTime::currentDateTimeUtc());
+        qint64 secsTo = metar.getTimestamp().secsTo(compareTime);
         if(secsTo > WEATHER_MAX_AGE_HOURS_ERR_OUTDATED * 3600)
           weatherHtml.text(tr(" ")).error(tr("(outdated)"));
         else if(secsTo > WEATHER_MAX_AGE_HOURS_ERR * 3600)
@@ -5643,15 +5766,17 @@ void HtmlInfoBuilder::addMetarLine(atools::util::HtmlBuilder& html, const QStrin
           weatherHtml.text(tr(" ")).warning(tr("(%1 hours old)").arg(secsTo / 3600));
       }
 
-      weatherHtml.nbsp().nbsp();
-      weatherHtml.br();
+      weatherHtml.nbsp().nbsp().br();
       addFlightRulesSuffix(weatherHtml, metar);
 
       // Add METAR suffix for tooltip
       bestRunwaysText(airport, weatherHtml, metar, 4 /* max entries */, false /* details */);
-    }
 
-    html.row2(header % (info ? tr(":") : tr(" METAR:")), weatherHtml);
+      if(sim && NavApp::getCurrentSimulatorDb() == atools::fs::FsPaths::XPLANE_12 &&
+         userAircraft.getXPlaneWeatherTimeSource() == atools::fs::sc::WEATHER_TIME_SOURCE_SIMULATOR_TIME)
+        weatherHtml.brText(tr("Historical weather using simulator time."));
+      html.row2(metarLabel, weatherHtml);
+    }
   }
 }
 
@@ -5661,9 +5786,12 @@ void HtmlInfoBuilder::addFlightRulesSuffix(atools::util::HtmlBuilder& html, cons
   {
     if(!print)
     {
+      QSizeF symSize = symbolSize;
+      if(!info)
+        symSize *= 0.8;
+
       // Do not enclose img tab with div tags to avoid unwanted line breaks
-      html.img(SymbolPainter::createAirportWeatherIcon(metar, symbolSize.height()), QStringLiteral(), QStringLiteral(), symbolSize,
-               false /* divEnclose */);
+      html.img(SymbolPainter::createAirportWeatherIcon(metar, symSize.height()), symSize.toSize());
       html.nbsp();
     }
 
@@ -5741,7 +5869,7 @@ void HtmlInfoBuilder::routeInfoText(HtmlBuilder& html, int routeIndex, bool reco
   if(!info && routeIndex >= 0)
   {
     if(recommended)
-      html.row2(tr("Related navaid for procedure"), QStringLiteral(), ahtml::SMALL);
+      html.row2(tr("Related navaid for procedure"), QString(), ahtml::SMALL);
     html.row2(tr("Flight Plan Position:"), locale.toString(routeIndex + 1), ahtml::SMALL);
     flightplanWaypointRemarks(html, routeIndex, route);
   }

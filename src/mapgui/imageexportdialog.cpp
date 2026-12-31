@@ -119,26 +119,16 @@ void ImageExportDialog::buttonBoxClicked(QAbstractButton *button)
 
 void ImageExportDialog::saveState() const
 {
-  atools::gui::WidgetState widgetState(optionPrefix);
-  widgetState.save({
-    this,
-    ui->comboBoxResolution,
-    ui->spinBoxWidth,
-    ui->spinBoxHeight,
-    ui->checkBoxAvoidBlurred
-  });
+  atools::gui::WidgetState state(optionPrefix);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save({this, ui->comboBoxResolution, ui->spinBoxWidth, ui->spinBoxHeight, ui->checkBoxAvoidBlurred});
 }
 
 void ImageExportDialog::restoreState()
 {
-  atools::gui::WidgetState widgetState(optionPrefix);
-  widgetState.restore({
-    this,
-    ui->comboBoxResolution,
-    ui->spinBoxWidth,
-    ui->spinBoxHeight,
-    ui->checkBoxAvoidBlurred
-  });
+  atools::gui::WidgetState state(optionPrefix);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore({this, ui->comboBoxResolution, ui->spinBoxWidth, ui->spinBoxHeight, ui->checkBoxAvoidBlurred});
   currentResolutionIndexChanged();
 }
 

@@ -38,7 +38,7 @@ OnlineServerSearch::OnlineServerSearch(MainWindow *parent, QTableView *tableView
   append(Column("server_id").hidden()).
   append(Column("name", tr("Name")).defaultSort()).
   append(Column("ident", tr("Ident"))).
-  append(Column("hostname", tr("Hostname or\nIP-Address"))).
+  append(Column("hostname", tr("Hostname or\nIP Address"))).
   append(Column("location", tr("Location"))).
   append(Column("voice_type", tr("Voice\nType")))
   ;
@@ -68,7 +68,8 @@ void OnlineServerSearch::saveState()
 
 void OnlineServerSearch::restoreState()
 {
-  if(!OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_SEARCH) || atools::gui::Application::isSafeMode())
+  if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_SEARCH) &&
+     !NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_INFO_SEARCH))
     atools::gui::WidgetState(lnm::SEARCHTAB_ONLINE_SERVER_VIEW_WIDGET).restore(ui->tableViewOnlineServerSearch);
 
   finishRestore();

@@ -68,14 +68,16 @@ QString AirspaceDialog::getAirspaceFilePatterns() const
 
 void AirspaceDialog::saveState() const
 {
-  atools::gui::WidgetState widgetState(lnm::DATABASE_AIRSPACECONFIG);
-  widgetState.save({this, ui->lineEditAirspacePath, ui->lineEditAirspaceExtensions});
+  atools::gui::WidgetState state(lnm::DATABASE_AIRSPACECONFIG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save({this, ui->lineEditAirspacePath, ui->lineEditAirspaceExtensions});
 }
 
 void AirspaceDialog::restoreState()
 {
-  atools::gui::WidgetState widgetState(lnm::DATABASE_AIRSPACECONFIG);
-  widgetState.restore({this, ui->lineEditAirspacePath, ui->lineEditAirspaceExtensions});
+  atools::gui::WidgetState state(lnm::DATABASE_AIRSPACECONFIG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore({this, ui->lineEditAirspacePath, ui->lineEditAirspaceExtensions});
 }
 
 void AirspaceDialog::buttonBoxClicked(QAbstractButton *button)

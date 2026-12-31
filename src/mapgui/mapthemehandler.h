@@ -90,7 +90,7 @@ public:
   }
 
   /* Theme id/short name as found in the DGML file for tag "theme" in "header". */
-  const QString& getThemeId() const
+  const QString& getId() const
   {
     return theme;
   }
@@ -158,6 +158,11 @@ public:
   bool isOnline() const
   {
     return online;
+  }
+
+  bool isOffline() const
+  {
+    return !online;
   }
 
   /* Native separators for display filepath of DGML file. */
@@ -275,6 +280,11 @@ public:
    * Linux and macOS: $HOME/.local/share/marble/maps/earth */
   static QString getDiskCache();
 
+  const MapTheme& getDefaultTheme() const
+  {
+    return defaultTheme;
+  }
+
 private:
   static QString mapThemeDefaultDir();
   static QString mapThemeUserDir();
@@ -301,7 +311,8 @@ private:
   QHash<QString, int> themeIdToIndexMap;
 
   /* Default OSM theme used as fallback */
-  MapTheme defaultTheme;
+  MapTheme defaultTheme,
+           savedTheme; /* Last successfully applied theme. Used as fall back user switches to a theme with missing keys. */
 
   /* All keys for all maps */
   QMap<QString, QString> mapThemeKeys;

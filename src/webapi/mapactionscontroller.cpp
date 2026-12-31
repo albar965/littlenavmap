@@ -63,7 +63,7 @@ WebApiResponse MapActionsController::imageAction(WebApiRequest request)
                                 // Now using exact width and height of 256x256
                                 request.parameters.value("height").toInt(),
                                 rect, detailFactor,
-                                QStringLiteral(), false /* ignoreUiScale */);
+                                QString(), false /* ignoreUiScale */);
 
   QString format = QString(request.parameters.value("format"));
   int quality = request.parameters.value("quality").toInt();
@@ -79,7 +79,7 @@ WebApiResponse MapActionsController::imageAction(WebApiRequest request)
     if(format == QLatin1String("jpg"))
     {
       response.headers.replace("Content-Type", "image/jpg");
-      map.pixmap.save(&buffer, "PNG", quality);
+      map.pixmap.save(&buffer, "JPG", quality);
     }
     else if(format == QLatin1String("png"))
     {
@@ -255,7 +255,7 @@ MapPixmap MapActionsController::getPixmap(int width, int height)
     qDebug() << Q_FUNC_INFO << width << "x" << height;
 
   return getPixmapPosDistance(width, height, atools::geo::EMPTY_POS,
-                              static_cast<float>(mapPaintWidget->distance()), QStringLiteral());
+                              static_cast<float>(mapPaintWidget->distance()), QString());
 }
 
 MapPixmap MapActionsController::getPixmapPosDistance(int width, int height, atools::geo::Pos pos, float distanceKm,
@@ -368,6 +368,8 @@ MapPixmap MapActionsController::getPixmapRect(int width, int height, atools::geo
       mapPaintWidget->setShowMapObjectDisplay(map::AIRCRAFT_ENDURANCE, false);
       mapPaintWidget->setShowMapObjectDisplay(map::AIRCRAFT_SELECTED_ALT_RANGE, false);
       mapPaintWidget->setShowMapObjectDisplay(map::AIRCRAFT_TURN_PATH, false);
+      mapPaintWidget->setShowMapObjectDisplay(map::MARK_HOME, false);
+      mapPaintWidget->setShowMapObjectDisplay(map::MARK_SEARCH_CENTER, false);
 
       // Set detail factor
       mapPaintWidget->getMapPaintLayer()->setDetailLevel(detailFactor, detailFactor);

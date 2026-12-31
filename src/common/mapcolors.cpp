@@ -42,6 +42,7 @@ QColor taxiwayNameColor(Qt::black);
 QColor taxiwayNameColorDarkMap(Qt::lightGray);
 
 QColor airportDetailBackColor(Qt::white);
+
 QColor airportEmptyColor(130, 130, 130);
 QColor toweredAirportColor(15, 70, 130);
 QColor unToweredAirportColor(126, 58, 91);
@@ -57,7 +58,7 @@ QPen ilsCenterPen(Qt::darkGreen, 1.5, Qt::DashLine);
 QColor ilsSymbolColor(Qt::darkGreen);
 
 QColor glsFillColor(QStringLiteral("#20808080"));
-QColor glsTextColor(20, 20, 20);
+QColor glsTextColor(60, 60, 60);
 QPen glsCenterPen(Qt::darkGray, 1.5, Qt::DashLine);
 QColor glsSymbolColor(Qt::darkGray);
 
@@ -99,10 +100,10 @@ QColor weatherMvfrColor(QColor(QStringLiteral("#0000d0")));
 QColor weatherVfrColor(QColor(QStringLiteral("#00b000")));
 QColor weatherErrorColor(QColor(QStringLiteral("#808080")));
 
-QPen minimumAltitudeGridPen(QColor(QStringLiteral("#a0a0a0")), 1.);
+QColor minimumAltitudeGridColor(QStringLiteral("#a0a0a0"));
 QColor minimumAltitudeNumberColor(QColor(QStringLiteral("#70000000")));
 
-QPen minimumAltitudeGridPenDark(QColor(QStringLiteral("#808080")), 1.);
+QColor minimumAltitudeGridColorDark(QStringLiteral("#808080"));
 QColor minimumAltitudeNumberColorDark(QColor(QStringLiteral("#70a0a0a0")));
 
 QColor compassRoseColor(Qt::darkRed);
@@ -111,11 +112,15 @@ QColor compassRoseTextColor(Qt::black);
 /* Elevation profile colors and pens */
 QColor profileSkyColor(QColor(204, 204, 255));
 QColor profileLandColorInner(QColor(0, 128, 0));
-QColor profileLandColorOuter(QColor(80, 160, 80));
+QColor profileLandColorOuter(QColor(120, 160, 120));
 QColor profileLabelColor(Qt::black);
 
 QColor profileVasiAboveColor(QColor(QStringLiteral("#70ffffff")));
 QColor profileVasiBelowColor(QColor(QStringLiteral("#70ff0000")));
+
+QColor profileTricolorVasiAboveColor(QColor(QStringLiteral("#90e0a000")));
+QColor profileTricolorVasiCenterColor(QColor(QStringLiteral("#9000ff00")));
+QColor profileTricolorVasiBelowColor(QColor(QStringLiteral("#90ff0000")));
 
 QColor profileAltRestrictionFill(QColor(255, 255, 90));
 QColor profileAltRestrictionOutline(Qt::black);
@@ -151,12 +156,13 @@ QColor mapPrintHeaderColor(220, 220, 220);
 
 QPen searchCenterBackPen(Qt::black, 6., Qt::SolidLine, Qt::FlatCap);
 QPen searchCenterFillPen(Qt::yellow, 2., Qt::SolidLine, Qt::FlatCap);
-QPen touchMarkBackPen(QColor(Qt::black), 4., Qt::SolidLine, Qt::FlatCap);
+QPen touchMarkBackPen(QColor(Qt::black), 6., Qt::SolidLine, Qt::FlatCap);
 QPen touchMarkFillPen(Qt::white, 2., Qt::SolidLine, Qt::FlatCap);
 QColor touchRegionFillColor(QStringLiteral("#40888888"));
 QColor touchRegionCornerFillColor(QStringLiteral("#80888888"));
 
 QColor aircraftUserLabelColor(Qt::black);
+
 QColor aircraftUserLabelColorBg(255, 255, 150);
 QColor aircraftAiLabelColor(Qt::black);
 QColor aircraftAiLabelColorBg(Qt::white);
@@ -164,16 +170,19 @@ QColor aircraftAiLabelColorBg(Qt::white);
 /* Text along route and approach segments */
 QColor routeTextColor(Qt::black);
 QColor routeTextColorDarkMap(Qt::lightGray);
+
 QColor routeTextColorGray(140, 140, 140);
 QColor routeTextBackgroundColor(255, 255, 255, 200);
 QColor routeProcedureMissedTextColor(90, 90, 90);
 QColor routeProcedureTextColor(Qt::black);
+
 QColor routeProcedurePointColor(90, 90, 90);
 QColor routeProcedurePointFlyoverColor(Qt::black);
 QColor routeUserPointColor(Qt::darkYellow);
 QColor routeInvalidPointColor(Qt::red);
 
 QColor routeDirectToDepartureBackgroundColor(Qt::white);
+
 QPen routeDirectToDeparturePen(QColor(Qt::black), 3., Qt::DotLine, Qt::FlatCap, Qt::MiterJoin);
 
 /* Procedure colors */
@@ -791,10 +800,10 @@ void loadColors()
   loadColor(colorSettings, QStringLiteral("Weather/WeatherMvfrColor"), weatherMvfrColor);
   loadColor(colorSettings, QStringLiteral("Weather/WeatherVfrColor"), weatherVfrColor);
 
-  loadPen(colorSettings, QStringLiteral("AltitudeGrid/MinimumAltitudeGridPen"), minimumAltitudeGridPen);
-  loadColorArgb(colorSettings, QStringLiteral("AltitudeGrid/MinimumAltitudeNumberColor"), minimumAltitudeNumberColor);
-  loadPen(colorSettings, QStringLiteral("AltitudeGrid/MinimumAltitudeGridPenDark"), minimumAltitudeGridPenDark);
-  loadColorArgb(colorSettings, QStringLiteral("AltitudeGrid/MinimumAltitudeNumberColorDark"), minimumAltitudeNumberColorDark);
+  loadColor(colorSettings, QStringLiteral("AltitudeGrid/MinimumAltitudeGridColor"), minimumAltitudeGridColor);
+  loadColor(colorSettings, QStringLiteral("AltitudeGrid/MinimumAltitudeNumberColor"), minimumAltitudeNumberColor);
+  loadColor(colorSettings, QStringLiteral("AltitudeGrid/MinimumAltitudeGridColorDark"), minimumAltitudeGridColorDark);
+  loadColor(colorSettings, QStringLiteral("AltitudeGrid/MinimumAltitudeNumberColorDark"), minimumAltitudeNumberColorDark);
 
   loadColor(colorSettings, QStringLiteral("Profile/SkyColor"), profileSkyColor);
   loadColor(colorSettings, QStringLiteral("Profile/LandColorInner"), profileLandColorInner);
@@ -802,6 +811,9 @@ void loadColors()
   loadColor(colorSettings, QStringLiteral("Profile/LabelColor"), profileLabelColor);
   loadColorArgb(colorSettings, QStringLiteral("Profile/VasiAboveColor"), profileVasiAboveColor);
   loadColorArgb(colorSettings, QStringLiteral("Profile/VasiBelowColor"), profileVasiBelowColor);
+  loadColorArgb(colorSettings, QStringLiteral("Profile/TricolorVasiAboveColor"), profileTricolorVasiAboveColor);
+  loadColorArgb(colorSettings, QStringLiteral("Profile/TricolorVasiCenterColor"), profileTricolorVasiCenterColor);
+  loadColorArgb(colorSettings, QStringLiteral("Profile/TricolorVasiBelowColor"), profileTricolorVasiBelowColor);
   loadColor(colorSettings, QStringLiteral("Profile/AltRestrictionFill"), profileAltRestrictionFill);
   loadColor(colorSettings, QStringLiteral("Profile/AltRestrictionOutline"), profileAltRestrictionOutline);
   loadPen(colorSettings, QStringLiteral("Profile/LandOutlinePen"), profileLandOutlinePen);

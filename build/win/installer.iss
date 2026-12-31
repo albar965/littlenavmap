@@ -122,42 +122,53 @@ Name: "it"; MessagesFile: "compiler:Languages\Italian.isl"
 Name: "pt_BR"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
 Name: "nl"; MessagesFile: "compiler:Languages\Dutch.isl"
 Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
+Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"; LicenseFile: {#LnmAppProjects}\littlenavmap\build\win\LICENSE_ru.rtf; \
+  InfoBeforeFile: {#LnmAppProjects}\littlenavmap\build\win\INFOBEFORE_{#LnmAppArch}_ru.txt
 
 ; ==========================================================================
 [CustomMessages]
-ChangelogMessage=Open the changelog
-en.ChangelogMessage=Open the changelog
-de.ChangelogMessage=Liste der Änderungen öffnen
+;ChangelogMessage=Open the changelog
+;en.ChangelogMessage=Open the changelog
+;de.ChangelogMessage=Liste der Änderungen öffnen
 OpenStartMessage=Open the user manual start page, which contains tips and tricks for first-time users.
 en.OpenStartMessage=Open the user manual start page, which contains tips and tricks for first-time users.
 de.OpenStartMessage=Startseite des Benutzerhandbuchs öffnen, die Tipps und Tricks für Erstbenutzer enthält.
+ru.OpenStartMessage=Открыть начальную страницу руководства с советами для новых пользователей.
 InstallingRedistMessage=Installing MSVC Redistributables ...
 en.InstallingRedistMessage=Installing MSVC Redistributables ...
 de.InstallingRedistMessage=Installiere MSVC Redistributables ...
+ru.InstallingRedistMessage=Установка библиотек Microsoft Visual C++ ...
 UserManualMessage=User Manual
 en.UserManualMessage=User Manual
 de.UserManualMessage=Benutzerhandbuch
-ChangelogMessage=Changelog
-en.ChangelogMessage=Changelog
-de.ChangelogMessage=Liste der Änderungen
+ru.UserManualMessage=Руководство пользователя
+;ChangelogMessage=Changelog
+;en.ChangelogMessage=Changelog
+;de.ChangelogMessage=Liste der Änderungen
 ReadmeMessage=Readme
 en.ReadmeMessage=Readme
 de.ReadmeMessage=Liesmich
+ru.ReadmeMessage=Сведения о программе
 AssocLnmMessage=Associate {#LnmAppName} file types with program:
 en.AssocLnmMessage=Associate {#LnmAppName} file types with program:
 de.AssocLnmMessage=Dateitypen von {#LnmAppName} mit dem Programm verknüpfen:
+ru.AssocLnmMessage=Связать файлы {#LnmAppName} с программой:
 AssocOtherMessage=Associate other flight plan file extensions with {#LnmAppName}:
 en.AssocOtherMessage=Associate other flight plan file extensions with {#LnmAppName}:
 de.AssocOtherMessage=Weitere Flugplan-Dateitypen mit {#LnmAppName} verknüpfen:
+ru.AssocOtherMessage=Связать с {#LnmAppName} другие файлы планов полёта:
 DeleteSettingsMessage=Do you also want to remove all settings, databases and cached files?%n%nThis will remove the folders %n"%1"%nand%n"%2".
 en.DeleteSettingsMessage=Do you also want to remove all settings, databases and cached files?%n%nThis will remove the folders %n"%1"%nand%n"%2".
 de.DeleteSettingsMessage=Alle Einstellungen, Datenbanken und Dateien im Zwischenspeicher ebenfalls entfernen?%n%nDies wird die Verzeichnisse%n"%1"%nund%n"%2"%nlöschen.
+ru.DeleteSettingsMessage=Удалить также все настройки, базы данных и файлы кэша?%n%nБудут удалены папки%n"%1"%nи%n"%2".
 DeleteSettingsMessage2=This will delete all userpoints as well%nas the logbook and cannot be undone.%n%nAre your sure?
 en.DeleteSettingsMessage2=This will delete all userpoints as well%nas the logbook and cannot be undone.%n%nAre your sure?
 de.DeleteSettingsMessage2=Dies löscht alle Nutzerpunkte und das Logbuch und kann nicht rückgängig gemacht werden.%n%nWirklich löschen?
+ru.DeleteSettingsMessage2=Будут удалены все пользовательские точки%nи бортовой журнал. Отменить это нельзя.%n%nУдалить?
 QuitProgramMessage=Please quit Little Navmap and/or Little Navconnect if they are still running.%nOtherwise the uninstallation may be incomplete.%n%nTrying to quit the programs automatically now.
 en.QuitProgramMessage=Please quit Little Navmap and/or Little Navconnect if they are still running.%nOtherwise the uninstallation may be incomplete.%n%nTrying to quit the programs automatically now.
 de.QuitProgramMessage=Bitte beenden Sie Little Navmap bzw. Little Navconnect, falls sie noch laufen.%nAnsonsten kann die Deinstallation unvollständig sein.%n%nVersuche jetzt, die Programme automatisch zu beenden.
+ru.QuitProgramMessage=Закройте Little Navmap и Little Navconnect, если они ещё работают.%nИначе удаление может быть неполным.%n%nСейчас программа попробует закрыть их автоматически.
 
 ; ==========================================================================
 [Tasks]
@@ -193,24 +204,18 @@ Source: "{#LnmAppProjects}\littlenavmap\build\win\Little Navmap User Manual Onli
 
 ; Delete obsolete files before installation ==========================================================================
 [InstallDelete]
-Type: files; Name: "{app}\translations\atools_*.qm"
-Type: files; Name: "{app}\translations\littlenavmap_*.qm"
-Type: files; Name: "{app}\Little Navconnect\translations\atools_*.qm"
-Type: files; Name: "{app}\Little Navconnect\translations\littlenavconnect_*.qm"
+; Delete Translations ===================================================
+Type: files; Name: "{app}\Little Navconnect\translations\*.qm"
 Type: files; Name: "{app}\Little Navmap Portable.cmd"
-Type: files; Name: "{app}\Little Navmap\help\little-navmap-user-manual-en.pdf"
+Type: files; Name: "{app}\Little Navmap\help\*.pdf"
+Type: files; Name: "{app}\translations\*.qm"
 Type: files; Name: "{autoprograms}\{#LnmAppName} {#AppSuffix}\Little Navmap*PDF*.lnk"
-Type: files; Name: "{app}\data\maps\earth\stamenterrain\stamenterrain.dgml"
-Type: files; Name: "{app}\data\maps\earth\stamenterrain\stamenterrain-preview.png"
-Type: files; Name: "{app}\data\maps\earth\stamenterrain\0\0\0.png"
-Type: dirifempty; Name: "{app}\data\maps\earth\stamenterrain\0\0"
-Type: dirifempty; Name: "{app}\data\maps\earth\stamenterrain\0"
+; Delete obsolete DGML ===================================================
 Type: dirifempty; Name: "{app}\data\maps\earth\stamenterrain"
-; Qt5 from 3.0 branches ===================================================
-Type: files; Name: "{app}\libastro.dll"
-Type: files; Name: "{app}\libEGL.dll"
-Type: files; Name: "{app}\libGLESv2.dll"
-Type: files; Name: "{app}\libmarblewidget"
+Type: dirifempty; Name: "{app}\data\maps\earth\stamenterrain\0"
+Type: dirifempty; Name: "{app}\data\maps\earth\stamenterrain\0\0"
+; Delete Qt5 from 3.0 branches ===================================================
+Type: files; Name: "{app}\D3Dcompiler_47.dll"
 Type: files; Name: "{app}\Qt5Core.dll"
 Type: files; Name: "{app}\Qt5Gui.dll"
 Type: files; Name: "{app}\Qt5Network.dll"
@@ -229,16 +234,31 @@ Type: files; Name: "{app}\imageformats\qtga.dll"
 Type: files; Name: "{app}\imageformats\qtiff.dll"
 Type: files; Name: "{app}\imageformats\qwbmp.dll"
 Type: files; Name: "{app}\imageformats\qwebp.dll"
+Type: files; Name: "{app}\libEGL.dll"
+Type: files; Name: "{app}\libGLESv2.dll"
+Type: files; Name: "{app}\libastro.dll"
+Type: files; Name: "{app}\libcrypto-1_1-x64.dll"
+Type: files; Name: "{app}\libmarblewidget-qt5.dll"
+Type: files; Name: "{app}\libssl-1_1-x64.dll"
+Type: files; Name: "{app}\opengl32sw.dll"
 Type: files; Name: "{app}\plugins\libLatLonPlugin.dll"
-Type: files; Name: "{app}\plugins\printsupport\windowsprintersupport.dll"
-; Other files ===================================================
+Type: files; Name: "{app}\printsupport\windowsprintersupport.dll"
+Type: files; Name: "{app}\styles\qwindowsvistastyle.dll"
+; SimConnect ===================================================
+Type: files; Name: "{app}\Little Navconnect\SimConnect.dll"
+Type: files; Name: "{app}\SimConnect.dll"
+; Customize ===================================================
+Type: files; Name: "{app}\customize\README.txt"
+Type: files; Name: "{app}\customize\aircraft-icons.zip"
+Type: files; Name: "{app}\customize\little_navmap_alternative_darkstyle.ini"
 Type: files; Name: "{app}\customize\little_navmap_alternative_nightstyle.ini"
-Type: files; Name: "{app}\web\images\point\point-down.cur"
-Type: files; Name: "{app}\web\images\point\point-left.cur"
-Type: files; Name: "{app}\web\images\point\point-right.cur"
-Type: files; Name: "{app}\web\images\point\point-up.cur"
-Type: files; Name: "{app}\web\images\point\there.cur"
-Type: files; Name: "{app}\data\precipcolors.leg"
+Type: files; Name: "{app}\customize\little_navmap_darkstyle.ini"
+Type: files; Name: "{app}\customize\little_navmap_fusionstyle.ini"
+Type: files; Name: "{app}\customize\little_navmap_mapstyle.ini"
+Type: files; Name: "{app}\customize\maplayers.xml"
+Type: files; Name: "{app}\customize\userpoint-icons.zip"
+; Delete other Marble files ===================================================
+Type: files; Name: "{app}\customize\little_navmap_alternative_nightstyle.ini"
 Type: files; Name: "{app}\data\bitmaps\cursor_bc.png"
 Type: files; Name: "{app}\data\bitmaps\cursor_bl.png"
 Type: files; Name: "{app}\data\bitmaps\cursor_br.png"
@@ -247,23 +267,6 @@ Type: files; Name: "{app}\data\bitmaps\cursor_cr.png"
 Type: files; Name: "{app}\data\bitmaps\cursor_tc.png"
 Type: files; Name: "{app}\data\bitmaps\cursor_tl.png"
 Type: files; Name: "{app}\data\bitmaps\cursor_tr.png"
-Type: files; Name: "{app}\data\bitmaps\turn-around.png"
-Type: files; Name: "{app}\data\bitmaps\turn-continue.png"
-Type: files; Name: "{app}\data\bitmaps\turn-exit-left.png"
-Type: files; Name: "{app}\data\bitmaps\turn-exit-right.png"
-Type: files; Name: "{app}\data\bitmaps\turn-left.png"
-Type: files; Name: "{app}\data\bitmaps\turn-merge.png"
-Type: files; Name: "{app}\data\bitmaps\turn-right.png"
-Type: files; Name: "{app}\data\bitmaps\turn-roundabout-far.png"
-Type: files; Name: "{app}\data\bitmaps\turn-roundabout-first.png"
-Type: files; Name: "{app}\data\bitmaps\turn-roundabout-second.png"
-Type: files; Name: "{app}\data\bitmaps\turn-roundabout-third.png"
-Type: files; Name: "{app}\data\bitmaps\turn-sharp-left.png"
-Type: files; Name: "{app}\data\bitmaps\turn-sharp-right.png"
-Type: files; Name: "{app}\data\bitmaps\turn-slight-left.png"
-Type: files; Name: "{app}\data\bitmaps\turn-slight-right.png"
-Type: files; Name: "{app}\data\bitmaps\unmanned_hard_landing.png"
-Type: files; Name: "{app}\data\bitmaps\unmanned_soft_landing.png"
 Type: files; Name: "{app}\data\bitmaps\editarrows\arrow-diagonal-topleft-active.png"
 Type: files; Name: "{app}\data\bitmaps\editarrows\arrow-diagonal-topleft.png"
 Type: files; Name: "{app}\data\bitmaps\editarrows\arrow-diagonal-topright-active.png"
@@ -294,12 +297,68 @@ Type: files; Name: "{app}\data\bitmaps\stars\star_3_orange.png"
 Type: files; Name: "{app}\data\bitmaps\stars\star_3_red.png"
 Type: files; Name: "{app}\data\bitmaps\stars\star_3_white.png"
 Type: files; Name: "{app}\data\bitmaps\stars\star_3_yellow.png"
+Type: files; Name: "{app}\data\bitmaps\turn-around.png"
+Type: files; Name: "{app}\data\bitmaps\turn-continue.png"
+Type: files; Name: "{app}\data\bitmaps\turn-exit-left.png"
+Type: files; Name: "{app}\data\bitmaps\turn-exit-right.png"
+Type: files; Name: "{app}\data\bitmaps\turn-left.png"
+Type: files; Name: "{app}\data\bitmaps\turn-merge.png"
+Type: files; Name: "{app}\data\bitmaps\turn-right.png"
+Type: files; Name: "{app}\data\bitmaps\turn-roundabout-far.png"
+Type: files; Name: "{app}\data\bitmaps\turn-roundabout-first.png"
+Type: files; Name: "{app}\data\bitmaps\turn-roundabout-second.png"
+Type: files; Name: "{app}\data\bitmaps\turn-roundabout-third.png"
+Type: files; Name: "{app}\data\bitmaps\turn-sharp-left.png"
+Type: files; Name: "{app}\data\bitmaps\turn-sharp-right.png"
+Type: files; Name: "{app}\data\bitmaps\turn-slight-left.png"
+Type: files; Name: "{app}\data\bitmaps\turn-slight-right.png"
+Type: files; Name: "{app}\data\bitmaps\unmanned_hard_landing.png"
+Type: files; Name: "{app}\data\bitmaps\unmanned_soft_landing.png"
+Type: files; Name: "{app}\data\precipcolors.leg"
 Type: files; Name: "{app}\data\svg\lunarmap.svg"
 Type: files; Name: "{app}\data\svg\marsmap.svg"
 Type: files; Name: "{app}\data\svg\moon.png"
-; Little Navconnect ===================================================
-Type: files; Name: "{app}\Little Navconnect\libEGL.dll"
-Type: files; Name: "{app}\Little Navconnect\libGLESv2.dll"
+Type: files; Name: "{app}\web\images\point\point-down.cur"
+Type: files; Name: "{app}\web\images\point\point-left.cur"
+Type: files; Name: "{app}\web\images\point\point-right.cur"
+Type: files; Name: "{app}\web\images\point\point-up.cur"
+Type: files; Name: "{app}\web\images\point\there.cur"
+; Web files ===================================================
+Type: files; Name: "{app}\web\aircraft.html"
+Type: files; Name: "{app}\web\aircraft_doc.html"
+Type: files; Name: "{app}\web\airport.html"
+Type: files; Name: "{app}\web\assets\2021-a\layout-internal.css"
+Type: files; Name: "{app}\web\assets\2021-a\look-internal.css"
+Type: files; Name: "{app}\web\assets\2021-a\map.css"
+Type: files; Name: "{app}\web\assets\2021-a\menu.js"
+Type: files; Name: "{app}\web\assets\2021-a\plugins.js"
+Type: files; Name: "{app}\web\assets\2021-a\scripts.js"
+Type: files; Name: "{app}\web\assets\2021-a\toolbarAPI.js"
+Type: files; Name: "{app}\web\assets\2021-a\uncategorisedremainders.js"
+Type: files; Name: "{app}\web\assets\base.js"
+Type: files; Name: "{app}\web\assets\scripts.js"
+Type: files; Name: "{app}\web\assets\styles.css"
+Type: files; Name: "{app}\web\assets\uitoggle.js"
+Type: files; Name: "{app}\web\flightplan.html"
+Type: files; Name: "{app}\web\flightplan_doc.html"
+Type: files; Name: "{app}\web\html\legacy\legacy.html"
+Type: files; Name: "{app}\web\images\point-down.cur"
+Type: files; Name: "{app}\web\images\point-left.cur"
+Type: files; Name: "{app}\web\images\point-right.cur"
+Type: files; Name: "{app}\web\images\point-up.cur"
+Type: files; Name: "{app}\web\images\there.cur"
+Type: files; Name: "{app}\web\javascript_and_css\uitoggle.js"
+Type: files; Name: "{app}\web\legacy.html"
+Type: files; Name: "{app}\web\map.html"
+Type: files; Name: "{app}\web\ol\index.bundle.js"
+Type: files; Name: "{app}\web\ol\index.html"
+Type: files; Name: "{app}\web\ol\index.html"
+Type: files; Name: "{app}\web\plugins\example-plugin_documentation\index.html"
+Type: files; Name: "{app}\web\preventstandbyvideo.html"
+Type: files; Name: "{app}\web\progress.html"
+Type: files; Name: "{app}\web\progress_doc.html"
+; Delete Little Navconnect files ===================================================
+Type: files; Name: "{app}\Little Navconnect\D3Dcompiler_47.dll"
 Type: files; Name: "{app}\Little Navconnect\Qt5Core.dll"
 Type: files; Name: "{app}\Little Navconnect\Qt5Gui.dll"
 Type: files; Name: "{app}\Little Navconnect\Qt5Network.dll"
@@ -310,8 +369,11 @@ Type: files; Name: "{app}\Little Navconnect\imageformats\qicns.dll"
 Type: files; Name: "{app}\Little Navconnect\imageformats\qtga.dll"
 Type: files; Name: "{app}\Little Navconnect\imageformats\qtiff.dll"
 Type: files; Name: "{app}\Little Navconnect\imageformats\qwbmp.dll"
-Type: files; Name: "{app}\Little Navconnect\imageformats\qwebp.dll"
-
+Type: files; Name: "{app}\Little Navconnect\imageformats\qwindowsvistastyle.dll"
+Type: files; Name: "{app}\Little Navconnect\libEGL.dll"
+Type: files; Name: "{app}\Little Navconnect\libGLESv2.dll"
+Type: files; Name: "{app}\Little Navconnect\opengl32sw.dll"
+Type: files; Name: "{app}\Little Navconnect\styles\qwebp.dll"
 
 ; File associations ==========================================================================
 [Registry]
@@ -335,7 +397,7 @@ Root: HKCR; Subkey: "{#LnmAppNameReg}\shell\open\command"; ValueType: string; Va
 Name: "{autoprograms}\{#LnmAppName} {#AppSuffix}\{#LnmAppName}"; Filename: "{app}\{#LnmAppExeName}"
 Name: "{autoprograms}\{#LnmAppName} {#AppSuffix}\{#LnmAppConnectName}"; Filename: "{app}\{#LnmAppConnectName}\{#LnmAppConnectExeName}"
 Name: "{autoprograms}\{#LnmAppName} {#AppSuffix}\Little Navmap {cm:UserManualMessage} (Online)"; Filename: "{app}\help\Little Navmap User Manual Online.url"
-Name: "{autoprograms}\{#LnmAppName} {#AppSuffix}\{cm:ChangelogMessage}"; Filename: "{app}\CHANGELOG.TXT"
+;Name: "{autoprograms}\{#LnmAppName} {#AppSuffix}\{cm:ChangelogMessage}"; Filename: "{app}\CHANGELOG.TXT"
 Name: "{autoprograms}\{#LnmAppName} {#AppSuffix}\{cm:ReadmeMessage}"; Filename: "{app}\README.TXT"
 Name: "{autodesktop}\{#LnmAppName} {#AppSuffix}"; Filename: "{app}\{#LnmAppExeName}"; Tasks: desktopicon
 
@@ -344,7 +406,7 @@ Name: "{autodesktop}\{#LnmAppName} {#AppSuffix}"; Filename: "{app}\{#LnmAppExeNa
 [Run]
 Filename: "{app}\{#LnmAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(LnmAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 Filename: "https://www.littlenavmap.org/manuals/littlenavmap/release/latest/en/START.html"; Description: "{cm:OpenStartMessage}"; Flags: nowait shellexec postinstall skipifsilent
-Filename: "{app}\CHANGELOG.txt"; Description: "{cm:ChangelogMessage}"; Flags: nowait postinstall shellexec skipifsilent
+;Filename: "{app}\CHANGELOG.txt"; Description: "{cm:ChangelogMessage}"; Flags: nowait postinstall shellexec skipifsilent
 #if LnmAppArch == "win64"
   Filename: "{tmp}\VC_redist.x64.exe"; StatusMsg: "{cm:InstallingRedistMessage}"; Parameters: "/quiet /norestart"; Flags: runascurrentuser waituntilterminated
 #elif LnmAppArch == "win32"

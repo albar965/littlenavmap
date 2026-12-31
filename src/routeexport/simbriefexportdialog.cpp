@@ -73,14 +73,16 @@ QString SimBriefExportDialog::getFlightNumber() const
 
 void SimBriefExportDialog::restoreState()
 {
-  atools::gui::WidgetState widgetState(lnm::ROUTE_EXPORT_SIMBRIEF_DIALOG);
-  widgetState.restore({this, ui->lineEditAirline, ui->lineEditFlightNumber});
+  atools::gui::WidgetState state(lnm::ROUTE_EXPORT_SIMBRIEF_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore({this, ui->lineEditAirline, ui->lineEditFlightNumber});
 }
 
 void SimBriefExportDialog::saveState() const
 {
-  atools::gui::WidgetState widgetState(lnm::ROUTE_EXPORT_SIMBRIEF_DIALOG);
-  widgetState.save({this, ui->lineEditAirline, ui->lineEditFlightNumber});
+  atools::gui::WidgetState state(lnm::ROUTE_EXPORT_SIMBRIEF_DIALOG);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save({this, ui->lineEditAirline, ui->lineEditFlightNumber});
 }
 
 void SimBriefExportDialog::buttonBoxClicked(QAbstractButton *button)

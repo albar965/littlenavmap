@@ -69,75 +69,35 @@ const static int UPDATE_RATE_MS = 250;
 DatabaseLoader::DatabaseLoader(QObject *parent)
   : QObject(parent)
 {
-  databaseInfoText = QObject::tr(
-    "<table>"
-      "<tbody>"
-        "<tr> "
-          "<td width=\"60\"><b>Files:</b>"
-          "</td>    "
-          "<td width=\"60\">&nbsp;&nbsp;&nbsp;&nbsp;%L6"
-          "</td> "
-          "<td width=\"60\"><b>VOR:</b>"
-          "</td> "
-          "<td width=\"60\">&nbsp;&nbsp;&nbsp;&nbsp;%L8"
-          "</td> "
-          "<td width=\"60\"><b>Markers:</b>"
-          "</td>     "
-          "<td width=\"60\">&nbsp;&nbsp;&nbsp;&nbsp;%L11"
-          "</td>"
-        "</tr>"
-        "<tr> "
-          "<td width=\"60\"><b>Airports:</b>"
-          "</td> "
-          "<td width=\"60\">&nbsp;&nbsp;&nbsp;&nbsp;%L7"
-          "</td> "
-          "<td width=\"60\"><b>ILS:</b>"
-          "</td> "
-          "<td width=\"60\">&nbsp;&nbsp;&nbsp;&nbsp;%L9"
-          "</td> "
-          "<td width=\"60\"><b>Waypoints:</b>"
-          "</td>  "
-          "<td width=\"60\">&nbsp;&nbsp;&nbsp;&nbsp;%L12"
-          "</td>"
-        "</tr>"
-        "<tr> "
-          "<td width=\"60\">"
-          "</td>"
-          "<td width=\"60\">"
-          "</td>"
-          "<td width=\"60\"><b>NDB:</b>"
-          "</td> "
-          "<td width=\"60\">&nbsp;&nbsp;&nbsp;&nbsp;%L10"
-          "</td> "
-          "<td width=\"60\"><b>Airspaces:</b>"
-          "</td>  "
-          "<td width=\"60\">&nbsp;&nbsp;&nbsp;&nbsp;%L13"
-          "</td>"
-        "</tr>"
-      "</tbody>"
-    "</table>"
-    );
+  // General contents table also shown in the loading dialog ====================
+  /* *INDENT-OFF* */
+ databaseInfoText = QStringLiteral("<table width=\"70%\"><tbody>"
+  "<tr>"
+      "<td {style}><b>%2</b></td><td {style}>%3</td>"// Files
+      "<td {style}><b>%4</b></td><td {style}>%5</td>"// VOR
+      "<td {style}><b>%6</b></td><td {style}>%7</td>"// Markers
+    "</tr>"
+    "<tr>"
+      "<td {style}><b>%8</b></td><td {style}>%9</td>"// Airports
+      "<td {style}><b>%10</b></td><td {style}>%11</td>"// ILS
+      "<td {style}><b>%12</b></td><td {style}>%13</td>"//Waypoints
+    "</tr>"
+    "<tr>"
+      "<td ></td><td></td>" // Empty cell
+      "<td {style}><b>%14</b></td><td {style}>%15</td>"// NDB
+      "<td {style}><b>%16</b></td><td {style}>%17</td>"//Airspaces
+    "</tr>"
+  "</tbody></table>");
+  /* *INDENT-ON* */
+  databaseInfoText.replace(QStringLiteral("{style}"), QStringLiteral("style=\"text-align: right;\""));
 
-  databaseTimeText = QObject::tr(
-    "<b>%1</b><br/>" // Scenery:
-    "<br/><br/>" // File:
-    "<b>Time:</b> %2<br/>%3%4"
-      "<b>Errors:</b> %5<br/><br/>"
-      "<big>Found:</big></br>"
-    ) + databaseInfoText;
-
-  databaseLoadingText = QObject::tr(
-    "<b>Scenery:</b> %1 (%2)<br/>"
-    "<b>File:</b> %3<br/><br/>"
-    "<b>Time:</b> %4<br/>"
-    "<b>Errors:</b> %5<br/><br/>"
-    "<big>Found:</big></br>"
-    ) + databaseInfoText;
+  // Header prefixed by errors, scenery files and other ================
+  databaseInfoTextLoading = tr("%1<br/><br/><b>Found:</b>") % databaseInfoText;
 
   // Initialize aggregated classes used in thread
   navDatabaseErrors = new atools::fs::NavDatabaseErrors;
   navDatabaseOpts = new atools::fs::NavDatabaseOptions;
-  navDatabaseProgressShared = new atools::fs::NavDatabaseProgress;
+  progressShared = new atools::fs::NavDatabaseProgress;
 
   SqlDatabase::addDatabase(dbtools::DATABASE_TYPE, dbtools::DATABASE_NAME_LOADER);
   compileDb = new atools::sql::SqlDatabase(dbtools::DATABASE_NAME_LOADER);
@@ -158,7 +118,7 @@ DatabaseLoader::~DatabaseLoader()
 
   delete navDatabaseOpts;
   delete navDatabaseErrors;
-  delete navDatabaseProgressShared;
+  delete progressShared;
 }
 
 void DatabaseLoader::loadScenery()
@@ -193,17 +153,21 @@ void DatabaseLoader::loadScenery()
   // Add exclude paths from option dialog ===================
   const OptionData& optionData = OptionData::instance();
 
-  // Add include directories ================================================
-  for(const QString& path : optionData.getDatabaseInclude())
-    navDatabaseOpts->addIncludeGui(QFileInfo(path));
+  // Paths selected in the user interface do not apply to MSFS 2024 =========
+  if(selectedFsType != FsPaths::MSFS_2024)
+  {
+    // Add include directories ================================================
+    for(const QString& path : optionData.getDatabaseInclude())
+      navDatabaseOpts->addIncludeGui(QFileInfo(path));
 
-  // Add excludes for files and directories ================================================
-  for(const QString& path : optionData.getDatabaseExclude())
-    navDatabaseOpts->addExcludeGui(QFileInfo(path));
+    // Add excludes for files and directories ================================================
+    for(const QString& path : optionData.getDatabaseExclude())
+      navDatabaseOpts->addExcludeGui(QFileInfo(path));
 
-  // Add add-on excludes for files and directories ================================================
-  for(const QString& path : optionData.getDatabaseAddonExclude())
-    navDatabaseOpts->addAddonExcludeGui(QFileInfo(path));
+    // Add add-on excludes for files and directories ================================================
+    for(const QString& path : optionData.getDatabaseExcludeAddon())
+      navDatabaseOpts->addAddonExcludeGui(QFileInfo(path));
+  }
 
   // Select simulator db to load
   navDatabaseOpts->setSimulatorType(selectedFsType);
@@ -218,8 +182,8 @@ void DatabaseLoader::loadScenery()
   navDatabaseOpts->setBasepath(basePath);
 
   // Clear defaults
-  navDatabaseOpts->setMsfsCommunityPath(QStringLiteral());
-  navDatabaseOpts->setMsfsOfficialPath(QStringLiteral());
+  navDatabaseOpts->setMsfsCommunityPath(QString());
+  navDatabaseOpts->setMsfsOfficialPath(QString());
 
   // Set MSFS pecularities
   if(selectedFsType == atools::fs::FsPaths::MSFS)
@@ -233,9 +197,7 @@ void DatabaseLoader::loadScenery()
   timerThread.restart();
 
   // Initial text
-  progressDialog->setLabelText(databaseTimeText.arg(tr("Counting files ..."), QStringLiteral(), QStringLiteral(),
-                                                    QStringLiteral()).arg(0).arg(0).arg(0).arg(0).arg(0).arg(
-                                 0).arg(0).arg(0).arg(0));
+  progressDialog->setLabelText(labelText(databaseInfoTextLoading, {tr("<b>Counting files ...</b>")}));
 
   // Dialog does not close when clicking cancel
   progressDialog->show();
@@ -282,7 +244,7 @@ void DatabaseLoader::compileDatabasePost()
   {
     // Show dialog if something went wrong but do not exit program
     ErrorHandler(progressDialog).handleException(e, currentBglFilePath.isEmpty() ?
-                                                 QStringLiteral() : tr("Processed files:\n%1\n").arg(currentBglFilePath));
+                                                 QString() : tr("Processed files:\n%1\n").arg(currentBglFilePath));
     resultFlagsShared |= atools::fs::COMPILE_FAILED;
   }
 
@@ -331,19 +293,19 @@ void DatabaseLoader::progressCallback()
 
   if(!progressDialog->wasCanceled())
   {
-    QReadLocker locker(&progressLock);
-    if(navDatabaseProgressShared->isFirstCall())
+    QReadLocker locker(&progressSharedLock);
+    if(progressShared->isFirstCall())
     {
       qDebug() << Q_FUNC_INFO << "first call";
       timer.start();
-      progressDialog->setValue(navDatabaseProgressShared->getCurrent());
+      progressDialog->setValue(progressShared->getCurrent());
       progressDialog->setMinimum(0);
-      progressDialog->setMaximum(navDatabaseProgressShared->getTotal());
+      progressDialog->setMaximum(progressShared->getTotal());
     }
 
-    progressDialog->setValue(navDatabaseProgressShared->getCurrent());
+    progressDialog->setValue(progressShared->getCurrent());
 
-    if(navDatabaseProgressShared->isNewOther())
+    if(progressShared->isNewOther())
     {
 #ifdef DEBUG_INFORMATION
       qDebug() << Q_FUNC_INFO << "running other";
@@ -352,66 +314,51 @@ void DatabaseLoader::progressCallback()
       currentBglFilePath.clear();
 
       // Run script etc.
-      progressDialog->setLabelText(
-        databaseTimeText.arg(atools::elideTextShortMiddle(navDatabaseProgressShared->getOtherAction(), MAX_TEXT_LENGTH),
-                             formatter::formatElapsed(timer), QStringLiteral(), QStringLiteral()).
-        arg(navDatabaseProgressShared->getNumErrors()).
-        arg(navDatabaseProgressShared->getNumFiles()).
-        arg(navDatabaseProgressShared->getNumAirports()).
-        arg(navDatabaseProgressShared->getNumVors()).
-        arg(navDatabaseProgressShared->getNumIls()).
-        arg(navDatabaseProgressShared->getNumNdbs()).
-        arg(navDatabaseProgressShared->getNumMarker()).
-        arg(navDatabaseProgressShared->getNumWaypoints()).
-        arg(navDatabaseProgressShared->getNumBoundaries()));
+      progressDialog->setLabelText(labelText(databaseInfoTextLoading, {
+        QStringLiteral("<b>%1</b>").arg(atools::elideTextShortMiddle(progressShared->getOtherAction(), MAX_TEXT_LENGTH)),
+        progressShared->isNavigraphDetected() ? tr("<b>Navigraph navdata update found in simulator.</b>") : QString(),
+        tr("<b>Time:</b> %1").arg(formatter::formatElapsed(timer)),
+        tr("<b>Errors:</b> %1").arg(QLocale().toString(progressShared->getNumErrors()))
+      }));
     }
-    else if(navDatabaseProgressShared->isNewSceneryArea() || navDatabaseProgressShared->isNewFile())
+    else if(progressShared->isNewSceneryArea() || progressShared->isNewFile())
     {
 #ifdef DEBUG_INFORMATION
       qDebug() << Q_FUNC_INFO << "running new file or scenery area";
 #endif
 
-      currentBglFilePath = navDatabaseProgressShared->getFilePath();
+      currentBglFilePath = progressShared->getFilePath();
 
-      QString path = atools::nativeCleanPath(navDatabaseProgressShared->getSceneryPath());
-      QString file = navDatabaseProgressShared->getFileName();
+      QString path = atools::nativeCleanPath(progressShared->getSceneryPath());
+      QString file = progressShared->getFileName();
 
       // Switched to a new scenery area
-      progressDialog->setLabelText(
-        databaseLoadingText.arg(atools::elideTextShortMiddle(navDatabaseProgressShared->getSceneryTitle(), MAX_TEXT_LENGTH),
-                                atools::elideTextShortMiddle(path, MAX_TEXT_LENGTH), atools::elideTextShortMiddle(file, MAX_TEXT_LENGTH),
-                                formatter::formatElapsed(timer)).
-        arg(navDatabaseProgressShared->getNumErrors()).
-        arg(navDatabaseProgressShared->getNumFiles()).
-        arg(navDatabaseProgressShared->getNumAirports()).
-        arg(navDatabaseProgressShared->getNumVors()).
-        arg(navDatabaseProgressShared->getNumIls()).
-        arg(navDatabaseProgressShared->getNumNdbs()).
-        arg(navDatabaseProgressShared->getNumMarker()).
-        arg(navDatabaseProgressShared->getNumWaypoints()).
-        arg(navDatabaseProgressShared->getNumBoundaries()));
+      progressDialog->setLabelText(labelText(databaseInfoTextLoading, {
+        tr("<b>Scenery:</b> %1 (%2)").
+        arg(atools::elideTextShortMiddle(progressShared->getSceneryTitle(), MAX_TEXT_LENGTH),
+            atools::elideTextShortMiddle(path, MAX_TEXT_LENGTH)),
+        file.isEmpty() ? QString() : tr("<b>File:</b> %1").arg(atools::elideTextShortMiddle(file, MAX_TEXT_LENGTH)),
+        progressShared->isNavigraphDetected() ? tr("<b>Navigraph navdata update found in simulator.</b>") : QString(),
+        tr("<b>Time:</b> %1").arg(formatter::formatElapsed(timer)),
+        tr("<b>Errors:</b> %1").arg(QLocale().toString(progressShared->getNumErrors()))
+      }));
     }
-    else if(navDatabaseProgressShared->isLastCall())
+    else if(progressShared->isLastCall())
     {
 #ifdef DEBUG_INFORMATION
       qDebug() << Q_FUNC_INFO << "last call";
 #endif
 
       currentBglFilePath.clear();
-      progressDialog->setValue(navDatabaseProgressShared->getTotal());
+      progressDialog->setValue(progressShared->getTotal());
 
       // Last report
-      progressDialog->setLabelText(
-        databaseTimeText.arg(tr("<big>Done.</big>"), formatter::formatElapsed(timer), QStringLiteral(), QStringLiteral()).
-        arg(navDatabaseProgressShared->getNumErrors()).
-        arg(navDatabaseProgressShared->getNumFiles()).
-        arg(navDatabaseProgressShared->getNumAirports()).
-        arg(navDatabaseProgressShared->getNumVors()).
-        arg(navDatabaseProgressShared->getNumIls()).
-        arg(navDatabaseProgressShared->getNumNdbs()).
-        arg(navDatabaseProgressShared->getNumMarker()).
-        arg(navDatabaseProgressShared->getNumWaypoints()).
-        arg(navDatabaseProgressShared->getNumBoundaries()));
+      progressDialog->setLabelText(labelText(databaseInfoTextLoading, {
+        tr("<b>Done.</b>"),
+        progressShared->isNavigraphDetected() ? tr("<b>Navigraph navdata update found in simulator.</b>") : QString(),
+        tr("<b>Time:</b> %1").arg(formatter::formatElapsed(timer)),
+        tr("<b>Errors:</b> %1").arg(QLocale().toString(progressShared->getNumErrors()))
+      }));
     }
   } // if(!progressDialog->wasCanceled())
   else
@@ -419,7 +366,7 @@ void DatabaseLoader::progressCallback()
     qDebug() << Q_FUNC_INFO << "canceled";
 
     // Set flags to canceled to that progressCallbackThread() can return false to quit compilation
-    QWriteLocker locker(&resultFlagsLock);
+    QWriteLocker locker(&resultFlagsSharedLock);
     resultFlagsShared.setFlag(atools::fs::COMPILE_CANCELED);
   }
 }
@@ -435,13 +382,13 @@ bool DatabaseLoader::progressCallbackThread(const atools::fs::NavDatabaseProgres
 
     // Copy progress to memeber
     {
-      QWriteLocker locker(&progressLock);
-      *navDatabaseProgressShared = progress;
+      QWriteLocker locker(&progressSharedLock);
+      *progressShared = progress;
     }
 
     // Check if status indicates that user clicked cancel in progress dialog which is indicated in flags
     {
-      QReadLocker locker(&resultFlagsLock);
+      QReadLocker locker(&resultFlagsSharedLock);
       canceled = resultFlagsShared.testFlag(atools::fs::COMPILE_CANCELED);
     }
 
@@ -528,9 +475,12 @@ void DatabaseLoader::showErrors()
 
     if(totalErrors > 0 || Settings::instance().valueBool(lnm::ACTIONS_SHOW_DATABASE_HINTS, true))
     {
-      // Let the error dialog be a child of main to block main window
-      TextDialog errorDialog(NavApp::getQMainWidget(), tr("%1 - Load Scenery Library Results").arg(QCoreApplication::applicationName()),
-                             "SCENERY.html#errors"); // anchor for future use
+      // Let the error dialog be a child of the progress dialog to avoid issues when other modal dialog windows are open
+      TextDialog errorDialog(progressDialog, tr("%1 - Load Scenery Library Results").arg(QCoreApplication::applicationName()),
+                             QStringLiteral("SCENERY.html#scenery-errors")); // anchor for future use
+
+      // Block only the parent progress dialog
+      errorDialog.setWindowModality(Qt::WindowModal);
 
       // Show check box in case of notes
       errorDialog.setNotShowAgainCheckBoxVisible(totalNotes > 0);
@@ -557,7 +507,7 @@ void DatabaseLoader::loadSceneryStop()
   if(future.isRunning())
   {
     {
-      QWriteLocker locker(&resultFlagsLock);
+      QWriteLocker locker(&resultFlagsSharedLock);
       // Set cancel flag so progress handler in thread can return false to navdatabase compiler
       resultFlagsShared.setFlag(atools::fs::COMPILE_CANCELED);
     }
@@ -598,4 +548,75 @@ void DatabaseLoader::showProgressWindow() const
     progressDialog->raise();
     progressDialog->activateWindow();
   }
+}
+
+QString DatabaseLoader::getDatabaseInfoText(atools::fs::FsPaths::SimulatorType sim, bool navdataUdpdateDetected, int numFiles,
+                                            int numAirport, int numVor, int numIls, int numNdb, int numMarker, int numWaypoint,
+                                            int numBoundary) const
+{
+  QLocale locale;
+  if(sim != atools::fs::FsPaths::NONE)
+  {
+    QString files, filesNum;
+    if(sim != atools::fs::FsPaths::MSFS_2024)
+    {
+      files = tr("Files:");
+      filesNum = locale.toString(numFiles);
+    }
+    // else no files in MSFS 2024
+
+    // Count only airports in MSFS 2024 with navdata update
+    if(navdataUdpdateDetected && sim == atools::fs::FsPaths::MSFS_2024)
+      return databaseInfoText.arg(tr("Airports:"), locale.toString(numAirport), // Files
+                                  QString(), QString(), // VOR
+                                  QString(), QString(), // Marker
+                                  QString(), QString(), // Airports
+                                  QString(), QString(), // ILS
+                                  QString(), QString(), // Waypoints
+                                  QString(), QString(), // NDB
+                                  QString(), QString()); // Airspaces
+    else
+      return databaseInfoText.arg(files, filesNum,
+                                  tr("VOR:"), locale.toString(numVor),
+                                  tr("Marker:"), locale.toString(numMarker),
+                                  tr("Airports:"), locale.toString(numAirport),
+                                  tr("ILS:"), locale.toString(numIls),
+                                  tr("Waypoints:"), locale.toString(numWaypoint),
+                                  tr("NDB:"), locale.toString(numNdb),
+                                  tr("Airspaces:"), locale.toString(numBoundary));
+  }
+  else
+    // Database is empty
+    return databaseInfoText.arg(QString(), QString(), // Files
+                                QString(), QString(), // VOR
+                                QString(), QString(), // Marker
+                                QString(), QString(), // Airports
+                                QString(), QString(), // ILS
+                                QString(), QString(), // Waypoints
+                                QString(), QString(), // NDB
+                                QString(), QString()); // Airspaces
+}
+
+QString DatabaseLoader::labelText(const QString& textTemplate, QStringList header) const
+{
+  QLocale locale;
+  header.removeAll(QString());
+
+  QString files, filesNum;
+  if(selectedFsType != atools::fs::FsPaths::MSFS_2024)
+  {
+    files = tr("Files:");
+    filesNum = locale.toString(progressShared->getNumFiles());
+  }
+
+  return textTemplate.
+         arg(atools::strJoin(header, QStringLiteral("<br/>"))).
+         arg(files).arg(filesNum).
+         arg(tr("Airports:"), locale.toString(progressShared->getNumAirports()),
+             tr("VOR:"), locale.toString(progressShared->getNumVors()),
+             tr("ILS:"), locale.toString(progressShared->getNumIls()),
+             tr("NDB:"), locale.toString(progressShared->getNumNdbs()),
+             tr("Markers:"), locale.toString(progressShared->getNumMarker()),
+             tr("Waypoints:"), locale.toString(progressShared->getNumWaypoints()),
+             tr("Airspaces:"), locale.toString(progressShared->getNumBoundaries()));
 }

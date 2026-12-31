@@ -217,6 +217,7 @@ void RouteExportDialog::buttonBoxClicked(QAbstractButton *button)
     *exportData = *exportDataSaved;
     dataToDialog(*exportData);
     restoreState();
+    ui->lineEditAircraftType->setText(exportData->getAircraftType());
   }
   // else if(standardButton == QDialogButtonBox::RestoreDefaults)
   // {
@@ -307,7 +308,7 @@ QString RouteExportDialog::getRouteTypeAsString(re::RouteExportType routeType)
       return "XIvap";
 
   }
-  return QStringLiteral();
+  return QString();
 }
 
 QString RouteExportDialog::getRouteTypeAsDisplayString(re::RouteExportType routeType)
@@ -327,7 +328,7 @@ QString RouteExportDialog::getRouteTypeAsDisplayString(re::RouteExportType route
       return tr("X-IvAp");
 
   }
-  return QStringLiteral();
+  return QString();
 }
 
 RouteExportData RouteExportDialog::getExportData() const
@@ -341,6 +342,7 @@ void RouteExportDialog::setExportData(const RouteExportData& value)
   *exportDataSaved = value;
   dataToDialog(*exportData);
   restoreState();
+  ui->lineEditAircraftType->setText(value.getAircraftType());
 }
 
 void RouteExportDialog::clearDialog()
@@ -366,9 +368,10 @@ void RouteExportDialog::clearDialog()
 
 void RouteExportDialog::restoreState()
 {
-  atools::gui::WidgetState ws(lnm::FLIGHTPLAN_ONLINE_EXPORT + getRouteTypeAsString(type));
-  ws.restore(this);
-  ws.restore(widgets);
+  atools::gui::WidgetState state(lnm::FLIGHTPLAN_ONLINE_EXPORT + getRouteTypeAsString(type));
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore(this);
+  state.restore(widgets);
 
   if(type == re::VFP)
     ui->lineEditVoiceType->setText("Full");
@@ -376,7 +379,8 @@ void RouteExportDialog::restoreState()
 
 void RouteExportDialog::saveState() const
 {
-  atools::gui::WidgetState ws(lnm::FLIGHTPLAN_ONLINE_EXPORT + getRouteTypeAsString(type));
-  ws.save(this);
-  ws.save(widgets);
+  atools::gui::WidgetState state(lnm::FLIGHTPLAN_ONLINE_EXPORT + getRouteTypeAsString(type));
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save(this);
+  state.save(widgets);
 }

@@ -22,6 +22,7 @@
 #include <QList>
 #include <QObject>
 
+class QStyle;
 class QStyleHints;
 class QMenu;
 class QPalette;
@@ -54,14 +55,26 @@ public:
   void saveState() const;
   void restoreState();
 
+  /* Initialize style, style sheet and palette */
+  void applyCurrentStyleInitial();
+
+  /* Set Fusion initially */
+  static void initStyle();
+
   /* Name like "Dark" or "Fusion" */
   QString getCurrentGuiStyleDisplayName() const;
 
-  /* true if style requires darkening the map */
+  /* true if style requires darkening the map. This can be the internal dark style or one taken from the system. */
   bool isGuiStyleDark() const;
 
   /* true if any fusion based style like Dark or Fusion */
   bool isGuiStyleAnyFusion() const;
+
+  /* Style for toolbar and other buttons */
+  void applyStyleSheet(QWidget *parentWidget) const;
+  void applyMenuStyleSheet(QMenu *menu, QString menuStylesheet = QString()) const;
+
+  static void logPalette(const QPalette& palette);
 
 signals:
   /* Sent on change */
@@ -73,10 +86,12 @@ private:
 
   const static QLatin1String STYLE_FUSION; /* Fusion */
   const static QLatin1String STYLE_DARK; /* Dark / Fusion */
-  const static QLatin1String STYLE_WINDOWSVISTA; /* Windows 10 and 11 */
-  const static QLatin1String STYLE_WINDOWS; /* Old Windows */
+  const static QLatin1String STYLE_WINDOWSVISTA; /* Windows 10 and 11 - disabled */
+  const static QLatin1String STYLE_WINDOWS; /* Old Windows - disabled */
+  const static QLatin1String STYLE_MACOS; /* Apple - disabled */
 
-  void applyCurrentStyle();
+  void applyStyleInternal();
+  void applyCurrentStyle(bool initial);
   void menuItemTriggered();
   void menuItemAutoTriggered();
   void updateMenuStatus();
@@ -87,7 +102,7 @@ private:
   /* Index to current or dark/fusion */
   int styleIndex() const;
 
-  void logPalette(const QPalette& palette) const;
+  QString buildMenuStyleSheet() const;
 
   /* All system and custom styleDescriptions */
   QList<StyleDescription> styleDescriptions;
@@ -107,6 +122,8 @@ private:
   QMainWindow *mainWindow;
 
   QStyleHints *styleHints;
+
+  QStyle *currentStyle = nullptr;
 
   QPalette systemPalette, /* Unchanged system palette. Can be dark or bright */
            brightFusionPalette; /* Bright Fusion palette loaded from resources */

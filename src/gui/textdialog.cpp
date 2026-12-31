@@ -21,6 +21,7 @@
 #include "common/constants.h"
 #include "gui/desktopservices.h"
 #include "gui/helphandler.h"
+#include "gui/tools.h"
 
 #include <QMimeData>
 #include <QPushButton>
@@ -49,6 +50,8 @@ TextDialog::TextDialog(QWidget *parent, const QString& title, const QString& hel
 
   connect(ui->buttonBox, &QDialogButtonBox::clicked, this, &TextDialog::buttonBoxClicked);
   connect(ui->textBrowser, &QTextBrowser::anchorClicked, this, &TextDialog::anchorClicked);
+
+  atools::gui::centerWidgetOnParent(this);
 }
 
 TextDialog::~TextDialog()

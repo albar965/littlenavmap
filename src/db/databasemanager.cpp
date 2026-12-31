@@ -61,14 +61,14 @@ using atools::sql::SqlDatabase;
 using atools::sql::SqlTransaction;
 using atools::fs::db::DatabaseMeta;
 using atools::fs::FsPaths;
-using atools::gui::SimpleWaitDialog;
+using atools::gui::SimpleWaitDialogWidget;
 using atools::gui::Application;
 using atools::gui::Dialog;
 using atools::gui::HelpHandler;
 using atools::gui::SignalBlocker;
 
-// Maximum age of database before showing a warning dialog
-const static int MAX_AGE_DAYS = 60;
+// Maximum age of database before showing a warning dialog - 60 days
+const static int MAX_AGE_SECONDS = 60 * 24 * 3600;
 
 #ifdef Q_OS_WIN
 // Note dialog letting user know about loading time
@@ -79,8 +79,8 @@ const static int SIMCONNECT_LOADING_MINUTES_MAX = 15;
 DatabaseManager::DatabaseManager(QWidget *parent, bool verbose)
   : QObject(parent), parentWidget(parent)
 {
-  databaseMetaText = tr("<p><big>Last Update: %1. Database Version: %2. Program Version: %3.%4</big></p>");
-  databaseAiracCycleText = tr(" AIRAC Cycle %1.");
+  databaseMetaText = tr("<b>Last Database Update:</b> %1. <b>Database Version:</b> %2. <b>Current Version:</b> %3. %4</b>");
+  databaseAiracCycleText = tr(" <b>AIRAC Cycle:</b> %1.");
 
   dialog = new Dialog(parentWidget);
 
@@ -169,7 +169,7 @@ DatabaseManager::DatabaseManager(QWidget *parent, bool verbose)
     databaseNavAirspace = new SqlDatabase(dbtools::DATABASE_NAME_NAV_AIRSPACE);
 
     // Open user point database =================================
-    openWriteableDatabase(databaseUser, "userdata", true /* backup */);
+    openWriteableDatabase(databaseUser, "userdata", {"userdata", "undo_data"}, true /* backup */);
     userdataManager = new atools::fs::userdata::UserdataManager(databaseUser);
     if(!userdataManager->hasSchema())
       userdataManager->createSchema(false /* verboseLogging */);
@@ -177,7 +177,7 @@ DatabaseManager::DatabaseManager(QWidget *parent, bool verbose)
       userdataManager->updateSchema();
 
     // Open logbook database =================================
-    openWriteableDatabase(databaseLogbook, "logbook", true /* backup */);
+    openWriteableDatabase(databaseLogbook, "logbook", {"logbook", "undo_data"}, true /* backup */);
     logdataManager = new atools::fs::userdata::LogdataManager(databaseLogbook);
     if(!logdataManager->hasSchema())
       logdataManager->createSchema(false /* verboseLogging */);
@@ -185,7 +185,7 @@ DatabaseManager::DatabaseManager(QWidget *parent, bool verbose)
       logdataManager->updateSchema();
 
     // Open user airspace database =================================
-    openWriteableDatabase(databaseUserAirspace, "userairspace", false /* backup */);
+    openWriteableDatabase(databaseUserAirspace, "userairspace", QStringList(), false /* backup */);
     if(!SqlUtil(databaseUserAirspace).hasTable("boundary"))
     {
       SqlTransaction transaction(databaseUserAirspace);
@@ -195,7 +195,7 @@ DatabaseManager::DatabaseManager(QWidget *parent, bool verbose)
     }
 
     // Open track database =================================
-    openWriteableDatabase(databaseTrack, "track", false /* backup */);
+    openWriteableDatabase(databaseTrack, "track", QStringList(), false /* backup */);
     trackManager = new TrackManager(databaseTrack, databaseNav);
     trackManager->createSchema(false /* verboseLogging */);
     // trackManager->initQueries();
@@ -203,7 +203,7 @@ DatabaseManager::DatabaseManager(QWidget *parent, bool verbose)
     // Open online network database ==============================
     bool verbose = settings.getAndStoreValue(lnm::OPTIONS_WHAZZUP_PARSER_DEBUG, false).toBool();
 
-    openWriteableDatabase(databaseOnline, "onlinedata", false /* backup */);
+    openWriteableDatabase(databaseOnline, "onlinedata", QStringList(), false /* backup */);
     onlinedataManager = new atools::fs::online::OnlinedataManager(databaseOnline, verbose);
     onlinedataManager->createSchema();
     onlinedataManager->initQueries();
@@ -358,12 +358,12 @@ bool DatabaseManager::checkIncompatibleDatabases(bool *databasesErased)
         ok = false;
       else if(result == QMessageBox::Yes)
       {
-        SimpleWaitDialog *simpleWaitDialog = new SimpleWaitDialog(parentWidget, tr("Deleting ..."));
+        atools::gui::SimpleWaitDialog simpleWaitDialog(parentWidget, tr("Deleting ..."));
 
         int i = 0;
         for(const QString& dbfile : databaseFiles)
         {
-          simpleWaitDialog->setLabelText(tr("Erasing database for %1 ...").arg(databaseNames.at(i)));
+          simpleWaitDialog.setLabelText(tr("Erasing database for %1 ...").arg(databaseNames.at(i)));
 
           if(QFile::remove(dbfile))
           {
@@ -387,7 +387,6 @@ bool DatabaseManager::checkIncompatibleDatabases(bool *databasesErased)
           }
           i++;
         }
-        delete simpleWaitDialog;
       }
     }
   }
@@ -396,25 +395,27 @@ bool DatabaseManager::checkIncompatibleDatabases(bool *databasesErased)
 
 void DatabaseManager::checkCopyAndPrepareDatabases()
 {
-  QString appDb = buildDatabaseFileNameAppDir(FsPaths::NAVIGRAPH);
-  QString settingsDb = buildDatabaseFileName(FsPaths::NAVIGRAPH);
-  bool hasApp = false, hasSettings = false, settingsNeedsPreparation = false;
-
   QDateTime appLastLoad = QDateTime::fromMSecsSinceEpoch(0), settingsLastLoad = QDateTime::fromMSecsSinceEpoch(0);
   QString appCycle, settingsCycle;
   QString appSource, settingsSource;
 
+  // Database in installation/application folder =============================
+  QString appDb = buildDatabaseFileNameAppDir(FsPaths::NAVIGRAPH);
+  bool hasAppMeta = false;
+
   // Open databases and get loading timestamp from metadata
   if(QFile::exists(appDb))
   {
-    // Database in application directory
     const DatabaseMeta appMeta = databaseMetadataFromFile(appDb);
     appLastLoad = appMeta.getLastLoadTime();
     appCycle = appMeta.getAiracCycle();
     appSource = appMeta.getDataSource();
-    hasApp = true;
+    hasAppMeta = true;
   }
 
+  // Database in settings folder =============================
+  QString settingsDb = buildDatabaseFileName(FsPaths::NAVIGRAPH);
+  bool hasSettingsMeta = false, settingsNeedsPreparation = false;
   if(QFile::exists(settingsDb))
   {
     // Database in settings directory
@@ -423,97 +424,65 @@ void DatabaseManager::checkCopyAndPrepareDatabases()
     settingsCycle = settingsMeta.getAiracCycle();
     settingsSource = settingsMeta.getDataSource();
     settingsNeedsPreparation = settingsMeta.hasScript();
-    hasSettings = true;
+    hasSettingsMeta = true;
   }
+
   int appCycleNum = appCycle.toInt();
   int settingsCycleNum = settingsCycle.toInt();
 
   qInfo() << Q_FUNC_INFO << "settings database" << settingsDb << settingsLastLoad << settingsCycle;
   qInfo() << Q_FUNC_INFO << "app database" << appDb << appLastLoad << appCycle;
-  qInfo() << Q_FUNC_INFO << "hasApp" << hasApp << "hasSettings" << hasSettings << "settingsNeedsPreparation" << settingsNeedsPreparation;
+  qInfo() << Q_FUNC_INFO << "hasApp" << hasAppMeta << "hasDatabaseMeta" << hasSettingsMeta
+          << "settingsNeedsPreparation" << settingsNeedsPreparation;
 
-  if(hasApp)
+  if(hasAppMeta)
   {
-    int result = QMessageBox::Yes;
-
     // Compare cycles first and then compilation time
     if(appCycleNum > settingsCycleNum || (appCycleNum == settingsCycleNum && appLastLoad > settingsLastLoad))
     {
-      if(hasSettings)
+      // We have a database in the application folder and it is newer than the one in the settings folder
+      Application::showSplashScreenMessage(tr("Preparing %1 Database ...").arg(FsPaths::typeToDisplayName(FsPaths::NAVIGRAPH)));
+
+      bool resultRemove = true, resultCopy = false;
+      // Remove target
+      if(hasSettingsMeta)
       {
-        result = dialog->showQuestionMsgBox(
-          lnm::ACTIONS_SHOW_OVERWRITE_DATABASE,
-          tr("Your current navdata is older than the navdata included in the Little Navmap download archive.<br/><br/>"
-             "Overwrite the current navdata file with the new one?"
-             "<hr/>Current file to overwrite:<br/><br/>"
-             "<i>%1<br/><br/>"
-             "%2, cycle %3, compiled on %4</i>"
-             "<hr/>New file:<br/><br/>"
-             "<i>%5<br/><br/>"
-             "%6, cycle %7, compiled on %8</i><hr/><br/>"
-             ).
-          arg(settingsDb, settingsSource, settingsCycle, QLocale().toString(settingsLastLoad, QLocale::ShortFormat), appDb, appSource,
-              appCycle, QLocale().toString(appLastLoad, QLocale::ShortFormat)),
-          tr("Do not &show this dialog again and skip copying."),
-          QMessageBox::Yes | QMessageBox::No, QMessageBox::No, QMessageBox::No);
+        resultRemove = QFile(settingsDb).remove();
+        qDebug() << Q_FUNC_INFO << "removed" << settingsDb << resultRemove;
       }
 
-      if(result == QMessageBox::Yes)
+      // Copy to target
+      if(resultRemove)
       {
-        // We have a database in the application folder and it is newer than the one in the settings folder
-        SimpleWaitDialog *simpleWaitDialog = new SimpleWaitDialog(parentWidget, tr("Preparing %1 Database ...").
-                                                                  arg(FsPaths::typeToDisplayName(FsPaths::NAVIGRAPH)));
-
-        bool resultRemove = true, resultCopy = false;
-        // Remove target
-        if(hasSettings)
-        {
-          resultRemove = QFile(settingsDb).remove();
-          qDebug() << Q_FUNC_INFO << "removed" << settingsDb << resultRemove;
-        }
-
-        // Copy to target
-        if(resultRemove)
-        {
-          simpleWaitDialog->setLabelText(tr("Preparing %1 Database: Copying file ...").
-                                         arg(FsPaths::typeToDisplayName(FsPaths::NAVIGRAPH)));
-          resultCopy = QFile(appDb).copy(settingsDb);
-          qDebug() << Q_FUNC_INFO << "copied" << appDb << "to" << settingsDb << resultCopy;
-        }
-
-        // Create indexes and delete script afterwards
-        if(resultRemove && resultCopy)
-        {
-          SqlDatabase tempDb(dbtools::DATABASE_NAME_TEMP);
-          dbtools::openDatabaseFile(&tempDb, settingsDb, false /* readonly */, true /* createSchema */);
-          simpleWaitDialog->setLabelText(tr("Preparing %1 Database: Creating indexes ...").
-                                         arg(FsPaths::typeToDisplayName(FsPaths::NAVIGRAPH)));
-          NavDatabase::runPreparationScript(tempDb);
-
-          simpleWaitDialog->setLabelText(tr("Preparing %1 Database: Analyzing ...").arg(FsPaths::typeToDisplayName(FsPaths::NAVIGRAPH)));
-          tempDb.analyze();
-          dbtools::closeDatabaseFile(&tempDb);
-          settingsNeedsPreparation = false;
-        }
-        delete simpleWaitDialog;
-
-        if(!resultRemove)
-          Dialog::warning(parentWidget,
-                          tr("Deleting of database<br/><br/>\"%1\"<br/><br/>failed.<br/><br/>"
-                             "Remove the database file manually and restart the program.").arg(settingsDb));
-
-        if(!resultCopy)
-          Dialog::warning(parentWidget,
-                          tr("Cannot copy database<br/><br/>\"%1\"<br/><br/>to<br/><br/>"
-                             "\"%2\"<br/><br/>.").arg(appDb, settingsDb));
+        resultCopy = QFile(appDb).copy(settingsDb);
+        qDebug() << Q_FUNC_INFO << "copied" << appDb << "to" << settingsDb << resultCopy;
       }
+
+      // Create indexes and delete script afterwards
+      if(resultRemove && resultCopy)
+      {
+        SqlDatabase tempDb(dbtools::DATABASE_NAME_TEMP);
+        dbtools::openDatabaseFile(&tempDb, settingsDb, false /* readonly */, true /* createSchema */);
+        NavDatabase::runPreparationScript(tempDb);
+
+        tempDb.analyze();
+        dbtools::closeDatabaseFile(&tempDb);
+        settingsNeedsPreparation = false;
+      }
+
+      if(!resultRemove)
+        Dialog::warning(parentWidget, tr("Deleting of database<br/><br/>\"%1\"<br/><br/>failed.<br/><br/>"
+                                         "Remove the database file manually and restart the program.").arg(settingsDb));
+
+      if(!resultCopy)
+        Dialog::warning(parentWidget, tr("Cannot copy database<br/><br/>\"%1\"<br/><br/>to<br/><br/>"
+                                         "\"%2\"<br/><br/>.").arg(appDb, settingsDb));
     }
   }
 
-  if(settingsNeedsPreparation && hasSettings)
+  if(settingsNeedsPreparation && hasSettingsMeta)
   {
-    SimpleWaitDialog *simpleWaitDialog = new SimpleWaitDialog(parentWidget, tr("Preparing %1 Database ...").
-                                                              arg(FsPaths::typeToDisplayName(FsPaths::NAVIGRAPH)));
+    Application::showSplashScreenMessage(tr("Preparing %1 Database ...").arg(FsPaths::typeToDisplayName(FsPaths::NAVIGRAPH)));
 
     SqlDatabase tempDb(dbtools::DATABASE_NAME_TEMP);
     dbtools::openDatabaseFile(&tempDb, settingsDb, false /* readonly */, true /* createSchema */);
@@ -528,14 +497,17 @@ void DatabaseManager::checkCopyAndPrepareDatabases()
     tempDb.vacuum();
     tempDb.analyze();
     dbtools::closeDatabaseFile(&tempDb);
-
-    delete simpleWaitDialog;
   }
 }
 
-bool DatabaseManager::isDatabaseXPlane() const
+bool DatabaseManager::isDatabaseAnyXPlane() const
 {
   return atools::fs::FsPaths::isAnyXplane(currentFsType);
+}
+
+bool DatabaseManager::isDatabaseAnyMsfs() const
+{
+  return atools::fs::FsPaths::isAnyMsfs(currentFsType);
 }
 
 bool DatabaseManager::isAirportDatabaseXPlane(bool navdata) const
@@ -616,9 +588,9 @@ QString DatabaseManager::getSimulatorBasePathBest(const FsPaths::SimulatorTypeLi
     case atools::fs::FsPaths::DFD:
     case atools::fs::FsPaths::ALL_SIMULATORS:
     case atools::fs::FsPaths::NONE:
-      return QStringLiteral();
+      return QString();
   }
-  return QStringLiteral();
+  return QString();
 }
 
 atools::sql::SqlDatabase *DatabaseManager::getDatabaseOnline() const
@@ -689,21 +661,32 @@ void DatabaseManager::insertSimSwitchActions()
 
   if(!file.isEmpty())
   {
+    // 14 29  2026-10-29T08:46:27.502 1 2611  2910261126  JEPPESEN  A424Export 2.193.1.0 little-navmap
     const DatabaseMeta meta = databaseMetadataFromFile(file);
-    QString cycle = meta.getAiracCycle();
-    QString suffix;
+    QString suffix, cycle = meta.getAiracCycle();
 
+    // 2609: 0309011026
+    // 2611: 2910261126
+    // QDate validFrom = QDate::fromString(meta.getValidThrough().mid(0, 4) % meta.getValidThrough().right(2), "ddMMYY");
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
+    QDate validTo = QDate::fromString(meta.getValidThrough().mid(4, 4) % meta.getValidThrough().right(2), "ddMMyy", 2000);
+#else
+    QDate validTo = QDate::fromString(meta.getValidThrough().mid(4, 4) % QStringLiteral("20") % meta.getValidThrough().right(2),
+                                      "ddMMyyyy");
+#endif
     if(!cycle.isEmpty())
-      suffix = tr(" - AIRAC Cycle %1").arg(cycle);
+    {
+      if(validTo.isValid())
+        suffix = tr(" - AIRAC Cycle %1, valid until %2").arg(cycle, QLocale().toString(validTo, QLocale::ShortFormat));
+      else
+        suffix = tr(" - AIRAC Cycle %1").arg(cycle);
+    }
     else
       suffix = tr(" - No AIRAC Cycle");
 
-    if(!meta.hasData())
+    if(!meta.hasAirports())
       suffix += tr(" (database is empty)");
-
-#ifdef DEBUG_INFORMATION
-    suffix += " (" % meta.getLastLoadTime().toString() % " | " % meta.getDataSource() % ")";
-#endif
 
     QString dbname = FsPaths::typeToDisplayName(FsPaths::NAVIGRAPH);
     navDbSubMenu = new QMenu(tr("&%1%2").arg(dbname, suffix));
@@ -780,13 +763,13 @@ void DatabaseManager::insertSimSwitchAction(atools::fs::FsPaths::SimulatorType t
     }
 
     // Built string for hint ===============
-    if(!meta.hasData())
+    if(!meta.hasAirports())
       atts.append(tr("empty"));
     else
     {
       if(meta.getDatabaseVersion() < DatabaseMeta::getApplicationVersion())
         atts.append(tr("prev. version - reload advised"));
-      else if(meta.getLastLoadTime() < QDateTime::currentDateTime().addDays(-MAX_AGE_DAYS))
+      else if(meta.getLastLoadTime() < QDateTime::currentDateTime().addSecs(-MAX_AGE_SECONDS))
       {
         qint64 days = meta.getLastLoadTime().date().daysTo(QDate::currentDate());
         atts.append(tr("%1 days old - reload advised").arg(days));
@@ -846,8 +829,8 @@ void DatabaseManager::switchNavFromMainMenu()
          "Smaller airports might be missing and runway layout might not match the runway layout in the simulator.</p>"
          "<p><b>Normally you should not use this mode.</b></p>"
            "<p>Really switch to mode \"%1\" now?</p>"
-             "<p><a href=\"%1\">Click here for more information in the Little Navmap online manual</a></p>").
-      arg(navDbActionAll->text().remove("&"), url.toString());
+             "<p><a href=\"%2\">Click here for more information in the Little Navmap online manual</a></p>").
+      arg(navDbActionAll->text().remove('&'), url.toString());
 
     int result = dialog->showQuestionMsgBox(lnm::ACTIONS_SHOW_NAVDATA_WARNING, message,
                                             tr("Do not &show this dialog again and switch the mode."),
@@ -958,33 +941,47 @@ void DatabaseManager::switchSimInternal(atools::fs::FsPaths::SimulatorType type)
   NavApp::setStatusMessage(tr("Switched to %1.").arg(FsPaths::typeToDisplayName(currentFsType)));
 
   saveState();
-  checkDatabaseVersion();
+  checkCurrentDatabase();
 }
 
-void DatabaseManager::openWriteableDatabase(atools::sql::SqlDatabase *database, const QString& name, bool backup)
+void DatabaseManager::openWriteableDatabase(atools::sql::SqlDatabase *database, const QString& name, const QStringList& tables, bool backup)
 {
-  QString databaseName = databaseDirectory % QDir::separator() % lnm::DATABASE_PREFIX % name % lnm::DATABASE_SUFFIX;
+  const QString databaseName = databaseDirectory % QDir::separator() % lnm::DATABASE_PREFIX % name % lnm::DATABASE_SUFFIX;
 
-  QString databaseNameBackup = databaseDirectory % QDir::separator() % QFileInfo(databaseName).baseName() % "_backup" %
-                               lnm::DATABASE_SUFFIX;
+  const QString databaseNameBackup = databaseDirectory % QDir::separator() % QFileInfo(databaseName).baseName() % "_backup" %
+                                     lnm::DATABASE_SUFFIX;
 
   try
   {
+    bool open = false;
     if(backup)
     {
-      // Roll copies
-      // .../ABarthel/little_navmap_db/little_navmap_userdata_backup.sqlite
-      // .../ABarthel/little_navmap_db/little_navmap_userdata_backup.sqlite.1
-      atools::io::FileRoller roller(1);
-      roller.rollFile(databaseNameBackup);
+      dbtools::openDatabaseFileExt(database, databaseName, false /* readonly */, false /* createSchema */,
+                                   false /* exclusive */, false /* auto transactions */);
+      open = true;
 
-      // Copy database before opening
-      bool result = QFile(databaseName).copy(databaseNameBackup);
-      qInfo() << Q_FUNC_INFO << "Copied" << databaseName << "to" << databaseNameBackup << "result" << result;
+      // Only roll backups if at least one database table exists in the current one and has rows
+      if(SqlUtil(database).hasRows(tables))
+      {
+        dbtools::closeDatabaseFile(database);
+        open = false;
+
+        // Roll the backup - moves backup files but not the original
+        // .../ABarthel/little_navmap_db/little_navmap_userdata_backup.sqlite
+        // .../ABarthel/little_navmap_db/little_navmap_userdata_backup.sqlite.1
+        // .../ABarthel/little_navmap_db/little_navmap_userdata_backup.sqlite.2
+        // .../ABarthel/little_navmap_db/little_navmap_userdata_backup.sqlite.3
+        atools::io::FileRoller roller(3);
+        roller.rollFile(databaseNameBackup);
+
+        // Copy database to the first backup before opening
+        atools::io::FileRoller::copyFile(databaseName, databaseNameBackup);
+      }
     }
 
-    dbtools::openDatabaseFileExt(database, databaseName, false /* readonly */, false /* createSchema */,
-                                 false /* exclusive */, false /* auto transactions */);
+    if(!open)
+      dbtools::openDatabaseFileExt(database, databaseName, false /* readonly */, false /* createSchema */,
+                                   false /* exclusive */, false /* auto transactions */);
   }
   catch(atools::sql::SqlException& e)
   {
@@ -1122,8 +1119,11 @@ void DatabaseManager::checkForChangedNavAndSimDatabases()
                            "Always close %2 before copying, overwriting or updating scenery library databases.</p>").
                         arg(files.join(tr("&quot;<br/>&quot;")), QCoreApplication::applicationName()));
 
-        databaseNav->recordFileMetadata();
-        databaseSim->recordFileMetadata();
+        if(databaseNav != nullptr)
+          databaseNav->recordFileMetadata();
+
+        if(databaseSim != nullptr)
+          databaseSim->recordFileMetadata();
       }
     }
     showingDatabaseChangeWarning = false;
@@ -1254,7 +1254,7 @@ navdb::Correction DatabaseManager::getSceneryCorrection(const navdb::Status& nav
   const DatabaseMeta metaNav = databaseMetadataFromType(FsPaths::NAVIGRAPH);
   navdb::Correction correction = navdb::CORRECT_NONE;
 
-  if(metaSim.hasData())
+  if(metaSim.hasAirports())
   {
     if(simType == atools::fs::FsPaths::MSFS || simType == atools::fs::FsPaths::MSFS_2024)
     {
@@ -1356,6 +1356,19 @@ void DatabaseManager::checkSceneryOptions(bool manualCheck)
 
   qDebug() << Q_FUNC_INFO << "manualCheck" << manualCheck << "correction" << correction;
 
+  if(manualCheck && metaSim.isIncludedAiracCycle() && metaSim.hasProperty(atools::fs::db::PROPERTYNAME_MSFS_NAVIGRAPH_FOUND) &&
+     NavApp::isDatabaseAnyMsfs())
+  {
+    // Found navdata update in scenery library but not installed in LNM  =============================
+    Dialog::information(parentWidget,
+                        tr("<p style='white-space:pre'>A navdata update was found in your MSFS scenery library but no update"
+                             "has been installed in %1.<br/>"
+                             "Quit %1 and install the navdata update using the Navigraph FMS Data Manager in %1 to fix this.</p>",
+                           "Keep instructions in sync with translated menus and shortcuts").arg(QApplication::applicationName()));
+
+    return;
+  }
+
   switch(correction)
   {
     case navdb::CORRECT_NONE:
@@ -1373,7 +1386,7 @@ void DatabaseManager::checkSceneryOptions(bool manualCheck)
                             tr("<p>Simulator database is empty.</p>"
                                  "<p>Showing Navigraph airports and navaids.</p>"
                                    "<p style='white-space:pre'>You can load the simulator scenery library "
-                                     "database in the menu</br>"
+                                     "database in the menu<br/>"
                                      "\"Scenery Library\" -> \"Load Scenery Library\".</p>"));
       break;
 
@@ -1392,7 +1405,7 @@ void DatabaseManager::checkSceneryOptions(bool manualCheck)
       break;
 
     case navdb::CORRECT_MSFS_HAS_NAVIGRAPH:
-      if(dialog->showQuestionMsgBox(manualCheck ? QStringLiteral() : lnm::ACTIONS_SHOW_CORRECT_MSFS_HAS_NAVIGRAPH,
+      if(dialog->showQuestionMsgBox(manualCheck ? QString() : lnm::ACTIONS_SHOW_CORRECT_MSFS_HAS_NAVIGRAPH,
                                     tr("<p style='white-space:pre'>"
                                          "You are using MSFS 2020 or 2024 with the Navigraph navdata update.</p>"
                                          "<p>You should update the Little Navmap navdata with the "
@@ -1402,14 +1415,14 @@ void DatabaseManager::checkSceneryOptions(bool manualCheck)
                                            "<p style='white-space:pre'>You can change the mode manually in the menu<br/>"
                                            "\"Scenery Library\" -> \"Navigraph\" -> \"Use Navigraph for Navaids and Procedures\".</p>"
                                            "<p>Correct the scenery library mode now?</p>", "Sync texts with menu items"),
-                                    manualCheck ? QStringLiteral() :
+                                    manualCheck ? QString() :
                                     tr("Do not &show this dialog again and always correct mode after loading."),
                                     QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes, QMessageBox::Yes) == QMessageBox::Yes)
         correctSceneryOptions(correction);
       break;
 
     case navdb::CORRECT_MSFS_NO_NAVIGRAPH:
-      if(dialog->showQuestionMsgBox(manualCheck ? QStringLiteral() : lnm::ACTIONS_SHOW_CORRECT_MSFS_NO_NAVIGRAPH,
+      if(dialog->showQuestionMsgBox(manualCheck ? QString() : lnm::ACTIONS_SHOW_CORRECT_MSFS_NO_NAVIGRAPH,
                                     tr("<p style='white-space:pre'>"
                                          "You are using MSFS 2020 or 2024 without the Navigraph navdata update.</p>"
                                          "<p>You should use the scenery library mode \"Do not use Navigraph Database\" "
@@ -1417,14 +1430,14 @@ void DatabaseManager::checkSceneryOptions(bool manualCheck)
                                            "<p style='white-space:pre'>You can change the mode manually in the menu<br/>"
                                            "\"Scenery Library\" -> \"Navigraph\" -> \"Do not use Navigraph Database\".</p>"
                                            "<p>Correct the scenery library mode now?</p>", "Sync texts with menu items"),
-                                    manualCheck ? QStringLiteral() :
+                                    manualCheck ? QString() :
                                     tr("Do not &show this dialog again and always correct mode after loading."),
                                     QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes, QMessageBox::Yes) == QMessageBox::Yes)
         correctSceneryOptions(correction);
       break;
 
     case navdb::CORRECT_XP_CYCLE_NAV_EQUAL:
-      if(dialog->showQuestionMsgBox(manualCheck ? QStringLiteral() : lnm::ACTIONS_SHOW_CORRECT_XP_CYCLE_NAV_EQUAL,
+      if(dialog->showQuestionMsgBox(manualCheck ? QString() : lnm::ACTIONS_SHOW_CORRECT_XP_CYCLE_NAV_EQUAL,
                                     tr("<p style='white-space:pre'>The AIRAC cycle %1 of your navigation data is "
                                          "equal to the simulator cycle.<p>"
                                          "<p>You should use the scenery library mode \"Use Navigraph for Navaids and Procedures\" "
@@ -1433,30 +1446,30 @@ void DatabaseManager::checkSceneryOptions(bool manualCheck)
                                            "\"Scenery Library\" -> \"Navigraph\" -> \"Use Navigraph for Navaids and Procedures\".</p>"
                                            "<p>Correct the scenery library mode now?</p>", "Sync texts with menu items").
                                     arg(metaNav.getAiracCycle()),
-                                    manualCheck ? QStringLiteral() :
+                                    manualCheck ? QString() :
                                     tr("Do not &show this dialog again and always correct mode after loading."),
                                     QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes, QMessageBox::Yes) == QMessageBox::Yes)
         correctSceneryOptions(correction);
       break;
 
     case navdb::CORRECT_XP_CYCLE_NAV_NEWER:
-      if(dialog->showQuestionMsgBox(manualCheck ? QStringLiteral() : lnm::ACTIONS_SHOW_CORRECT_XP_CYCLE_NAV_SMALLER,
+      if(dialog->showQuestionMsgBox(manualCheck ? QString() : lnm::ACTIONS_SHOW_CORRECT_XP_CYCLE_NAV_SMALLER,
                                     tr("<p style='white-space:pre'>The AIRAC cycle %1 of the Little Navmap navigation data is "
                                          "newer than the simulator cycle %2.</p>"
                                          "<p>Update the X-Plane navdata to use the same cycle as the Little Navmap "
-                                           "navdata. Reload the scenery library to fix this.</p>"
+                                           "navdata and reload the scenery library to fix this.</p>"
                                            "<p style='white-space:pre'>You can change this manually in the menu<br/>"
-                                           "\"Scenery Library\" -> \"Navigraph\" -> \"Do not use Navigraph Database\".</p>"
+                                           "\"Scenery Library\" -> \"Navigraph\" -> \"Use Navigraph for Navaids and Procedures\".</p>"
                                            "<p>Correct the scenery library mode now?</p>", "Sync texts with menu items").
                                     arg(metaNav.getAiracCycle(), metaSim.getAiracCycle()),
-                                    manualCheck ? QStringLiteral() :
+                                    manualCheck ? QString() :
                                     tr("Do not &show this dialog again and always correct mode after loading."),
                                     QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes, QMessageBox::Yes) == QMessageBox::Yes)
         correctSceneryOptions(correction);
       break;
 
     case navdb::CORRECT_XP_CYCLE_NAV_OLDER:
-      if(dialog->showQuestionMsgBox(manualCheck ? QStringLiteral() : lnm::ACTIONS_SHOW_CORRECT_XP_CYCLE_NAV_SMALLER,
+      if(dialog->showQuestionMsgBox(manualCheck ? QString() : lnm::ACTIONS_SHOW_CORRECT_XP_CYCLE_NAV_SMALLER,
                                     tr("<p style='white-space:pre'>The AIRAC cycle %1 of your navigation data is "
                                          "older than the simulator cycle %2.</p>"
                                          "<p>This can result in warning messages when loading flight plans in X-Plane.</p>"
@@ -1468,14 +1481,14 @@ void DatabaseManager::checkSceneryOptions(bool manualCheck)
                                                "\"Scenery Library\" -> \"Navigraph\" -> \"Do not use Navigraph Database\".</p>"
                                                "<p>Correct the scenery library mode now?</p>", "Sync texts with menu items").
                                     arg(metaNav.getAiracCycle(), metaSim.getAiracCycle()),
-                                    manualCheck ? QStringLiteral() :
+                                    manualCheck ? QString() :
                                     tr("Do not &show this dialog again and always correct mode after loading."),
                                     QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes, QMessageBox::Yes) == QMessageBox::Yes)
         correctSceneryOptions(correction);
       break;
 
     case navdb::CORRECT_FSX_P3D_OUTDATED:
-      if(dialog->showQuestionMsgBox(manualCheck ? QStringLiteral() : lnm::ACTIONS_SHOW_CORRECT_FSX_P3D_OUTDATED,
+      if(dialog->showQuestionMsgBox(manualCheck ? QString() : lnm::ACTIONS_SHOW_CORRECT_FSX_P3D_OUTDATED,
                                     tr("<p style='white-space:pre'>Your navdata based on AIRAC cycle %1 is outdated.</p>"
                                          "<p>This can result in warning messages when loading flight plans.</p>"
                                            "<p>Update the Little Navmap navdata with the Navigraph FMS Data Manager to fix this.</p>"
@@ -1485,27 +1498,27 @@ void DatabaseManager::checkSceneryOptions(bool manualCheck)
                                                "\"Scenery Library\" -> \"Navigraph\" -> \"Do not use Navigraph Database\".</p>"
                                                "<p>Correct the scenery library mode now?</p>", "Sync texts with menu items").
                                     arg(DatabaseMeta::getDbIncludedNavdataCycle()),
-                                    manualCheck ? QStringLiteral() :
+                                    manualCheck ? QString() :
                                     tr("Do not &show this dialog again and always correct mode after loading."),
                                     QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes, QMessageBox::Yes) == QMessageBox::Yes)
         correctSceneryOptions(correction);
       break;
 
     case navdb::CORRECT_FSX_P3D_UPDATED:
-      if(dialog->showQuestionMsgBox(manualCheck ? QStringLiteral() : lnm::ACTIONS_SHOW_CORRECT_FSX_P3D_UPDATED,
+      if(dialog->showQuestionMsgBox(manualCheck ? QString() : lnm::ACTIONS_SHOW_CORRECT_FSX_P3D_UPDATED,
                                     tr("<p style='white-space:pre'>"
                                          "<p>You are using an updated Navigraph database with a not optimal scenery library mode.</p>"
                                            "<p style='white-space:pre'>You can fix this in the menu<br/>"
                                            "\"Scenery Library\" -> \"Navigraph\" -> \"Use Navigraph for Navaids and Procedures\".</p>"
                                            "<p>Correct the scenery library mode now?</p>", "Sync texts with menu items"),
-                                    manualCheck ? QStringLiteral() :
+                                    manualCheck ? QString() :
                                     tr("Do not &show this dialog again and always correct mode after loading."),
                                     QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes, QMessageBox::Yes) == QMessageBox::Yes)
         correctSceneryOptions(correction);
       break;
 
     case navdb::CORRECT_ALL:
-      if(dialog->showQuestionMsgBox(manualCheck ? QStringLiteral() : lnm::ACTIONS_SHOW_DATABASE_MSFS_NAVIGRAPH_ALL,
+      if(dialog->showQuestionMsgBox(manualCheck ? QString() : lnm::ACTIONS_SHOW_DATABASE_MSFS_NAVIGRAPH_ALL,
                                     tr("<p style='white-space:pre'>Your current scenery library mode is "
                                          "\"Use Navigraph for all Features\".</p>"
                                          "<p>All information from the simulator scenery library is ignored in this mode.</p>"
@@ -1518,12 +1531,12 @@ void DatabaseManager::checkSceneryOptions(bool manualCheck)
                                              "\"Scenery Library\" -> \"Navigraph\" -> \"Use Navigraph for Navaids and Procedures\".</p>"
                                              "<p><b>Normally you should not use this mode.</b></p>"
                                                "<p>Correct the scenery library mode now?</p>", "Sync texts with menu items"),
-                                    manualCheck ? QStringLiteral() :
+                                    manualCheck ? QString() :
                                     tr("Do not &show this dialog again and always correct mode after loading."),
                                     QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes, QMessageBox::Yes) == QMessageBox::Yes)
         correctSceneryOptions(correction);
       break;
-  }
+  } // switch(correction)
 }
 
 bool DatabaseManager::checkValidBasePaths() const
@@ -1593,7 +1606,7 @@ bool DatabaseManager::checkValidBasePaths() const
     {
       // Check scenery.cfg for FSX and P3D ========================================================
       QString sceneryCfgCodec = (selectedFsType == atools::fs::FsPaths::P3D_V4 || selectedFsType == atools::fs::FsPaths::P3D_V5 ||
-                                 selectedFsType == atools::fs::FsPaths::P3D_V6) ? "UTF-8" : QStringLiteral();
+                                 selectedFsType == atools::fs::FsPaths::P3D_V6) ? "UTF-8" : QString();
 
       if(!NavDatabase::isSceneryConfigValid(databaseDialog->getSceneryConfigFile(), sceneryCfgCodec, errors))
       {
@@ -1826,31 +1839,19 @@ void DatabaseManager::simulatorChangedFromComboBox(FsPaths::SimulatorType value)
   updateDialogInfo(selectedFsType);
 }
 
-bool DatabaseManager::hasDataInSimDatabase()
+bool DatabaseManager::hasAirportsInSimDatabase()
 {
-  return databaseMetadataFromType(currentFsType).hasData();
+  return databaseMetadataFromType(currentFsType).hasAirports();
+}
+
+bool DatabaseManager::hasWaypointsInSimDatabase()
+{
+  return databaseMetadataFromType(currentFsType).hasWaypoints();
 }
 
 void DatabaseManager::setCurrentDatabase(atools::fs::FsPaths::SimulatorType type)
 {
   switchSimInternal(type);
-}
-
-/* Checks if the current database contains data. Exits program if this fails */
-bool DatabaseManager::hasData(atools::sql::SqlDatabase *db) const
-{
-  try
-  {
-    return DatabaseMeta(db).hasData();
-  }
-  catch(atools::Exception& e)
-  {
-    ATOOLS_HANDLE_EXCEPTION(e);
-  }
-  catch(...)
-  {
-    ATOOLS_HANDLE_UNKNOWN_EXCEPTION;
-  }
 }
 
 void DatabaseManager::saveState() const
@@ -1869,7 +1870,7 @@ void DatabaseManager::restoreState()
 {
   const Settings& settings = Settings::instance();
   simulators = settings.valueVar(lnm::DATABASE_PATHS).value<SimulatorTypeMap>();
-  currentFsType = atools::fs::FsPaths::stringToType(settings.valueStr(lnm::DATABASE_SIMULATOR, QStringLiteral()));
+  currentFsType = atools::fs::FsPaths::stringToType(settings.valueStr(lnm::DATABASE_SIMULATOR, QString()));
   selectedFsType = atools::fs::FsPaths::stringToType(settings.valueStr(lnm::DATABASE_LOADINGSIMULATOR));
   readInactive = settings.valueBool(lnm::DATABASE_LOAD_INACTIVE, false);
   readAddOnXml = settings.valueBool(lnm::DATABASE_LOAD_ADDONXML, true);
@@ -1877,14 +1878,13 @@ void DatabaseManager::restoreState()
   navDatabaseAuto = settings.valueBool(lnm::DATABASE_NAVDB_AUTO, true);
 }
 
-/* Updates metadata, version and object counts in the scenery loading dialog */
-void DatabaseManager::updateDialogInfo(atools::fs::FsPaths::SimulatorType value)
+void DatabaseManager::updateDialogInfo(atools::fs::FsPaths::SimulatorType simulator)
 {
   Q_ASSERT(parentWidget != nullptr);
 
   QString metaText;
 
-  QString databaseFile = buildDatabaseFileName(value);
+  QString databaseFile = buildDatabaseFileName(simulator);
   SqlDatabase tempDb(dbtools::DATABASE_NAME_DLG_INFO_TEMP);
 
   if(QFileInfo::exists(databaseFile))
@@ -1895,44 +1895,44 @@ void DatabaseManager::updateDialogInfo(atools::fs::FsPaths::SimulatorType value)
   }
 
   atools::util::Version applicationVersion = DatabaseMeta::getApplicationVersion();
+  bool hasNavdataUpdate = false;
   if(tempDb.isOpen())
   {
     DatabaseMeta dbmeta(tempDb);
     atools::util::Version databaseVersion = dbmeta.getDatabaseVersion();
+    hasNavdataUpdate = dbmeta.hasProperty(atools::fs::db::PROPERTYNAME_MSFS_NAVIGRAPH_FOUND);
 
     if(!dbmeta.isValid())
-      metaText = databaseMetaText.arg(tr("None"), tr("None"), applicationVersion.getVersionString(), QStringLiteral());
+      metaText = databaseMetaText.arg(tr("None"), tr("None"), applicationVersion.getVersionString(), QString());
     else
     {
       QString cycleText;
       if(!dbmeta.getAiracCycle().isEmpty())
         cycleText = databaseAiracCycleText.arg(dbmeta.getAiracCycle());
 
-      metaText = databaseMetaText.
-                 arg(dbmeta.getLastLoadTime().isValid() ? dbmeta.getLastLoadTime().toString() : tr("None"),
-                     databaseVersion.getVersionString(), applicationVersion.getVersionString(), cycleText);
+      metaText = databaseMetaText.arg(dbmeta.getLastLoadTime().isValid() ? dbmeta.getLastLoadTime().toString() : tr("None"),
+                                      databaseVersion.getVersionString(), applicationVersion.getVersionString(), cycleText);
     }
   }
   else
-    metaText = databaseMetaText.arg(tr("None"), tr("None"), applicationVersion.getVersionString(), QStringLiteral());
+    metaText = databaseMetaText.arg(tr("None"), tr("None"), applicationVersion.getVersionString(), QString());
 
-  QString tableText, databaseInfoText = databaseLoader->getDatabaseInfoText();
-  if(tempDb.isOpen() && dbtools::hasSchema(&tempDb))
+  if(hasNavdataUpdate)
   {
-    atools::sql::SqlUtil util(tempDb);
-
-    // Get row counts for the dialog
-    tableText = databaseInfoText.arg(util.rowCount("bgl_file")).
-                arg(util.rowCount("airport")).
-                arg(util.rowCount("vor")).
-                arg(util.rowCount("ils")).
-                arg(util.rowCount("ndb")).
-                arg(util.rowCount("marker")).
-                arg(util.rowCount("waypoint")).
-                arg(util.rowCount("boundary"));
+    metaText.append(QStringLiteral("<br/>"));
+    if(simulator == atools::fs::FsPaths::MSFS_2024)
+      metaText.append(tr("<b>Navigraph navdata update found in simulator. No navaids loaded.</b>"));
+    else
+      metaText.append(tr("<b>Navigraph navdata update found in simulator.</b>"));
   }
-  else
-    tableText = databaseInfoText.arg(0).arg(0).arg(0).arg(0).arg(0).arg(0).arg(0).arg(0);
+
+  atools::sql::SqlUtil util(tempDb);
+  const QString tableText = databaseLoader->getDatabaseInfoText(tempDb.isOpen() && dbtools::hasSchema(&tempDb) ?
+                                                                simulator : atools::fs::FsPaths::NONE,
+                                                                hasNavdataUpdate,
+                                                                util.rowCount("bgl_file"), util.rowCount("airport"), util.rowCount("vor"),
+                                                                util.rowCount("ils"), util.rowCount("ndb"), util.rowCount("marker"),
+                                                                util.rowCount("waypoint"), util.rowCount("boundary"));
 
   const OptionData& options = OptionData::instance();
   QStringList optionsHeader;
@@ -1940,14 +1940,16 @@ void DatabaseManager::updateDialogInfo(atools::fs::FsPaths::SimulatorType value)
     optionsHeader.append(tr("%1 %2 included for loading").
                          arg(options.getDatabaseInclude().size()).
                          arg(options.getDatabaseInclude().size() > 1 ? tr("extra directories are") : tr("extra directory is")));
+
   if(!options.getDatabaseExclude().isEmpty())
     optionsHeader.append(tr("%1 %2 excluded from loading").
                          arg(options.getDatabaseExclude().size()).
                          arg(options.getDatabaseExclude().size() > 1 ? tr("directories are") : tr("directory is")));
-  if(!options.getDatabaseAddonExclude().isEmpty())
+
+  if(!options.getDatabaseExcludeAddon().isEmpty())
     optionsHeader.append(tr("%1 %2 excluded from add-on detection").
-                         arg(options.getDatabaseAddonExclude().size()).
-                         arg(options.getDatabaseAddonExclude().size() > 1 ? tr("directories are") : tr("directory is")));
+                         arg(options.getDatabaseExcludeAddon().size()).
+                         arg(options.getDatabaseExcludeAddon().size() > 1 ? tr("directories are") : tr("directory is")));
 
   if(!optionsHeader.isEmpty())
   {
@@ -1956,7 +1958,7 @@ void DatabaseManager::updateDialogInfo(atools::fs::FsPaths::SimulatorType value)
   }
 
   databaseDialog->setHeader(metaText % atools::strJoin(tr("<p>"), optionsHeader, tr("<br/>"), tr("<br/>"), tr("</p>")) %
-                            tr("<p><big>Currently Loaded:</big></p><p>%1</p>").arg(tableText));
+                            tr("<p><b>Currently Loaded:</b>%1</p>").arg(tableText));
 
   if(tempDb.isOpen())
     tempDb.close();
@@ -2046,18 +2048,54 @@ void DatabaseManager::correctSimulatorType()
   }
 }
 
-void DatabaseManager::checkDatabaseVersion()
+void DatabaseManager::checkCurrentDatabase()
 {
-  const DatabaseMeta *databaseMetaSim = NavApp::getDatabaseMetaSim();
-  if(navDatabaseStatus != navdb::ALL && databaseMetaSim != nullptr && databaseMetaSim->hasData())
+  const DatabaseMeta *metaSim = NavApp::getDatabaseMetaSim();
+  const DatabaseMeta *metaNav = NavApp::getDatabaseMetaNav();
+
+  if(!NavApp::hasAirportsInSimDatabase())
   {
+    // Simulator database is empty ================================================================
+
+    // No airports means that database is empty - falling back to included old database =============================
+    int result = dialog->showQuestionMsgBox(lnm::ACTIONS_SHOW_DATABASE_EMPTY,
+                                            tr("<p>The currently selected scenery database for the simulator is empty.</p>"
+                                                 "<p>Showing Navigraph database with AIRAC cycle %1.</p>"
+                                                   "<p>Go to: Main menu -&gt; \"Scenery Library\" -&gt; \"Load Scenery Library\" or "
+                                                     "press <code>Ctrl+Shift+L</code>.<br/>"
+                                                     "Then select a simulator and press \"Load\".</p>"
+                                                     "<p>Open the \"Load Scenery Library\" dialog window now?</p>",
+                                               "Keep instructions in sync with translated menus and shortcuts").
+                                            arg(NavApp::getDatabaseAiracCycleNav()),
+                                            tr("Do not &show this dialog again."),
+                                            QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes, QMessageBox::No);
+
+    if(result == QMessageBox::Yes)
+      loadScenery();
+  }
+  else if(metaNav->isIncludedAiracCycle() && metaSim->hasProperty(atools::fs::db::PROPERTYNAME_MSFS_NAVIGRAPH_FOUND) &&
+          NavApp::isDatabaseAnyMsfs())
+  {
+    // No navdata update installed  ================================================================
+
+    // Found navdata update in scenery library but not installed in LNM  =============================
+    dialog->showInfoMsgBox(lnm::ACTIONS_SHOW_DATABASE_NO_UPDATE,
+                           tr("A navdata update was found in your MSFS scenery library but no update has been installed in %1.<br/>"
+                              "Quit the program and install the navdata update in %1 using the Navigraph FMS Data Manager to fix this.</p>",
+                              "Keep instructions in sync with translated menus and shortcuts").arg(
+                             QApplication::applicationName()),
+                           tr("Do not &show this dialog again."));
+  }
+  else if(navDatabaseStatus != navdb::ALL && metaSim != nullptr && metaSim->hasAirports())
+  {
+    // Old databases =================================================================================
     QStringList msg;
-    if(databaseMetaSim->getDatabaseVersion() < DatabaseMeta::getApplicationVersion())
+    if(metaSim->getDatabaseVersion() < DatabaseMeta::getApplicationVersion())
       msg.append(tr("The scenery library database was created using a previous version of Little Navmap."));
 
-    if(databaseMetaSim->getLastLoadTime() < QDateTime::currentDateTime().addMonths(-MAX_AGE_DAYS))
+    if(metaSim->getLastLoadTime() < QDateTime::currentDateTime().addSecs(-MAX_AGE_SECONDS))
     {
-      qint64 days = databaseMetaSim->getLastLoadTime().date().daysTo(QDate::currentDate());
+      qint64 days = metaSim->getLastLoadTime().date().daysTo(QDate::currentDate());
       msg.append(tr("Scenery library database was not reloaded for more than %1 days.").arg(days));
     }
 
@@ -2075,8 +2113,8 @@ void DatabaseManager::checkDatabaseVersion()
                                                        "\"Load Scenery Library\".</p>"
                                                        "<p>Open the \"Load Scenery Library\" dialog window now?</p>").
                                               arg(msg.join(tr("<br/>"))),
-                                              tr("Do not &show this dialog again."), QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes,
-                                              QMessageBox::No);
+                                              tr("Do not &show this dialog again."),
+                                              QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes, QMessageBox::No);
 
       if(result == QMessageBox::Yes)
         loadScenery();

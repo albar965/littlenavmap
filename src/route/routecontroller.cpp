@@ -273,6 +273,7 @@ RouteController::RouteController(MainWindow *parentWindow, QTableView *tableView
   tabHandlerRoute = new atools::gui::TabWidgetHandler(ui->tabWidgetRoute, {}, QIcon(":/littlenavmap/resources/icons/tabbutton.svg"),
                                                       tr("Open or close tabs"));
   tabHandlerRoute->init(rc::TabRouteIds, lnm::ROUTEWINDOW_WIDGET_TABS);
+  tabHandlerRoute->setStyleCallback(std::bind(&NavApp::applyStyleSheetMenu, std::placeholders::_1));
 
   // Update units
   units = new UnitStringTool();
@@ -723,7 +724,7 @@ QString RouteController::getFlightplanTableAsHtmlDoc(float iconSizePixel) const
 
   atools::util::HtmlBuilder html(true /* backgroundColorUsed */, NavApp::isGuiStyleDark());
   html.doc(tr("%1 - %2").arg(QCoreApplication::applicationName(), QFileInfo(routeFilename).fileName()),
-           css, QStringLiteral() /* bodyStyle */, headerLines);
+           css, QString() /* bodyStyle */, headerLines);
   html.text(getFlightplanTableAsHtml(iconSizePixel, true /* print */), atools::util::html::NO_ENTITIES);
 
   // Add footer ==============================
@@ -740,7 +741,7 @@ QString RouteController::getFlightplanTableAsHtml(float iconSizePixel, bool prin
 
   // Check if model is already initailized
   if(model->rowCount() == 0)
-    return QStringLiteral();
+    return QString();
 
   using atools::util::HtmlBuilder;
 
@@ -764,7 +765,7 @@ QString RouteController::getFlightplanTableAsHtml(float iconSizePixel, bool prin
   // Table header
   QHeaderView *header = tableViewRoute->horizontalHeader();
   html.tr(Qt::lightGray);
-  html.th(QStringLiteral()); // Icon
+  html.th(QString()); // Icon
   for(int viewCol = 0; viewCol < model->columnCount(); viewCol++)
   {
     // Convert view position to model position - needed to keep order
@@ -793,7 +794,7 @@ QString RouteController::getFlightplanTableAsHtml(float iconSizePixel, bool prin
       int sizeInt = atools::roundToInt(iconSizePixel);
 
       html.td();
-      html.img(iconForLeg(leg, atools::roundToInt(iconSizePixel)), QStringLiteral(), QStringLiteral(), QSize(sizeInt, sizeInt));
+      html.img(iconForLeg(leg, atools::roundToInt(iconSizePixel)), QSize(sizeInt, sizeInt));
       html.tdEnd();
     }
 
@@ -842,7 +843,7 @@ QString RouteController::getFlightplanTableAsHtml(float iconSizePixel, bool prin
             html.td(TextPointer::simplifyPointers(item->text()), flags, color);
         }
         else
-          html.td(QStringLiteral());
+          html.td(QString());
       }
     }
     html.trEnd();
@@ -1079,7 +1080,7 @@ void RouteController::restoreState()
     // Load default plan first to avoid data loss ================================================
     if(OptionData::instance().getFlags().testFlag(opts::STARTUP_LOAD_ROUTE))
     {
-      if(!atools::gui::Application::isSafeMode())
+      if(!NavApp::isSafeModeFlagSet(safemode::SAFE_MODE_ROUTE_PERF_TRAIL))
       {
         atools::settings::Settings& settings = atools::settings::Settings::instance();
         QString lastUsedFlightplanFile = settings.valueStr(lnm::ROUTE_FILENAME);
@@ -1171,7 +1172,7 @@ void RouteController::restoreState()
 
   units->update();
 
-  connect(NavApp::getRouteTabHandler(), &atools::gui::TabWidgetHandler::tabOpened, this, &RouteController::updateRouteTabChangedStatus);
+  connect(tabHandlerRoute, &atools::gui::TabWidgetHandler::tabOpened, this, &RouteController::updateRouteTabChangedStatus);
 }
 
 void RouteController::resetWindowLayout()
@@ -1504,8 +1505,8 @@ bool RouteController::loadFlightplanLnmLogdataStr(const QString& string)
     // Will throw an exception if something goes wrong
     flightplanIO->loadLnmStr(fp, string);
 
-    loadFlightplanInternal(fp, atools::fs::pln::LNM_PLN, QStringLiteral(),
-                           false /*changed*/, false /* adjustAltitude */, false /* undo */, true /* warnAltitude */,
+    loadFlightplanInternal(fp, atools::fs::pln::LNM_PLN, QString(),
+                           false /* changed */, false /* adjustAltitude */, true /* undo */, true /* warnAltitude */,
                            true /* correctProfile */, false /* clearUndoState */);
   }
   catch(atools::Exception& e)
@@ -1566,7 +1567,7 @@ bool RouteController::loadFlightplanRouteStrCmdOrDataExchange(const QString& rou
     if(!altIncluded)
       fp.setCruiseAltitudeFt(0.f);
 
-    loadFlightplanInternal(fp, atools::fs::pln::LNM_PLN, QStringLiteral(),
+    loadFlightplanInternal(fp, atools::fs::pln::LNM_PLN, QString(),
                            false /* changed */, !altIncluded /* adjustAltitude */, false /* undo */, false /* warnAltitude */,
                            true /* correctProfile */, true /* clearUndoState */);
     return true;
@@ -1876,7 +1877,7 @@ bool RouteController::saveFlightplanLnmSelectionAs(const QString& filename, int 
     saveplan.adjustDepartureAndDestination(true /* force */);
 
     // Remove original comment
-    saveplan.setComment(QStringLiteral());
+    saveplan.setComment(QString());
 
     // Add performance file type and name ===============
     saveRoute.updateAircraftPerfMetadata();
@@ -2277,7 +2278,7 @@ bool RouteController::calculateRouteInternal(atools::routing::RouteFinder *route
 
       if(calcRange)
       {
-        flightplan[toIndex].setAirway(QStringLiteral());
+        flightplan[toIndex].setAirway(QString());
         flightplan[toIndex].setFlag(atools::fs::pln::entry::TRACK, false);
         flightplan.erase(flightplan.begin() + fromIndex + 1, flightplan.begin() + toIndex);
       }
@@ -2449,12 +2450,12 @@ void RouteController::reverseRoute()
   // Overwrite parking position with airport position
   flightplan.setDepartureParkingPosition(flightplan.constFirst().getPosition(),
                                          atools::fs::pln::INVALID_ALTITUDE, atools::fs::pln::INVALID_HEADING);
-  flightplan.setDepartureParkingName(QStringLiteral());
+  flightplan.setDepartureParkingName(QString());
   flightplan.setDepartureParkingType(departureIsAirport ? atools::fs::pln::AIRPORT : atools::fs::pln::NO_POS);
 
   // Erase all airways to avoid wrong direction travel against one way
   for(atools::fs::pln::FlightplanEntry& entry : flightplan)
-    entry.setAirway(QStringLiteral());
+    entry.setAirway(QString());
   flightplan.getProperties().remove(atools::fs::pln::PROCAIRWAY);
 
   // Rebuild route from flight plan ========================================
@@ -2938,7 +2939,7 @@ void RouteController::tableContextMenu(const QPoint& pos)
 
     if(routeLeg->getVor().isValid() || routeLeg->getNdb().isValid() || routeLeg->getWaypoint().isValid() || routeLeg->isAirport())
       QueryManager::instance()->getQueriesGui()->getMapQuery()->getMapObjectByIdent(msaResult, map::AIRPORT_MSA, routeLeg->getIdent(),
-                                                                                    routeLeg->getRegion(), QStringLiteral(),
+                                                                                    routeLeg->getRegion(), QString(),
                                                                                     routeLeg->getPosition());
 
     if(routeLeg->isAnyProcedure())
@@ -3086,7 +3087,7 @@ void RouteController::tableContextMenu(const QPoint& pos)
   if(routeLeg != nullptr && routeLeg->isAirport())
     ActionTool::setText(ui->actionMapTrafficPattern, !routeLeg->getAirport().noRunways(), objectText, tr(" (no runway)"));
   else
-    ActionTool::setText(ui->actionMapTrafficPattern, false /* enabled */, QStringLiteral(), tr(" (not an airport)"));
+    ActionTool::setText(ui->actionMapTrafficPattern, false /* enabled */, QString(), tr(" (not an airport)"));
 
   // build menu ====================================================================
 
@@ -3165,6 +3166,7 @@ void RouteController::tableContextMenu(const QPoint& pos)
 
   // Execute menu =========================================================================================
   // Route legs can get invalid if actions call their own handlers and reorganize the route ==============
+  NavApp::applyStyleSheetMenu(&menu);
   QAction *action = menu.exec(menuPos);
   if(action != nullptr)
     qDebug() << Q_FUNC_INFO << "selected" << action->text();
@@ -3364,7 +3366,7 @@ void RouteController::waypointEditedDialog()
   undoCommand = preChange(tr("Waypoint Change"));
 
   FlightplanEntry& entryRef = route.getFlightplan()[waypointEditDialog->getEntryIndex()];
-  bool positionChanged = entryRef.getPosition().almostEqual(waypointEditDialog->getEntry().getPosition());
+  bool positionChanged = !entryRef.getPosition().almostEqual(waypointEditDialog->getEntry().getPosition());
   entryRef = waypointEditDialog->getEntry();
 
   if(positionChanged)
@@ -3935,8 +3937,10 @@ void RouteController::convertProcedureInternal(proc::MapProcedureTypes types)
                          "<p>Note that you can undo this conversion.</p>"
                            "<p>Converting a procedure to waypoints loses information:</p>"
                              "<ul>"
-                               "<li>Several approach procedure leg types like holds and turns cannot be converted and will appear as straight lines.</li>"
-                                 "<li>Speed and altitude restrictions are included as remarks and are not followed in the elevation profile.</li>"
+                               "<li>Several approach procedure leg types like holds and turns cannot be converted and "
+                                 "will appear as straight lines.</li>"
+                                 "<li>Speed and altitude restrictions are included as remarks and "
+                                   "are not followed in the elevation profile.</li>"
                                  "</ul>");
 
   dialog->showWarnMsgBox(lnm::ACTIONS_SHOW_FLIGHTPLAN_WARN_CONVERT, message, tr("Do not &show this dialog again."));
@@ -4061,7 +4065,7 @@ void RouteController::routeClearParkingAndStart()
 
   // Update flightplan copy
   pln::Flightplan& flightplan = route.getFlightplan();
-  flightplan.setDepartureParkingName(QStringLiteral());
+  flightplan.setDepartureParkingName(QString());
   flightplan.setDepartureParkingType(atools::fs::pln::NO_POS);
   flightplan.setDepartureParkingPosition(atools::geo::EMPTY_POS, atools::fs::pln::INVALID_ALTITUDE, atools::fs::pln::INVALID_HEADING);
 
@@ -4447,7 +4451,8 @@ void RouteController::showCustomApproach(map::MapAirport airport)
     bool destination;
     proc::procedureFlags(route, &airport, nullptr, &destination);
     QString dialogHeader = destination ? tr("Select destination runway.") : tr("Select destination airport and runway.");
-    dialogHeader.append(tr("\nSelect the airport to clear approach procedures or runway assignments."));
+    dialogHeader.append(tr("\nSelect the airport to clear approach procedures or runway assignments.\n"
+                           "Selecting a runway from the list will insert additional waypoints for approach guidance in the flight plan."));
 
     // Get the simulator runway end id to pre-select runway end row in dialog =================================
     // Check if there is already a STAR or an approach to fetch current runway selection
@@ -4477,41 +4482,39 @@ void RouteController::showCustomApproach(map::MapAirport airport)
 
     if(result == QDialog::Accepted)
     {
+      map::MapRunway runway;
+      map::MapRunwayEnd end;
+      bool airportSelected;
+      procedureDialog.getSelected(runway, end, airportSelected);
+
+      RouteCommand *undoCommand = preChange(tr("Destination changed"));
+
+      if(airportSelected)
+      {
+        // User clicked on airport on top of table
+        if(airportChange)
+          // Select new airport
+          routeSetDestination(airport, false /* undo */);
+        else
+          // Delete approach procedures
+          deleteSelectedLegs(route.hasAnyApproachProcedure() ? QList<int>({route.getDestinationAirportLegIndex() - 1}) : QList<int>(),
+                             false /* selectCurrent */, false /* undo */);
+      }
+      else
+      {
+        // User selected a runway
+        proc::MapProcedureLegs procedure;
+        QueryManager::instance()->getQueriesGui()->getProcedureQuery()->createCustomApproach(procedure, airport, end,
+                                                                                             procedureDialog.getLegDistance(),
+                                                                                             procedureDialog.getEntryAltitude(),
+                                                                                             procedureDialog.getLegOffsetAngle());
+        routeAddProcedure(procedure, false /* undo */);
+      }
+      postChange(undoCommand);
+
       if(procedureDialog.isShowProceduresSelected())
         // User clicked show procedures button - delegate
         emit showProcedures(airport, false /* departureFilter */, true /* arrivalFilter */);
-      else
-      {
-        map::MapRunway runway;
-        map::MapRunwayEnd end;
-        bool airportSelected;
-        procedureDialog.getSelected(runway, end, airportSelected);
-
-        RouteCommand *undoCommand = preChange(tr("Destination changed"));
-
-        if(airportSelected)
-        {
-          // User clicked on airport on top of table
-          if(airportChange)
-            // Select new airport
-            routeSetDestination(airport, false /* undo */);
-          else
-            // Delete approach procedures
-            deleteSelectedLegs(route.hasAnyApproachProcedure() ? QList<int>({route.getDestinationAirportLegIndex() - 1}) : QList<int>(),
-                               false /* selectCurrent */, false /* undo */);
-        }
-        else
-        {
-          // User selected a runway
-          proc::MapProcedureLegs procedure;
-          QueryManager::instance()->getQueriesGui()->getProcedureQuery()->createCustomApproach(procedure, airport, end,
-                                                                                               procedureDialog.getLegDistance(),
-                                                                                               procedureDialog.getEntryAltitude(),
-                                                                                               procedureDialog.getLegOffsetAngle());
-          routeAddProcedure(procedure, false /* undo */);
-        }
-        postChange(undoCommand);
-      }
     }
   }
 }
@@ -4541,13 +4544,14 @@ void RouteController::showCustomDeparture(map::MapAirport airport, const map::Ma
     proc::procedureFlags(route, &airport, &departure);
     QString dialogHeader = departure ? tr("Select departure runway.") : tr("Select departure airport and runway.");
     dialogHeader.append(tr("\nSelect the airport to clear departure procedures or runway assignments.\n"
-                           "Selecting a runway from the list will insert additional waypoints for guidance in the flight plan."));
+                           "Selecting a runway from the list will insert additional waypoints for departure guidance in the flight plan."));
 
     // Get the simulator runway end id to pre-select runway end row in dialog =================================
     // Check if there is already a SID to fetch current runway selection
     int runwayEndId = -1;
     const Queries *queries = QueryManager::instance()->getQueriesGui();
 
+    // Get current runway end id from simulator for dialog =====================
     if(!route.getSidLegs().isEmpty())
     {
       QList<map::MapRunwayEnd> runwayEnds;
@@ -4573,45 +4577,45 @@ void RouteController::showCustomDeparture(map::MapAirport airport, const map::Ma
 
     if(result == QDialog::Accepted)
     {
+      map::MapRunway runway;
+      map::MapRunwayEnd end;
+      bool airportSelected = false;
+      if(airportChange || !startChange)
+        procedureDialog.getSelected(runway, end, airportSelected);
+
+      RouteCommand *undoCommand = preChange(tr("Departure changed"));
+
+      if(airportSelected)
+      {
+        if(airportChange)
+          // User clicked on airport on top of table and airport is new - set airport as departure
+          routeSetDeparture(airport, false /* undo */);
+        else if(route.getSidLegIndex() > 0)
+          // User clicked on airport on top of table and airport is already departure - remove SID or custom departure
+          deleteSelectedLegs({route.getSidLegIndex()}, false /* selectCurrent */, false /* undo */);
+      }
+      else if(end.isValid())
+      {
+        // User selected runway end in dialog - add departure
+        proc::MapProcedureLegs procedure;
+        queries->getProcedureQuery()->createCustomDeparture(procedure, airport, end, procedureDialog.getLegDistance());
+        routeAddProcedure(procedure, false /* undo */);
+      }
+
+      if(parking.isValid())
+        routeSetParkingPosition(parking, false /* undo */);
+
+      if(runwayEnd.isValid())
+        routeSetRunwayEnd(runwayEnd, false /* undo */);
+
+      if(helipad.isValid())
+        routeSetHelipad(helipad, false /* undo */);
+
+      postChange(undoCommand);
+
       if(procedureDialog.isShowProceduresSelected())
         // User clicked show procedures button - delegate to procedure search
         emit showProcedures(airport, true /* departureFilter */, false /* arrivalFilter */);
-      else
-      {
-        map::MapRunway runway;
-        map::MapRunwayEnd end;
-        bool airportSelected;
-        procedureDialog.getSelected(runway, end, airportSelected);
-
-        RouteCommand *undoCommand = preChange(tr("Departure changed"));
-
-        if(airportSelected)
-        {
-          // User clicked on airport on top of table
-          if(airportChange)
-            routeSetDeparture(airport, false /* undo */);
-          else if(route.getSidLegIndex() > 0)
-            deleteSelectedLegs({route.getSidLegIndex()}, false /* selectCurrent */, false /* undo */);
-        }
-        else
-        {
-          // User selected a runway
-          proc::MapProcedureLegs procedure;
-          queries->getProcedureQuery()->createCustomDeparture(procedure, airport, end, procedureDialog.getLegDistance());
-          routeAddProcedure(procedure, false /* undo */);
-        }
-
-        if(parking.isValid())
-          routeSetParkingPosition(parking, false /* undo */);
-
-        if(runwayEnd.isValid())
-          routeSetRunwayEnd(runwayEnd, false /* undo */);
-
-        if(helipad.isValid())
-          routeSetHelipad(helipad, false /* undo */);
-
-        postChange(undoCommand);
-      }
     }
   }
 }
@@ -4621,7 +4625,7 @@ void RouteController::updateRouteTabChangedStatus()
   Ui::MainWindow *ui = NavApp::getMainUi();
 
   // Update status in flight plan table
-  int idxRoute = NavApp::getRouteTabHandler()->getIndexForId(rc::ROUTE);
+  int idxRoute = tabHandlerRoute->getIndexForId(rc::ROUTE);
   if(idxRoute != -1)
   {
     if(hasChanged())
@@ -4630,11 +4634,11 @@ void RouteController::updateRouteTabChangedStatus()
         ui->tabWidgetRoute->setTabText(idxRoute, ui->tabWidgetRoute->tabText(idxRoute) % tr(" *"));
     }
     else
-      ui->tabWidgetRoute->setTabText(idxRoute, ui->tabWidgetRoute->tabText(idxRoute).replace(tr(" *"), QStringLiteral()));
+      ui->tabWidgetRoute->setTabText(idxRoute, ui->tabWidgetRoute->tabText(idxRoute).replace(tr(" *"), QString()));
   }
 
   // Update status in remarks tab
-  int idxRemark = NavApp::getRouteTabHandler()->getIndexForId(rc::REMARKS);
+  int idxRemark = tabHandlerRoute->getIndexForId(rc::REMARKS);
   if(idxRemark != -1)
   {
     // Add star only if remarks contain text
@@ -4644,7 +4648,7 @@ void RouteController::updateRouteTabChangedStatus()
         ui->tabWidgetRoute->setTabText(idxRemark, ui->tabWidgetRoute->tabText(idxRemark) % tr(" *"));
     }
     else
-      ui->tabWidgetRoute->setTabText(idxRemark, ui->tabWidgetRoute->tabText(idxRemark).replace(tr(" *"), QStringLiteral()));
+      ui->tabWidgetRoute->setTabText(idxRemark, ui->tabWidgetRoute->tabText(idxRemark).replace(tr(" *"), QString()));
   }
 }
 
@@ -4862,7 +4866,7 @@ void RouteController::routeDirectTo(int id, const atools::geo::Pos& userPos, map
 
   bool disable = false;
   proc::procedureTextSuffixDirectTo(route, legIndexDirectTo, &route.value(legIndexDirectTo).getAirport(), &disable);
-  const Pos& userAicraftPos = NavApp::getUserAircraftPos();
+  const Pos& userAircraftPos = NavApp::getUserAircraftPos();
   if(!disable)
   {
     waypointEditDialog->clearAndSave();
@@ -4878,7 +4882,7 @@ void RouteController::routeDirectTo(int id, const atools::geo::Pos& userPos, map
       // Empty route case ============================================================
       // Append positions to empty flight plan
       // Current aircraft position
-      routeAddInternal(-1, userAicraftPos, map::USERPOINTROUTE, legindex::APPEND, true /* presentPos */);
+      routeAddInternal(-1, userAircraftPos, map::USERPOINTROUTE, legindex::APPEND, true /* presentPos */);
 
       // Clicked position or feature
       routeAddInternal(id, userPos, type, legindex::APPEND);
@@ -4892,7 +4896,7 @@ void RouteController::routeDirectTo(int id, const atools::geo::Pos& userPos, map
         routeAddInternal(id, userPos, type, legindex::PREPEND);
 
       // Current aircraft position - prepend before next
-      routeAddInternal(-1, userAicraftPos, map::USERPOINTROUTE, legindex::PREPEND, true /* presentPos */);
+      routeAddInternal(-1, userAircraftPos, map::USERPOINTROUTE, legindex::PREPEND, true /* presentPos */);
     }
     else
     {
@@ -4934,7 +4938,7 @@ void RouteController::routeDirectTo(int id, const atools::geo::Pos& userPos, map
           deleteSelectedLegsInternal(rowsToDelete);
 
           // Append previously saved alternate as new destination
-          routeAddInternal(altId, pos, altType, legindex::APPEND, true /* presentPos */);
+          routeAddInternal(altId, pos, altType, legindex::APPEND, false /* presentPos */);
 
           addPresentPos = true;
         } // if(route.getLegAt(legIndexDirectTo).isAlternate())
@@ -4974,13 +4978,13 @@ void RouteController::routeDirectTo(int id, const atools::geo::Pos& userPos, map
 
         // Insert current position for user aircraft into nearest leg
         if(addPresentPos)
-          routeAddInternal(-1, userAicraftPos, map::USERPOINTROUTE, legindex::AUTO, true /* presentPos */);
+          routeAddInternal(-1, userAircraftPos, map::USERPOINTROUTE, legindex::AUTO, true /* presentPos */);
       }
       else // if(id == -1 && userPos.isValid() && type == map::NONE)
       {
         // To any pos: id -1 userPos Pos(-120.346367,49.243427,0.000000) type NONE legIndexDirectTo -1
         // To any airport or navaid: id 10366 userPos Pos(-120.513565,49.468750,0.000000) type AIRPORT legIndexDirectTo -1
-        int insertIndex = routeAddInternal(-1, userAicraftPos, map::USERPOINTROUTE, legindex::AUTO, true /* presentPos */);
+        int insertIndex = routeAddInternal(-1, userAircraftPos, map::USERPOINTROUTE, legindex::AUTO, true /* presentPos */);
         routeAddInternal(id, userPos, type, insertIndex);
       }
     } // else if(route.getSizeWithoutAlternates() == 1)
@@ -5355,7 +5359,7 @@ void RouteController::updateTableModelAndErrors()
           awname.append("[" + map::airwayRouteTypeToStringShort(airway.routeType) + "]");
 #endif
 
-          awname.removeAll(QStringLiteral());
+          awname.removeAll(QString());
           itemRow[rcol::RESTRICTION] = new QStandardItem(map::airwayAltTextShort(airway, false /* addUnit */, false /* narrow */));
         }
 
@@ -5428,10 +5432,10 @@ void RouteController::updateTableModelAndErrors()
       // Distance =====================
       if(!afterArrivalAirport)
       {
-        if(leg.getDistanceTo() < map::INVALID_DISTANCE_VALUE /*&& !leg.noDistanceDisplay()*/)
+        if(leg.getDistanceToNm() < map::INVALID_DISTANCE_VALUE /*&& !leg.noDistanceDisplay()*/)
         {
-          cumulatedDistance += leg.getDistanceTo();
-          itemRow[rcol::DIST] = new QStandardItem(Unit::distNm(leg.getDistanceTo(), false));
+          cumulatedDistance += leg.getDistanceToNm();
+          itemRow[rcol::DIST] = new QStandardItem(Unit::distNm(leg.getDistanceToNm(), false));
 
           if(!procedureLeg.isMissed() && !leg.isAlternate())
           {
@@ -5446,7 +5450,6 @@ void RouteController::updateTableModelAndErrors()
       itemRow[rcol::LATITUDE] = new QStandardItem(Unit::coordsLatY(leg.getPosition()));
       itemRow[rcol::LONGITUDE] = new QStandardItem(Unit::coordsLonX(leg.getPosition()));
       itemRow[rcol::MAGVAR] = new QStandardItem(map::magvarText(leg.getMagvarEndOrCalibrated(), true /* shortText */, false /* degSign */));
-
       itemRow[rcol::RECOMMENDED] = new QStandardItem(atools::elideTextShort(proc::procedureLegRecommended(procedureLeg).join(tr(", ")),
                                                                             80));
 
@@ -5608,14 +5611,14 @@ void RouteController::updateModelTimeFuelWindAlt()
     if(!setValues)
     {
       // Do not fill if collecting performance or route altitude is invalid
-      model->item(row, rcol::LEG_TIME)->setText(QStringLiteral());
-      model->item(row, rcol::ETA)->setText(QStringLiteral());
-      model->item(row, rcol::FUEL_WEIGHT)->setText(QStringLiteral());
-      model->item(row, rcol::FUEL_VOLUME)->setText(QStringLiteral());
-      model->item(row, rcol::WIND)->setText(QStringLiteral());
-      model->item(row, rcol::WIND_HEAD_TAIL)->setText(QStringLiteral());
-      model->item(row, rcol::ALTITUDE)->setText(QStringLiteral());
-      model->item(row, rcol::SAFE_ALTITUDE)->setText(QStringLiteral());
+      model->item(row, rcol::LEG_TIME)->setText(QString());
+      model->item(row, rcol::ETA)->setText(QString());
+      model->item(row, rcol::FUEL_WEIGHT)->setText(QString());
+      model->item(row, rcol::FUEL_VOLUME)->setText(QString());
+      model->item(row, rcol::WIND)->setText(QString());
+      model->item(row, rcol::WIND_HEAD_TAIL)->setText(QString());
+      model->item(row, rcol::ALTITUDE)->setText(QString());
+      model->item(row, rcol::SAFE_ALTITUDE)->setText(QString());
     }
     else
     {
@@ -5625,7 +5628,7 @@ void RouteController::updateModelTimeFuelWindAlt()
       // Leg time =====================================================================
       float travelTime = altLeg.getTime();
       if(row == 0 || !(travelTime < map::INVALID_TIME_VALUE) || leg.getProcedureLeg().isMissed())
-        model->item(row, rcol::LEG_TIME)->setText((QStringLiteral()));
+        model->item(row, rcol::LEG_TIME)->setText((QString()));
       else
       {
         QString txt = formatter::formatMinutesHours(travelTime);
@@ -5676,10 +5679,10 @@ void RouteController::updateModelTimeFuelWindAlt()
           // Avoid -0 case
           weight = 0.f;
 
-        txt = perf.isFuelFlowValid() ? Unit::weightLbs(weight, false /* addUnit */) : QStringLiteral();
+        txt = perf.isFuelFlowValid() ? Unit::weightLbs(weight, false /* addUnit */) : QString();
         model->item(row, rcol::FUEL_WEIGHT)->setText(txt);
 
-        txt = perf.isFuelFlowValid() ? Unit::volGallon(vol, false /* addUnit */) : QStringLiteral();
+        txt = perf.isFuelFlowValid() ? Unit::volGallon(vol, false /* addUnit */) : QString();
         model->item(row, rcol::FUEL_VOLUME)->setText(txt);
 
         // Wind at waypoint ========================================================
@@ -6032,7 +6035,7 @@ void RouteController::updateModelHighlightsAndErrors()
             flightplanErrors.append(err);
           }
           else
-            item->setToolTip(QStringLiteral());
+            item->setToolTip(QString());
 
           if(leg.isAirport())
           {
@@ -6072,7 +6075,7 @@ void RouteController::updateModelHighlightsAndErrors()
             QFont font = item->font();
             font.setBold(tableViewRoute->font().bold());
             item->setFont(font);
-            item->setToolTip(QStringLiteral());
+            item->setToolTip(QString());
           }
 
           trackErrors |= trackError;
@@ -6183,7 +6186,7 @@ void RouteController::clearRouteAndUndo()
   fileIfrVfr = pln::VFR;
   fileCruiseAltFt = 0.f;
   clearUndo();
-  entryBuilder->setCurUserpointNumber(1);
+  entryBuilder->setCurUserpointNumber(0);
   updateFlightplanFromWidgets();
 }
 
@@ -6198,7 +6201,7 @@ void RouteController::clearUndo()
 void RouteController::clearRoute()
 {
   route.clearAll();
-  entryBuilder->setCurUserpointNumber(1);
+  entryBuilder->setCurUserpointNumber(0);
   updateFlightplanFromWidgets();
 }
 
@@ -6360,10 +6363,10 @@ void RouteController::updateRemarkHeader()
     QString navcycle = props.value(atools::fs::pln::NAVDATA_CYCLE);
 
     if(!simdata.isEmpty())
-      data.append(tr("%1%2").arg(simdata, simcycle.isEmpty() ? QStringLiteral() : tr(" cycle %1").arg(simcycle)));
+      data.append(tr("%1%2").arg(simdata, simcycle.isEmpty() ? QString() : tr(" cycle %1").arg(simcycle)));
 
     if(!navdata.isEmpty() && (navdata != simdata || simcycle != navcycle))
-      data.append(tr("%1%2").arg(navdata, navcycle.isEmpty() ? QStringLiteral() : tr(" cycle %1").arg(navcycle)));
+      data.append(tr("%1%2").arg(navdata, navcycle.isEmpty() ? QString() : tr(" cycle %1").arg(navcycle)));
 
     if(!data.isEmpty())
     {
