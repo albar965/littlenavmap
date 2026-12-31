@@ -3,7 +3,8 @@
 # Creates a single file Flatpak bundle from the files deployed by build_release.sh. Use it like create_deb.sh.
 # No compiling is done here. The shared Qt libraries in "deploy/Little Navmap/lib" are used.
 #
-# Needs packages flatpak and flatpak-builder. The runtime is downloaded on the first run.
+# Needs packages flatpak, flatpak-builder, appstream and librsvg2-common (reads the SVG icon).
+# The runtime is downloaded on the first run.
 #
 # Install the resulting file with: flatpak install --user LittleNavmap-linux-x86_64-VERSION.flatpak
 
