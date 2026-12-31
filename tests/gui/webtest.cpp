@@ -378,6 +378,8 @@ private slots:
   void addressText()
   {
     // Host added as done for servers listening on all interfaces
+    const auto hosts = web->hosts;
+    web->hosts.clear();
     web->hosts.append(Host(QHostAddress(QHostAddress::LocalHost), QStringLiteral("localhost")));
     const QString ip = QStringLiteral("http://127.0.0.1:%1").arg(port);
     QCOMPARE(web->getUrl(true).toString(), ip);
@@ -393,7 +395,7 @@ private slots:
     web->setEncrypted(true);
     QCOMPARE(web->getUrl(true).scheme(), QStringLiteral("https"));
     web->setEncrypted(false);
-    web->hosts.clear();
+    web->hosts = hosts;
   }
 
   void portAlreadyUsed()

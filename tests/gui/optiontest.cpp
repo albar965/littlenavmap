@@ -375,11 +375,12 @@ private slots:
     OptionData data = startData;
     data.mapThemeKeys.clear();
     options()->optionDataToWidgets(data);
-    const bool valid = ui->tableWidgetOptionsMapKeys->item(0, 1) != nullptr || ui->tableWidgetOptionsMapKeys->rowCount() == 0;
-    if(valid)
-      QVERIFY(readWidgets().mapThemeKeys.isEmpty());
+    QCOMPARE(ui->tableWidgetOptionsMapKeys->rowCount(), 1); // Message
+
+    // Set GUITEST_CRASHING=1 to run this. Program crashes as long as the bug is not fixed
+    const bool run = qEnvironmentVariableIntValue("GUITEST_CRASHING") == 1;
     KNOWN_BUG("Missing column is read in OptionsDialog::widgetToMapThemeKeys()");
-    QVERIFY(valid);
+    QVERIFY(run && readWidgets().mapThemeKeys.isEmpty());
   }
 
   /* Change everything at once and simulate a restart */

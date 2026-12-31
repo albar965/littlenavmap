@@ -417,7 +417,7 @@ private slots:
     NavDatabaseErrors e;
     m.compile(d, e);
     KNOWN("sidstarwriter.cpp writeDeparture(): first common leg is dropped even if it is not the last fix of the runway legs");
-    COMPARE(d.list("select type, fix_ident from approach_leg order by approach_leg_id"), QStringList({"VA|", "CF|XXXXX", "DF|AAAAA", "TF|BBBBB"}));
+    COMPARE(d.list("select type, fix_ident from approach_leg order by approach_leg_id"), QStringList({"VA|NULL", "CF|XXXXX", "DF|AAAAA", "TF|BBBBB"}));
   }
 
   void msfsStar()

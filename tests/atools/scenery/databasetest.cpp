@@ -727,7 +727,9 @@ private slots:
     if(deduplicate)
       KNOWN("delete_duplicate_navaids.sql: removes a VOR if a TACAN with a higher id is at the same place, VORTAC gets TACAN");
     COMPARE(d.list("select ident, type, channel from vor order by ident"), QStringList({"TAC|TC|57Y", "ZUE|VTH|85X"}));
-    COMPARE(d.i("select frequency from vor where ident = 'ZUE'"), deduplicate ? 0 : 113850);
+    if(deduplicate)
+      KNOWN("delete_duplicate_navaids.sql: removes a VOR if a TACAN with a higher id is at the same place, frequency is lost");
+    COMPARE(d.i("select frequency from vor where ident = 'ZUE'"), 113850);
   }
 };
 int runDatabaseTest(int c, char **v) { DatabaseTest t; return QTest::qExec(&t, c, v); }

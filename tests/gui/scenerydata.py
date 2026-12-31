@@ -277,6 +277,8 @@ def create_xplane(folder: Path, version: int) -> dict:
     checks.add("airport counts", "select num_runway_hard, num_runway_soft, num_runway_water, num_runway_light, num_runway_end_vasi, num_runway_end_als, "
                "num_runway_end_ils, num_apron, num_taxi_path, num_helipad, num_starts, num_parking_gate, num_parking_ga_ramp, num_parking_cargo, "
                "rating from airport where ident = 'TXAA'", (1, 1, 0, 1, 1, 2, 1, 1, 2, 1, 5, 1, 2, 1, 5))
+    checks.add("airport largest parking", "select largest_parking_gate, largest_parking_ramp from airport where ident = 'TXAA'", ("GH", "RGAL"),
+               bug="XpAirportReader::finishStartupLocation() keeps the smallest instead of the largest parking")
     checks.add("airport longest runway", "select longest_runway_length, longest_runway_width, longest_runway_heading, longest_runway_surface "
                "from airport where ident = 'TXAA'",
                (near(length09, RUNWAY_LENGTH_TOLERANCE), near(45 * FEET, 1), near(heading09, 0.1), "A"))
