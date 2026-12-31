@@ -538,6 +538,10 @@ void RouteController::flightplanTableAsTextTable(QTextCursor& cursor, const QBit
 
   int numCols = selectedCols.count(true);
 
+  // Table without columns is not valid
+  if(numCols == 0)
+    return;
+
   // Prepare table format ===================================
   QTextTableFormat fmt;
   fmt.setHeaderRowCount(1);

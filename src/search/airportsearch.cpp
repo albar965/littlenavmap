@@ -906,13 +906,26 @@ void AirportSearch::randomFlightClicked(bool showDialog)
 
 void AirportSearch::randomFlightSearchProgressing()
 {
-  if(randomFlightSearchProgress != nullptr)
+  if(randomFlightSearchProgress != nullptr && !randomFlightSearchProgressUpdating)
+  {
+    // Processes events and can call dataRandomAirportsReceived()
+    randomFlightSearchProgressUpdating = true;
     randomFlightSearchProgress->setValue((randomFlightSearchProgress->value() + 1) % randomFlightSearchProgress->maximum() + 1);
+    randomFlightSearchProgressUpdating = false;
+  }
 }
 
 void AirportSearch::dataRandomAirportsReceived(bool isSuccess, int indexDeparture, int indexDestination,
                                                QList<std::pair<int, atools::geo::Pos> > *data)
 {
+  if(randomFlightSearchProgressUpdating)
+  {
+    // Called by event processing in QProgressDialog::setValue() - try again later since dialog is deleted below
+    QTimer::singleShot(10, this, std::bind(&AirportSearch::dataRandomAirportsReceived, this, isSuccess, indexDeparture,
+                                           indexDestination, data));
+    return;
+  }
+
   randomFlightSearchProgress->hide();
 
   bool tryAgain = false;
@@ -921,6 +934,7 @@ void AirportSearch::dataRandomAirportsReceived(bool isSuccess, int indexDepartur
   {
     // early delete, prevent show progressbar timeout is after search result found
     delete randomFlightSearchProgress;
+    randomFlightSearchProgress = nullptr;
 
     if(isSuccess)
     {

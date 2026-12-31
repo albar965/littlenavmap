@@ -1927,12 +1927,17 @@ void DatabaseManager::updateDialogInfo(atools::fs::FsPaths::SimulatorType simula
   }
 
   atools::sql::SqlUtil util(tempDb);
-  const QString tableText = databaseLoader->getDatabaseInfoText(tempDb.isOpen() && dbtools::hasSchema(&tempDb) ?
-                                                                simulator : atools::fs::FsPaths::NONE,
+
+  // Tables do not exist for a new simulator
+  const bool hasSchema = tempDb.isOpen() && dbtools::hasSchema(&tempDb);
+  const auto rowCount = [&util, hasSchema](const QString& table) -> int {
+                          return hasSchema ? util.rowCount(table) : 0;
+                        };
+  const QString tableText = databaseLoader->getDatabaseInfoText(hasSchema ? simulator : atools::fs::FsPaths::NONE,
                                                                 hasNavdataUpdate,
-                                                                util.rowCount("bgl_file"), util.rowCount("airport"), util.rowCount("vor"),
-                                                                util.rowCount("ils"), util.rowCount("ndb"), util.rowCount("marker"),
-                                                                util.rowCount("waypoint"), util.rowCount("boundary"));
+                                                                rowCount("bgl_file"), rowCount("airport"), rowCount("vor"),
+                                                                rowCount("ils"), rowCount("ndb"), rowCount("marker"),
+                                                                rowCount("waypoint"), rowCount("boundary"));
 
   const OptionData& options = OptionData::instance();
   QStringList optionsHeader;

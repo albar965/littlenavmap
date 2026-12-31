@@ -477,7 +477,7 @@ inline void RequestHandler::handleHtmlFileRequest(HttpRequest& request, HttpResp
         {
           // Error - not found
           t.setCondition(QStringLiteral(u"hasAirport"), false);
-          errMessage = tr("No airport found for %1.").arg(ident);
+          errMessage = tr("No airport found for %1.").arg(ident.toHtmlEscaped());
         }
       }
       else

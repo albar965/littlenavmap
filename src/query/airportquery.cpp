@@ -1206,6 +1206,9 @@ void AirportQuery::bestRunwayEndAndAirport(map::MapRunwayEnd& runwayEnd, map::Ma
 
 void AirportQuery::getRunwaysAndAirports(map::MapResultIndex& runwayAirports, const ageo::Rect& rect, const ageo::Pos& pos, bool noRunway)
 {
+  // Collect all objects first since index keeps pointers which are invalid once the lists grow
+  map::MapResult result;
+
   // Get runways within rectangle =====================
   SqlQuery query(db);
   query.prepare("select * from runway where lonx between :leftx and :rightx and laty between :bottomy and :topy");
@@ -1219,7 +1222,7 @@ void AirportQuery::getRunwaysAndAirports(map::MapResultIndex& runwayAirports, co
     {
       map::MapRunway runway;
       mapTypesFactory->fillRunway(query.record(), runway, true /* overview */);
-      runwayAirports.add(map::MapResult::createFromMapBase(&runway));
+      result.runways.append(runway);
     }
   }
 
@@ -1242,10 +1245,12 @@ void AirportQuery::getRunwaysAndAirports(map::MapResultIndex& runwayAirports, co
         mapTypesFactory->fillAirport(query.record(), airport, false /* complete */, navdata, xp);
         if(!navdata)
           queries->getAirportQueryNav()->correctAirportProcedureFlag(airport);
-        runwayAirports.add(map::MapResult::createFromMapBase(&airport));
+        result.airports.append(airport);
       }
     }
   }
+
+  runwayAirports.add(result);
 
   // Sort by distance to airport or runway line nearest at beginning of list
   runwayAirports.sort(pos);
