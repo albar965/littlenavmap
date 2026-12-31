@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Little Navmap
+GenericName=Flight Planner
+Comment=Flight planner, moving map and airport search for flight simulators
+Exec=littlenavmap
+Icon=org.littlenavmap.littlenavmap
+Terminal=false
+Categories=Qt;Utility;Geography;Maps;

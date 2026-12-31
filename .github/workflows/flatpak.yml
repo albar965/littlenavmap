@@ -1,0 +1,109 @@
+# Creates the Flatpak file from the released Linux build and tests it on several distributions.
+name: Flatpak
+
+on:
+  push:
+    branches: [ flatpak ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LNM_VERSION: 3.2.5
+  LNM_SHA256: 5af9d8dcef2add8b844ebaf8a3fd100c2aa3a31348231796d528619e56295c7c
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends flatpak flatpak-builder appstream librsvg2-common
+          # flatpak-builder needs user namespaces which are restricted in this Ubuntu version
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      # Same folders as created by build_release.sh
+      - name: Get released build
+        run: |
+          name="LittleNavmap-linux-ubuntu-24.04-${LNM_VERSION}"
+          curl -fsSLO "https://github.com/albar965/littlenavmap/releases/download/v${LNM_VERSION}/${name}.tar.xz"
+          echo "${LNM_SHA256}  ${name}.tar.xz" | sha256sum -c
+          mkdir -p "${RUNNER_TEMP}/projects/deploy"
+          tar xf "${name}.tar.xz" -C "${RUNNER_TEMP}/projects/deploy"
+          cd "${RUNNER_TEMP}/projects/deploy"
+          mv "${name}" "Little Navmap"
+          mv "Little Navmap/Little Navconnect" "Little Navmap/Little Xpconnect" .
+
+      - name: Create Flatpak
+        run: APROJECTS="${RUNNER_TEMP}/projects" dbus-run-session -- build/linux/create_flatpak.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flatpak
+          path: ${{ runner.temp }}/projects/deploy/*.flatpak
+          compression-level: 0
+
+  test:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Ubuntu 24.04
+            install: >-
+              apt-get update -qq && apt-get install -y --no-install-recommends
+              flatpak xvfb xauth openbox xdotool imagemagick dbus util-linux
+          - name: Debian 13
+            image: debian:13
+            install: >-
+              apt-get update -qq && apt-get install -y --no-install-recommends
+              flatpak ca-certificates xvfb xauth openbox xdotool imagemagick dbus util-linux
+          - name: Fedora
+            image: fedora:latest
+            install: >-
+              dnf install -y --setopt=install_weak_deps=False
+              flatpak xorg-x11-server-Xvfb xorg-x11-xauth openbox xdotool ImageMagick dbus-daemon util-linux
+          - name: Arch Linux
+            image: archlinux:latest
+            install: >-
+              pacman -Syu --noconfirm --needed
+              flatpak xorg-server-xvfb xorg-xauth openbox xdotool imagemagick dbus util-linux
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # An empty image runs the steps directly on the Ubuntu server
+    container: ${{ matrix.image && fromJSON(format('{{"image":"{0}","options":"--privileged"}}', matrix.image)) || null }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: flatpak
+          path: flatpak-file
+
+      - name: Install packages
+        run: |
+          if [ "$(id -u)" = 0 ] ; then sh -c "${INSTALL}" ; else sudo sh -c "${INSTALL}" ; fi
+          grep PRETTY_NAME /etc/os-release
+          flatpak --version
+        env:
+          INSTALL: ${{ matrix.install }}
+
+      - name: Test Flatpak
+        run: |
+          if [ "$(id -u)" = 0 ] ; then export HOME=/root ; fi
+          build/linux/flatpak/test_flatpak.sh flatpak-file/*.flatpak test-output
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-${{ matrix.name }}
+          path: test-output

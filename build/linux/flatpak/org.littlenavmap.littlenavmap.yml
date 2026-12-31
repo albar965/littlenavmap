@@ -1,0 +1,76 @@
+# Used by create_flatpak.sh. Packs the already compiled program.
+id: org.littlenavmap.littlenavmap
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: littlenavmap
+
+finish-args:
+  # Program windows. The release does not contain all Qt files needed for Wayland.
+  - --socket=x11
+  - --env=QT_QPA_PLATFORM=xcb
+  - --device=dri
+  # Online maps, weather, web server and Navconnect
+  - --share=network
+  # Shared memory for Xpconnect. Qt also needs its key file in /tmp.
+  - --share=ipc
+  - --filesystem=/tmp
+  # X-Plane, scenery and flight plans can be in any folder or drive
+  - --filesystem=host
+
+build-options:
+  # Files are ready to use
+  strip: false
+  no-debuginfo: true
+
+modules:
+  # Needed by libQt6Network.so. This is the only library missing in the runtime.
+  - name: krb5
+    subdir: src
+    config-opts:
+      - --disable-static
+      - --disable-rpath
+      - --without-system-verto
+    cleanup:
+      - /bin
+      - /sbin
+      - /include
+      - /share
+      - /var
+      - /lib/pkgconfig
+      - /lib/krb5
+    sources:
+      - type: archive
+        url: https://kerberos.org/dist/krb5/1.22/krb5-1.22.5.tar.gz
+        # Same file, used if the first server is not available
+        mirror-urls:
+          - https://web.mit.edu/kerberos/dist/krb5/1.22/krb5-1.22.5.tar.gz
+          - https://distfiles.gentoo.org/distfiles/a9/krb5-1.22.5.tar.gz
+        sha256: b46a99a5e56ea8f027e9315dd0a149f37b72257d56c61d415d6293d43674f43d
+
+  - name: littlenavmap
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/bin /app/littlenavmap
+      - cp -a files/. /app/littlenavmap/
+      # GTK is not a part of the runtime
+      - rm -f /app/littlenavmap/lib/platformthemes/libqgtk3.so "/app/littlenavmap/Little Navconnect/lib/platformthemes/libqgtk3.so"
+      # Not usable in a package since the program folder is read only
+      - rm -f "/app/littlenavmap/Little Navmap Portable.sh" "/app/littlenavmap/Little Navmap.desktop" "/app/littlenavmap/Little Navconnect/Little Navconnect.desktop"
+      # The programs find their files using the real path of the executable
+      - ln -s ../littlenavmap/littlenavmap /app/bin/littlenavmap
+      - ln -s "../littlenavmap/Little Navconnect/littlenavconnect" /app/bin/littlenavconnect
+      - install -Dm644 files/littlenavmap.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+      - install -Dm644 "files/Little Navconnect/littlenavconnect.svg" /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.Navconnect.svg
+      - install -Dm644 ${FLATPAK_ID}.desktop ${FLATPAK_ID}.Navconnect.desktop -t /app/share/applications
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo
+    sources:
+      - type: dir
+        path: files
+        dest: files
+      - type: file
+        path: org.littlenavmap.littlenavmap.desktop
+      - type: file
+        path: org.littlenavmap.littlenavmap.Navconnect.desktop
+      - type: file
+        path: org.littlenavmap.littlenavmap.metainfo.xml

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Little Navconnect
+GenericName=Flight Simulator Network Agent
+Comment=Connects Little Navmap to a flight simulator across a network
+Exec=littlenavconnect
+Icon=org.littlenavmap.littlenavmap.Navconnect
+Terminal=false
+Categories=Qt;Utility;Geography;Maps;
