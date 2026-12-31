@@ -1970,7 +1970,12 @@ void ProcedureQuery::processLegs(proc::MapProcedureLegs& legs) const
         course = leg.legTrueCourse() + 45.f;
 
       // Shorten leg to get roughly the turn zone from fix
-      leg.procedureTurnPos = leg.fixPos.endpoint(nmToMeter(std::max(leg.distance - 3.5f, 1.f)), course);
+      // ARINC: A speed of 210 knots, ground speed, will be used to compute distance based on time (3.5 NM per minute).
+      // On Course Reversal Path Terminators, if no time or distance is specified, a minimum distance of 4.3 NM
+      // will be used prior to turning inbound.
+      // Note: time is not given in Navigraph nor X-Plane - ignore it here
+      // leg.procedureTurnPos = leg.fixPos.endpoint(nmToMeter(std::max(leg.distance, 4.3f)), course);
+      leg.procedureTurnPos = leg.fixPos.endpoint(nmToMeter(std::max(leg.distance - 2.f, 4.3f)), course);
       lastPos = leg.fixPos;
 
       // Make next leg (usually CA) a bit longer - distance is omitted anyway
