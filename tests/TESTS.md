@@ -8,7 +8,7 @@ This list was made on 2026-12-31 from the branch `gui-test` of the copy `victorm
 
 - The name on the left is the same as in the report on GitHub and in the code, so a test is easy to find.
 - The explanation says what should be correct. If it is not, the test fails.
-- The sign ⚠ means that at least one known bug is marked at this place in the original program code. The result on GitHub stays green anyway. There are 122 such tests.
+- The sign ⚠ means that at least one known bug is marked at this place in the original program code. The result on GitHub stays green anyway. There are 121 such tests.
 - "Group" is the word used in the command to run only these tests.
 
 ## Contents
@@ -192,7 +192,7 @@ Group: `windows`. File: [tests/gui/windowtest.cpp](gui/windowtest.cpp)
 | `resetMessages` | Hidden messages can be turned on again ⚠ |
 | `textDialog` | The dialog with a text and a "do not show again" checkbox works |
 | `createFolders` | The program creates the folders for its files |
-| `navigraphQuestion` | The question about the Navigraph database matches what the button does ⚠ |
+| `navigraphQuestion` | The question about the Navigraph database matches what the button does |
 | `airportTextIdent` | The airport name shows the right ident |
 | `routeString` | The route description is built correctly |
 | `routeStringWithoutAirports` | The route description is also built without airports |

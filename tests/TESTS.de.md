@@ -8,7 +8,7 @@ Die Liste wurde am 31.12.2026 anhand des Zweigs `gui-test` der Kopie `victorm81/
 
 - Der Name links ist derselbe wie im Bericht auf GitHub und im Code. So lässt sich ein Test leicht finden.
 - Die Erklärung sagt, was richtig sein soll. Ist es das nicht, schlägt der Test fehl.
-- Das Zeichen ⚠ bedeutet: Im ursprünglichen Programmcode ist an dieser Stelle mindestens ein bekannter Fehler vermerkt. Das Ergebnis auf GitHub bleibt trotzdem grün. Es gibt 122 solche Tests.
+- Das Zeichen ⚠ bedeutet: Im ursprünglichen Programmcode ist an dieser Stelle mindestens ein bekannter Fehler vermerkt. Das Ergebnis auf GitHub bleibt trotzdem grün. Es gibt 121 solche Tests.
 - „Gruppe“ ist das Wort, das man im Befehl angibt, um nur diese Tests zu starten.
 
 ## Inhalt
@@ -192,7 +192,7 @@ Gruppe: `windows`. Datei: [tests/gui/windowtest.cpp](gui/windowtest.cpp)
 | `resetMessages` | Ausgeblendete Meldungen lassen sich wieder einschalten ⚠ |
 | `textDialog` | Der Dialog mit Text und dem Kästchen „nicht mehr anzeigen“ funktioniert |
 | `createFolders` | Das Programm legt die Ordner für seine Dateien an |
-| `navigraphQuestion` | Die Frage zur Navigraph-Datenbank passt zur Wirkung der Schaltfläche ⚠ |
+| `navigraphQuestion` | Die Frage zur Navigraph-Datenbank passt zur Wirkung der Schaltfläche |
 | `airportTextIdent` | Im Namen des Flugplatzes steht die richtige Kennung |
 | `routeString` | Die Routenbeschreibung wird richtig erstellt |
 | `routeStringWithoutAirports` | Die Routenbeschreibung wird auch ohne Flugplätze erstellt |

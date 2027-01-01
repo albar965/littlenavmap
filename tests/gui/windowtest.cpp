@@ -2292,14 +2292,13 @@ private slots:
         current = action;
     }
     QVERIFY(current != nullptr);
-    // Message for this correction recommends menu item "Do not use Navigraph Database"
+    // Message for this correction recommends menu item "Use Navigraph for Navaids and Procedures"
     navdb::Correction correction = navdb::CORRECT_XP_CYCLE_NAV_NEWER;
     manager->correctSceneryOptions(correction);
-    const bool off = manager->navDbActionOff->isChecked();
+    const bool mixed = manager->navDbActionMixed->isChecked();
     current->setChecked(true);
     manager->switchNavFromMainMenu();
-    KNOWN_BUG("No. 19: \"Use Navigraph for Navaids and Procedures\" is selected instead");
-    QVERIFY(off);
+    QVERIFY(mixed);
   }
 
   /* No. 37 */
