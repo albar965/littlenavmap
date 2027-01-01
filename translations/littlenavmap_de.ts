@@ -5360,27 +5360,31 @@ Aktivieren Sie die Option &quot;Inaktive Szenerieeinträge lesen&quot; oder star
         <translation type="vanished">Das Beschriftungsfeld leer lassen, damit die Beschriftung automatisch anhand der Flugplätze oder Navigationshilfen am Linienursprung zugewiesen wird.</translation>
     </message>
     <message>
-        <location filename="../src/marker/distancemarkerdialog.ui" line="33"/>
         <source>Leave the label field blank so that the name is automatically assigned based on airports or navigation aids at the origin.</source>
-        <translation>Das Beschriftungsfeld leer lassen, damit die Beschriftung automatisch anhand der Flugplätze oder Navigationshilfen am Ursprung zugewiesen wird.</translation>
+        <translation type="vanished">Das Beschriftungsfeld leer lassen, damit die Beschriftung automatisch anhand der Flugplätze oder Navigationshilfen am Ursprung zugewiesen wird.</translation>
     </message>
     <message>
-        <location filename="../src/marker/distancemarkerdialog.ui" line="46"/>
+        <location filename="../src/marker/distancemarkerdialog.ui" line="33"/>
+        <source>Leave the label field as it is, so that the name is assigned automatically based on the airport or navigation aid at the origin.</source>
+        <translation>Lassen Sie das Feld &quot;Beschriftung&quot; unverändert, damit der Name automatisch anhand des Flugplatzes oder der Navigationshilfe am Startpunkt zugewiesen wird.</translation>
+    </message>
+    <message>
+        <location filename="../src/marker/distancemarkerdialog.ui" line="49"/>
         <source>Attaches a text to the range ring distance labels.</source>
         <translation>Hängt eine Beschriftung an die Distanzkreise an.</translation>
     </message>
     <message>
-        <location filename="../src/marker/distancemarkerdialog.ui" line="69"/>
+        <location filename="../src/marker/distancemarkerdialog.ui" line="72"/>
         <source>L&amp;abel:</source>
         <translation>&amp;Beschriftung:</translation>
     </message>
     <message>
-        <location filename="../src/marker/distancemarkerdialog.ui" line="101"/>
+        <location filename="../src/marker/distancemarkerdialog.ui" line="104"/>
         <source>Color for the range rings.</source>
         <translation>Farbe für die Distanzkreise.</translation>
     </message>
     <message>
-        <location filename="../src/marker/distancemarkerdialog.ui" line="104"/>
+        <location filename="../src/marker/distancemarkerdialog.ui" line="107"/>
         <source>&amp;Color</source>
         <translation>&amp;Farbe</translation>
     </message>
@@ -5389,12 +5393,12 @@ Aktivieren Sie die Option &quot;Inaktive Szenerieeinträge lesen&quot; oder star
         <translation type="obsolete">&amp;Linienfarbe</translation>
     </message>
     <message>
-        <location filename="../src/marker/distancemarkerdialog.ui" line="118"/>
+        <location filename="../src/marker/distancemarkerdialog.ui" line="121"/>
         <source>Places a range ring with the set radii and color when shift-clicking into the map without showing this dialog.</source>
         <translation>Platziert einen Distanzkreis mit den eingestellten Radien und Farben bei Umschalt+Mausklick in die Karte, ohne diesen Dialog zu zeigen.</translation>
     </message>
     <message>
-        <location filename="../src/marker/distancemarkerdialog.ui" line="121"/>
+        <location filename="../src/marker/distancemarkerdialog.ui" line="124"/>
         <location filename="../src/marker/distancemarkerdialog.cpp" line="50"/>
         <source>&amp;Do not show this dialog when using &quot;Ctrl+Click&quot; in the map
 and use color and label as above.</source>
@@ -18119,9 +18123,9 @@ Bitte sicherstellen, dass das Fenster komplett abgedeckt ist.</translation>
         <translation>Einstellungen geändert.</translation>
     </message>
     <message>
-        <source>&lt;p style=&apos;white-space:pre&apos;&gt;is a free open source flight planner, navigation tool, moving map,&lt;br/&gt;airport search and airport information system&lt;br/&gt;for X-Plane 11, X-Plane 12, Flight Simulator X, Prepar3D and Microsoft Flight Simulator 2020.&lt;/p&gt;&lt;p&gt;&lt;b&gt;If you would like to show your appreciation you can donate&amp;nbsp;&lt;a href=&quot;%1&quot;&gt;here&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This software is licensed under &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; or any later version.&lt;/p&gt;&lt;p&gt;The source code for this application is available at &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;More about my projects at &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2025 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</source>
-        <oldsource>&lt;p style=&apos;white-space:pre&apos;&gt;is a free open source flight planner, navigation tool, moving map,&lt;br/&gt;airport search and airport information system&lt;br/&gt;for X-Plane 11, Flight Simulator X, Prepar3D and Microsoft Flight Simulator 2020.&lt;/p&gt;&lt;p&gt;&lt;b&gt;If you would like to show your appreciation you can donate&amp;nbsp;&lt;a href=&quot;%1&quot;&gt;here&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This software is licensed under &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; or any later version.&lt;/p&gt;&lt;p&gt;The source code for this application is available at &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;More about my projects at &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2025 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</oldsource>
-        <translation type="vanished">&lt;p style=&apos;white-space:pre&apos;&gt;ist ein freier quelloffener Flugplaner, Navigationswerkzeug, Karte, Flugplatzsuch- und Informationssystem&lt;br/&gt;für X-Plane 11, X-Plane 12, Flight Simulator X, Prepar3D und Microsoft Flight Simulator 2020.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Wenn Sie ihre Dankbarkeit zeigen wollen, können Sie &amp;nbsp;&lt;a href=&quot;%1&quot;&gt;hier&lt;/a&gt; spenden.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Diese Software ist unter der &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; oder einer höheren Version lizensiert.&lt;/p&gt;&lt;p&gt;Der Quellcode für dieses Programm ist auf &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt; verfügbar.&lt;/p&gt;&lt;p&gt;Mehr über meine Projekte auf &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2025 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</translation>
+        <source>&lt;p style=&apos;white-space:pre&apos;&gt;is a free open source flight planner, navigation tool, moving map,&lt;br/&gt;airport search and airport information system&lt;br/&gt;for X-Plane 11, X-Plane 12, Flight Simulator X, Prepar3D and Microsoft Flight Simulator 2020.&lt;/p&gt;&lt;p&gt;&lt;b&gt;If you would like to show your appreciation you can donate&amp;nbsp;&lt;a href=&quot;%1&quot;&gt;here&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This software is licensed under &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; or any later version.&lt;/p&gt;&lt;p&gt;The source code for this application is available at &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;More about my projects at &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2027 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</source>
+        <oldsource>&lt;p style=&apos;white-space:pre&apos;&gt;is a free open source flight planner, navigation tool, moving map,&lt;br/&gt;airport search and airport information system&lt;br/&gt;for X-Plane 11, Flight Simulator X, Prepar3D and Microsoft Flight Simulator 2020.&lt;/p&gt;&lt;p&gt;&lt;b&gt;If you would like to show your appreciation you can donate&amp;nbsp;&lt;a href=&quot;%1&quot;&gt;here&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This software is licensed under &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; or any later version.&lt;/p&gt;&lt;p&gt;The source code for this application is available at &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;More about my projects at &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2027 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</oldsource>
+        <translation type="vanished">&lt;p style=&apos;white-space:pre&apos;&gt;ist ein freier quelloffener Flugplaner, Navigationswerkzeug, Karte, Flugplatzsuch- und Informationssystem&lt;br/&gt;für X-Plane 11, X-Plane 12, Flight Simulator X, Prepar3D und Microsoft Flight Simulator 2020.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Wenn Sie ihre Dankbarkeit zeigen wollen, können Sie &amp;nbsp;&lt;a href=&quot;%1&quot;&gt;hier&lt;/a&gt; spenden.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Diese Software ist unter der &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; oder einer höheren Version lizensiert.&lt;/p&gt;&lt;p&gt;Der Quellcode für dieses Programm ist auf &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt; verfügbar.&lt;/p&gt;&lt;p&gt;Mehr über meine Projekte auf &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2027 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="171"/>
@@ -18152,8 +18156,8 @@ Die geladene Fensteranordnung trotzdem anwenden?</translation>
         <translation type="vanished">Fehler beim Öffnen des Kartenzwischenspeicherverzeichnisses &quot;%1&quot;</translation>
     </message>
     <message>
-        <source>&lt;p style=&apos;white-space:pre&apos;&gt;is a free open source flight planner, navigation tool, moving map,&lt;br/&gt;airport search and airport information system&lt;br/&gt;for X-Plane 11, X-Plane 12, Flight Simulator X, Prepar3D and Microsoft Flight Simulator 2020.&lt;/p&gt;&lt;p&gt;&lt;b&gt;&lt;a href=&quot;%1&quot;&gt;Donate here to support the development of %2&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This software is licensed under &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; or any later version.&lt;/p&gt;&lt;p&gt;The source code for this application is available at &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;More about my projects at &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2025 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</source>
-        <translation type="vanished">&lt;p style=&apos;white-space:pre&apos;&gt;ist ein freier quelloffener Flugplaner, Navigationswerkzeug, Karte, Flugplatzsuch- und Informationssystem&lt;br/&gt;für X-Plane 11,Plane 12, Flight Simulator X, Prepar3D und Microsoft Flight Simulator 2020.&lt;/p&gt;&lt;p&gt;&lt;b&gt;&lt;a href=&quot;%1&quot;&gt;Spenden Sie hier, um die Entwicklung von %2 zu unterstützen&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Diese Software ist unter der &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; oder einer höheren Version lizensiert.&lt;/p&gt;&lt;p&gt;Der Quellcode für dieses Programm ist auf &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt; verfügbar.&lt;/p&gt;&lt;p&gt;Mehr über meine Projekte auf &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2025 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</translation>
+        <source>&lt;p style=&apos;white-space:pre&apos;&gt;is a free open source flight planner, navigation tool, moving map,&lt;br/&gt;airport search and airport information system&lt;br/&gt;for X-Plane 11, X-Plane 12, Flight Simulator X, Prepar3D and Microsoft Flight Simulator 2020.&lt;/p&gt;&lt;p&gt;&lt;b&gt;&lt;a href=&quot;%1&quot;&gt;Donate here to support the development of %2&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This software is licensed under &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; or any later version.&lt;/p&gt;&lt;p&gt;The source code for this application is available at &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;More about my projects at &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2027 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</source>
+        <translation type="vanished">&lt;p style=&apos;white-space:pre&apos;&gt;ist ein freier quelloffener Flugplaner, Navigationswerkzeug, Karte, Flugplatzsuch- und Informationssystem&lt;br/&gt;für X-Plane 11,Plane 12, Flight Simulator X, Prepar3D und Microsoft Flight Simulator 2020.&lt;/p&gt;&lt;p&gt;&lt;b&gt;&lt;a href=&quot;%1&quot;&gt;Spenden Sie hier, um die Entwicklung von %2 zu unterstützen&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Diese Software ist unter der &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; oder einer höheren Version lizensiert.&lt;/p&gt;&lt;p&gt;Der Quellcode für dieses Programm ist auf &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt; verfügbar.&lt;/p&gt;&lt;p&gt;Mehr über meine Projekte auf &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2027 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Map detail level / text label level.</source>
@@ -18230,8 +18234,8 @@ Kartendetails im Menü &quot;Ansicht&quot; reduzieren.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="146"/>
-        <source>&lt;p style=&apos;white-space:pre&apos;&gt;is a free open source flight planner, navigation tool, moving map,&lt;br/&gt;airport search and airport information system&lt;br/&gt;for X-Plane 11, X-Plane 12, Flight Simulator X, Prepar3D, Microsoft Flight Simulator 2020 and Microsoft Flight Simulator 2024.&lt;/p&gt;&lt;p&gt;&lt;b&gt;&lt;a href=&quot;%1&quot;&gt;Donate here to support the development of %2&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This software is licensed under &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; or any later version.&lt;/p&gt;&lt;p&gt;The source code for this application is available at &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;More about my projects at &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2026 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</source>
-        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;ist ein freier quelloffener Flugplaner, ein Navigationswerkzeug, eine Karte,&lt;br/&gt;eine Flugplatzsuche und ein Flugplatzinformationssystem&lt;br/&gt;für X-Plane 11, X-Plane 12, Flight Simulator X, Prepar3D, Microsoft Flight Simulator 2020 und Microsoft Flight Simulator 2024.&lt;/p&gt;&lt;p&gt;&lt;b&gt;&lt;a href=&quot;%1&quot;&gt;Spenden Sie hier, um die Entwicklung von %2 zu unterstützen&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Diese Software ist unter der &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; oder einer späteren Version lizenziert.&lt;/p&gt;&lt;p&gt;Der Quellcode dieser Anwendung ist auf &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt; verfügbar.&lt;/p&gt;&lt;p&gt;Mehr über meine Projekte auf &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2026 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</translation>
+        <source>&lt;p style=&apos;white-space:pre&apos;&gt;is a free open source flight planner, navigation tool, moving map,&lt;br/&gt;airport search and airport information system&lt;br/&gt;for X-Plane 11, X-Plane 12, Flight Simulator X, Prepar3D, Microsoft Flight Simulator 2020 and Microsoft Flight Simulator 2024.&lt;/p&gt;&lt;p&gt;&lt;b&gt;&lt;a href=&quot;%1&quot;&gt;Donate here to support the development of %2&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This software is licensed under &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; or any later version.&lt;/p&gt;&lt;p&gt;The source code for this application is available at &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;More about my projects at &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2027 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</source>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;ist ein freier quelloffener Flugplaner, ein Navigationswerkzeug, eine Karte,&lt;br/&gt;eine Flugplatzsuche und ein Flugplatzinformationssystem&lt;br/&gt;für X-Plane 11, X-Plane 12, Flight Simulator X, Prepar3D, Microsoft Flight Simulator 2020 und Microsoft Flight Simulator 2024.&lt;/p&gt;&lt;p&gt;&lt;b&gt;&lt;a href=&quot;%1&quot;&gt;Spenden Sie hier, um die Entwicklung von %2 zu unterstützen&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Diese Software ist unter der &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; oder einer späteren Version lizenziert.&lt;/p&gt;&lt;p&gt;Der Quellcode dieser Anwendung ist auf &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt; verfügbar.&lt;/p&gt;&lt;p&gt;Mehr über meine Projekte auf &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2027 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="287"/>
@@ -19854,11 +19858,11 @@ Die Schaltfläche wird hervorgehoben, wenn der Detailgrad nicht Standard ist.</t
         <location filename="../src/common/htmlinfobuilder.cpp" line="658"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2125"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2833"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4036"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4041"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5269"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5272"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5275"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4038"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4043"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5271"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5274"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5277"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
@@ -19879,12 +19883,12 @@ Die Schaltfläche wird hervorgehoben, wenn der Detailgrad nicht Standard ist.</t
         <location filename="../src/common/htmlinfobuilder.cpp" line="3155"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3381"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3533"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4597"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4606"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5331"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5559"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5566"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5572"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4599"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4608"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5333"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5561"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5568"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5574"/>
         <source>Map</source>
         <translation>Karte</translation>
     </message>
@@ -20082,7 +20086,7 @@ Die Schaltfläche wird hervorgehoben, wenn der Detailgrad nicht Standard ist.</t
         <location filename="../src/common/htmlinfobuilder.cpp" line="462"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="578"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="960"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5097"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5099"/>
         <source>None</source>
         <translation>Keine</translation>
     </message>
@@ -20114,35 +20118,35 @@ Die Schaltfläche wird hervorgehoben, wenn der Detailgrad nicht Standard ist.</t
         <location filename="../src/common/htmlinfobuilder.cpp" line="3242"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3264"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3470"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3558"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3585"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3592"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3702"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3797"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3843"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3890"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3906"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4074"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4340"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4532"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4596"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4599"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4605"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4609"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4623"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4868"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4889"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4889"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4962"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4998"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5008"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5094"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5105"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5180"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5308"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5590"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5842"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5847"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3550"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3587"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3594"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3704"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3799"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3845"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3892"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3908"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4076"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4342"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4534"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4598"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4601"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4607"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4611"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4625"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4870"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4891"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4891"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4964"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5000"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5010"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5096"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5107"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5182"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5310"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5592"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5844"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5849"/>
         <source>, </source>
         <translation>, </translation>
     </message>
@@ -20194,27 +20198,27 @@ Die Schaltfläche wird hervorgehoben, wenn der Detailgrad nicht Standard ist.</t
         <translation>Gehen Sie in das Hauptmenü -&gt; &quot;Werkzeuge -&gt; &quot;Einstellungen&quot; und dann auf die Seite &quot;Wetter&quot;. Wählen Sie stattdessen NOAA oder einen anderen Wetterdienst.</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5435"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5437"/>
         <source>METAR &amp; TAF</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5439"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5441"/>
         <source>metar.cloud</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5692"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5694"/>
         <source>NOAA Interpolated</source>
         <translation>NOAA Interpoliert</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5696"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5698"/>
         <source>VATSIM Station</source>
         <translation>VATSIM Station</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5700"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5702"/>
         <source>VATSIM Nearest</source>
         <translation>VATSIM Nahes</translation>
     </message>
@@ -20388,8 +20392,8 @@ kHz/MHz</translation>
         <translation type="vanished">%1 (%2), %3, %4</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5112"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5119"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5114"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5121"/>
         <source> °C, </source>
         <translation> °C, </translation>
     </message>
@@ -20480,8 +20484,8 @@ kHz/MHz</translation>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2839"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3165"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3477"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3735"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4015"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3737"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4017"/>
         <source>Name:</source>
         <translation>Name:</translation>
     </message>
@@ -20518,7 +20522,7 @@ kHz/MHz</translation>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1487"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3362"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5314"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5316"/>
         <source> (%1)</source>
         <translation> (%1)</translation>
     </message>
@@ -20586,52 +20590,52 @@ kHz/MHz</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1847"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5670"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5672"/>
         <source>%1 </source>
         <translation>%1 </translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5447"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5449"/>
         <source>World Airport Codes</source>
         <translation>World Airport Codes</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5672"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5674"/>
         <source>%1Station</source>
         <translation>%1Station</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5675"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5677"/>
         <source>%1Nearest</source>
         <translation>%1Nahes</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5678"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5680"/>
         <source>%1Interpolated</source>
         <translation>%1Interpoliert</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5686"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5688"/>
         <source>NOAA Station</source>
         <translation>NOAA Station</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5689"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5691"/>
         <source>NOAA Nearest</source>
         <translation>NOAA Nahes</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5704"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5706"/>
         <source>VATSIM Interpolated</source>
         <translation>VATSIM Interpoliert</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5708"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5710"/>
         <source>IVAO Station</source>
         <translation>IVAO Station</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5711"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5713"/>
         <source>IVAO Nearest</source>
         <translation>IVAO Nahes</translation>
     </message>
@@ -20643,6 +20647,7 @@ kHz/MHz</translation>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="506"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2619"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3598"/>
         <source>Length:</source>
         <translation>Länge:</translation>
     </message>
@@ -20756,7 +20761,7 @@ kHz/MHz</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="527"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3676"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3678"/>
         <source>Tower:</source>
         <translation>Kontrollturm:</translation>
     </message>
@@ -20773,7 +20778,7 @@ kHz/MHz</translation>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1755"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2396"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3470"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3678"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3680"/>
         <source> MHz</source>
         <translation> MHz</translation>
     </message>
@@ -20880,7 +20885,7 @@ kHz/MHz</translation>
         <location filename="../src/common/htmlinfobuilder.cpp" line="904"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1020"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1343"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3968"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3970"/>
         <source>Size:</source>
         <translation>Größe:</translation>
     </message>
@@ -21057,7 +21062,8 @@ kHz/MHz</translation>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3061"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3173"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3421"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3958"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3571"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3960"/>
         <source>Type:</source>
         <translation>Typ:</translation>
     </message>
@@ -21479,7 +21485,7 @@ kHz/MHz</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1910"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4510"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4512"/>
         <source> - Destination</source>
         <translation> - Ziel</translation>
     </message>
@@ -21542,8 +21548,8 @@ kHz/MHz</translation>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2231"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2236"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5113"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5120"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5115"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5122"/>
         <source>°F</source>
         <translation>°F</translation>
     </message>
@@ -21559,13 +21565,13 @@ kHz/MHz</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2242"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5142"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5144"/>
         <source> hPa, </source>
         <translation> hPa, </translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2243"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5143"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5145"/>
         <source> inHg</source>
         <translation> inHg</translation>
     </message>
@@ -21581,7 +21587,7 @@ kHz/MHz</translation>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2560"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2603"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2610"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4771"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4773"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>
@@ -21643,7 +21649,7 @@ kHz/MHz</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2281"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5180"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5182"/>
         <source>Conditions:</source>
         <translation>Bedingungen:</translation>
     </message>
@@ -21663,7 +21669,7 @@ kHz/MHz</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2307"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3736"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3738"/>
         <source>Remarks:</source>
         <translation>Anmerkungen:</translation>
     </message>
@@ -21692,7 +21698,7 @@ kHz/MHz</translation>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2479"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2838"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3168"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3734"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3736"/>
         <source>Region:</source>
         <translation>Region:</translation>
     </message>
@@ -21742,11 +21748,11 @@ kHz/MHz</translation>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2926"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2932"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4912"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4962"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4998"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5008"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5039"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4914"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4964"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5000"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5010"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5041"/>
         <source>, %1</source>
         <translation>, %1</translation>
     </message>
@@ -21973,13 +21979,13 @@ kHz/MHz</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3476"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4014"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4016"/>
         <source>VID:</source>
         <translation>VID:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3478"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4016"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4018"/>
         <source>Server:</source>
         <translation>Server:</translation>
     </message>
@@ -22013,7 +22019,7 @@ kHz/MHz</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3487"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4017"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4019"/>
         <source>Connection Time:</source>
         <translation>Verbindungsdauer:</translation>
     </message>
@@ -22035,19 +22041,19 @@ kHz/MHz</translation>
         <translation type="vanished"> ► </translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4600"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5560"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5568"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4602"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5562"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5570"/>
         <source>Info</source>
         <translation>Info</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4718"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4720"/>
         <source>Leg course from %1 %2:</source>
         <translation>Abschnittskurs von %1 %2:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4728"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4730"/>
         <source>Leg course to %1 %2:</source>
         <translation>Abschnittskurs nach %1 %2:</translation>
     </message>
@@ -22056,96 +22062,96 @@ kHz/MHz</translation>
         <translation type="vanished">Abschnittskurs</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4745"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4747"/>
         <source>Leg Start Course:</source>
         <translation>Startkurs des Abschnittes:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4925"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4927"/>
         <source>, &lt;small&gt;%1&lt;/small&gt;</source>
         <translation>, &lt;small&gt;%1&lt;/small&gt;</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4940"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4942"/>
         <source>Autopilot Selected:</source>
         <translation>Autopilot ausgewählt:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4958"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4960"/>
         <source>Indicated (speed limit):</source>
         <translation>Angezeigte (Geschwindigkeitsrestriktion):</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5010"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5012"/>
         <source>True:</source>
         <translation>Wahr:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5054"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5056"/>
         <source>Descent Path</source>
         <translation>Sinkpfad</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5062"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5064"/>
         <source>Deviation:</source>
         <translation>Abweichung:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5065"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5067"/>
         <source>Required Angle and Speed:</source>
         <translation>Nötiger Winkel und Geschwindigkeit:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5065"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5067"/>
         <source>Angle and Speed:</source>
         <translation>Winkel und Geschwindigkeit:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5071"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5073"/>
         <source>%L1°, %L2</source>
         <translation>%L1°, %L2</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5130"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5132"/>
         <source>0</source>
         <comment>used to detect real zero value in local language</comment>
         <translation>0</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5133"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5135"/>
         <source>+</source>
         <comment>ISA deviation sign</comment>
         <translation>+</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5135"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5137"/>
         <source>-</source>
         <comment>ISA deviation sign</comment>
         <translation>-</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5163"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5165"/>
         <source>Rain or Snow</source>
         <translation>Regen oder Schnee</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5290"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5292"/>
         <source>User Vehicle / Online Client (%1)</source>
         <translation>Nutzer / Online Client (%1)</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5295"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5297"/>
         <source>AI / Multiplayer / Online Client (%1)</source>
         <translation>KI / Mehrspieler / Online Client (%1)</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5311"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5313"/>
         <source> - %1</source>
         <translation> - %1</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5343"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5395"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5345"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5397"/>
         <source>Data Source</source>
         <translation>Datenquelle</translation>
     </message>
@@ -22154,12 +22160,12 @@ kHz/MHz</translation>
         <translation type="vanished">Datenquelle unbekannt</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5395"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5397"/>
         <source>Data Sources</source>
         <translation>Datenquellen</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5487"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5489"/>
         <source> (file not found)</source>
         <oldsource> (File not found)</oldsource>
         <translation> (Datei nicht gefunden)</translation>
@@ -22168,20 +22174,19 @@ kHz/MHz</translation>
         <location filename="../src/common/htmlinfobuilder.cpp" line="865"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2261"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2675"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3797"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5847"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3799"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5849"/>
         <source> and </source>
         <translation> und </translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5855"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5857"/>
         <source>%1/%2</source>
         <translation>%1/%2</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3573"/>
         <source>Segment One-way:</source>
-        <translation>Einwegsegment:</translation>
+        <translation type="vanished">Einwegsegment:</translation>
     </message>
     <message>
         <source>Departure Procedures</source>
@@ -22338,7 +22343,7 @@ kHz/MHz</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2172"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5777"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5779"/>
         <source>Historical weather using simulator time.</source>
         <translation>Historisches Wetter zur Simulatorzeit.</translation>
     </message>
@@ -22350,7 +22355,7 @@ kHz/MHz</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2246"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5149"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5151"/>
         <source>Density Altitude:</source>
         <translation>Dichtehöhe:</translation>
     </message>
@@ -22403,52 +22408,49 @@ kHz/MHz</translation>
         <translation>Flugzeugspur:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3578"/>
         <source>Altitude for this segment:</source>
-        <translation>Höhe für dieses Segment:</translation>
+        <translation type="vanished">Höhe für dieses Segment:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3596"/>
         <source>Segment length:</source>
-        <translation>Segmentlänge:</translation>
+        <translation type="vanished">Segmentlänge:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3611"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3613"/>
         <source>%1 UTC to&lt;br/&gt;%2 UTC%3</source>
         <translation>%1 UTC bis &lt;br/&gt;%2 UTC%3</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3614"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3616"/>
         <source>&lt;br/&gt;&lt;b&gt;Track is now valid.&lt;/b&gt;</source>
         <translation>&lt;br/&gt;&lt;b&gt;Track ist jetzt gültig.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3642"/>
         <source>Waypoints Ident/Region:</source>
-        <translation>Wegpunkte Ident./Region:</translation>
+        <translation type="vanished">Wegpunkte Ident./Region:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3667"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3669"/>
         <source>Marker: %1</source>
         <translation>Markierung: %1</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3669"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3671"/>
         <source>Marker: %1 (%2)</source>
         <translation>Markierung: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3681"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3683"/>
         <source>Tower</source>
         <translation>Kontrollturm</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3700"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3702"/>
         <source>Has Jetway</source>
         <translation>Hat Flugbrücke</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3710"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3712"/>
         <source>Airline Codes: </source>
         <translation>Kennungen für Fluggesellschaften: </translation>
     </message>
@@ -22457,54 +22459,54 @@ kHz/MHz</translation>
         <translation type="vanished">Flugplanposition: </translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3820"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4569"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3822"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4571"/>
         <source>Fly over</source>
         <translation>Überflug</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3808"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4565"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3810"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4567"/>
         <source>Leg Type:</source>
         <translation>Abschnittstyp:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3803"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3805"/>
         <source>Fix:</source>
         <translation>Wegpunkt:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3827"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3829"/>
         <source>Altitude Restriction:</source>
         <translation>Höhenrestriktion:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3830"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3832"/>
         <source>Speed Restriction:</source>
         <translation>Geschwindigkeitsbeschränkung:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2707"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3811"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4353"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3813"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4355"/>
         <source>Distance:</source>
         <translation>Distanz:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2146"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2603"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3814"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3816"/>
         <source>Time:</source>
         <translation>Zeit:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3814"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3816"/>
         <source> min</source>
         <translation> min</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2715"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3817"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3819"/>
         <source>Course:</source>
         <translation>Kurs:</translation>
     </message>
@@ -22512,9 +22514,9 @@ kHz/MHz</translation>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2595"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2615"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2776"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3835"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3837"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3839"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3841"/>
         <source>Turn:</source>
         <translation>Wenden:</translation>
     </message>
@@ -22522,7 +22524,7 @@ kHz/MHz</translation>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2595"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2615"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2776"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3835"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3837"/>
         <source>Left</source>
         <translation>Links</translation>
     </message>
@@ -22530,18 +22532,18 @@ kHz/MHz</translation>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2595"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2615"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2776"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3837"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3839"/>
         <source>Right</source>
         <translation>Rechts</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3839"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3841"/>
         <source>Left or right</source>
         <translation>Links oder rechts</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3843"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4609"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3845"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4611"/>
         <source>Related Navaid:</source>
         <translation>Zugehörige Navigationshilfe:</translation>
     </message>
@@ -22554,8 +22556,8 @@ kHz/MHz</translation>
         <translation type="vanished">Nutzerflugzeug</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3927"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4280"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3929"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4282"/>
         <source>User aircraft is not shown on map.</source>
         <translation>Nutzerflugzeug wird nicht auf der Karte angezeigt.</translation>
     </message>
@@ -22576,95 +22578,95 @@ kHz/MHz</translation>
         <translation type="vanished"> Schiff</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3947"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3949"/>
         <source>Title:</source>
         <translation>Titel:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3949"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3951"/>
         <source>Number:</source>
         <translation>Nummer:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3951"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3953"/>
         <source>Airline:</source>
         <translation>Fluggesellschaft:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3953"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3955"/>
         <source>Flight Number:</source>
         <translation>Flugnummer:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3963"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3965"/>
         <source>Model:</source>
         <translation>Modell:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3960"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3962"/>
         <source>Registration:</source>
         <translation>Registrierung:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3973"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3975"/>
         <source>Wingspan:</source>
         <translation>Spannweite:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2955"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4018"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4240"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4020"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4242"/>
         <source>Simulator:</source>
         <translation>Simulator:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4061"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4063"/>
         <source>Estimated Arrival Time:</source>
         <translation>Geschätzte Ankunftszeit:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4107"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4109"/>
         <source>Weight and Fuel</source>
         <translation>Gewicht und Treibstoff</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4114"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4116"/>
         <source>Max Gross Weight:</source>
         <translation>Max. Gesamtgewicht:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3031"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3049"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4117"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4123"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4395"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4853"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4119"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4125"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4397"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4855"/>
         <source>Gross Weight:</source>
         <translation>Gesamtgewicht:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4129"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4131"/>
         <source>Empty Weight:</source>
         <translation>Leergewicht:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4131"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4133"/>
         <source>Zero Fuel Weight:</source>
         <translation>Null-Treibstoff Gewicht:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4134"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4136"/>
         <source>Total Payload:</source>
         <translation>Gesamte Zuladung:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4138"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4386"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4394"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4447"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4494"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4692"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4850"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4140"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4388"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4396"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4449"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4496"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4694"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4852"/>
         <source>Fuel:</source>
         <translation>Treibstoff:</translation>
     </message>
@@ -22676,16 +22678,16 @@ kHz/MHz</translation>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3443"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3525"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3527"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4189"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4233"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4237"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4241"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4245"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4261"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4649"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5762"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4191"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4235"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4239"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4243"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4247"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4263"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4651"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5764"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5766"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5768"/>
         <source> </source>
         <translation> </translation>
     </message>
@@ -22694,12 +22696,12 @@ kHz/MHz</translation>
         <translation type="vanished">Lokale Zeit:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4499"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4501"/>
         <source>To Destination:</source>
         <translation>Zum Ziel:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4356"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4358"/>
         <source>To End of Missed Approach:</source>
         <translation>Ende des Fehlanfluges:</translation>
     </message>
@@ -22713,17 +22715,17 @@ kHz/MHz</translation>
         <translation type="vanished">Ankunftszeit:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4516"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4518"/>
         <source> - Approach</source>
         <translation> - Anflug</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4518"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4520"/>
         <source> - Transition</source>
         <translation> - Übergang</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4520"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4522"/>
         <source> - Missed Approach</source>
         <translation> - Fehlanflug</translation>
     </message>
@@ -22732,22 +22734,22 @@ kHz/MHz</translation>
         <translation type="vanished">Nächster Wegpunkt</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4574"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4576"/>
         <source>Turn Left</source>
         <translation>Links Wenden</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4576"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4578"/>
         <source>Turn Right</source>
         <translation>Rechts Wenden</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4578"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4580"/>
         <source>Turn Left or right</source>
         <translation>Links oder Rechts Wenden</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4581"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4583"/>
         <source>Instructions:</source>
         <translation>Anweisungen:</translation>
     </message>
@@ -22761,12 +22763,12 @@ kHz/MHz</translation>
         <translation>%1, %2, %3</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4623"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4625"/>
         <source>Restrictions:</source>
         <translation>Beschränkungen:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4625"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4627"/>
         <source>Restriction:</source>
         <translation>Beschränkung:</translation>
     </message>
@@ -22783,17 +22785,17 @@ kHz/MHz</translation>
         <translation type="vanished">%1/%2%3%4/%5</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3575"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3567"/>
         <source>Segment:</source>
         <translation>Segment:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3724"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3726"/>
         <source>Position: </source>
         <translation>Position: </translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3919"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3921"/>
         <source>Online Client</source>
         <translation>Online Client</translation>
     </message>
@@ -22810,12 +22812,12 @@ kHz/MHz</translation>
         <translation type="vanished">%1%2</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3937"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3939"/>
         <source>No %2 shown on map.</source>
         <translation>Kein %2 auf der Karte angezeigt.</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4012"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4014"/>
         <source>Online Information</source>
         <translation>Online-Information</translation>
     </message>
@@ -22824,77 +22826,77 @@ kHz/MHz</translation>
         <translation type="vanished">Vorab eingereicht</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4036"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4038"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4040"/>
         <source>Cruising Speed</source>
         <translation>Reisegeschwindigkeit</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4041"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4043"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4045"/>
         <source>Cruising Level:</source>
         <translation>Reiseflughöhe:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3956"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3958"/>
         <source>Transponder Code:</source>
         <translation>Transpondercode:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2187"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4045"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4047"/>
         <source>Flight Rules:</source>
         <translation>Flugregeln:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4046"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4048"/>
         <source>Type of Flight:</source>
         <translation>Flugtyp:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4051"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4053"/>
         <source>Departure Time:</source>
         <translation>Startzeit:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4056"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4058"/>
         <source>Actual Departure Time:</source>
         <translation>Tatsächliche Startzeit:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4066"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4068"/>
         <source>Estimated en-route time hh:mm:</source>
         <oldsource>Estimated Enroute time hh:mm:</oldsource>
         <translation>Unterwegs hh:mm:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4069"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4071"/>
         <source>Endurance hh:mm:</source>
         <oldsource>Endurance hh:mm</oldsource>
         <translation>Ausdauer hh:mm:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4074"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4076"/>
         <source>Alternates:</source>
         <translation>Ausweichflugplätze:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4074"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4076"/>
         <source>Alternate:</source>
         <translation>Ausweichflugplatz:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4084"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4086"/>
         <source>Route:</source>
         <translation>Route:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4085"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4087"/>
         <source>Other Information:</source>
         <translation>Weitere Informationen:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4086"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4088"/>
         <source>Persons on Board:</source>
         <translation>Personen an Bord:</translation>
     </message>
@@ -22903,7 +22905,7 @@ kHz/MHz</translation>
         <translation type="vanished">Datum und Zeit:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4336"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4338"/>
         <source>Destination</source>
         <translation>Ziel</translation>
     </message>
@@ -22912,25 +22914,25 @@ kHz/MHz</translation>
         <translation type="vanished">Beginn des Sinkflugs</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4745"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4747"/>
         <source>Leg Course:</source>
         <translation>Abschnittskurs:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4766"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="4768"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4770"/>
         <source>&lt;b&gt;%1&lt;/b&gt;</source>
         <oldsource>&lt;b&gt;◄&lt;/b&gt;</oldsource>
         <translation>&lt;b&gt;%1&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4770"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4775"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4772"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4777"/>
         <source>Cross Track Distance:</source>
         <translation>Abstand zum Flugplan:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4775"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4777"/>
         <source>Not along Track</source>
         <translation>Nicht auf der Strecke</translation>
     </message>
@@ -22943,14 +22945,14 @@ kHz/MHz</translation>
         <translation type="vanished">Kein Flugplan</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4022"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4814"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4024"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4816"/>
         <source>Flight Plan</source>
         <translation>Flugplan</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4416"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4464"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4418"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4466"/>
         <source>Not valid.</source>
         <translation>Ungültig.</translation>
     </message>
@@ -22975,7 +22977,7 @@ kHz/MHz</translation>
         <translation type="vanished">.</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4827"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4829"/>
         <source>Aircraft</source>
         <translation>Flugzeug</translation>
     </message>
@@ -22984,12 +22986,12 @@ kHz/MHz</translation>
         <translation type="vanished">°T</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4844"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4846"/>
         <source>Track:</source>
         <translation>Spur:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4336"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4338"/>
         <source>Alternate</source>
         <translation>Ausweichflugplatz</translation>
     </message>
@@ -23000,9 +23002,9 @@ kHz/MHz</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="264"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3732"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3794"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5873"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3734"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3796"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5875"/>
         <source>Flight Plan Position:</source>
         <translation>Flugplanposition:</translation>
     </message>
@@ -23023,7 +23025,7 @@ kHz/MHz</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="404"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3681"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3683"/>
         <source>Tower Viewpoint</source>
         <translation>Kontrollturmsicht</translation>
     </message>
@@ -23169,175 +23171,175 @@ kHz/MHz</translation>
         <translation>Track: </translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3542"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3573"/>
         <source>Route type:</source>
         <translation>Routentyp:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3545"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3576"/>
         <source>Track type:</source>
         <translation>Tracktyp:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3570"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3562"/>
         <source>%1%2%3</source>
         <translation>%1%2%3</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3585"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3587"/>
         <source>Track levels East:</source>
         <translation>Trackebenen östlicher Richtung:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3592"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3594"/>
         <source>Track levels West:</source>
         <translation>Trackebenen westlicher Richtung:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3611"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3617"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3613"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3619"/>
         <source>Track valid:</source>
         <translation>Track gültig:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3617"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3619"/>
         <source>No validity period</source>
         <translation>Keine Gültigkeitsangabe</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3619"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3621"/>
         <source>Track downloaded:</source>
         <translation>Track heruntergeladen:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3740"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3742"/>
         <source>Flight Plan Position: </source>
         <translation>Flugplanposition: </translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3913"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3915"/>
         <source>User %1 / Online Client</source>
         <translation>Nutzer %1 / Online Client</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3915"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3917"/>
         <source>User %1</source>
         <translation>Nutzer %1</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3917"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3919"/>
         <source>AI / Multiplayer %1 / Online Client</source>
         <translation>KI / Mehrspieler %1 / Online Client</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3921"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3923"/>
         <source>AI / Multiplayer %1</source>
         <translation>KI / Mehrspieler %1</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3932"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3934"/>
         <source>%1 - %2 of %3</source>
         <translation>%1 - %2 von %3</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3970"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3972"/>
         <source>Deck height:</source>
         <translation>Deckhöhe:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4025"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4027"/>
         <source>State:</source>
         <translation>Status:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4230"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4232"/>
         <source>Date and Time</source>
         <translation>Datum und Zeit</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4232"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4234"/>
         <source>Real:</source>
         <translation>Real:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4236"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4238"/>
         <source>Real Local:</source>
         <translation>Real Lokal:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4244"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4246"/>
         <source>Simulator Local:</source>
         <translation>Simulator Lokal:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4258"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4260"/>
         <source>Flown:</source>
         <translation>Geflogen:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4259"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4261"/>
         <source>%1 since takeoff at %2</source>
         <translation>%1 seit dem Abheben um %2</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4317"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4319"/>
         <source>Flight plan not valid. Fuel and time estimated.</source>
         <translation>Flugplan nicht gültig. Treibstoff und Zeit werden geschätzt.</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4321"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4323"/>
         <source>Aircraft performance not valid. Fuel and time estimated.</source>
         <translation>Flugzeugleistung nicht gültig. Treibstoff und Zeit werden geschätzt.</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4323"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4325"/>
         <source>Aircraft performance not valid. Fuel estimated.</source>
         <translation>Flugzeugleistung nicht gültig. Treibstoff wird geschätzt.</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4325"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4327"/>
         <source>Aircraft performance not valid. Time estimated.</source>
         <translation>Flugzeugleistung nicht gültig. Zeit wird geschätzt.</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4340"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4545"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4342"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4547"/>
         <source> - </source>
         <translation> - </translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4353"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4355"/>
         <source>Distance, Time and Arrival:</source>
         <translation>Distanz, Zeit und Ankunft:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4366"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4435"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4482"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4660"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4368"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4437"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4484"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4662"/>
         <source>Arrival Real Local Time:</source>
         <translation>Ankunft reale lokale Zeit:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4401"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4403"/>
         <source>Gross Weight (estimated):</source>
         <translation>Gesamtgewicht (geschätzt):</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4459"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4461"/>
         <source>Top of Descent%1</source>
         <translation>Beginn des Sinkfluges%1</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4412"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4459"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4414"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4461"/>
         <source> (passed)</source>
         <translation> (vorbei)</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4422"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4470"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4636"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4424"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4472"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4638"/>
         <source>Distance</source>
         <translation>Distanz</translation>
     </message>
@@ -23576,103 +23578,113 @@ kHz/MHz</translation>
         <translation>Mehrfachkennung:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3558"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3550"/>
         <source> %1 </source>
         <translation> %1 </translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3690"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3565"/>
+        <source>One-way:</source>
+        <translation>Einweg:</translation>
+    </message>
+    <message>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3644"/>
+        <source>Waypoints Ident/Region for full airway:</source>
+        <translation>Wegpunkte, Kennung und Region für die gesamte Luftstraße:</translation>
+    </message>
+    <message>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3692"/>
         <source>Flight plan departure parking</source>
         <translation>Flugplan Startposition</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3797"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3799"/>
         <source>First and last Fix:</source>
         <translation>Erster und letzter Navigationspunkt:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3803"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3805"/>
         <source>%1:</source>
         <translation>%1:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3865"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3867"/>
         <source>Simulator aircraft for online client %1.</source>
         <translation>Simulatorflugzeug für Online Client %1.</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3871"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3873"/>
         <source>Online client related to simulator aircraft %1.</source>
         <translation>Online Client für Simulatorflugzeug %1.</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3890"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3892"/>
         <source>&lt;b&gt;Heading&lt;/b&gt;&amp;nbsp;%1</source>
         <translation>&lt;b&gt;Steuerkurs&lt;/b&gt;&amp;nbsp;%1</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3894"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3896"/>
         <source>&lt;b&gt;Act. Altitude&lt;/b&gt;&amp;nbsp;%1</source>
         <translation>&lt;b&gt;Tats. Höhe&lt;/b&gt;&amp;nbsp;%1</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3896"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3898"/>
         <source>&lt;b&gt;Ind. Altitude&lt;/b&gt;&amp;nbsp;%1</source>
         <translation>&lt;b&gt;Angez. Höhe&lt;/b&gt;&amp;nbsp;%1</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3900"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3902"/>
         <source>&lt;b&gt;Groundspeed&lt;/b&gt;&amp;nbsp;%1</source>
         <translation>&lt;b&gt;Grundgeschw.&lt;/b&gt;&amp;nbsp;%1</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3904"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3906"/>
         <source>&lt;b&gt;Ind. Speed&lt;/b&gt;&amp;nbsp;%1</source>
         <translation>&lt;b&gt;Angez. Geschw.&lt;/b&gt;&amp;nbsp;%1</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="3940"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3942"/>
         <source>No online aircraft shown on map.</source>
         <translation>Keine Onlineflugzeuge auf der Karte angezeigt.</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4121"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4123"/>
         <source>&lt;br/&gt;%1 % of max gross weight</source>
         <translation>&lt;br/&gt;%1 % des Maximalgewichtes</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4179"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4181"/>
         <source>Logbook Aircraft Trail</source>
         <translation>Logbuchflugzeugspur</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4181"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4183"/>
         <source>User Aircraft Trail</source>
         <translation>Spur des Nutzerflugzeuges</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4197"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4199"/>
         <source>Course:</source>
         <comment>aircraft course</comment>
         <translation>Kurs:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4202"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4204"/>
         <source>Trail Segment Length (long jump):</source>
         <translation>Flugzeugspurabschnitt (langer Sprung):</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4205"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4207"/>
         <source>Distance Flown:</source>
         <translation>Geflogene Distanz:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4208"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4210"/>
         <source>Actual Altitude:</source>
         <translation>Tatsächliche Flughöhe:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4212"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4214"/>
         <source>On ground</source>
         <translation>Am Boden</translation>
     </message>
@@ -23685,7 +23697,7 @@ kHz/MHz</translation>
         <translation type="vanished">Wirkliche lokale Zeit:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4188"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4190"/>
         <source>Simulator Date and Time:</source>
         <translation>Simulator Datum und Zeit:</translation>
     </message>
@@ -23694,66 +23706,66 @@ kHz/MHz</translation>
         <translation type="vanished">Simulator lokale Zeit:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4386"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4388"/>
         <source>Insufficient</source>
         <translation>Unzureichend</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4390"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4392"/>
         <source>Fuel (low):</source>
         <translation>Treibstoff (niedrig):</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4400"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4402"/>
         <source>Fuel (estimated):</source>
         <translation>Treibstoff (geschätzt):</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4427"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4475"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4645"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4429"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4477"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4647"/>
         <source>Time</source>
         <translation>Zeit</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4431"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4479"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4650"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4433"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4481"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4652"/>
         <source>Arrival</source>
         <translation>Ankunft</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4412"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4414"/>
         <source>Top of Climb%1</source>
         <translation>Ende des Steigfluges%1</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4452"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4454"/>
         <source>From Departure:</source>
         <translation>Vom Start:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4508"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4510"/>
         <source> - Alternate</source>
         <translation> - Ausweichflugplatz</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4540"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4542"/>
         <source> - to </source>
         <translation> - nach </translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4542"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4544"/>
         <source> - from </source>
         <translation> - von </translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4548"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4550"/>
         <source>Next Waypoint%1%2%3</source>
         <translation>Nächster Wegpunkt%1%2%3</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4702"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4704"/>
         <source>Course to waypoint:</source>
         <translation>Kurs zum Wegpunkt:</translation>
     </message>
@@ -23762,70 +23774,70 @@ kHz/MHz</translation>
         <translation type="vanished">Kurs vom letzten Wegpunkt %1:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4754"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4756"/>
         <source>Heading:</source>
         <comment>heading to next</comment>
         <translation>Steuerkurs:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4786"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4788"/>
         <source>Waypoint Remarks</source>
         <translation>Wegpunkt Anmerkungen</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4798"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4800"/>
         <source>No Active Flight Plan Leg. Too far from flight plan.</source>
         <translation>Kein aktiver Flugplanabschnitt. Distanz zum Flugplan zu groß.</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4800"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4802"/>
         <source>No Active Flight Plan Leg.</source>
         <translation>Kein aktiver Flugplanabschnitt.</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4806"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4808"/>
         <source>No Flight Plan.</source>
         <translation>Kein Flugplan.</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4817"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4819"/>
         <source>Departure:</source>
         <translation>Start:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4818"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4820"/>
         <source>Destination:</source>
         <translation>Ziel:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4837"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4839"/>
         <source>Heading:</source>
         <comment>aircraft heading</comment>
         <translation>Steuerkurs:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4847"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4849"/>
         <source>Fuel Flow:</source>
         <translation>Treibstofffluss:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4874"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4876"/>
         <source>Endurance (critical):</source>
         <translation>Ausdauer (kritisch):</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4876"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4878"/>
         <source>Endurance (low):</source>
         <translation>Ausdauer (niedrig):</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4878"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4881"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4880"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4883"/>
         <source>Endurance:</source>
         <translation>Ausdauer:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4889"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4891"/>
         <source>&amp;nbsp;%</source>
         <translation>&amp;nbsp;%</translation>
     </message>
@@ -23843,13 +23855,13 @@ kHz/MHz</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2675"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5073"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5075"/>
         <source> %1</source>
         <oldsource> ▼</oldsource>
         <translation> %1</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5071"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5073"/>
         <source>Angle and Speed to Next:</source>
         <translation>Winkel und Geschwindigkeit zum Nächsten:</translation>
     </message>
@@ -23858,73 +23870,73 @@ kHz/MHz</translation>
         <translation type="vanished">AirNav.com</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5423"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5425"/>
         <source>ChartFox</source>
         <translation>ChartFox</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5425"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5427"/>
         <source>&amp;nbsp;(needs&amp;nbsp;login)</source>
         <translation>&amp;nbsp;(benötigt&amp;nbsp;Konto)</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5431"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5433"/>
         <source>FltPlan</source>
         <translation>FltPlan</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5457"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5459"/>
         <source>X-Plane&amp;nbsp;Scenery&amp;nbsp;Gateway</source>
         <translation>X-Plane&amp;nbsp;Scenery&amp;nbsp;Gateway</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5466"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5468"/>
         <source>,&amp;nbsp;&amp;nbsp; </source>
         <translation>,&amp;nbsp;&amp;nbsp; </translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5714"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5716"/>
         <source>IVAO Interpolated</source>
         <translation>IVAO Interpoliert</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5723"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5725"/>
         <source>Preset</source>
         <translation>Voreinstellung</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5726"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5728"/>
         <source>Real Weather</source>
         <translation>Echtes Wetter</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5729"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5731"/>
         <source>Controlpad</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5732"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5734"/>
         <source>Plugin</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5735"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5737"/>
         <source>Invalid</source>
         <translation>Ungültig</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5762"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5764"/>
         <source>(outdated)</source>
         <translation>(veraltet)</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5764"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5766"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5768"/>
         <source>(%1 hours old)</source>
         <translation>(%1 Stunden alt)</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5872"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5874"/>
         <source>Related navaid for procedure</source>
         <translation>Zugehörige Navigationshilfe für Verfahren</translation>
     </message>
@@ -23965,41 +23977,42 @@ kHz/MHz</translation>
         <translation type="vanished">Vergaser </translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4889"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4891"/>
         <source>Ice:</source>
         <translation>Vereisung:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4902"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4904"/>
         <source>Altitude</source>
         <translation>Höhe</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4914"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4958"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4916"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4960"/>
         <source>Indicated:</source>
         <translation>Angezeigte:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4927"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4929"/>
         <source>Actual:</source>
         <translation>Tatsächliche:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2624"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2634"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4681"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4927"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="3580"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4683"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4929"/>
         <source>Altitude:</source>
         <translation>Höhe:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4934"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4936"/>
         <source>Above Ground:</source>
         <translation>Über Grund:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4937"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4939"/>
         <source>Ground Elevation:</source>
         <translation>Grundhöhe:</translation>
     </message>
@@ -24016,29 +24029,29 @@ kHz/MHz</translation>
         <translation type="vanished">Vertikale Pfadabweichung:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4953"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4955"/>
         <source>Speed</source>
         <translation>Geschwindigkeit</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5000"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5002"/>
         <source>Ground:</source>
         <translation>Grund:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4193"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5000"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4195"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5002"/>
         <source>Groundspeed:</source>
         <translation>Geschwindigkeit über Grund:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5010"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5012"/>
         <source>True Airspeed:</source>
         <translation>Wahre Luftgeschwindigkeit:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5020"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5022"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5024"/>
         <source>Mach:</source>
         <translation>Mach:</translation>
     </message>
@@ -24048,35 +24061,35 @@ kHz/MHz</translation>
         <location filename="../src/common/htmlinfobuilder.cpp" line="2905"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3011"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3036"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5022"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5024"/>
         <source>-</source>
         <translation>-</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5030"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5032"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5034"/>
         <source> &lt;b&gt;%1&lt;/b&gt;</source>
         <oldsource> &lt;b&gt;▲&lt;/b&gt;</oldsource>
         <translation> &lt;b&gt;%1&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5041"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5043"/>
         <source>Vertical:</source>
         <translation>Vertikal:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5041"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5043"/>
         <source>Vertical Speed:</source>
         <translation>Vertikale Geschwindigkeit:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5084"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5086"/>
         <source>Environment</source>
         <translation>Wetter</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5094"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5097"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5096"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5099"/>
         <source>Wind Direction and Speed:</source>
         <translation>Windrichtung und -geschwindigkeit:</translation>
     </message>
@@ -24097,17 +24110,17 @@ kHz/MHz</translation>
         <translation type="vanished">►</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5112"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5114"/>
         <source>Total Air Temperature:</source>
         <translation>Gesamte Lufttemperatur:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5119"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5121"/>
         <source>Static Air Temperature:</source>
         <translation>Statische Lufttemperatur:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5138"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5140"/>
         <source>ISA Deviation:</source>
         <translation>ISA Abweichung:</translation>
     </message>
@@ -24116,41 +24129,41 @@ kHz/MHz</translation>
         <translation type="vanished">°C</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5144"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5146"/>
         <source>Sea Level Pressure:</source>
         <translation>Druck auf Meereshöhe:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5165"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5171"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5167"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5173"/>
         <source>Rain</source>
         <translation>Regen</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5161"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5174"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5163"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5176"/>
         <source>Snow</source>
         <translation>Schnee</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5183"/>
         <location filename="../src/common/htmlinfobuilder.cpp" line="5185"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5187"/>
         <source>Visibility:</source>
         <translation>Sicht:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5183"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5185"/>
         <source>&gt; 20 </source>
         <translation>&gt; 20 </translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="4091"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5194"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="4093"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5196"/>
         <source>Position</source>
         <translation>Position</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5510"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5512"/>
         <source>Coordinates:</source>
         <translation>Koordinaten:</translation>
     </message>
@@ -24159,22 +24172,22 @@ kHz/MHz</translation>
         <translation type="vanished">%1 (</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5138"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5140"/>
         <source> °C</source>
         <translation> °C</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5293"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5295"/>
         <source>User Vehicle</source>
         <translation>Nutzerfahrzeug</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5298"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5300"/>
         <source>Online Client (%1)</source>
         <translation>Online Client (%1)</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5300"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5302"/>
         <source>AI / Multiplayer Vehicle</source>
         <translation>KI- / Mehrspielerfahrzeug</translation>
     </message>
@@ -24192,35 +24205,35 @@ kHz/MHz</translation>
         <translation type="vanished">Szenerie</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5350"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5361"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5352"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5363"/>
         <source>Navigraph</source>
         <translation>Navigraph</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5350"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5361"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5352"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5363"/>
         <source>Simulator</source>
         <translation>Simulator</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5427"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5429"/>
         <source>FlightAware</source>
         <translation>FlightAware</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5443"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5445"/>
         <source>OpenNav</source>
         <translation>OpenNav</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5464"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5466"/>
         <source>Links</source>
         <translation>Links</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="1511"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5514"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5516"/>
         <source>Pos:</source>
         <translation>Pos:</translation>
     </message>
@@ -24234,22 +24247,22 @@ kHz/MHz</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3075"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5374"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5376"/>
         <source>Files</source>
         <translation>Dateien</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5378"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5380"/>
         <source>Path:</source>
         <translation>Pfad:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5382"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5384"/>
         <source>Files:</source>
         <translation>Dateien:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5403"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5405"/>
         <source>X-Plane</source>
         <translation>X-Plane</translation>
     </message>
@@ -24258,7 +24271,7 @@ kHz/MHz</translation>
         <translation type="vanished">X-Plane Scenery Gateway</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5451"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5453"/>
         <source>SkyVector</source>
         <translation>SkyVector</translation>
     </message>
@@ -24271,13 +24284,13 @@ kHz/MHz</translation>
         <translation type="vanished">)</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5750"/>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5847"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5752"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5849"/>
         <source>:</source>
         <translation>:</translation>
     </message>
     <message>
-        <location filename="../src/common/htmlinfobuilder.cpp" line="5750"/>
+        <location filename="../src/common/htmlinfobuilder.cpp" line="5752"/>
         <source> METAR:</source>
         <translation> METAR:</translation>
     </message>
@@ -35045,6 +35058,19 @@ Die standardmäßige X-Plane Winddatei aus dem X-Plane Basispfad wird verwendet,
         <translation>&amp;Winddatei:</translation>
     </message>
     <message>
+        <location filename="../src/options/optionsdialog.ui" line="8570"/>
+        <source>Any airport found outside of the default simulator directories will be considered an add-on.
+You can use this list to modify this behavior.
+Airports listed in these directories or their respective subdirectories will not be considered add-ons.
+This applies to all flight simulators, including FSX, Prepar3D, MSFS 2020, and X-Plane.
+You will need to reload the scenery library for the changes to take effect.</source>
+        <translation>Jeder Flugplatz, der sich außerhalb der Standardverzeichnisse des Simulators befindet, wird als Add-on betrachtet.
+Mithilfe dieser Liste können Sie dieses Verhalten ändern.
+Flugplätze, die in diesen Verzeichnissen oder deren jeweiligen Unterverzeichnissen aufgeführt sind, werden nicht als Add-ons betrachtet.
+Dies gilt für alle Flugsimulatoren, einschließlich FSX, Prepar3D, MSFS 2020 und X-Plane.
+Damit die Änderungen wirksam werden, müssen Sie die Szeneriebibliothek neu laden.</translation>
+    </message>
+    <message>
         <location filename="../src/options/optionsdialog.ui" line="9232"/>
         <source>User Agent for Online Map Tile Services</source>
         <translation>Benutzeragent für Online-Kartendienste</translation>
@@ -35320,6 +35346,11 @@ Wenn das Feld leer ist, wird der Standardpfad zur Wetterdatei von Active Sky ver
         <location filename="../src/options/optionsdialog.ui" line="7749"/>
         <source>No &quot;current_wx_snapshot.txt&quot; selected. Using default.</source>
         <translation>Keine &quot;current_wx_snapshot.txt&quot; Datei ausgewählt. Verwende Standard.</translation>
+    </message>
+    <message>
+        <location filename="../src/options/optionsdialog.ui" line="7907"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Little Navmap fetches data from online networks using an interval of 15 to 180 seconds depending on settings and network.&lt;/p&gt;&lt;p&gt;The program also fetches AI or multiplayer aircraft from the simulator which are updated several times a second. These aircraft are injected into the simulator by the various online clients, so they are visible there. Therefore, the user aircraft and other multiplayer aircraft can appear duplicated on the map.&lt;/p&gt;&lt;p&gt;Little Navmap tries to remove these duplicates by matching the aircraft position, altitude and more parameters if this option is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Little Navmap holt sich Daten aus Online-Netzwerken in einem Intervall von 15 bis 180 Sekunden, je nach Einstellungen und Netzwerk.&lt;/p&gt;&lt;p&gt;Das Programm holt sich auch KI- oder Mehrspielerflugzeuge aus dem Simulator, die mehrmals pro Sekunde aktualisiert werden. Diese Flugzeuge werden von den verschiedenen Online-Clients in den Simulator injiziert, so dass sie dort sichtbar sind. Daher können das Nutzerflugzeug und andere Mehrspielerflugzeuge doppelt auf der Karte erscheinen.&lt;/p&gt;&lt;p&gt;Little Navmap versucht, diese Duplikate zu entfernen, indem es die Flugzeugposition, die Höhe und weitere Parameter abgleicht, wenn diese Einstellung aktiviert ist.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8305"/>
@@ -35715,9 +35746,8 @@ CRUISEALT: Reiseflughöhe</translation>
         <translation>&amp;Eigener</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="7907"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Little Navmap fetches data from online networks using an interval of 15 to 180 seconds depending on settings and network.&lt;/p&gt;&lt;p&gt;The program also fetches AI or multiplayer aircraft from the simulator which are updated several times a second. These aircraft are injected into the simulator by the various online clients so they are visible there. Therefore, the user aircraft and other multiplayer aircraft can appear duplicated on the map.&lt;/p&gt;&lt;p&gt;Little Navmap tries to remove these duplicates by matching the aircraft position, altitude and more parameters if this option is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Little Navmap holt sich Daten aus Online-Netzwerken in einem Intervall von 15 bis 180 Sekunden, je nach Einstellungen und Netzwerk.&lt;/p&gt;&lt;p&gt;Das Programm holt sich auch KI- oder Mehrspielerflugzeuge aus dem Simulator, die mehrmals pro Sekunde aktualisiert werden. Diese Flugzeuge werden von den verschiedenen Online-Clients in den Simulator injiziert, so dass sie dort sichtbar sind. Daher können das Nutzerflugzeug und andere Mehrspielerflugzeuge doppelt auf der Karte erscheinen.&lt;/p&gt;&lt;p&gt;Little Navmap versucht, diese Duplikate zu entfernen, indem es die Flugzeugposition, die Höhe und weitere Parameter abgleicht, wenn diese Einstellung aktiviert ist.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Little Navmap holt sich Daten aus Online-Netzwerken in einem Intervall von 15 bis 180 Sekunden, je nach Einstellungen und Netzwerk.&lt;/p&gt;&lt;p&gt;Das Programm holt sich auch KI- oder Mehrspielerflugzeuge aus dem Simulator, die mehrmals pro Sekunde aktualisiert werden. Diese Flugzeuge werden von den verschiedenen Online-Clients in den Simulator injiziert, so dass sie dort sichtbar sind. Daher können das Nutzerflugzeug und andere Mehrspielerflugzeuge doppelt auf der Karte erscheinen.&lt;/p&gt;&lt;p&gt;Little Navmap versucht, diese Duplikate zu entfernen, indem es die Flugzeugposition, die Höhe und weitere Parameter abgleicht, wenn diese Einstellung aktiviert ist.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7910"/>
@@ -35816,6 +35846,42 @@ Dies ändern, wenn beim Betrieb des Servers eine Fehlermeldung, wie &quot;Adress
         <location filename="../src/options/optionsdialog.ui" line="8292"/>
         <source>&amp;Port number:</source>
         <translation>&amp;Portnummer:</translation>
+    </message>
+    <message>
+        <location filename="../src/options/optionsdialog.ui" line="8460"/>
+        <source>All directories including sub-directories and files in this list will be omitted when loading the scenery library into the Little Navmap database.
+You can also use this list to speed up database loading if you exclude directories that do not contain airports or navaids.
+These paths apply to all Flight Simulators (FSX, Prepar3D, MSFS and X-Plane).
+You have to reload the scenery library, so that the changes take effect.</source>
+        <translation>Alle Verzeichnisse inklusive der Unterverzeichnisse sowie Dateien in dieser Liste werden beim Laden der Szeneriebibliothek in die Little Navmap Datenbank ausgelassen.
+Sie können das Laden der Datenbank beschleunigen, wenn sie zu dieser Liste Verzeichnisse hinzufügen, die keine Flugplätze oder Navigationshilfen enthalten.
+Diese Pfade treffen auf alle Flugsimulatoren (FSX, P3D, MSFS und X-Plane) zu.
+Sie müssen die Szeneriebibliothek neu laden, damit die Änderungen aktiv werden.</translation>
+    </message>
+    <message>
+        <source>All airports found outside the default &quot;scenery&quot; directory will be considered add-ons.
+You can use this list to modify this behavior.
+Any airports found in these directories and their sub-directories will not be considered add-ons.
+These paths apply to all Flight Simulators  (FSX, Prepar3D, MSFS and X-Plane).
+You have to reload the scenery library, so that the changes take effect.</source>
+        <translation type="obsolete">Alle Flugplätze die außerhalb des Standard &quot;scenery&quot; Verzeichnisses gefunden werden, werden als Add-ons behandelt.
+Sie können diese Liste benutzen, um dieses Verhalten zu ändern.
+Alle Flugplätze in diesen Verzeichnissen und ihren Unterverzeichnissen werden nicht wie Add-Ons behandelt.
+Diese Pfade treffen auf alle Flugsimulatoren (FSX, P3D, MSFS und X-Plane) zu.
+Sie müssen die Szeneriebibliothek neu laden, damit die Änderungen aktiv werden.</translation>
+    </message>
+    <message>
+        <location filename="../src/options/optionsdialog.ui" line="8677"/>
+        <source>All add-ons in this list will be included in the scenery library when the Little Navmap 
+database is loaded, regardless of whether they are included the simulator or not.
+These paths apply to all Flight Simulators like MSFS (extending the directory &quot;Community&quot;) and 
+X-Plane (extending the directory &quot;Custom Scenery&quot;). Note that these entries are always read last.
+You have to reload the scenery library, so that the changes take effect.</source>
+        <translation>Alle Add-ons in dieser Liste werden in die Szeneriebibliothek aufgenommen, wenn die Little Navmap 
+Datenbank geladen wird, unabhängig davon, ob sie im Simulator enthalten sind oder nicht.
+Diese Pfade gelten für alle Flugsimulatoren wie MSFS 2020 (Erweiterung des Verzeichnisses &quot;Community&quot;) und 
+X-Plane (Erweiterung des Verzeichnisses &quot;Custom Scenery&quot;). Beachten Sie, dass diese Einträge immer zuletzt gelesen werden.
+Sie müssen die Szeneriebibliothek neu laden, damit die Änderungen wirksam werden.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9272"/>
@@ -36032,12 +36098,11 @@ Die Offline-Datenquellen haben viele Fehler.</translation>
         <translation>Verzeichnisse oder Dateien der Szenerie-Bibliothek, die nicht geladen werden</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="8460"/>
         <source>All directories including sub-directories and files in this list will be omitted when loading the scenery library into the Little Navmap database.
 You can also use this list to speed up database loading if you exclude directories that do not contain airports or navaids.
 These paths apply to all Flight Simulators (FSX, Prepar3D, MSFS and X-Plane).
 You have to reload the scenery library so that the changes take effect.</source>
-        <translation>Alle Verzeichnisse inklusive der Unterverzeichnisse sowie Dateien in dieser Liste werden beim Laden der Szeneriebibliothek in die Little Navmap Datenbank ausgelassen.
+        <translation type="vanished">Alle Verzeichnisse inklusive der Unterverzeichnisse sowie Dateien in dieser Liste werden beim Laden der Szeneriebibliothek in die Little Navmap Datenbank ausgelassen.
 Sie können das Laden der Datenbank beschleunigen, wenn sie zu dieser Liste Verzeichnisse hinzufügen, die keine Flugplätze oder Navigationshilfen enthalten.
 Diese Pfade treffen auf alle Flugsimulatoren (FSX, P3D, MSFS und X-Plane) zu.
 Sie müssen die Szeneriebibliothek neu laden, damit die Änderungen aktiv werden.</translation>
@@ -36065,13 +36130,12 @@ Sie müssen die Szeneriebibliothek neu laden, damit die Änderungen aktiv werden
         <translation>Szeneriebibliotheksverzeichnisse, die von der Add-on-Erkennung ausgeschlossen werden</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="8570"/>
         <source>All airports found outside the default &quot;scenery&quot; directory will be considered add-ons.
 You can use this list to modify this behavior.
 Any airports found in these directories and their sub-directories will not be considered add-ons.
 These paths apply to all Flight Simulators  (FSX, Prepar3D, MSFS and X-Plane).
 You have to reload the scenery library so that the changes take effect.</source>
-        <translation>Alle Flugplätze die außerhalb des Standard &quot;scenery&quot; Verzeichnisses gefunden werden, werden als Add-ons behandelt.
+        <translation type="vanished">Alle Flugplätze die außerhalb des Standard &quot;scenery&quot; Verzeichnisses gefunden werden, werden als Add-ons behandelt.
 Sie können diese Liste benutzen, um dieses Verhalten zu ändern.
 Alle Flugplätze in diesen Verzeichnissen und ihren Unterverzeichnissen werden nicht wie Add-Ons behandelt.
 Diese Pfade treffen auf alle Flugsimulatoren (FSX, P3D, MSFS und X-Plane) zu.
@@ -36093,13 +36157,12 @@ Sie müssen die Szeneriebibliothek neu laden, damit die Änderungen aktiv werden
         <translation>Szeneriebibliotheksverzeichnisse, die beim Laden eingeschlossen werden</translation>
     </message>
     <message>
-        <location filename="../src/options/optionsdialog.ui" line="8677"/>
         <source>All add-ons in this list will be included in the scenery library when the Little Navmap 
 database is loaded, regardless of whether they are included the simulator or not.
 These paths apply to all Flight Simulators like MSFS (extending the directory &quot;Community&quot;) and 
 X-Plane (extending the directory &quot;Custom Scenery&quot;). Note that these entries are always read last.
 You have to reload the scenery library so that the changes take effect.</source>
-        <translation>Alle Add-ons in dieser Liste werden in die Szeneriebibliothek aufgenommen, wenn die Little Navmap 
+        <translation type="vanished">Alle Add-ons in dieser Liste werden in die Szeneriebibliothek aufgenommen, wenn die Little Navmap 
 Datenbank geladen wird, unabhängig davon, ob sie im Simulator enthalten sind oder nicht.
 Diese Pfade gelten für alle Flugsimulatoren wie MSFS (Erweiterung des Verzeichnisses &quot;Community&quot;) und 
 X-Plane (Erweiterung des Verzeichnisses &quot;Custom Scenery&quot;). Beachten Sie, dass diese Einträge immer zuletzt gelesen werden.
@@ -38041,116 +38104,116 @@ Die Spaltenreihenfolge im Druck entspricht der Reihenfolge in der Flugplantabell
 <context>
     <name>ProcedureQuery</name>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="1791"/>
-        <location filename="../src/query/procedurequery.cpp" line="1791"/>
-        <location filename="../src/query/procedurequery.cpp" line="2033"/>
-        <location filename="../src/query/procedurequery.cpp" line="2051"/>
-        <location filename="../src/query/procedurequery.cpp" line="2051"/>
-        <location filename="../src/query/procedurequery.cpp" line="2097"/>
-        <location filename="../src/query/procedurequery.cpp" line="2097"/>
-        <location filename="../src/query/procedurequery.cpp" line="2217"/>
+        <location filename="../src/query/procedurequery.cpp" line="1826"/>
+        <location filename="../src/query/procedurequery.cpp" line="1826"/>
+        <location filename="../src/query/procedurequery.cpp" line="2073"/>
+        <location filename="../src/query/procedurequery.cpp" line="2091"/>
+        <location filename="../src/query/procedurequery.cpp" line="2091"/>
+        <location filename="../src/query/procedurequery.cpp" line="2137"/>
+        <location filename="../src/query/procedurequery.cpp" line="2137"/>
+        <location filename="../src/query/procedurequery.cpp" line="2257"/>
         <source>/</source>
         <translation>/</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="2052"/>
-        <location filename="../src/query/procedurequery.cpp" line="2098"/>
+        <location filename="../src/query/procedurequery.cpp" line="2092"/>
+        <location filename="../src/query/procedurequery.cpp" line="2138"/>
         <source>°M</source>
         <translation>°M</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="1794"/>
+        <location filename="../src/query/procedurequery.cpp" line="1829"/>
         <source>DME %1</source>
         <translation>DME %1</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="1915"/>
-        <location filename="../src/query/procedurequery.cpp" line="2214"/>
-        <location filename="../src/query/procedurequery.cpp" line="2226"/>
-        <location filename="../src/query/procedurequery.cpp" line="2235"/>
-        <location filename="../src/query/procedurequery.cpp" line="2251"/>
+        <location filename="../src/query/procedurequery.cpp" line="1950"/>
+        <location filename="../src/query/procedurequery.cpp" line="2254"/>
+        <location filename="../src/query/procedurequery.cpp" line="2266"/>
+        <location filename="../src/query/procedurequery.cpp" line="2275"/>
+        <location filename="../src/query/procedurequery.cpp" line="2291"/>
         <source>Intercept</source>
         <translation>Anschneiden</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="1915"/>
+        <location filename="../src/query/procedurequery.cpp" line="1950"/>
         <source>Course to Fix</source>
         <translation>Kurs zu Wegpunkt</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="1982"/>
-        <location filename="../src/query/procedurequery.cpp" line="2130"/>
+        <location filename="../src/query/procedurequery.cpp" line="2022"/>
+        <location filename="../src/query/procedurequery.cpp" line="2170"/>
         <source>Altitude</source>
         <translation>Höhe</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="2052"/>
-        <location filename="../src/query/procedurequery.cpp" line="2098"/>
+        <location filename="../src/query/procedurequery.cpp" line="2092"/>
+        <location filename="../src/query/procedurequery.cpp" line="2138"/>
         <source>°T</source>
         <translation>°T</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="2124"/>
-        <location filename="../src/query/procedurequery.cpp" line="2142"/>
+        <location filename="../src/query/procedurequery.cpp" line="2164"/>
+        <location filename="../src/query/procedurequery.cpp" line="2182"/>
         <source>Manual</source>
         <translation>Manuell</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="2136"/>
+        <location filename="../src/query/procedurequery.cpp" line="2176"/>
         <source>Single</source>
         <translation>Einzeln</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="2219"/>
-        <location filename="../src/query/procedurequery.cpp" line="2251"/>
+        <location filename="../src/query/procedurequery.cpp" line="2259"/>
+        <location filename="../src/query/procedurequery.cpp" line="2291"/>
         <source>Leg</source>
         <translation>Abschnitt</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="2928"/>
+        <location filename="../src/query/procedurequery.cpp" line="2968"/>
         <source>no runway</source>
         <translation>kein Runway</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="2928"/>
+        <location filename="../src/query/procedurequery.cpp" line="2968"/>
         <source>runway %1</source>
         <translation>Runway %1</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="2966"/>
+        <location filename="../src/query/procedurequery.cpp" line="3006"/>
         <source>SID %1 from %2</source>
         <translation>SID %1 von %2</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="3013"/>
-        <location filename="../src/query/procedurequery.cpp" line="3058"/>
+        <location filename="../src/query/procedurequery.cpp" line="3053"/>
+        <location filename="../src/query/procedurequery.cpp" line="3098"/>
         <source>Approach %1 to %2</source>
         <translation>Anflug %1 nach %2</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="3085"/>
+        <location filename="../src/query/procedurequery.cpp" line="3125"/>
         <source>STAR %1 to %2</source>
         <translation>STAR %1 nach %2</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="3148"/>
-        <location filename="../src/query/procedurequery.cpp" line="3165"/>
+        <location filename="../src/query/procedurequery.cpp" line="3188"/>
+        <location filename="../src/query/procedurequery.cpp" line="3205"/>
         <source>SID %1 is using an invalid runway %2</source>
         <translation>SID %1 benutzt einen ungültigen Runway %2</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="3202"/>
-        <location filename="../src/query/procedurequery.cpp" line="3219"/>
+        <location filename="../src/query/procedurequery.cpp" line="3242"/>
+        <location filename="../src/query/procedurequery.cpp" line="3259"/>
         <source>STAR %1 is using an invalid runway %2</source>
         <translation>STAR %1 benutzt einen ungültigen Runway %2</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="3242"/>
+        <location filename="../src/query/procedurequery.cpp" line="3282"/>
         <source>Procedure %1 %2 in scenery library has errors</source>
         <translation>Das Verfahren %1 %2 in der Szeneriebibliothek hat Fehler</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="3251"/>
+        <location filename="../src/query/procedurequery.cpp" line="3291"/>
         <source>Procedure not found in scenery library</source>
         <translation>Verfahren nicht in der Szeneriebibliothek gefunden</translation>
     </message>
@@ -38159,7 +38222,7 @@ Die Spaltenreihenfolge im Druck entspricht der Reihenfolge in der Flugplantabell
         <translation type="vanished">SID %1</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="2979"/>
+        <location filename="../src/query/procedurequery.cpp" line="3019"/>
         <source>SID transition %1</source>
         <translation>SID Übergang %1</translation>
     </message>
@@ -38168,7 +38231,7 @@ Die Spaltenreihenfolge im Druck entspricht der Reihenfolge in der Flugplantabell
         <translation type="vanished">Anflug %1</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="3069"/>
+        <location filename="../src/query/procedurequery.cpp" line="3109"/>
         <source>Transition %1</source>
         <translation>Übergang %1</translation>
     </message>
@@ -38177,7 +38240,7 @@ Die Spaltenreihenfolge im Druck entspricht der Reihenfolge in der Flugplantabell
         <translation type="vanished">STAR %1</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="3098"/>
+        <location filename="../src/query/procedurequery.cpp" line="3138"/>
         <source>STAR transition %1</source>
         <translation>STAR Übergang %1</translation>
     </message>
@@ -40638,6 +40701,42 @@ Die Flugplanabschnitte dürfen bei Verwendung der Online-Höhendaten nicht läng
         <translation>VORTAC</translation>
     </message>
     <message>
+        <location filename="../src/common/maptypes.cpp" line="1185"/>
+        <source>L</source>
+        <comment>Airway type</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/common/maptypes.cpp" line="1188"/>
+        <source>H</source>
+        <comment>Airway type</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/common/maptypes.cpp" line="1191"/>
+        <source>B</source>
+        <comment>Airway type</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../src/common/maptypes.cpp" line="1211"/>
+        <source>Low</source>
+        <comment>Airway type</comment>
+        <translation>Niedrig</translation>
+    </message>
+    <message>
+        <location filename="../src/common/maptypes.cpp" line="1214"/>
+        <source>High</source>
+        <comment>Airway type</comment>
+        <translation>Hoch</translation>
+    </message>
+    <message>
+        <location filename="../src/common/maptypes.cpp" line="1217"/>
+        <source>Both</source>
+        <comment>Airway type</comment>
+        <translation>Beide</translation>
+    </message>
+    <message>
         <location filename="../src/common/maptypes.cpp" line="1345"/>
         <source>DME only VORTAC</source>
         <translation>DME nur VORTAC</translation>
@@ -42918,22 +43017,19 @@ Die Flugplanabschnitte dürfen bei Verwendung der Online-Höhendaten nicht läng
         <translation>P</translation>
     </message>
     <message>
-        <location filename="../src/common/maptypes.cpp" line="1185"/>
         <source>L</source>
         <comment>Oceanic track type</comment>
-        <translation>L</translation>
+        <translation type="vanished">L</translation>
     </message>
     <message>
-        <location filename="../src/common/maptypes.cpp" line="1188"/>
         <source>H</source>
         <comment>Oceanic track type</comment>
-        <translation>H</translation>
+        <translation type="vanished">H</translation>
     </message>
     <message>
-        <location filename="../src/common/maptypes.cpp" line="1191"/>
         <source>B</source>
         <comment>Oceanic track type</comment>
-        <translation>B</translation>
+        <translation type="vanished">B</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1205"/>
@@ -42948,22 +43044,19 @@ Die Flugplanabschnitte dürfen bei Verwendung der Online-Höhendaten nicht läng
         <translation>PACOTS</translation>
     </message>
     <message>
-        <location filename="../src/common/maptypes.cpp" line="1211"/>
         <source>Low</source>
         <comment>Oceanic track system name</comment>
-        <translation>Niedrig</translation>
+        <translation type="vanished">Niedrig</translation>
     </message>
     <message>
-        <location filename="../src/common/maptypes.cpp" line="1214"/>
         <source>High</source>
         <comment>Oceanic track system name</comment>
-        <translation>Hoch</translation>
+        <translation type="vanished">Hoch</translation>
     </message>
     <message>
-        <location filename="../src/common/maptypes.cpp" line="1217"/>
         <source>Both</source>
         <comment>Oceanic track system name</comment>
-        <translation>Beide</translation>
+        <translation type="vanished">Beide</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1808"/>
@@ -44207,9 +44300,9 @@ Basiert auf der Berechnung mit dem Flugzeugleistungsprofil.</translation>
         <translation type="vanished">STAR Übergang %1</translation>
     </message>
     <message>
-        <source>&lt;p style=&apos;white-space:pre&apos;&gt;is a free open source flight planner, navigation tool, moving map,&lt;br/&gt;airport search and airport information system&lt;br/&gt;for X-Plane 11, Flight Simulator X, Prepar3D and Microsoft Flight Simulator 2020.&lt;/p&gt;&lt;p&gt;&lt;b&gt;If you would like to show your appreciation you can donate&amp;nbsp;&lt;a href=&quot;%1&quot;&gt;here&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This software is licensed under &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; or any later version.&lt;/p&gt;&lt;p&gt;The source code for this application is available at &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;More about my projects at &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2025 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</source>
-        <oldsource>&lt;p style=&apos;white-space:pre&apos;&gt;is a free open source flight planner, navigation tool, moving map,&lt;br/&gt;airport search and airport information system&lt;br/&gt;for X-Plane 11, Flight Simulator X, Prepar3D and Microsoft Flight Simulator 2020.&lt;/p&gt;&lt;p&gt;&lt;b&gt;If you would like to show your appreciation you can donate&amp;nbsp;&lt;a href=&quot;%1&quot;&gt;here&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This software is licensed under &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; or any later version.&lt;/p&gt;&lt;p&gt;The source code for this application is available at &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;More about my projects at &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2025 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</oldsource>
-        <translation type="vanished">&lt;p style=&apos;white-space:pre&apos;&gt;ist ein freier quelloffener Flugplaner, Navigationswerkzeug, Karte, Flugplatzsuch- und Informationssystem&lt;br/&gt;für X-Plane 11, Flight Simulator X, Prepar3D und Microsoft Flight Simulator 2020.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Wenn Sie ihre Dankbarkeit zeigen wollen, können Sie &amp;nbsp;&lt;a href=&quot;%1&quot;&gt;hier&lt;/a&gt; spenden.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Diese Software ist unter der &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; oder einer höheren Version lizensiert.&lt;/p&gt;&lt;p&gt;Der Quellcode für dieses Programm ist auf &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt; verfügbar.&lt;/p&gt;&lt;p&gt;Mehr über meine Projekte auf &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2025 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</translation>
+        <source>&lt;p style=&apos;white-space:pre&apos;&gt;is a free open source flight planner, navigation tool, moving map,&lt;br/&gt;airport search and airport information system&lt;br/&gt;for X-Plane 11, Flight Simulator X, Prepar3D and Microsoft Flight Simulator 2020.&lt;/p&gt;&lt;p&gt;&lt;b&gt;If you would like to show your appreciation you can donate&amp;nbsp;&lt;a href=&quot;%1&quot;&gt;here&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This software is licensed under &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; or any later version.&lt;/p&gt;&lt;p&gt;The source code for this application is available at &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;More about my projects at &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2027 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</source>
+        <oldsource>&lt;p style=&apos;white-space:pre&apos;&gt;is a free open source flight planner, navigation tool, moving map,&lt;br/&gt;airport search and airport information system&lt;br/&gt;for X-Plane 11, Flight Simulator X, Prepar3D and Microsoft Flight Simulator 2020.&lt;/p&gt;&lt;p&gt;&lt;b&gt;If you would like to show your appreciation you can donate&amp;nbsp;&lt;a href=&quot;%1&quot;&gt;here&lt;/a&gt;.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This software is licensed under &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; or any later version.&lt;/p&gt;&lt;p&gt;The source code for this application is available at &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;More about my projects at &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2027 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</oldsource>
+        <translation type="vanished">&lt;p style=&apos;white-space:pre&apos;&gt;ist ein freier quelloffener Flugplaner, Navigationswerkzeug, Karte, Flugplatzsuch- und Informationssystem&lt;br/&gt;für X-Plane 11, Flight Simulator X, Prepar3D und Microsoft Flight Simulator 2020.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Wenn Sie ihre Dankbarkeit zeigen wollen, können Sie &amp;nbsp;&lt;a href=&quot;%1&quot;&gt;hier&lt;/a&gt; spenden.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Diese Software ist unter der &lt;a href=&quot;http://www.gnu.org/licenses/gpl-3.0&quot;&gt;GPL3&lt;/a&gt; oder einer höheren Version lizensiert.&lt;/p&gt;&lt;p&gt;Der Quellcode für dieses Programm ist auf &lt;a href=&quot;https://github.com/albar965&quot;&gt;GitHub&lt;/a&gt; verfügbar.&lt;/p&gt;&lt;p&gt;Mehr über meine Projekte auf &lt;a href=&quot;https://www.littlenavmap.org&quot;&gt;www.littlenavmap.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Copyright 2015-2027 Alexander Barthel&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;p&gt;Error initializing SSL subsystem.&lt;/p&gt;&lt;p&gt;The program will not be able to use encrypted network connections&lt;br/&gt;(i.e. HTTPS) that are needed to check for updates or&lt;br/&gt;to load online maps.&lt;/p&gt;</source>
@@ -44300,8 +44393,8 @@ Basiert auf der Berechnung mit dem Flugzeugleistungsprofil.</translation>
         <translation>Fehler beim Lesen der Multiexport-Konfiguration: Ungültige Version. Inkompatible Multiexport-Konfiguration.</translation>
     </message>
     <message>
-        <location filename="../src/query/procedurequery.cpp" line="2764"/>
-        <location filename="../src/query/procedurequery.cpp" line="2860"/>
+        <location filename="../src/query/procedurequery.cpp" line="2804"/>
+        <location filename="../src/query/procedurequery.cpp" line="2900"/>
         <source>RW%1+%2</source>
         <translation>RW%1+%2</translation>
     </message>
@@ -44472,8 +44565,12 @@ und die Einstellungen wie oben angegeben verwenden.</translation>
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="235"/>
+        <source>Leave the label field as it is, so that the name is assigned automatically based on the airport or navigation aid at the range ring center.</source>
+        <translation>Lassen Sie das Feld &quot;Beschriftung&quot; unverändert, damit der Name automatisch anhand des Flugplatzes oder der Navigationshilfe im Mittelpunkt des Distanzkreises zugewiesen wird.</translation>
+    </message>
+    <message>
         <source>Leave the label field blank so that the name is automatically assigned based on airports or navigation aids at the range ring center.</source>
-        <translation>Das Beschriftungsfeld leer lassen, damit der Name automatisch anhand der Flugplätze oder Navigationshilfen im Mittelpunkt des Distanzkreises zugewiesen wird.</translation>
+        <translation type="vanished">Das Beschriftungsfeld leer lassen, damit der Name automatisch anhand der Flugplätze oder Navigationshilfen im Mittelpunkt des Distanzkreises zugewiesen wird.</translation>
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="214"/>

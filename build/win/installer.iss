@@ -1,5 +1,5 @@
 ﻿; =====================================================================================================
-; Copyright 2015-2025 Alexander Barthel alex@littlenavmap.org
+; Copyright 2015-2027 Alexander Barthel alex@littlenavmap.org
 ;
 ; Inno Setup installer script https://jrsoftware.org/isinfo.php
 ; Help at https://jrsoftware.org/ishelp/

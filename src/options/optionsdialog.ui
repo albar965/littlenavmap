@@ -8567,11 +8567,11 @@ You have to reload the scenery library, so that the changes take effect.</string
                   </sizepolicy>
                  </property>
                  <property name="toolTip">
-                  <string>All airports found outside the default &quot;scenery&quot; directory will be considered add-ons.
+                  <string>Any airport found outside of the default simulator directories will be considered an add-on.
 You can use this list to modify this behavior.
-Any airports found in these directories and their sub-directories will not be considered add-ons.
-These paths apply to all Flight Simulators  (FSX, Prepar3D, MSFS and X-Plane).
-You have to reload the scenery library, so that the changes take effect.</string>
+Airports listed in these directories or their respective subdirectories will not be considered add-ons.
+This applies to all flight simulators, including FSX, Prepar3D, MSFS 2020, and X-Plane.
+You will need to reload the scenery library for the changes to take effect.</string>
                  </property>
                  <property name="editTriggers">
                   <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
