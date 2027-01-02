@@ -51942,37 +51942,37 @@ Riduci i dettagli della mappa nel menu &quot;Visualizzazione&quot;.</translation
 <context>
     <name>StyleHandler</name>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="394"/>
+        <location filename="../src/gui/stylehandler.cpp" line="360"/>
         <source>&amp;Select automatically</source>
         <translation>&amp;Seleziona Automaticamente</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="397"/>
+        <location filename="../src/gui/stylehandler.cpp" line="363"/>
         <source>Switch user interface style based on system settings</source>
         <translation>Cambia lo stile dell&apos;interfaccia utente in base alle impostazioni di sistema</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="411"/>
+        <location filename="../src/gui/stylehandler.cpp" line="377"/>
         <source>Switch user interface style to &quot;%1&quot;</source>
         <translation>Cambia stile interfaccia utente in &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="416"/>
+        <location filename="../src/gui/stylehandler.cpp" line="382"/>
         <source>Shift+F2</source>
         <translation>Shift+F2</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="421"/>
+        <location filename="../src/gui/stylehandler.cpp" line="387"/>
         <source>Shift+F3</source>
         <translation>Shift+F3</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="467"/>
+        <location filename="../src/gui/stylehandler.cpp" line="433"/>
         <source>Applying style ...</source>
         <translation>Applicazione dello stile ...</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="488"/>
+        <location filename="../src/gui/stylehandler.cpp" line="454"/>
         <source>Applying style ... </source>
         <translation>Applicazione dello stile ... </translation>
     </message>

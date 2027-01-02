@@ -52274,37 +52274,37 @@ Kartendetails im Menü &quot;Ansicht&quot; reduzieren.</translation>
 <context>
     <name>StyleHandler</name>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="394"/>
+        <location filename="../src/gui/stylehandler.cpp" line="360"/>
         <source>&amp;Select automatically</source>
         <translation>&amp;Automatisch auswählen</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="397"/>
+        <location filename="../src/gui/stylehandler.cpp" line="363"/>
         <source>Switch user interface style based on system settings</source>
         <translation>Benutzeroberflächenstil basierend auf den Systemeinstellungen umschalten</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="411"/>
+        <location filename="../src/gui/stylehandler.cpp" line="377"/>
         <source>Switch user interface style to &quot;%1&quot;</source>
         <translation>Stil für Benutzeroberfläche zu &quot;%1&quot; wechseln</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="416"/>
+        <location filename="../src/gui/stylehandler.cpp" line="382"/>
         <source>Shift+F2</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="421"/>
+        <location filename="../src/gui/stylehandler.cpp" line="387"/>
         <source>Shift+F3</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="467"/>
+        <location filename="../src/gui/stylehandler.cpp" line="433"/>
         <source>Applying style ...</source>
         <translation>Stil anwenden ...</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="488"/>
+        <location filename="../src/gui/stylehandler.cpp" line="454"/>
         <source>Applying style ... </source>
         <translation>Stil anwenden ... </translation>
     </message>

@@ -79,7 +79,7 @@ Save changes?</source>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="310"/>
         <source>Do not &amp;show this dialog again.</source>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/perf/aircraftperfcontroller.cpp" line="650"/>
@@ -2792,7 +2792,7 @@ You have to restart %1 to resume.</oldsource>
         <location filename="../src/connect/connectclient.cpp" line="909"/>
         <source>Do not &amp;show this dialog again.</source>
         <oldsource>Do &amp;not show this dialog again.</oldsource>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/connect/connectclient.cpp" line="914"/>
@@ -3058,7 +3058,7 @@ Will retry to connect if &quot;Connect automatically&quot; is checked.</source>
     <message>
         <location filename="../src/connect/connectdialog.cpp" line="90"/>
         <source>Close the dialog without changing the current connection status.</source>
-        <translation>Закрыть диалог, не меняя текущее состояние подключения.</translation>
+        <translation>Закрыть окно, не меняя текущее состояние подключения.</translation>
     </message>
     <message>
         <location filename="../src/connect/connectdialog.cpp" line="152"/>
@@ -3324,7 +3324,7 @@ Formats above have to be given exactly as shown in the examples.</source>
         <location filename="../src/route/customproceduredialog.ui" line="273"/>
         <source>&amp;Do not show this dialog again and select the airport automatically.
 You can still select a runway from the context menu after adding the departure or destination.</source>
-        <translation>&amp;Больше не показывать этот диалог и выбирать аэропорт автоматически.
+        <translation>&amp;Больше не показывать это окно и выбирать аэропорт автоматически.
 ВПП всё равно можно выбрать в контекстном меню после добавления пункта вылета или назначения.</translation>
     </message>
     <message>
@@ -3964,12 +3964,12 @@ Note that the loading process can take a while. Expect %1 to %2 minutes.In the m
         <location filename="../src/db/databasemanager.cpp" line="2083"/>
         <source>A navdata update was found in your MSFS scenery library but no update has been installed in %1.&lt;br/&gt;Quit the program and install the navdata update in %1 using the Navigraph FMS Data Manager to fix this.&lt;/p&gt;</source>
         <comment>Keep instructions in sync with translated menus and shortcuts</comment>
-        <translation type="unfinished"></translation>
+        <translation>В библиотеке сцен MSFS найдено обновление навданных, но в %1 оно не установлено.&lt;br/&gt;Чтобы исправить это, закройте программу и установите обновление навданных в %1 с помощью Navigraph FMS Data Manager.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="2107"/>
         <source>&lt;p&gt;%1&lt;/p&gt;&lt;p&gt;It is advised to reload the scenery library database after each Little Navmap update, after installing new add-on scenery or after a flight simulator update to enable new features or benefit from bug fixes.&lt;/p&gt;&lt;p&gt;You can do this in menu &quot;Scenery Library&quot; -&gt; &quot;Load Scenery Library&quot;.&lt;/p&gt;&lt;p&gt;Open the &quot;Load Scenery Library&quot; dialog window now?&lt;/p&gt;</source>
-        <translation>&lt;p&gt;%1&lt;/p&gt;&lt;p&gt;Рекомендуется перезагружать базу библиотеки сцен после каждого обновления Little Navmap, после установки новых сцен-дополнений или обновления авиасимулятора, чтобы получить новые возможности и исправления ошибок.&lt;/p&gt;&lt;p&gt;Это можно сделать через меню &quot;Библиотека сцен&quot; -&gt; &quot;Загрузить библиотеку сцен&quot;.&lt;/p&gt;&lt;p&gt;Открыть диалог &quot;Загрузить библиотеку сцен&quot; сейчас?&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;%1&lt;/p&gt;&lt;p&gt;Рекомендуется перезагружать базу библиотеки сцен после каждого обновления Little Navmap, после установки новых сцен-дополнений или обновления авиасимулятора, чтобы получить новые возможности и исправления ошибок.&lt;/p&gt;&lt;p&gt;Это можно сделать через меню &quot;Библиотека сцен&quot; -&gt; &quot;Загрузить библиотеку сцен&quot;.&lt;/p&gt;&lt;p&gt;Открыть окно &quot;Загрузить библиотеку сцен&quot; сейчас?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1522"/>
@@ -3980,7 +3980,7 @@ Note that the loading process can take a while. Expect %1 to %2 minutes.In the m
     <message>
         <location filename="../src/db/databasemanager.cpp" line="826"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;The scenery mode &quot;%1&quot; ignores all airports of the simulator.&lt;p/&gt;&lt;p&gt;Airport information is limited in this mode.&lt;br/&gt;This means that aprons, taxiways, parking positions, runway surface information and other information is not available.&lt;br/&gt;Smaller airports might be missing and runway layout might not match the runway layout in the simulator.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Normally you should not use this mode.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Really switch to mode &quot;%1&quot; now?&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;Click here for more information in the Little Navmap online manual&lt;/a&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Режим сцен &quot;%1&quot; игнорирует все аэропорты симулятора.&lt;p/&gt;&lt;p&gt;Информация об аэропортах в этом режиме ограничена.&lt;br/&gt;Перроны, рулёжные дорожки, места стоянки, сведения о покрытии ВПП и прочее недоступны.&lt;br/&gt;Небольшие аэропорты могут отсутствовать, а схема ВПП может не совпадать со схемой в симуляторе.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Обычно этот режим использовать не следует.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Действительно переключиться в режим &quot;%1&quot; сейчас?&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;Нажмите здесь для подробностей в онлайн-руководстве Little Navmap&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1441"/>
@@ -3992,7 +3992,7 @@ Note that the loading process can take a while. Expect %1 to %2 minutes.In the m
         <location filename="../src/db/databasemanager.cpp" line="1457"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;The AIRAC cycle %1 of the Little Navmap navigation data is newer than the simulator cycle %2.&lt;/p&gt;&lt;p&gt;Update the X-Plane navdata to use the same cycle as the Little Navmap navdata and reload the scenery library to fix this.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can change this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Use Navigraph for Navaids and Procedures&quot;.&lt;/p&gt;&lt;p&gt;Correct the scenery library mode now?&lt;/p&gt;</source>
         <comment>Sync texts with menu items</comment>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Цикл AIRAC %1 навданных Little Navmap новее цикла симулятора %2.&lt;/p&gt;&lt;p&gt;Чтобы исправить, обновите навданные X-Plane до того же цикла, что и навданные Little Navmap, и перезагрузите библиотеку сцен.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Это можно изменить вручную в меню&lt;br/&gt;&quot;Библиотека сцен&quot; -&gt; &quot;Navigraph&quot; -&gt; &quot;Использовать Navigraph для радионавигации и схем&quot;.&lt;/p&gt;&lt;p&gt;Исправить режим библиотеки сцен сейчас?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1473"/>
@@ -4115,12 +4115,12 @@ You will not see user aircraft updates while loading.</oldsource>
         <location filename="../src/db/databasemanager.cpp" line="1364"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;A navdata update was found in your MSFS scenery library but no updatehas been installed in %1.&lt;br/&gt;Quit %1 and install the navdata update using the Navigraph FMS Data Manager in %1 to fix this.&lt;/p&gt;</source>
         <comment>Keep instructions in sync with translated menus and shortcuts</comment>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;В библиотеке сцен MSFS найдено обновление навданных, но в %1 оно не установлено.&lt;br/&gt;Чтобы исправить это, закройте %1 и установите обновление навданных в %1 с помощью Navigraph FMS Data Manager.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1556"/>
         <source>&lt;p&gt;Click &quot;Reset paths&quot; in the dialog &quot;Load Scenery Library&quot; for a possible fix.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Попробуйте нажать &quot;Сбросить пути&quot; в диалоге &quot;Загрузить библиотеку сцен&quot;.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Попробуйте нажать &quot;Сбросить пути&quot; в окне &quot;Загрузить библиотеку сцен&quot;.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="1561"/>
@@ -4172,7 +4172,7 @@ You will not see user aircraft updates while loading.</oldsource>
         <location filename="../src/db/databasemanager.cpp" line="2062"/>
         <source>&lt;p&gt;The currently selected scenery database for the simulator is empty.&lt;/p&gt;&lt;p&gt;Showing Navigraph database with AIRAC cycle %1.&lt;/p&gt;&lt;p&gt;Go to: Main menu -&amp;gt; &quot;Scenery Library&quot; -&amp;gt; &quot;Load Scenery Library&quot; or press &lt;code&gt;Ctrl+Shift+L&lt;/code&gt;.&lt;br/&gt;Then select a simulator and press &quot;Load&quot;.&lt;/p&gt;&lt;p&gt;Open the &quot;Load Scenery Library&quot; dialog window now?&lt;/p&gt;</source>
         <comment>Keep instructions in sync with translated menus and shortcuts</comment>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Выбранная база сцен симулятора пуста.&lt;/p&gt;&lt;p&gt;Показывается база Navigraph с циклом AIRAC %1.&lt;/p&gt;&lt;p&gt;Откройте: главное меню -&amp;gt; &quot;Библиотека сцен&quot; -&amp;gt; &quot;Загрузить библиотеку сцен&quot; или нажмите &lt;code&gt;Ctrl+Shift+L&lt;/code&gt;.&lt;br/&gt;Затем выберите симулятор и нажмите &quot;Загрузить&quot;.&lt;/p&gt;&lt;p&gt;Открыть окно &quot;Загрузить библиотеку сцен&quot; сейчас?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="2094"/>
@@ -4247,7 +4247,7 @@ You will not see user aircraft updates while loading.</oldsource>
         <location filename="../src/db/databasemanager.cpp" line="2116"/>
         <source>Do not &amp;show this dialog again.</source>
         <oldsource>Do &amp;not show this dialog again.</oldsource>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/db/databasemanager.cpp" line="864"/>
@@ -4305,7 +4305,7 @@ You will not see user aircraft updates while loading.</oldsource>
     <message>
         <location filename="../src/db/databaseprogressdialog.ui" line="6"/>
         <source>Dialog</source>
-        <translation>Диалог</translation>
+        <translation>Диалоговое окно</translation>
     </message>
     <message>
         <location filename="../src/db/databaseprogressdialog.cpp" line="36"/>
@@ -4489,7 +4489,7 @@ You will not see user aircraft updates while loading.</oldsource>
     <message>
         <location filename="../src/marker/distancemarkerdialog.ui" line="33"/>
         <source>Leave the label field as it is, so that the name is assigned automatically based on the airport or navigation aid at the origin.</source>
-        <translation type="unfinished"></translation>
+        <translation>Не меняйте поле подписи, чтобы название назначалось автоматически по аэропорту или радионавигационному средству в начальной точке.</translation>
     </message>
     <message>
         <location filename="../src/marker/distancemarkerdialog.ui" line="49"/>
@@ -4521,7 +4521,7 @@ You will not see user aircraft updates while loading.</oldsource>
         <location filename="../src/marker/distancemarkerdialog.cpp" line="50"/>
         <source>&amp;Do not show this dialog when using &quot;Ctrl+Click&quot; in the map
 and use color and label as above.</source>
-        <translation>&amp;Не показывать этот диалог при &quot;Ctrl+щелчке&quot; на карте
+        <translation>&amp;Не показывать это окно при &quot;Ctrl+щелчке&quot; на карте
 и использовать указанные выше цвет и подпись.</translation>
     </message>
     <message>
@@ -4533,7 +4533,7 @@ and use color and label as above.</source>
         <location filename="../src/marker/distancemarkerdialog.cpp" line="47"/>
         <source>&amp;Do not show this dialog when using &quot;Command+Click&quot; in the map
 and use color and label as above.</source>
-        <translation>&amp;Не показывать этот диалог при &quot;Command+щелчок&quot; на карте
+        <translation>&amp;Не показывать это окно при &quot;Command+щелчок&quot; на карте
 и использовать цвет и подпись, указанные выше.</translation>
     </message>
 </context>
@@ -4554,7 +4554,7 @@ and use color and label as above.</source>
     <message>
         <location filename="../src/common/elevationprovider.cpp" line="294"/>
         <source>Do not &amp;show this dialog again.</source>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/common/elevationprovider.cpp" line="263"/>
@@ -4629,7 +4629,7 @@ and use color and label as above.</source>
         <location filename="../src/routeexport/fetchroutedialog.cpp" line="81"/>
         <source>Open flight plan in route description dialog for
 refinement or corrections.</source>
-        <translation>Открыть план полёта в диалоге описания маршрута
+        <translation>Открыть план полёта в окне описания маршрута
 для уточнения или исправлений.</translation>
     </message>
     <message>
@@ -5744,12 +5744,12 @@ hours</source>
     <message>
         <location filename="../src/logbook/logstatisticsdialog.cpp" line="546"/>
         <source>Total distance %dist%</source>
-        <translation type="unfinished"></translation>
+        <translation>Общее расстояние %dist%</translation>
     </message>
     <message>
         <location filename="../src/logbook/logstatisticsdialog.cpp" line="546"/>
         <source>Average distance %dist%</source>
-        <translation type="unfinished"></translation>
+        <translation>Среднее расстояние %dist%</translation>
     </message>
     <message>
         <source>Total distance</source>
@@ -6108,7 +6108,7 @@ Note that you can undo this change.</source>
     <message>
         <location filename="../src/logbook/logdatacontroller.cpp" line="961"/>
         <source>Do not &amp;show this dialog again.</source>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/logbook/logdatacontroller.cpp" line="992"/>
@@ -9952,7 +9952,7 @@ Altitude %alt%</source>
         <location filename="../src/gui/mainwindow.ui" line="7149"/>
         <location filename="../src/gui/mainwindow.ui" line="7152"/>
         <source>Open the options dialog</source>
-        <translation>Открыть диалог параметров</translation>
+        <translation>Открыть окно параметров</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="7155"/>
@@ -13556,7 +13556,7 @@ relation to shown airport</oldsource>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="3468"/>
         <source>Close other dialog boxes before opening preferences</source>
-        <translation>Закройте другие диалоги перед открытием параметров</translation>
+        <translation>Закройте другие окна перед открытием параметров</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="3118"/>
@@ -13891,7 +13891,7 @@ A simulator might not be able to load the flight plan.</source>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="4392"/>
         <source>&lt;p&gt;&lt;b&gt;This will reset all options, window layout, dialog layout, aircraft trail, map position history and file histories back to default and will restart %1.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Markers like range rings or traffic patterns as well as scenery, logbook and userpoint databases are not affected.&lt;/p&gt;&lt;p&gt;A copy of the settings file&lt;/p&gt;%2&amp;nbsp;(click to open)&lt;p&gt;will be created in the folder&lt;/p&gt;%3&amp;nbsp;(click to open).&lt;p&gt;This allows you to undo this change.&lt;/p&gt;&lt;p&gt;Reset and restart now?&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;Все параметры, расположение окон и диалогов, след воздушного судна, история позиций карты и история файлов будут сброшены, а %1 перезапустится.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Метки, например радиусы дальности или схемы полёта по кругу, а также базы сцен, бортового журнала и пользовательских точек не затрагиваются.&lt;/p&gt;&lt;p&gt;Копия файла настроек&lt;/p&gt;%2&amp;nbsp;(щёлкните, чтобы открыть)&lt;p&gt;будет создана в папке&lt;/p&gt;%3&amp;nbsp;(щёлкните, чтобы открыть).&lt;p&gt;Это позволит отменить изменение.&lt;/p&gt;&lt;p&gt;Сбросить и перезапустить сейчас?&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;&lt;b&gt;Все параметры, расположение окон, след воздушного судна, история позиций карты и история файлов будут сброшены, а %1 перезапустится.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Метки, например радиусы дальности или схемы полёта по кругу, а также базы сцен, бортового журнала и пользовательских точек не затрагиваются.&lt;/p&gt;&lt;p&gt;Копия файла настроек&lt;/p&gt;%2&amp;nbsp;(щёлкните, чтобы открыть)&lt;p&gt;будет создана в папке&lt;/p&gt;%3&amp;nbsp;(щёлкните, чтобы открыть).&lt;p&gt;Это позволит отменить изменение.&lt;/p&gt;&lt;p&gt;Сбросить и перезапустить сейчас?&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="4425"/>
@@ -13985,7 +13985,7 @@ Ensure that the map fills the window completely.</source>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="3511"/>
         <source>All message dialogs reset.</source>
-        <translation>Все диалоги сообщений сброшены.</translation>
+        <translation>Все окна сообщений сброшены.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="299"/>
@@ -14170,7 +14170,7 @@ Set the path to the offline elevation data in options on page &quot;Elevation Da
         <location filename="../src/gui/mainwindow.cpp" line="4304"/>
         <location filename="../src/gui/mainwindow.cpp" line="4316"/>
         <source>Do not &amp;show this dialog again.</source>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="2167"/>
@@ -14302,7 +14302,7 @@ There are changes which can be restored by using undo.</oldsource>
 button to be displayed again.
 
 Reset all messages to show up again now?</source>
-        <translation>Все диалоги сообщений, отключённые кнопкой
+        <translation>Все окна сообщений, отключённые кнопкой
 &quot;Больше не показывать&quot;,
 будут снова показываться.
 
@@ -14311,7 +14311,7 @@ Reset all messages to show up again now?</source>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="3584"/>
         <source>Applying layout ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Применение расположения окон ...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="3729"/>
@@ -14321,7 +14321,7 @@ Reset all messages to show up again now?</source>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="3764"/>
         <source>&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Welcome to Little Navmap&lt;/h2&gt;&lt;p&gt;This seems to be the first time you are installing the program.&lt;/p&gt;&lt;p&gt;In the following several dialog windows and a web page will&lt;br/&gt;open to guide you through the first steps:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Web page in the online user manual showing&lt;br/&gt;important information for first time users.&lt;/li&gt;&lt;li&gt;A dialog window which allows to create a&lt;br/&gt;directory structure to save your files.&lt;br/&gt;You can do this later in menu &quot;Tools&quot; -&gt; &quot;Create Directory Structure&quot;.&lt;br/&gt;This step is optional.&lt;/li&gt;&lt;li&gt;The dialog window &quot;Load Scenery Library&quot; opens to load the&lt;br/&gt;simulator scenery into the Little Navmap database.&lt;br/&gt;This process runs in the background.&lt;br/&gt;You can start this manually in the menu&lt;br/&gt;&quot;Scenery Library&quot; -&gt; &quot;Load Scenery Library&quot;.&lt;/li&gt;&lt;li&gt;The connection dialog window opens allowing to attach Little Navmap&lt;br/&gt;to a simulator while flying.&lt;br/&gt;Do this manually in menu &quot;Tools&quot; -&gt; &quot;Connect to Flight Simulator&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;You can also skip all these steps and run them later.&lt;/p&gt;&lt;p&gt;See the help menu to access the online user manual and tutorials.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Добро пожаловать в Little Navmap&lt;/h2&gt;&lt;p&gt;Похоже, вы устанавливаете программу впервые.&lt;/p&gt;&lt;p&gt;Далее откроются несколько диалоговых окон и веб-страница,&lt;br/&gt;которые проведут вас через первые шаги:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Веб-страница онлайн-руководства с&lt;br/&gt;важной информацией для новых пользователей.&lt;/li&gt;&lt;li&gt;Окно, в котором можно создать&lt;br/&gt;папки для ваших файлов.&lt;br/&gt;Это можно сделать и позже в меню &quot;Инструменты&quot; -&gt; &quot;Создать структуру каталогов&quot;.&lt;br/&gt;Этот шаг необязателен.&lt;/li&gt;&lt;li&gt;Окно &quot;Загрузить библиотеку сцен&quot;. Оно загружает&lt;br/&gt;сцены симулятора в базу данных Little Navmap.&lt;br/&gt;Во время загрузки программой можно пользоваться.&lt;br/&gt;Запустить загрузку вручную можно в меню&lt;br/&gt;&quot;Библиотека сцен&quot; -&gt; &quot;Загрузить библиотеку сцен&quot;.&lt;/li&gt;&lt;li&gt;Окно подключения. Оно связывает Little Navmap&lt;br/&gt;с симулятором во время полёта.&lt;br/&gt;Открыть его вручную можно в меню &quot;Инструменты&quot; -&gt; &quot;Подключиться к авиасимулятору&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Все эти шаги можно пропустить и выполнить позже.&lt;/p&gt;&lt;p&gt;Руководство и уроки есть в меню &quot;Справка&quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;style&gt;body { font-size: large; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h2&gt;Добро пожаловать в Little Navmap&lt;/h2&gt;&lt;p&gt;Похоже, вы устанавливаете программу впервые.&lt;/p&gt;&lt;p&gt;Далее откроются несколько окон и веб-страница,&lt;br/&gt;которые проведут вас через первые шаги:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Веб-страница онлайн-руководства с&lt;br/&gt;важной информацией для новых пользователей.&lt;/li&gt;&lt;li&gt;Окно, в котором можно создать&lt;br/&gt;папки для ваших файлов.&lt;br/&gt;Это можно сделать и позже в меню &quot;Инструменты&quot; -&gt; &quot;Создать структуру каталогов&quot;.&lt;br/&gt;Этот шаг необязателен.&lt;/li&gt;&lt;li&gt;Окно &quot;Загрузить библиотеку сцен&quot;. Оно загружает&lt;br/&gt;сцены симулятора в базу данных Little Navmap.&lt;br/&gt;Во время загрузки программой можно пользоваться.&lt;br/&gt;Запустить загрузку вручную можно в меню&lt;br/&gt;&quot;Библиотека сцен&quot; -&gt; &quot;Загрузить библиотеку сцен&quot;.&lt;/li&gt;&lt;li&gt;Окно подключения. Оно связывает Little Navmap&lt;br/&gt;с симулятором во время полёта.&lt;br/&gt;Открыть его вручную можно в меню &quot;Инструменты&quot; -&gt; &quot;Подключиться к авиасимулятору&quot;.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Все эти шаги можно пропустить и выполнить позже.&lt;/p&gt;&lt;p&gt;Руководство и уроки есть в меню &quot;Справка&quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.cpp" line="3832"/>
@@ -18639,12 +18639,12 @@ kHz/MHz</source>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3565"/>
         <source>One-way:</source>
-        <translation type="unfinished"></translation>
+        <translation>Одностороннее движение:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3644"/>
         <source>Waypoints Ident/Region for full airway:</source>
-        <translation type="unfinished"></translation>
+        <translation>Код/регион путевых точек всей воздушной трассы:</translation>
     </message>
     <message>
         <location filename="../src/common/htmlinfobuilder.cpp" line="3692"/>
@@ -19397,7 +19397,7 @@ You can save your current map markers from menu &quot;Markers&quot; to a file.</
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="296"/>
         <source>Do not &amp;show this dialog again.</source>
         <oldsource>Do &amp;not show this dialog again.</oldsource>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapmarkhandler.cpp" line="148"/>
@@ -20154,7 +20154,7 @@ Go to menu &quot;Tools&quot; -&gt; &quot;Options&quot; and then to page &quot;Ma
         <location filename="../src/mapgui/mapvisible.cpp" line="56"/>
         <location filename="../src/mapgui/mapvisible.cpp" line="68"/>
         <source>Database problem. Click here for details.</source>
-        <translation type="unfinished"></translation>
+        <translation>Проблема с базой данных. Нажмите здесь для подробностей.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapvisible.cpp" line="85"/>
@@ -20349,7 +20349,7 @@ Go to menu &quot;Tools&quot; -&gt; &quot;Options&quot; and then to page &quot;Ma
         <location filename="../src/mapgui/mapvisible.cpp" line="69"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;A navdata update was found in your MSFS scenery library but no update has been installed in %1.&lt;br/&gt;Quit the program and install the navdata update in %1 using the Navigraph FMS Data Manager to fix this.&lt;/p&gt;</source>
         <comment>Keep instructions in sync with translated menus and shortcuts</comment>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;В библиотеке сцен MSFS найдено обновление навданных, но в %1 оно не установлено.&lt;br/&gt;Чтобы исправить это, закройте программу и установите обновление навданных в %1 с помощью Navigraph FMS Data Manager.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapvisible.cpp" line="111"/>
@@ -20878,7 +20878,7 @@ Traffic Pattern is not valid.</source>
         <location filename="../src/mapgui/mapwidget.cpp" line="3879"/>
         <source>Do not &amp;show this dialog again.</source>
         <oldsource>Do &amp;not show this dialog again.</oldsource>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/mapgui/mapwidget.cpp" line="4269"/>
@@ -21716,12 +21716,12 @@ The label moves to keep it visible while scrolling.</source>
         <source>Apply changes immediately.
 Move the dialog window aside to see changes in the main window or the map.</source>
         <translation>Применить изменения сразу.
-Отодвиньте диалог, чтобы видеть изменения в главном окне или на карте.</translation>
+Отодвиньте окно, чтобы видеть изменения в главном окне или на карте.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="502"/>
         <source>Reset all changes done since opening the options dialog.</source>
-        <translation>Отменить все изменения, сделанные после открытия диалога параметров.</translation>
+        <translation>Отменить все изменения, сделанные после открытия окна параметров.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="503"/>
@@ -22259,7 +22259,7 @@ Reload the scenery library later after restarting.</source>
         <location filename="../src/options/optionsdialog.cpp" line="1823"/>
         <location filename="../src/options/optionsdialog.cpp" line="1829"/>
         <source>Do not &amp;show this dialog again.</source>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="1827"/>
@@ -22268,7 +22268,7 @@ Reload the scenery library later after restarting.</source>
 Open the dialog window &quot;Load Scenery Library&quot; now?</source>
         <translation>Вы изменили параметры, требующие перезагрузки библиотеки сцен.
 
-Открыть диалог &quot;Загрузить библиотеку сцен&quot; сейчас?</translation>
+Открыть окно &quot;Загрузить библиотеку сцен&quot; сейчас?</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="2591"/>
@@ -22813,7 +22813,7 @@ Cancel the dialog to revert back to the old font.
 Font size is limited to 30 points/pixels.</source>
         <translation>Выберите шрифт для интерфейса.
 Изменения применяются сразу. 
-Отмените диалог, чтобы вернуть прежний шрифт.
+Нажмите &quot;Отмена&quot;, чтобы вернуть прежний шрифт.
 Размер шрифта ограничен 30 пунктами/пикселями.</translation>
     </message>
     <message>
@@ -23191,7 +23191,7 @@ Example: &quot;EDDF LIRF.lnmpln&quot;</source>
         <source>Check this option to avoid overwriting flight plans with a new departure or destination after changing these.
 The &quot;Save as&quot; dialog will show up instead of overwriting the current flight plan when you reverse the route for example.</source>
         <translation>Отметьте, чтобы не перезаписывать планы полёта с новым пунктом вылета или назначения после их изменения.
-Например, при развороте маршрута вместо перезаписи текущего плана откроется диалог &quot;Сохранить как&quot;.</translation>
+Например, при развороте маршрута вместо перезаписи текущего плана откроется окно &quot;Сохранить как&quot;.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="1609"/>
@@ -25168,7 +25168,7 @@ The default X-Plane 12 weather directory in the X-Plane base path will be used i
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7683"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note that the X-Plane default weather location is determined by the flight simulator base path in the dialog &amp;quot;Load Scenery Library&amp;quot;. The simulator selection in the &amp;quot;Scenery Library&amp;quot; menu also determines which weather files are loaded. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Расположение погоды X-Plane по умолчанию определяется базовым путём авиасимулятора в диалоге &amp;quot;Загрузить библиотеку сцен&amp;quot;. Выбор симулятора в меню &amp;quot;Библиотека сцен&amp;quot; также определяет, какие файлы погоды загружаются. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/littlenavmap/resources/icons/bulb.svg&quot;/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Расположение погоды X-Plane по умолчанию определяется базовым путём авиасимулятора в окне &amp;quot;Загрузить библиотеку сцен&amp;quot;. Выбор симулятора в меню &amp;quot;Библиотека сцен&amp;quot; также определяет, какие файлы погоды загружаются. &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7699"/>
@@ -25190,7 +25190,7 @@ If this field is empty, the default Active Sky weather file path will be used wh
     <message>
         <location filename="../src/options/optionsdialog.ui" line="7907"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Little Navmap fetches data from online networks using an interval of 15 to 180 seconds depending on settings and network.&lt;/p&gt;&lt;p&gt;The program also fetches AI or multiplayer aircraft from the simulator which are updated several times a second. These aircraft are injected into the simulator by the various online clients, so they are visible there. Therefore, the user aircraft and other multiplayer aircraft can appear duplicated on the map.&lt;/p&gt;&lt;p&gt;Little Navmap tries to remove these duplicates by matching the aircraft position, altitude and more parameters if this option is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Little Navmap получает данные онлайн-сетей с интервалом от 15 до 180 секунд в зависимости от настроек и сети.&lt;/p&gt;&lt;p&gt;Программа также получает из симулятора данные о воздушном движении, которые обновляются несколько раз в секунду. Онлайн-клиенты добавляют эти воздушные суда в симулятор, чтобы их было видно и там. Поэтому воздушное судно пользователя и воздушные суда других игроков могут появляться на карте дважды.&lt;/p&gt;&lt;p&gt;Если этот параметр включён, Little Navmap пытается убрать дубликаты, сопоставляя позицию, высоту и другие параметры воздушного судна.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8305"/>
@@ -25377,7 +25377,7 @@ AIRCRAFTTYPE: Aircraft ICAO type designator
 CRUISEALT: Cruise altitude</source>
         <extracomment>Do not translate the keywords</extracomment>
         <translation>Применяется к новым именам файлов при сохранении планов полёта LNMPLN.
-Шаблоны для других форматов планов полёта задаются в диалоге параметров экспорта в несколько форматов.
+Шаблоны для других форматов планов полёта задаются в окне параметров экспорта в несколько форматов.
 Расширение &quot;.lnmpln&quot; добавляется автоматически.
 
 PLANTYPE: IFR или VFR
@@ -25688,7 +25688,10 @@ Change this if you get an error message like &quot;Bound address already in use&
 You can also use this list to speed up database loading if you exclude directories that do not contain airports or navaids.
 These paths apply to all Flight Simulators (FSX, Prepar3D, MSFS and X-Plane).
 You have to reload the scenery library, so that the changes take effect.</source>
-        <translation type="unfinished"></translation>
+        <translation>Все каталоги, включая подкаталоги, и файлы из этого списка пропускаются при загрузке библиотеки сцен в базу данных Little Navmap.
+Список можно использовать и для ускорения загрузки, исключив каталоги без аэропортов и радионавигации.
+Эти пути применяются ко всем авиасимуляторам (FSX, Prepar3D, MSFS и X-Plane).
+Чтобы изменения вступили в силу, перезагрузите библиотеку сцен.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8570"/>
@@ -25697,7 +25700,11 @@ You can use this list to modify this behavior.
 Airports listed in these directories or their respective subdirectories will not be considered add-ons.
 This applies to all flight simulators, including FSX, Prepar3D, MSFS 2020, and X-Plane.
 You will need to reload the scenery library for the changes to take effect.</source>
-        <translation type="unfinished"></translation>
+        <translation>Все аэропорты вне стандартных каталогов симулятора считаются дополнениями.
+Этот список позволяет изменить такое поведение.
+Аэропорты из этих каталогов и их подкаталогов не будут считаться дополнениями.
+Это относится ко всем авиасимуляторам, включая FSX, Prepar3D, MSFS 2020 и X-Plane.
+Чтобы изменения вступили в силу, перезагрузите библиотеку сцен.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="8677"/>
@@ -25706,7 +25713,11 @@ database is loaded, regardless of whether they are included the simulator or not
 These paths apply to all Flight Simulators like MSFS (extending the directory &quot;Community&quot;) and 
 X-Plane (extending the directory &quot;Custom Scenery&quot;). Note that these entries are always read last.
 You have to reload the scenery library, so that the changes take effect.</source>
-        <translation type="unfinished"></translation>
+        <translation>Все дополнения из этого списка включаются в библиотеку сцен при загрузке базы данных 
+Little Navmap, независимо от того, включены ли они в симуляторе.
+Эти пути применяются ко всем авиасимуляторам, например MSFS (дополняют каталог &quot;Community&quot;) и 
+X-Plane (дополняют каталог &quot;Custom Scenery&quot;). Эти записи всегда читаются последними.
+Чтобы изменения вступили в силу, перезагрузите библиотеку сцен.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.ui" line="9272"/>
@@ -26330,7 +26341,7 @@ Resetting update period back to %1 seconds.</source>
         <source>Reset all settings back to default.
 Changes only settings that can be done with this dialog.</source>
         <translation>Вернуть все настройки по умолчанию.
-Изменяются только настройки, доступные в этом диалоге.</translation>
+Изменяются только настройки, доступные в этом окне.</translation>
     </message>
     <message>
         <location filename="../src/options/optionsdialog.cpp" line="676"/>
@@ -27926,7 +27937,7 @@ ARINC Approach Type for approaches.</source>
         <location filename="../src/search/proceduresearch.cpp" line="1680"/>
         <source>Do not &amp;show this dialog again.</source>
         <oldsource>Do &amp;not show this dialog again.</oldsource>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/search/proceduresearch.cpp" line="1764"/>
@@ -29967,37 +29978,37 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/maptypes.cpp" line="1185"/>
         <source>L</source>
         <comment>Airway type</comment>
-        <translation type="unfinished">L</translation>
+        <translation>L</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1188"/>
         <source>H</source>
         <comment>Airway type</comment>
-        <translation type="unfinished">H</translation>
+        <translation>H</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1191"/>
         <source>B</source>
         <comment>Airway type</comment>
-        <translation type="unfinished">B</translation>
+        <translation>B</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1211"/>
         <source>Low</source>
         <comment>Airway type</comment>
-        <translation type="unfinished"></translation>
+        <translation>Нижняя</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1214"/>
         <source>High</source>
         <comment>Airway type</comment>
-        <translation type="unfinished"></translation>
+        <translation>Верхняя</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1217"/>
         <source>Both</source>
         <comment>Airway type</comment>
-        <translation type="unfinished"></translation>
+        <translation>Верхняя и нижняя</translation>
     </message>
     <message>
         <location filename="../src/common/maptypes.cpp" line="1247"/>
@@ -32164,7 +32175,7 @@ Flight plan legs should not be longer than %1 NM when using the online elevation
         <location filename="../src/common/dirtool.cpp" line="116"/>
         <source>Do not &amp;show this dialog again.</source>
         <oldsource>Do &amp;not show this dialog again.</oldsource>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/common/mapflags.cpp" line="388"/>
@@ -32351,13 +32362,13 @@ Falls back to 50, 100, 200 and 500 %dist% if empty or not valid.</oldsource>
         <location filename="../src/marker/rangemarkerdialog.ui" line="217"/>
         <source>&amp;Do not show this dialog when using &quot;Shift+Click&quot; in the map
 and use settings as above.</source>
-        <translation>&amp;Не показывать этот диалог при &quot;Shift+щелчок&quot; на карте
+        <translation>&amp;Не показывать это окно при &quot;Shift+щелчок&quot; на карте
 и использовать параметры, указанные выше.</translation>
     </message>
     <message>
         <location filename="../src/marker/rangemarkerdialog.ui" line="235"/>
         <source>Leave the label field as it is, so that the name is assigned automatically based on the airport or navigation aid at the range ring center.</source>
-        <translation type="unfinished"></translation>
+        <translation>Не меняйте поле подписи, чтобы название назначалось автоматически по аэропорту или радионавигационному средству в центре радиуса дальности.</translation>
     </message>
     <message>
         <source>Leave the label field blank so that the name is automatically assigned based on airports or navigation aids at the range ring center.</source>
@@ -33045,7 +33056,7 @@ It can include the end of a departure or the start of an arrival procedure.</sou
         <location filename="../src/route/routecontroller.cpp" line="3946"/>
         <source>Do not &amp;show this dialog again.</source>
         <oldsource>Do &amp;not show this dialog again.</oldsource>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="1625"/>
@@ -33293,7 +33304,7 @@ or remarks entered by user.
 Double click to edit remarks in table. Press &quot;Ctrl+E&quot; to open edit dialog.</source>
         <translation>Указания о развороте, пролёте над точкой, связанная радионавигация для участков схем
 или примечания пользователя.
-Дважды щёлкните, чтобы изменить примечание в таблице. &quot;Ctrl+E&quot; открывает диалог правки.</translation>
+Дважды щёлкните, чтобы изменить примечание в таблице. &quot;Ctrl+E&quot; открывает окно правки.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="598"/>
@@ -34517,7 +34528,7 @@ Set the flight plan type in the window &quot;Flight Planning&quot; to &quot;IFR&
         <location filename="../src/routeexport/routeexport.cpp" line="2224"/>
         <source>Do not &amp;show this dialog again.</source>
         <oldsource>Do &amp;not show this dialog again.</oldsource>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routeexport.cpp" line="2043"/>
@@ -35588,17 +35599,17 @@ Old and limited format.</source>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.ui" line="35"/>
         <source>Show file dialog for each exported format</source>
-        <translation>Показывать диалог выбора файла для каждого формата</translation>
+        <translation>Показывать окно выбора файла для каждого формата</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.ui" line="40"/>
         <source>Do not show file dialog. Backup existing files in case of conflict</source>
-        <translation>Не показывать диалог выбора файла. При конфликте создавать резервную копию существующих файлов</translation>
+        <translation>Не показывать окно выбора файла. При конфликте создавать резервную копию существующих файлов</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.ui" line="45"/>
         <source>Do not show file dialog. Overwrite existing files without warning</source>
-        <translation>Не показывать диалог выбора файла. Перезаписывать существующие файлы без предупреждения</translation>
+        <translation>Не показывать окно выбора файла. Перезаписывать существующие файлы без предупреждения</translation>
     </message>
     <message>
         <location filename="../src/routeexport/routemultiexportdialog.ui" line="53"/>
@@ -36851,7 +36862,7 @@ Right-click into the map and select
         <location filename="../src/search/searchbasetable.cpp" line="707"/>
         <source>Do not &amp;show this dialog again.</source>
         <oldsource>Do &amp;not show this dialog again.</oldsource>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/search/searchbasetable.cpp" line="857"/>
@@ -37411,7 +37422,7 @@ Totals: %1.</source>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="292"/>
         <source>Do not &amp;show this dialog again.</source>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/gui/statusbar.cpp" line="306"/>
@@ -37678,37 +37689,37 @@ Reduce map details in the &quot;View&quot; menu.</source>
 <context>
     <name>StyleHandler</name>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="394"/>
+        <location filename="../src/gui/stylehandler.cpp" line="360"/>
         <source>&amp;Select automatically</source>
         <translation>&amp;Выбирать автоматически</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="397"/>
+        <location filename="../src/gui/stylehandler.cpp" line="363"/>
         <source>Switch user interface style based on system settings</source>
         <translation>Переключать стиль интерфейса по настройкам системы</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="411"/>
+        <location filename="../src/gui/stylehandler.cpp" line="377"/>
         <source>Switch user interface style to &quot;%1&quot;</source>
         <translation>Переключить стиль интерфейса на &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="416"/>
+        <location filename="../src/gui/stylehandler.cpp" line="382"/>
         <source>Shift+F2</source>
         <translation>Shift+F2</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="421"/>
+        <location filename="../src/gui/stylehandler.cpp" line="387"/>
         <source>Shift+F3</source>
         <translation>Shift+F3</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="467"/>
+        <location filename="../src/gui/stylehandler.cpp" line="433"/>
         <source>Applying style ...</source>
         <translation>Применение стиля ...</translation>
     </message>
     <message>
-        <location filename="../src/gui/stylehandler.cpp" line="488"/>
+        <location filename="../src/gui/stylehandler.cpp" line="454"/>
         <source>Applying style ... </source>
         <translation>Применение стиля ... </translation>
     </message>
@@ -37887,7 +37898,7 @@ Reduce map details in the &quot;View&quot; menu.</source>
         <location filename="../src/track/trackcontroller.cpp" line="238"/>
         <source>Do not &amp;show this dialog again.</source>
         <oldsource>Do &amp;not show this dialog again.</oldsource>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/track/trackcontroller.cpp" line="250"/>
@@ -38166,7 +38177,7 @@ Reduce map details in the &quot;View&quot; menu.</source>
         <location filename="../src/common/updatehandler.cpp" line="208"/>
         <source>Do not &amp;show this dialog again.</source>
         <oldsource>Do &amp;not show this dialog again.</oldsource>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
 </context>
 <context>
@@ -38323,7 +38334,7 @@ Reduce map details in the &quot;View&quot; menu.</source>
     <message>
         <location filename="../src/userdata/userdatacontroller.cpp" line="732"/>
         <source>Do not &amp;show this dialog again.</source>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/userdata/userdatacontroller.cpp" line="792"/>
@@ -39162,7 +39173,7 @@ These paths should be empty to use the default.</oldsource>
 Убедитесь, что базовый путь X-Plane указан верно, а
 файлы и каталоги погоды существуют.
 
-Нажмите &quot;Сбросить пути&quot; в диалоге Little Navmap &quot;Загрузить библиотеку сцен&quot;,
+Нажмите &quot;Сбросить пути&quot; в окне Little Navmap &quot;Загрузить библиотеку сцен&quot;,
 чтобы исправить базовый путь после переноса установки X-Plane.
 
 Также проверьте пути в параметрах Little Navmap на странице &quot;Файлы погоды&quot;.
@@ -39262,7 +39273,7 @@ X-Plane не установлен на этом компьютере.
         <location filename="../src/weather/weatherreporter.cpp" line="340"/>
         <location filename="../src/weather/weatherreporter.cpp" line="798"/>
         <source>Do not &amp;show this dialog again.</source>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/weather/weatherreporter.cpp" line="728"/>
@@ -39538,7 +39549,7 @@ X-Plane не установлен на этом компьютере.
     <message>
         <location filename="../src/connect/xpconnectinstaller.cpp" line="121"/>
         <source>Do not &amp;show this dialog again.</source>
-        <translation>Больше &amp;не показывать этот диалог.</translation>
+        <translation>Больше &amp;не показывать это окно.</translation>
     </message>
     <message>
         <location filename="../src/connect/xpconnectinstaller.cpp" line="88"/>
