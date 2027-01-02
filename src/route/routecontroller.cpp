@@ -540,6 +540,10 @@ void RouteController::flightplanTableAsTextTable(QTextCursor& cursor, const QBit
 
   int numCols = selectedCols.count(true);
 
+  // Table without columns is not valid
+  if(numCols == 0)
+    return;
+
   // Prepare table format ===================================
   QTextTableFormat fmt;
   fmt.setHeaderRowCount(1);
@@ -1624,7 +1628,7 @@ bool RouteController::insertFlightplan(const QString& filename, int insertBefore
 
     // Will throw an exception if something goes wrong
     flightplanIO->load(flightplan, filename);
-    RouteCommand *undoCommand = preChange(insertBefore >= route.getDestinationAirportLegIndex() ? tr("Insert") : tr("Append"));
+    RouteCommand *undoCommand = preChange(insertBefore >= route.getSizeWithoutAlternates() ? tr("Append") : tr("Insert"));
 
     bool beforeDestInsert = false, beforeDepartPrepend = false, afterDestAppend = false, middleInsert = false;
     int insertPosSelection = insertBefore;

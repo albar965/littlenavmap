@@ -745,9 +745,15 @@ void MapWidget::keyPressEvent(QKeyEvent *keyEvent)
   else if(key == Qt::Key_Escape)
   {
     // Reset all
+    const bool active = mouseState != ms::DRAG_NONE;
     cancelDragAll();
-    mouseState = ms::DRAG_CANCEL; // Reset to DRAG_NONE in mouseReleaseEvent()
-    noInfoClick = true;
+
+    if(active)
+    {
+      // Ignore the next click only if an operation was canceled
+      mouseState = ms::DRAG_CANCEL; // Reset to DRAG_NONE in mouseReleaseEvent()
+      noInfoClick = true;
+    }
   }
   else if(key == Qt::Key_Menu)
   {

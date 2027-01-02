@@ -55,6 +55,14 @@ WebApiResponse MapActionsController::imageAction(WebApiRequest request)
     request.parameters.value("bottomlat").toFloat()
     );
 
+  // All values are zero if parameters are missing
+  if(rect.isPoint())
+  {
+    response.status = 400; /* Bad request */
+    response.body = "Rectangle is missing or empty";
+    return response;
+  }
+
   int detailFactor = request.parameters.value("detailfactor").toInt();
   MapPixmap map = getPixmapRect(request.parameters.value("width").toInt(),
                                 // The dynamic map did not work when returning exact 256 height as requested
@@ -87,8 +95,12 @@ WebApiResponse MapActionsController::imageAction(WebApiRequest request)
       map.pixmap.save(&buffer, "PNG", quality);
     }
     else
-      // Should never happen
+    {
       qWarning() << Q_FUNC_INFO << "invalid format";
+      response.status = 400; /* Bad request */
+      response.body = "Invalid format";
+      return response;
+    }
 
     // Add copyright/attributions to header
     response.headers.insert("Image-Attributions",
@@ -96,6 +108,11 @@ WebApiResponse MapActionsController::imageAction(WebApiRequest request)
 
     response.status = 200;
     response.body = bytes;
+  }
+  else
+  {
+    response.status = 400; /* Bad request */
+    response.body = "Invalid rectangle or size";
   }
   return response;
 
@@ -165,6 +182,16 @@ WebApiResponse MapActionsController::featuresAction(WebApiRequest request)
                                                                      false, overflow);
   }
 
+  // Queries use an inflated rectangle for the map display - remove all objects outside of the requested one
+  const auto outside = [&rect](const map::MapBase& obj) -> bool {
+                         return !rect.contains(obj.position);
+                       };
+  airports.removeIf(outside);
+  ndbs.removeIf(outside);
+  vors.removeIf(outside);
+  markers.removeIf(outside);
+  waypoints.removeIf(outside);
+
   MapFeaturesData data = {
     airports,
     ndbs,
@@ -174,6 +201,7 @@ WebApiResponse MapActionsController::featuresAction(WebApiRequest request)
   };
 
   response.body = infoBuilder->features(data);
+  response.status = 200;
 
   return response;
 
@@ -212,6 +240,7 @@ WebApiResponse MapActionsController::featureAction(WebApiRequest request)
   };
 
   response.body = infoBuilder->feature(data);
+  response.status = 200;
 
   return response;
 }

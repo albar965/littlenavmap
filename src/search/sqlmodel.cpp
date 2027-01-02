@@ -730,10 +730,9 @@ QString SqlModel::buildWhere(const atools::sql::SqlRecord& tableCols, QList<cons
 #endif
 
     QString rectCond;
-    if(boundingRect.crossesAntiMeridian())
+    const QList<atools::geo::Rect> rect = boundingRect.splitAtAntiMeridian();
+    if(rect.size() > 1)
     {
-      QList<atools::geo::Rect> rect = boundingRect.splitAtAntiMeridian();
-
       rectCond = QStringLiteral("((lonx between %1 and %2 and laty between %3 and %4) or "
                                 "(lonx between %5 and %6 and laty between %7 and %8))").
                  arg(rect.at(0).getTopLeft().getLonX()).arg(rect.at(0).getBottomRight().getLonX()).
@@ -743,8 +742,8 @@ QString SqlModel::buildWhere(const atools::sql::SqlRecord& tableCols, QList<cons
     }
     else
       rectCond = QStringLiteral("(lonx between %1 and %2 and laty between %3 and %4)").
-                 arg(boundingRect.getTopLeft().getLonX()).arg(boundingRect.getBottomRight().getLonX()).
-                 arg(boundingRect.getBottomRight().getLatY()).arg(boundingRect.getTopLeft().getLatY());
+                 arg(rect.constFirst().getTopLeft().getLonX()).arg(rect.constFirst().getBottomRight().getLonX()).
+                 arg(rect.constFirst().getBottomRight().getLatY()).arg(rect.constFirst().getTopLeft().getLatY());
 
     if(!queryWhere.isEmpty())
       queryWhere += WHERE_OPERATOR;

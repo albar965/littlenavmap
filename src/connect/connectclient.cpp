@@ -406,7 +406,7 @@ void ConnectClient::postSimConnectData(atools::fs::sc::SimConnectData dataPacket
                         (ac.getVerticalSpeedFeetPerMin() > 100.f || ac.getVerticalSpeedFeetPerMin() < -100.f);
 
         if(ac.isOnGround() && (gsFlying || vsFlying))
-          ac.setFlag(atools::fs::sc::ON_GROUND);
+          ac.setFlag(atools::fs::sc::ON_GROUND, false /* on */);
       }
 
       // Check if user aircraft is valid, on ground and signal not sent yet

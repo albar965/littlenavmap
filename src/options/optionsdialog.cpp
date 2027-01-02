@@ -3203,6 +3203,8 @@ void OptionsDialog::optionDataToWidgets(const OptionData& data)
   ui->checkBoxOptionsMapTooltipUser->setChecked(data.displayTooltipOptions.testFlag(optsd::TOOLTIP_MARKS));
   ui->checkBoxOptionsMapTooltipTrail->setChecked(data.displayTooltipOptions.testFlag(optsd::TOOLTIP_AIRCRAFT_TRAIL));
 
+  ui->checkBoxOptionsMapClickUserAircraft->setChecked(data.displayClickOptions.testFlag(optsd::CLICK_AIRCRAFT_USER));
+  ui->checkBoxOptionsMapClickAiAircraft->setChecked(data.displayClickOptions.testFlag(optsd::CLICK_AIRCRAFT_AI));
   ui->checkBoxOptionsMapClickAirport->setChecked(data.displayClickOptions.testFlag(optsd::CLICK_AIRPORT));
   ui->checkBoxOptionsMapClickAirportProcs->setChecked(data.displayClickOptions.testFlag(optsd::CLICK_AIRPORT_PROC));
   ui->checkBoxOptionsMapClickNavaid->setChecked(data.displayClickOptions.testFlag(optsd::CLICK_NAVAID));
@@ -3399,9 +3401,17 @@ void OptionsDialog::searchTextEdited(const QString& text)
 void OptionsDialog::widgetToMapThemeKeys(OptionData& data)
 {
   data.mapThemeKeys.clear();
+
+  // Table has only one column showing a message if there are no keys
+  if(ui->tableWidgetOptionsMapKeys->columnCount() < 2)
+    return;
+
   for(int row = 0; row < ui->tableWidgetOptionsMapKeys->rowCount(); row++)
-    data.mapThemeKeys.insert(ui->tableWidgetOptionsMapKeys->item(row, 0)->text().trimmed(),
-                             ui->tableWidgetOptionsMapKeys->item(row, 1)->text().trimmed());
+  {
+    const QTableWidgetItem *key = ui->tableWidgetOptionsMapKeys->item(row, 0), *value = ui->tableWidgetOptionsMapKeys->item(row, 1);
+    if(key != nullptr && value != nullptr)
+      data.mapThemeKeys.insert(key->text().trimmed(), value->text().trimmed());
+  }
 }
 
 void OptionsDialog::mapThemeKeysToWidget(const OptionData& data)

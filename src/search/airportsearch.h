@@ -110,6 +110,9 @@ private:
   /* RFG search progress feedback */
   QProgressDialog *randomFlightSearchProgress = nullptr;
 
+  /* true while in QProgressDialog::setValue() which processes events for modal dialogs. Dialog must not be deleted then. */
+  bool randomFlightSearchProgressUpdating = false;
+
   // following indices as in controller->getSqlModel()->getFullResultSet()
   /* RFG predefined departure airport index */
   int predefinedDeparture = -1;

@@ -769,14 +769,19 @@ OnlineAircraft OnlinedataController::shadowAircraftInternal(const atools::fs::sc
   {
     // First get all nearest aircraft from spatial index ======================================
     QList<OnlineAircraft> nearest;
-    onlineAircraftSpatialIndex.getRadius(nearest, simAircraft.getPosition(), atools::geo::nmToMeter(maxShadowDistanceNm));
+    // Index uses the sum of the distances along the three axes which is up to sqrt(3) times larger than the direct distance
+    const float maxShadowDistanceMeter = atools::geo::nmToMeter(maxShadowDistanceNm);
+    onlineAircraftSpatialIndex.getRadius(nearest, simAircraft.getPosition(), maxShadowDistanceMeter * 1.7321f);
 
     if(verbose && simAircraft.isUser())
       qDebug() << Q_FUNC_INFO << "nearest.size()" << nearest.size();
 
-    // Filter out all which do not match more non-spatial criteria =================================
+    // Filter out all which are too far away or do not match more non-spatial criteria =================================
     nearest.erase(std::remove_if(nearest.begin(), nearest.end(),
-                                 [&simAircraft, this](const OnlineAircraft& aircraft) -> bool {
+                                 [&simAircraft, maxShadowDistanceMeter, this](const OnlineAircraft& aircraft) -> bool {
+      if(simAircraft.getPosition().distanceMeterTo(aircraft.getPosition()) > maxShadowDistanceMeter)
+        return true;
+
       bool altOk = true, gsOk = true, hdgOk = true;
 
       if(atools::inRange(-1000.f, map::INVALID_ALTITUDE_VALUE / 4.f, simAircraft.getActualAltitudeFt()) &&

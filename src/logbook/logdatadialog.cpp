@@ -256,7 +256,12 @@ void LogdataDialog::resetClicked()
     clearAttached();
   }
   else if(editMode == ld::EDIT_MULTIPLE || editMode == ld::EDIT_ONE)
+  {
     recordToDialog();
+
+    // Values are set as weight above - let fuelUnitsChanged() convert them again if volume is selected
+    volumeCurrent = false;
+  }
 
   updateWidgets();
   fuelUnitsChanged();

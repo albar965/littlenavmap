@@ -278,13 +278,32 @@ void AircraftPerfController::loadAndMerge()
   if(!perfFile.isEmpty())
   {
     atools::fs::perf::AircraftPerf perfFrom;
-    perfFrom.load(perfFile);
+    try
+    {
+      perfFrom.load(perfFile);
+    }
+    catch(atools::Exception& e)
+    {
+      // Keep current performance
+      atools::gui::ErrorHandler(mainWindow).handleException(e);
+      return;
+    }
+    catch(...)
+    {
+      atools::gui::ErrorHandler(mainWindow).handleUnknownException();
+      return;
+    }
     fileHistory->addFile(perfFile);
+
+    // Dialog expects lbs
+    if(perfFrom.useFuelAsVolume())
+      perfFrom.fromGalToLbs();
 
     PerfMergeDialog dialog(mainWindow, perfFrom, *perf, true /* show all */);
     if(dialog.exec() == QDialog::Accepted)
     {
-      changed = dialog.hasChanged();
+      // Keep flag for changes done before
+      changed |= dialog.hasChanged();
       windChangeTimer.stop();
       updateActionStates();
       updateReport();

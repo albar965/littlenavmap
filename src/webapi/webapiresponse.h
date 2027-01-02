@@ -27,7 +27,7 @@
 class WebApiResponse
 {
 public:
-  int status;
+  int status = 500; // Overwritten by all actions
   QMultiMap<QByteArray, QByteArray> headers;
   QByteArray body;
 };

@@ -690,7 +690,11 @@ void MapContextMenu::insertDepartureMenu(QMenu& menu)
           text = submenu ? tr("{parking}%1") : tr("&Select {parking}%1 as Departure");
         }
         else
+        {
+          // Use text without dots since these are added by the suffix below
+          text = submenu ? tr("{parking}%1") : tr("&Select {parking}%1 as Departure");
           disable = true;
+        }
 
         // Replace or clear start text
         text.replace("{parking}", parkingText);
@@ -751,7 +755,11 @@ void MapContextMenu::insertDestinationMenu(QMenu& menu)
           // Normal airport in flight plan or outside
           text = submenu ? tr("%1") : tr("Select %1 as &Destination");
         else
+        {
+          // Use text without dots since these are added by the suffix below
+          text = submenu ? tr("%1") : tr("Select %1 as &Destination");
           disable = true;
+        }
 
         text.append(ContextMenuTool::airportItemSuffix(departure, destination, alternate, roundtrip, noRunways));
 
