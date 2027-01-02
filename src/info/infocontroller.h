@@ -212,12 +212,14 @@ private:
   void helpAircraftClicked();
 
   /* Update a text edit and clears selection after clicking a link */
-  void updateTextEdit(QTextEdit *textEdit, const QString& text, bool scrollToTop, bool keepSelection);
+  void updateTextEdit(QTextEdit *textEdit, const QString& text, const QString& textPlaceholder, bool scrollToTop, bool keepSelection);
+  void updateTextEditPlaceholder(QTextEdit *textEdit, const QString& text);
+  void clearTextEdit(QTextEdit *textEdit, const QString& textPlaceholder);
 
   /* Text edits are stored here after anchors were clicked. Needed to clear unwanted selections after clicking a link. */
   QSet<QTextEdit *> anchorsClicked;
 
-  QString waitingForUpdateText, notConnectedText;
+  QString waitingForUpdateText, notConnectedText, noAirportText, noNavaidText, noAirspaceText, noUserpointText, noLogbookText;
 
   bool databaseLoadStatus = false;
   atools::fs::sc::SimConnectData *lastSimData;

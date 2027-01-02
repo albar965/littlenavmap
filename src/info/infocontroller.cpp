@@ -181,8 +181,32 @@ InfoController::InfoController(QWidget *parent)
   notConnectedText = tr("Not connected to simulator.\n\n"
                         "Go to the main menu -> \"Tools\" -> \"Connect to Flight Simulator\" "
                         "or press \"Ctrl+Shift+C\".\n"
-                        "Then select the simulator and click \"Connect\".\n",
+                        "Then select the simulator and click \"Connect\".",
                         "Keep instructions in sync with translated menus and shortcuts");
+
+  noAirportText = tr("No airport selected.\n\n"
+                     "Right-click on an airport on the map, flight plan table or airport search result table and "
+                     "select \"Show Information\".",
+                     "Keep instructions in sync with translated menus and shortcuts");
+
+  noNavaidText = tr("No navaid or airway selected.\n\n"
+                    "Right-click on a navaid or airway on the map, a navaid in the flight plan table or "
+                    "in the navaid search result table and select \"Show Information\".",
+                    "Keep instructions in sync with translated menus and shortcuts");
+
+  noAirspaceText = tr("No airspace selected.\n\n"
+                      "Right-click on an airspace on the map and select \"Show Information\".",
+                      "Keep instructions in sync with translated menus and shortcuts");
+
+  noUserpointText = tr("No userpoint selected.\n\n"
+                       "Right-click on a userpoint on the map or the userpoint search result table and "
+                       "select \"Show Information\".",
+                       "Keep instructions in sync with translated menus and shortcuts");
+
+  noLogbookText = tr("No logbook entry selected.\n\n"
+                     "Right-click on a logbook entry preview on the map or in the logbook search result table and "
+                     "select \"Show Information\".",
+                     "Keep instructions in sync with translated menus and shortcuts");
 
   aircraftProgressConfig = new AircraftProgressConfig(parentWidget);
 
@@ -234,6 +258,8 @@ InfoController::InfoController(QWidget *parent)
 
   connect(pushButtonInfoHelp, &QPushButton::clicked, this, &InfoController::helpInfoClicked);
   connect(pushButtonAircraftHelp, &QPushButton::clicked, this, &InfoController::helpAircraftClicked);
+
+  clearInfoTextBrowsers();
 }
 
 void InfoController::helpInfoClicked()
@@ -688,7 +714,7 @@ void InfoController::updateProgress()
     html.clear();
     html.setIdBits(aircraftProgressConfig->getEnabledBits());
     infoBuilder->aircraftProgressText(lastSimData->getUserAircraftConst(), html, &NavApp::getRouteConst());
-    updateTextEdit(ui->textBrowserAircraftProgressInfo, html.getHtml(), false /* scrollToTop*/, true /* keepSelection */);
+    updateTextEdit(ui->textBrowserAircraftProgressInfo, html.getHtml(), QString(), false /* scrollToTop*/, true /* keepSelection */);
   }
 }
 
@@ -714,7 +740,7 @@ void InfoController::updateAirportInternal(bool newAirport, bool bearingChange, 
       infoBuilder->airportText(airport, currentWeatherContext, html, route);
 
       // Leave position for weather or bearing updates
-      updateTextEdit(ui->textBrowserAirportInfo, html.getHtml(), scrollToTop, !scrollToTop /* keepSelection */);
+      updateTextEdit(ui->textBrowserAirportInfo, html.getHtml(), noAirportText, scrollToTop, !scrollToTop /* keepSelection */);
 
       if(newAirport || weatherChanged || forceWeatherUpdate)
       {
@@ -723,14 +749,14 @@ void InfoController::updateAirportInternal(bool newAirport, bool bearingChange, 
         infoBuilder->runwayText(airport, html, route);
 
         // Leave position for weather updates
-        updateTextEdit(ui->textBrowserRunwayInfo, html.getHtml(), scrollToTop, !scrollToTop /* keepSelection */);
+        updateTextEdit(ui->textBrowserRunwayInfo, html.getHtml(), noAirportText, scrollToTop, !scrollToTop /* keepSelection */);
 
         // Update airport weather ==============================================
         html.clear();
         infoBuilder->weatherText(currentWeatherContext, airport, html, route);
 
         // Leave position for weather updates
-        updateTextEdit(ui->textBrowserWeatherInfo, html.getHtml(), scrollToTop, !scrollToTop /* keepSelection */);
+        updateTextEdit(ui->textBrowserWeatherInfo, html.getHtml(), noAirportText, scrollToTop, !scrollToTop /* keepSelection */);
       }
     }
   }
@@ -740,19 +766,18 @@ void InfoController::clearInfoTextBrowsers()
 {
   Ui::MainWindow *ui = NavApp::getMainUi();
 
-  ui->textBrowserAirportInfo->clear();
-  ui->textBrowserRunwayInfo->clear();
-  ui->textBrowserComInfo->clear();
-  ui->textBrowserApproachInfo->clear();
-  ui->textBrowserNearestInfo->clear();
-  ui->textBrowserWeatherInfo->clear();
-  ui->textBrowserNavaidInfo->clear();
-  ui->textBrowserUserpointInfo->clear();
-  ui->textBrowserLogbookInfo->clear();
-  ui->textBrowserAirspaceInfo->clear();
-
-  ui->textBrowserClientInfo->clear();
-  ui->textBrowserCenterInfo->clear();
+  clearTextEdit(ui->textBrowserAirportInfo, noAirportText);
+  clearTextEdit(ui->textBrowserRunwayInfo, noAirportText);
+  clearTextEdit(ui->textBrowserComInfo, noAirportText);
+  clearTextEdit(ui->textBrowserApproachInfo, noAirportText);
+  clearTextEdit(ui->textBrowserNearestInfo, noAirportText);
+  clearTextEdit(ui->textBrowserWeatherInfo, noAirportText);
+  clearTextEdit(ui->textBrowserNavaidInfo, noNavaidText);
+  clearTextEdit(ui->textBrowserUserpointInfo, noUserpointText);
+  clearTextEdit(ui->textBrowserLogbookInfo, noLogbookText);
+  clearTextEdit(ui->textBrowserAirspaceInfo, noAirspaceText);
+  clearTextEdit(ui->textBrowserClientInfo, QString());
+  clearTextEdit(ui->textBrowserCenterInfo, QString());
 }
 
 void InfoController::showInformation(map::MapResult result)
@@ -912,7 +937,7 @@ void InfoController::showInformationInternal(map::MapResult result, bool showWin
         currentSearchResult->onlineAircraft.append(map::MapOnlineAircraft(ac));
       }
     }
-    updateTextEdit(ui->textBrowserClientInfo, html.getHtml(), false /* scrollToTop*/, true /* keepSelection */);
+    updateTextEdit(ui->textBrowserClientInfo, html.getHtml(), QString(), false /* scrollToTop*/, true /* keepSelection */);
 
     // User or AI shadowed
     foundOnlineClient = true;
@@ -946,19 +971,19 @@ void InfoController::showInformationInternal(map::MapResult result, bool showWin
       // Update parts that have now weather or bearing depenedency =====================
       html.clear();
       infoBuilder->runwayText(airport, html, route);
-      updateTextEdit(ui->textBrowserRunwayInfo, html.getHtml(), scrollToTop, !scrollToTop /* keepSelection */);
+      updateTextEdit(ui->textBrowserRunwayInfo, html.getHtml(), noAirportText, scrollToTop, !scrollToTop /* keepSelection */);
 
       html.clear();
       infoBuilder->comText(airport, html, route);
-      updateTextEdit(ui->textBrowserComInfo, html.getHtml(), scrollToTop, !scrollToTop /* keepSelection */);
+      updateTextEdit(ui->textBrowserComInfo, html.getHtml(), noAirportText, scrollToTop, !scrollToTop /* keepSelection */);
 
       html.clear();
       infoBuilder->procedureText(airport, html, route);
-      updateTextEdit(ui->textBrowserApproachInfo, html.getHtml(), scrollToTop, !scrollToTop /* keepSelection */);
+      updateTextEdit(ui->textBrowserApproachInfo, html.getHtml(), noAirportText, scrollToTop, !scrollToTop /* keepSelection */);
 
       html.clear();
       infoBuilder->nearestText(airport, html, route);
-      updateTextEdit(ui->textBrowserNearestInfo, html.getHtml(), scrollToTop, !scrollToTop /* keepSelection */);
+      updateTextEdit(ui->textBrowserNearestInfo, html.getHtml(), noAirportText, scrollToTop, !scrollToTop /* keepSelection */);
     }
 
     foundAirport = true;
@@ -1006,7 +1031,7 @@ void InfoController::showInformationInternal(map::MapResult result, bool showWin
 
     if(foundAirspace)
       // Update and keep scroll position
-      updateTextEdit(ui->textBrowserAirspaceInfo, html.getHtml(), false /* scrollToTop*/, true /* keepSelection */);
+      updateTextEdit(ui->textBrowserAirspaceInfo, html.getHtml(), noAirspaceText, false /* scrollToTop*/, true /* keepSelection */);
 
     // Online Center ==================================
     if(result.hasOnlineAirspaces())
@@ -1050,7 +1075,7 @@ void InfoController::showInformationInternal(map::MapResult result, bool showWin
 
     if(foundOnlineCenter)
       // Update and keep scroll position
-      updateTextEdit(ui->textBrowserCenterInfo, html.getHtml(), false /* scrollToTop*/, true /* keepSelection */);
+      updateTextEdit(ui->textBrowserCenterInfo, html.getHtml(), QString(), false /* scrollToTop*/, true /* keepSelection */);
   }
 
   // Navaids tab ================================================================
@@ -1218,7 +1243,7 @@ bool InfoController::updateNavaidInternal(const map::MapResult& result, bool bea
     html.clear();
 
   if(foundNavaid || forceUpdate)
-    updateTextEdit(ui->textBrowserNavaidInfo, html.getHtml(), scrollToTop, !scrollToTop /* keepSelection */);
+    updateTextEdit(ui->textBrowserNavaidInfo, html.getHtml(), noNavaidText, scrollToTop, !scrollToTop /* keepSelection */);
 
   return foundNavaid;
 }
@@ -1250,7 +1275,7 @@ bool InfoController::updateUserpointInternal(const map::MapResult& result, bool 
     html.clear();
 
   if(foundUserpoint || forceUpdate)
-    updateTextEdit(ui->textBrowserUserpointInfo, html.getHtml(), scrollToTop, !scrollToTop /* keepSelection */);
+    updateTextEdit(ui->textBrowserUserpointInfo, html.getHtml(), noUserpointText, scrollToTop, !scrollToTop /* keepSelection */);
 
   return foundUserpoint;
 }
@@ -1282,7 +1307,7 @@ bool InfoController::updateLogEntryInternal(const map::MapResult& result, bool b
     html.clear();
 
   if(foundLogEntry || forceUpdate)
-    updateTextEdit(ui->textBrowserLogbookInfo, html.getHtml(), scrollToTop, !scrollToTop /* keepSelection */);
+    updateTextEdit(ui->textBrowserLogbookInfo, html.getHtml(), noLogbookText, scrollToTop, !scrollToTop /* keepSelection */);
 
   return foundLogEntry;
 }
@@ -1381,22 +1406,16 @@ void InfoController::updateUserAircraftText()
         HtmlBuilder html(true /* backgroundColorUsed */, NavApp::isGuiStyleDark());
         infoBuilder->aircraftText(lastSimData->getUserAircraftConst(), html);
         infoBuilder->aircraftTextWeightAndFuel(lastSimData->getUserAircraftConst(), html);
-        updateTextEdit(ui->textBrowserAircraftInfo, html.getHtml(), false /* scrollToTop*/, true /* keepSelection */);
+        updateTextEdit(ui->textBrowserAircraftInfo, html.getHtml(), QString(), false /* scrollToTop*/, true /* keepSelection */);
       }
       ui->textBrowserAircraftInfo->setToolTip(QString());
       ui->textBrowserAircraftInfo->setStatusTip(QString());
     }
     else
-    {
-      ui->textBrowserAircraftInfo->clear();
-      ui->textBrowserAircraftInfo->setPlaceholderText(waitingForUpdateText.arg(getConnectionTypeText()));
-    }
+      updateTextEditPlaceholder(ui->textBrowserAircraftInfo, waitingForUpdateText.arg(getConnectionTypeText()));
   }
   else
-  {
-    ui->textBrowserAircraftInfo->clear();
-    ui->textBrowserAircraftInfo->setPlaceholderText(notConnectedText);
-  }
+    updateTextEditPlaceholder(ui->textBrowserAircraftInfo, notConnectedText);
 }
 
 void InfoController::updateAircraftProgressText()
@@ -1412,22 +1431,16 @@ void InfoController::updateAircraftProgressText()
         HtmlBuilder html(true /* backgroundColorUsed */, NavApp::isGuiStyleDark());
         html.setIdBits(aircraftProgressConfig->getEnabledBits());
         infoBuilder->aircraftProgressText(lastSimData->getUserAircraftConst(), html, &NavApp::getRouteConst());
-        updateTextEdit(ui->textBrowserAircraftProgressInfo, html.getHtml(), false /* scrollToTop*/, true /* keepSelection */);
+        updateTextEdit(ui->textBrowserAircraftProgressInfo, html.getHtml(), QString(), false /* scrollToTop*/, true /* keepSelection */);
       }
       ui->textBrowserAircraftProgressInfo->setToolTip(QString());
       ui->textBrowserAircraftProgressInfo->setStatusTip(QString());
     }
     else
-    {
-      ui->textBrowserAircraftProgressInfo->clear();
-      ui->textBrowserAircraftProgressInfo->setPlaceholderText(waitingForUpdateText.arg(getConnectionTypeText()));
-    }
+      updateTextEditPlaceholder(ui->textBrowserAircraftProgressInfo, waitingForUpdateText.arg(getConnectionTypeText()));
   }
   else
-  {
-    ui->textBrowserAircraftProgressInfo->clear();
-    ui->textBrowserAircraftProgressInfo->setPlaceholderText(notConnectedText);
-  }
+    updateTextEditPlaceholder(ui->textBrowserAircraftProgressInfo, notConnectedText);
 }
 
 void InfoController::updateAiAircraftText()
@@ -1453,7 +1466,7 @@ void InfoController::updateAiAircraftText()
             num++;
           }
 
-          updateTextEdit(ui->textBrowserAircraftAiInfo, html.getHtml(), false /* scrollToTop*/, true /* keepSelection */);
+          updateTextEdit(ui->textBrowserAircraftAiInfo, html.getHtml(), QString(), false /* scrollToTop*/, true /* keepSelection */);
         }
         else
         {
@@ -1466,23 +1479,17 @@ void InfoController::updateAiAircraftText()
           text += tr("No AI or multiplayer aircraft selected.<br/>"
                      "Found %1 AI or multiplayer aircraft.").
                   arg(numAi > 0 ? QLocale().toString(numAi) : tr("no"));
-          updateTextEdit(ui->textBrowserAircraftAiInfo, text, false /* scrollToTop*/, true /* keepSelection */);
+          updateTextEdit(ui->textBrowserAircraftAiInfo, text, QString(), false /* scrollToTop*/, true /* keepSelection */);
         }
       }
       ui->textBrowserAircraftAiInfo->setToolTip(QString());
       ui->textBrowserAircraftAiInfo->setStatusTip(QString());
     }
     else
-    {
-      ui->textBrowserAircraftAiInfo->clear();
-      ui->textBrowserAircraftAiInfo->setPlaceholderText(waitingForUpdateText.arg(getConnectionTypeText()));
-    }
+      updateTextEditPlaceholder(ui->textBrowserAircraftAiInfo, waitingForUpdateText.arg(getConnectionTypeText()));
   }
   else
-  {
-    ui->textBrowserAircraftAiInfo->clear();
-    ui->textBrowserAircraftAiInfo->setPlaceholderText(notConnectedText);
-  }
+    updateTextEditPlaceholder(ui->textBrowserAircraftAiInfo, notConnectedText);
 }
 
 void InfoController::simDataChanged(const atools::fs::sc::SimConnectData& data)
@@ -1728,8 +1735,22 @@ const QBitArray& InfoController::getEnabledProgressBitsWeb() const
   return aircraftProgressConfig->getEnabledBitsWeb();
 }
 
-void InfoController::updateTextEdit(QTextEdit *textEdit, const QString& text, bool scrollToTop, bool keepSelection)
+void InfoController::clearTextEdit(QTextEdit *textEdit, const QString& textPlaceholder)
 {
-  // Clear selection if textEdit was in anchorsClicked and removed
-  atools::gui::updateTextEdit(textEdit, text, scrollToTop, keepSelection, anchorsClicked.remove(textEdit));
+  updateTextEditPlaceholder(textEdit, textPlaceholder);
+}
+
+void InfoController::updateTextEdit(QTextEdit *textEdit, const QString& text, const QString& textPlaceholder, bool scrollToTop,
+                                    bool keepSelection)
+{
+  if(text.isEmpty() && !textPlaceholder.isEmpty())
+    updateTextEditPlaceholder(textEdit, textPlaceholder);
+  else
+    // Clear selection if textEdit was in anchorsClicked and removed
+    atools::gui::updateTextEdit(textEdit, text, scrollToTop, keepSelection, anchorsClicked.remove(textEdit));
+}
+
+void InfoController::updateTextEditPlaceholder(QTextEdit *textEdit, const QString& text)
+{
+  atools::gui::updateTextEditPlaceholder(textEdit, text);
 }

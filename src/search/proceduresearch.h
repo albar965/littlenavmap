@@ -267,6 +267,8 @@ private:
   /* Callback to show tooltip for airport link */
   QString tooltipFunction(const QString&);
 
+  void updatePlaceholderWidget();
+
   QString transitionIndicator, transitionIndicatorOne;
 
   /* Item type() is the keys into this hash */

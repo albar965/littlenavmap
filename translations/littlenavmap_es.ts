@@ -5243,12 +5243,12 @@ Esto cambiará la región del mapa mostrada y podría cambiar los detalles.</tra
 <context>
     <name>InfoController</name>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1468"/>
+        <location filename="../src/info/infocontroller.cpp" line="1481"/>
         <source>no</source>
         <translation>no</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1466"/>
+        <location filename="../src/info/infocontroller.cpp" line="1479"/>
         <source>No AI or multiplayer aircraft selected.&lt;br/&gt;Found %1 AI or multiplayer aircraft.</source>
         <translation>No se seleccionó ningún avión de AI o multijugador. &lt;br/&gt; Encontrado %1 AI o avión multijugador.</translation>
     </message>
@@ -5431,6 +5431,55 @@ Prepare the flight and load your aircraft in the simulator to see progress updat
 Prepare el vuelo y cargue su aeronave en el simulador para ver actualizaciones de progreso.</translation>
     </message>
     <message>
+        <location filename="../src/info/infocontroller.cpp" line="181"/>
+        <source>Not connected to simulator.
+
+Go to the main menu -&gt; &quot;Tools&quot; -&gt; &quot;Connect to Flight Simulator&quot; or press &quot;Ctrl+Shift+C&quot;.
+Then select the simulator and click &quot;Connect&quot;.</source>
+        <comment>Keep instructions in sync with translated menus and shortcuts</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/info/infocontroller.cpp" line="187"/>
+        <source>No airport selected.
+
+Right-click on an airport on the map, flight plan table or airport search result table and select &quot;Show Information&quot;.</source>
+        <comment>Keep instructions in sync with translated menus and shortcuts</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/info/infocontroller.cpp" line="192"/>
+        <source>No navaid or airway selected.
+
+Right-click on a navaid or airway on the map, a navaid in the flight plan table or in the navaid search result table and select &quot;Show Information&quot;.</source>
+        <comment>Keep instructions in sync with translated menus and shortcuts</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/info/infocontroller.cpp" line="197"/>
+        <source>No airspace selected.
+
+Right-click on an airspace on the map and select &quot;Show Information&quot;.</source>
+        <comment>Keep instructions in sync with translated menus and shortcuts</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/info/infocontroller.cpp" line="201"/>
+        <source>No userpoint selected.
+
+Right-click on a userpoint on the map or the userpoint search result table and select &quot;Show Information&quot;.</source>
+        <comment>Keep instructions in sync with translated menus and shortcuts</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/info/infocontroller.cpp" line="206"/>
+        <source>No logbook entry selected.
+
+Right-click on a logbook entry preview on the map or in the logbook search result table and select &quot;Show Information&quot;.</source>
+        <comment>Keep instructions in sync with translated menus and shortcuts</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Not connected to simulator.
 
 Go to the main menu -&gt; &quot;Tools&quot; -&gt; &quot;Connect to Flight Simulator&quot; or press &quot;Ctrl+Shift+C&quot;.
@@ -5449,106 +5498,105 @@ Luego elija el simulador y haga clic en &quot;Conectar&quot;.
 </translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="181"/>
         <source>Not connected to simulator.
 
 Go to the main menu -&gt; &quot;Tools&quot; -&gt; &quot;Connect to Flight Simulator&quot; or press &quot;Ctrl+Shift+C&quot;.
 Then select the simulator and click &quot;Connect&quot;.
 </source>
         <comment>Keep instructions in sync with translated menus and shortcuts</comment>
-        <translation>No hay conexión con el simulador.
+        <translation type="vanished">No hay conexión con el simulador.
 
 Vaya al menú principal -&gt; &quot;Herramientas&quot; -&gt; &quot;Conectar al simulador de vuelo&quot; o pulse &quot;Ctrl+Shift+C&quot;.
 Después seleccione el simulador y haga clic en &quot;Conectar&quot;.
 </translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="193"/>
+        <location filename="../src/info/infocontroller.cpp" line="217"/>
         <source>Select the fields to show in the aircraft progress tab.</source>
         <translation>Seleccione los campos que se mostrarán en la pestaña de progreso de la aeronave.</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="270"/>
+        <location filename="../src/info/infocontroller.cpp" line="296"/>
         <source>Little Navconnect</source>
         <translation>Little Navconnect</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="272"/>
+        <location filename="../src/info/infocontroller.cpp" line="298"/>
         <source>X-Plane</source>
         <translation>X-Plane</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="275"/>
+        <location filename="../src/info/infocontroller.cpp" line="301"/>
         <source>MSFS</source>
         <translation>MSFS</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="278"/>
+        <location filename="../src/info/infocontroller.cpp" line="304"/>
         <source>FSX or P3D</source>
         <translation>FSX o P3D</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="281"/>
+        <location filename="../src/info/infocontroller.cpp" line="307"/>
         <source>FSX, P3D or MSFS</source>
         <translation>FSX, P3D o MSFS</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="992"/>
+        <location filename="../src/info/infocontroller.cpp" line="1017"/>
         <source>Remove Airspace Highlights</source>
         <translation>Eliminar resaltados de espacios aéreos</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1031"/>
+        <location filename="../src/info/infocontroller.cpp" line="1056"/>
         <source>Remove Center Highlights</source>
         <translation>Eliminar resaltados de centros</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1122"/>
+        <location filename="../src/info/infocontroller.cpp" line="1147"/>
         <source>airport</source>
         <translation>aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1125"/>
+        <location filename="../src/info/infocontroller.cpp" line="1150"/>
         <source>navaid</source>
         <translation>radioayuda</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1128"/>
+        <location filename="../src/info/infocontroller.cpp" line="1153"/>
         <source>userpoint</source>
         <translation>punto de usuario</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1131"/>
+        <location filename="../src/info/infocontroller.cpp" line="1156"/>
         <source>airspace</source>
         <translation>espacio aéreo</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1134"/>
+        <location filename="../src/info/infocontroller.cpp" line="1159"/>
         <source>logbook entry</source>
         <translation>entrada del libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1137"/>
+        <location filename="../src/info/infocontroller.cpp" line="1162"/>
         <source>online clients</source>
         <translation>clientes en línea</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1140"/>
+        <location filename="../src/info/infocontroller.cpp" line="1165"/>
         <source>online center</source>
         <translation>centro en línea</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1143"/>
+        <location filename="../src/info/infocontroller.cpp" line="1168"/>
         <source>Showing information for %1.</source>
         <translation>Mostrando información para %1.</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1197"/>
+        <location filename="../src/info/infocontroller.cpp" line="1222"/>
         <source>Remove Airway and Track Highlights</source>
         <translation>Eliminar resaltados de aerovías y rutas</translation>
     </message>
     <message>
-        <location filename="../src/info/infocontroller.cpp" line="1464"/>
+        <location filename="../src/info/infocontroller.cpp" line="1477"/>
         <source>&lt;b&gt;AI and multiplayer aircraft are not shown on map.&lt;/b&gt;&lt;br/&gt;</source>
         <translation>&lt;b&gt;Las naves de IA y multijugador no se verán en el mapa.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
@@ -7454,23 +7502,23 @@ crucero %alt%</translation>
         <translation type="vanished">Todo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5524"/>
+        <location filename="../src/gui/mainwindow.ui" line="5543"/>
         <source>Com</source>
         <translation>COM</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4565"/>
+        <location filename="../src/gui/mainwindow.ui" line="4584"/>
         <source>IFR</source>
         <translation>IFR</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6510"/>
-        <location filename="../src/gui/mainwindow.ui" line="6558"/>
+        <location filename="../src/gui/mainwindow.ui" line="6529"/>
+        <location filename="../src/gui/mainwindow.ui" line="6577"/>
         <source>Map</source>
         <translation>Mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4570"/>
+        <location filename="../src/gui/mainwindow.ui" line="4589"/>
         <source>VFR</source>
         <translation>VFR</translation>
     </message>
@@ -7484,8 +7532,8 @@ crucero %alt%</translation>
         <translation>&amp;Mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8168"/>
-        <location filename="../src/gui/mainwindow.ui" line="8171"/>
+        <location filename="../src/gui/mainwindow.ui" line="8187"/>
+        <location filename="../src/gui/mainwindow.ui" line="8190"/>
         <source>Add Google Earth KML files to map</source>
         <translation>Agregar archivos KML de Google al mapa</translation>
     </message>
@@ -7508,9 +7556,9 @@ crucero %alt%</translation>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="897"/>
         <location filename="../src/gui/mainwindow.ui" line="2045"/>
-        <location filename="../src/gui/mainwindow.ui" line="3165"/>
-        <location filename="../src/gui/mainwindow.ui" line="3902"/>
-        <location filename="../src/gui/mainwindow.ui" line="4147"/>
+        <location filename="../src/gui/mainwindow.ui" line="3184"/>
+        <location filename="../src/gui/mainwindow.ui" line="3921"/>
+        <location filename="../src/gui/mainwindow.ui" line="4166"/>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
@@ -7540,7 +7588,7 @@ crucero %alt%</translation>
         <translation type="vanished">&amp;Copiar</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7054"/>
+        <location filename="../src/gui/mainwindow.ui" line="7073"/>
         <source>&amp;Exit</source>
         <translation>&amp;Salir</translation>
     </message>
@@ -7551,7 +7599,7 @@ crucero %alt%</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="194"/>
-        <location filename="../src/gui/mainwindow.ui" line="8522"/>
+        <location filename="../src/gui/mainwindow.ui" line="8541"/>
         <source>&amp;Help</source>
         <translation>&amp;Ayuda</translation>
     </message>
@@ -7567,13 +7615,13 @@ crucero %alt%</translation>
         <translation>Grabar el mapa como Imagen</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6954"/>
+        <location filename="../src/gui/mainwindow.ui" line="6973"/>
         <source>Facilities</source>
         <translation>Servicios</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8596"/>
-        <location filename="../src/gui/mainwindow.ui" line="8599"/>
+        <location filename="../src/gui/mainwindow.ui" line="8615"/>
+        <location filename="../src/gui/mainwindow.ui" line="8618"/>
         <source>Show procedure on the map</source>
         <translation>Mostrar el procedimiento en el mapa</translation>
     </message>
@@ -7584,8 +7632,8 @@ crucero %alt%</translation>
         <translation>Altitud máxima del aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7697"/>
-        <location filename="../src/gui/mainwindow.ui" line="7700"/>
+        <location filename="../src/gui/mainwindow.ui" line="7716"/>
+        <location filename="../src/gui/mainwindow.ui" line="7719"/>
         <source>Center flight plan on map</source>
         <translation>Centrar Plan de Vuelo en el mapa</translation>
     </message>
@@ -7616,7 +7664,7 @@ crucero %alt%</translation>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="875"/>
         <location filename="../src/gui/mainwindow.ui" line="2023"/>
-        <location filename="../src/gui/mainwindow.ui" line="2944"/>
+        <location filename="../src/gui/mainwindow.ui" line="2963"/>
         <source>Ident</source>
         <translation>Identificador</translation>
     </message>
@@ -7643,7 +7691,7 @@ crucero %alt%</translation>
         <translation>Altitud mínima para el aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5957"/>
+        <location filename="../src/gui/mainwindow.ui" line="5976"/>
         <source>Flight Plan Elevation Profile</source>
         <translation>Perfil de elevación Plan de Vuelo</translation>
     </message>
@@ -7654,8 +7702,8 @@ crucero %alt%</translation>
         <translation>Sur</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7946"/>
-        <location filename="../src/gui/mainwindow.ui" line="7949"/>
+        <location filename="../src/gui/mainwindow.ui" line="7965"/>
+        <location filename="../src/gui/mainwindow.ui" line="7968"/>
         <source>About the Marble Widget</source>
         <translation>Acerca de la pestaña Widget</translation>
     </message>
@@ -7665,7 +7713,7 @@ crucero %alt%</translation>
         <translation>★★★★★</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6370"/>
+        <location filename="../src/gui/mainwindow.ui" line="6389"/>
         <source>Aircraft</source>
         <translation>Aeronaves</translation>
     </message>
@@ -7675,12 +7723,12 @@ crucero %alt%</translation>
         <translation>&amp;Proyección</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7187"/>
-        <location filename="../src/gui/mainwindow.ui" line="7190"/>
-        <location filename="../src/gui/mainwindow.ui" line="7202"/>
-        <location filename="../src/gui/mainwindow.ui" line="7205"/>
-        <location filename="../src/gui/mainwindow.ui" line="9375"/>
-        <location filename="../src/gui/mainwindow.ui" line="9378"/>
+        <location filename="../src/gui/mainwindow.ui" line="7206"/>
+        <location filename="../src/gui/mainwindow.ui" line="7209"/>
+        <location filename="../src/gui/mainwindow.ui" line="7221"/>
+        <location filename="../src/gui/mainwindow.ui" line="7224"/>
+        <location filename="../src/gui/mainwindow.ui" line="9394"/>
+        <location filename="../src/gui/mainwindow.ui" line="9397"/>
         <source>Set center mark for distance search</source>
         <translation>Definir marca central para distancia de búsqueda</translation>
     </message>
@@ -7690,19 +7738,19 @@ crucero %alt%</translation>
         <translation>Aeropuerto(s)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8936"/>
-        <location filename="../src/gui/mainwindow.ui" line="8939"/>
+        <location filename="../src/gui/mainwindow.ui" line="8955"/>
+        <location filename="../src/gui/mainwindow.ui" line="8958"/>
         <source>Reset the window layout and all dock windows back to default</source>
         <translation>Reiniciar forma de la ventana y todas las ancladas al valor por defecto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7895"/>
-        <location filename="../src/gui/mainwindow.ui" line="7898"/>
+        <location filename="../src/gui/mainwindow.ui" line="7914"/>
+        <location filename="../src/gui/mainwindow.ui" line="7917"/>
         <source>Reverse flight plan</source>
         <translation>Plan de Vuelo inverso</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6859"/>
+        <location filename="../src/gui/mainwindow.ui" line="6878"/>
         <source>Un&amp;group</source>
         <translation>Desa&amp;grupar</translation>
     </message>
@@ -7713,13 +7761,13 @@ crucero %alt%</translation>
         <translation>Aeropuertos que tienen al menos una pista mas larga que este valor</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7892"/>
+        <location filename="../src/gui/mainwindow.ui" line="7911"/>
         <source>&amp;Reverse Flight Plan</source>
         <translation>Plan de Vuelo inve&amp;rso</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7412"/>
-        <location filename="../src/gui/mainwindow.ui" line="7415"/>
+        <location filename="../src/gui/mainwindow.ui" line="7431"/>
+        <location filename="../src/gui/mainwindow.ui" line="7434"/>
         <source>Sets currently visible map view as home view</source>
         <translation>Definir el mapa visible actual como vista por defecto</translation>
     </message>
@@ -7876,34 +7924,34 @@ Establezca la ruta de los datos de elevación sin conexión en las opciones, en 
         <translation>3D (X-Plane)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7337"/>
+        <location filename="../src/gui/mainwindow.ui" line="7356"/>
         <source>Go to &amp;Home</source>
         <translation>Ir a Inicio &amp;H</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8635"/>
+        <location filename="../src/gui/mainwindow.ui" line="8654"/>
         <source>Show &amp;Missed Approaches</source>
         <translation>Mostrar las aproximaciones fallidas &amp;M</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6461"/>
+        <location filename="../src/gui/mainwindow.ui" line="6480"/>
         <source>AI / Multiplayer</source>
         <translation>IA / Multijugador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8925"/>
-        <location filename="../src/gui/mainwindow.ui" line="8928"/>
+        <location filename="../src/gui/mainwindow.ui" line="8944"/>
+        <location filename="../src/gui/mainwindow.ui" line="8947"/>
         <source>Save flight plan and flown track in GPS Exchange Format usable by Google Earth and many other Programs</source>
         <translation>Guarde Plan de Vuelo y la ruta volada en GPS. Formato utilizable por Google Earth y muchos otros programas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8969"/>
-        <location filename="../src/gui/mainwindow.ui" line="8972"/>
+        <location filename="../src/gui/mainwindow.ui" line="8988"/>
+        <location filename="../src/gui/mainwindow.ui" line="8991"/>
         <source>Check for Updates</source>
         <translation>Chequear por actualizaciones</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6841"/>
+        <location filename="../src/gui/mainwindow.ui" line="6860"/>
         <source>R&amp;eset Search</source>
         <translation>R&amp;einiciar búsqueda</translation>
     </message>
@@ -7913,18 +7961,18 @@ Establezca la ruta de los datos de elevación sin conexión en las opciones, en 
         <translation>Al menos una Rampa Militar de Combate</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6720"/>
-        <location filename="../src/gui/mainwindow.ui" line="6723"/>
+        <location filename="../src/gui/mainwindow.ui" line="6739"/>
+        <location filename="../src/gui/mainwindow.ui" line="6742"/>
         <source>Filter by entries including text</source>
         <translation>Filtrar por entradas incluyendo texto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6797"/>
+        <location filename="../src/gui/mainwindow.ui" line="6816"/>
         <source>Zoom In</source>
         <translation>Ampliar</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6931"/>
+        <location filename="../src/gui/mainwindow.ui" line="6950"/>
         <source>&amp;Load Scenery Library ...</source>
         <translation>Cargar la &amp;Librería de escenarios...</translation>
     </message>
@@ -7941,13 +7989,13 @@ Establezca la ruta de los datos de elevación sin conexión en las opciones, en 
         <translation>Rango mínimo de un VOR o NDB</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8779"/>
-        <location filename="../src/gui/mainwindow.ui" line="8782"/>
+        <location filename="../src/gui/mainwindow.ui" line="8798"/>
+        <location filename="../src/gui/mainwindow.ui" line="8801"/>
         <source>Activate Flight Plan Leg</source>
         <translation>Activar Tramo del Plan de Vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8191"/>
+        <location filename="../src/gui/mainwindow.ui" line="8210"/>
         <source>&amp;Clear Google Earth KML from Map</source>
         <translation>Borrar KML de Google de la &amp;Carta del mapa</translation>
     </message>
@@ -7969,17 +8017,17 @@ Establezca la ruta de los datos de elevación sin conexión en las opciones, en 
         <translation>Código navaid ICAO para el aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7970"/>
-        <location filename="../src/gui/mainwindow.ui" line="7973"/>
-        <location filename="../src/gui/mainwindow.ui" line="12283"/>
-        <location filename="../src/gui/mainwindow.ui" line="12759"/>
-        <location filename="../src/gui/mainwindow.ui" line="12777"/>
+        <location filename="../src/gui/mainwindow.ui" line="7989"/>
+        <location filename="../src/gui/mainwindow.ui" line="7992"/>
+        <location filename="../src/gui/mainwindow.ui" line="12302"/>
+        <location filename="../src/gui/mainwindow.ui" line="12778"/>
+        <location filename="../src/gui/mainwindow.ui" line="12796"/>
         <source>Show map grid</source>
         <translation>Mostrar grilla en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8348"/>
-        <location filename="../src/gui/mainwindow.ui" line="9655"/>
+        <location filename="../src/gui/mainwindow.ui" line="8367"/>
+        <location filename="../src/gui/mainwindow.ui" line="9674"/>
         <source>&amp;Append Flight Plan ...</source>
         <translation>&amp;Adjuntar Plan de Vuelo ...</translation>
     </message>
@@ -7989,20 +8037,20 @@ Establezca la ruta de los datos de elevación sin conexión en las opciones, en 
         <translation>Todo es agua (para hidroaviones)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8318"/>
-        <location filename="../src/gui/mainwindow.ui" line="8321"/>
+        <location filename="../src/gui/mainwindow.ui" line="8337"/>
+        <location filename="../src/gui/mainwindow.ui" line="8340"/>
         <source>Spherical map projection (globe)</source>
         <translation>Proyección esférica del mapa (Globo)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4533"/>
-        <location filename="../src/gui/mainwindow.ui" line="5137"/>
+        <location filename="../src/gui/mainwindow.ui" line="4552"/>
+        <location filename="../src/gui/mainwindow.ui" line="5156"/>
         <source> %alt%</source>
         <translation> %alt%</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8638"/>
-        <location filename="../src/gui/mainwindow.ui" line="8641"/>
+        <location filename="../src/gui/mainwindow.ui" line="8657"/>
+        <location filename="../src/gui/mainwindow.ui" line="8660"/>
         <source>Show missed approach legs of flight plan or procedure preview on the map</source>
         <oldsource>Show missed approach legs on the map</oldsource>
         <translation>Mostrar tramos de aproximación frustrada del plan de vuelo o vista previa de procedimiento en el mapa</translation>
@@ -8034,8 +8082,8 @@ Establezca la ruta de los datos de elevación sin conexión en las opciones, en 
         <translation>Todos los tipos de puertas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8570"/>
-        <location filename="../src/gui/mainwindow.ui" line="8573"/>
+        <location filename="../src/gui/mainwindow.ui" line="8589"/>
+        <location filename="../src/gui/mainwindow.ui" line="8592"/>
         <source>Show all procedures</source>
         <translation>Mostrar todos los procedimientos</translation>
     </message>
@@ -8120,8 +8168,8 @@ Establezca la ruta de los datos de elevación sin conexión en las opciones, en 
         <translation type="vanished">Barra de Plan de Vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8227"/>
-        <location filename="../src/gui/mainwindow.ui" line="8230"/>
+        <location filename="../src/gui/mainwindow.ui" line="8246"/>
+        <location filename="../src/gui/mainwindow.ui" line="8249"/>
         <source>Show the airport or navaid on the map</source>
         <translation>Mostrar el aeropuerto o navaid en el mapa</translation>
     </message>
@@ -8131,8 +8179,8 @@ Establezca la ruta de los datos de elevación sin conexión en las opciones, en 
         <translation>Ubicador de Compás - NDB</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8581"/>
-        <location filename="../src/gui/mainwindow.ui" line="8584"/>
+        <location filename="../src/gui/mainwindow.ui" line="8600"/>
+        <location filename="../src/gui/mainwindow.ui" line="8603"/>
         <source>Collapse All</source>
         <translation>Contraer todo</translation>
     </message>
@@ -8143,19 +8191,19 @@ Establezca la ruta de los datos de elevación sin conexión en las opciones, en 
         <translation>Tipos de Navaid</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7172"/>
-        <location filename="../src/gui/mainwindow.ui" line="7175"/>
+        <location filename="../src/gui/mainwindow.ui" line="7191"/>
+        <location filename="../src/gui/mainwindow.ui" line="7194"/>
         <source>Show all or no additional search options</source>
         <translation>Mostrar o no todas las opciones de búsqueda adicional</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6974"/>
-        <location filename="../src/gui/mainwindow.ui" line="6977"/>
+        <location filename="../src/gui/mainwindow.ui" line="6993"/>
+        <location filename="../src/gui/mainwindow.ui" line="6996"/>
         <source>Show airport parking search options</source>
         <translation>Mostrar las opciones de estacionamiento del aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7364"/>
+        <location filename="../src/gui/mainwindow.ui" line="7383"/>
         <source>Alt+Left</source>
         <translation>Alt+Izquierda</translation>
     </message>
@@ -8169,47 +8217,47 @@ Establezca la ruta de los datos de elevación sin conexión en las opciones, en 
         <translation>Reiniciar todos los mensajes de diálogo.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7781"/>
-        <location filename="../src/gui/mainwindow.ui" line="7784"/>
-        <location filename="../src/gui/mainwindow.ui" line="11483"/>
-        <location filename="../src/gui/mainwindow.ui" line="11486"/>
+        <location filename="../src/gui/mainwindow.ui" line="7800"/>
+        <location filename="../src/gui/mainwindow.ui" line="7803"/>
+        <location filename="../src/gui/mainwindow.ui" line="11502"/>
+        <location filename="../src/gui/mainwindow.ui" line="11505"/>
         <source>Set this as departure for the flight plan</source>
         <translation>Definir como Partida para el Plan de Vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8755"/>
+        <location filename="../src/gui/mainwindow.ui" line="8774"/>
         <source>Insert %1 into Flight Plan</source>
         <translation>Insertar %1 dentro del Plan de Vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7355"/>
+        <location filename="../src/gui/mainwindow.ui" line="7374"/>
         <source>Map Position &amp;Back</source>
         <translation>Volver a posición del Mapa &amp;B</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5776"/>
+        <location filename="../src/gui/mainwindow.ui" line="5795"/>
         <source>No airspace selected.</source>
         <translation>Ningún espacio aéreo seleccionado.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7526"/>
+        <location filename="../src/gui/mainwindow.ui" line="7545"/>
         <source>Show &amp;Country and City Names</source>
         <translation>Mostrar nombres de Paises y &amp;Ciudades</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7110"/>
+        <location filename="../src/gui/mainwindow.ui" line="7129"/>
         <source>&amp;About Little Navmap</source>
         <translation>&amp;Acerca de Little Navmap</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7113"/>
-        <location filename="../src/gui/mainwindow.ui" line="7116"/>
+        <location filename="../src/gui/mainwindow.ui" line="7132"/>
+        <location filename="../src/gui/mainwindow.ui" line="7135"/>
         <source>About Little Navmap</source>
         <translation>Acerca de Little Navmap</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6829"/>
-        <location filename="../src/gui/mainwindow.ui" line="6832"/>
+        <location filename="../src/gui/mainwindow.ui" line="6848"/>
+        <location filename="../src/gui/mainwindow.ui" line="6851"/>
         <source>Reset font size in table view to default</source>
         <translation>Reinicializar el tamaño de fuente en la tabla a valor por defecto</translation>
     </message>
@@ -8219,7 +8267,7 @@ Establezca la ruta de los datos de elevación sin conexión en las opciones, en 
         <translation>Archivo &quot;%1&quot; no existe</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7694"/>
+        <location filename="../src/gui/mainwindow.ui" line="7713"/>
         <source>Center &amp;Flight Plan</source>
         <translation>Centrar el &amp;Plan de Vuelo</translation>
     </message>
@@ -8240,18 +8288,18 @@ Only JPG, PNG and BMP are allowed.</source>
 Solo se permiten JPG, PNG y BMP.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8131"/>
+        <location filename="../src/gui/mainwindow.ui" line="8150"/>
         <source>Show the navigation map legend online in a browser</source>
         <translation>Mostrar leyendas de navegación del mapa en un navegador en línea</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8758"/>
+        <location filename="../src/gui/mainwindow.ui" line="8777"/>
         <source>Attach to Flight Plan</source>
         <translation>Adjuntar al Plan de Vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="2820"/>
-        <location filename="../src/gui/mainwindow.ui" line="2823"/>
+        <location filename="../src/gui/mainwindow.ui" line="2836"/>
+        <location filename="../src/gui/mainwindow.ui" line="2839"/>
         <source>Show help for the procedure search tab</source>
         <translation>Mostrar ayuda para la pestaña de búsqueda Procedimiento</translation>
     </message>
@@ -8267,7 +8315,7 @@ Solo se permiten JPG, PNG y BMP.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="1950"/>
-        <location filename="../src/gui/mainwindow.ui" line="5705"/>
+        <location filename="../src/gui/mainwindow.ui" line="5724"/>
         <source>Navaids</source>
         <translation>Navaids</translation>
     </message>
@@ -8276,84 +8324,84 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation type="vanished">Mostrar aerovías de Jets (Jetways) en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7274"/>
+        <location filename="../src/gui/mainwindow.ui" line="7293"/>
         <source>Ctrl++</source>
         <translation>Ctrl++</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7292"/>
+        <location filename="../src/gui/mainwindow.ui" line="7311"/>
         <source>Ctrl+-</source>
         <translation>Ctrl+-</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7574"/>
+        <location filename="../src/gui/mainwindow.ui" line="7593"/>
         <source>Ctrl+0</source>
         <translation>Ctrl+0</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6767"/>
-        <location filename="../src/gui/mainwindow.ui" line="9348"/>
+        <location filename="../src/gui/mainwindow.ui" line="6786"/>
+        <location filename="../src/gui/mainwindow.ui" line="9367"/>
         <source>Ctrl+A</source>
         <translation>Ctrl+A</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6785"/>
-        <location filename="../src/gui/mainwindow.ui" line="8215"/>
-        <location filename="../src/gui/mainwindow.ui" line="11200"/>
+        <location filename="../src/gui/mainwindow.ui" line="6804"/>
+        <location filename="../src/gui/mainwindow.ui" line="8234"/>
+        <location filename="../src/gui/mainwindow.ui" line="11219"/>
         <source>Ctrl+C</source>
         <translation>Ctrl+C</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6868"/>
+        <location filename="../src/gui/mainwindow.ui" line="6887"/>
         <source>Ctrl+G</source>
         <translation>Ctrl+G</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8251"/>
-        <location filename="../src/gui/mainwindow.ui" line="8269"/>
-        <location filename="../src/gui/mainwindow.ui" line="9931"/>
+        <location filename="../src/gui/mainwindow.ui" line="8270"/>
+        <location filename="../src/gui/mainwindow.ui" line="8288"/>
+        <location filename="../src/gui/mainwindow.ui" line="9950"/>
         <source>Ctrl+I</source>
         <translation>Ctrl+I</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8785"/>
+        <location filename="../src/gui/mainwindow.ui" line="8804"/>
         <source>Ctrl+L</source>
         <translation>Ctrl+L</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8233"/>
-        <location filename="../src/gui/mainwindow.ui" line="8287"/>
-        <location filename="../src/gui/mainwindow.ui" line="9964"/>
+        <location filename="../src/gui/mainwindow.ui" line="8252"/>
+        <location filename="../src/gui/mainwindow.ui" line="8306"/>
+        <location filename="../src/gui/mainwindow.ui" line="9983"/>
         <source>Ctrl+M</source>
         <translation>Ctrl+M</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7685"/>
+        <location filename="../src/gui/mainwindow.ui" line="7704"/>
         <source>Ctrl+N</source>
         <translation>Ctrl+N</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6904"/>
+        <location filename="../src/gui/mainwindow.ui" line="6923"/>
         <source>Ctrl+O</source>
         <translation>Ctrl+O</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8393"/>
+        <location filename="../src/gui/mainwindow.ui" line="8412"/>
         <source>Ctrl+P</source>
         <translation>Ctrl+P</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7063"/>
+        <location filename="../src/gui/mainwindow.ui" line="7082"/>
         <source>Ctrl+Q</source>
         <translation>Ctrl+Q</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6850"/>
+        <location filename="../src/gui/mainwindow.ui" line="6869"/>
         <source>Ctrl+R</source>
         <translation>Ctrl+R</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6922"/>
+        <location filename="../src/gui/mainwindow.ui" line="6941"/>
         <source>Ctrl+S</source>
         <translation>Ctrl+S</translation>
     </message>
@@ -8364,7 +8412,7 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Aeropuertos que tienen ciertos tipos de rampas de estacionamiento</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7454"/>
+        <location filename="../src/gui/mainwindow.ui" line="7473"/>
         <source>Show &amp;VOR Stations</source>
         <translation>Mostrar estaciones &amp;VOR</translation>
     </message>
@@ -8378,25 +8426,25 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation type="vanished">Código de aeropuerto ICAO</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6937"/>
-        <location filename="../src/gui/mainwindow.ui" line="6940"/>
+        <location filename="../src/gui/mainwindow.ui" line="6956"/>
+        <location filename="../src/gui/mainwindow.ui" line="6959"/>
         <source>Load a flight simulator scenery library into the Little Navmap database</source>
         <translation>Cargue un simulador de vuelo en la base de datos Little Navmap</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7547"/>
+        <location filename="../src/gui/mainwindow.ui" line="7566"/>
         <source>Show &amp;ILS Feathers</source>
         <translation>Mostrar las direcciones &amp;ILS</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7985"/>
-        <location filename="../src/gui/mainwindow.ui" line="7988"/>
+        <location filename="../src/gui/mainwindow.ui" line="8004"/>
+        <location filename="../src/gui/mainwindow.ui" line="8007"/>
         <source>Connect to or disconnect from simulator via Little Navconnect on another computer or directly to a simulator on the same computer</source>
         <translation>Conectese o desconéctese del simulador a través de Little Navconnect en otra computadora o directamente a un simulador en la misma computadora</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6862"/>
-        <location filename="../src/gui/mainwindow.ui" line="6865"/>
+        <location filename="../src/gui/mainwindow.ui" line="6881"/>
+        <location filename="../src/gui/mainwindow.ui" line="6884"/>
         <source>Release column grouping</source>
         <translation>Liberar agrupación de columnas</translation>
     </message>
@@ -8417,9 +8465,9 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Categorías de Navaid</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6403"/>
-        <location filename="../src/gui/mainwindow.ui" line="6450"/>
-        <location filename="../src/gui/mainwindow.ui" line="6485"/>
+        <location filename="../src/gui/mainwindow.ui" line="6422"/>
+        <location filename="../src/gui/mainwindow.ui" line="6469"/>
+        <location filename="../src/gui/mainwindow.ui" line="6504"/>
         <source>Not connected to simulator.</source>
         <translation>No conectado al simulador.</translation>
     </message>
@@ -8428,8 +8476,8 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation type="vanished">Mostrar las aerovías de &amp;Jets (JetAirway)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6957"/>
-        <location filename="../src/gui/mainwindow.ui" line="6960"/>
+        <location filename="../src/gui/mainwindow.ui" line="6976"/>
+        <location filename="../src/gui/mainwindow.ui" line="6979"/>
         <source>Show airport facility search options</source>
         <translation>Mostrar opciones de búsqueda en instalaciones del aeropuerto</translation>
     </message>
@@ -8462,12 +8510,12 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Código navaid de dos letras para la región</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5469"/>
-        <location filename="../src/gui/mainwindow.ui" line="5513"/>
-        <location filename="../src/gui/mainwindow.ui" line="5557"/>
-        <location filename="../src/gui/mainwindow.ui" line="5607"/>
-        <location filename="../src/gui/mainwindow.ui" line="5649"/>
-        <location filename="../src/gui/mainwindow.ui" line="5690"/>
+        <location filename="../src/gui/mainwindow.ui" line="5488"/>
+        <location filename="../src/gui/mainwindow.ui" line="5532"/>
+        <location filename="../src/gui/mainwindow.ui" line="5576"/>
+        <location filename="../src/gui/mainwindow.ui" line="5626"/>
+        <location filename="../src/gui/mainwindow.ui" line="5668"/>
+        <location filename="../src/gui/mainwindow.ui" line="5709"/>
         <source>No airport selected.</source>
         <translation>No se seleccióno aeropuerto.</translation>
     </message>
@@ -8483,7 +8531,7 @@ Solo se permiten JPG, PNG y BMP.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="2067"/>
-        <location filename="../src/gui/mainwindow.ui" line="2966"/>
+        <location filename="../src/gui/mainwindow.ui" line="2985"/>
         <source>Region</source>
         <translation>Región</translation>
     </message>
@@ -8493,7 +8541,7 @@ Solo se permiten JPG, PNG y BMP.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="639"/>
-        <location filename="../src/gui/mainwindow.ui" line="2753"/>
+        <location filename="../src/gui/mainwindow.ui" line="2769"/>
         <source>Search</source>
         <translation>Búsqueda</translation>
     </message>
@@ -8503,7 +8551,7 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Sin pistas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6988"/>
+        <location filename="../src/gui/mainwindow.ui" line="7007"/>
         <source>Runway</source>
         <translation>Pista</translation>
     </message>
@@ -8512,16 +8560,16 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <location filename="../src/gui/mainwindow.ui" line="812"/>
         <location filename="../src/gui/mainwindow.ui" line="2150"/>
         <location filename="../src/gui/mainwindow.ui" line="2153"/>
-        <location filename="../src/gui/mainwindow.ui" line="3113"/>
-        <location filename="../src/gui/mainwindow.ui" line="3116"/>
-        <location filename="../src/gui/mainwindow.ui" line="3488"/>
-        <location filename="../src/gui/mainwindow.ui" line="3491"/>
+        <location filename="../src/gui/mainwindow.ui" line="3132"/>
+        <location filename="../src/gui/mainwindow.ui" line="3135"/>
+        <location filename="../src/gui/mainwindow.ui" line="3507"/>
+        <location filename="../src/gui/mainwindow.ui" line="3510"/>
         <source>Show or hide search options</source>
         <translation>Mostrar u ocultar opciones de búsqueda</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8987"/>
-        <location filename="../src/gui/mainwindow.ui" line="8990"/>
+        <location filename="../src/gui/mainwindow.ui" line="9006"/>
+        <location filename="../src/gui/mainwindow.ui" line="9009"/>
         <source>If you would like show your appreciation you can donate here</source>
         <translation>Si desea mostrar su aprecio, puede donar aquí</translation>
     </message>
@@ -8530,46 +8578,46 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <location filename="../src/gui/mainwindow.ui" line="761"/>
         <location filename="../src/gui/mainwindow.ui" line="2099"/>
         <location filename="../src/gui/mainwindow.ui" line="2102"/>
-        <location filename="../src/gui/mainwindow.ui" line="2786"/>
-        <location filename="../src/gui/mainwindow.ui" line="2789"/>
-        <location filename="../src/gui/mainwindow.ui" line="3062"/>
-        <location filename="../src/gui/mainwindow.ui" line="3065"/>
-        <location filename="../src/gui/mainwindow.ui" line="3437"/>
-        <location filename="../src/gui/mainwindow.ui" line="3440"/>
-        <location filename="../src/gui/mainwindow.ui" line="3978"/>
-        <location filename="../src/gui/mainwindow.ui" line="3981"/>
-        <location filename="../src/gui/mainwindow.ui" line="4239"/>
-        <location filename="../src/gui/mainwindow.ui" line="4242"/>
-        <location filename="../src/gui/mainwindow.ui" line="6844"/>
-        <location filename="../src/gui/mainwindow.ui" line="6847"/>
+        <location filename="../src/gui/mainwindow.ui" line="2802"/>
+        <location filename="../src/gui/mainwindow.ui" line="2805"/>
+        <location filename="../src/gui/mainwindow.ui" line="3081"/>
+        <location filename="../src/gui/mainwindow.ui" line="3084"/>
+        <location filename="../src/gui/mainwindow.ui" line="3456"/>
+        <location filename="../src/gui/mainwindow.ui" line="3459"/>
+        <location filename="../src/gui/mainwindow.ui" line="3997"/>
+        <location filename="../src/gui/mainwindow.ui" line="4000"/>
+        <location filename="../src/gui/mainwindow.ui" line="4258"/>
+        <location filename="../src/gui/mainwindow.ui" line="4261"/>
+        <location filename="../src/gui/mainwindow.ui" line="6863"/>
+        <location filename="../src/gui/mainwindow.ui" line="6866"/>
         <source>Clear all search filters</source>
         <translation>Borrar todos los filtros de búsqueda</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4663"/>
+        <location filename="../src/gui/mainwindow.ui" line="4682"/>
         <source>No Flight Plan loaded</source>
         <translation>Ningún Plan de Vuelo cargado</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8954"/>
-        <location filename="../src/gui/mainwindow.ui" line="9913"/>
+        <location filename="../src/gui/mainwindow.ui" line="8973"/>
+        <location filename="../src/gui/mainwindow.ui" line="9932"/>
         <source>Show the online tutorials in a browser</source>
         <translation>Mostrar tutorial en línea desde el navegador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8468"/>
+        <location filename="../src/gui/mainwindow.ui" line="8487"/>
         <source>Adjust Flight Plan Altitude</source>
         <translation>Ajustar altitud de Plan de Vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7340"/>
-        <location filename="../src/gui/mainwindow.ui" line="7343"/>
+        <location filename="../src/gui/mainwindow.ui" line="7359"/>
+        <location filename="../src/gui/mainwindow.ui" line="7362"/>
         <source>Go to home view</source>
         <translation>Ir a la vista principal (home)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7022"/>
-        <location filename="../src/gui/mainwindow.ui" line="7233"/>
+        <location filename="../src/gui/mainwindow.ui" line="7041"/>
+        <location filename="../src/gui/mainwindow.ui" line="7252"/>
         <source>Distance from Mark</source>
         <translation>Distancia desde la marca</translation>
     </message>
@@ -8586,7 +8634,7 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Máxima distancia navaid para buscar el centro</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7373"/>
+        <location filename="../src/gui/mainwindow.ui" line="7392"/>
         <source>Map Position &amp;Forward</source>
         <translation>Posición del mapa adelante &amp;F</translation>
     </message>
@@ -8602,18 +8650,18 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Aeropuertos que tienen cierto tipo de puertas de estacionamiento</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6812"/>
+        <location filename="../src/gui/mainwindow.ui" line="6831"/>
         <source>Zoom &amp;Out</source>
         <translation>Achicar &amp;O</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8423"/>
-        <location filename="../src/gui/mainwindow.ui" line="8426"/>
+        <location filename="../src/gui/mainwindow.ui" line="8442"/>
+        <location filename="../src/gui/mainwindow.ui" line="8445"/>
         <source>Save current map view as an image</source>
         <translation>Grabar la vista actual de mapa como imagen</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8165"/>
+        <location filename="../src/gui/mainwindow.ui" line="8184"/>
         <source>Add Google Earth &amp;KML ...</source>
         <translation>Agregar Google Earth &amp;KML ...</translation>
     </message>
@@ -8623,13 +8671,13 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Únicamente VORTAC</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8872"/>
-        <location filename="../src/gui/mainwindow.ui" line="8875"/>
+        <location filename="../src/gui/mainwindow.ui" line="8891"/>
+        <location filename="../src/gui/mainwindow.ui" line="8894"/>
         <source>Show or hide all airspaces</source>
         <translation>Mostrar u ocultar los espacios aéreos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6717"/>
+        <location filename="../src/gui/mainwindow.ui" line="6736"/>
         <source>Filter by Entries &amp;including %1</source>
         <translation>Filtrar por entradas &amp;incluyendo %1</translation>
     </message>
@@ -8644,7 +8692,7 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation type="vanished">Mo&amp;strar Archivos de bases de datos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7676"/>
+        <location filename="../src/gui/mainwindow.ui" line="7695"/>
         <source>&amp;New Flight Plan</source>
         <translation>&amp;Nuevo Plan de Vuelo</translation>
     </message>
@@ -8654,19 +8702,19 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>KML Reciente de &amp;Google Earth</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8438"/>
-        <location filename="../src/gui/mainwindow.ui" line="8441"/>
+        <location filename="../src/gui/mainwindow.ui" line="8457"/>
+        <location filename="../src/gui/mainwindow.ui" line="8460"/>
         <source>Copy flight plan route description to the clipboard</source>
         <translation>Copiar descripción de ruta del Plan de Vuelo al portapapeles</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6794"/>
+        <location filename="../src/gui/mainwindow.ui" line="6813"/>
         <source>Zoom &amp;In</source>
         <translation>Amplia&amp;r</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7042"/>
-        <location filename="../src/gui/mainwindow.ui" line="7045"/>
+        <location filename="../src/gui/mainwindow.ui" line="7061"/>
+        <location filename="../src/gui/mainwindow.ui" line="7064"/>
         <source>Show airport scenery search options</source>
         <translation>Mostrar opción de búsqueda de aeropuertos en escenarios</translation>
     </message>
@@ -8677,40 +8725,40 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Buscar todos los aeropuertos dentro de los límites de distancia alrededor del centro de búsqueda</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6971"/>
+        <location filename="../src/gui/mainwindow.ui" line="6990"/>
         <source>Parking</source>
         <translation>Estacionamiento</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9976"/>
+        <location filename="../src/gui/mainwindow.ui" line="9995"/>
         <source>Delete Aircraft &amp;Trail</source>
         <translation>Borrar &amp;trazos de trayectoria de aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6880"/>
-        <location filename="../src/gui/mainwindow.ui" line="6883"/>
+        <location filename="../src/gui/mainwindow.ui" line="6899"/>
+        <location filename="../src/gui/mainwindow.ui" line="6902"/>
         <source>Load all entries into the view</source>
         <translation>Cargar todas las entradas dentro de la vista</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7128"/>
+        <location filename="../src/gui/mainwindow.ui" line="7147"/>
         <source>About &amp;Qt</source>
         <translation>Acerca de &amp;Qt</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7529"/>
-        <location filename="../src/gui/mainwindow.ui" line="7532"/>
+        <location filename="../src/gui/mainwindow.ui" line="7548"/>
+        <location filename="../src/gui/mainwindow.ui" line="7551"/>
         <source>Show country and city names on map</source>
         <translation>Mostrar en el mapa nombre de País y Ciudad</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8869"/>
+        <location filename="../src/gui/mainwindow.ui" line="8888"/>
         <source>Show &amp;Airspaces</source>
         <oldsource>Show Airspaces</oldsource>
         <translation>Mostrar &amp;espacios aéreos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7877"/>
+        <location filename="../src/gui/mainwindow.ui" line="7896"/>
         <source>Calculate &amp;Direct</source>
         <translation>Calcular &amp;directo</translation>
     </message>
@@ -8719,44 +8767,44 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation type="vanished">Sin posición</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8491"/>
-        <location filename="../src/gui/mainwindow.ui" line="8494"/>
+        <location filename="../src/gui/mainwindow.ui" line="8510"/>
+        <location filename="../src/gui/mainwindow.ui" line="8513"/>
         <source>Show or hide the compass map floating overlay</source>
         <translation>Mostrar/Ocultar el compás flotante en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7149"/>
-        <location filename="../src/gui/mainwindow.ui" line="7152"/>
+        <location filename="../src/gui/mainwindow.ui" line="7168"/>
+        <location filename="../src/gui/mainwindow.ui" line="7171"/>
         <source>Open the options dialog</source>
         <translation>Abrir opciones de diálogo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8686"/>
-        <location filename="../src/gui/mainwindow.ui" line="8689"/>
-        <location filename="../src/gui/mainwindow.ui" line="8704"/>
-        <location filename="../src/gui/mainwindow.ui" line="8707"/>
+        <location filename="../src/gui/mainwindow.ui" line="8705"/>
+        <location filename="../src/gui/mainwindow.ui" line="8708"/>
+        <location filename="../src/gui/mainwindow.ui" line="8723"/>
+        <location filename="../src/gui/mainwindow.ui" line="8726"/>
         <source>Show procedures for this airport</source>
         <translation>Mostrar Procedimientos para este aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7502"/>
+        <location filename="../src/gui/mainwindow.ui" line="7521"/>
         <source>Show &amp;Waypoints</source>
         <translation>Mostrar los &amp;Waypoints</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7382"/>
+        <location filename="../src/gui/mainwindow.ui" line="7401"/>
         <source>Alt+Right</source>
         <translation>Alt+Derecha</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7589"/>
+        <location filename="../src/gui/mainwindow.ui" line="7608"/>
         <source>Add range rings at this position map</source>
         <oldsource>Show range rings on map</oldsource>
         <translation>Añadir anillos de distancia en esta posición del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6815"/>
-        <location filename="../src/gui/mainwindow.ui" line="6818"/>
+        <location filename="../src/gui/mainwindow.ui" line="6834"/>
+        <location filename="../src/gui/mainwindow.ui" line="6837"/>
         <source>Decrease font size in table view</source>
         <translation>Disminuir tamaño de texto en la tabla</translation>
     </message>
@@ -8767,13 +8815,13 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Aeropuertos con frecuencias de torre</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8911"/>
+        <location filename="../src/gui/mainwindow.ui" line="8930"/>
         <source>Show AI and &amp;Multiplayer Ships</source>
         <translation>Mostrar IA y Naves &amp;Multijugador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7376"/>
-        <location filename="../src/gui/mainwindow.ui" line="7379"/>
+        <location filename="../src/gui/mainwindow.ui" line="7395"/>
+        <location filename="../src/gui/mainwindow.ui" line="7398"/>
         <source>Go forward to the next map position</source>
         <translation>Ir a la próxima posición en el mapa</translation>
     </message>
@@ -8782,8 +8830,8 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation type="vanished">&amp;Editar Plan de Vuelo sobre el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8797"/>
-        <location filename="../src/gui/mainwindow.ui" line="8800"/>
+        <location filename="../src/gui/mainwindow.ui" line="8816"/>
+        <location filename="../src/gui/mainwindow.ui" line="8819"/>
         <source>Add airport, navaid or map position to the end of the flight plan</source>
         <translation>Agregue el aeropuerto, la navegación o la posición del mapa hasta el final del plan de vuelo</translation>
     </message>
@@ -8793,14 +8841,14 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Google Earth KML</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7763"/>
-        <location filename="../src/gui/mainwindow.ui" line="7766"/>
+        <location filename="../src/gui/mainwindow.ui" line="7782"/>
+        <location filename="../src/gui/mainwindow.ui" line="7785"/>
         <source>Show flight plan on map</source>
         <translation>Mostrar Plan de Vuelo en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7080"/>
-        <location filename="../src/gui/mainwindow.ui" line="7083"/>
+        <location filename="../src/gui/mainwindow.ui" line="7099"/>
+        <location filename="../src/gui/mainwindow.ui" line="7102"/>
         <source>Show the statusbar</source>
         <translation>Mostrar la barra de estado</translation>
     </message>
@@ -8816,13 +8864,13 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Aeropuertos agregados</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8887"/>
+        <location filename="../src/gui/mainwindow.ui" line="8906"/>
         <source>&amp;Reset Display Settings</source>
         <translation>&amp;Reinicializar configuración de pantalla</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6991"/>
-        <location filename="../src/gui/mainwindow.ui" line="6994"/>
+        <location filename="../src/gui/mainwindow.ui" line="7010"/>
+        <location filename="../src/gui/mainwindow.ui" line="7013"/>
         <source>Show airport runway search options</source>
         <translation>Mostrar opciones de búsqueda de aeropuertos y pistas</translation>
     </message>
@@ -8833,19 +8881,19 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Superposiciones del m&amp;apa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8387"/>
-        <location filename="../src/gui/mainwindow.ui" line="8390"/>
+        <location filename="../src/gui/mainwindow.ui" line="8406"/>
+        <location filename="../src/gui/mainwindow.ui" line="8409"/>
         <source>Print the current map view</source>
         <translation>Imprimir la vista actual del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7057"/>
-        <location filename="../src/gui/mainwindow.ui" line="7060"/>
+        <location filename="../src/gui/mainwindow.ui" line="7076"/>
+        <location filename="../src/gui/mainwindow.ui" line="7079"/>
         <source>Exit the application</source>
         <translation>Salir de la aplicación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7808"/>
+        <location filename="../src/gui/mainwindow.ui" line="7827"/>
         <source>Add %1 to Flight Plan</source>
         <translation>Agregar %1 al Plan de Vuelo</translation>
     </message>
@@ -8854,18 +8902,18 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation type="vanished">Grabar los cambios?</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5402"/>
+        <location filename="../src/gui/mainwindow.ui" line="5421"/>
         <source>Airport</source>
         <translation>Aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6913"/>
+        <location filename="../src/gui/mainwindow.ui" line="6932"/>
         <source>&amp;Save Flight Plan</source>
         <translation>&amp;Grabar Plan de Vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6916"/>
-        <location filename="../src/gui/mainwindow.ui" line="6919"/>
+        <location filename="../src/gui/mainwindow.ui" line="6935"/>
+        <location filename="../src/gui/mainwindow.ui" line="6938"/>
         <source>Save flight plan</source>
         <translation>Grabar Plan de Vuelo</translation>
     </message>
@@ -8881,7 +8929,7 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Archivo KML de Google Earth abierto.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8176"/>
+        <location filename="../src/gui/mainwindow.ui" line="8195"/>
         <source>Clear Menu</source>
         <translation>Limpiar Menú</translation>
     </message>
@@ -8906,13 +8954,13 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Todos los waypoints</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8567"/>
+        <location filename="../src/gui/mainwindow.ui" line="8586"/>
         <source>&amp;Expand All</source>
         <translation>Expandir &amp;Todos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7550"/>
-        <location filename="../src/gui/mainwindow.ui" line="7553"/>
+        <location filename="../src/gui/mainwindow.ui" line="7569"/>
+        <location filename="../src/gui/mainwindow.ui" line="7572"/>
         <source>Show ILS feathers on map</source>
         <translation>Mostrar las direcciones ILS en el mapa</translation>
     </message>
@@ -8923,8 +8971,8 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Ruta de archivo de escenarios conteniendo las navaid</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7505"/>
-        <location filename="../src/gui/mainwindow.ui" line="7508"/>
+        <location filename="../src/gui/mainwindow.ui" line="7524"/>
+        <location filename="../src/gui/mainwindow.ui" line="7527"/>
         <source>Show waypoints on map</source>
         <translation>Mostrar los Waypoints en el mapa</translation>
     </message>
@@ -8943,38 +8991,38 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Cualquiera o sin helipuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8420"/>
+        <location filename="../src/gui/mainwindow.ui" line="8439"/>
         <source>Save Map as &amp;Image ...</source>
         <translation>Grabar el mapa como &amp;Imagen ...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7008"/>
-        <location filename="../src/gui/mainwindow.ui" line="7011"/>
+        <location filename="../src/gui/mainwindow.ui" line="7027"/>
+        <location filename="../src/gui/mainwindow.ui" line="7030"/>
         <source>Show airport elevation search options</source>
         <translation>Mostrar elevación de aeropuerto en opc. de búsqueda</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8402"/>
+        <location filename="../src/gui/mainwindow.ui" line="8421"/>
         <source>Print &amp;Flight Plan ...</source>
         <translation>Imprimir el &amp;Plan de Vuelo...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7146"/>
+        <location filename="../src/gui/mainwindow.ui" line="7165"/>
         <source>&amp;Options ...</source>
         <translation>&amp;Opciones ...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7346"/>
+        <location filename="../src/gui/mainwindow.ui" line="7365"/>
         <source>Ctrl+Home</source>
         <translation>Ctrl+Inicio</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7868"/>
+        <location filename="../src/gui/mainwindow.ui" line="7887"/>
         <source>Ctrl+Down</source>
         <translation>Ctrl+Abajo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7943"/>
+        <location filename="../src/gui/mainwindow.ui" line="7962"/>
         <source>A&amp;bout Marble</source>
         <translation>Acerca de Mar&amp;ble</translation>
     </message>
@@ -8983,8 +9031,8 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation type="vanished">&amp;Donar para este programa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7844"/>
-        <location filename="../src/gui/mainwindow.ui" line="7847"/>
+        <location filename="../src/gui/mainwindow.ui" line="7863"/>
+        <location filename="../src/gui/mainwindow.ui" line="7866"/>
         <source>Move selected flight plan legs up</source>
         <translation>Mover arriba los tramos del plan de vuelo seleccionado</translation>
     </message>
@@ -8998,12 +9046,12 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation type="vanished">Distancia visual de mapa a tierra.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6414"/>
+        <location filename="../src/gui/mainwindow.ui" line="6433"/>
         <source>Progress</source>
         <translation>Progreso</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5358"/>
+        <location filename="../src/gui/mainwindow.ui" line="5377"/>
         <source>Information</source>
         <translation>Información</translation>
     </message>
@@ -9014,8 +9062,8 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Nombre de archivo de escenario conteniendo la navaid</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7131"/>
-        <location filename="../src/gui/mainwindow.ui" line="7134"/>
+        <location filename="../src/gui/mainwindow.ui" line="7150"/>
+        <location filename="../src/gui/mainwindow.ui" line="7153"/>
         <source>About Qt</source>
         <translation>Acerca de Qt</translation>
     </message>
@@ -9025,7 +9073,7 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Al menos una Rampa GA Chica</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8539"/>
+        <location filename="../src/gui/mainwindow.ui" line="8558"/>
         <source>&amp;Scalebar</source>
         <translation>Barra de E&amp;scala</translation>
     </message>
@@ -9034,19 +9082,19 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation type="vanished">El Plan de Vuelo ha cambiado.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7039"/>
-        <location filename="../src/gui/mainwindow.ui" line="7250"/>
+        <location filename="../src/gui/mainwindow.ui" line="7058"/>
+        <location filename="../src/gui/mainwindow.ui" line="7269"/>
         <source>Scenery</source>
         <translation>Escenario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5749"/>
+        <location filename="../src/gui/mainwindow.ui" line="5768"/>
         <source>Airspaces</source>
         <translation>Espacios Aéreos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7913"/>
-        <location filename="../src/gui/mainwindow.ui" line="7916"/>
+        <location filename="../src/gui/mainwindow.ui" line="7932"/>
+        <location filename="../src/gui/mainwindow.ui" line="7935"/>
         <source>Set parking position as flight plan departure</source>
         <translation>Definir posición de estacionamiento como partida en Plan de Vuelo</translation>
     </message>
@@ -9056,8 +9104,8 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Al menos una Rampa GA Grande</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8671"/>
-        <location filename="../src/gui/mainwindow.ui" line="8674"/>
+        <location filename="../src/gui/mainwindow.ui" line="8690"/>
+        <location filename="../src/gui/mainwindow.ui" line="8693"/>
         <source>Return to the overview showing all procedures for an airport</source>
         <translation>Regrese a la vista que muestra todos los procedimientos para un aeropuerto</translation>
     </message>
@@ -9067,18 +9115,18 @@ Solo se permiten JPG, PNG y BMP.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="2670"/>
-        <location filename="../src/gui/mainwindow.ui" line="5568"/>
+        <location filename="../src/gui/mainwindow.ui" line="5587"/>
         <source>Procedures</source>
         <translation>Procedimientos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7880"/>
-        <location filename="../src/gui/mainwindow.ui" line="7883"/>
+        <location filename="../src/gui/mainwindow.ui" line="7899"/>
+        <location filename="../src/gui/mainwindow.ui" line="7902"/>
         <source>Calculate a direct flight plan</source>
         <translation>Calcular Plan de Vuelo directo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6826"/>
+        <location filename="../src/gui/mainwindow.ui" line="6845"/>
         <source>&amp;Default Zoom</source>
         <translation>Ampliación por &amp;Defecto</translation>
     </message>
@@ -9092,19 +9140,19 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>VOR/VORTAC - Alto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7095"/>
-        <location filename="../src/gui/mainwindow.ui" line="7098"/>
+        <location filename="../src/gui/mainwindow.ui" line="7114"/>
+        <location filename="../src/gui/mainwindow.ui" line="7117"/>
         <source>Show the online help in a browser</source>
         <translation>Mostrar ayuda en línea con el navegador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="2738"/>
+        <location filename="../src/gui/mainwindow.ui" line="2754"/>
         <source>All Runways</source>
         <translation>Todas las pistas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4630"/>
-        <location filename="../src/gui/mainwindow.ui" line="4633"/>
+        <location filename="../src/gui/mainwindow.ui" line="4649"/>
+        <location filename="../src/gui/mainwindow.ui" line="4652"/>
         <source>Show help for the flight plan window</source>
         <translation>Mostrar ventana de ayuda para Plan de Vuelo</translation>
     </message>
@@ -9113,18 +9161,18 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation type="vanished">Al menos ★★★★</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6758"/>
-        <location filename="../src/gui/mainwindow.ui" line="9339"/>
+        <location filename="../src/gui/mainwindow.ui" line="6777"/>
+        <location filename="../src/gui/mainwindow.ui" line="9358"/>
         <source>Select &amp;All</source>
         <translation>Seleccion&amp;ar todo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7478"/>
+        <location filename="../src/gui/mainwindow.ui" line="7497"/>
         <source>Show &amp;NDB Stations</source>
         <translation>Mostrar estaciones &amp;NDB</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8593"/>
+        <location filename="../src/gui/mainwindow.ui" line="8612"/>
         <source>&amp;Show %1 on Map</source>
         <translation>Mo&amp;strar %1 en el mapa</translation>
     </message>
@@ -9135,20 +9183,20 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Aeropuertos Militares</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7391"/>
+        <location filename="../src/gui/mainwindow.ui" line="7410"/>
         <source>Go to Center for &amp;Distance Search</source>
         <translation>Ir al centro para búsqueda de &amp;Distancia</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7796"/>
-        <location filename="../src/gui/mainwindow.ui" line="7799"/>
-        <location filename="../src/gui/mainwindow.ui" line="11498"/>
-        <location filename="../src/gui/mainwindow.ui" line="11501"/>
+        <location filename="../src/gui/mainwindow.ui" line="7815"/>
+        <location filename="../src/gui/mainwindow.ui" line="7818"/>
+        <location filename="../src/gui/mainwindow.ui" line="11517"/>
+        <location filename="../src/gui/mainwindow.ui" line="11520"/>
         <source>Set this as destination for the flight plan</source>
         <translation>Definir esto como destino para el Plan de Vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8488"/>
+        <location filename="../src/gui/mainwindow.ui" line="8507"/>
         <source>&amp;Compass</source>
         <translation>&amp;Compás</translation>
     </message>
@@ -9173,13 +9221,13 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Aeropuertos con sus pistas cerradas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8384"/>
+        <location filename="../src/gui/mainwindow.ui" line="8403"/>
         <source>Print &amp;Map ...</source>
         <translation>Imprimir &amp;Mapa ...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8142"/>
-        <location filename="../src/gui/mainwindow.ui" line="8145"/>
+        <location filename="../src/gui/mainwindow.ui" line="8161"/>
+        <location filename="../src/gui/mainwindow.ui" line="8164"/>
         <source>Reset all messages that were disabled with the &quot;do not show again&quot; button</source>
         <translation>Reiniciar todos los mensajes deshabilitados con opción &quot;no mostrar de nuevo&quot;</translation>
     </message>
@@ -9189,8 +9237,8 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>&amp;Cerrado</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8471"/>
-        <location filename="../src/gui/mainwindow.ui" line="8474"/>
+        <location filename="../src/gui/mainwindow.ui" line="8490"/>
+        <location filename="../src/gui/mainwindow.ui" line="8493"/>
         <source>Adjust flight plan altitude using simplified east/west and IFR/VFR rules</source>
         <translation>Ajuste la altitud del plan de vuelo usando reglas simplificadas Este/Oeste e IFR / VFR</translation>
     </message>
@@ -9204,7 +9252,7 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Aeropuerto, país o código de área si está disponible</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7850"/>
+        <location filename="../src/gui/mainwindow.ui" line="7869"/>
         <source>Ctrl+Up</source>
         <translation>Ctrl+Arriba</translation>
     </message>
@@ -9214,8 +9262,8 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Al menos una Rampa GA Mediana</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7236"/>
-        <location filename="../src/gui/mainwindow.ui" line="7239"/>
+        <location filename="../src/gui/mainwindow.ui" line="7255"/>
+        <location filename="../src/gui/mainwindow.ui" line="7258"/>
         <source>Show navaid distance search options</source>
         <translation>Mostrar opciones de búsqueda en distancia de navaids</translation>
     </message>
@@ -9238,16 +9286,16 @@ Solo se permiten JPG, PNG y BMP.</translation>
         <translation>Mostrar ayuda para el aeropuerto en pestaña de búsqueda</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7481"/>
-        <location filename="../src/gui/mainwindow.ui" line="7484"/>
+        <location filename="../src/gui/mainwindow.ui" line="7500"/>
+        <location filename="../src/gui/mainwindow.ui" line="7503"/>
         <source>Show NDB stations on map</source>
         <translation>Mostrar las estaciones NDB en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8611"/>
-        <location filename="../src/gui/mainwindow.ui" line="8809"/>
-        <location filename="../src/gui/mainwindow.ui" line="8827"/>
-        <location filename="../src/gui/mainwindow.ui" line="8845"/>
+        <location filename="../src/gui/mainwindow.ui" line="8630"/>
+        <location filename="../src/gui/mainwindow.ui" line="8828"/>
+        <location filename="../src/gui/mainwindow.ui" line="8846"/>
+        <location filename="../src/gui/mainwindow.ui" line="8864"/>
         <source>Clear &amp;Selection</source>
         <translation>Limpiar &amp;Selección</translation>
     </message>
@@ -9296,10 +9344,10 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow.ui" line="2136"/>
-        <location filename="../src/gui/mainwindow.ui" line="4012"/>
-        <location filename="../src/gui/mainwindow.ui" line="4015"/>
-        <location filename="../src/gui/mainwindow.ui" line="4273"/>
-        <location filename="../src/gui/mainwindow.ui" line="4276"/>
+        <location filename="../src/gui/mainwindow.ui" line="4031"/>
+        <location filename="../src/gui/mainwindow.ui" line="4034"/>
+        <location filename="../src/gui/mainwindow.ui" line="4292"/>
+        <location filename="../src/gui/mainwindow.ui" line="4295"/>
         <source>Show help for the navaid search tab</source>
         <translation>Mostrar ayudas de navaid en pestaña de búsqueda</translation>
     </message>
@@ -9309,25 +9357,25 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>Solo TACAN</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="2709"/>
+        <location filename="../src/gui/mainwindow.ui" line="2725"/>
         <source>All Procedures</source>
         <translation>Todos los procedimientos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6735"/>
-        <location filename="../src/gui/mainwindow.ui" line="6738"/>
+        <location filename="../src/gui/mainwindow.ui" line="6754"/>
+        <location filename="../src/gui/mainwindow.ui" line="6757"/>
         <source>Filter by entries excluding text</source>
         <translation>Filtrar por entradas excluyendo texto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8301"/>
-        <location filename="../src/gui/mainwindow.ui" line="8304"/>
+        <location filename="../src/gui/mainwindow.ui" line="8320"/>
+        <location filename="../src/gui/mainwindow.ui" line="8323"/>
         <source>Mercator Map projection (flat)</source>
         <translation>Proyección de mapa Mercator (plana)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8508"/>
-        <location filename="../src/gui/mainwindow.ui" line="8511"/>
+        <location filename="../src/gui/mainwindow.ui" line="8527"/>
+        <location filename="../src/gui/mainwindow.ui" line="8530"/>
         <source>Show or hide the overview map floating overlay</source>
         <translation>Mostrar/Ocultar sobreimpresión de mapa flotante</translation>
     </message>
@@ -9336,7 +9384,7 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation type="vanished">&amp;Abrir Plan de Vuelo ...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7400"/>
+        <location filename="../src/gui/mainwindow.ui" line="7419"/>
         <source>Ctrl+End</source>
         <translation>Ctrl+Fin</translation>
     </message>
@@ -9347,8 +9395,8 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>Ruta del archivo de escenario que contiene el aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7928"/>
-        <location filename="../src/gui/mainwindow.ui" line="7931"/>
+        <location filename="../src/gui/mainwindow.ui" line="7947"/>
+        <location filename="../src/gui/mainwindow.ui" line="7950"/>
         <source>Select start position for flight plan departure</source>
         <translation>Selecciona posición de inicio de partida de Plan de Vuelo</translation>
     </message>
@@ -9363,10 +9411,10 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>&amp;Ventana</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6761"/>
-        <location filename="../src/gui/mainwindow.ui" line="6764"/>
-        <location filename="../src/gui/mainwindow.ui" line="9342"/>
-        <location filename="../src/gui/mainwindow.ui" line="9345"/>
+        <location filename="../src/gui/mainwindow.ui" line="6780"/>
+        <location filename="../src/gui/mainwindow.ui" line="6783"/>
+        <location filename="../src/gui/mainwindow.ui" line="9361"/>
+        <location filename="../src/gui/mainwindow.ui" line="9364"/>
         <source>Select all entries in the table</source>
         <translation>Selecciona todas las entradas en la tabla</translation>
     </message>
@@ -9375,24 +9423,24 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation type="vanished">Remover este rango de anillos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8812"/>
-        <location filename="../src/gui/mainwindow.ui" line="8815"/>
-        <location filename="../src/gui/mainwindow.ui" line="8830"/>
-        <location filename="../src/gui/mainwindow.ui" line="8833"/>
-        <location filename="../src/gui/mainwindow.ui" line="8848"/>
-        <location filename="../src/gui/mainwindow.ui" line="8851"/>
+        <location filename="../src/gui/mainwindow.ui" line="8831"/>
+        <location filename="../src/gui/mainwindow.ui" line="8834"/>
+        <location filename="../src/gui/mainwindow.ui" line="8849"/>
+        <location filename="../src/gui/mainwindow.ui" line="8852"/>
+        <location filename="../src/gui/mainwindow.ui" line="8867"/>
+        <location filename="../src/gui/mainwindow.ui" line="8870"/>
         <source>Deselect all entries in the table</source>
         <translation>Deseleccionar todas las entradas en la tabla</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7394"/>
-        <location filename="../src/gui/mainwindow.ui" line="7397"/>
+        <location filename="../src/gui/mainwindow.ui" line="7413"/>
+        <location filename="../src/gui/mainwindow.ui" line="7416"/>
         <source>Go to center mark for distance search</source>
         <translation>Ir a marca central para buscar distancia</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7826"/>
-        <location filename="../src/gui/mainwindow.ui" line="7829"/>
+        <location filename="../src/gui/mainwindow.ui" line="7845"/>
+        <location filename="../src/gui/mainwindow.ui" line="7848"/>
         <source>Delete all selected flight plan legs</source>
         <translation>Borrar todos los tramos de Plan de Vuelo Seleccionado</translation>
     </message>
@@ -9421,14 +9469,14 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>Plan de Vuelo abierto.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8614"/>
-        <location filename="../src/gui/mainwindow.ui" line="8617"/>
+        <location filename="../src/gui/mainwindow.ui" line="8633"/>
+        <location filename="../src/gui/mainwindow.ui" line="8636"/>
         <source>Clear selection and preview on map</source>
         <translation>Limpiar selección y vista previa en mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6747"/>
-        <location filename="../src/gui/mainwindow.ui" line="9357"/>
+        <location filename="../src/gui/mainwindow.ui" line="6766"/>
+        <location filename="../src/gui/mainwindow.ui" line="9376"/>
         <source>&amp;Reset View</source>
         <translation>&amp;Reinicializar vista</translation>
     </message>
@@ -9437,22 +9485,22 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation type="vanished">Reiniciar todos los &amp;Mensajes</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8542"/>
-        <location filename="../src/gui/mainwindow.ui" line="8545"/>
+        <location filename="../src/gui/mainwindow.ui" line="8561"/>
+        <location filename="../src/gui/mainwindow.ui" line="8564"/>
         <source>Show or hide the scalebar map floating overlay</source>
         <translation>Mostrar/Ocultar barra de escalas sobrepuesta al mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4558"/>
-        <location filename="../src/gui/mainwindow.ui" line="4561"/>
+        <location filename="../src/gui/mainwindow.ui" line="4577"/>
+        <location filename="../src/gui/mainwindow.ui" line="4580"/>
         <source>VFR (Visual Flight Rules) or IFR (Instrument Flight Rules) for flight plan</source>
         <translation>VFR (Reglas Vuelo Visual) o IFR (Reglas Vuelo por instrumentos) para el Plan de Vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6750"/>
-        <location filename="../src/gui/mainwindow.ui" line="6753"/>
-        <location filename="../src/gui/mainwindow.ui" line="9360"/>
-        <location filename="../src/gui/mainwindow.ui" line="9363"/>
+        <location filename="../src/gui/mainwindow.ui" line="6769"/>
+        <location filename="../src/gui/mainwindow.ui" line="6772"/>
+        <location filename="../src/gui/mainwindow.ui" line="9379"/>
+        <location filename="../src/gui/mainwindow.ui" line="9382"/>
         <source>Reset sort order, column order and column sizes to default</source>
         <translation>Reiniciar ordenamiento, orden y tamaño de columnas a valor por defecto</translation>
     </message>
@@ -9466,15 +9514,15 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation type="vanished">Suprimir todos los archivos KML recientes del menú</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8351"/>
-        <location filename="../src/gui/mainwindow.ui" line="8354"/>
-        <location filename="../src/gui/mainwindow.ui" line="9658"/>
-        <location filename="../src/gui/mainwindow.ui" line="9661"/>
+        <location filename="../src/gui/mainwindow.ui" line="8370"/>
+        <location filename="../src/gui/mainwindow.ui" line="8373"/>
+        <location filename="../src/gui/mainwindow.ui" line="9677"/>
+        <location filename="../src/gui/mainwindow.ui" line="9680"/>
         <source>Append flight plan legs to current flight plan</source>
         <translation>Agregar tramos del Plan de Vuelo al plan de vuelo actual</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8794"/>
+        <location filename="../src/gui/mainwindow.ui" line="8813"/>
         <source>Append %1 to Flight Plan</source>
         <translation>Agregar %1 al plan de vuelo</translation>
     </message>
@@ -9504,24 +9552,24 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>Terminal VOR/VORTAC</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8559"/>
-        <location filename="../src/gui/mainwindow.ui" line="8562"/>
+        <location filename="../src/gui/mainwindow.ui" line="8578"/>
+        <location filename="../src/gui/mainwindow.ui" line="8581"/>
         <source>Show or hide the navigation map floating overlay</source>
         <translation>Mostrar/Ocultar mapa de navegación flotante</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7005"/>
+        <location filename="../src/gui/mainwindow.ui" line="7024"/>
         <source>Elevation</source>
         <translation>Elevación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8505"/>
+        <location filename="../src/gui/mainwindow.ui" line="8524"/>
         <source>&amp;Overview</source>
         <translation>&amp;Mapamundi</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8761"/>
-        <location filename="../src/gui/mainwindow.ui" line="8764"/>
+        <location filename="../src/gui/mainwindow.ui" line="8780"/>
+        <location filename="../src/gui/mainwindow.ui" line="8783"/>
         <source>Insert the selected procedure into the flight plan</source>
         <translation>Inserte el procedimiento seleccionado en Plan de Vuelo</translation>
     </message>
@@ -9530,13 +9578,13 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation type="vanished">Remover la medida de distancia</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7219"/>
-        <location filename="../src/gui/mainwindow.ui" line="7222"/>
+        <location filename="../src/gui/mainwindow.ui" line="7238"/>
+        <location filename="../src/gui/mainwindow.ui" line="7241"/>
         <source>Show all or no additional navaid search options</source>
         <translation>Mostrar (o no) opciones de búsqueda navaid adicionales</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8578"/>
+        <location filename="../src/gui/mainwindow.ui" line="8597"/>
         <source>&amp;Collapse All</source>
         <translation>&amp;Cerrar todo</translation>
     </message>
@@ -9547,32 +9595,32 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>Falla al abrir archivo KML de Google Earth.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7967"/>
+        <location filename="../src/gui/mainwindow.ui" line="7986"/>
         <source>Show Map &amp;Grid</source>
         <translation>Mostrar &amp;Grilla en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8620"/>
-        <location filename="../src/gui/mainwindow.ui" line="8818"/>
-        <location filename="../src/gui/mainwindow.ui" line="8836"/>
-        <location filename="../src/gui/mainwindow.ui" line="8854"/>
-        <location filename="../src/gui/mainwindow.ui" line="11363"/>
+        <location filename="../src/gui/mainwindow.ui" line="8639"/>
+        <location filename="../src/gui/mainwindow.ui" line="8837"/>
+        <location filename="../src/gui/mainwindow.ui" line="8855"/>
+        <location filename="../src/gui/mainwindow.ui" line="8873"/>
+        <location filename="../src/gui/mainwindow.ui" line="11382"/>
         <source>Ctrl+Shift+A</source>
         <translation>Ctrl+Shift+A</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7991"/>
+        <location filename="../src/gui/mainwindow.ui" line="8010"/>
         <source>Ctrl+Shift+C</source>
         <translation>Ctrl+Shift+C</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8108"/>
+        <location filename="../src/gui/mainwindow.ui" line="8127"/>
         <source>Ctrl+Shift+E</source>
         <translation>Ctrl+Shift+E</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11269"/>
-        <location filename="../src/gui/mainwindow.ui" line="11272"/>
+        <location filename="../src/gui/mainwindow.ui" line="11288"/>
+        <location filename="../src/gui/mainwindow.ui" line="11291"/>
         <source>Keeps main window of program on top of others</source>
         <translation>Mantiene la ventana principal del programa encima de las demás</translation>
     </message>
@@ -9582,28 +9630,28 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation type="vanished">Exportar plan de vuelo &amp;como PLN de MSFS 2020...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11284"/>
-        <location filename="../src/gui/mainwindow.ui" line="11287"/>
+        <location filename="../src/gui/mainwindow.ui" line="11303"/>
+        <location filename="../src/gui/mainwindow.ui" line="11306"/>
         <source>Export Flight Plan as PLN for Microsoft Flight Simulator 2020</source>
         <translation>Exportar plan de vuelo como PLN para Microsoft Flight Simulator 2020</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11308"/>
+        <location filename="../src/gui/mainwindow.ui" line="11327"/>
         <source>Ctrl+Shift+F</source>
         <translation>Ctrl+Shift+F</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6943"/>
+        <location filename="../src/gui/mainwindow.ui" line="6962"/>
         <source>Ctrl+Shift+L</source>
         <translation>Ctrl+Shift+L</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8459"/>
+        <location filename="../src/gui/mainwindow.ui" line="8478"/>
         <source>Ctrl+Shift+N</source>
         <translation>Ctrl+Shift+N</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6886"/>
+        <location filename="../src/gui/mainwindow.ui" line="6905"/>
         <source>Ctrl+Shift+O</source>
         <translation>Ctrl+Shift+O</translation>
     </message>
@@ -9612,29 +9660,29 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation type="vanished">Exportar plan de vuelo &amp;como PLN de P3D o FSX...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10895"/>
-        <location filename="../src/gui/mainwindow.ui" line="10898"/>
+        <location filename="../src/gui/mainwindow.ui" line="10914"/>
+        <location filename="../src/gui/mainwindow.ui" line="10917"/>
         <source>Export Flight Plan as PLN for P3D or FSX</source>
         <translation>Exportar plan de vuelo como PLN para P3D o FSX</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10901"/>
+        <location filename="../src/gui/mainwindow.ui" line="10920"/>
         <source>Ctrl+Shift+P</source>
         <translation>Ctrl+Shift+P</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8692"/>
-        <location filename="../src/gui/mainwindow.ui" line="8710"/>
+        <location filename="../src/gui/mainwindow.ui" line="8711"/>
+        <location filename="../src/gui/mainwindow.ui" line="8729"/>
         <source>Ctrl+Shift+R</source>
         <translation>Ctrl+Shift+R</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7667"/>
+        <location filename="../src/gui/mainwindow.ui" line="7686"/>
         <source>Ctrl+Shift+S</source>
         <translation>Ctrl+Shift+S</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9011"/>
+        <location filename="../src/gui/mainwindow.ui" line="9030"/>
         <source>Ctrl+Shift+X</source>
         <translation>Ctrl+Shift+X</translation>
     </message>
@@ -9644,7 +9692,7 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>KML de Google Earth %1 ;; Todos los archivos (*)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6732"/>
+        <location filename="../src/gui/mainwindow.ui" line="6751"/>
         <source>Filter by Entries e&amp;xcluding %1</source>
         <translation>Filtrar entradas e&amp;xcluyendo %1</translation>
     </message>
@@ -9681,12 +9729,12 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation type="vanished">Borrar Planes de Vuelo recientes del menú</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7760"/>
+        <location filename="../src/gui/mainwindow.ui" line="7779"/>
         <source>Show &amp;Flight Plan</source>
         <translation>Mostrar Plan de Vuelo &amp;F</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6329"/>
+        <location filename="../src/gui/mainwindow.ui" line="6348"/>
         <source>Simulator Aircraft</source>
         <translation>Aeronave del simulador</translation>
     </message>
@@ -9700,23 +9748,23 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation type="vanished">Nivel de detalle del mapa.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7910"/>
+        <location filename="../src/gui/mainwindow.ui" line="7929"/>
         <source>Set as Flight Plan Departure</source>
         <translation>Definir como Partida en Plan de Vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5660"/>
+        <location filename="../src/gui/mainwindow.ui" line="5679"/>
         <source>Weather</source>
         <translation>Meteorología</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6934"/>
+        <location filename="../src/gui/mainwindow.ui" line="6953"/>
         <source>Load Scenery Library</source>
         <translation>Cargar librería de escenarios</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7601"/>
-        <location filename="../src/gui/mainwindow.ui" line="7604"/>
+        <location filename="../src/gui/mainwindow.ui" line="7620"/>
+        <location filename="../src/gui/mainwindow.ui" line="7623"/>
         <source>Show range for navaid on map</source>
         <translation>Mostrar rango de navaid en mapa</translation>
     </message>
@@ -9737,12 +9785,12 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>Al menos una Rampa de Carga (cargo)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8966"/>
+        <location filename="../src/gui/mainwindow.ui" line="8985"/>
         <source>Check for &amp;Updates</source>
         <translation>Chequear Act&amp;ualizaciones</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8333"/>
+        <location filename="../src/gui/mainwindow.ui" line="8352"/>
         <source>&amp;Map Legend for current Map Theme</source>
         <translation>Leyenda del &amp;Mapa para el tema actual</translation>
     </message>
@@ -9751,14 +9799,14 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation type="vanished">Mostar ayuda sin conexión que también incluye la lectura en un visor de PDF</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6800"/>
-        <location filename="../src/gui/mainwindow.ui" line="6803"/>
+        <location filename="../src/gui/mainwindow.ui" line="6819"/>
+        <location filename="../src/gui/mainwindow.ui" line="6822"/>
         <source>Increase font size in table view</source>
         <translation>Aumentar tamaño de texto en tabla</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8245"/>
-        <location filename="../src/gui/mainwindow.ui" line="8248"/>
+        <location filename="../src/gui/mainwindow.ui" line="8264"/>
+        <location filename="../src/gui/mainwindow.ui" line="8267"/>
         <source>Show information about the airport or navaid</source>
         <translation>Mostrar información acerca de navaid o aeropuerto</translation>
     </message>
@@ -9780,26 +9828,26 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>Aeródromos que tienen calificación mínima de una estrella</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7025"/>
-        <location filename="../src/gui/mainwindow.ui" line="7028"/>
+        <location filename="../src/gui/mainwindow.ui" line="7044"/>
+        <location filename="../src/gui/mainwindow.ui" line="7047"/>
         <source>Show airport distance search options</source>
         <translation>Mostrar distancia al aeropuerto en opc. de búsqueda</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8656"/>
-        <location filename="../src/gui/mainwindow.ui" line="8659"/>
+        <location filename="../src/gui/mainwindow.ui" line="8675"/>
+        <location filename="../src/gui/mainwindow.ui" line="8678"/>
         <source>Show procedures for airport</source>
         <translation>Mostrar Procedimientos para el aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7661"/>
-        <location filename="../src/gui/mainwindow.ui" line="7664"/>
+        <location filename="../src/gui/mainwindow.ui" line="7680"/>
+        <location filename="../src/gui/mainwindow.ui" line="7683"/>
         <source>Save flight plan as</source>
         <translation>Grabar Plan de Vuelo como</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8336"/>
-        <location filename="../src/gui/mainwindow.ui" line="8339"/>
+        <location filename="../src/gui/mainwindow.ui" line="8355"/>
+        <location filename="../src/gui/mainwindow.ui" line="8358"/>
         <source>Show the map legend for the current map theme</source>
         <translation>Mostrar leyenda para el tema actual en el mapa</translation>
     </message>
@@ -9820,8 +9868,8 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>Identificador ICAO de navaid</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7358"/>
-        <location filename="../src/gui/mainwindow.ui" line="7361"/>
+        <location filename="../src/gui/mainwindow.ui" line="7377"/>
+        <location filename="../src/gui/mainwindow.ui" line="7380"/>
         <source>Go back to the last map position</source>
         <translation>Volver a la última posición del mapa</translation>
     </message>
@@ -9835,8 +9883,8 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>Solo Helipuertos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7862"/>
-        <location filename="../src/gui/mainwindow.ui" line="7865"/>
+        <location filename="../src/gui/mainwindow.ui" line="7881"/>
+        <location filename="../src/gui/mainwindow.ui" line="7884"/>
         <source>Move selected flight plan legs down</source>
         <translation>Mover abajo los tramos seleccionado de Plan de Vuelo</translation>
     </message>
@@ -9846,8 +9894,8 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>Al menos un Helipuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8890"/>
-        <location filename="../src/gui/mainwindow.ui" line="8893"/>
+        <location filename="../src/gui/mainwindow.ui" line="8909"/>
+        <location filename="../src/gui/mainwindow.ui" line="8912"/>
         <source>Reset the map display settings back to the default values</source>
         <translation>Reiniciar configuración mostrada del mapa a valores por defecto</translation>
     </message>
@@ -9863,7 +9911,7 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>Distancia mínima de aeropuerto para encontrar el centro</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8668"/>
+        <location filename="../src/gui/mainwindow.ui" line="8687"/>
         <source>&amp;Return to Procedure Overview</source>
         <translation>&amp;Retornar a la vista de Procedimientos</translation>
     </message>
@@ -9874,52 +9922,52 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>Máxima distancia de aeropuerto para encontrar el centro</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7439"/>
+        <location filename="../src/gui/mainwindow.ui" line="7458"/>
         <source>Ctrl+Alt+A</source>
         <translation>Ctrl+Alt+A</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8878"/>
+        <location filename="../src/gui/mainwindow.ui" line="8897"/>
         <source>Ctrl+Alt+C</source>
         <translation>Ctrl+Alt+C</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7769"/>
+        <location filename="../src/gui/mainwindow.ui" line="7788"/>
         <source>Ctrl+Alt+F</source>
         <translation>Ctrl+Alt+F</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8039"/>
+        <location filename="../src/gui/mainwindow.ui" line="8058"/>
         <source>Ctrl+Alt+H</source>
         <translation>Ctrl+Alt+H</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7556"/>
+        <location filename="../src/gui/mainwindow.ui" line="7575"/>
         <source>Ctrl+Alt+I</source>
         <translation>Ctrl+Alt+I</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7487"/>
+        <location filename="../src/gui/mainwindow.ui" line="7506"/>
         <source>Ctrl+Alt+N</source>
         <translation>Ctrl+Alt+N</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8411"/>
+        <location filename="../src/gui/mainwindow.ui" line="8430"/>
         <source>Ctrl+Alt+P</source>
         <translation>Ctrl+Alt+P</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8896"/>
+        <location filename="../src/gui/mainwindow.ui" line="8915"/>
         <source>Ctrl+Alt+R</source>
         <translation>Ctrl+Alt+R</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7463"/>
+        <location filename="../src/gui/mainwindow.ui" line="7482"/>
         <source>Ctrl+Alt+V</source>
         <translation>Ctrl+Alt+V</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7511"/>
+        <location filename="../src/gui/mainwindow.ui" line="7530"/>
         <source>Ctrl+Alt+W</source>
         <translation>Ctrl+Alt+W</translation>
     </message>
@@ -9942,17 +9990,17 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>Waypoint - NDB</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4486"/>
-        <location filename="../src/gui/mainwindow.ui" line="6628"/>
+        <location filename="../src/gui/mainwindow.ui" line="4505"/>
+        <location filename="../src/gui/mainwindow.ui" line="6647"/>
         <location filename="../src/gui/mainwindow.cpp" line="2685"/>
         <location filename="../src/gui/mainwindow.cpp" line="2839"/>
         <source>Flight Plan</source>
         <translation>Plan de Vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7253"/>
-        <location filename="../src/gui/mainwindow.ui" line="7256"/>
-        <location filename="../src/gui/mainwindow.ui" line="9395"/>
+        <location filename="../src/gui/mainwindow.ui" line="7272"/>
+        <location filename="../src/gui/mainwindow.ui" line="7275"/>
+        <location filename="../src/gui/mainwindow.ui" line="9414"/>
         <source>Show navaid scenery search options</source>
         <translation>Mostrar navaid en opciones de búsqueda de escenario</translation>
     </message>
@@ -9972,19 +10020,19 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>Nombre de Navaid</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7457"/>
-        <location filename="../src/gui/mainwindow.ui" line="7460"/>
+        <location filename="../src/gui/mainwindow.ui" line="7476"/>
+        <location filename="../src/gui/mainwindow.ui" line="7479"/>
         <source>Show VOR stations on map</source>
         <translation>Mostrar estaciones VOR en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8405"/>
-        <location filename="../src/gui/mainwindow.ui" line="8408"/>
+        <location filename="../src/gui/mainwindow.ui" line="8424"/>
+        <location filename="../src/gui/mainwindow.ui" line="8427"/>
         <source>Print the flight plan and airport information</source>
         <translation>Imprimir Plan de Vuelo e información del Aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6877"/>
+        <location filename="../src/gui/mainwindow.ui" line="6896"/>
         <source>&amp;Show All</source>
         <translation>Mostr&amp;ar todo</translation>
     </message>
@@ -9994,8 +10042,8 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>Nuevo Plan de Vuelo creado.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8057"/>
-        <location filename="../src/gui/mainwindow.ui" line="8060"/>
+        <location filename="../src/gui/mainwindow.ui" line="8076"/>
+        <location filename="../src/gui/mainwindow.ui" line="8079"/>
         <source>Show simulator aircraft trail on map</source>
         <translation>Mostrar trayecto de aeronaves del simulador en el mapa</translation>
     </message>
@@ -10008,9 +10056,9 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation type="vanished">Al menos ★★★</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8653"/>
-        <location filename="../src/gui/mainwindow.ui" line="8683"/>
-        <location filename="../src/gui/mainwindow.ui" line="8701"/>
+        <location filename="../src/gui/mainwindow.ui" line="8672"/>
+        <location filename="../src/gui/mainwindow.ui" line="8702"/>
+        <location filename="../src/gui/mainwindow.ui" line="8720"/>
         <source>Show &amp;Procedures for %1</source>
         <translation>Mostrar &amp;Procedimientos para %1</translation>
     </message>
@@ -10020,15 +10068,15 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>Todos los VOR/VORTAC/TACAN/NDB</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8556"/>
+        <location filename="../src/gui/mainwindow.ui" line="8575"/>
         <source>&amp;Navigation</source>
         <translation>&amp;Navegación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6779"/>
-        <location filename="../src/gui/mainwindow.ui" line="6782"/>
-        <location filename="../src/gui/mainwindow.ui" line="8209"/>
-        <location filename="../src/gui/mainwindow.ui" line="8212"/>
+        <location filename="../src/gui/mainwindow.ui" line="6798"/>
+        <location filename="../src/gui/mainwindow.ui" line="6801"/>
+        <location filename="../src/gui/mainwindow.ui" line="8228"/>
+        <location filename="../src/gui/mainwindow.ui" line="8231"/>
         <source>Copy selected entries in CSV format into the clipboard</source>
         <translation>Copiar al portapapeles las entradas seleccionadas en formato CSV</translation>
     </message>
@@ -10043,8 +10091,8 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>Espacios &amp;Aéreos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="2900"/>
-        <location filename="../src/gui/mainwindow.ui" line="5787"/>
+        <location filename="../src/gui/mainwindow.ui" line="2919"/>
+        <location filename="../src/gui/mainwindow.ui" line="5806"/>
         <source>Userpoints</source>
         <translation>Puntos de usuario</translation>
     </message>
@@ -10083,7 +10131,7 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <location filename="../src/gui/mainwindow.ui" line="1608"/>
         <location filename="../src/gui/mainwindow.ui" line="1757"/>
         <location filename="../src/gui/mainwindow.ui" line="2439"/>
-        <location filename="../src/gui/mainwindow.ui" line="3728"/>
+        <location filename="../src/gui/mainwindow.ui" line="3747"/>
         <source> %dist% min</source>
         <translation> %dist% mín</translation>
     </message>
@@ -10091,7 +10139,7 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <location filename="../src/gui/mainwindow.ui" line="1636"/>
         <location filename="../src/gui/mainwindow.ui" line="1785"/>
         <location filename="../src/gui/mainwindow.ui" line="2467"/>
-        <location filename="../src/gui/mainwindow.ui" line="3750"/>
+        <location filename="../src/gui/mainwindow.ui" line="3769"/>
         <source> %dist% max</source>
         <translation> %dist% máx</translation>
     </message>
@@ -10112,39 +10160,39 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation>Buscar SID, STAR y procedimientos de aproximación a un aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="2903"/>
+        <location filename="../src/gui/mainwindow.ui" line="2922"/>
         <source>Search, add and edit user defined waypoints</source>
         <translation>Buscar, agregar y editar waypoints definidos por el usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="2938"/>
-        <location filename="../src/gui/mainwindow.ui" line="2941"/>
+        <location filename="../src/gui/mainwindow.ui" line="2957"/>
+        <location filename="../src/gui/mainwindow.ui" line="2960"/>
         <source>Short ident of the userpoint</source>
         <translation>Identificador corto del punto de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="2960"/>
-        <location filename="../src/gui/mainwindow.ui" line="2963"/>
+        <location filename="../src/gui/mainwindow.ui" line="2979"/>
+        <location filename="../src/gui/mainwindow.ui" line="2982"/>
         <source>Two-letter code for ICAO region</source>
         <translation>Código ICAO regional de dos letras</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="2982"/>
-        <location filename="../src/gui/mainwindow.ui" line="2985"/>
+        <location filename="../src/gui/mainwindow.ui" line="3001"/>
+        <location filename="../src/gui/mainwindow.ui" line="3004"/>
         <source>Userpoint type</source>
         <translation>Tipo de punto de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3004"/>
-        <location filename="../src/gui/mainwindow.ui" line="3007"/>
+        <location filename="../src/gui/mainwindow.ui" line="3023"/>
+        <location filename="../src/gui/mainwindow.ui" line="3026"/>
         <source>Add a new userpoint</source>
         <translation>Agregar nuevo punto de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3021"/>
-        <location filename="../src/gui/mainwindow.ui" line="3024"/>
-        <location filename="../src/gui/mainwindow.ui" line="9211"/>
-        <location filename="../src/gui/mainwindow.ui" line="9214"/>
+        <location filename="../src/gui/mainwindow.ui" line="3040"/>
+        <location filename="../src/gui/mainwindow.ui" line="3043"/>
+        <location filename="../src/gui/mainwindow.ui" line="9230"/>
+        <location filename="../src/gui/mainwindow.ui" line="9233"/>
         <source>Edit one or more userpoints</source>
         <translation>Editar uno o más puntos de usuario</translation>
     </message>
@@ -10153,58 +10201,58 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation type="vanished">Remover uno o más puntos de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3197"/>
+        <location filename="../src/gui/mainwindow.ui" line="3216"/>
         <source>Tags</source>
         <translation>Etiquetas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3213"/>
-        <location filename="../src/gui/mainwindow.ui" line="3216"/>
+        <location filename="../src/gui/mainwindow.ui" line="3232"/>
+        <location filename="../src/gui/mainwindow.ui" line="3235"/>
         <source>File name and path if this waypoint was imported from a file</source>
         <translation>Nombre de archivo y ruta si este waypoint fue importado de un archivo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3219"/>
+        <location filename="../src/gui/mainwindow.ui" line="3238"/>
         <source>Import file name and path</source>
         <translation>Importar nombre de archivo y ruta</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3181"/>
-        <location filename="../src/gui/mainwindow.ui" line="3668"/>
+        <location filename="../src/gui/mainwindow.ui" line="3200"/>
+        <location filename="../src/gui/mainwindow.ui" line="3687"/>
         <source>Remarks</source>
         <translation>Observaciones</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3709"/>
+        <location filename="../src/gui/mainwindow.ui" line="3728"/>
         <source>Distance:</source>
         <translation>Distancia:</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3839"/>
-        <location filename="../src/gui/mainwindow.ui" line="5866"/>
+        <location filename="../src/gui/mainwindow.ui" line="3858"/>
+        <location filename="../src/gui/mainwindow.ui" line="5885"/>
         <source>Online Clients</source>
         <translation>Clientes En Línea</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3842"/>
+        <location filename="../src/gui/mainwindow.ui" line="3861"/>
         <source>Search for online network clients/aircraft</source>
         <translation>Buscar por redes clientes/aeronaves en línea</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3874"/>
-        <location filename="../src/gui/mainwindow.ui" line="3877"/>
+        <location filename="../src/gui/mainwindow.ui" line="3893"/>
+        <location filename="../src/gui/mainwindow.ui" line="3896"/>
         <source>Client Callsign</source>
         <translation>Identificador (Callsign) del Cliente</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3880"/>
-        <location filename="../src/gui/mainwindow.ui" line="4131"/>
+        <location filename="../src/gui/mainwindow.ui" line="3899"/>
+        <location filename="../src/gui/mainwindow.ui" line="4150"/>
         <source>Callsign</source>
         <translation>Identificador (Callsign)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3896"/>
-        <location filename="../src/gui/mainwindow.ui" line="3899"/>
+        <location filename="../src/gui/mainwindow.ui" line="3915"/>
+        <location filename="../src/gui/mainwindow.ui" line="3918"/>
         <source>Client Name</source>
         <translation>Nombre del Cliente</translation>
     </message>
@@ -10233,37 +10281,37 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation type="vanished">Barra de herramientas de archivo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3302"/>
-        <location filename="../src/gui/mainwindow.ui" line="5825"/>
+        <location filename="../src/gui/mainwindow.ui" line="3321"/>
+        <location filename="../src/gui/mainwindow.ui" line="5844"/>
         <source>Logbook</source>
         <translation>Libro de registro (punto de usuario)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3305"/>
+        <location filename="../src/gui/mainwindow.ui" line="3324"/>
         <source>Search, add and edit logbook entries</source>
         <translation>Buscar, añadir y editar entradas del libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3548"/>
-        <location filename="../src/gui/mainwindow.ui" line="3551"/>
-        <location filename="../src/gui/mainwindow.ui" line="3918"/>
-        <location filename="../src/gui/mainwindow.ui" line="3921"/>
+        <location filename="../src/gui/mainwindow.ui" line="3567"/>
+        <location filename="../src/gui/mainwindow.ui" line="3570"/>
+        <location filename="../src/gui/mainwindow.ui" line="3937"/>
+        <location filename="../src/gui/mainwindow.ui" line="3940"/>
         <source>Departure airport ident</source>
         <oldsource>Departure ICAO</oldsource>
         <translation>Identificador del aeropuerto de salida</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3570"/>
-        <location filename="../src/gui/mainwindow.ui" line="3573"/>
-        <location filename="../src/gui/mainwindow.ui" line="3940"/>
-        <location filename="../src/gui/mainwindow.ui" line="3943"/>
+        <location filename="../src/gui/mainwindow.ui" line="3589"/>
+        <location filename="../src/gui/mainwindow.ui" line="3592"/>
+        <location filename="../src/gui/mainwindow.ui" line="3959"/>
+        <location filename="../src/gui/mainwindow.ui" line="3962"/>
         <source>Destination airport ident</source>
         <oldsource>Destination ICAO</oldsource>
         <translation>Identificador del aeropuerto de destino</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3363"/>
-        <location filename="../src/gui/mainwindow.ui" line="3366"/>
+        <location filename="../src/gui/mainwindow.ui" line="3382"/>
+        <location filename="../src/gui/mainwindow.ui" line="3385"/>
         <source>ICAO aircraft type like B732 or C172</source>
         <translation>Tipo de aeronave OACI como B732 o C172</translation>
     </message>
@@ -10361,22 +10409,22 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
 &lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="2714"/>
+        <location filename="../src/gui/mainwindow.ui" line="2730"/>
         <source>Departure (SID)</source>
         <translation>Salida (SID)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="2719"/>
+        <location filename="../src/gui/mainwindow.ui" line="2735"/>
         <source>Arrival (STAR)</source>
         <translation>Llegada (STAR)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="2724"/>
+        <location filename="../src/gui/mainwindow.ui" line="2740"/>
         <source>Arrival and Approach</source>
         <translation>Llegada y aproximación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="2729"/>
+        <location filename="../src/gui/mainwindow.ui" line="2745"/>
         <source>All Approaches</source>
         <translation>Todas las aproximaciones</translation>
     </message>
@@ -10389,238 +10437,239 @@ Es posible que un simulador no pueda cargar el plan de vuelo.</translation>
         <translation type="vanished">Filtrar procedimientos por identificadores que empiecen por el texto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="2763"/>
-        <location filename="../src/gui/mainwindow.ui" line="2766"/>
-        <location filename="../src/gui/mainwindow.ui" line="11732"/>
-        <location filename="../src/gui/mainwindow.ui" line="11735"/>
+        <location filename="../src/gui/mainwindow.ui" line="2779"/>
+        <location filename="../src/gui/mainwindow.ui" line="2782"/>
+        <location filename="../src/gui/mainwindow.ui" line="11751"/>
+        <location filename="../src/gui/mainwindow.ui" line="11754"/>
         <source>Preview all listed procedures on the map</source>
         <translation>Vista previa de todos los procedimientos listados en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3340"/>
+        <location filename="../src/gui/mainwindow.ui" line="3359"/>
         <source>Departure or destination airport ident.
 Matches any visited airport.</source>
         <translation>Identificador de aeropuerto de salida o destino.
 Coincide con cualquier aeropuerto visitado.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3344"/>
+        <location filename="../src/gui/mainwindow.ui" line="3363"/>
         <source>Departure or destination airport ident. </source>
         <translation>Identificador de aeropuerto de salida o destino. </translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3347"/>
+        <location filename="../src/gui/mainwindow.ui" line="3366"/>
         <source>Airport Ident</source>
         <translation>Identificador aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3369"/>
+        <location filename="../src/gui/mainwindow.ui" line="3388"/>
         <source>Aircraft Type</source>
         <translation>Tipo de aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3379"/>
-        <location filename="../src/gui/mainwindow.ui" line="3382"/>
+        <location filename="../src/gui/mainwindow.ui" line="3398"/>
+        <location filename="../src/gui/mainwindow.ui" line="3401"/>
         <source>Add a new logbook entry</source>
         <translation>Añadir una nueva entrada al libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3474"/>
+        <location filename="../src/gui/mainwindow.ui" line="3493"/>
         <source>Show help for the logbook search tab</source>
         <translation>Mostrar ayuda para la pestaña de búsqueda del libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3554"/>
+        <location filename="../src/gui/mainwindow.ui" line="3573"/>
         <source>Departure Airport Ident</source>
         <translation>Identificador aeropuerto de salida</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3576"/>
+        <location filename="../src/gui/mainwindow.ui" line="3595"/>
         <source>Destination Airport Ident</source>
         <translation>Identificador aeropuerto de destino</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3602"/>
-        <location filename="../src/gui/mainwindow.ui" line="3605"/>
+        <location filename="../src/gui/mainwindow.ui" line="3621"/>
+        <location filename="../src/gui/mainwindow.ui" line="3624"/>
         <source>Aircraft model name</source>
         <translation>Nombre del modelo de aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3608"/>
+        <location filename="../src/gui/mainwindow.ui" line="3627"/>
         <source>Aircraft Model</source>
         <translation>Modelo de aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3630"/>
+        <location filename="../src/gui/mainwindow.ui" line="3649"/>
         <source>Aircraft Registration</source>
         <translation>Matrícula de aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3652"/>
+        <location filename="../src/gui/mainwindow.ui" line="3671"/>
         <source>Simulator</source>
         <translation>Simulador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3719"/>
-        <location filename="../src/gui/mainwindow.ui" line="3722"/>
+        <location filename="../src/gui/mainwindow.ui" line="3738"/>
+        <location filename="../src/gui/mainwindow.ui" line="3741"/>
         <source>Minimum flight plan distance</source>
         <translation>Distancia mínima del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3741"/>
-        <location filename="../src/gui/mainwindow.ui" line="3744"/>
+        <location filename="../src/gui/mainwindow.ui" line="3760"/>
+        <location filename="../src/gui/mainwindow.ui" line="3763"/>
         <source>Maximum flight plan distance</source>
         <translation>Distancia máxima del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3946"/>
+        <location filename="../src/gui/mainwindow.ui" line="3965"/>
         <source>Destination</source>
         <translation>Destino</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3962"/>
-        <location filename="../src/gui/mainwindow.ui" line="3965"/>
-        <location filename="../src/gui/mainwindow.ui" line="4163"/>
-        <location filename="../src/gui/mainwindow.ui" line="4166"/>
+        <location filename="../src/gui/mainwindow.ui" line="3981"/>
+        <location filename="../src/gui/mainwindow.ui" line="3984"/>
+        <location filename="../src/gui/mainwindow.ui" line="4182"/>
+        <location filename="../src/gui/mainwindow.ui" line="4185"/>
         <source>Network server</source>
         <translation>Servidor de Red</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3968"/>
-        <location filename="../src/gui/mainwindow.ui" line="4169"/>
+        <location filename="../src/gui/mainwindow.ui" line="3987"/>
+        <location filename="../src/gui/mainwindow.ui" line="4188"/>
         <source>Server</source>
         <translation>Servidor</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4096"/>
-        <location filename="../src/gui/mainwindow.ui" line="5907"/>
+        <location filename="../src/gui/mainwindow.ui" line="4115"/>
+        <location filename="../src/gui/mainwindow.ui" line="5926"/>
         <source>Online Centers</source>
         <translation>Centros En Línea</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4099"/>
+        <location filename="../src/gui/mainwindow.ui" line="4118"/>
         <source>Search for online network centers</source>
         <translation>Buscar por redes con centros en línea</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4179"/>
-        <location filename="../src/gui/mainwindow.ui" line="4182"/>
+        <location filename="../src/gui/mainwindow.ui" line="4198"/>
+        <location filename="../src/gui/mainwindow.ui" line="4201"/>
         <source>Facility Type</source>
         <translation>Tipo de Servicios</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4186"/>
+        <location filename="../src/gui/mainwindow.ui" line="4205"/>
         <source>All Facility Types</source>
         <translation>Todos los Tipos de Facilidades</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4191"/>
+        <location filename="../src/gui/mainwindow.ui" line="4210"/>
         <source>No Observer</source>
         <translation>Sin Observador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4196"/>
+        <location filename="../src/gui/mainwindow.ui" line="4215"/>
         <source>Observer</source>
         <translation>Observador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4201"/>
+        <location filename="../src/gui/mainwindow.ui" line="4220"/>
         <source>Flight Information</source>
         <translation>Información de Vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4206"/>
+        <location filename="../src/gui/mainwindow.ui" line="4225"/>
         <source>Delivery</source>
         <translation>Entrega</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4211"/>
+        <location filename="../src/gui/mainwindow.ui" line="4230"/>
         <source>Ground</source>
         <translation>Tierra</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4216"/>
+        <location filename="../src/gui/mainwindow.ui" line="4235"/>
         <source>Tower</source>
         <translation>Torre</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4221"/>
+        <location filename="../src/gui/mainwindow.ui" line="4240"/>
         <source>Approach</source>
         <translation>Aproximación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4226"/>
+        <location filename="../src/gui/mainwindow.ui" line="4245"/>
         <source>ACC</source>
         <translation>ACC</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4357"/>
+        <location filename="../src/gui/mainwindow.ui" line="4376"/>
         <source>Online Server</source>
         <translation>Servidor en Línea</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4360"/>
+        <location filename="../src/gui/mainwindow.ui" line="4379"/>
         <source>Search for online network servers</source>
         <translation>Buscar Servidores en Línea</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4607"/>
-        <location filename="../src/gui/mainwindow.ui" line="4610"/>
-        <location filename="../src/gui/mainwindow.ui" line="6146"/>
-        <location filename="../src/gui/mainwindow.ui" line="6149"/>
+        <location filename="../src/gui/mainwindow.ui" line="4626"/>
+        <location filename="../src/gui/mainwindow.ui" line="4629"/>
+        <location filename="../src/gui/mainwindow.ui" line="6165"/>
+        <location filename="../src/gui/mainwindow.ui" line="6168"/>
         <source>Select header lines and flight plan table columns to show</source>
         <translation>Seleccionar líneas de cabecera y columnas de tabla del plan de vuelo a mostrar</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4684"/>
+        <location filename="../src/gui/mainwindow.ui" line="2908"/>
+        <location filename="../src/gui/mainwindow.ui" line="4703"/>
         <source>No flight plan.</source>
         <translation>Sin plan de vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4779"/>
-        <location filename="../src/gui/mainwindow.ui" line="4782"/>
+        <location filename="../src/gui/mainwindow.ui" line="4798"/>
+        <location filename="../src/gui/mainwindow.ui" line="4801"/>
         <source>Shows aircraft performance and navigation data used when creating the flight plan.</source>
         <translation>Muestra el rendimiento de aeronave y los datos de navegación usados al crear el plan de vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5098"/>
+        <location filename="../src/gui/mainwindow.ui" line="5117"/>
         <source>Average wind at flight plan cruise level. Wind speed will be interpolated for climb and descent phases.</source>
         <translation>Viento promedio al nivel de crucero del plan de vuelo. La velocidad del viento se interpolará para las fases de ascenso y descenso.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5120"/>
+        <location filename="../src/gui/mainwindow.ui" line="5139"/>
         <source>&amp;at</source>
         <translation>&amp;a</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5130"/>
+        <location filename="../src/gui/mainwindow.ui" line="5149"/>
         <source>Altitude for average wind value.
 Wind speed will be interpolated between this altitude and ground level.</source>
         <translation>Altitud para el valor de viento promedio.
 La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5134"/>
+        <location filename="../src/gui/mainwindow.ui" line="5153"/>
         <source>Altitude for average wind value.\nWind speed will be interpolated between this altitude and ground level.</source>
         <translation>Altitud para el valor de viento promedio.\nLa velocidad del viento se interpolará entre esta altitud y el nivel del suelo.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7092"/>
+        <location filename="../src/gui/mainwindow.ui" line="7111"/>
         <source>&amp;User Manual (Online)</source>
         <translation>&amp;Manual de usuario (en línea)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7265"/>
+        <location filename="../src/gui/mainwindow.ui" line="7284"/>
         <source>&amp;More Map Detail</source>
         <translation>&amp;Más detalle del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7283"/>
+        <location filename="../src/gui/mainwindow.ui" line="7302"/>
         <source>&amp;Less Map Detail</source>
         <translation>&amp;Menos detalle del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7565"/>
+        <location filename="../src/gui/mainwindow.ui" line="7584"/>
         <source>&amp;Default Map Detail</source>
         <translation>Detalle del mapa &amp;predeterminado</translation>
     </message>
@@ -10633,18 +10682,18 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">Eliminar todos los anillos de distancia del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7982"/>
+        <location filename="../src/gui/mainwindow.ui" line="8001"/>
         <source>&amp;Connect to Flight Simulator ...</source>
         <translation>&amp;Conectar al simulador de vuelo...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8009"/>
-        <location filename="../src/gui/mainwindow.ui" line="8012"/>
+        <location filename="../src/gui/mainwindow.ui" line="8028"/>
+        <location filename="../src/gui/mainwindow.ui" line="8031"/>
         <source>Show simulator aircraft symbol on the map</source>
         <translation>Mostrar símbolo de aeronave del simulador en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8075"/>
+        <location filename="../src/gui/mainwindow.ui" line="8094"/>
         <source>Delete User Aircraft &amp;Trail</source>
         <translation>Eliminar &amp;estela de aeronave de usuario</translation>
     </message>
@@ -10653,22 +10702,22 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">&amp;Manual de usuario - Leyenda del mapa (en línea)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8298"/>
+        <location filename="../src/gui/mainwindow.ui" line="8317"/>
         <source>&amp;Mercator Map Projection</source>
         <translation>Proyección del mapa &amp;Mercator</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8307"/>
+        <location filename="../src/gui/mainwindow.ui" line="8326"/>
         <source>Alt+Shift+M</source>
         <translation>Alt+Mayús+M</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8315"/>
+        <location filename="../src/gui/mainwindow.ui" line="8334"/>
         <source>&amp;Spherical Map Projection</source>
         <translation>Proyección del mapa &amp;esférica</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8324"/>
+        <location filename="../src/gui/mainwindow.ui" line="8343"/>
         <source>Alt+Shift+G</source>
         <translation>Alt+Mayús+G</translation>
     </message>
@@ -10677,84 +10726,84 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">Mostrar aeronaves &amp;IA y &amp;multijugador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12027"/>
-        <location filename="../src/gui/mainwindow.ui" line="12030"/>
+        <location filename="../src/gui/mainwindow.ui" line="12046"/>
+        <location filename="../src/gui/mainwindow.ui" line="12049"/>
         <source>Show online client aircraft on the map</source>
         <translation>Mostrar aeronaves de clientes en línea en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12060"/>
+        <location filename="../src/gui/mainwindow.ui" line="12079"/>
         <source>Delete all &amp;Measurement Lines</source>
         <translation>Eliminar todas las líneas de &amp;medición</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12063"/>
-        <location filename="../src/gui/mainwindow.ui" line="12066"/>
+        <location filename="../src/gui/mainwindow.ui" line="12082"/>
+        <location filename="../src/gui/mainwindow.ui" line="12085"/>
         <source>Delete all measurement lines from the map</source>
         <translation>Eliminar todas las líneas de medición del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12075"/>
+        <location filename="../src/gui/mainwindow.ui" line="12094"/>
         <source>Delete all &amp;Holdings</source>
         <translation>Eliminar todas las &amp;esperas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12078"/>
-        <location filename="../src/gui/mainwindow.ui" line="12081"/>
+        <location filename="../src/gui/mainwindow.ui" line="12097"/>
+        <location filename="../src/gui/mainwindow.ui" line="12100"/>
         <source>Delete all holdings from the map</source>
         <translation>Eliminar todas las esperas del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12090"/>
+        <location filename="../src/gui/mainwindow.ui" line="12109"/>
         <source>Delete all &amp;Traffic Patterns</source>
         <translation>Eliminar todos los &amp;circuitos de tránsito</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12093"/>
-        <location filename="../src/gui/mainwindow.ui" line="12096"/>
+        <location filename="../src/gui/mainwindow.ui" line="12112"/>
+        <location filename="../src/gui/mainwindow.ui" line="12115"/>
         <source>Delete all traffic patterns from the map</source>
         <translation>Eliminar todos los circuitos de tránsito del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12105"/>
+        <location filename="../src/gui/mainwindow.ui" line="12124"/>
         <source>Delete all &amp;MSA Diagrams</source>
         <translation>Eliminar todos los diagramas de &amp;MSA</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12108"/>
-        <location filename="../src/gui/mainwindow.ui" line="12111"/>
+        <location filename="../src/gui/mainwindow.ui" line="12127"/>
+        <location filename="../src/gui/mainwindow.ui" line="12130"/>
         <source>Delete all MSA diagrams from the  map</source>
         <translation>Eliminar todos los diagramas de MSA del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12161"/>
+        <location filename="../src/gui/mainwindow.ui" line="12180"/>
         <source>Show Dock Window &amp;Title Bars</source>
         <translation>Mostrar &amp;barras de título de ventanas acopladas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12164"/>
+        <location filename="../src/gui/mainwindow.ui" line="12183"/>
         <source>Show Dock Window Title Bars</source>
         <translation>Mostrar barras de título de ventanas acopladas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12167"/>
-        <location filename="../src/gui/mainwindow.ui" line="12170"/>
+        <location filename="../src/gui/mainwindow.ui" line="12186"/>
+        <location filename="../src/gui/mainwindow.ui" line="12189"/>
         <source>Show or hide the title bars of docked windows</source>
         <translation>Mostrar u ocultar las barras de título de las ventanas acopladas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12181"/>
+        <location filename="../src/gui/mainwindow.ui" line="12200"/>
         <source>&amp;Warning for Aircraft Type Mismatch</source>
         <translation>&amp;Advertencia por discrepancia de tipo de aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12184"/>
-        <location filename="../src/gui/mainwindow.ui" line="12187"/>
+        <location filename="../src/gui/mainwindow.ui" line="12203"/>
+        <location filename="../src/gui/mainwindow.ui" line="12206"/>
         <source>Show a warning if the loaded performance file does not match the simulator aircraft</source>
         <translation>Mostrar una advertencia si el archivo de rendimiento cargado no coincide con la aeronave del simulador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12192"/>
+        <location filename="../src/gui/mainwindow.ui" line="12211"/>
         <source>&amp;Cleanup Logbook Entries ...</source>
         <translation>&amp;Limpiar entradas del libro de vuelo...</translation>
     </message>
@@ -10771,56 +10820,56 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">Abrir el registro de cambios en el editor de texto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8450"/>
+        <location filename="../src/gui/mainwindow.ui" line="8469"/>
         <source>&amp;Flight Plan Route Description ...</source>
         <translation>&amp;Descripción de ruta del plan de vuelo...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8453"/>
-        <location filename="../src/gui/mainwindow.ui" line="8456"/>
+        <location filename="../src/gui/mainwindow.ui" line="8472"/>
+        <location filename="../src/gui/mainwindow.ui" line="8475"/>
         <source>Edit flight plan route description</source>
         <translation>Editar la descripción de ruta del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9595"/>
+        <location filename="../src/gui/mainwindow.ui" line="9614"/>
         <source>Show &amp;Minimum off-route Altitude Grid</source>
         <translation>Mostrar cuadrícula de altitud &amp;mínima fuera de ruta (MORA)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9598"/>
-        <location filename="../src/gui/mainwindow.ui" line="9601"/>
+        <location filename="../src/gui/mainwindow.ui" line="9617"/>
+        <location filename="../src/gui/mainwindow.ui" line="9620"/>
         <source>Show minimum off-route altitude (MORA) grid on the map</source>
         <translation>Mostrar cuadrícula de altitud mínima fuera de ruta (MORA) en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10268"/>
-        <location filename="../src/gui/mainwindow.ui" line="10271"/>
+        <location filename="../src/gui/mainwindow.ui" line="10287"/>
+        <location filename="../src/gui/mainwindow.ui" line="10290"/>
         <source>Use the X-Plane wind file for fuel report and map display</source>
         <translation>Usar el archivo de viento de X-Plane para el informe de combustible y visualización en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10285"/>
+        <location filename="../src/gui/mainwindow.ui" line="10304"/>
         <source>Download wind files from NOAAf or fuel report and map display</source>
         <translation>Descargar archivos de viento de NOAA para informe de combustible y visualización en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10288"/>
+        <location filename="../src/gui/mainwindow.ui" line="10307"/>
         <source>Download wind files from NOAA for fuel report and map display</source>
         <translation>Descargar archivos de viento de NOAA para el informe de combustible y visualización en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10535"/>
+        <location filename="../src/gui/mainwindow.ui" line="10554"/>
         <source>S&amp;how Logbook Statistics ...</source>
         <translation>&amp;Mostrar estadísticas del libro de vuelo...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10538"/>
-        <location filename="../src/gui/mainwindow.ui" line="10541"/>
+        <location filename="../src/gui/mainwindow.ui" line="10557"/>
+        <location filename="../src/gui/mainwindow.ui" line="10560"/>
         <source>Shows the logbook statistics window</source>
         <translation>Muestra la ventana de estadísticas del libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10730"/>
+        <location filename="../src/gui/mainwindow.ui" line="10749"/>
         <source>&amp;Flight Plan Table Display Options ...</source>
         <translation>Opciones de visualización de tabla de &amp;plan de vuelo...</translation>
     </message>
@@ -10830,53 +10879,53 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">&amp;Cálculo del plan de vuelo...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10784"/>
-        <location filename="../src/gui/mainwindow.ui" line="10787"/>
+        <location filename="../src/gui/mainwindow.ui" line="10803"/>
+        <location filename="../src/gui/mainwindow.ui" line="10806"/>
         <source>Shows the flight plan calculation window</source>
         <translation>Muestra la ventana de cálculo del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10851"/>
+        <location filename="../src/gui/mainwindow.ui" line="10870"/>
         <source>Download Oceanic Tracks on &amp;Startup</source>
         <translation>Descargar rutas oceánicas al &amp;iniciar</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10862"/>
+        <location filename="../src/gui/mainwindow.ui" line="10881"/>
         <source>&amp;Delete Oceanic Tracks</source>
         <translation>&amp;Eliminar rutas oceánicas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10877"/>
+        <location filename="../src/gui/mainwindow.ui" line="10896"/>
         <source>Download Oceanic &amp;Tracks</source>
         <translation>Descargar &amp;rutas oceánicas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11346"/>
+        <location filename="../src/gui/mainwindow.ui" line="11365"/>
         <source>&amp;Manual</source>
         <translation>&amp;Manual</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11349"/>
-        <location filename="../src/gui/mainwindow.ui" line="11352"/>
+        <location filename="../src/gui/mainwindow.ui" line="11368"/>
+        <location filename="../src/gui/mainwindow.ui" line="11371"/>
         <source>Manual wind for fuel report and map display</source>
         <translation>Viento manual para informe de combustible y visualización en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11426"/>
+        <location filename="../src/gui/mainwindow.ui" line="11445"/>
         <source>Show &amp;GLS/RNP Approach Paths</source>
         <translation>Mostrar sendas de aproximación &amp;GLS/RNP</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11429"/>
-        <location filename="../src/gui/mainwindow.ui" line="11432"/>
+        <location filename="../src/gui/mainwindow.ui" line="11448"/>
+        <location filename="../src/gui/mainwindow.ui" line="11451"/>
         <source>Show GLS and RNP approach paths on map</source>
         <translation>Mostrar sendas de aproximación GLS y RNP en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11600"/>
-        <location filename="../src/gui/mainwindow.ui" line="11603"/>
-        <location filename="../src/gui/mainwindow.ui" line="11618"/>
-        <location filename="../src/gui/mainwindow.ui" line="11621"/>
+        <location filename="../src/gui/mainwindow.ui" line="11619"/>
+        <location filename="../src/gui/mainwindow.ui" line="11622"/>
+        <location filename="../src/gui/mainwindow.ui" line="11637"/>
+        <location filename="../src/gui/mainwindow.ui" line="11640"/>
         <source>Add a departure runway and extended runway leg to the flight plan</source>
         <translation>Añadir una pista de salida y un tramo extendido de pista al plan de vuelo</translation>
     </message>
@@ -10901,119 +10950,119 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">&amp;Ir a coordenadas...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11672"/>
-        <location filename="../src/gui/mainwindow.ui" line="11675"/>
+        <location filename="../src/gui/mainwindow.ui" line="11691"/>
+        <location filename="../src/gui/mainwindow.ui" line="11694"/>
         <source>Jump to coordinates and zoom distance on the map</source>
         <translation>Ir a coordenadas y distancia de zoom en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11678"/>
+        <location filename="../src/gui/mainwindow.ui" line="11697"/>
         <source>Ctrl+Shift+Home</source>
         <translation>Ctrl+Mayús+Inicio</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11693"/>
+        <location filename="../src/gui/mainwindow.ui" line="11712"/>
         <source>Show Aircraft &amp;Endurance</source>
         <translation>Mostrar &amp;autonomía de la aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11696"/>
+        <location filename="../src/gui/mainwindow.ui" line="11715"/>
         <source>Show a range ring for the aircraft endurance based on current fuel flow and amount</source>
         <translation>Mostrar un anillo de distancia para la autonomía de la aeronave basado en el flujo y cantidad actual de combustible</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11699"/>
+        <location filename="../src/gui/mainwindow.ui" line="11718"/>
         <source>Show aircraft endurance based on current fuel flow and amount</source>
         <translation>Mostrar autonomía de la aeronave basada en el flujo y cantidad actual de combustible</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11702"/>
+        <location filename="../src/gui/mainwindow.ui" line="11721"/>
         <source>Ctrl+Alt+G</source>
         <translation>Ctrl+Alt+G</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11711"/>
+        <location filename="../src/gui/mainwindow.ui" line="11730"/>
         <source>&amp;Aircraft Progress Display Options ...</source>
         <translation>Opciones de visualización de &amp;progreso de aeronave...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11738"/>
+        <location filename="../src/gui/mainwindow.ui" line="11757"/>
         <source>Ctrl+Shift+K</source>
         <translation>Ctrl+Shift+K</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11753"/>
+        <location filename="../src/gui/mainwindow.ui" line="11772"/>
         <source>Show Selected &amp;Altitude Range Arc</source>
         <translation>Mostrar arco de alcance de &amp;altitud seleccionada</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11861"/>
-        <location filename="../src/gui/mainwindow.ui" line="11897"/>
+        <location filename="../src/gui/mainwindow.ui" line="11880"/>
+        <location filename="../src/gui/mainwindow.ui" line="11916"/>
         <source>Ctrl+Shift+Z</source>
         <translation>Ctrl+Mayús+Z</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11879"/>
-        <location filename="../src/gui/mainwindow.ui" line="11915"/>
+        <location filename="../src/gui/mainwindow.ui" line="11898"/>
+        <location filename="../src/gui/mainwindow.ui" line="11934"/>
         <source>Ctrl+Shift+Y</source>
         <translation>Ctrl+Mayús+Y</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11923"/>
-        <location filename="../src/gui/mainwindow.ui" line="11926"/>
+        <location filename="../src/gui/mainwindow.ui" line="11942"/>
+        <location filename="../src/gui/mainwindow.ui" line="11945"/>
         <source>Send the flight plan to SimBrief and open it in a web browser</source>
         <translation>Enviar el plan de vuelo a SimBrief y abrirlo en un navegador web</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11949"/>
+        <location filename="../src/gui/mainwindow.ui" line="11968"/>
         <source>&amp;Center on Aircraft and Destination</source>
         <translation>&amp;Centrar en aeronave y destino</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11971"/>
+        <location filename="../src/gui/mainwindow.ui" line="11990"/>
         <source>&amp;Create Directory Structure for saving Files</source>
         <translation>&amp;Crear estructura de directorios para guardar archivos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11974"/>
-        <location filename="../src/gui/mainwindow.ui" line="11977"/>
+        <location filename="../src/gui/mainwindow.ui" line="11993"/>
+        <location filename="../src/gui/mainwindow.ui" line="11996"/>
         <source>Create the recommended directory structure for saving and loading files</source>
         <translation>Crear la estructura de directorios recomendada para guardar y cargar archivos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11986"/>
+        <location filename="../src/gui/mainwindow.ui" line="12005"/>
         <source>&amp;Elevation Profile Display Options ...</source>
         <translation>Opciones de visualización del &amp;perfil de elevación...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11989"/>
-        <location filename="../src/gui/mainwindow.ui" line="11992"/>
+        <location filename="../src/gui/mainwindow.ui" line="12008"/>
+        <location filename="../src/gui/mainwindow.ui" line="12011"/>
         <source>Select display options for elevation profile</source>
         <translation>Seleccionar opciones de visualización para el perfil de elevación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12024"/>
+        <location filename="../src/gui/mainwindow.ui" line="12043"/>
         <source>Show &amp;Online Aircraft</source>
         <translation>Mostrar aeronaves en &amp;línea</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12035"/>
+        <location filename="../src/gui/mainwindow.ui" line="12054"/>
         <source>Reset &amp;Tabs to Default</source>
         <translation>Restablecer &amp;pestañas a predeterminado</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12038"/>
-        <location filename="../src/gui/mainwindow.ui" line="12041"/>
+        <location filename="../src/gui/mainwindow.ui" line="12057"/>
+        <location filename="../src/gui/mainwindow.ui" line="12060"/>
         <source>Reset all tabs back to default</source>
         <translation>Restablecer todas las pestañas a su estado predeterminado</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12046"/>
+        <location filename="../src/gui/mainwindow.ui" line="12065"/>
         <source>Detail Handler Dummy</source>
         <translation>Controlador de detalle ficticio</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12051"/>
+        <location filename="../src/gui/mainwindow.ui" line="12070"/>
         <source>Theme Handler Dummy</source>
         <translation>Controlador de tema ficticio</translation>
     </message>
@@ -11050,183 +11099,183 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">Eliminar todos los diagramas MSA del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12126"/>
+        <location filename="../src/gui/mainwindow.ui" line="12145"/>
         <source>Show &amp;Turn Flight Path</source>
         <translation>Mostrar trayectoria de vuelo de &amp;viraje</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12129"/>
-        <location filename="../src/gui/mainwindow.ui" line="12132"/>
+        <location filename="../src/gui/mainwindow.ui" line="12148"/>
+        <location filename="../src/gui/mainwindow.ui" line="12151"/>
         <source>Shows flight path for turns</source>
         <translation>Muestra la trayectoria de vuelo para virajes</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12135"/>
+        <location filename="../src/gui/mainwindow.ui" line="12154"/>
         <source>Ctrl+Alt+L</source>
         <translation>Ctrl+Alt+L</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12144"/>
+        <location filename="../src/gui/mainwindow.ui" line="12163"/>
         <source>&amp;Validate Scenery Library Settings</source>
         <translation>&amp;Validar configuración de biblioteca de escenarios</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12147"/>
-        <location filename="../src/gui/mainwindow.ui" line="12150"/>
+        <location filename="../src/gui/mainwindow.ui" line="12166"/>
+        <location filename="../src/gui/mainwindow.ui" line="12169"/>
         <source>Check if the correct modes for the scenery library are used</source>
         <translation>Comprobar si se usan los modos correctos para la biblioteca de escenarios</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11714"/>
+        <location filename="../src/gui/mainwindow.ui" line="11733"/>
         <source>Select the fields to show in the aircraft progress tab</source>
         <translation>Seleccionar los campos a mostrar en la pestaña de progreso de la aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11173"/>
+        <location filename="../src/gui/mainwindow.ui" line="11192"/>
         <source>Toggle &amp;Fullscreen Mode</source>
         <translation>Alternar modo de pantalla &amp;completa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11219"/>
-        <location filename="../src/gui/mainwindow.ui" line="11222"/>
+        <location filename="../src/gui/mainwindow.ui" line="11238"/>
+        <location filename="../src/gui/mainwindow.ui" line="11241"/>
         <source>Delete all recent window layouts from the menu</source>
         <translation>Eliminar del menú todos los diseños de ventana recientes</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11480"/>
+        <location filename="../src/gui/mainwindow.ui" line="11499"/>
         <source>Set %1 as &amp;Departure ...</source>
         <translation>Establecer %1 como &amp;salida...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11495"/>
+        <location filename="../src/gui/mainwindow.ui" line="11514"/>
         <source>Set %1 as &amp;Destination ...</source>
         <translation>Establecer %1 como &amp;destino...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11582"/>
+        <location filename="../src/gui/mainwindow.ui" line="11601"/>
         <source>&amp;Delete MSA Sector Diagram</source>
         <translation>&amp;Eliminar diagrama de sector MSA</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11585"/>
+        <location filename="../src/gui/mainwindow.ui" line="11604"/>
         <source>Delete this MSA sector diagram</source>
         <translation>Eliminar este diagrama de sector MSA</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11597"/>
-        <location filename="../src/gui/mainwindow.ui" line="11615"/>
+        <location filename="../src/gui/mainwindow.ui" line="11616"/>
+        <location filename="../src/gui/mainwindow.ui" line="11634"/>
         <source>Select %1 as &amp;Departure ...</source>
         <translation>Seleccionar %1 como &amp;salida...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11633"/>
+        <location filename="../src/gui/mainwindow.ui" line="11652"/>
         <source>Select Destination &amp;Runway or Procedures ...</source>
         <translation>Seleccionar &amp;pista o procedimientos de destino...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11636"/>
-        <location filename="../src/gui/mainwindow.ui" line="11639"/>
+        <location filename="../src/gui/mainwindow.ui" line="11655"/>
+        <location filename="../src/gui/mainwindow.ui" line="11658"/>
         <source>Select runway or procedures for destination airport in flight plan</source>
         <translation>Seleccionar la pista o los procedimientos del aeropuerto de destino en el plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11651"/>
+        <location filename="../src/gui/mainwindow.ui" line="11670"/>
         <source>Select &amp;Departure Runway or Procedure ...</source>
         <translation>Seleccionar pista o procedimiento de &amp;salida...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11654"/>
-        <location filename="../src/gui/mainwindow.ui" line="11657"/>
+        <location filename="../src/gui/mainwindow.ui" line="11673"/>
+        <location filename="../src/gui/mainwindow.ui" line="11676"/>
         <source>Select runway or a procedure for departure airport in flight plan</source>
         <translation>Seleccionar una pista o un procedimiento del aeropuerto de salida en el plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11669"/>
+        <location filename="../src/gui/mainwindow.ui" line="11688"/>
         <source>&amp;Go to Coordinates ...</source>
         <translation>&amp;Ir a coordenadas...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11717"/>
+        <location filename="../src/gui/mainwindow.ui" line="11736"/>
         <source>Select the fields to show in the aircraft progress tab.</source>
         <translation>Seleccione los campos que se mostrarán en la pestaña de progreso de la aeronave.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11729"/>
+        <location filename="../src/gui/mainwindow.ui" line="11748"/>
         <source>&amp;Preview all Procedures</source>
         <translation>&amp;Vista previa de todos los procedimientos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11756"/>
-        <location filename="../src/gui/mainwindow.ui" line="11759"/>
+        <location filename="../src/gui/mainwindow.ui" line="11775"/>
+        <location filename="../src/gui/mainwindow.ui" line="11778"/>
         <source>Show range for selected autopilot altitude</source>
         <translation>Mostrar alcance para la altitud seleccionada en el piloto automático</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11762"/>
+        <location filename="../src/gui/mainwindow.ui" line="11781"/>
         <source>Ctrl+Alt+K</source>
         <translation>Ctrl+Alt+K</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11777"/>
+        <location filename="../src/gui/mainwindow.ui" line="11796"/>
         <source>Show &amp;Vertical Aircraft Trail</source>
         <translation>Mostrar estela &amp;vertical de la aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11780"/>
-        <location filename="../src/gui/mainwindow.ui" line="11783"/>
+        <location filename="../src/gui/mainwindow.ui" line="11799"/>
+        <location filename="../src/gui/mainwindow.ui" line="11802"/>
         <source>Show vertical aircraft trail</source>
         <translation>Mostrar estela vertical de la aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11792"/>
-        <location filename="../src/gui/mainwindow.ui" line="11852"/>
+        <location filename="../src/gui/mainwindow.ui" line="11811"/>
+        <location filename="../src/gui/mainwindow.ui" line="11871"/>
         <source>&amp;Undo Userpoint</source>
         <translation>&amp;Deshacer punto de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11795"/>
-        <location filename="../src/gui/mainwindow.ui" line="11798"/>
-        <location filename="../src/gui/mainwindow.ui" line="11825"/>
-        <location filename="../src/gui/mainwindow.ui" line="11828"/>
-        <location filename="../src/gui/mainwindow.ui" line="11855"/>
-        <location filename="../src/gui/mainwindow.ui" line="11858"/>
-        <location filename="../src/gui/mainwindow.ui" line="11891"/>
-        <location filename="../src/gui/mainwindow.ui" line="11894"/>
+        <location filename="../src/gui/mainwindow.ui" line="11814"/>
+        <location filename="../src/gui/mainwindow.ui" line="11817"/>
+        <location filename="../src/gui/mainwindow.ui" line="11844"/>
+        <location filename="../src/gui/mainwindow.ui" line="11847"/>
+        <location filename="../src/gui/mainwindow.ui" line="11874"/>
+        <location filename="../src/gui/mainwindow.ui" line="11877"/>
+        <location filename="../src/gui/mainwindow.ui" line="11910"/>
+        <location filename="../src/gui/mainwindow.ui" line="11913"/>
         <source>Undo last change</source>
         <translation>Deshacer último cambio</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11807"/>
-        <location filename="../src/gui/mainwindow.ui" line="11870"/>
+        <location filename="../src/gui/mainwindow.ui" line="11826"/>
+        <location filename="../src/gui/mainwindow.ui" line="11889"/>
         <source>&amp;Redo Userpoint</source>
         <translation>&amp;Rehacer punto de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11810"/>
-        <location filename="../src/gui/mainwindow.ui" line="11813"/>
-        <location filename="../src/gui/mainwindow.ui" line="11840"/>
-        <location filename="../src/gui/mainwindow.ui" line="11843"/>
-        <location filename="../src/gui/mainwindow.ui" line="11873"/>
-        <location filename="../src/gui/mainwindow.ui" line="11876"/>
-        <location filename="../src/gui/mainwindow.ui" line="11909"/>
-        <location filename="../src/gui/mainwindow.ui" line="11912"/>
+        <location filename="../src/gui/mainwindow.ui" line="11829"/>
+        <location filename="../src/gui/mainwindow.ui" line="11832"/>
+        <location filename="../src/gui/mainwindow.ui" line="11859"/>
+        <location filename="../src/gui/mainwindow.ui" line="11862"/>
+        <location filename="../src/gui/mainwindow.ui" line="11892"/>
+        <location filename="../src/gui/mainwindow.ui" line="11895"/>
+        <location filename="../src/gui/mainwindow.ui" line="11928"/>
+        <location filename="../src/gui/mainwindow.ui" line="11931"/>
         <source>Redo last change</source>
         <translation>Rehacer último cambio</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11822"/>
-        <location filename="../src/gui/mainwindow.ui" line="11888"/>
+        <location filename="../src/gui/mainwindow.ui" line="11841"/>
+        <location filename="../src/gui/mainwindow.ui" line="11907"/>
         <source>&amp;Undo Logbook Entry</source>
         <translation>&amp;Deshacer entrada del libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11837"/>
-        <location filename="../src/gui/mainwindow.ui" line="11906"/>
+        <location filename="../src/gui/mainwindow.ui" line="11856"/>
+        <location filename="../src/gui/mainwindow.ui" line="11925"/>
         <source>&amp;Redo Logbook Entry</source>
         <translation>&amp;Rehacer entrada del libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11920"/>
+        <location filename="../src/gui/mainwindow.ui" line="11939"/>
         <source>Export Flight &amp;Plan to SimBrief ...</source>
         <translation>Exportar plan de &amp;vuelo a SimBrief...</translation>
     </message>
@@ -11235,30 +11284,30 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">Enviar el plan de vuelo a SimBrief y abrirlo en su navegador web</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11931"/>
+        <location filename="../src/gui/mainwindow.ui" line="11950"/>
         <source>Open Flight Plan from &amp;SimBrief ...</source>
         <translation>Abrir plan de vuelo desde &amp;SimBrief...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11934"/>
-        <location filename="../src/gui/mainwindow.ui" line="11937"/>
+        <location filename="../src/gui/mainwindow.ui" line="11953"/>
+        <location filename="../src/gui/mainwindow.ui" line="11956"/>
         <source>Fetches the flight plan from your current SimBrief plan</source>
         <translation>Obtiene el plan de vuelo de su plan actual de SimBrief</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11952"/>
-        <location filename="../src/gui/mainwindow.ui" line="11955"/>
+        <location filename="../src/gui/mainwindow.ui" line="11971"/>
+        <location filename="../src/gui/mainwindow.ui" line="11974"/>
         <source>Zoom elevation profile to aircraft and destination</source>
         <translation>Acercar perfil de elevación a aeronave y destino</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11960"/>
+        <location filename="../src/gui/mainwindow.ui" line="11979"/>
         <source>Show &amp;Map Cache</source>
         <translation>Mostrar &amp;caché del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11963"/>
-        <location filename="../src/gui/mainwindow.ui" line="11966"/>
+        <location filename="../src/gui/mainwindow.ui" line="11982"/>
+        <location filename="../src/gui/mainwindow.ui" line="11985"/>
         <source>Open the Little Navmap map cache directory in the default file manager</source>
         <translation>Abrir el directorio de caché de mapas de Little Navmap en el gestor de archivos predeterminado</translation>
     </message>
@@ -11271,309 +11320,309 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">Crear la estructura de directorios recomendada para guardar archivos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5078"/>
+        <location filename="../src/gui/mainwindow.ui" line="5097"/>
         <source>Average true wind direction at flight plan cruise level</source>
         <translation>Dirección verdadera promedio del viento al nivel de crucero del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5081"/>
+        <location filename="../src/gui/mainwindow.ui" line="5100"/>
         <source> °T</source>
         <translation> °V</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5184"/>
+        <location filename="../src/gui/mainwindow.ui" line="5203"/>
         <source>Current Performance</source>
         <translation>Rendimiento actual</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5235"/>
-        <location filename="../src/gui/mainwindow.ui" line="5238"/>
-        <location filename="../src/gui/mainwindow.ui" line="10359"/>
-        <location filename="../src/gui/mainwindow.ui" line="10362"/>
+        <location filename="../src/gui/mainwindow.ui" line="5254"/>
+        <location filename="../src/gui/mainwindow.ui" line="5257"/>
+        <location filename="../src/gui/mainwindow.ui" line="10378"/>
+        <location filename="../src/gui/mainwindow.ui" line="10381"/>
         <source>Restart Aircraft Performance Collection</source>
         <translation>Reiniciar recopilación de rendimiento de aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5258"/>
-        <location filename="../src/gui/mainwindow.ui" line="5261"/>
-        <location filename="../src/gui/mainwindow.ui" line="10344"/>
-        <location filename="../src/gui/mainwindow.ui" line="10347"/>
+        <location filename="../src/gui/mainwindow.ui" line="5277"/>
+        <location filename="../src/gui/mainwindow.ui" line="5280"/>
+        <location filename="../src/gui/mainwindow.ui" line="10363"/>
+        <location filename="../src/gui/mainwindow.ui" line="10366"/>
         <source>Merge the recorded performance into current</source>
         <translation>Combinar el rendimiento registrado con el actual</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5306"/>
+        <location filename="../src/gui/mainwindow.ui" line="5325"/>
         <source>No report for current performance available.</source>
         <translation>No hay informe disponible para el rendimiento actual.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5480"/>
+        <location filename="../src/gui/mainwindow.ui" line="5499"/>
         <source>Runways</source>
         <translation>Pistas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5483"/>
+        <location filename="../src/gui/mainwindow.ui" line="5502"/>
         <source>Runway and helipad information</source>
         <translation>Información de Pistas y Helipuertos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5527"/>
+        <location filename="../src/gui/mainwindow.ui" line="5546"/>
         <source>Airport communication frequencies</source>
         <translation>Frecuencias de comunicación del Aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5663"/>
+        <location filename="../src/gui/mainwindow.ui" line="5682"/>
         <source>Decoded weather information for airport</source>
         <translation>Información climática decodificada para aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5855"/>
+        <location filename="../src/gui/mainwindow.ui" line="5874"/>
         <source>No logbook entry selected.</source>
         <translation>No se seleccionó ninguna entrada del libro de vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5896"/>
+        <location filename="../src/gui/mainwindow.ui" line="5915"/>
         <source>No online client/aircraft selected.</source>
         <translation>No seleccionado cliente/aeronave en línea.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5937"/>
+        <location filename="../src/gui/mainwindow.ui" line="5956"/>
         <source>No online network center selected.</source>
         <translation>No seleccionado Red Central en Línea.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6373"/>
+        <location filename="../src/gui/mainwindow.ui" line="6392"/>
         <source>General user aircraft information</source>
         <translation>Información general aeronave de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6417"/>
+        <location filename="../src/gui/mainwindow.ui" line="6436"/>
         <source>User aircraft progress and environment information</source>
         <translation>Información de progreso y entorno aeronave de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6464"/>
+        <location filename="../src/gui/mainwindow.ui" line="6483"/>
         <source>Information about AI or multiplayer aircraft or ships</source>
         <translation>Información acerca de naves o aeronaves de IA/Multijugador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7679"/>
-        <location filename="../src/gui/mainwindow.ui" line="7682"/>
+        <location filename="../src/gui/mainwindow.ui" line="7698"/>
+        <location filename="../src/gui/mainwindow.ui" line="7701"/>
         <source>Create a new empty flight plan</source>
         <translation>Crear un nuevo plan de vuelo vacío</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7811"/>
-        <location filename="../src/gui/mainwindow.ui" line="7814"/>
+        <location filename="../src/gui/mainwindow.ui" line="7830"/>
+        <location filename="../src/gui/mainwindow.ui" line="7833"/>
         <source>Add selected entry to the nearest flight plan leg</source>
         <translation>Agregar entrada seleccionada al tramo de Plan de Vuelo más cercano</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8263"/>
-        <location filename="../src/gui/mainwindow.ui" line="8266"/>
+        <location filename="../src/gui/mainwindow.ui" line="8282"/>
+        <location filename="../src/gui/mainwindow.ui" line="8285"/>
         <source>Show information about the selected entry</source>
         <translation>Mostrar información acerca de la entrada seleccionada</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8281"/>
-        <location filename="../src/gui/mainwindow.ui" line="8284"/>
+        <location filename="../src/gui/mainwindow.ui" line="8300"/>
+        <location filename="../src/gui/mainwindow.ui" line="8303"/>
         <source>Show the selected entry on the map</source>
         <translation>Mostrar la entrada seleccionada en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10715"/>
-        <location filename="../src/gui/mainwindow.ui" line="10718"/>
-        <location filename="../src/gui/mainwindow.ui" line="12712"/>
+        <location filename="../src/gui/mainwindow.ui" line="10734"/>
+        <location filename="../src/gui/mainwindow.ui" line="10737"/>
+        <location filename="../src/gui/mainwindow.ui" line="12731"/>
         <source>Edit name and coordinates of user defined flight plan position</source>
         <translation>Editar el nombre y coordenadas de posición del Plan de Vuelo definido por el usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8644"/>
+        <location filename="../src/gui/mainwindow.ui" line="8663"/>
         <source>Ctrl+Alt+M</source>
         <translation>Ctrl+Alt+M</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10790"/>
+        <location filename="../src/gui/mainwindow.ui" line="10809"/>
         <source>Alt+Shift+C</source>
         <translation>Alt+Mayús+C</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8767"/>
+        <location filename="../src/gui/mainwindow.ui" line="8786"/>
         <source>Ctrl+Shift+I</source>
         <translation>Ctrl+Mayús+I</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9029"/>
-        <location filename="../src/gui/mainwindow.ui" line="9032"/>
+        <location filename="../src/gui/mainwindow.ui" line="9048"/>
+        <location filename="../src/gui/mainwindow.ui" line="9051"/>
         <source>Show compass rose around user aircraft</source>
         <translation>Mostrar Rosa de los Vientos alrededor aeronave de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9043"/>
-        <location filename="../src/gui/mainwindow.ui" line="9057"/>
-        <location filename="../src/gui/mainwindow.ui" line="9071"/>
-        <location filename="../src/gui/mainwindow.ui" line="9085"/>
-        <location filename="../src/gui/mainwindow.ui" line="9099"/>
-        <location filename="../src/gui/mainwindow.ui" line="9303"/>
-        <location filename="../src/gui/mainwindow.ui" line="9317"/>
-        <location filename="../src/gui/mainwindow.ui" line="10441"/>
+        <location filename="../src/gui/mainwindow.ui" line="9062"/>
+        <location filename="../src/gui/mainwindow.ui" line="9076"/>
+        <location filename="../src/gui/mainwindow.ui" line="9090"/>
+        <location filename="../src/gui/mainwindow.ui" line="9104"/>
+        <location filename="../src/gui/mainwindow.ui" line="9118"/>
+        <location filename="../src/gui/mainwindow.ui" line="9322"/>
+        <location filename="../src/gui/mainwindow.ui" line="9336"/>
+        <location filename="../src/gui/mainwindow.ui" line="10460"/>
         <source>&amp;Follow Selection</source>
         <translation>Seguir Selección &amp;F</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9046"/>
-        <location filename="../src/gui/mainwindow.ui" line="9049"/>
+        <location filename="../src/gui/mainwindow.ui" line="9065"/>
+        <location filename="../src/gui/mainwindow.ui" line="9068"/>
         <source>Centers the selected flight plan waypoint on the map</source>
         <translation>Centra el waypoint del plan de vuelo seleccionado en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9060"/>
-        <location filename="../src/gui/mainwindow.ui" line="9063"/>
+        <location filename="../src/gui/mainwindow.ui" line="9079"/>
+        <location filename="../src/gui/mainwindow.ui" line="9082"/>
         <source>Centers the selected airport on the map</source>
         <translation>Centra el aeropuerto seleccionado en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9074"/>
-        <location filename="../src/gui/mainwindow.ui" line="9077"/>
+        <location filename="../src/gui/mainwindow.ui" line="9093"/>
+        <location filename="../src/gui/mainwindow.ui" line="9096"/>
         <source>Centers the selected procedure on the map</source>
         <translation>Centra el procedimiento seleccionado en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9088"/>
-        <location filename="../src/gui/mainwindow.ui" line="9091"/>
+        <location filename="../src/gui/mainwindow.ui" line="9107"/>
+        <location filename="../src/gui/mainwindow.ui" line="9110"/>
         <source>Centers the selected navaid on the map</source>
         <translation>Centra las navaids seleccionadas en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9102"/>
-        <location filename="../src/gui/mainwindow.ui" line="9105"/>
-        <location filename="../src/gui/mainwindow.ui" line="10447"/>
+        <location filename="../src/gui/mainwindow.ui" line="9121"/>
+        <location filename="../src/gui/mainwindow.ui" line="9124"/>
+        <location filename="../src/gui/mainwindow.ui" line="10466"/>
         <source>Centers the selected userpoint on the map</source>
         <translation>Centra el punto de usuario seleccionado en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9116"/>
-        <location filename="../src/gui/mainwindow.ui" line="10373"/>
+        <location filename="../src/gui/mainwindow.ui" line="9135"/>
+        <location filename="../src/gui/mainwindow.ui" line="10392"/>
         <source>More search options</source>
         <translation>Más opciones de búsqueda</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9119"/>
-        <location filename="../src/gui/mainwindow.ui" line="9122"/>
-        <location filename="../src/gui/mainwindow.ui" line="10376"/>
-        <location filename="../src/gui/mainwindow.ui" line="10379"/>
+        <location filename="../src/gui/mainwindow.ui" line="9138"/>
+        <location filename="../src/gui/mainwindow.ui" line="9141"/>
+        <location filename="../src/gui/mainwindow.ui" line="10395"/>
+        <location filename="../src/gui/mainwindow.ui" line="10398"/>
         <source>Show more search options</source>
         <translation>Muestra más opciones de búsqueda</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9127"/>
-        <location filename="../src/gui/mainwindow.ui" line="10452"/>
+        <location filename="../src/gui/mainwindow.ui" line="9146"/>
+        <location filename="../src/gui/mainwindow.ui" line="10471"/>
         <source>Import &amp;CSV ...</source>
         <translation>Importar &amp;CSV ...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9130"/>
-        <location filename="../src/gui/mainwindow.ui" line="9133"/>
+        <location filename="../src/gui/mainwindow.ui" line="9149"/>
+        <location filename="../src/gui/mainwindow.ui" line="9152"/>
         <source>Import Userpoints from CSV File</source>
         <translation>Importar puntos de usuario de archivo CSV</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9138"/>
+        <location filename="../src/gui/mainwindow.ui" line="9157"/>
         <source>Import &amp;X-Plane user_fix.dat ...</source>
         <translation>Importar user_fix.dat de &amp;X-Plane ...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9141"/>
-        <location filename="../src/gui/mainwindow.ui" line="9144"/>
+        <location filename="../src/gui/mainwindow.ui" line="9160"/>
+        <location filename="../src/gui/mainwindow.ui" line="9163"/>
         <source>Import Userpoints from X-Plane &quot;user_fix.dat&quot; file</source>
         <translation>Importar puntos de usuario de archivo &quot;user_fix.dat&quot; de X-Plane</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9149"/>
+        <location filename="../src/gui/mainwindow.ui" line="9168"/>
         <source>Import &amp;Garmin GTN ...</source>
         <translation>Importar &amp;Garmin GTN ...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9152"/>
-        <location filename="../src/gui/mainwindow.ui" line="9155"/>
+        <location filename="../src/gui/mainwindow.ui" line="9171"/>
+        <location filename="../src/gui/mainwindow.ui" line="9174"/>
         <source>Import Userpoints from Garmin GTN &quot;user.wpt&quot; file</source>
         <translation>Importar puntos de usuario de archivo &quot;user.wpt&quot; Garmin GTN</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9160"/>
-        <location filename="../src/gui/mainwindow.ui" line="10463"/>
+        <location filename="../src/gui/mainwindow.ui" line="9179"/>
+        <location filename="../src/gui/mainwindow.ui" line="10482"/>
         <source>Export &amp;CSV ...</source>
         <translation>Exportar &amp;CSV ...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9163"/>
-        <location filename="../src/gui/mainwindow.ui" line="9166"/>
+        <location filename="../src/gui/mainwindow.ui" line="9182"/>
+        <location filename="../src/gui/mainwindow.ui" line="9185"/>
         <source>Export Userpoints to CSV File</source>
         <translation>Exportar puntos de usuario a archivo CSV</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9171"/>
+        <location filename="../src/gui/mainwindow.ui" line="9190"/>
         <source>Export &amp;X-Plane user_fix.dat ...</source>
         <translation>Exportar user_fix.dat &amp;X-Plane ...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9174"/>
-        <location filename="../src/gui/mainwindow.ui" line="9177"/>
+        <location filename="../src/gui/mainwindow.ui" line="9193"/>
+        <location filename="../src/gui/mainwindow.ui" line="9196"/>
         <source>Export Userpoints to X-Plane &quot;user_fix.dat&quot; file</source>
         <translation>Exportar archivo &quot;user_fix.dat&quot; a X-Plane</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9182"/>
+        <location filename="../src/gui/mainwindow.ui" line="9201"/>
         <source>Export &amp;Garmin GTN ...</source>
         <translation>Exportar &amp;Garmin GTN ...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9185"/>
-        <location filename="../src/gui/mainwindow.ui" line="9188"/>
+        <location filename="../src/gui/mainwindow.ui" line="9204"/>
+        <location filename="../src/gui/mainwindow.ui" line="9207"/>
         <source>Export Userpoints to Garmin GTN &quot;user.wpt&quot; file</source>
         <translation>Exportar puntos de usuario &quot;user.wpt&quot; a Garmin GTN</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9193"/>
+        <location filename="../src/gui/mainwindow.ui" line="9212"/>
         <source>Export &amp;XML for FSX/P3D BGL Compiler ...</source>
         <translation>Exportar &amp;XML para compilador FSX/P3D BGL ...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9196"/>
-        <location filename="../src/gui/mainwindow.ui" line="9199"/>
+        <location filename="../src/gui/mainwindow.ui" line="9215"/>
+        <location filename="../src/gui/mainwindow.ui" line="9218"/>
         <source>Export Userpoints to XML File for FSX/P3D BGL Compiler</source>
         <translation>Exportar puntos de usuario a XML para compilador FSx/P3D BGL</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8602"/>
-        <location filename="../src/gui/mainwindow.ui" line="12715"/>
+        <location filename="../src/gui/mainwindow.ui" line="8621"/>
+        <location filename="../src/gui/mainwindow.ui" line="12734"/>
         <source>Return</source>
         <translation>Volver</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9229"/>
+        <location filename="../src/gui/mainwindow.ui" line="9248"/>
         <source>Add Userpoint</source>
         <translation>Agregar punto de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9232"/>
-        <location filename="../src/gui/mainwindow.ui" line="10415"/>
+        <location filename="../src/gui/mainwindow.ui" line="9251"/>
+        <location filename="../src/gui/mainwindow.ui" line="10434"/>
         <source>Ins</source>
         <translation>Ins</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9241"/>
+        <location filename="../src/gui/mainwindow.ui" line="9260"/>
         <source>&amp;Delete Userpoint(s)</source>
         <translation>Borrar punto(s) de usuario &amp;D</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9250"/>
-        <location filename="../src/gui/mainwindow.ui" line="10433"/>
+        <location filename="../src/gui/mainwindow.ui" line="9269"/>
+        <location filename="../src/gui/mainwindow.ui" line="10452"/>
         <source>Del</source>
         <translation>Borrar</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9226"/>
+        <location filename="../src/gui/mainwindow.ui" line="9245"/>
         <source>&amp;Add Userpoint ...</source>
         <oldsource>&amp;Edit Userpoint %1</oldsource>
         <translation>&amp;Añadir punto de usuario...</translation>
@@ -11583,7 +11632,7 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">&amp;Crear entradas al Libro de registro</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9892"/>
+        <location filename="../src/gui/mainwindow.ui" line="9911"/>
         <source>&amp;New Aircraft Performance ...</source>
         <translation>&amp;Nuevo rendimiento de aeronave...</translation>
     </message>
@@ -11592,30 +11641,30 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">Informe de &amp;combustible</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10183"/>
+        <location filename="../src/gui/mainwindow.ui" line="10202"/>
         <source>Export Flight Plan as &amp;IvAp FPL ...</source>
         <translation>Exportar plan de vuelo como FPL de &amp;IvAp...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10186"/>
-        <location filename="../src/gui/mainwindow.ui" line="10189"/>
+        <location filename="../src/gui/mainwindow.ui" line="10205"/>
+        <location filename="../src/gui/mainwindow.ui" line="10208"/>
         <source>Save flight plan as FPL file for IvAp</source>
         <translation>Guardar plan de vuelo como archivo FPL para IvAp</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10265"/>
+        <location filename="../src/gui/mainwindow.ui" line="10284"/>
         <source>&amp;Flight Simulator (X-Plane only)</source>
         <translation>&amp;Simulador de vuelo (solo X-Plane)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10296"/>
-        <location filename="../src/gui/mainwindow.ui" line="11388"/>
+        <location filename="../src/gui/mainwindow.ui" line="10315"/>
+        <location filename="../src/gui/mainwindow.ui" line="11407"/>
         <source>&amp;Disabled</source>
         <translation>&amp;Desactivado</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10299"/>
-        <location filename="../src/gui/mainwindow.ui" line="10302"/>
+        <location filename="../src/gui/mainwindow.ui" line="10318"/>
+        <location filename="../src/gui/mainwindow.ui" line="10321"/>
         <source>Do not download or read wind files</source>
         <translation>No descargar ni leer archivos de viento</translation>
     </message>
@@ -11624,53 +11673,53 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">Añadir %1 como alternativo del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10314"/>
-        <location filename="../src/gui/mainwindow.ui" line="10317"/>
-        <location filename="../src/gui/mainwindow.ui" line="11465"/>
-        <location filename="../src/gui/mainwindow.ui" line="11468"/>
-        <location filename="../src/gui/mainwindow.ui" line="11513"/>
-        <location filename="../src/gui/mainwindow.ui" line="11516"/>
+        <location filename="../src/gui/mainwindow.ui" line="10333"/>
+        <location filename="../src/gui/mainwindow.ui" line="10336"/>
+        <location filename="../src/gui/mainwindow.ui" line="11484"/>
+        <location filename="../src/gui/mainwindow.ui" line="11487"/>
+        <location filename="../src/gui/mainwindow.ui" line="11532"/>
+        <location filename="../src/gui/mainwindow.ui" line="11535"/>
         <source>Add this airport as alternate destination for the flight plan</source>
         <translation>Añadir este aeropuerto como destino alternativo para el plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10326"/>
+        <location filename="../src/gui/mainwindow.ui" line="10345"/>
         <source>&amp;Open Aircraft Performance and Merge ...</source>
         <translation>&amp;Abrir rendimiento de aeronave y combinar...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10329"/>
-        <location filename="../src/gui/mainwindow.ui" line="10332"/>
+        <location filename="../src/gui/mainwindow.ui" line="10348"/>
+        <location filename="../src/gui/mainwindow.ui" line="10351"/>
         <source>Open Aircraft Performance File and merge into current</source>
         <translation>Abrir archivo de rendimiento de aeronave y combinarlo con el actual</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10341"/>
+        <location filename="../src/gui/mainwindow.ui" line="10360"/>
         <source>&amp;Merge collected Aircraft Performance ...</source>
         <oldsource>Merge collected Aircraft Performance ...</oldsource>
         <translation>&amp;Combinar rendimiento de aeronave recopilado...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10388"/>
+        <location filename="../src/gui/mainwindow.ui" line="10407"/>
         <source>&amp;Edit Logbook Entries</source>
         <translation>&amp;Editar entradas del libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3396"/>
-        <location filename="../src/gui/mainwindow.ui" line="3399"/>
-        <location filename="../src/gui/mainwindow.ui" line="10391"/>
-        <location filename="../src/gui/mainwindow.ui" line="10394"/>
+        <location filename="../src/gui/mainwindow.ui" line="3415"/>
+        <location filename="../src/gui/mainwindow.ui" line="3418"/>
+        <location filename="../src/gui/mainwindow.ui" line="10410"/>
+        <location filename="../src/gui/mainwindow.ui" line="10413"/>
         <source>Edit one or more logbook entries</source>
         <translation>Editar una o más entradas del libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10409"/>
-        <location filename="../src/gui/mainwindow.ui" line="10412"/>
+        <location filename="../src/gui/mainwindow.ui" line="10428"/>
+        <location filename="../src/gui/mainwindow.ui" line="10431"/>
         <source>Add logbook entry</source>
         <translation>Añadir entrada del libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10424"/>
+        <location filename="../src/gui/mainwindow.ui" line="10443"/>
         <source>&amp;Delete Logbook Entries</source>
         <translation>&amp;Eliminar entradas del libro de vuelo</translation>
     </message>
@@ -11679,32 +11728,32 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">Eliminar una o más entradas del libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10444"/>
+        <location filename="../src/gui/mainwindow.ui" line="10463"/>
         <source>Centers the selected logbook entry on the map</source>
         <translation>Centra la entrada del libro de vuelo seleccionada en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10455"/>
-        <location filename="../src/gui/mainwindow.ui" line="10458"/>
+        <location filename="../src/gui/mainwindow.ui" line="10474"/>
+        <location filename="../src/gui/mainwindow.ui" line="10477"/>
         <source>Import Logbook Entries from CSV File</source>
         <translation>Importar entradas del libro de vuelo desde archivo CSV</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10466"/>
-        <location filename="../src/gui/mainwindow.ui" line="10469"/>
-        <location filename="../src/gui/mainwindow.ui" line="12686"/>
-        <location filename="../src/gui/mainwindow.ui" line="12697"/>
+        <location filename="../src/gui/mainwindow.ui" line="10485"/>
+        <location filename="../src/gui/mainwindow.ui" line="10488"/>
+        <location filename="../src/gui/mainwindow.ui" line="12705"/>
+        <location filename="../src/gui/mainwindow.ui" line="12716"/>
         <source>Export Logbook Entries to CSV File</source>
         <translation>Exportar entradas del libro de vuelo a archivo CSV</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10474"/>
+        <location filename="../src/gui/mainwindow.ui" line="10493"/>
         <source>Import &amp;X-Plane Logbook ...</source>
         <translation>Importar libro de vuelo de &amp;X-Plane...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10477"/>
-        <location filename="../src/gui/mainwindow.ui" line="10480"/>
+        <location filename="../src/gui/mainwindow.ui" line="10496"/>
+        <location filename="../src/gui/mainwindow.ui" line="10499"/>
         <source>Import Logbook Entries from the X-Plane Logbook</source>
         <translation>Importar entradas del libro de vuelo desde el libro de vuelo de X-Plane</translation>
     </message>
@@ -11713,42 +11762,42 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">Búsqueda en &amp;libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10488"/>
-        <location filename="../src/gui/mainwindow.ui" line="10491"/>
+        <location filename="../src/gui/mainwindow.ui" line="10507"/>
+        <location filename="../src/gui/mainwindow.ui" line="10510"/>
         <source>Show and activate Logbook Search Window</source>
         <translation>Mostrar y activar la ventana de búsqueda en el libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10494"/>
+        <location filename="../src/gui/mainwindow.ui" line="10513"/>
         <source>Shift+F6</source>
         <translation>Mayús+F6</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10509"/>
-        <location filename="../src/gui/mainwindow.ui" line="10512"/>
+        <location filename="../src/gui/mainwindow.ui" line="10528"/>
+        <location filename="../src/gui/mainwindow.ui" line="10531"/>
         <source>Open flight plan from logbook entry</source>
         <translation>Abrir plan de vuelo desde entrada del libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10524"/>
-        <location filename="../src/gui/mainwindow.ui" line="10527"/>
+        <location filename="../src/gui/mainwindow.ui" line="10543"/>
+        <location filename="../src/gui/mainwindow.ui" line="10546"/>
         <source>Open aircraft performance file from logbook entry</source>
         <translation>Abrir archivo de rendimiento de aeronave desde entrada del libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9306"/>
-        <location filename="../src/gui/mainwindow.ui" line="9309"/>
+        <location filename="../src/gui/mainwindow.ui" line="9325"/>
+        <location filename="../src/gui/mainwindow.ui" line="9328"/>
         <source>Centers the selected client position on the map</source>
         <translation>Centrar en el Mapa la posición del cliente seleccionado</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9320"/>
-        <location filename="../src/gui/mainwindow.ui" line="9323"/>
+        <location filename="../src/gui/mainwindow.ui" line="9339"/>
+        <location filename="../src/gui/mainwindow.ui" line="9342"/>
         <source>Centers the selected center on the map</source>
         <translation>Centrar el centro seleccionado en el Mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9328"/>
+        <location filename="../src/gui/mainwindow.ui" line="9347"/>
         <source>Show Flight Plan in Sky&amp;Vector ...</source>
         <translation>Mostrar Plan de Vuelo en Sky&amp;Vector ...</translation>
     </message>
@@ -11757,18 +11806,18 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">Búsqueda de &amp;aeropuertos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10004"/>
-        <location filename="../src/gui/mainwindow.ui" line="10007"/>
+        <location filename="../src/gui/mainwindow.ui" line="10023"/>
+        <location filename="../src/gui/mainwindow.ui" line="10026"/>
         <source>Show and activate Airport Search Window</source>
         <translation>Mostrar y activar la ventana de búsqueda de aeropuertos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10146"/>
+        <location filename="../src/gui/mainwindow.ui" line="10165"/>
         <source>F12</source>
         <translation>F12</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10167"/>
+        <location filename="../src/gui/mainwindow.ui" line="10186"/>
         <source>Ctrl+Shift+G</source>
         <translation>Ctrl+Mayús+G</translation>
     </message>
@@ -11785,13 +11834,13 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">Abrir página del servidor web en el navegador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10197"/>
-        <location filename="../src/gui/mainwindow.ui" line="10200"/>
+        <location filename="../src/gui/mainwindow.ui" line="10216"/>
+        <location filename="../src/gui/mainwindow.ui" line="10219"/>
         <source>Show and activate Map Window</source>
         <translation>Mostrar y activar la ventana del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10203"/>
+        <location filename="../src/gui/mainwindow.ui" line="10222"/>
         <source>F2</source>
         <translation>F2</translation>
     </message>
@@ -11800,13 +11849,13 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">Perfil de &amp;elevación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10214"/>
-        <location filename="../src/gui/mainwindow.ui" line="10217"/>
+        <location filename="../src/gui/mainwindow.ui" line="10233"/>
+        <location filename="../src/gui/mainwindow.ui" line="10236"/>
         <source>Show and activate Elevation Profile Window</source>
         <translation>Mostrar y activar la ventana del perfil de elevación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10220"/>
+        <location filename="../src/gui/mainwindow.ui" line="10239"/>
         <source>F3</source>
         <translation>F3</translation>
     </message>
@@ -11815,8 +11864,8 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">Guardar mapa como &amp;imagen para AviTab...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10235"/>
-        <location filename="../src/gui/mainwindow.ui" line="10238"/>
+        <location filename="../src/gui/mainwindow.ui" line="10254"/>
+        <location filename="../src/gui/mainwindow.ui" line="10257"/>
         <source>Save current map view as an image for AviTab</source>
         <translation>Guardar vista actual del mapa como imagen para AviTab</translation>
     </message>
@@ -11825,13 +11874,13 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">Búsqueda de &amp;radioayudas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10021"/>
-        <location filename="../src/gui/mainwindow.ui" line="10024"/>
+        <location filename="../src/gui/mainwindow.ui" line="10040"/>
+        <location filename="../src/gui/mainwindow.ui" line="10043"/>
         <source>Show and activate Navaid Search Window</source>
         <translation>Mostrar y activar la ventana de búsqueda de radioayudas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10010"/>
+        <location filename="../src/gui/mainwindow.ui" line="10029"/>
         <source>F4</source>
         <translation>F4</translation>
     </message>
@@ -11840,13 +11889,13 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">Búsqueda de &amp;puntos de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10038"/>
-        <location filename="../src/gui/mainwindow.ui" line="10041"/>
+        <location filename="../src/gui/mainwindow.ui" line="10057"/>
+        <location filename="../src/gui/mainwindow.ui" line="10060"/>
         <source>Show and activate Userpoint Search Window</source>
         <translation>Mostrar y activar la ventana de búsqueda de puntos de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10027"/>
+        <location filename="../src/gui/mainwindow.ui" line="10046"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
@@ -11855,13 +11904,13 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">&amp;Plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10055"/>
-        <location filename="../src/gui/mainwindow.ui" line="10058"/>
+        <location filename="../src/gui/mainwindow.ui" line="10074"/>
+        <location filename="../src/gui/mainwindow.ui" line="10077"/>
         <source>Show and activate Flight Plan table</source>
         <translation>Mostrar y activar la tabla del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10044"/>
+        <location filename="../src/gui/mainwindow.ui" line="10063"/>
         <source>F6</source>
         <translation>F6</translation>
     </message>
@@ -11870,13 +11919,13 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">&amp;Información del aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10072"/>
-        <location filename="../src/gui/mainwindow.ui" line="10075"/>
+        <location filename="../src/gui/mainwindow.ui" line="10091"/>
+        <location filename="../src/gui/mainwindow.ui" line="10094"/>
         <source>Show Airport Information</source>
         <translation>Mostrar información del aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10129"/>
+        <location filename="../src/gui/mainwindow.ui" line="10148"/>
         <source>F8</source>
         <translation>F8</translation>
     </message>
@@ -11885,13 +11934,13 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">Información &amp;meteorológica del aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10089"/>
-        <location filename="../src/gui/mainwindow.ui" line="10092"/>
+        <location filename="../src/gui/mainwindow.ui" line="10108"/>
+        <location filename="../src/gui/mainwindow.ui" line="10111"/>
         <source>Show Airport Weather Information</source>
         <translation>Mostrar información meteorológica del aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10078"/>
+        <location filename="../src/gui/mainwindow.ui" line="10097"/>
         <source>F9</source>
         <translation>F9</translation>
     </message>
@@ -11900,24 +11949,24 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">&amp;Información de radioayuda</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10106"/>
-        <location filename="../src/gui/mainwindow.ui" line="10109"/>
+        <location filename="../src/gui/mainwindow.ui" line="10125"/>
+        <location filename="../src/gui/mainwindow.ui" line="10128"/>
         <source>Show Navaid Information</source>
         <translation>Mostrar información de radioayuda</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10095"/>
+        <location filename="../src/gui/mainwindow.ui" line="10114"/>
         <source>F10</source>
         <translation>F10</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10123"/>
-        <location filename="../src/gui/mainwindow.ui" line="10126"/>
+        <location filename="../src/gui/mainwindow.ui" line="10142"/>
+        <location filename="../src/gui/mainwindow.ui" line="10145"/>
         <source>Show Aircraft Performance and Fuel Planning</source>
         <translation>Mostrar rendimiento de aeronave y planificación de combustible</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10061"/>
+        <location filename="../src/gui/mainwindow.ui" line="10080"/>
         <source>F7</source>
         <translation>F7</translation>
     </message>
@@ -11926,13 +11975,13 @@ La velocidad del viento se interpolará entre esta altitud y el nivel del suelo.
         <translation type="vanished">Progreso de aeronave del &amp;simulador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10140"/>
-        <location filename="../src/gui/mainwindow.ui" line="10143"/>
+        <location filename="../src/gui/mainwindow.ui" line="10159"/>
+        <location filename="../src/gui/mainwindow.ui" line="10162"/>
         <source>Show Simulator Aircraft Progress</source>
         <translation>Mostrar progreso de aeronave del simulador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11182"/>
+        <location filename="../src/gui/mainwindow.ui" line="11201"/>
         <source>F11</source>
         <translation>F11</translation>
     </message>
@@ -12700,20 +12749,20 @@ Reset the layout now?</source>
         <translation type="vanished">&lt;b&gt;Esto restablecerá todas las opciones, el diseño de ventanas, el diseño de diálogos, la estela de la aeronave, el historial de posiciones del mapa y los historiales de archivos a sus valores predeterminados y reiniciará %1.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;Las funciones de usuario como anillos de distancia o circuitos, así como las bases de datos de escenarios, libro de vuelo y puntos de usuario no se verán afectadas.&lt;br/&gt;&lt;br/&gt;Se creará una copia del archivo de configuración&lt;br/&gt;&lt;br/&gt;&quot;%2&quot;&lt;br/&gt;&lt;br/&gt;en la carpeta&lt;br/&gt;&lt;br/&gt;&quot;%3&quot;&lt;br/&gt;&lt;br/&gt;que le permitirá deshacer este cambio.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7268"/>
-        <location filename="../src/gui/mainwindow.ui" line="7271"/>
+        <location filename="../src/gui/mainwindow.ui" line="7287"/>
+        <location filename="../src/gui/mainwindow.ui" line="7290"/>
         <source>Show more detail on the map</source>
         <translation>Mostrar mapa más detallado</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7286"/>
-        <location filename="../src/gui/mainwindow.ui" line="7289"/>
+        <location filename="../src/gui/mainwindow.ui" line="7305"/>
+        <location filename="../src/gui/mainwindow.ui" line="7308"/>
         <source>Show less detail on the map</source>
         <translation>Mostrar menos detalle en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7568"/>
-        <location filename="../src/gui/mainwindow.ui" line="7571"/>
+        <location filename="../src/gui/mainwindow.ui" line="7587"/>
+        <location filename="../src/gui/mainwindow.ui" line="7590"/>
         <source>Go back to default detail on the map</source>
         <translation>Poner detalles del mapa en valor por defecto</translation>
     </message>
@@ -12734,61 +12783,61 @@ Red en línea:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9389"/>
+        <location filename="../src/gui/mainwindow.ui" line="9408"/>
         <source>Types</source>
         <translation>Tipos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9392"/>
+        <location filename="../src/gui/mainwindow.ui" line="9411"/>
         <source>Show navaid type search options</source>
         <translation>Mostrar opciones de búsqueda de tipo de radioayuda</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9409"/>
+        <location filename="../src/gui/mainwindow.ui" line="9428"/>
         <source>Alt+0</source>
         <translation>Alt+0</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9424"/>
+        <location filename="../src/gui/mainwindow.ui" line="9443"/>
         <source>Show Sun &amp;Shading</source>
         <translation>Mostrar &amp;sombreado solar</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9438"/>
+        <location filename="../src/gui/mainwindow.ui" line="9457"/>
         <source>&amp;Real UTC Time</source>
         <translation>Hora &amp;UTC real</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9441"/>
-        <location filename="../src/gui/mainwindow.ui" line="9444"/>
+        <location filename="../src/gui/mainwindow.ui" line="9460"/>
+        <location filename="../src/gui/mainwindow.ui" line="9463"/>
         <source>Draw sun shading based on UTC real time</source>
         <translation>Dibujar sombreado solar basado en la hora UTC real</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9455"/>
+        <location filename="../src/gui/mainwindow.ui" line="9474"/>
         <source>&amp;Simulator Time</source>
         <translation>Hora del &amp;simulador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9458"/>
-        <location filename="../src/gui/mainwindow.ui" line="9461"/>
+        <location filename="../src/gui/mainwindow.ui" line="9477"/>
+        <location filename="../src/gui/mainwindow.ui" line="9480"/>
         <source>Draw sun shading based on simulator time</source>
         <translation>Dibujar sombreado solar basado en la hora del simulador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9469"/>
+        <location filename="../src/gui/mainwindow.ui" line="9488"/>
         <source>&amp;User defined Time</source>
         <translation>Hora definida por el &amp;usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9472"/>
-        <location filename="../src/gui/mainwindow.ui" line="9475"/>
+        <location filename="../src/gui/mainwindow.ui" line="9491"/>
+        <location filename="../src/gui/mainwindow.ui" line="9494"/>
         <source>Draw sun shading based on user defined time</source>
         <translation>Dibujar sombreado solar basado en la hora definida por el usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9483"/>
-        <location filename="../src/gui/mainwindow.ui" line="9486"/>
+        <location filename="../src/gui/mainwindow.ui" line="9502"/>
+        <location filename="../src/gui/mainwindow.ui" line="9505"/>
         <source>Set user defined time for sun shading</source>
         <translation>Establecer hora definida por el usuario para el sombreado solar</translation>
     </message>
@@ -12819,76 +12868,76 @@ Red en línea:
         <translation type="vanished">Archivos de rendimiento &amp;recientes</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4489"/>
+        <location filename="../src/gui/mainwindow.ui" line="4508"/>
         <source>Flight Plan Table</source>
         <translation>Tabla del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5101"/>
+        <location filename="../src/gui/mainwindow.ui" line="5120"/>
         <source> %speed%</source>
         <translation> %speed%</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4906"/>
-        <location filename="../src/gui/mainwindow.ui" line="4909"/>
-        <location filename="../src/gui/mainwindow.ui" line="9827"/>
-        <location filename="../src/gui/mainwindow.ui" line="9830"/>
+        <location filename="../src/gui/mainwindow.ui" line="4925"/>
+        <location filename="../src/gui/mainwindow.ui" line="4928"/>
+        <location filename="../src/gui/mainwindow.ui" line="9846"/>
+        <location filename="../src/gui/mainwindow.ui" line="9849"/>
         <source>Edit Aircraft Performance</source>
         <translation>Editar rendimiento de aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4936"/>
-        <location filename="../src/gui/mainwindow.ui" line="4939"/>
-        <location filename="../src/gui/mainwindow.ui" line="9895"/>
-        <location filename="../src/gui/mainwindow.ui" line="9898"/>
+        <location filename="../src/gui/mainwindow.ui" line="4955"/>
+        <location filename="../src/gui/mainwindow.ui" line="4958"/>
+        <location filename="../src/gui/mainwindow.ui" line="9914"/>
+        <location filename="../src/gui/mainwindow.ui" line="9917"/>
         <source>Add new aircraft performance data</source>
         <translation>Añadir nuevos datos de rendimiento de aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4959"/>
-        <location filename="../src/gui/mainwindow.ui" line="4962"/>
-        <location filename="../src/gui/mainwindow.ui" line="9812"/>
-        <location filename="../src/gui/mainwindow.ui" line="9815"/>
+        <location filename="../src/gui/mainwindow.ui" line="4978"/>
+        <location filename="../src/gui/mainwindow.ui" line="4981"/>
+        <location filename="../src/gui/mainwindow.ui" line="9831"/>
+        <location filename="../src/gui/mainwindow.ui" line="9834"/>
         <source>Open Aircraft Performance File</source>
         <oldsource>Load Aircraft Performance File</oldsource>
         <translation>Abrir archivo de rendimiento de aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4989"/>
-        <location filename="../src/gui/mainwindow.ui" line="4992"/>
-        <location filename="../src/gui/mainwindow.ui" line="9859"/>
-        <location filename="../src/gui/mainwindow.ui" line="9862"/>
+        <location filename="../src/gui/mainwindow.ui" line="5008"/>
+        <location filename="../src/gui/mainwindow.ui" line="5011"/>
+        <location filename="../src/gui/mainwindow.ui" line="9878"/>
+        <location filename="../src/gui/mainwindow.ui" line="9881"/>
         <source>Save Aircraft Performance File</source>
         <translation>Guardar archivo de rendimiento de aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5012"/>
-        <location filename="../src/gui/mainwindow.ui" line="5015"/>
-        <location filename="../src/gui/mainwindow.ui" line="9880"/>
-        <location filename="../src/gui/mainwindow.ui" line="9883"/>
+        <location filename="../src/gui/mainwindow.ui" line="5031"/>
+        <location filename="../src/gui/mainwindow.ui" line="5034"/>
+        <location filename="../src/gui/mainwindow.ui" line="9899"/>
+        <location filename="../src/gui/mainwindow.ui" line="9902"/>
         <source>Save Aircraft Performance File as</source>
         <translation>Guardar archivo de rendimiento de aeronave como</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5035"/>
-        <location filename="../src/gui/mainwindow.ui" line="5038"/>
-        <location filename="../src/gui/mainwindow.ui" line="5281"/>
-        <location filename="../src/gui/mainwindow.ui" line="5284"/>
+        <location filename="../src/gui/mainwindow.ui" line="5054"/>
+        <location filename="../src/gui/mainwindow.ui" line="5057"/>
+        <location filename="../src/gui/mainwindow.ui" line="5300"/>
+        <location filename="../src/gui/mainwindow.ui" line="5303"/>
         <source>Show help for aircraft performance</source>
         <translation>Mostrar ayuda para rendimiento de aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5173"/>
+        <location filename="../src/gui/mainwindow.ui" line="5192"/>
         <source>No aircraft performance report available.</source>
         <translation>No hay informe de rendimiento de aeronave disponible.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6256"/>
+        <location filename="../src/gui/mainwindow.ui" line="6275"/>
         <source>Zoom horizontally into the elevation profile</source>
         <translation>Acercar zoom horizontalmente en el perfil de elevación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6287"/>
+        <location filename="../src/gui/mainwindow.ui" line="6306"/>
         <source>Zoom vertically into the elevation profile</source>
         <translation>Acercar zoom verticalmente en el perfil de elevación</translation>
     </message>
@@ -12903,50 +12952,50 @@ Red en línea:
         <translation>M&amp;eteorología</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3924"/>
+        <location filename="../src/gui/mainwindow.ui" line="3943"/>
         <source>Departure</source>
         <comment>Online Client Departure</comment>
         <translation>Partida</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4231"/>
+        <location filename="../src/gui/mainwindow.ui" line="4250"/>
         <source>Departure</source>
         <comment>Facility Type</comment>
         <translation>Partida</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5065"/>
+        <location filename="../src/gui/mainwindow.ui" line="5084"/>
         <source>&amp;Wind:</source>
         <translation>&amp;Viento:</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6123"/>
-        <location filename="../src/gui/mainwindow.ui" line="6126"/>
-        <location filename="../src/gui/mainwindow.ui" line="9673"/>
-        <location filename="../src/gui/mainwindow.ui" line="9676"/>
+        <location filename="../src/gui/mainwindow.ui" line="6142"/>
+        <location filename="../src/gui/mainwindow.ui" line="6145"/>
+        <location filename="../src/gui/mainwindow.ui" line="9692"/>
+        <location filename="../src/gui/mainwindow.ui" line="9695"/>
         <source>Expand elevation profile to window size</source>
         <translation>Expandir perfil de elevación al tamaño de la ventana</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6169"/>
-        <location filename="../src/gui/mainwindow.ui" line="6172"/>
+        <location filename="../src/gui/mainwindow.ui" line="6188"/>
+        <location filename="../src/gui/mainwindow.ui" line="6191"/>
         <source>Show help for the elevation profile window</source>
         <translation>Mostrar ayuda para la ventana del perfil de elevación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7101"/>
+        <location filename="../src/gui/mainwindow.ui" line="7120"/>
         <source>F1</source>
         <translation>F1</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7184"/>
-        <location filename="../src/gui/mainwindow.ui" line="7199"/>
-        <location filename="../src/gui/mainwindow.ui" line="9372"/>
+        <location filename="../src/gui/mainwindow.ui" line="7203"/>
+        <location filename="../src/gui/mainwindow.ui" line="7218"/>
+        <location filename="../src/gui/mainwindow.ui" line="9391"/>
         <source>Set Center for &amp;Distance Search</source>
         <translation>Establecer centro para búsqueda por &amp;distancia</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7409"/>
+        <location filename="../src/gui/mainwindow.ui" line="7428"/>
         <source>Set Home &amp;View</source>
         <translation>Establecer &amp;vista inicial</translation>
     </message>
@@ -12955,64 +13004,64 @@ Red en línea:
         <translation type="vanished">&amp;Eliminar anillo de distancia</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7658"/>
+        <location filename="../src/gui/mainwindow.ui" line="7677"/>
         <source>Save Flight Plan &amp;as LNMPLN ...</source>
         <translation>Guardar plan de vuelo &amp;como LNMPLN...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7724"/>
+        <location filename="../src/gui/mainwindow.ui" line="7743"/>
         <source>Ctrl+V</source>
         <translation>Ctrl+V</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7745"/>
+        <location filename="../src/gui/mainwindow.ui" line="7764"/>
         <source>Ctrl+J</source>
         <translation>Ctrl+J</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7778"/>
-        <location filename="../src/gui/mainwindow.ui" line="7907"/>
+        <location filename="../src/gui/mainwindow.ui" line="7797"/>
+        <location filename="../src/gui/mainwindow.ui" line="7926"/>
         <source>Set %1 as &amp;Flight Plan Departure</source>
         <translation>Establecer %1 como &amp;salida del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7793"/>
+        <location filename="../src/gui/mainwindow.ui" line="7812"/>
         <source>Set %1 as Flight Plan &amp;Destination</source>
         <translation>Establecer %1 como &amp;destino del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7823"/>
+        <location filename="../src/gui/mainwindow.ui" line="7842"/>
         <source>&amp;Delete selected Legs or Procedure</source>
         <translation>&amp;Eliminar tramos o procedimiento seleccionados</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7841"/>
+        <location filename="../src/gui/mainwindow.ui" line="7860"/>
         <source>Move selected Legs &amp;Up</source>
         <translation>Mover tramos seleccionados hacia &amp;arriba</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7859"/>
+        <location filename="../src/gui/mainwindow.ui" line="7878"/>
         <source>Move selected Legs &amp;Down</source>
         <translation>Mover tramos seleccionados hacia &amp;abajo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7934"/>
+        <location filename="../src/gui/mainwindow.ui" line="7953"/>
         <source>Ctrl+Shift+D</source>
         <translation>Ctrl+Mayús+D</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8242"/>
-        <location filename="../src/gui/mainwindow.ui" line="8260"/>
-        <location filename="../src/gui/mainwindow.ui" line="9922"/>
-        <location filename="../src/gui/mainwindow.ui" line="10960"/>
+        <location filename="../src/gui/mainwindow.ui" line="8261"/>
+        <location filename="../src/gui/mainwindow.ui" line="8279"/>
+        <location filename="../src/gui/mainwindow.ui" line="9941"/>
+        <location filename="../src/gui/mainwindow.ui" line="10979"/>
         <source>Show &amp;Information for %1</source>
         <translation>Mostrar &amp;información para %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8113"/>
-        <location filename="../src/gui/mainwindow.ui" line="9838"/>
-        <location filename="../src/gui/mainwindow.ui" line="11216"/>
-        <location filename="../src/gui/mainwindow.ui" line="12782"/>
+        <location filename="../src/gui/mainwindow.ui" line="8132"/>
+        <location filename="../src/gui/mainwindow.ui" line="9857"/>
+        <location filename="../src/gui/mainwindow.ui" line="11235"/>
+        <location filename="../src/gui/mainwindow.ui" line="12801"/>
         <source>&amp;Clear Menu</source>
         <translation>&amp;Limpiar menú</translation>
     </message>
@@ -13022,28 +13071,28 @@ Red en línea:
         <translation>Diseños de ventana &amp;recientes</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3099"/>
+        <location filename="../src/gui/mainwindow.ui" line="3118"/>
         <source>Show help for the userpoints search tab</source>
         <translation>Mostrar ayuda para la pestaña de búsqueda de puntos de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4755"/>
+        <location filename="../src/gui/mainwindow.ui" line="4774"/>
         <source>Flight Plan Remarks</source>
         <translation>Comentarios del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4758"/>
-        <location filename="../src/gui/mainwindow.ui" line="4810"/>
+        <location filename="../src/gui/mainwindow.ui" line="4777"/>
+        <location filename="../src/gui/mainwindow.ui" line="4829"/>
         <source>Remarks for the flight plan</source>
         <translation>Comentarios para el plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5436"/>
+        <location filename="../src/gui/mainwindow.ui" line="5455"/>
         <source>Overview</source>
         <translation>Resumen</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5439"/>
+        <location filename="../src/gui/mainwindow.ui" line="5458"/>
         <source>Airport overview</source>
         <translation>Resumen del aeropuerto</translation>
     </message>
@@ -13052,7 +13101,7 @@ Red en línea:
         <translation type="vanished">Acercar/alejar zoom verticalmente en el perfil de elevación (Mayús+Rueda del ratón)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6253"/>
+        <location filename="../src/gui/mainwindow.ui" line="6272"/>
         <source>Zoom horizontally into the elevation profile (Mouse Wheel)</source>
         <translation>Acercar/alejar zoom horizontalmente en el perfil de elevación (Rueda del ratón)</translation>
     </message>
@@ -13098,8 +13147,8 @@ Red en línea:
         <translation>&amp;Dist.:</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4524"/>
-        <location filename="../src/gui/mainwindow.ui" line="4527"/>
+        <location filename="../src/gui/mainwindow.ui" line="4543"/>
+        <location filename="../src/gui/mainwindow.ui" line="4546"/>
         <source>Flight plan cruise altitude</source>
         <translation>Altitud de crucero del plan de vuelo</translation>
     </message>
@@ -13108,32 +13157,32 @@ Red en línea:
         <translation type="vanished">Barra de herramientas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7077"/>
+        <location filename="../src/gui/mainwindow.ui" line="7096"/>
         <source>&amp;Show Statusbar</source>
         <translation>&amp;Mostrar barra de estado</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7155"/>
+        <location filename="../src/gui/mainwindow.ui" line="7174"/>
         <source>Ctrl+Shift+,</source>
         <translation>Ctrl+Mayús+,</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7586"/>
+        <location filename="../src/gui/mainwindow.ui" line="7605"/>
         <source>Add range rings at this position to map</source>
         <translation>Añadir anillos de distancia en esta posición al mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7598"/>
+        <location filename="../src/gui/mainwindow.ui" line="7617"/>
         <source>Add &amp;Navaid Range Ring for %1</source>
         <translation>Añadir anillo de alcance de &amp;radioayuda para %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8015"/>
+        <location filename="../src/gui/mainwindow.ui" line="8034"/>
         <source>Ctrl+Alt+B</source>
         <translation>Ctrl+Alt+B</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8063"/>
+        <location filename="../src/gui/mainwindow.ui" line="8082"/>
         <source>Ctrl+Alt+T</source>
         <translation>Ctrl+Alt+T</translation>
     </message>
@@ -13142,24 +13191,24 @@ Red en línea:
         <translation type="vanished">Mayús+F1</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8153"/>
-        <location filename="../src/gui/mainwindow.ui" line="8156"/>
+        <location filename="../src/gui/mainwindow.ui" line="8172"/>
+        <location filename="../src/gui/mainwindow.ui" line="8175"/>
         <source>Open the Little Navmap database directory in the default file manager</source>
         <translation>Abrir el directorio de bases de datos de Little Navmap en el gestor de archivos predeterminado</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8372"/>
-        <location filename="../src/gui/mainwindow.ui" line="8375"/>
+        <location filename="../src/gui/mainwindow.ui" line="8391"/>
+        <location filename="../src/gui/mainwindow.ui" line="8394"/>
         <source>Show simulator AI and multiplayer aircraft on the map</source>
         <translation>Mostrar aeronaves IA y multijugador del simulador en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8435"/>
+        <location filename="../src/gui/mainwindow.ui" line="8454"/>
         <source>&amp;Copy Flight Plan Route Description to the Clipboard</source>
         <translation>&amp;Copiar descripción de ruta del plan de vuelo al portapapeles</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8477"/>
+        <location filename="../src/gui/mainwindow.ui" line="8496"/>
         <source>Ctrl+Shift+J</source>
         <translation>Ctrl+Mayús+J</translation>
     </message>
@@ -13168,16 +13217,16 @@ Red en línea:
         <translation type="vanished">&amp;Manual de usuario (sin conexión, PDF)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8722"/>
-        <location filename="../src/gui/mainwindow.ui" line="8725"/>
-        <location filename="../src/gui/mainwindow.ui" line="8740"/>
-        <location filename="../src/gui/mainwindow.ui" line="8743"/>
+        <location filename="../src/gui/mainwindow.ui" line="8741"/>
+        <location filename="../src/gui/mainwindow.ui" line="8744"/>
+        <location filename="../src/gui/mainwindow.ui" line="8759"/>
+        <location filename="../src/gui/mainwindow.ui" line="8762"/>
         <source>Add an approach runway and a final leg to the flight plan</source>
         <translation>Añadir una pista de aproximación y un tramo final al plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8914"/>
-        <location filename="../src/gui/mainwindow.ui" line="8917"/>
+        <location filename="../src/gui/mainwindow.ui" line="8933"/>
+        <location filename="../src/gui/mainwindow.ui" line="8936"/>
         <source>Show simulator AI and multiplayer ships on the map</source>
         <translation>Mostrar barcos IA y multijugador del simulador en el mapa</translation>
     </message>
@@ -13190,13 +13239,13 @@ Red en línea:
         <translation type="vanished">Exportar &amp;plan de vuelo como FMS para X-Plane 11 y 12...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9005"/>
-        <location filename="../src/gui/mainwindow.ui" line="9008"/>
+        <location filename="../src/gui/mainwindow.ui" line="9024"/>
+        <location filename="../src/gui/mainwindow.ui" line="9027"/>
         <source>Export flight plan using FMS format usable by X-Plane 11 and 12</source>
         <translation>Exportar plan de vuelo usando el formato FMS compatible con X-Plane 11 y 12</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9400"/>
+        <location filename="../src/gui/mainwindow.ui" line="9419"/>
         <source>Show all &amp;floating Dock Windows</source>
         <translation>Mostrar todas las ventanas acopladas &amp;flotantes</translation>
     </message>
@@ -13205,30 +13254,30 @@ Red en línea:
         <translation type="vanished">&amp;Mantener centrada la aeronave de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11374"/>
+        <location filename="../src/gui/mainwindow.ui" line="11393"/>
         <source>Allow Dock Window &amp;moving</source>
         <translation>Permitir &amp;mover ventanas acopladas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11405"/>
+        <location filename="../src/gui/mainwindow.ui" line="11424"/>
         <source>Random Flight</source>
         <translation>Vuelo aleatorio</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11408"/>
-        <location filename="../src/gui/mainwindow.ui" line="11411"/>
+        <location filename="../src/gui/mainwindow.ui" line="11427"/>
+        <location filename="../src/gui/mainwindow.ui" line="11430"/>
         <source>Show random flight plan options</source>
         <translation>Mostrar opciones de plan de vuelo aleatorio</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11447"/>
+        <location filename="../src/gui/mainwindow.ui" line="11466"/>
         <source>Show &amp;Holdings</source>
         <translation>Mostrar &amp;esperas (Holdings)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11450"/>
-        <location filename="../src/gui/mainwindow.ui" line="11453"/>
-        <location filename="../src/gui/mainwindow.ui" line="11558"/>
+        <location filename="../src/gui/mainwindow.ui" line="11469"/>
+        <location filename="../src/gui/mainwindow.ui" line="11472"/>
+        <location filename="../src/gui/mainwindow.ui" line="11577"/>
         <source>Show holdings on map</source>
         <translation>Mostrar esperas en el mapa</translation>
     </message>
@@ -13253,44 +13302,44 @@ Red en línea:
         <translation type="vanished">Añadir %1 como alternativo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11471"/>
+        <location filename="../src/gui/mainwindow.ui" line="11490"/>
         <source>Alt+Shift+A</source>
         <translation>Alt+Mayús+A</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11528"/>
+        <location filename="../src/gui/mainwindow.ui" line="11547"/>
         <source>Go to &amp;User Aircraft</source>
         <translation>Ir a aeronave de &amp;usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11531"/>
-        <location filename="../src/gui/mainwindow.ui" line="11534"/>
+        <location filename="../src/gui/mainwindow.ui" line="11550"/>
+        <location filename="../src/gui/mainwindow.ui" line="11553"/>
         <source>Jump to the user aircraft</source>
         <translation>Saltar a la aeronave de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11537"/>
+        <location filename="../src/gui/mainwindow.ui" line="11556"/>
         <source>Ctrl+PgUp</source>
         <translation>Ctrl+RePág</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11552"/>
+        <location filename="../src/gui/mainwindow.ui" line="11571"/>
         <source>Show &amp;MSA Sectors</source>
         <translation>Mostrar sectores &amp;MSA</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11555"/>
+        <location filename="../src/gui/mainwindow.ui" line="11574"/>
         <source>Show MSA sectors on the map</source>
         <oldsource>Show airport MSA sectors on the map</oldsource>
         <translation>Mostrar sectores MSA en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11567"/>
+        <location filename="../src/gui/mainwindow.ui" line="11586"/>
         <source>Add &amp;MSA Diagram at %1</source>
         <translation>Añadir diagrama &amp;MSA en %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11570"/>
+        <location filename="../src/gui/mainwindow.ui" line="11589"/>
         <source>Display MSA sector diagram</source>
         <oldsource>Display airport MSA sector diagram</oldsource>
         <translation>Mostrar diagrama de sectores MSA</translation>
@@ -13310,14 +13359,14 @@ Red en línea:
         <translation type="vanished">Seleccionar pista de &amp;salida para %1...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11606"/>
-        <location filename="../src/gui/mainwindow.ui" line="11624"/>
-        <location filename="../src/gui/mainwindow.ui" line="11660"/>
+        <location filename="../src/gui/mainwindow.ui" line="11625"/>
+        <location filename="../src/gui/mainwindow.ui" line="11643"/>
+        <location filename="../src/gui/mainwindow.ui" line="11679"/>
         <source>Alt+Shift+R</source>
         <translation>Alt+Mayús+R</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8933"/>
+        <location filename="../src/gui/mainwindow.ui" line="8952"/>
         <source>&amp;Reset Window Layout to Default</source>
         <translation>&amp;Restablecer diseño de ventana a predeterminado</translation>
     </message>
@@ -13393,16 +13442,16 @@ Busca texto parcial en todos los campos. Tenga en cuenta que no todos los campos
         <location filename="../src/gui/mainwindow.ui" line="778"/>
         <location filename="../src/gui/mainwindow.ui" line="2116"/>
         <location filename="../src/gui/mainwindow.ui" line="2119"/>
-        <location filename="../src/gui/mainwindow.ui" line="3079"/>
-        <location filename="../src/gui/mainwindow.ui" line="3082"/>
-        <location filename="../src/gui/mainwindow.ui" line="3454"/>
-        <location filename="../src/gui/mainwindow.ui" line="3457"/>
-        <location filename="../src/gui/mainwindow.ui" line="3995"/>
-        <location filename="../src/gui/mainwindow.ui" line="3998"/>
-        <location filename="../src/gui/mainwindow.ui" line="4256"/>
-        <location filename="../src/gui/mainwindow.ui" line="4259"/>
-        <location filename="../src/gui/mainwindow.ui" line="4584"/>
-        <location filename="../src/gui/mainwindow.ui" line="4587"/>
+        <location filename="../src/gui/mainwindow.ui" line="3098"/>
+        <location filename="../src/gui/mainwindow.ui" line="3101"/>
+        <location filename="../src/gui/mainwindow.ui" line="3473"/>
+        <location filename="../src/gui/mainwindow.ui" line="3476"/>
+        <location filename="../src/gui/mainwindow.ui" line="4014"/>
+        <location filename="../src/gui/mainwindow.ui" line="4017"/>
+        <location filename="../src/gui/mainwindow.ui" line="4275"/>
+        <location filename="../src/gui/mainwindow.ui" line="4278"/>
+        <location filename="../src/gui/mainwindow.ui" line="4603"/>
+        <location filename="../src/gui/mainwindow.ui" line="4606"/>
         <source>Clear selection and delete highlights on the map</source>
         <translation>Borrar la selección y eliminar los resaltados del mapa</translation>
     </message>
@@ -13458,379 +13507,379 @@ No disponible en todos los simuladores.</translation>
         <translation>Identificador del aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="2746"/>
+        <location filename="../src/gui/mainwindow.ui" line="2762"/>
         <source>Filter procedures by idents, names and first/last waypoint names.
 Hides all items not beginning with the specified search term.</source>
         <translation>Filtra los procedimientos por identificadores, nombres y nombres del primer o último punto de ruta.
 Oculta todos los elementos que no comienzan con el término de búsqueda indicado.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="2750"/>
+        <location filename="../src/gui/mainwindow.ui" line="2766"/>
         <source>Filter procedures by idents, names and first/last waypoint names.</source>
         <translation>Filtra los procedimientos por identificadores, nombres y nombres del primer o último punto de ruta.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="2803"/>
-        <location filename="../src/gui/mainwindow.ui" line="2806"/>
+        <location filename="../src/gui/mainwindow.ui" line="2819"/>
+        <location filename="../src/gui/mainwindow.ui" line="2822"/>
         <source>Clear selection and delete highlights and preview on the map</source>
         <translation>Borrar la selección y eliminar los resaltados y la vista previa del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3038"/>
-        <location filename="../src/gui/mainwindow.ui" line="3041"/>
-        <location filename="../src/gui/mainwindow.ui" line="9244"/>
-        <location filename="../src/gui/mainwindow.ui" line="9247"/>
+        <location filename="../src/gui/mainwindow.ui" line="3057"/>
+        <location filename="../src/gui/mainwindow.ui" line="3060"/>
+        <location filename="../src/gui/mainwindow.ui" line="9263"/>
+        <location filename="../src/gui/mainwindow.ui" line="9266"/>
         <source>Delete one or more userpoints</source>
         <translation>Eliminar uno o más puntos de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="3413"/>
-        <location filename="../src/gui/mainwindow.ui" line="3416"/>
-        <location filename="../src/gui/mainwindow.ui" line="10427"/>
-        <location filename="../src/gui/mainwindow.ui" line="10430"/>
+        <location filename="../src/gui/mainwindow.ui" line="3432"/>
+        <location filename="../src/gui/mainwindow.ui" line="3435"/>
+        <location filename="../src/gui/mainwindow.ui" line="10446"/>
+        <location filename="../src/gui/mainwindow.ui" line="10449"/>
         <source>Delete one or more logbook entries</source>
         <translation>Eliminar una o más entradas del libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6284"/>
+        <location filename="../src/gui/mainwindow.ui" line="6303"/>
         <source>Zoom vertically into the elevation profile (%1+Mouse Wheel)</source>
         <translation>Ampliar verticalmente el perfil de elevación (%1+rueda del ratón)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6532"/>
+        <location filename="../src/gui/mainwindow.ui" line="6551"/>
         <source>Map Placeholder</source>
         <translation>Marcador de posición del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6541"/>
+        <location filename="../src/gui/mainwindow.ui" line="6560"/>
         <source>File</source>
         <translation>Archivo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6587"/>
+        <location filename="../src/gui/mainwindow.ui" line="6606"/>
         <source>Map Options</source>
         <translation>Opciones del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6614"/>
+        <location filename="../src/gui/mainwindow.ui" line="6633"/>
         <source>Map Options Other</source>
         <translation>Otras opciones del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6650"/>
+        <location filename="../src/gui/mainwindow.ui" line="6669"/>
         <source>Map Options Flight Plan and Aircraft</source>
         <translation>Opciones del mapa: plan de vuelo y aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6672"/>
+        <location filename="../src/gui/mainwindow.ui" line="6691"/>
         <source>Map Airspaces</source>
         <translation>Espacios aéreos del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6684"/>
+        <location filename="../src/gui/mainwindow.ui" line="6703"/>
         <source>Dock Windows</source>
         <translation>Ventanas acoplables</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6697"/>
+        <location filename="../src/gui/mainwindow.ui" line="6716"/>
         <source>Tools and Options</source>
         <translation>Herramientas y opciones</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6776"/>
-        <location filename="../src/gui/mainwindow.ui" line="8206"/>
+        <location filename="../src/gui/mainwindow.ui" line="6795"/>
+        <location filename="../src/gui/mainwindow.ui" line="8225"/>
         <source>&amp;Copy Selection as CSV</source>
         <translation>&amp;Copiar selección como CSV</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6895"/>
+        <location filename="../src/gui/mainwindow.ui" line="6914"/>
         <source>&amp;Open Flight Plan or File ...</source>
         <translation>&amp;Abrir plan de vuelo o archivo...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="6898"/>
-        <location filename="../src/gui/mainwindow.ui" line="6901"/>
+        <location filename="../src/gui/mainwindow.ui" line="6917"/>
+        <location filename="../src/gui/mainwindow.ui" line="6920"/>
         <source>Open a flight plan or other file</source>
         <translation>Abrir un plan de vuelo u otro archivo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7169"/>
-        <location filename="../src/gui/mainwindow.ui" line="7216"/>
+        <location filename="../src/gui/mainwindow.ui" line="7188"/>
+        <location filename="../src/gui/mainwindow.ui" line="7235"/>
         <source>Toggle All / None</source>
         <translation>Alternar todos / ninguno</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7301"/>
+        <location filename="../src/gui/mainwindow.ui" line="7320"/>
         <source>&amp;More Map Labels</source>
         <translation>&amp;Más etiquetas del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7304"/>
-        <location filename="../src/gui/mainwindow.ui" line="7307"/>
+        <location filename="../src/gui/mainwindow.ui" line="7323"/>
+        <location filename="../src/gui/mainwindow.ui" line="7326"/>
         <source>Show more labels on the map</source>
         <translation>Mostrar más etiquetas en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7310"/>
+        <location filename="../src/gui/mainwindow.ui" line="7329"/>
         <source>Ctrl+Shift++</source>
         <translation>Ctrl+Shift++</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7319"/>
+        <location filename="../src/gui/mainwindow.ui" line="7338"/>
         <source>&amp;Less Map Labels</source>
         <translation>&amp;Menos etiquetas del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7322"/>
-        <location filename="../src/gui/mainwindow.ui" line="7325"/>
+        <location filename="../src/gui/mainwindow.ui" line="7341"/>
+        <location filename="../src/gui/mainwindow.ui" line="7344"/>
         <source>Show fewer labels on the map</source>
         <translation>Mostrar menos etiquetas en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7328"/>
+        <location filename="../src/gui/mainwindow.ui" line="7347"/>
         <source>Ctrl+Shift+-</source>
         <translation>Ctrl+Shift+-</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7583"/>
+        <location filename="../src/gui/mainwindow.ui" line="7602"/>
         <source>Add Range &amp;Rings at %1 ...</source>
         <translation>Añadir anillos de &amp;alcance en %1...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7613"/>
+        <location filename="../src/gui/mainwindow.ui" line="7632"/>
         <source>&amp;Delete all Range Rings</source>
         <translation>&amp;Eliminar todos los anillos de alcance</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7616"/>
-        <location filename="../src/gui/mainwindow.ui" line="7619"/>
+        <location filename="../src/gui/mainwindow.ui" line="7635"/>
+        <location filename="../src/gui/mainwindow.ui" line="7638"/>
         <source>Delete all range rings from the map</source>
         <translation>Eliminar todos los anillos de alcance del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7628"/>
+        <location filename="../src/gui/mainwindow.ui" line="7647"/>
         <source>&amp;Delete Range Ring</source>
         <translation>&amp;Eliminar anillo de alcance</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7631"/>
-        <location filename="../src/gui/mainwindow.ui" line="7634"/>
+        <location filename="../src/gui/mainwindow.ui" line="7650"/>
+        <location filename="../src/gui/mainwindow.ui" line="7653"/>
         <source>Delete this range ring</source>
         <translation>Eliminar este anillo de alcance</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7643"/>
+        <location filename="../src/gui/mainwindow.ui" line="7662"/>
         <source>Delete Distance Measurement</source>
         <translation>Eliminar medición de distancia</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7646"/>
-        <location filename="../src/gui/mainwindow.ui" line="7649"/>
+        <location filename="../src/gui/mainwindow.ui" line="7665"/>
+        <location filename="../src/gui/mainwindow.ui" line="7668"/>
         <source>Delete this distance measurement</source>
         <translation>Eliminar esta medición de distancia</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7715"/>
+        <location filename="../src/gui/mainwindow.ui" line="7734"/>
         <source>Show &amp;Low Airways</source>
         <translation>Mostrar aerovías de &amp;baja altitud</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7718"/>
-        <location filename="../src/gui/mainwindow.ui" line="7721"/>
+        <location filename="../src/gui/mainwindow.ui" line="7737"/>
+        <location filename="../src/gui/mainwindow.ui" line="7740"/>
         <source>Show low (Victor) airways on map</source>
         <translation>Mostrar en el mapa las aerovías de baja altitud (Victor)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7736"/>
+        <location filename="../src/gui/mainwindow.ui" line="7755"/>
         <source>Show &amp;High Airways</source>
         <translation>Mostrar aerovías de &amp;alta altitud</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7739"/>
-        <location filename="../src/gui/mainwindow.ui" line="7742"/>
+        <location filename="../src/gui/mainwindow.ui" line="7758"/>
+        <location filename="../src/gui/mainwindow.ui" line="7761"/>
         <source>Show high (Jet) airways on map</source>
         <translation>Mostrar en el mapa las aerovías de alta altitud (Jet)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8030"/>
+        <location filename="../src/gui/mainwindow.ui" line="8049"/>
         <source>Map follows &amp;User Aircraft</source>
         <translation>El mapa sigue a la aeronave del &amp;usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8033"/>
-        <location filename="../src/gui/mainwindow.ui" line="8036"/>
+        <location filename="../src/gui/mainwindow.ui" line="8052"/>
+        <location filename="../src/gui/mainwindow.ui" line="8055"/>
         <source>Keep the user aircraft visible on the map</source>
         <translation>Mantener visible en el mapa la aeronave del usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8128"/>
+        <location filename="../src/gui/mainwindow.ui" line="8147"/>
         <source>Map &amp;Legend</source>
         <translation>&amp;Leyenda del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8134"/>
+        <location filename="../src/gui/mainwindow.ui" line="8153"/>
         <source>Show the navigation map legend</source>
         <translation>Mostrar la leyenda del mapa de navegación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8139"/>
+        <location filename="../src/gui/mainwindow.ui" line="8158"/>
         <source>Reset all &amp;Messages ...</source>
         <translation>Restablecer todos los &amp;mensajes...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8150"/>
+        <location filename="../src/gui/mainwindow.ui" line="8169"/>
         <source>&amp;Show Databases</source>
         <translation>&amp;Mostrar bases de datos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8369"/>
+        <location filename="../src/gui/mainwindow.ui" line="8388"/>
         <source>Show &amp;AI and Multiplayer Aircraft</source>
         <translation>Mostrar aeronaves &amp;IA y multijugador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8922"/>
+        <location filename="../src/gui/mainwindow.ui" line="8941"/>
         <source>&amp;Export Flight Plan and Trail as GPX ...</source>
         <translation>&amp;Exportar plan de vuelo y trayectoria como GPX...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8942"/>
+        <location filename="../src/gui/mainwindow.ui" line="8961"/>
         <source>Ctrl+Alt+Shift+W</source>
         <translation>Ctrl+Alt+Shift+W</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8951"/>
+        <location filename="../src/gui/mainwindow.ui" line="8970"/>
         <source>&amp;Tutorials</source>
         <translation>&amp;Tutoriales</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8957"/>
+        <location filename="../src/gui/mainwindow.ui" line="8976"/>
         <source>Show the online tutorials</source>
         <translation>Mostrar los tutoriales en línea</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9002"/>
+        <location filename="../src/gui/mainwindow.ui" line="9021"/>
         <source>Export Flight Plan as FMS for &amp;X-Plane 11 and 12 ...</source>
         <translation>Exportar plan de vuelo como FMS para &amp;X-Plane 11 y 12...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9035"/>
+        <location filename="../src/gui/mainwindow.ui" line="9054"/>
         <source>Ctrl+Alt+D</source>
         <translation>Ctrl+Alt+D</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9208"/>
+        <location filename="../src/gui/mainwindow.ui" line="9227"/>
         <source>&amp;Edit Userpoint(s) ...</source>
         <translation>&amp;Editar punto(s) de usuario...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9258"/>
+        <location filename="../src/gui/mainwindow.ui" line="9277"/>
         <source>Export Waypoints for &amp;Approaches</source>
         <translation>Exportar puntos de ruta para &amp;aproximaciones</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9261"/>
-        <location filename="../src/gui/mainwindow.ui" line="9264"/>
+        <location filename="../src/gui/mainwindow.ui" line="9280"/>
+        <location filename="../src/gui/mainwindow.ui" line="9283"/>
         <source>Export procedure waypoints instead of approach information</source>
         <translation>Exportar puntos de ruta de procedimiento en lugar de información de aproximación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9272"/>
+        <location filename="../src/gui/mainwindow.ui" line="9291"/>
         <source>Export Waypoints for &amp;SID and STAR</source>
         <translation>Exportar puntos de ruta para &amp;SID y STAR</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9275"/>
-        <location filename="../src/gui/mainwindow.ui" line="9278"/>
+        <location filename="../src/gui/mainwindow.ui" line="9294"/>
+        <location filename="../src/gui/mainwindow.ui" line="9297"/>
         <source>Export procedure waypoints instead of SID/STAR information</source>
         <translation>Exportar puntos de ruta de procedimiento en lugar de información SID/STAR</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9292"/>
-        <location filename="../src/gui/mainwindow.ui" line="9295"/>
+        <location filename="../src/gui/mainwindow.ui" line="9311"/>
+        <location filename="../src/gui/mainwindow.ui" line="9314"/>
         <source>Create a Logbook entry including flight information on takeoff and landing</source>
         <translation>Crear una entrada en el libro de vuelo con información del vuelo al despegar y aterrizar</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9403"/>
-        <location filename="../src/gui/mainwindow.ui" line="9406"/>
+        <location filename="../src/gui/mainwindow.ui" line="9422"/>
+        <location filename="../src/gui/mainwindow.ui" line="9425"/>
         <source>Raise and show all undocked floating windows</source>
         <translation>Elevar y mostrar todas las ventanas flotantes desacopladas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9427"/>
-        <location filename="../src/gui/mainwindow.ui" line="9430"/>
+        <location filename="../src/gui/mainwindow.ui" line="9446"/>
+        <location filename="../src/gui/mainwindow.ui" line="9449"/>
         <source>Show sun shading on the globe</source>
         <translation>Mostrar sombreado solar en el globo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9480"/>
+        <location filename="../src/gui/mainwindow.ui" line="9499"/>
         <source>&amp;Set User defined Time ...</source>
         <translation>&amp;Establecer hora definida por el usuario...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9501"/>
+        <location filename="../src/gui/mainwindow.ui" line="9520"/>
         <source>Show Airport &amp;Weather</source>
         <translation>Mostrar &amp;meteorología del aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9504"/>
-        <location filename="../src/gui/mainwindow.ui" line="9507"/>
+        <location filename="../src/gui/mainwindow.ui" line="9523"/>
+        <location filename="../src/gui/mainwindow.ui" line="9526"/>
         <source>Show airport weather icons</source>
         <translation>Mostrar iconos meteorológicos del aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9515"/>
+        <location filename="../src/gui/mainwindow.ui" line="9534"/>
         <source>&amp;Active Sky</source>
         <translation>Cielo &amp;Activo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9518"/>
-        <location filename="../src/gui/mainwindow.ui" line="9521"/>
+        <location filename="../src/gui/mainwindow.ui" line="9537"/>
+        <location filename="../src/gui/mainwindow.ui" line="9540"/>
         <source>Use ActiveSky weather to display weather icons on the map</source>
         <translation>Usar meteorología de ActiveSky para mostrar iconos meteorológicos en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9532"/>
+        <location filename="../src/gui/mainwindow.ui" line="9551"/>
         <source>&amp;Flight Simulator</source>
         <translation>&amp;Simulador de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9535"/>
-        <location filename="../src/gui/mainwindow.ui" line="9538"/>
+        <location filename="../src/gui/mainwindow.ui" line="9554"/>
+        <location filename="../src/gui/mainwindow.ui" line="9557"/>
         <source>Use Flight Simulator weather to display weather icons on the map</source>
         <translation>Usar meteorología del simulador de vuelo para mostrar iconos meteorológicos en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9546"/>
-        <location filename="../src/gui/mainwindow.ui" line="10282"/>
+        <location filename="../src/gui/mainwindow.ui" line="9565"/>
+        <location filename="../src/gui/mainwindow.ui" line="10301"/>
         <source>&amp;NOAA</source>
         <translation>&amp;NOAA</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9549"/>
-        <location filename="../src/gui/mainwindow.ui" line="9552"/>
+        <location filename="../src/gui/mainwindow.ui" line="9568"/>
+        <location filename="../src/gui/mainwindow.ui" line="9571"/>
         <source>Use NOAA weather to display weather icons on the map</source>
         <translation>Usar meteorología de NOAA para mostrar iconos meteorológicos en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9560"/>
+        <location filename="../src/gui/mainwindow.ui" line="9579"/>
         <source>&amp;VATSIM</source>
         <translation>&amp;VATSIM</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9563"/>
-        <location filename="../src/gui/mainwindow.ui" line="9566"/>
+        <location filename="../src/gui/mainwindow.ui" line="9582"/>
+        <location filename="../src/gui/mainwindow.ui" line="9585"/>
         <source>Use VATSIM weather to display weather icons on the map</source>
         <translation>Usar meteorología de VATSIM para mostrar iconos meteorológicos en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9574"/>
+        <location filename="../src/gui/mainwindow.ui" line="9593"/>
         <source>&amp;IVAO</source>
         <translation>&amp;IVAO</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9577"/>
-        <location filename="../src/gui/mainwindow.ui" line="9580"/>
+        <location filename="../src/gui/mainwindow.ui" line="9596"/>
+        <location filename="../src/gui/mainwindow.ui" line="9599"/>
         <source>Use IVAO weather to display weather icons on the map</source>
         <translation>Usar meteorología de IVAO para mostrar iconos meteorológicos en el mapa</translation>
     </message>
@@ -13844,42 +13893,42 @@ Oculta todos los elementos que no comienzan con el término de búsqueda indicad
         <translation type="vanished">Eliminar &amp;circuito de tráfico</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9702"/>
+        <location filename="../src/gui/mainwindow.ui" line="9721"/>
         <source>&amp;Elevation Profile follows User Aircraft</source>
         <translation>El &amp;perfil de elevación sigue a la aeronave del usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9987"/>
+        <location filename="../src/gui/mainwindow.ui" line="10006"/>
         <source>Copy Map Image to &amp;Clipboard ...</source>
         <translation>Copiar imagen del mapa al &amp;portapapeles...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10232"/>
+        <location filename="../src/gui/mainwindow.ui" line="10251"/>
         <source>Save Map as Image for Avi&amp;Tab ...</source>
         <translation>Guardar mapa como imagen para Avi&amp;Tab...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10241"/>
+        <location filename="../src/gui/mainwindow.ui" line="10260"/>
         <source>Ctrl+Alt+Shift+P</source>
         <translation>Ctrl+Alt+Shift+P</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10249"/>
+        <location filename="../src/gui/mainwindow.ui" line="10268"/>
         <source>Run &amp;Web Server</source>
         <translation>Ejecutar servidor &amp;web</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10254"/>
+        <location filename="../src/gui/mainwindow.ui" line="10273"/>
         <source>Open Web Server &amp;Page in Browser</source>
         <translation>Abrir la &amp;página del servidor web en el navegador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10257"/>
+        <location filename="../src/gui/mainwindow.ui" line="10276"/>
         <source>Open Web Server Page in Browser</source>
         <translation>Abrir la página del servidor web en el navegador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10406"/>
+        <location filename="../src/gui/mainwindow.ui" line="10425"/>
         <source>&amp;Add Logbook Entry ...</source>
         <translation>&amp;Añadir entrada del libro de vuelo...</translation>
     </message>
@@ -13892,404 +13941,404 @@ Oculta todos los elementos que no comienzan con el término de búsqueda indicad
         <translation type="vanished">Convertir entradas heredadas del libro de vuelo desde puntos de usuario al nuevo libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10636"/>
+        <location filename="../src/gui/mainwindow.ui" line="10655"/>
         <source>Add &amp;Holding at %1 ...</source>
         <translation>Añadir &amp;espera en %1...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10639"/>
-        <location filename="../src/gui/mainwindow.ui" line="10642"/>
-        <location filename="../src/gui/mainwindow.ui" line="11573"/>
+        <location filename="../src/gui/mainwindow.ui" line="10658"/>
+        <location filename="../src/gui/mainwindow.ui" line="10661"/>
+        <location filename="../src/gui/mainwindow.ui" line="11592"/>
         <source>Display holding at this position or navaid</source>
         <oldsource>Display &amp;Holding at %1 ...</oldsource>
         <translation>Mostrar espera en esta posición o radioayuda</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10679"/>
+        <location filename="../src/gui/mainwindow.ui" line="10698"/>
         <source>&amp;Save Options and Application State</source>
         <translation>&amp;Guardar opciones y estado de la aplicación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10763"/>
+        <location filename="../src/gui/mainwindow.ui" line="10782"/>
         <source>&amp;Reset all Settings and Restart ...</source>
         <translation>&amp;Restablecer toda la configuración y reiniciar...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10781"/>
+        <location filename="../src/gui/mainwindow.ui" line="10800"/>
         <source>Flight Plan &amp;Calculation ...</source>
         <translation>&amp;Cálculo del plan de vuelo...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10834"/>
+        <location filename="../src/gui/mainwindow.ui" line="10853"/>
         <source>Show Oceanic &amp;Tracks</source>
         <translation>Mostrar &amp;tracks oceánicos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10843"/>
+        <location filename="../src/gui/mainwindow.ui" line="10862"/>
         <source>Ctrl+T</source>
         <translation>Ctrl+T</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10854"/>
-        <location filename="../src/gui/mainwindow.ui" line="10857"/>
+        <location filename="../src/gui/mainwindow.ui" line="10873"/>
+        <location filename="../src/gui/mainwindow.ui" line="10876"/>
         <source>Download NAT and PACOTS tracks on startup</source>
         <translation>Descargar los tracks NAT y PACOTS al iniciar</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10880"/>
-        <location filename="../src/gui/mainwindow.ui" line="10883"/>
+        <location filename="../src/gui/mainwindow.ui" line="10899"/>
+        <location filename="../src/gui/mainwindow.ui" line="10902"/>
         <source>Download NAT and PACOTS tracks now</source>
         <translation>Descargar ahora los tracks NAT y PACOTS</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10892"/>
+        <location filename="../src/gui/mainwindow.ui" line="10911"/>
         <source>Export Flight Plan as &amp;P3D or FSX  PLN ...</source>
         <translation>Exportar plan de vuelo como PLN de &amp;P3D o FSX...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11281"/>
+        <location filename="../src/gui/mainwindow.ui" line="11300"/>
         <source>Export Flight Plan as MSFS &amp;2020 PLN ...</source>
         <translation>Exportar plan de vuelo como PLN de MSFS &amp;2020...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11290"/>
+        <location filename="../src/gui/mainwindow.ui" line="11309"/>
         <source>Ctrl+Shift+B</source>
         <translation>Ctrl+Shift+B</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11299"/>
+        <location filename="../src/gui/mainwindow.ui" line="11318"/>
         <source>Export Flight Plan as &amp;MSFS 2024 PLN ...</source>
         <translation>Exportar plan de vuelo como PLN de &amp;MSFS 2024...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11302"/>
-        <location filename="../src/gui/mainwindow.ui" line="11305"/>
+        <location filename="../src/gui/mainwindow.ui" line="11321"/>
+        <location filename="../src/gui/mainwindow.ui" line="11324"/>
         <source>Export Flight Plan as PLN for the Microsoft Flight Simulator 2024 EFB</source>
         <translation>Exportar plan de vuelo como PLN para el EFB de Microsoft Flight Simulator 2024</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11317"/>
+        <location filename="../src/gui/mainwindow.ui" line="11336"/>
         <source>&amp;Save selected range as Flight Plan ...</source>
         <translation>&amp;Guardar rango seleccionado como plan de vuelo...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11320"/>
-        <location filename="../src/gui/mainwindow.ui" line="11323"/>
+        <location filename="../src/gui/mainwindow.ui" line="11339"/>
+        <location filename="../src/gui/mainwindow.ui" line="11342"/>
         <source>Save the flight plan legs between selected as a new plan</source>
         <translation>Guardar los tramos del plan de vuelo seleccionados como un nuevo plan</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11332"/>
+        <location filename="../src/gui/mainwindow.ui" line="11351"/>
         <source>&amp;Downloads (Online)</source>
         <translation>&amp;Descargas (en línea)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11335"/>
-        <location filename="../src/gui/mainwindow.ui" line="11338"/>
+        <location filename="../src/gui/mainwindow.ui" line="11354"/>
+        <location filename="../src/gui/mainwindow.ui" line="11357"/>
         <source>Open the Little Navmap downloads in the browser</source>
         <translation>Abrir las descargas de Little Navmap en el navegador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12218"/>
+        <location filename="../src/gui/mainwindow.ui" line="12237"/>
         <source>Show Map Theme &amp;Installation</source>
         <translation>Mostrar &amp;instalación de temas de mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12221"/>
-        <location filename="../src/gui/mainwindow.ui" line="12224"/>
+        <location filename="../src/gui/mainwindow.ui" line="12240"/>
+        <location filename="../src/gui/mainwindow.ui" line="12243"/>
         <source>Open the Little Navmap map installation directory for additional maps</source>
         <translation>Abrir el directorio de instalación de mapas de Little Navmap para mapas adicionales</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12229"/>
+        <location filename="../src/gui/mainwindow.ui" line="12248"/>
         <source>&amp;Cleanup Userpoints ...</source>
         <translation>&amp;Limpiar puntos de usuario...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12232"/>
-        <location filename="../src/gui/mainwindow.ui" line="12235"/>
+        <location filename="../src/gui/mainwindow.ui" line="12251"/>
+        <location filename="../src/gui/mainwindow.ui" line="12254"/>
         <source>Delete duplicates and invalid userpoints from database</source>
         <translation>Eliminar de la base de datos los puntos de usuario duplicados y no válidos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12244"/>
-        <location filename="../src/gui/mainwindow.ui" line="12259"/>
+        <location filename="../src/gui/mainwindow.ui" line="12263"/>
+        <location filename="../src/gui/mainwindow.ui" line="12278"/>
         <source>&amp;Mark %1 as Add-on</source>
         <translation>&amp;Marcar %1 como complemento</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12247"/>
-        <location filename="../src/gui/mainwindow.ui" line="12250"/>
-        <location filename="../src/gui/mainwindow.ui" line="12262"/>
-        <location filename="../src/gui/mainwindow.ui" line="12265"/>
+        <location filename="../src/gui/mainwindow.ui" line="12266"/>
+        <location filename="../src/gui/mainwindow.ui" line="12269"/>
+        <location filename="../src/gui/mainwindow.ui" line="12281"/>
+        <location filename="../src/gui/mainwindow.ui" line="12284"/>
         <source>Create a userpoint highlighting the airport as add-on</source>
         <translation>Crear un punto de usuario que resalte el aeropuerto como complemento</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12280"/>
+        <location filename="../src/gui/mainwindow.ui" line="12299"/>
         <source>Show map grid configuration</source>
         <translation>Mostrar la configuración de la cuadrícula del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12292"/>
-        <location filename="../src/gui/mainwindow.ui" line="12310"/>
+        <location filename="../src/gui/mainwindow.ui" line="12311"/>
+        <location filename="../src/gui/mainwindow.ui" line="12329"/>
         <source>&amp;Direct to %1</source>
         <translation>&amp;Directo a %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12295"/>
-        <location filename="../src/gui/mainwindow.ui" line="12298"/>
-        <location filename="../src/gui/mainwindow.ui" line="12313"/>
-        <location filename="../src/gui/mainwindow.ui" line="12316"/>
+        <location filename="../src/gui/mainwindow.ui" line="12314"/>
+        <location filename="../src/gui/mainwindow.ui" line="12317"/>
+        <location filename="../src/gui/mainwindow.ui" line="12332"/>
+        <location filename="../src/gui/mainwindow.ui" line="12335"/>
         <source>Change flight plan to fly direct to leg or navaid</source>
         <translation>Modificar el plan de vuelo para ir directo al tramo o a la radioayuda</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12301"/>
-        <location filename="../src/gui/mainwindow.ui" line="12319"/>
+        <location filename="../src/gui/mainwindow.ui" line="12320"/>
+        <location filename="../src/gui/mainwindow.ui" line="12338"/>
         <source>Ctrl+D</source>
         <translation>Ctrl+D</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12334"/>
+        <location filename="../src/gui/mainwindow.ui" line="12353"/>
         <source>Show &amp;Alternate Airports</source>
         <translation>Mostrar aeropuertos de &amp;alternativa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12337"/>
-        <location filename="../src/gui/mainwindow.ui" line="12340"/>
+        <location filename="../src/gui/mainwindow.ui" line="12356"/>
+        <location filename="../src/gui/mainwindow.ui" line="12359"/>
         <source>Show legs to alternate airports and airports for flight plan on the map</source>
         <translation>Mostrar en el mapa los tramos hacia los aeropuertos de alternativa y los aeropuertos del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12345"/>
+        <location filename="../src/gui/mainwindow.ui" line="12364"/>
         <source>&amp;Create Issue Report ...</source>
         <translation>&amp;Crear informe de incidencia...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12348"/>
-        <location filename="../src/gui/mainwindow.ui" line="12351"/>
+        <location filename="../src/gui/mainwindow.ui" line="12367"/>
+        <location filename="../src/gui/mainwindow.ui" line="12370"/>
         <source>Builds an issue report package containing all related files to report a problem</source>
         <translation>Genera un paquete de informe de incidencia con todos los archivos relacionados para notificar un problema</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12356"/>
+        <location filename="../src/gui/mainwindow.ui" line="12375"/>
         <source>&amp;Load Aircraft Trail from GPX ...</source>
         <translation>&amp;Cargar trayectoria de la aeronave desde GPX...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12359"/>
-        <location filename="../src/gui/mainwindow.ui" line="12362"/>
+        <location filename="../src/gui/mainwindow.ui" line="12378"/>
+        <location filename="../src/gui/mainwindow.ui" line="12381"/>
         <source>Load aircraft trail from a GPX file replacing the current user aircraft trail</source>
         <translation>Cargar la trayectoria de la aeronave desde un archivo GPX sustituyendo la trayectoria actual de la aeronave del usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12370"/>
-        <location filename="../src/gui/mainwindow.ui" line="12373"/>
+        <location filename="../src/gui/mainwindow.ui" line="12389"/>
+        <location filename="../src/gui/mainwindow.ui" line="12392"/>
         <source>Load aircraft trail from a GPX file and append it to the current user aircraft trail</source>
         <translation>Cargar la trayectoria de la aeronave desde un archivo GPX y añadirla a la trayectoria actual de la aeronave del usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12384"/>
+        <location filename="../src/gui/mainwindow.ui" line="12403"/>
         <source>Names</source>
         <translation>Nombres</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12387"/>
-        <location filename="../src/gui/mainwindow.ui" line="12390"/>
+        <location filename="../src/gui/mainwindow.ui" line="12406"/>
+        <location filename="../src/gui/mainwindow.ui" line="12409"/>
         <source>Show airport administrative search options like city names or countries</source>
         <translation>Mostrar las opciones de búsqueda administrativa de aeropuertos, como nombres de ciudades o países</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12399"/>
+        <location filename="../src/gui/mainwindow.ui" line="12418"/>
         <source>&amp;Main Menu and Toolbar Items</source>
         <translation>Elementos del &amp;menú principal y de la barra de herramientas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12402"/>
+        <location filename="../src/gui/mainwindow.ui" line="12421"/>
         <source>Show information about all main menu and toolbar items online in a browser</source>
         <translation>Mostrar en un navegador la información en línea sobre todos los elementos del menú principal y de la barra de herramientas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12405"/>
+        <location filename="../src/gui/mainwindow.ui" line="12424"/>
         <source>Show information about all main menu and toolbar items</source>
         <translation>Mostrar información sobre todos los elementos del menú principal y de la barra de herramientas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12414"/>
+        <location filename="../src/gui/mainwindow.ui" line="12433"/>
         <source>Map &amp;Display and Context Menu</source>
         <translation>&amp;Visualización del mapa y menú contextual</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12417"/>
+        <location filename="../src/gui/mainwindow.ui" line="12436"/>
         <source>Show information about the map display and its context menu online in a browser</source>
         <translation>Mostrar en un navegador la información en línea sobre la visualización del mapa y su menú contextual</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12420"/>
+        <location filename="../src/gui/mainwindow.ui" line="12439"/>
         <source>Show information about the map display and its context menu</source>
         <translation>Mostrar información sobre la visualización del mapa y su menú contextual</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12429"/>
+        <location filename="../src/gui/mainwindow.ui" line="12448"/>
         <source>&amp;Start and first Steps</source>
         <translation>&amp;Inicio y primeros pasos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12432"/>
+        <location filename="../src/gui/mainwindow.ui" line="12451"/>
         <source>Show the start and first steps page online in a browser</source>
         <translation>Mostrar en un navegador la página en línea de inicio y primeros pasos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12435"/>
-        <location filename="../src/gui/mainwindow.ui" line="12532"/>
+        <location filename="../src/gui/mainwindow.ui" line="12454"/>
+        <location filename="../src/gui/mainwindow.ui" line="12551"/>
         <source>Show the start and first steps page</source>
         <translation>Mostrar la página de inicio y primeros pasos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12444"/>
+        <location filename="../src/gui/mainwindow.ui" line="12463"/>
         <source>&amp;User Interface</source>
         <translation>&amp;Interfaz de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12447"/>
+        <location filename="../src/gui/mainwindow.ui" line="12466"/>
         <source>Show general help about the user interface in a browser</source>
         <translation>Mostrar en un navegador la ayuda general sobre la interfaz de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12450"/>
+        <location filename="../src/gui/mainwindow.ui" line="12469"/>
         <source>Show general help about the user interface</source>
         <translation>Mostrar la ayuda general sobre la interfaz de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12459"/>
+        <location filename="../src/gui/mainwindow.ui" line="12478"/>
         <source>&amp;Flight Planning</source>
         <translation>&amp;Planificación de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12462"/>
+        <location filename="../src/gui/mainwindow.ui" line="12481"/>
         <source>Show help about flight planning in a browser</source>
         <translation>Mostrar en un navegador la ayuda sobre planificación de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12465"/>
+        <location filename="../src/gui/mainwindow.ui" line="12484"/>
         <source>Show help about flight planning</source>
         <translation>Mostrar la ayuda sobre planificación de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12474"/>
+        <location filename="../src/gui/mainwindow.ui" line="12493"/>
         <source>&amp;Aircraft Performance</source>
         <translation>&amp;Rendimiento de la aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12477"/>
+        <location filename="../src/gui/mainwindow.ui" line="12496"/>
         <source>Show information about aircraft performance in a browser</source>
         <translation>Mostrar en un navegador la información sobre el rendimiento de la aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12480"/>
+        <location filename="../src/gui/mainwindow.ui" line="12499"/>
         <source>Show information about aircraft performance</source>
         <translation>Mostrar información sobre el rendimiento de la aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12489"/>
+        <location filename="../src/gui/mainwindow.ui" line="12508"/>
         <source>Convert %1 to &amp;Waypoints</source>
         <translation>Convertir %1 en &amp;puntos de ruta</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12492"/>
-        <location filename="../src/gui/mainwindow.ui" line="12495"/>
+        <location filename="../src/gui/mainwindow.ui" line="12511"/>
+        <location filename="../src/gui/mainwindow.ui" line="12514"/>
         <source>Convert the procedure to waypoints which allows editing</source>
         <translation>Convertir el procedimiento en puntos de ruta para poder editarlo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12500"/>
+        <location filename="../src/gui/mainwindow.ui" line="12519"/>
         <source>Install Little &amp;Xpconnect in X-Plane Plugins ...</source>
         <translation>Instalar Little &amp;Xpconnect en los complementos de X-Plane...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12503"/>
-        <location filename="../src/gui/mainwindow.ui" line="12506"/>
+        <location filename="../src/gui/mainwindow.ui" line="12522"/>
+        <location filename="../src/gui/mainwindow.ui" line="12525"/>
         <source>Install the Little Xpconnect X-Plane plugin in the currently selected X-Plane instance</source>
         <translation>Instalar el complemento Little Xpconnect de X-Plane en la instancia de X-Plane seleccionada actualmente</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12511"/>
+        <location filename="../src/gui/mainwindow.ui" line="12530"/>
         <source>Show &amp;GLOBE Offline Elevation Data Installation</source>
         <translation>Mostrar instalación de datos de elevación &amp;GLOBE sin conexión</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12514"/>
-        <location filename="../src/gui/mainwindow.ui" line="12517"/>
+        <location filename="../src/gui/mainwindow.ui" line="12533"/>
+        <location filename="../src/gui/mainwindow.ui" line="12536"/>
         <source>Show the installation directory for GLOBE offline elevation data</source>
         <translation>Mostrar el directorio de instalación de los datos de elevación GLOBE sin conexión</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12526"/>
+        <location filename="../src/gui/mainwindow.ui" line="12545"/>
         <source>&amp;Download User Manuals</source>
         <translation>&amp;Descargar manuales de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12529"/>
+        <location filename="../src/gui/mainwindow.ui" line="12548"/>
         <source>Download the user manual in other formats like PDF</source>
         <translation>Descargar el manual de usuario en otros formatos, como PDF</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12540"/>
-        <location filename="../src/gui/mainwindow.ui" line="12543"/>
+        <location filename="../src/gui/mainwindow.ui" line="12559"/>
+        <location filename="../src/gui/mainwindow.ui" line="12562"/>
         <source>Show and activate Procedure Search Window</source>
         <translation>Mostrar y activar la ventana de búsqueda de procedimientos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12546"/>
+        <location filename="../src/gui/mainwindow.ui" line="12565"/>
         <source>Shift+F5</source>
         <translation>Mayús+F5</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12558"/>
+        <location filename="../src/gui/mainwindow.ui" line="12577"/>
         <source>Generate &amp;Random Flight ...</source>
         <translation>Generar vuelo &amp;aleatorio...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12561"/>
-        <location filename="../src/gui/mainwindow.ui" line="12564"/>
+        <location filename="../src/gui/mainwindow.ui" line="12580"/>
+        <location filename="../src/gui/mainwindow.ui" line="12583"/>
         <source>Generate a flight using random airports</source>
         <translation>Generar un vuelo con aeropuertos aleatorios</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12573"/>
+        <location filename="../src/gui/mainwindow.ui" line="12592"/>
         <source>&amp;Keyboard Shortcuts</source>
         <translation>&amp;Atajos de teclado</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12576"/>
+        <location filename="../src/gui/mainwindow.ui" line="12595"/>
         <source>Shows all keyboard shortcuts online in a browser</source>
         <translation>Mostrar en un navegador todos los atajos de teclado en línea</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12579"/>
+        <location filename="../src/gui/mainwindow.ui" line="12598"/>
         <source>Show keyboard shortcuts in a browser</source>
         <translation>Mostrar los atajos de teclado en un navegador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12587"/>
+        <location filename="../src/gui/mainwindow.ui" line="12606"/>
         <source>&amp;Floating Docks use normal Window Frame</source>
         <translation>Las ventanas &amp;flotantes usan el marco de ventana normal</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12590"/>
+        <location filename="../src/gui/mainwindow.ui" line="12609"/>
         <source>Assign a normal window frame to dock windows and
 let them appear in the task list</source>
         <translation>Asignar un marco de ventana normal a las ventanas acoplables y
 hacer que aparezcan en la lista de tareas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12606"/>
+        <location filename="../src/gui/mainwindow.ui" line="12625"/>
         <source>Show &amp;Direction to Departure Runway</source>
         <translation>Mostrar &amp;dirección a la pista de despegue</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12609"/>
+        <location filename="../src/gui/mainwindow.ui" line="12628"/>
         <source>Shows a dashed line with arrows pointing directly to the departure runway position
 from either the departure parking or the user aircraft while taxiing.</source>
         <translation>Muestra una línea discontinua con flechas que apuntan directamente a la posición de la pista de despegue
@@ -14320,552 +14369,552 @@ desde el puesto de estacionamiento de salida o desde la aeronave del usuario dur
         <translation type="vanished">Descargar rutas de la Estructura Organizada de Rutas de Australia (AUSOTS)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11360"/>
+        <location filename="../src/gui/mainwindow.ui" line="11379"/>
         <source>&amp;Toggle Flight Simulator Connection</source>
         <translation>&amp;Alternar conexión con simulador de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11377"/>
-        <location filename="../src/gui/mainwindow.ui" line="11380"/>
+        <location filename="../src/gui/mainwindow.ui" line="11396"/>
+        <location filename="../src/gui/mainwindow.ui" line="11399"/>
         <source>Allows to move dock windows by clicking into the title bar.</source>
         <translation>Permite mover ventanas acopladas haciendo clic en la barra de título.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11391"/>
-        <location filename="../src/gui/mainwindow.ui" line="11394"/>
+        <location filename="../src/gui/mainwindow.ui" line="11410"/>
+        <location filename="../src/gui/mainwindow.ui" line="11413"/>
         <source>Disable weather source to display weather icons on the map</source>
         <translation>Desactivar fuente meteorológica para mostrar iconos meteorológicos en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10951"/>
+        <location filename="../src/gui/mainwindow.ui" line="10970"/>
         <source>Ctrl+Alt+Shift+M</source>
         <translation>Ctrl+Alt+Mayús+M</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8099"/>
+        <location filename="../src/gui/mainwindow.ui" line="8118"/>
         <source>Map &amp;Drag and Drop Edit Mode</source>
         <translation>Modo de edición del mapa &amp;arrastrando y soltando</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8102"/>
-        <location filename="../src/gui/mainwindow.ui" line="8105"/>
+        <location filename="../src/gui/mainwindow.ui" line="8121"/>
+        <location filename="../src/gui/mainwindow.ui" line="8124"/>
         <source>Toggle drag and drop edit mode on the map</source>
         <translation>Alternar el modo de edición arrastrando y soltando en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8116"/>
-        <location filename="../src/gui/mainwindow.ui" line="8119"/>
-        <location filename="../src/gui/mainwindow.ui" line="12788"/>
+        <location filename="../src/gui/mainwindow.ui" line="8135"/>
+        <location filename="../src/gui/mainwindow.ui" line="8138"/>
+        <location filename="../src/gui/mainwindow.ui" line="12807"/>
         <source>Delete all recent flight plans from the menu</source>
         <translation>Eliminar del menú todos los planes de vuelo recientes</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8179"/>
-        <location filename="../src/gui/mainwindow.ui" line="8182"/>
+        <location filename="../src/gui/mainwindow.ui" line="8198"/>
+        <location filename="../src/gui/mainwindow.ui" line="8201"/>
         <source>Delete all recent KML files from the menu</source>
         <translation>Eliminar del menú todos los archivos KML recientes</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8194"/>
-        <location filename="../src/gui/mainwindow.ui" line="8197"/>
+        <location filename="../src/gui/mainwindow.ui" line="8213"/>
+        <location filename="../src/gui/mainwindow.ui" line="8216"/>
         <source>Delete all Google Earth KML files from the map</source>
         <translation>Eliminar del mapa todos los archivos KML de Google Earth</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8525"/>
-        <location filename="../src/gui/mainwindow.ui" line="8528"/>
+        <location filename="../src/gui/mainwindow.ui" line="8544"/>
+        <location filename="../src/gui/mainwindow.ui" line="8547"/>
         <source>Show or hide hints for map object editing</source>
         <translation>Mostrar u ocultar las sugerencias para la edición de objetos del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8719"/>
-        <location filename="../src/gui/mainwindow.ui" line="8737"/>
+        <location filename="../src/gui/mainwindow.ui" line="8738"/>
+        <location filename="../src/gui/mainwindow.ui" line="8756"/>
         <source>Select %1 as Destination ...</source>
         <translation>Seleccionar %1 como destino...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8984"/>
+        <location filename="../src/gui/mainwindow.ui" line="9003"/>
         <source>&amp;Support Little Navmap with a donation</source>
         <translation>&amp;Apoyar Little Navmap con una donación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9217"/>
-        <location filename="../src/gui/mainwindow.ui" line="10397"/>
-        <location filename="../src/gui/mainwindow.ui" line="10721"/>
+        <location filename="../src/gui/mainwindow.ui" line="9236"/>
+        <location filename="../src/gui/mainwindow.ui" line="10416"/>
+        <location filename="../src/gui/mainwindow.ui" line="10740"/>
         <source>Ctrl+E</source>
         <translation>Ctrl+E</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9289"/>
+        <location filename="../src/gui/mainwindow.ui" line="9308"/>
         <source>&amp;Create Logbook entries for Flights</source>
         <translation>&amp;Crear entradas del libro de vuelo para los vuelos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9331"/>
-        <location filename="../src/gui/mainwindow.ui" line="9334"/>
+        <location filename="../src/gui/mainwindow.ui" line="9350"/>
+        <location filename="../src/gui/mainwindow.ui" line="9353"/>
         <source>Show the flight plan in SkyVector in a web browser</source>
         <translation>Mostrar el plan de vuelo en SkyVector en un navegador web</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9613"/>
-        <location filename="../src/gui/mainwindow.ui" line="9616"/>
+        <location filename="../src/gui/mainwindow.ui" line="9632"/>
+        <location filename="../src/gui/mainwindow.ui" line="9635"/>
         <source>Add traffic pattern for a runway at this airport</source>
         <translation>Añadir un circuito de tránsito para una pista de este aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9625"/>
+        <location filename="../src/gui/mainwindow.ui" line="9644"/>
         <source>Delete &amp;Traffic Pattern</source>
         <translation>Eliminar &amp;circuito de tránsito</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9628"/>
-        <location filename="../src/gui/mainwindow.ui" line="9631"/>
+        <location filename="../src/gui/mainwindow.ui" line="9647"/>
+        <location filename="../src/gui/mainwindow.ui" line="9650"/>
         <source>Delete this traffic pattern</source>
         <translation>Eliminar este circuito de tránsito</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9770"/>
+        <location filename="../src/gui/mainwindow.ui" line="9789"/>
         <source>&amp;Delete all Highlights and Selections</source>
         <translation>&amp;Eliminar todos los resaltados y selecciones</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9841"/>
-        <location filename="../src/gui/mainwindow.ui" line="9844"/>
+        <location filename="../src/gui/mainwindow.ui" line="9860"/>
+        <location filename="../src/gui/mainwindow.ui" line="9863"/>
         <source>Delete all recent aircraft performance files from the menu</source>
         <translation>Eliminar del menú todos los archivos de rendimiento de aeronave recientes</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10001"/>
+        <location filename="../src/gui/mainwindow.ui" line="10020"/>
         <source>Toggle &amp;Airport Search</source>
         <translation>Alternar &amp;búsqueda de aeropuertos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10018"/>
+        <location filename="../src/gui/mainwindow.ui" line="10037"/>
         <source>Toggle &amp;Navaid Search</source>
         <translation>Alternar búsqueda de &amp;radioayudas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10035"/>
+        <location filename="../src/gui/mainwindow.ui" line="10054"/>
         <source>Toggle &amp;Userpoint Search</source>
         <translation>Alternar búsqueda de puntos de &amp;usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10052"/>
+        <location filename="../src/gui/mainwindow.ui" line="10071"/>
         <source>Toggle &amp;Flight Plan</source>
         <translation>Alternar &amp;plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10069"/>
+        <location filename="../src/gui/mainwindow.ui" line="10088"/>
         <source>Toggle Airport &amp;Information</source>
         <translation>Alternar &amp;información del aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10086"/>
+        <location filename="../src/gui/mainwindow.ui" line="10105"/>
         <source>Toggle Airport &amp;Weather Information</source>
         <translation>Alternar información &amp;meteorológica del aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10103"/>
+        <location filename="../src/gui/mainwindow.ui" line="10122"/>
         <source>Toggle Navaid &amp;Information</source>
         <translation>Alternar &amp;información de radioayudas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10120"/>
+        <location filename="../src/gui/mainwindow.ui" line="10139"/>
         <source>Toggle &amp;Fuel Report</source>
         <translation>Alternar informe de &amp;combustible</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10137"/>
+        <location filename="../src/gui/mainwindow.ui" line="10156"/>
         <source>Toggle &amp;Simulator Aircraft Progress</source>
         <translation>Alternar progreso de la &amp;aeronave del simulador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10194"/>
+        <location filename="../src/gui/mainwindow.ui" line="10213"/>
         <source>Activate &amp;Map</source>
         <translation>Activar &amp;mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10211"/>
+        <location filename="../src/gui/mainwindow.ui" line="10230"/>
         <source>Toggle &amp;Elevation Profile</source>
         <translation>Alternar perfil de &amp;elevación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10311"/>
-        <location filename="../src/gui/mainwindow.ui" line="11462"/>
-        <location filename="../src/gui/mainwindow.ui" line="11510"/>
+        <location filename="../src/gui/mainwindow.ui" line="10330"/>
+        <location filename="../src/gui/mainwindow.ui" line="11481"/>
+        <location filename="../src/gui/mainwindow.ui" line="11529"/>
         <source>Select %1 as Alternate</source>
         <translation>Seleccionar %1 como alternativa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10485"/>
+        <location filename="../src/gui/mainwindow.ui" line="10504"/>
         <source>Toggle &amp;Logbook Search</source>
         <translation>Alternar búsqueda en el &amp;libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10651"/>
+        <location filename="../src/gui/mainwindow.ui" line="10670"/>
         <source>&amp;Delete Holding</source>
         <translation>&amp;Eliminar espera</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10654"/>
-        <location filename="../src/gui/mainwindow.ui" line="10657"/>
-        <location filename="../src/gui/mainwindow.ui" line="11588"/>
+        <location filename="../src/gui/mainwindow.ui" line="10673"/>
+        <location filename="../src/gui/mainwindow.ui" line="10676"/>
+        <location filename="../src/gui/mainwindow.ui" line="11607"/>
         <source>Delete this holding</source>
         <translation>Eliminar esta espera</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10810"/>
+        <location filename="../src/gui/mainwindow.ui" line="10829"/>
         <source>Show &amp;Flight Plan Calculation</source>
         <translation>Mostrar &amp;cálculo del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10963"/>
-        <location filename="../src/gui/mainwindow.ui" line="10966"/>
+        <location filename="../src/gui/mainwindow.ui" line="10982"/>
+        <location filename="../src/gui/mainwindow.ui" line="10985"/>
         <source>Show information about the airport</source>
         <translation>Mostrar información sobre el aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10992"/>
+        <location filename="../src/gui/mainwindow.ui" line="11011"/>
         <source>Show &amp;direct connection</source>
         <translation>Mostrar conexión &amp;directa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10995"/>
-        <location filename="../src/gui/mainwindow.ui" line="10998"/>
+        <location filename="../src/gui/mainwindow.ui" line="11014"/>
+        <location filename="../src/gui/mainwindow.ui" line="11017"/>
         <source>Show a line between departure and destination for selected entries on the map</source>
         <translation>Mostrar una línea entre salida y destino para las entradas seleccionadas en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11006"/>
+        <location filename="../src/gui/mainwindow.ui" line="11025"/>
         <source>Show &amp;flight plan preview</source>
         <translation>Mostrar vista previa del &amp;plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11009"/>
-        <location filename="../src/gui/mainwindow.ui" line="11012"/>
+        <location filename="../src/gui/mainwindow.ui" line="11028"/>
+        <location filename="../src/gui/mainwindow.ui" line="11031"/>
         <source>Show the flight plan shape of the selected entries on the map</source>
         <translation>Mostrar la forma del plan de vuelo de las entradas seleccionadas en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11020"/>
+        <location filename="../src/gui/mainwindow.ui" line="11039"/>
         <source>Show aircraft &amp;trail</source>
         <translation>Mostrar &amp;estela de la aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11023"/>
-        <location filename="../src/gui/mainwindow.ui" line="11026"/>
+        <location filename="../src/gui/mainwindow.ui" line="11042"/>
+        <location filename="../src/gui/mainwindow.ui" line="11045"/>
         <source>Show the aircraft trail of selected entries on the map</source>
         <translation>Mostrar la estela de la aeronave de las entradas seleccionadas en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11031"/>
+        <location filename="../src/gui/mainwindow.ui" line="11050"/>
         <source>&amp;Save attached Flight Plan as ...</source>
         <translation>&amp;Guardar plan de vuelo adjunto como...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11034"/>
+        <location filename="../src/gui/mainwindow.ui" line="11053"/>
         <source>Save flight plan as a new file</source>
         <translation>Guardar plan de vuelo como un nuevo archivo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11037"/>
-        <location filename="../src/gui/mainwindow.ui" line="11040"/>
+        <location filename="../src/gui/mainwindow.ui" line="11056"/>
+        <location filename="../src/gui/mainwindow.ui" line="11059"/>
         <source>Save attached flight plan as a new file</source>
         <translation>Guardar plan de vuelo adjunto como un nuevo archivo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11045"/>
+        <location filename="../src/gui/mainwindow.ui" line="11064"/>
         <source>&amp;Open attached Flight Plan</source>
         <translation>&amp;Abrir plan de vuelo adjunto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11048"/>
+        <location filename="../src/gui/mainwindow.ui" line="11067"/>
         <source>Open flight plan as current</source>
         <translation>Abrir plan de vuelo como actual</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11051"/>
-        <location filename="../src/gui/mainwindow.ui" line="11054"/>
+        <location filename="../src/gui/mainwindow.ui" line="11070"/>
+        <location filename="../src/gui/mainwindow.ui" line="11073"/>
         <source>Open attached flight plan as current</source>
         <translation>Abrir plan de vuelo adjunto como actual</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11059"/>
+        <location filename="../src/gui/mainwindow.ui" line="11078"/>
         <source>Save attached Aircraft &amp;Performance as ...</source>
         <translation>Guardar &amp;rendimiento de aeronave adjunto como...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11062"/>
+        <location filename="../src/gui/mainwindow.ui" line="11081"/>
         <source>Save aircraft performance as a new file</source>
         <translation>Guardar rendimiento de aeronave como un nuevo archivo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11065"/>
-        <location filename="../src/gui/mainwindow.ui" line="11068"/>
+        <location filename="../src/gui/mainwindow.ui" line="11084"/>
+        <location filename="../src/gui/mainwindow.ui" line="11087"/>
         <source>Save attached aircraft performance as a new file</source>
         <translation>Guardar rendimiento de aeronave adjunto como un nuevo archivo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11073"/>
+        <location filename="../src/gui/mainwindow.ui" line="11092"/>
         <source>Open attached &amp;Aircraft Performance</source>
         <translation>Abrir &amp;rendimiento de aeronave adjunto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11076"/>
+        <location filename="../src/gui/mainwindow.ui" line="11095"/>
         <source>Open aircraft performance as current</source>
         <translation>Abrir rendimiento de aeronave como actual</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11079"/>
-        <location filename="../src/gui/mainwindow.ui" line="11082"/>
+        <location filename="../src/gui/mainwindow.ui" line="11098"/>
+        <location filename="../src/gui/mainwindow.ui" line="11101"/>
         <source>Open attached Aircraft Performance as current</source>
         <translation>Abrir rendimiento de aeronave adjunto como actual</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11087"/>
+        <location filename="../src/gui/mainwindow.ui" line="11106"/>
         <source>Save attached &amp;GPX Trail as ...</source>
         <translation>Guardar estela &amp;GPX adjunta como...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11090"/>
+        <location filename="../src/gui/mainwindow.ui" line="11109"/>
         <source>Save aircraft trail into GPX file</source>
         <translation>Guardar estela de la aeronave en archivo GPX</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11093"/>
-        <location filename="../src/gui/mainwindow.ui" line="11096"/>
+        <location filename="../src/gui/mainwindow.ui" line="11112"/>
+        <location filename="../src/gui/mainwindow.ui" line="11115"/>
         <source>Save attached aircraft trail into GPX file</source>
         <translation>Guardar estela de la aeronave adjunta en archivo GPX</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11111"/>
+        <location filename="../src/gui/mainwindow.ui" line="11130"/>
         <source>&amp;Attach Compass Rose to Aircraft</source>
         <translation>&amp;Adjuntar rosa de los vientos a la aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11114"/>
-        <location filename="../src/gui/mainwindow.ui" line="11117"/>
+        <location filename="../src/gui/mainwindow.ui" line="11133"/>
+        <location filename="../src/gui/mainwindow.ui" line="11136"/>
         <source>Compass rose follows user aircraft if checked</source>
         <translation>La rosa de los vientos sigue a la aeronave de usuario si está marcado</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11132"/>
+        <location filename="../src/gui/mainwindow.ui" line="11151"/>
         <source>Show &amp;Top of Climb and Top of Descent</source>
         <translation>Mostrar &amp;fin de ascenso (TOC) e inicio de descenso (TOD)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11135"/>
-        <location filename="../src/gui/mainwindow.ui" line="11138"/>
+        <location filename="../src/gui/mainwindow.ui" line="11154"/>
+        <location filename="../src/gui/mainwindow.ui" line="11157"/>
         <source>Show top of descent and top of climb points on the map and in the elevation profile</source>
         <translation>Mostrar puntos de inicio de descenso y fin de ascenso en el mapa y en el perfil de elevación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11149"/>
+        <location filename="../src/gui/mainwindow.ui" line="11168"/>
         <source>&amp;Allow Window docking</source>
         <translation>&amp;Permitir acoplamiento de ventanas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11152"/>
-        <location filename="../src/gui/mainwindow.ui" line="11155"/>
+        <location filename="../src/gui/mainwindow.ui" line="11171"/>
+        <location filename="../src/gui/mainwindow.ui" line="11174"/>
         <source>Allows dock windows to snap back into the main window while moving.</source>
         <translation>Permite que las ventanas acopladas vuelvan a encajar en la ventana principal al moverlas.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11158"/>
+        <location filename="../src/gui/mainwindow.ui" line="11177"/>
         <source>Alt+9</source>
         <translation>Alt+9</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12195"/>
-        <location filename="../src/gui/mainwindow.ui" line="12198"/>
+        <location filename="../src/gui/mainwindow.ui" line="12214"/>
+        <location filename="../src/gui/mainwindow.ui" line="12217"/>
         <source>Delete invalid logbook entries</source>
         <translation>Eliminar entradas no válidas del libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12207"/>
+        <location filename="../src/gui/mainwindow.ui" line="12226"/>
         <source>&amp;Changelog (Online)</source>
         <translation>&amp;Registro de cambios (en línea)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12210"/>
-        <location filename="../src/gui/mainwindow.ui" line="12213"/>
+        <location filename="../src/gui/mainwindow.ui" line="12229"/>
+        <location filename="../src/gui/mainwindow.ui" line="12232"/>
         <source>Open changelog in web browser</source>
         <translation>Abrir el registro de cambios en un navegador web</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12277"/>
+        <location filename="../src/gui/mainwindow.ui" line="12296"/>
         <source>Show Map &amp;Grid Configuration ...</source>
         <translation>Mostrar configuración de la &amp;cuadrícula del mapa...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12367"/>
+        <location filename="../src/gui/mainwindow.ui" line="12386"/>
         <source>Load and &amp;Append Aircraft Trail from GPX ...</source>
         <translation>Cargar y &amp;añadir trayectoria de la aeronave desde GPX...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12537"/>
+        <location filename="../src/gui/mainwindow.ui" line="12556"/>
         <source>Toggle &amp;Procedure Search</source>
         <translation>Alternar búsqueda de &amp;procedimientos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12615"/>
+        <location filename="../src/gui/mainwindow.ui" line="12634"/>
         <source>&amp;Save Markers ...</source>
         <translation>&amp;Guardar marcadores...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12618"/>
-        <location filename="../src/gui/mainwindow.ui" line="12621"/>
+        <location filename="../src/gui/mainwindow.ui" line="12637"/>
+        <location filename="../src/gui/mainwindow.ui" line="12640"/>
         <source>Save Markers to file</source>
         <translation>Guardar marcadores en un archivo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12626"/>
+        <location filename="../src/gui/mainwindow.ui" line="12645"/>
         <source>&amp;Load Markers ...</source>
         <translation>&amp;Cargar marcadores...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12629"/>
-        <location filename="../src/gui/mainwindow.ui" line="12632"/>
+        <location filename="../src/gui/mainwindow.ui" line="12648"/>
+        <location filename="../src/gui/mainwindow.ui" line="12651"/>
         <source>Load Markers from file</source>
         <translation>Cargar marcadores desde un archivo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12637"/>
+        <location filename="../src/gui/mainwindow.ui" line="12656"/>
         <source>Load and &amp;Append Markers ...</source>
         <translation>Cargar y &amp;añadir marcadores...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12640"/>
-        <location filename="../src/gui/mainwindow.ui" line="12643"/>
-        <location filename="../src/gui/mainwindow.ui" line="12646"/>
+        <location filename="../src/gui/mainwindow.ui" line="12659"/>
+        <location filename="../src/gui/mainwindow.ui" line="12662"/>
+        <location filename="../src/gui/mainwindow.ui" line="12665"/>
         <source>Load and Append Markers from file</source>
         <translation>Cargar y añadir marcadores desde un archivo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12655"/>
+        <location filename="../src/gui/mainwindow.ui" line="12674"/>
         <source>Delete &amp;all Markers</source>
         <translation>Eliminar &amp;todos los marcadores</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12658"/>
-        <location filename="../src/gui/mainwindow.ui" line="12661"/>
+        <location filename="../src/gui/mainwindow.ui" line="12677"/>
+        <location filename="../src/gui/mainwindow.ui" line="12680"/>
         <source>Delete all Markers from the map</source>
         <translation>Eliminar todos los marcadores del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12666"/>
-        <location filename="../src/gui/mainwindow.ui" line="12691"/>
+        <location filename="../src/gui/mainwindow.ui" line="12685"/>
+        <location filename="../src/gui/mainwindow.ui" line="12710"/>
         <source>Export Flight Plan as &amp;CSV ...</source>
         <translation>Exportar plan de vuelo como &amp;CSV...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12669"/>
-        <location filename="../src/gui/mainwindow.ui" line="12672"/>
-        <location filename="../src/gui/mainwindow.ui" line="12675"/>
+        <location filename="../src/gui/mainwindow.ui" line="12688"/>
+        <location filename="../src/gui/mainwindow.ui" line="12691"/>
+        <location filename="../src/gui/mainwindow.ui" line="12694"/>
         <source>Export Flight Plan as CSV file</source>
         <translation>Exportar plan de vuelo como archivo CSV</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12680"/>
+        <location filename="../src/gui/mainwindow.ui" line="12699"/>
         <source>Export Search Result as &amp;CSV ...</source>
         <translation>Exportar resultado de búsqueda como &amp;CSV...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12683"/>
+        <location filename="../src/gui/mainwindow.ui" line="12702"/>
         <source>Export the search result table as CSV</source>
         <translation>Exportar la tabla de resultados de búsqueda como CSV</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12694"/>
+        <location filename="../src/gui/mainwindow.ui" line="12713"/>
         <source>Export the flight plan as CSV</source>
         <translation>Exportar el plan de vuelo como CSV</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12706"/>
+        <location filename="../src/gui/mainwindow.ui" line="12725"/>
         <source>Show Flight Plan Leg on map and in Information</source>
         <translation>Mostrar tramo del plan de vuelo en el mapa y en la información</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12709"/>
+        <location filename="../src/gui/mainwindow.ui" line="12728"/>
         <source>HIDDEN IN MENU</source>
         <translation>OCULTO EN EL MENÚ</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12730"/>
+        <location filename="../src/gui/mainwindow.ui" line="12749"/>
         <source>&amp;Start Distance Measurement</source>
         <translation>&amp;Iniciar medición de distancia</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12733"/>
-        <location filename="../src/gui/mainwindow.ui" line="12736"/>
+        <location filename="../src/gui/mainwindow.ui" line="12752"/>
+        <location filename="../src/gui/mainwindow.ui" line="12755"/>
         <source>Measure great circle distance on the map</source>
         <translation>Medir distancia ortodrómica en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12741"/>
+        <location filename="../src/gui/mainwindow.ui" line="12760"/>
         <source>Show Web Server Address as &amp;QR code</source>
         <translation>Mostrar la dirección del servidor web como código &amp;QR</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12753"/>
+        <location filename="../src/gui/mainwindow.ui" line="12772"/>
         <source>Show Map Help &amp;Overlay Configuration ...</source>
         <translation>Mostrar configuración de la &amp;superposición de ayuda del mapa...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12756"/>
+        <location filename="../src/gui/mainwindow.ui" line="12775"/>
         <source>Show the configuration for the map help overlay</source>
         <translation>Mostrar la configuración de la superposición de ayuda del mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12771"/>
+        <location filename="../src/gui/mainwindow.ui" line="12790"/>
         <source>Show &amp;Overview Map Overlay Configuration ...</source>
         <translation>Mostrar configuración de la superposición del mapa de &amp;vista general...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12774"/>
+        <location filename="../src/gui/mainwindow.ui" line="12793"/>
         <source>Show the configuration for the overview map overlay</source>
         <translation>Mostrar la configuración de la superposición del mapa de vista general</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12785"/>
+        <location filename="../src/gui/mainwindow.ui" line="12804"/>
         <source>Delete all recent marker files from the menu</source>
         <translation>Eliminar del menú todos los archivos de marcadores recientes</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12800"/>
+        <location filename="../src/gui/mainwindow.ui" line="12819"/>
         <source>Show &amp;Home View Marker</source>
         <translation>Mostrar marcador de la vista de &amp;inicio</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12803"/>
-        <location filename="../src/gui/mainwindow.ui" line="12806"/>
+        <location filename="../src/gui/mainwindow.ui" line="12822"/>
+        <location filename="../src/gui/mainwindow.ui" line="12825"/>
         <source>Show the center of the home view</source>
         <translation>Mostrar el centro de la vista de inicio</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12818"/>
+        <location filename="../src/gui/mainwindow.ui" line="12837"/>
         <source>Show &amp;Distance Search Center Marker</source>
         <translation>Mostrar marcador del centro de la búsqueda por &amp;distancia</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12821"/>
-        <location filename="../src/gui/mainwindow.ui" line="12824"/>
+        <location filename="../src/gui/mainwindow.ui" line="12840"/>
+        <location filename="../src/gui/mainwindow.ui" line="12843"/>
         <source>Show the center for the airport and navaid distance search</source>
         <translation>Mostrar el centro de la búsqueda de aeropuertos y radioayudas por distancia</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12836"/>
+        <location filename="../src/gui/mainwindow.ui" line="12855"/>
         <source>Go to &amp;last User Aircraft Trail Position</source>
         <translation>Ir a la &amp;última posición de la trayectoria de la aeronave del usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12839"/>
-        <location filename="../src/gui/mainwindow.ui" line="12842"/>
+        <location filename="../src/gui/mainwindow.ui" line="12858"/>
+        <location filename="../src/gui/mainwindow.ui" line="12861"/>
         <source>Go to the last position of the flown aircraft trail</source>
         <translation>Ir a la última posición de la trayectoria recorrida por la aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12845"/>
+        <location filename="../src/gui/mainwindow.ui" line="12864"/>
         <source>Ctrl+F</source>
         <translation>Ctrl+F</translation>
     </message>
@@ -14874,36 +14923,36 @@ desde el puesto de estacionamiento de salida o desde la aeronave del usuario dur
         <translation type="vanished">Mapa a &amp;pantalla completa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11176"/>
-        <location filename="../src/gui/mainwindow.ui" line="11179"/>
+        <location filename="../src/gui/mainwindow.ui" line="11195"/>
+        <location filename="../src/gui/mainwindow.ui" line="11198"/>
         <source>Maximize the map and hide all other dock windows and the toolbar</source>
         <oldsource>Maximize the map and hide all other dock windows, toolbar and menu bar</oldsource>
         <translation>Maximiza el mapa y oculta todas las demás ventanas acopladas y la barra de herramientas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10112"/>
+        <location filename="../src/gui/mainwindow.ui" line="10131"/>
         <source>Shift+F11</source>
         <translation>Mayús+F11</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11191"/>
+        <location filename="../src/gui/mainwindow.ui" line="11210"/>
         <source>Copy %1 to clipboard</source>
         <translation>Copiar %1 al portapapeles</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11194"/>
-        <location filename="../src/gui/mainwindow.ui" line="11197"/>
+        <location filename="../src/gui/mainwindow.ui" line="11213"/>
+        <location filename="../src/gui/mainwindow.ui" line="11216"/>
         <source>Copies the coordinates into the clipboard</source>
         <translation>Copia las coordenadas al portapapeles</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11205"/>
+        <location filename="../src/gui/mainwindow.ui" line="11224"/>
         <source>&amp;Open Window Layout ...</source>
         <translation>&amp;Abrir diseño de ventana...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11208"/>
-        <location filename="../src/gui/mainwindow.ui" line="11211"/>
+        <location filename="../src/gui/mainwindow.ui" line="11227"/>
+        <location filename="../src/gui/mainwindow.ui" line="11230"/>
         <source>Open and restore window layout</source>
         <translation>Abrir y restaurar diseño de ventana</translation>
     </message>
@@ -14912,45 +14961,45 @@ desde el puesto de estacionamiento de salida o desde la aeronave del usuario dur
         <translation type="vanished">Eliminar todos los diseños de ventana recientes del menú</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11227"/>
+        <location filename="../src/gui/mainwindow.ui" line="11246"/>
         <source>Save Window &amp;Layout as ...</source>
         <translation>Guardar &amp;diseño de ventana como...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11230"/>
+        <location filename="../src/gui/mainwindow.ui" line="11249"/>
         <source>Save Window Layout as</source>
         <translation>Guardar diseño de ventana como</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11233"/>
-        <location filename="../src/gui/mainwindow.ui" line="11236"/>
+        <location filename="../src/gui/mainwindow.ui" line="11252"/>
+        <location filename="../src/gui/mainwindow.ui" line="11255"/>
         <source>Save current window layout</source>
         <translation>Guardar diseño de ventana actual</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11241"/>
+        <location filename="../src/gui/mainwindow.ui" line="11260"/>
         <source>Open &amp;Log File</source>
         <translation>Abrir archivo de &amp;registro (Log)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11244"/>
-        <location filename="../src/gui/mainwindow.ui" line="11247"/>
+        <location filename="../src/gui/mainwindow.ui" line="11263"/>
+        <location filename="../src/gui/mainwindow.ui" line="11266"/>
         <source>Opens the log file of Little Navmap in the default text editor</source>
         <translation>Abre el archivo de registro de Little Navmap en el editor de texto predeterminado</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11252"/>
+        <location filename="../src/gui/mainwindow.ui" line="11271"/>
         <source>Open &amp;Configuration File</source>
         <translation>Abrir archivo de &amp;configuración</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11255"/>
-        <location filename="../src/gui/mainwindow.ui" line="11258"/>
+        <location filename="../src/gui/mainwindow.ui" line="11274"/>
+        <location filename="../src/gui/mainwindow.ui" line="11277"/>
         <source>Opens the configuration file of Little Navmap in the default text editor</source>
         <translation>Abre el archivo de configuración de Little Navmap en el editor de texto predeterminado</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="11266"/>
+        <location filename="../src/gui/mainwindow.ui" line="11285"/>
         <source>&amp;Keep in Foreground</source>
         <translation>&amp;Mantener en primer plano</translation>
     </message>
@@ -14969,80 +15018,80 @@ desde el puesto de estacionamiento de salida o desde la aeronave del usuario dur
         <translation type="vanished">Eliminar este circuito de tráfico aeroportuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9640"/>
+        <location filename="../src/gui/mainwindow.ui" line="9659"/>
         <source>&amp;Insert Flight Plan before %1 ...</source>
         <translation>&amp;Insertar plan de vuelo antes de %1...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9643"/>
-        <location filename="../src/gui/mainwindow.ui" line="9646"/>
+        <location filename="../src/gui/mainwindow.ui" line="9662"/>
+        <location filename="../src/gui/mainwindow.ui" line="9665"/>
         <source>Insert flight plan before the current position</source>
         <translation>Insertar plan de vuelo antes de la posición actual</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9670"/>
+        <location filename="../src/gui/mainwindow.ui" line="9689"/>
         <source>&amp;Expand to Window</source>
         <translation>&amp;Expandir a la ventana</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9684"/>
+        <location filename="../src/gui/mainwindow.ui" line="9703"/>
         <source>&amp;Follow on Map</source>
         <translation>&amp;Seguir en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9687"/>
-        <location filename="../src/gui/mainwindow.ui" line="9690"/>
+        <location filename="../src/gui/mainwindow.ui" line="9706"/>
+        <location filename="../src/gui/mainwindow.ui" line="9709"/>
         <source>Follow the cursor position above the elevation profile on the map</source>
         <translation>Seguir la posición del cursor sobre el perfil de elevación en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9705"/>
-        <location filename="../src/gui/mainwindow.ui" line="9708"/>
+        <location filename="../src/gui/mainwindow.ui" line="9724"/>
+        <location filename="../src/gui/mainwindow.ui" line="9727"/>
         <source>Center the user aircraft on the elevation profile</source>
         <translation>Centrar la aeronave de usuario en el perfil de elevación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9734"/>
+        <location filename="../src/gui/mainwindow.ui" line="9753"/>
         <source>Show &amp;Zoom Sliders</source>
         <oldsource>Show &amp;Labels</oldsource>
         <translation>Mostrar controles deslizantes de &amp;zoom</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12003"/>
+        <location filename="../src/gui/mainwindow.ui" line="12022"/>
         <source>Show Scroll&amp;bars</source>
         <translation>Mostrar &amp;barras de desplazamiento</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="12006"/>
-        <location filename="../src/gui/mainwindow.ui" line="12009"/>
+        <location filename="../src/gui/mainwindow.ui" line="12025"/>
+        <location filename="../src/gui/mainwindow.ui" line="12028"/>
         <source>Show or hide scrollbars around the elevation profile</source>
         <translation>Mostrar u ocultar barras de desplazamiento alrededor del perfil de elevación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9717"/>
+        <location filename="../src/gui/mainwindow.ui" line="9736"/>
         <source>&amp;Show Position on Map</source>
         <translation>&amp;Mostrar posición en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9720"/>
-        <location filename="../src/gui/mainwindow.ui" line="9723"/>
+        <location filename="../src/gui/mainwindow.ui" line="9739"/>
+        <location filename="../src/gui/mainwindow.ui" line="9742"/>
         <source>Show this position on the map</source>
         <translation>Mostrar esta posición en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9737"/>
-        <location filename="../src/gui/mainwindow.ui" line="9740"/>
+        <location filename="../src/gui/mainwindow.ui" line="9756"/>
+        <location filename="../src/gui/mainwindow.ui" line="9759"/>
         <source>Show or hide the zoom sliders in the split window on the right</source>
         <translation>Mostrar u ocultar los controles deslizantes de zoom en la ventana dividida a la derecha</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9755"/>
+        <location filename="../src/gui/mainwindow.ui" line="9774"/>
         <source>Show &amp;VASI</source>
         <translation>Mostrar &amp;VASI</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9758"/>
-        <location filename="../src/gui/mainwindow.ui" line="9761"/>
+        <location filename="../src/gui/mainwindow.ui" line="9777"/>
+        <location filename="../src/gui/mainwindow.ui" line="9780"/>
         <source>Show VASI slope at destination if a procedure is selected</source>
         <translation>Mostrar pendiente VASI en el destino si se selecciona un procedimiento</translation>
     </message>
@@ -15051,29 +15100,29 @@ desde el puesto de estacionamiento de salida o desde la aeronave del usuario dur
         <translation type="vanished">Eliminar todos los &amp;resaltados y selecciones</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9773"/>
-        <location filename="../src/gui/mainwindow.ui" line="9776"/>
+        <location filename="../src/gui/mainwindow.ui" line="9792"/>
+        <location filename="../src/gui/mainwindow.ui" line="9795"/>
         <source>Clear all highlights on the map</source>
         <translation>Limpiar todos los resaltados en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9779"/>
+        <location filename="../src/gui/mainwindow.ui" line="9798"/>
         <source>Ctrl+H</source>
         <translation>Ctrl+H</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9809"/>
+        <location filename="../src/gui/mainwindow.ui" line="9828"/>
         <source>&amp;Open Aircraft Performance ...</source>
         <oldsource>&amp;Load Aircraft Performance ...</oldsource>
         <translation>&amp;Abrir rendimiento de aeronave...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9824"/>
+        <location filename="../src/gui/mainwindow.ui" line="9843"/>
         <source>&amp;Edit Aircraft Performance ...</source>
         <translation>&amp;Editar rendimiento de aeronave...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9833"/>
+        <location filename="../src/gui/mainwindow.ui" line="9852"/>
         <source>Alt+Shift+E</source>
         <translation>Alt+Mayús+E</translation>
     </message>
@@ -15082,56 +15131,56 @@ desde el puesto de estacionamiento de salida o desde la aeronave del usuario dur
         <translation type="vanished">Eliminar todos los archivos de rendimiento de aeronave recientes del menú</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9853"/>
+        <location filename="../src/gui/mainwindow.ui" line="9872"/>
         <source>&amp;Save Aircraft Performance</source>
         <translation>&amp;Guardar rendimiento de aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9856"/>
+        <location filename="../src/gui/mainwindow.ui" line="9875"/>
         <source>Save Aircraft Performance</source>
         <translation>Guardar rendimiento de aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9865"/>
+        <location filename="../src/gui/mainwindow.ui" line="9884"/>
         <source>Alt+Shift+S</source>
         <translation>Alt+Mayús+S</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9874"/>
+        <location filename="../src/gui/mainwindow.ui" line="9893"/>
         <source>Save Aircraft Performance &amp;as ...</source>
         <translation>Guardar rendimiento de aeronave &amp;como...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9877"/>
+        <location filename="../src/gui/mainwindow.ui" line="9896"/>
         <source>Save Aircraft Performance as</source>
         <translation>Guardar rendimiento de aeronave como</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9940"/>
+        <location filename="../src/gui/mainwindow.ui" line="9959"/>
         <source>Show %1 in &amp;Search</source>
         <translation>Mostrar %1 en &amp;búsqueda</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8224"/>
-        <location filename="../src/gui/mainwindow.ui" line="8278"/>
-        <location filename="../src/gui/mainwindow.ui" line="9955"/>
-        <location filename="../src/gui/mainwindow.ui" line="10975"/>
+        <location filename="../src/gui/mainwindow.ui" line="8243"/>
+        <location filename="../src/gui/mainwindow.ui" line="8297"/>
+        <location filename="../src/gui/mainwindow.ui" line="9974"/>
+        <location filename="../src/gui/mainwindow.ui" line="10994"/>
         <source>Show %1 on &amp;Map</source>
         <translation>Mostrar %1 en el &amp;mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10158"/>
+        <location filename="../src/gui/mainwindow.ui" line="10177"/>
         <source>Export Flight Plan as Flight&amp;Gear FGFP ...</source>
         <translation>Exportar plan de vuelo como FGFP de Flight&amp;Gear...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10161"/>
-        <location filename="../src/gui/mainwindow.ui" line="10164"/>
+        <location filename="../src/gui/mainwindow.ui" line="10180"/>
+        <location filename="../src/gui/mainwindow.ui" line="10183"/>
         <source>Export flight plan as FGFP file for the FlightGear simulator</source>
         <translation>Exportar plan de vuelo como archivo FGFP para el simulador FlightGear</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10356"/>
+        <location filename="../src/gui/mainwindow.ui" line="10375"/>
         <source>&amp;Restart Aircraft Performance Collection</source>
         <translation>&amp;Reiniciar recopilación de rendimiento de aeronave</translation>
     </message>
@@ -15140,22 +15189,22 @@ desde el puesto de estacionamiento de salida o desde la aeronave del usuario dur
         <translation type="vanished">&amp;Eliminar espera</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10668"/>
+        <location filename="../src/gui/mainwindow.ui" line="10687"/>
         <source>&amp;Distance search options</source>
         <translation>Opciones de búsqueda por &amp;distancia</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10712"/>
+        <location filename="../src/gui/mainwindow.ui" line="10731"/>
         <source>Edit Flight Plan &amp;Position</source>
         <translation>Editar &amp;posición del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10741"/>
+        <location filename="../src/gui/mainwindow.ui" line="10760"/>
         <source>Export Flight Plan as &amp;X-IvAp FPL ...</source>
         <translation>Exportar plan de vuelo como FPL de &amp;X-IvAp...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10752"/>
+        <location filename="../src/gui/mainwindow.ui" line="10771"/>
         <source>Export Flight Plan as &amp;HTML Page ...</source>
         <translation>Exportar plan de vuelo como página &amp;HTML...</translation>
     </message>
@@ -15164,19 +15213,19 @@ desde el puesto de estacionamiento de salida o desde la aeronave del usuario dur
         <translation type="vanished">&amp;Restablecer toda la configuración y reiniciar</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10766"/>
-        <location filename="../src/gui/mainwindow.ui" line="10769"/>
+        <location filename="../src/gui/mainwindow.ui" line="10785"/>
+        <location filename="../src/gui/mainwindow.ui" line="10788"/>
         <source>Reset all settings and window layout back to default and restart program.</source>
         <translation>Restablece toda la configuración y el diseño de ventana a los valores predeterminados y reinicia el programa.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10799"/>
+        <location filename="../src/gui/mainwindow.ui" line="10818"/>
         <source>&amp;Calculate Flight Plan for selected range ...</source>
         <translation>&amp;Calcular plan de vuelo para el rango seleccionado...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10802"/>
-        <location filename="../src/gui/mainwindow.ui" line="10805"/>
+        <location filename="../src/gui/mainwindow.ui" line="10821"/>
+        <location filename="../src/gui/mainwindow.ui" line="10824"/>
         <source>Calculate flight plan between selected legs</source>
         <translation>Calcular plan de vuelo entre los tramos seleccionados</translation>
     </message>
@@ -15185,13 +15234,13 @@ desde el puesto de estacionamiento de salida o desde la aeronave del usuario dur
         <translation type="vanished">&amp;Cálculo del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10813"/>
-        <location filename="../src/gui/mainwindow.ui" line="10816"/>
+        <location filename="../src/gui/mainwindow.ui" line="10832"/>
+        <location filename="../src/gui/mainwindow.ui" line="10835"/>
         <source>Show flight plan calculation window</source>
         <translation>Mostrar ventana de cálculo del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10819"/>
+        <location filename="../src/gui/mainwindow.ui" line="10838"/>
         <source>Shift+F7</source>
         <translation>Mayús+F7</translation>
     </message>
@@ -15200,8 +15249,8 @@ desde el puesto de estacionamiento de salida o desde la aeronave del usuario dur
         <translation type="vanished">Mostrar &amp;rutas oceánicas</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10837"/>
-        <location filename="../src/gui/mainwindow.ui" line="10840"/>
+        <location filename="../src/gui/mainwindow.ui" line="10856"/>
+        <location filename="../src/gui/mainwindow.ui" line="10859"/>
         <source>Show tracks on the map</source>
         <translation>Mostrar rutas oceánicas en el mapa</translation>
     </message>
@@ -15210,8 +15259,8 @@ desde el puesto de estacionamiento de salida o desde la aeronave del usuario dur
         <translation type="vanished">Descargar rutas NAT, PACOTS y AUSOTS al iniciar</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10865"/>
-        <location filename="../src/gui/mainwindow.ui" line="10868"/>
+        <location filename="../src/gui/mainwindow.ui" line="10884"/>
+        <location filename="../src/gui/mainwindow.ui" line="10887"/>
         <source>Delete all downloaded Tracks from Database</source>
         <translation>Eliminar todas las rutas descargadas de la base de datos</translation>
     </message>
@@ -15220,74 +15269,74 @@ desde el puesto de estacionamiento de salida o desde la aeronave del usuario dur
         <translation type="vanished">Descargar rutas NAT, PACOTS y AUSOTS ahora</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10909"/>
+        <location filename="../src/gui/mainwindow.ui" line="10928"/>
         <source>Export Waypoints for &amp;Airways</source>
         <translation>Exportar puntos de ruta para &amp;aerovías</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10912"/>
-        <location filename="../src/gui/mainwindow.ui" line="10915"/>
+        <location filename="../src/gui/mainwindow.ui" line="10931"/>
+        <location filename="../src/gui/mainwindow.ui" line="10934"/>
         <source>Export waypoints instead of airway information</source>
         <translation>Exportar puntos de ruta en lugar de información de aerovías</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10924"/>
+        <location filename="../src/gui/mainwindow.ui" line="10943"/>
         <source>&amp;Multiexport Flight Plan</source>
         <translation>&amp;Multiexportar plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10927"/>
-        <location filename="../src/gui/mainwindow.ui" line="10930"/>
+        <location filename="../src/gui/mainwindow.ui" line="10946"/>
+        <location filename="../src/gui/mainwindow.ui" line="10949"/>
         <source>Multiexport Flight Plan into several formats</source>
         <translation>Multiexportar plan de vuelo a varios formatos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10933"/>
+        <location filename="../src/gui/mainwindow.ui" line="10952"/>
         <source>Ctrl+Shift+M</source>
         <translation>Ctrl+Mayús+M</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10942"/>
+        <location filename="../src/gui/mainwindow.ui" line="10961"/>
         <source>Multiexport Flight Plan &amp;Options ...</source>
         <translation>&amp;Opciones de multiexportación de plan de vuelo...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10945"/>
-        <location filename="../src/gui/mainwindow.ui" line="10948"/>
+        <location filename="../src/gui/mainwindow.ui" line="10964"/>
+        <location filename="../src/gui/mainwindow.ui" line="10967"/>
         <source>Configure the Export for Flight Plans into several formats</source>
         <translation>Configurar la exportación de planes de vuelo a varios formatos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9907"/>
+        <location filename="../src/gui/mainwindow.ui" line="9926"/>
         <source>&amp;Frequently asked Questions (Online)</source>
         <translation>&amp;Preguntas frecuentes (en línea)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4858"/>
-        <location filename="../src/gui/mainwindow.ui" line="4861"/>
+        <location filename="../src/gui/mainwindow.ui" line="4877"/>
+        <location filename="../src/gui/mainwindow.ui" line="4880"/>
         <source>Select wind source for performance calculation and map display</source>
         <translation>Seleccionar fuente de viento para el cálculo de rendimiento y visualización en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5075"/>
+        <location filename="../src/gui/mainwindow.ui" line="5094"/>
         <source>Average true wind direction at selected altitude.</source>
         <translation>Dirección verdadera promedio del viento a la altitud seleccionada.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5094"/>
+        <location filename="../src/gui/mainwindow.ui" line="5113"/>
         <source>Average wind at selected altitude.
 Wind speed will be interpolated for climb and descent phases.</source>
         <translation>Viento promedio a la altitud seleccionada.
 La velocidad del viento se interpolará para las fases de ascenso y descenso.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7430"/>
+        <location filename="../src/gui/mainwindow.ui" line="7449"/>
         <source>Show &amp;Airports</source>
         <translation>Mostrar &amp;aeropuertos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7433"/>
-        <location filename="../src/gui/mainwindow.ui" line="7436"/>
+        <location filename="../src/gui/mainwindow.ui" line="7452"/>
+        <location filename="../src/gui/mainwindow.ui" line="7455"/>
         <source>Show airports on the map</source>
         <translation>Mostrar aeropuertos en el mapa</translation>
     </message>
@@ -15296,17 +15345,17 @@ La velocidad del viento se interpolará para las fases de ascenso y descenso.</t
         <translation type="vanished">Añadir &amp;anillos de distancia...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7703"/>
+        <location filename="../src/gui/mainwindow.ui" line="7722"/>
         <source>Ctrl+PgDown</source>
         <translation>Ctrl+AvPág</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="7925"/>
+        <location filename="../src/gui/mainwindow.ui" line="7944"/>
         <source>Select a &amp;Start Position ...</source>
         <translation>Seleccionar una &amp;posición de inicio...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8006"/>
+        <location filename="../src/gui/mainwindow.ui" line="8025"/>
         <source>Show User &amp;Aircraft</source>
         <translation>Mostrar aeronave de &amp;usuario</translation>
     </message>
@@ -15319,7 +15368,7 @@ La velocidad del viento se interpolará para las fases de ascenso y descenso.</t
         <translation type="vanished">Mantener centrada la aeronave de usuario en el mapa</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8054"/>
+        <location filename="../src/gui/mainwindow.ui" line="8073"/>
         <source>Show User Aircraft &amp;Trail</source>
         <translation>Mostrar &amp;estela de aeronave de usuario</translation>
     </message>
@@ -15328,19 +15377,19 @@ La velocidad del viento se interpolará para las fases de ascenso y descenso.</t
         <translation type="vanished">Seleccionar pista de &amp;aproximación para %1...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8728"/>
-        <location filename="../src/gui/mainwindow.ui" line="8746"/>
-        <location filename="../src/gui/mainwindow.ui" line="11642"/>
+        <location filename="../src/gui/mainwindow.ui" line="8747"/>
+        <location filename="../src/gui/mainwindow.ui" line="8765"/>
+        <location filename="../src/gui/mainwindow.ui" line="11661"/>
         <source>Alt+Shift+U</source>
         <translation>Alt+Mayús+U</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8776"/>
+        <location filename="../src/gui/mainwindow.ui" line="8795"/>
         <source>&amp;Activate Flight Plan Leg to %1</source>
         <translation>&amp;Activar tramo del plan de vuelo hacia %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9026"/>
+        <location filename="../src/gui/mainwindow.ui" line="9045"/>
         <source>Show &amp;Compass Rose</source>
         <translation>Mostrar &amp;rosa de los vientos</translation>
     </message>
@@ -15349,105 +15398,105 @@ La velocidad del viento se interpolará para las fases de ascenso y descenso.</t
         <translation type="vanished">Mostrar el plan de vuelo en SkyVector en su navegador web</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9610"/>
+        <location filename="../src/gui/mainwindow.ui" line="9629"/>
         <source>Add &amp;Traffic Pattern at %1 ...</source>
         <translation>Añadir &amp;circuito de tráfico en %1...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9794"/>
+        <location filename="../src/gui/mainwindow.ui" line="9813"/>
         <source>Show &amp;ILS or GLS/RNP</source>
         <translation>Mostrar &amp;ILS o GLS/RNP</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9797"/>
-        <location filename="../src/gui/mainwindow.ui" line="9800"/>
+        <location filename="../src/gui/mainwindow.ui" line="9816"/>
+        <location filename="../src/gui/mainwindow.ui" line="9819"/>
         <source>Show ILS or other vertical guidance aid slope at destination if a procedure is selected</source>
         <translation>Mostrar pendiente ILS u otra ayuda de guía vertical en el destino si se selecciona un procedimiento</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9910"/>
+        <location filename="../src/gui/mainwindow.ui" line="9929"/>
         <source>Show the online frequently asked questions in a browser</source>
         <translation>Mostrar las preguntas frecuentes en línea en un navegador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10172"/>
+        <location filename="../src/gui/mainwindow.ui" line="10191"/>
         <source>Export Flight Plan for &amp;vPilot, xPilot or SWIFT ...</source>
         <translation>Exportar plan de vuelo para &amp;vPilot, xPilot o SWIFT...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10175"/>
-        <location filename="../src/gui/mainwindow.ui" line="10178"/>
+        <location filename="../src/gui/mainwindow.ui" line="10194"/>
+        <location filename="../src/gui/mainwindow.ui" line="10197"/>
         <source>Save flight plan as VFP file for VATSIM vPilot, xPilot or SWIFT</source>
         <translation>Guardar plan de vuelo como archivo VFP para VATSIM vPilot, xPilot o SWIFT</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10506"/>
+        <location filename="../src/gui/mainwindow.ui" line="10525"/>
         <source>&amp;Open Flight Plan from %1</source>
         <translation>&amp;Abrir plan de vuelo desde %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10521"/>
+        <location filename="../src/gui/mainwindow.ui" line="10540"/>
         <source>&amp;Open Aircraft Performance from %1</source>
         <translation>&amp;Abrir rendimiento de aeronave desde %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10552"/>
+        <location filename="../src/gui/mainwindow.ui" line="10571"/>
         <source>&amp;Simulator</source>
         <translation>&amp;Simulador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10555"/>
-        <location filename="../src/gui/mainwindow.ui" line="10558"/>
+        <location filename="../src/gui/mainwindow.ui" line="10574"/>
+        <location filename="../src/gui/mainwindow.ui" line="10577"/>
         <source>Show airspaces from the simulator scenery library</source>
         <translation>Mostrar espacios aéreos de la biblioteca de escenarios del simulador</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10569"/>
+        <location filename="../src/gui/mainwindow.ui" line="10588"/>
         <source>&amp;Navigraph</source>
         <translation>&amp;Navigraph</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10572"/>
-        <location filename="../src/gui/mainwindow.ui" line="10575"/>
+        <location filename="../src/gui/mainwindow.ui" line="10591"/>
+        <location filename="../src/gui/mainwindow.ui" line="10594"/>
         <source>Show airspaces from the Navigraph database</source>
         <translation>Mostrar espacios aéreos de la base de datos de Navigraph</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10586"/>
+        <location filename="../src/gui/mainwindow.ui" line="10605"/>
         <source>&amp;User</source>
         <translation>&amp;Usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10589"/>
-        <location filename="../src/gui/mainwindow.ui" line="10592"/>
+        <location filename="../src/gui/mainwindow.ui" line="10608"/>
+        <location filename="../src/gui/mainwindow.ui" line="10611"/>
         <source>Show airspaces from user database</source>
         <translation>Mostrar espacios aéreos de la base de datos de usuario</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10603"/>
+        <location filename="../src/gui/mainwindow.ui" line="10622"/>
         <source>&amp;Online</source>
         <translation>En &amp;línea</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10606"/>
-        <location filename="../src/gui/mainwindow.ui" line="10609"/>
+        <location filename="../src/gui/mainwindow.ui" line="10625"/>
+        <location filename="../src/gui/mainwindow.ui" line="10628"/>
         <source>Show airspaces from the online data (circles only)</source>
         <translation>Mostrar espacios aéreos de los datos en línea (solo círculos)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10618"/>
+        <location filename="../src/gui/mainwindow.ui" line="10637"/>
         <source>Load &amp;User Airspaces ...</source>
         <oldsource>Load User Airspaces ...</oldsource>
         <translation>Cargar espacios aéreos de &amp;usuario...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10621"/>
+        <location filename="../src/gui/mainwindow.ui" line="10640"/>
         <source>Load Airspaces</source>
         <translation>Cargar espacios aéreos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10624"/>
-        <location filename="../src/gui/mainwindow.ui" line="10627"/>
+        <location filename="../src/gui/mainwindow.ui" line="10643"/>
+        <location filename="../src/gui/mainwindow.ui" line="10646"/>
         <source>Load airspaces into user database</source>
         <translation>Cargar espacios aéreos en la base de datos de usuario</translation>
     </message>
@@ -15456,48 +15505,48 @@ La velocidad del viento se interpolará para las fases de ascenso y descenso.</t
         <translation type="vanished">Eliminar esta espera</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10671"/>
-        <location filename="../src/gui/mainwindow.ui" line="10674"/>
+        <location filename="../src/gui/mainwindow.ui" line="10690"/>
+        <location filename="../src/gui/mainwindow.ui" line="10693"/>
         <source>Show distance search options</source>
         <translation>Mostrar opciones de búsqueda por distancia</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10682"/>
-        <location filename="../src/gui/mainwindow.ui" line="10685"/>
+        <location filename="../src/gui/mainwindow.ui" line="10701"/>
+        <location filename="../src/gui/mainwindow.ui" line="10704"/>
         <source>Saves all options and window layout now</source>
         <translation>Guarda todas las opciones y el diseño de ventana ahora</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10694"/>
+        <location filename="../src/gui/mainwindow.ui" line="10713"/>
         <source>&amp;Reset all for a new Flight ...</source>
         <translation>&amp;Restablecer todo para un nuevo vuelo...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10697"/>
-        <location filename="../src/gui/mainwindow.ui" line="10700"/>
+        <location filename="../src/gui/mainwindow.ui" line="10716"/>
+        <location filename="../src/gui/mainwindow.ui" line="10719"/>
         <source>Reset flight plan, aircraft trail and more for a new flight</source>
         <translation>Restablece el plan de vuelo, la estela de la aeronave y más para un nuevo vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10703"/>
+        <location filename="../src/gui/mainwindow.ui" line="10722"/>
         <source>Ctrl+Alt+Shift+R</source>
         <translation>Ctrl+Alt+Mayús+R</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10733"/>
-        <location filename="../src/gui/mainwindow.ui" line="10736"/>
+        <location filename="../src/gui/mainwindow.ui" line="10752"/>
+        <location filename="../src/gui/mainwindow.ui" line="10755"/>
         <source>Select visible columns and header lines for flight plan</source>
         <translation>Seleccionar columnas visibles y líneas de cabecera para el plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10744"/>
-        <location filename="../src/gui/mainwindow.ui" line="10747"/>
+        <location filename="../src/gui/mainwindow.ui" line="10763"/>
+        <location filename="../src/gui/mainwindow.ui" line="10766"/>
         <source>Save flight plan as FPL file for X-IvAp</source>
         <translation>Guardar plan de vuelo como archivo FPL para X-IvAp</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="10755"/>
-        <location filename="../src/gui/mainwindow.ui" line="10758"/>
+        <location filename="../src/gui/mainwindow.ui" line="10774"/>
+        <location filename="../src/gui/mainwindow.ui" line="10777"/>
         <source>Export the flight plan as a HTML page</source>
         <translation>Exportar el plan de vuelo como una página HTML</translation>
     </message>
@@ -15521,37 +15570,37 @@ La velocidad del viento se interpolará para las fases de ascenso y descenso.</t
         <translation>Hora de &amp;sombreado solar</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4445"/>
+        <location filename="../src/gui/mainwindow.ui" line="4464"/>
         <source>Flight Planning</source>
         <translation>Planificación de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4818"/>
+        <location filename="../src/gui/mainwindow.ui" line="4837"/>
         <source>Fuel Report</source>
         <translation>Informe de combustible</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="4821"/>
+        <location filename="../src/gui/mainwindow.ui" line="4840"/>
         <source>Fuel Planning and Aircraft Performance</source>
         <translation>Planificación de combustible y rendimiento de aeronave</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5187"/>
+        <location filename="../src/gui/mainwindow.ui" line="5206"/>
         <source>Collected aircraft performance for current flight</source>
         <translation>Rendimiento de aeronave recopilado para el vuelo actual</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5571"/>
+        <location filename="../src/gui/mainwindow.ui" line="5590"/>
         <source>Airport procedures</source>
         <translation>Procedimientos del aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5618"/>
+        <location filename="../src/gui/mainwindow.ui" line="5637"/>
         <source>Nearest</source>
         <translation>Más cercanos</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5621"/>
+        <location filename="../src/gui/mainwindow.ui" line="5640"/>
         <source>Nearest navaids and airports in
 relation to shown airport</source>
         <oldsource>Nearest navaids and airports in
@@ -15560,52 +15609,52 @@ relation to shown airport</oldsource>
 en relación con el aeropuerto mostrado</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5708"/>
+        <location filename="../src/gui/mainwindow.ui" line="5727"/>
         <source>VOR, NDB, ILS, waypoint and airway information</source>
         <translation>Información de VOR, NDB, ILS, punto de ruta y aerovía</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5738"/>
+        <location filename="../src/gui/mainwindow.ui" line="5757"/>
         <source>No VOR, NDB, waypoint or airway selected.</source>
         <translation>No se seleccionó ningún VOR, NDB, punto de ruta o aerovía.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5814"/>
+        <location filename="../src/gui/mainwindow.ui" line="5833"/>
         <source>No userpoint selected.</source>
         <translation>No se seleccionó ningún punto de usuario.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5828"/>
+        <location filename="../src/gui/mainwindow.ui" line="5847"/>
         <source>Logbook entries</source>
         <translation>Entradas del libro de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5869"/>
+        <location filename="../src/gui/mainwindow.ui" line="5888"/>
         <source>Online network client/aircraft</source>
         <translation>Cliente/aeronave de red en línea</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="5910"/>
+        <location filename="../src/gui/mainwindow.ui" line="5929"/>
         <source>Online network centers and airspaces</source>
         <translation>Centros y espacios aéreos de red en línea</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9925"/>
-        <location filename="../src/gui/mainwindow.ui" line="9928"/>
+        <location filename="../src/gui/mainwindow.ui" line="9944"/>
+        <location filename="../src/gui/mainwindow.ui" line="9947"/>
         <source>Show Information for airport</source>
         <translation>Mostrar información para el aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9943"/>
-        <location filename="../src/gui/mainwindow.ui" line="9946"/>
+        <location filename="../src/gui/mainwindow.ui" line="9962"/>
+        <location filename="../src/gui/mainwindow.ui" line="9965"/>
         <source>Show airport in search window</source>
         <translation>Mostrar aeropuerto en la ventana de búsqueda</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9958"/>
-        <location filename="../src/gui/mainwindow.ui" line="9961"/>
-        <location filename="../src/gui/mainwindow.ui" line="10978"/>
-        <location filename="../src/gui/mainwindow.ui" line="10981"/>
+        <location filename="../src/gui/mainwindow.ui" line="9977"/>
+        <location filename="../src/gui/mainwindow.ui" line="9980"/>
+        <location filename="../src/gui/mainwindow.ui" line="10997"/>
+        <location filename="../src/gui/mainwindow.ui" line="11000"/>
         <source>Show the airport on the map</source>
         <translation>Mostrar el aeropuerto en el mapa</translation>
     </message>
@@ -15615,14 +15664,14 @@ en relación con el aeropuerto mostrado</translation>
         <translation>&amp;Estilo</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8078"/>
-        <location filename="../src/gui/mainwindow.ui" line="8081"/>
+        <location filename="../src/gui/mainwindow.ui" line="8097"/>
+        <location filename="../src/gui/mainwindow.ui" line="8100"/>
         <source>Delete simulator aircraft trail from map and elevation profile</source>
         <translation>Eliminar estela de aeronave del simulador del mapa y perfil de elevación</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9979"/>
-        <location filename="../src/gui/mainwindow.ui" line="9982"/>
+        <location filename="../src/gui/mainwindow.ui" line="9998"/>
+        <location filename="../src/gui/mainwindow.ui" line="10001"/>
         <source>Delete simulator aircraft trail from elevation profile</source>
         <translation>Eliminar estela de aeronave del simulador del perfil de elevación</translation>
     </message>
@@ -15631,13 +15680,13 @@ en relación con el aeropuerto mostrado</translation>
         <translation type="vanished">Copiar &amp;imagen del mapa al portapapeles...</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9990"/>
-        <location filename="../src/gui/mainwindow.ui" line="9993"/>
+        <location filename="../src/gui/mainwindow.ui" line="10009"/>
+        <location filename="../src/gui/mainwindow.ui" line="10012"/>
         <source>Save current map view as an image to the clipboard</source>
         <translation>Guardar vista actual del mapa como imagen en el portapapeles</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="9996"/>
+        <location filename="../src/gui/mainwindow.ui" line="10015"/>
         <source>Alt+Shift+P</source>
         <translation>Alt+Mayús+P</translation>
     </message>
@@ -15647,7 +15696,7 @@ en relación con el aeropuerto mostrado</translation>
         <translation>Mapa Little Navmap %1.jpg</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow.ui" line="8084"/>
+        <location filename="../src/gui/mainwindow.ui" line="8103"/>
         <source>Alt+Shift+T</source>
         <translation>Alt+Mayús+T</translation>
     </message>
@@ -31963,12 +32012,12 @@ Tenga en cuenta que el orden de las columnas es el seleccionado en la tabla del 
 <context>
     <name>ProcedureSearch</name>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1764"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1774"/>
         <source>SID</source>
         <translation>SID</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1766"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1776"/>
         <source>STAR</source>
         <translation>STAR</translation>
     </message>
@@ -31977,14 +32026,14 @@ Tenga en cuenta que el orden de las columnas es el seleccionado en la tabla del 
         <translation type="vanished">Identificador</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1669"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1679"/>
         <source>Procedure has errors and cannot be added to the flight plan.
 This can happen due to inconsistent navdata, missing waypoints or other reasons.</source>
         <translation>El procedimiento tiene errores y no se puede añadir al plan de vuelo.
 Esto puede ocurrir debido a datos de navegación inconsistentes, puntos de ruta faltantes u otros motivos.</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1676"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1686"/>
         <source>Procedure has errors and will not display correctly.
 This can happen due to inconsistent navdata, missing waypoints or other reasons.
 
@@ -31995,23 +32044,22 @@ Esto puede ocurrir debido a datos de navegación inconsistentes, puntos de ruta 
 ¿Usarlo de todos modos?</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1680"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1690"/>
         <source>Do not &amp;show this dialog again.</source>
         <translation>No mostrar má&amp;s este diálogo.</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="583"/>
         <source>No Airport selected.</source>
-        <translation>No se seleccionó aeropuerto.</translation>
+        <translation type="vanished">No se seleccionó aeropuerto.</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1501"/>
-        <location filename="../src/search/proceduresearch.cpp" line="1502"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1511"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1512"/>
         <source>Procedure</source>
         <translation>Procedimiento</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="787"/>
+        <location filename="../src/search/proceduresearch.cpp" line="795"/>
         <source>No Runway</source>
         <translation>Sin pista</translation>
     </message>
@@ -32020,19 +32068,19 @@ Esto puede ocurrir debido a datos de navegación inconsistentes, puntos de ruta 
         <translation type="vanished">Transiciones %L1</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1780"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1790"/>
         <source>GPS Overlay</source>
         <translation>Superposición GPS</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1807"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1817"/>
         <source>RNP</source>
         <translation>RNP</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="573"/>
-        <location filename="../src/search/proceduresearch.cpp" line="1850"/>
-        <location filename="../src/search/proceduresearch.cpp" line="1893"/>
+        <location filename="../src/search/proceduresearch.cpp" line="591"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1860"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1903"/>
         <source> </source>
         <translation> </translation>
     </message>
@@ -32041,120 +32089,127 @@ Esto puede ocurrir debido a datos de navegación inconsistentes, puntos de ruta 
         <translation type="vanished"> (T)</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="600"/>
-        <location filename="../src/search/proceduresearch.cpp" line="653"/>
-        <location filename="../src/search/proceduresearch.cpp" line="700"/>
-        <location filename="../src/search/proceduresearch.cpp" line="943"/>
-        <location filename="../src/search/proceduresearch.cpp" line="1850"/>
-        <location filename="../src/search/proceduresearch.cpp" line="1854"/>
-        <location filename="../src/search/proceduresearch.cpp" line="1893"/>
-        <location filename="../src/search/proceduresearch.cpp" line="1897"/>
-        <location filename="../src/search/proceduresearch.cpp" line="1929"/>
-        <location filename="../src/search/proceduresearch.cpp" line="1945"/>
-        <location filename="../src/search/proceduresearch.cpp" line="1954"/>
+        <location filename="../src/search/proceduresearch.cpp" line="608"/>
+        <location filename="../src/search/proceduresearch.cpp" line="661"/>
+        <location filename="../src/search/proceduresearch.cpp" line="708"/>
+        <location filename="../src/search/proceduresearch.cpp" line="951"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1860"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1864"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1903"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1907"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1939"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1955"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1964"/>
         <source>, </source>
         <translation>, </translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1152"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1161"/>
         <source>Ident /
 ARINC Approach Type</source>
         <translation>Identificador /
 Tipo de aproximación ARINC</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1154"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1163"/>
         <source>ICAO ident of the navaid and
 ARINC Approach Type for approaches.</source>
         <translation>Identificador OACI de la radioayuda y
 tipo de aproximación ARINC para las aproximaciones.</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1489"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1499"/>
         <source>&amp;Select %1 and %2 as Destination</source>
         <translation>&amp;Seleccionar %1 y %2 como destino</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1492"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1502"/>
         <source>&amp;Select %1 and %2 as Departure</source>
         <translation>&amp;Seleccionar %1 y %2 como salida</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1777"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1787"/>
         <source>&lt;/b&gt;</source>
         <translation>&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1785"/>
-        <location filename="../src/search/proceduresearch.cpp" line="1791"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1795"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1801"/>
         <source> %1</source>
         <translation> %1</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1786"/>
-        <location filename="../src/search/proceduresearch.cpp" line="1792"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1796"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1802"/>
         <source> &lt;b&gt;%1&lt;/b&gt;</source>
         <translation> &lt;b&gt;%1&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1884"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1894"/>
         <source>Full</source>
         <translation>Completo</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1886"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1896"/>
         <source>DME</source>
         <translation>DME</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1890"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1900"/>
         <source>Transition</source>
         <translation>Transición</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="790"/>
+        <location filename="../src/search/proceduresearch.cpp" line="798"/>
         <source>Runway %1</source>
         <translation>Pista %1</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1475"/>
+        <location filename="../src/search/proceduresearch.cpp" line="244"/>
+        <source>No airport selected.
+
+Use the right-click context menu in the map or in the the airport search result table (&quot;F4&quot;) and select &quot;Show Procedures&quot; for an airport.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/search/proceduresearch.cpp" line="1485"/>
         <source>Position</source>
         <translation>Posición</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1017"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1025"/>
         <source>Approach </source>
         <translation>Aproximación </translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1174"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1183"/>
         <source>Remarks</source>
         <translation>Observaciones</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1149"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1158"/>
         <source>Description</source>
         <translation>Descripción</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1163"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1172"/>
         <source>Course
 °M</source>
         <translation>Curso
 °M</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="714"/>
+        <location filename="../src/search/proceduresearch.cpp" line="722"/>
         <source>All Runways</source>
         <translation>Todas las pistas</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="2252"/>
+        <location filename="../src/search/proceduresearch.cpp" line="2262"/>
         <source>Tree view reset to defaults.</source>
         <translation>Vista de árbol reseteada por defecto.</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1166"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1175"/>
         <source>Dist./Time
 %1/min</source>
         <translation>Dist./Tiempo
@@ -32171,113 +32226,111 @@ tipo de aproximación ARINC para las aproximaciones.</translation>
         <translation> (una transición)</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="264"/>
+        <location filename="../src/search/proceduresearch.cpp" line="279"/>
         <source>Click here to show airport on the map and in information.</source>
         <translation>Haga clic aquí para mostrar el aeropuerto en el mapa y en la información.</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="579"/>
+        <location filename="../src/search/proceduresearch.cpp" line="597"/>
         <source>Airport has no procedure.</source>
         <translation>El aeropuerto no tiene procedimientos.</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="586"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;Use the right-click context menu in the map or&lt;br/&gt;the airport search result table (&lt;code&gt;F4&lt;/code&gt;)&lt;br/&gt;and select &quot;Show Procedures&quot; for an airport.&lt;/p&gt;</source>
         <oldsource>&lt;p style=&apos;white-space:pre&apos;&gt;Use the right-click context menu in the map or&lt;br/&gt;the airport search result table (&lt;code&gt;F4&lt;/code&gt;)&lt;br/&gt;and select &lt;i&gt;Show Procedures&lt;/i&gt; for an airport.&lt;/p&gt;</oldsource>
-        <translation>&lt;p style=&apos;white-space:pre&apos;&gt;Use el menú contextual de clic derecho en el mapa o&lt;br/&gt;la tabla de resultados de búsqueda de aeropuertos (&lt;code&gt;F4&lt;/code&gt;)&lt;br/&gt;y seleccione &quot;Mostrar procedimientos&quot; para un aeropuerto.&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p style=&apos;white-space:pre&apos;&gt;Use el menú contextual de clic derecho en el mapa o&lt;br/&gt;la tabla de resultados de búsqueda de aeropuertos (&lt;code&gt;F4&lt;/code&gt;)&lt;br/&gt;y seleccione &quot;Mostrar procedimientos&quot; para un aeropuerto.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="589"/>
         <source>Select &quot;Show Procedures&quot; for an airport to fill this list</source>
-        <translation>Seleccione &quot;Mostrar procedimientos&quot; para un aeropuerto para rellenar esta lista</translation>
+        <translation type="vanished">Seleccione &quot;Mostrar procedimientos&quot; para un aeropuerto para rellenar esta lista</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="594"/>
+        <location filename="../src/search/proceduresearch.cpp" line="602"/>
         <source>&lt;p style=&apos;white-space:pre&apos;&gt;Procedure %1 %2 not found for simulator airport.&lt;br/&gt;This means that runways from navigation data do not match runways of the simulator airport data.&lt;br/&gt;Update your navigation data or update or install an add-on airport to fix this.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;You can still use procedures for this airport since %3&lt;br/&gt;uses a best guess to cross reference simulator runways.&lt;/p&gt;</source>
         <translation>&lt;p style=&apos;white-space:pre&apos;&gt;No se ha encontrado el procedimiento %1 %2 para el aeropuerto del simulador.&lt;br/&gt;Esto significa que las pistas de los datos de navegación no coinciden con las pistas de los datos de aeropuerto del simulador.&lt;br/&gt;Actualice sus datos de navegación o actualice o instale un aeropuerto complementario para solucionarlo.&lt;/p&gt;&lt;p style=&apos;white-space:pre&apos;&gt;Aún puede usar los procedimientos de este aeropuerto, ya que %3&lt;br/&gt;hace una estimación para cruzar referencias con las pistas del simulador.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="599"/>
+        <location filename="../src/search/proceduresearch.cpp" line="607"/>
         <source>runway</source>
         <translation>pista</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="599"/>
+        <location filename="../src/search/proceduresearch.cpp" line="607"/>
         <source>runways</source>
         <translation>pistas</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="600"/>
+        <location filename="../src/search/proceduresearch.cpp" line="608"/>
         <source> and </source>
         <translation> y </translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="602"/>
+        <location filename="../src/search/proceduresearch.cpp" line="610"/>
         <source>Runway mismatches found. Click here for details.</source>
         <translation>Se han encontrado discrepancias de pistas. Haga clic aquí para ver los detalles.</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="627"/>
+        <location filename="../src/search/proceduresearch.cpp" line="635"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="627"/>
+        <location filename="../src/search/proceduresearch.cpp" line="635"/>
         <source>%1 &lt;b&gt;%2&lt;/b&gt;</source>
         <translation>%1 &lt;b&gt;%2&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="628"/>
+        <location filename="../src/search/proceduresearch.cpp" line="636"/>
         <source> %1 %2</source>
         <translation> %1 %2</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="628"/>
+        <location filename="../src/search/proceduresearch.cpp" line="636"/>
         <source> %1 &lt;b&gt;%2&lt;/b&gt;</source>
         <translation> %1 &lt;b&gt;%2&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="628"/>
+        <location filename="../src/search/proceduresearch.cpp" line="636"/>
         <source> via </source>
         <translation> vía </translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="653"/>
-        <location filename="../src/search/proceduresearch.cpp" line="700"/>
+        <location filename="../src/search/proceduresearch.cpp" line="661"/>
+        <location filename="../src/search/proceduresearch.cpp" line="708"/>
         <source>. From </source>
         <translation>. Desde </translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="653"/>
-        <location filename="../src/search/proceduresearch.cpp" line="700"/>
-        <location filename="../src/search/proceduresearch.cpp" line="1850"/>
-        <location filename="../src/search/proceduresearch.cpp" line="1893"/>
+        <location filename="../src/search/proceduresearch.cpp" line="661"/>
+        <location filename="../src/search/proceduresearch.cpp" line="708"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1860"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1903"/>
         <source> to </source>
         <translation> a </translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="653"/>
-        <location filename="../src/search/proceduresearch.cpp" line="700"/>
+        <location filename="../src/search/proceduresearch.cpp" line="661"/>
+        <location filename="../src/search/proceduresearch.cpp" line="708"/>
         <source>.</source>
         <translation>.</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="810"/>
+        <location filename="../src/search/proceduresearch.cpp" line="818"/>
         <source>%1 Approaches</source>
         <translation>Aproximaciones %1</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="868"/>
+        <location filename="../src/search/proceduresearch.cpp" line="876"/>
         <source>All</source>
         <translation>Todo</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1027"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1035"/>
         <source> (%1)</source>
         <translation> (%1)</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1150"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1159"/>
         <source>Procedure instruction.</source>
         <translation>Instrucción de procedimiento.</translation>
     </message>
@@ -32286,50 +32339,50 @@ tipo de aproximación ARINC para las aproximaciones.</translation>
         <translation type="vanished">Identificador OACI de la radioayuda,</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1157"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1166"/>
         <source>Restriction
 %1/%2/angle</source>
         <translation>Restricción
 %1/%2/ángulo</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1158"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1167"/>
         <source>Altitude restriction, speed limit or
 required descent flight path angle.</source>
         <translation>Restricción de altitud, límite de velocidad o
 ángulo de trayectoria de descenso requerido.</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1160"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1169"/>
         <source>First and last
 Waypoint</source>
         <translation>Primer y último
 punto de ruta</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1161"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1170"/>
         <source>First and last waypoint of the procedure, transition or both.</source>
         <translation>Primer y último punto de ruta del procedimiento, de la transición o de ambos.</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1164"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1173"/>
         <source>Magnetic course to fly.</source>
         <translation>Rumbo magnético a volar.</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1167"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1176"/>
         <source>Distance to fly in %1 or flying time in minutes.</source>
         <translation>Distancia a volar en %1 o tiempo de vuelo en minutos.</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1169"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1178"/>
         <source>Head- and Crosswind
 %1</source>
         <translation>Viento de cara y cruzado
 %1</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1170"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1179"/>
         <source>Head- and crosswind components in %1 for departure or arrival runway.
 Weather source is selected in menu &quot;Weather&quot; -&gt; &quot;Airport Weather Source&quot;.
 Tailwinds are omitted.</source>
@@ -32338,12 +32391,12 @@ La fuente meteorológica se selecciona en el menú &quot;Meteorología&quot; -&g
 Se omiten los vientos de cola.</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1175"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1184"/>
         <source>Turn instructions, flyover or related navaid for procedure legs.</source>
         <translation>Instrucciones de viraje, sobrevuelo o radioayuda relacionada para tramos de procedimiento.</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1485"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1495"/>
         <source>&amp;Insert %1 into Flight Plan</source>
         <translation>&amp;Inserte %1 en Plan de Vuelo</translation>
     </message>
@@ -32356,24 +32409,24 @@ Se omiten los vientos de cola.</translation>
         <translation type="vanished">&amp;Use %1 y %2 como Partida</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1510"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1520"/>
         <source>Airport</source>
         <translation>Aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1770"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1780"/>
         <source>&lt;b&gt;%1</source>
         <translation>&lt;b&gt;%1</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1774"/>
-        <location filename="../src/search/proceduresearch.cpp" line="1775"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1784"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1785"/>
         <source>-%1</source>
         <translation>-%1</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1904"/>
-        <location filename="../src/search/proceduresearch.cpp" line="1906"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1914"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1916"/>
         <source>transition</source>
         <translation>transición</translation>
     </message>
@@ -35424,7 +35477,7 @@ Los tramos del plan de vuelo no deben ser más largos de %1 NM al usar los datos
         <location filename="../src/common/maptypes.cpp" line="1801"/>
         <location filename="../src/common/maptypes.cpp" line="2077"/>
         <location filename="../src/common/maptypes.cpp" line="2391"/>
-        <location filename="../src/search/proceduresearch.cpp" line="1939"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1949"/>
         <source>, </source>
         <translation>, </translation>
     </message>
@@ -36721,7 +36774,7 @@ Spaces are replaced with underscores.</oldsource>
         <translation>Controlado, IFR y VFR, requiere autorización de ATC.</translation>
     </message>
     <message>
-        <location filename="../src/search/proceduresearch.cpp" line="1939"/>
+        <location filename="../src/search/proceduresearch.cpp" line="1949"/>
         <source>Related: %1</source>
         <translation>Relacionado: %1</translation>
     </message>
@@ -38286,80 +38339,80 @@ Puede incluir el final de una salida o el inicio de un procedimiento de llegada.
 <context>
     <name>RouteController</name>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3035"/>
+        <location filename="../src/route/routecontroller.cpp" line="3037"/>
         <source>Edit name and coordinates of user defined flight plan position</source>
         <translation>Editar el nombre y coordenadas de posición del Plan de Vuelo definido por el usuario</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3042"/>
+        <location filename="../src/route/routecontroller.cpp" line="3044"/>
         <source>Edit remarks for selected flight plan leg</source>
         <translation>Editar comentarios para el tramo seleccionado del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="1283"/>
+        <location filename="../src/route/routecontroller.cpp" line="1285"/>
         <source>Loading of FLP flight plan failed:&lt;br/&gt;&lt;br/&gt;</source>
         <translation>Falla al cargar Plan de Vuelo de FLP :&lt;br/&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5114"/>
+        <location filename="../src/route/routecontroller.cpp" line="5116"/>
         <source>Change Waypoint</source>
         <translation>Cambiar waypoint</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2166"/>
+        <location filename="../src/route/routecontroller.cpp" line="2168"/>
         <source>No route found.</source>
         <translation>No hay ruta.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3853"/>
+        <location filename="../src/route/routecontroller.cpp" line="3855"/>
         <source>Removed flight plan legs.</source>
         <translation>Remover tramos del Plan de Vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4782"/>
+        <location filename="../src/route/routecontroller.cpp" line="4784"/>
         <source>Add Procedure</source>
         <translation>Agregar procedimiento</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2391"/>
+        <location filename="../src/route/routecontroller.cpp" line="2393"/>
         <source>Adjust altitude</source>
         <translation>Ajustar altitud</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="1290"/>
-        <location filename="../src/route/routecontroller.cpp" line="1441"/>
-        <location filename="../src/route/routecontroller.cpp" line="2368"/>
-        <location filename="../src/route/routecontroller.cpp" line="3946"/>
+        <location filename="../src/route/routecontroller.cpp" line="1292"/>
+        <location filename="../src/route/routecontroller.cpp" line="1443"/>
+        <location filename="../src/route/routecontroller.cpp" line="2370"/>
+        <location filename="../src/route/routecontroller.cpp" line="3948"/>
         <source>Do not &amp;show this dialog again.</source>
         <translation>No mostrar e&amp;ste diálogo de nuevo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4207"/>
+        <location filename="../src/route/routecontroller.cpp" line="4209"/>
         <source>Departure set to %1.</source>
         <translation>Partida configurada a %1.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="864"/>
+        <location filename="../src/route/routecontroller.cpp" line="866"/>
         <source>Flight plan string to clipboard.</source>
         <translation>Plan de Vuelo copiado al portapapeles.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="511"/>
+        <location filename="../src/route/routecontroller.cpp" line="513"/>
         <source>Redo flight plan change.</source>
         <translation>Rehacer cambios del Plan de Vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="506"/>
+        <location filename="../src/route/routecontroller.cpp" line="508"/>
         <source>Undo flight plan change.</source>
         <translation>Deshacer cambios del Plan de Vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="1625"/>
+        <location filename="../src/route/routecontroller.cpp" line="1627"/>
         <source>Append</source>
         <translation>Adjuntar</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2364"/>
+        <location filename="../src/route/routecontroller.cpp" line="2366"/>
         <source>Cannot calculate flight plan.
 
 Try another calculation type,
@@ -38377,130 +38430,130 @@ cree el plan de vuelo manualmente.</translation>
         <translation type="vanished">Mostrar &amp;procedimientos</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3338"/>
-        <location filename="../src/route/routecontroller.cpp" line="3366"/>
+        <location filename="../src/route/routecontroller.cpp" line="3340"/>
+        <location filename="../src/route/routecontroller.cpp" line="3368"/>
         <source>Waypoint Change</source>
         <translation>Cambio de punto de ruta</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3351"/>
-        <location filename="../src/route/routecontroller.cpp" line="3391"/>
+        <location filename="../src/route/routecontroller.cpp" line="3353"/>
+        <location filename="../src/route/routecontroller.cpp" line="3393"/>
         <source>Changed waypoint in flight plan.</source>
         <translation>Punto de ruta cambiado en el plan de vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2681"/>
+        <location filename="../src/route/routecontroller.cpp" line="2683"/>
         <source>Showing navaid on map.</source>
         <translation>Mostrando navaid en el mapa.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3737"/>
+        <location filename="../src/route/routecontroller.cpp" line="3739"/>
         <source>Move Waypoints</source>
         <translation>Mover waypoints</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2132"/>
+        <location filename="../src/route/routecontroller.cpp" line="2134"/>
         <source>Radionnav Flight Plan Calculation</source>
         <translation>Cálculo de Plan de Vuelo por Radionav</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4283"/>
+        <location filename="../src/route/routecontroller.cpp" line="4285"/>
         <source>Destination set to %1.</source>
         <translation>Destino configurado a %1.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2432"/>
+        <location filename="../src/route/routecontroller.cpp" line="2434"/>
         <source>Reverse</source>
         <translation>Inverso</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3839"/>
+        <location filename="../src/route/routecontroller.cpp" line="3841"/>
         <source>Delete Procedure</source>
         <translation>Borrar procedimiento</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3810"/>
+        <location filename="../src/route/routecontroller.cpp" line="3812"/>
         <source>Moved flight plan legs.</source>
         <translation>Tramos de Plan de Vuelo removidos.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4091"/>
-        <location filename="../src/route/routecontroller.cpp" line="4133"/>
+        <location filename="../src/route/routecontroller.cpp" line="4093"/>
+        <location filename="../src/route/routecontroller.cpp" line="4135"/>
         <source>Set Start Position</source>
         <translation>Indicar posición de partida</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4260"/>
+        <location filename="../src/route/routecontroller.cpp" line="4262"/>
         <source>Set Destination</source>
         <translation>Indicar destino</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2408"/>
+        <location filename="../src/route/routecontroller.cpp" line="2410"/>
         <source>Adjusted flight plan altitude.</source>
         <translation>Altitud de Plan de Vuelo ajustada.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2022"/>
+        <location filename="../src/route/routecontroller.cpp" line="2024"/>
         <source>Direct Calculation</source>
         <translation>Cálculo directo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3193"/>
+        <location filename="../src/route/routecontroller.cpp" line="3195"/>
         <source>Table view reset to defaults.</source>
         <translation>Valores por defecto en vista de tablas.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="973"/>
+        <location filename="../src/route/routecontroller.cpp" line="975"/>
         <source>Flight plan type changed to %1.</source>
         <translation>Tipo de Plan de Vuelo cambiado a %1.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="919"/>
+        <location filename="../src/route/routecontroller.cpp" line="921"/>
         <source>Change Altitude</source>
         <translation>Cambiar altitud</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2476"/>
+        <location filename="../src/route/routecontroller.cpp" line="2478"/>
         <source>Reversed flight plan.</source>
         <translation>Plan de Vuelo inverso.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3074"/>
+        <location filename="../src/route/routecontroller.cpp" line="3076"/>
         <source> (no range)</source>
         <translation> (sin alcance)</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3839"/>
+        <location filename="../src/route/routecontroller.cpp" line="3841"/>
         <source>Delete Waypoints</source>
         <translation>Borrar waypoints</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4852"/>
+        <location filename="../src/route/routecontroller.cpp" line="4854"/>
         <source>Added procedure to flight plan.</source>
         <translation>Procedimiento agregado al Plan de Vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5032"/>
+        <location filename="../src/route/routecontroller.cpp" line="5034"/>
         <source>Added waypoint to flight plan.</source>
         <translation>Waypoint agregado al Plan de Vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="960"/>
+        <location filename="../src/route/routecontroller.cpp" line="962"/>
         <source>Change Type</source>
         <translation>Cambiar tipo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5016"/>
+        <location filename="../src/route/routecontroller.cpp" line="5018"/>
         <source>Add Waypoint</source>
         <translation>Agregar waypoint</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2679"/>
+        <location filename="../src/route/routecontroller.cpp" line="2681"/>
         <source>Showing airport on map.</source>
         <translation>Mostrar aeropuerto en el mapa.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2038"/>
+        <location filename="../src/route/routecontroller.cpp" line="2040"/>
         <source>Calculated direct flight plan.</source>
         <translation>Plan de Vuelo directo calculado.</translation>
     </message>
@@ -38515,17 +38568,17 @@ cree el plan de vuelo manualmente.</translation>
         <translation>&amp;Rehacer Plan de Vuelo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4186"/>
+        <location filename="../src/route/routecontroller.cpp" line="4188"/>
         <source>Set Departure</source>
         <translation>Definir partida</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="1288"/>
+        <location filename="../src/route/routecontroller.cpp" line="1290"/>
         <source>Warnings while loading FLP flight plan file:&lt;br/&gt;&lt;br/&gt;</source>
         <translation>Advertencias mientras carga archivo de Plan de Vuelo FLP:&lt;br/&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5173"/>
+        <location filename="../src/route/routecontroller.cpp" line="5175"/>
         <source>Replaced waypoint in flight plan.</source>
         <translation>Reemplazar waypoint en Plan de Vuelo.</translation>
     </message>
@@ -38556,7 +38609,7 @@ cree el plan de vuelo manualmente.</translation>
     </message>
     <message>
         <location filename="../src/route/routecontroller.cpp" line="191"/>
-        <location filename="../src/route/routecontroller.cpp" line="2966"/>
+        <location filename="../src/route/routecontroller.cpp" line="2968"/>
         <source>Procedure</source>
         <translation>Procedimiento</translation>
     </message>
@@ -38797,12 +38850,12 @@ Right-click the center of an airport symbol on the map and select it as departur
 Haga clic derecho en el centro del símbolo de un aeropuerto en el mapa y selecciónelo como salida/destino en el menú contextual, o use la búsqueda de aeropuertos (pulse &quot;F4&quot;) para seleccionar salida/destino desde el menú contextual de la tabla de resultados.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="530"/>
+        <location filename="../src/route/routecontroller.cpp" line="532"/>
         <source>Copied %1 entries as CSV to clipboard.</source>
         <translation>Se copiaron %1 entradas como CSV al portapapeles.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="598"/>
+        <location filename="../src/route/routecontroller.cpp" line="600"/>
         <source>-
 </source>
         <comment>Replaces dash linefeed in table headers when printing</comment>
@@ -38810,13 +38863,13 @@ Haga clic derecho en el centro del símbolo de un aeropuerto en el mapa y selecc
 </translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="599"/>
+        <location filename="../src/route/routecontroller.cpp" line="601"/>
         <source></source>
         <comment>Dash linefeed replacement in table headers when printing</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="600"/>
+        <location filename="../src/route/routecontroller.cpp" line="602"/>
         <source>
 </source>
         <comment>Replaces linefeed in table headers when printing</comment>
@@ -38824,24 +38877,24 @@ Haga clic derecho en el centro del símbolo de un aeropuerto en el mapa y selecc
 </translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="601"/>
+        <location filename="../src/route/routecontroller.cpp" line="603"/>
         <source> </source>
         <comment>Linefeed replacement in table headers when printing</comment>
         <translation> </translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="679"/>
-        <location filename="../src/route/routecontroller.cpp" line="755"/>
+        <location filename="../src/route/routecontroller.cpp" line="681"/>
+        <location filename="../src/route/routecontroller.cpp" line="757"/>
         <source>Flight Plan Remarks</source>
         <translation>Comentarios del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="726"/>
+        <location filename="../src/route/routecontroller.cpp" line="728"/>
         <source>%1 - %2</source>
         <translation>%1 - %2</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="731"/>
+        <location filename="../src/route/routecontroller.cpp" line="733"/>
         <source>%1 Version %2 (revision %3) on %4 </source>
         <translation>%1 Versión %2 (revisión %3) en %4 </translation>
     </message>
@@ -38850,52 +38903,52 @@ Haga clic derecho en el centro del símbolo de un aeropuerto en el mapa y selecc
         <translation type="vanished">El plan de vuelo FMS no tiene puntos de ruta intermedios.&lt;br/&gt;&lt;br/&gt;Por lo tanto, no se puede determinar la altitud de crucero.&lt;br/&gt;Ajústela manualmente.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="1926"/>
+        <location filename="../src/route/routecontroller.cpp" line="1928"/>
         <source>&lt;p&gt;One or more procedures in the flight plan are not valid.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;%1&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;These will be dropped when saving.&lt;/p&gt;&lt;p&gt;Save flight plan now and drop invalid procedures?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Uno o más procedimientos en el plan de vuelo no son válidos.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;%1&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Se descartarán al guardar.&lt;/p&gt;&lt;p&gt;¿Guardar el plan de vuelo ahora y descartar los procedimientos no válidos?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="1930"/>
+        <location filename="../src/route/routecontroller.cpp" line="1932"/>
         <source>&lt;/li&gt;&lt;li&gt;</source>
         <translation>&lt;/li&gt;&lt;li&gt;</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="1931"/>
+        <location filename="../src/route/routecontroller.cpp" line="1933"/>
         <source>Do not &amp;show this dialog again and save without warning.</source>
         <translation>No volver a &amp;mostrar este diálogo y guardar sin advertencia.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2099"/>
+        <location filename="../src/route/routecontroller.cpp" line="2101"/>
         <source>Airway Flight Plan Calculation</source>
         <translation>Cálculo de plan de vuelo por aerovías</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2104"/>
+        <location filename="../src/route/routecontroller.cpp" line="2106"/>
         <source>Low altitude airway Flight Plan Calculation</source>
         <translation>Cálculo de plan de vuelo por aerovías de baja altitud</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2109"/>
+        <location filename="../src/route/routecontroller.cpp" line="2111"/>
         <source>High altitude airway Flight Plan Calculation</source>
         <translation>Cálculo de plan de vuelo por aerovías de gran altitud</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2164"/>
+        <location filename="../src/route/routecontroller.cpp" line="2166"/>
         <source>Calculated flight plan.</source>
         <translation>Plan de vuelo calculado.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2211"/>
+        <location filename="../src/route/routecontroller.cpp" line="2213"/>
         <source>Calculating Flight Plan ...</source>
         <translation>Calculando plan de vuelo...</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2211"/>
+        <location filename="../src/route/routecontroller.cpp" line="2213"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2212"/>
+        <location filename="../src/route/routecontroller.cpp" line="2214"/>
         <source>Little Navmap - Calculating Flight Plan</source>
         <translation>Little Navmap - Calculando plan de vuelo</translation>
     </message>
@@ -38904,7 +38957,7 @@ Haga clic derecho en el centro del símbolo de un aeropuerto en el mapa y selecc
         <translation type="vanished"> - Tabla del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6107"/>
+        <location filename="../src/route/routecontroller.cpp" line="6109"/>
         <source>Download oceanic tracks in menu &quot;Flight Plan&quot;
 or calculate the flight plan again if the flight plan uses tracks.</source>
         <comment>Keep in sync with menu names</comment>
@@ -38912,28 +38965,28 @@ or calculate the flight plan again if the flight plan uses tracks.</source>
 o calcule el plan de vuelo de nuevo si usa rutas oceánicas.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4318"/>
+        <location filename="../src/route/routecontroller.cpp" line="4320"/>
         <source>Add Alternate</source>
         <translation>Añadir alternativo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4351"/>
+        <location filename="../src/route/routecontroller.cpp" line="4353"/>
         <source>Alternate %1 added.</source>
         <translation>Alternativo %1 añadido.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4633"/>
-        <location filename="../src/route/routecontroller.cpp" line="4634"/>
-        <location filename="../src/route/routecontroller.cpp" line="4637"/>
-        <location filename="../src/route/routecontroller.cpp" line="4647"/>
-        <location filename="../src/route/routecontroller.cpp" line="4648"/>
-        <location filename="../src/route/routecontroller.cpp" line="4651"/>
+        <location filename="../src/route/routecontroller.cpp" line="4635"/>
+        <location filename="../src/route/routecontroller.cpp" line="4636"/>
+        <location filename="../src/route/routecontroller.cpp" line="4639"/>
+        <location filename="../src/route/routecontroller.cpp" line="4649"/>
+        <location filename="../src/route/routecontroller.cpp" line="4650"/>
+        <location filename="../src/route/routecontroller.cpp" line="4653"/>
         <source> *</source>
         <translation> *</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2721"/>
-        <location filename="../src/route/routecontroller.cpp" line="5337"/>
+        <location filename="../src/route/routecontroller.cpp" line="2723"/>
+        <location filename="../src/route/routecontroller.cpp" line="5339"/>
         <source>Departure</source>
         <translation>Partida</translation>
     </message>
@@ -39060,80 +39113,80 @@ o comentarios introducidos por el usuario.</translation>
         <translation>Ctrl+Y</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="1145"/>
+        <location filename="../src/route/routecontroller.cpp" line="1147"/>
         <source>File &quot;%1&quot; is a not supported flight plan format or not a flight plan.</source>
         <translation>El archivo &quot;%1&quot; tiene un formato de plan de vuelo no compatible o no es un plan de vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="1255"/>
-        <location filename="../src/route/routecontroller.cpp" line="1420"/>
+        <location filename="../src/route/routecontroller.cpp" line="1257"/>
+        <location filename="../src/route/routecontroller.cpp" line="1422"/>
         <source>Flight Plan Changed</source>
         <translation>Plan de vuelo cambiado</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="1436"/>
+        <location filename="../src/route/routecontroller.cpp" line="1438"/>
         <source>Cruising altitude from flight plan is not valid. It may conflict with airport elevation, procedure and/or airway restrictions.&lt;br/&gt;&lt;br/&gt;Applied best guess for cruising altitude, trying to avoid errors.&lt;br/&gt;Note that you can undo this change.&lt;br/&gt;&lt;br/&gt;Adjust the altitude manually as needed.</source>
         <translation>La altitud de crucero del plan de vuelo no es válida. Puede entrar en conflicto con la elevación del aeropuerto o con restricciones de procedimientos y/o aerovías.&lt;br/&gt;&lt;br/&gt;Se ha aplicado la mejor estimación de altitud de crucero para intentar evitar errores.&lt;br/&gt;Tenga en cuenta que puede deshacer este cambio.&lt;br/&gt;&lt;br/&gt;Ajuste la altitud manualmente si es necesario.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="1577"/>
+        <location filename="../src/route/routecontroller.cpp" line="1579"/>
         <source>&lt;p&gt;Errors reading flight plan route description&lt;br/&gt;&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;from command line:&lt;/p&gt;&lt;p&gt;%2&lt;/p&gt;</source>
         <translation>&lt;p&gt;Errores al leer la descripción de ruta del plan de vuelo&lt;br/&gt;&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;desde la línea de comandos:&lt;/p&gt;&lt;p&gt;%2&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2689"/>
+        <location filename="../src/route/routecontroller.cpp" line="2691"/>
         <source> - Flight Plan Table Display Options</source>
         <translation> - Opciones de visualización de la tabla del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2690"/>
+        <location filename="../src/route/routecontroller.cpp" line="2692"/>
         <source>Select header lines and flight plan table columns to show.
 You can move and resize columns by clicking into the flight plan column headers.</source>
         <translation>Seleccione las líneas de cabecera y columnas de la tabla del plan de vuelo a mostrar.
 Puede mover y redimensionar las columnas haciendo clic en las cabeceras de columna del plan de vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2697"/>
+        <location filename="../src/route/routecontroller.cpp" line="2699"/>
         <source>Column Name</source>
         <translation>Nombre de columna</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2697"/>
+        <location filename="../src/route/routecontroller.cpp" line="2699"/>
         <source>Description</source>
         <translation>Descripción</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2700"/>
+        <location filename="../src/route/routecontroller.cpp" line="2702"/>
         <source>Flight Plan Table Header</source>
         <translation>Cabecera de tabla del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2701"/>
+        <location filename="../src/route/routecontroller.cpp" line="2703"/>
         <source>Airports</source>
         <translation>Aeropuerto(s)</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2702"/>
+        <location filename="../src/route/routecontroller.cpp" line="2704"/>
         <source>Departure and destination airports as links to show them on the map and in information.</source>
         <translation>Aeropuertos de salida y destino como enlaces para mostrarlos en el mapa y en información.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2708"/>
+        <location filename="../src/route/routecontroller.cpp" line="2710"/>
         <source>Takeoff Runway</source>
         <translation>Pista de despegue</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2709"/>
+        <location filename="../src/route/routecontroller.cpp" line="2711"/>
         <source>Departure runway heading and length.</source>
         <translation>Rumbo y longitud de la pista de salida.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2711"/>
+        <location filename="../src/route/routecontroller.cpp" line="2713"/>
         <source>Takeoff Wind</source>
         <translation>Viento en el despegue</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2712"/>
+        <location filename="../src/route/routecontroller.cpp" line="2714"/>
         <source>Headwind on takeoff runway indicated by %1 and tailwind by %2
 as well as crosswind (%3 or %4).
 The wind information is taken from the selected METAR source in
@@ -39146,7 +39199,7 @@ menú &quot;Meteorología&quot; -&gt; &quot;Fuente meteorológica del aeropuerto
 Si no está disponible, se toma del aeropuerto más cercano.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2722"/>
+        <location filename="../src/route/routecontroller.cpp" line="2724"/>
         <source>SID information.</source>
         <translation>Información SID.</translation>
     </message>
@@ -39155,60 +39208,60 @@ Si no está disponible, se toma del aeropuerto más cercano.</translation>
         <translation type="vanished">Arribo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2725"/>
+        <location filename="../src/route/routecontroller.cpp" line="2727"/>
         <source>STAR and approach procedure information.</source>
         <translation>Información de procedimientos STAR y de aproximación.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2727"/>
+        <location filename="../src/route/routecontroller.cpp" line="2729"/>
         <source>Landing Runway</source>
         <translation>Pista de aterrizaje</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2728"/>
-        <location filename="../src/route/routecontroller.cpp" line="2732"/>
+        <location filename="../src/route/routecontroller.cpp" line="2730"/>
+        <location filename="../src/route/routecontroller.cpp" line="2734"/>
         <source>Destination runway heading, available distance for landing, elevation and facilities.</source>
         <translation>Rumbo de la pista de destino, distancia disponible para aterrizaje, elevación e instalaciones.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2705"/>
+        <location filename="../src/route/routecontroller.cpp" line="2707"/>
         <source>Distance and Time</source>
         <translation>Distancia y tiempo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2705"/>
+        <location filename="../src/route/routecontroller.cpp" line="2707"/>
         <source>Flight plan total distance and flight time.</source>
         <translation>Distancia total y tiempo de vuelo del plan de vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2743"/>
+        <location filename="../src/route/routecontroller.cpp" line="2745"/>
         <source>Flight Plan Table Footer</source>
         <translation>Pie de tabla del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2744"/>
+        <location filename="../src/route/routecontroller.cpp" line="2746"/>
         <source>Selected Flight Plan Legs</source>
         <translation>Tramos seleccionados del plan de vuelo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2745"/>
+        <location filename="../src/route/routecontroller.cpp" line="2747"/>
         <source>Show distance, time and fuel for selected flight plan legs.</source>
         <translation>Mostrar distancia, tiempo y combustible para los tramos seleccionados del plan de vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2747"/>
+        <location filename="../src/route/routecontroller.cpp" line="2749"/>
         <source>Error Messages</source>
         <translation>Mensajes de error</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2748"/>
+        <location filename="../src/route/routecontroller.cpp" line="2750"/>
         <source>Show error messages for flight plan elements like missing airports and more.
 It is strongly recommended to keep the error label enabled.</source>
         <translation>Mostrar mensajes de error para elementos del plan de vuelo como aeropuertos faltantes y más.
 Se recomienda encarecidamente mantener activada la etiqueta de error.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2756"/>
+        <location filename="../src/route/routecontroller.cpp" line="2758"/>
         <source>Flight plan table columns</source>
         <translation>Columnas de tabla del plan de vuelo</translation>
     </message>
@@ -39253,22 +39306,22 @@ Se recomienda encarecidamente mantener activada la etiqueta de error.</translati
         <translation type="vanished">Seleccionar pista y usar %1 como &amp;salida...</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3088"/>
+        <location filename="../src/route/routecontroller.cpp" line="3090"/>
         <source> (no runway)</source>
         <translation> (sin pista)</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3028"/>
+        <location filename="../src/route/routecontroller.cpp" line="3030"/>
         <source>Edit &amp;Position or Remarks ...</source>
         <translation>Editar &amp;posición o comentarios...</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3034"/>
+        <location filename="../src/route/routecontroller.cpp" line="3036"/>
         <source>&amp;Edit %1 ...</source>
         <translation>&amp;Editar %1...</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3041"/>
+        <location filename="../src/route/routecontroller.cpp" line="3043"/>
         <source>Edit &amp;Remarks for %1 ...</source>
         <translation>Editar &amp;comentarios para %1...</translation>
     </message>
@@ -39277,22 +39330,22 @@ Se recomienda encarecidamente mantener activada la etiqueta de error.</translati
         <translation type="vanished">radioayudas seleccionadas</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4059"/>
+        <location filename="../src/route/routecontroller.cpp" line="4061"/>
         <source>Set Start Position to Airport</source>
         <translation>Establecer posición de inicio en aeropuerto</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4084"/>
+        <location filename="../src/route/routecontroller.cpp" line="4086"/>
         <source>Start postition set to airport.</source>
         <translation>Posición de inicio establecida en aeropuerto.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4125"/>
+        <location filename="../src/route/routecontroller.cpp" line="4127"/>
         <source>Start position set to %1 parking %2.</source>
         <translation>Posición de inicio establecida en %1 estacionamiento %2.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4172"/>
+        <location filename="../src/route/routecontroller.cpp" line="4174"/>
         <source>Start position set to %1 position %2.</source>
         <translation>Posición de inicio establecida en %1 posición %2.</translation>
     </message>
@@ -39317,28 +39370,28 @@ Se recomienda encarecidamente mantener activada la etiqueta de error.</translati
         <translation type="vanished">Todo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5335"/>
+        <location filename="../src/route/routecontroller.cpp" line="5337"/>
         <source>Destination</source>
         <translation>Destino</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5339"/>
+        <location filename="../src/route/routecontroller.cpp" line="5341"/>
         <source>Alternate</source>
         <translation>Alternativo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5352"/>
+        <location filename="../src/route/routecontroller.cpp" line="5354"/>
         <source>Track %1</source>
         <translation>Ruta oceánica %1</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5366"/>
-        <location filename="../src/route/routecontroller.cpp" line="5464"/>
+        <location filename="../src/route/routecontroller.cpp" line="5368"/>
+        <location filename="../src/route/routecontroller.cpp" line="5466"/>
         <source> / </source>
         <translation> / </translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5699"/>
+        <location filename="../src/route/routecontroller.cpp" line="5701"/>
         <source>%1 / %2</source>
         <oldsource>%1, %2</oldsource>
         <translation>%1 / %2</translation>
@@ -39354,64 +39407,64 @@ Se recomienda encarecidamente mantener activada la etiqueta de error.</translati
         <translation type="vanished">▲</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5715"/>
+        <location filename="../src/route/routecontroller.cpp" line="5717"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6033"/>
+        <location filename="../src/route/routecontroller.cpp" line="6035"/>
         <source>Waypoint &quot;%1&quot; not found.</source>
         <translation>Punto de ruta &quot;%1&quot; no encontrado.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6068"/>
+        <location filename="../src/route/routecontroller.cpp" line="6070"/>
         <source>
 </source>
         <translation>
 </translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6097"/>
-        <location filename="../src/route/routecontroller.cpp" line="6103"/>
+        <location filename="../src/route/routecontroller.cpp" line="6099"/>
+        <location filename="../src/route/routecontroller.cpp" line="6105"/>
         <source>Cannot load %1: %2</source>
         <translation>No se puede cargar %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6098"/>
+        <location filename="../src/route/routecontroller.cpp" line="6100"/>
         <source>procedures</source>
         <translation>procedimientos</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6098"/>
+        <location filename="../src/route/routecontroller.cpp" line="6100"/>
         <source>procedure</source>
         <translation>procedimiento</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2962"/>
-        <location filename="../src/route/routecontroller.cpp" line="5374"/>
-        <location filename="../src/route/routecontroller.cpp" line="5375"/>
-        <location filename="../src/route/routecontroller.cpp" line="5385"/>
-        <location filename="../src/route/routecontroller.cpp" line="5453"/>
-        <location filename="../src/route/routecontroller.cpp" line="6098"/>
-        <location filename="../src/route/routecontroller.cpp" line="6104"/>
-        <location filename="../src/route/routecontroller.cpp" line="6353"/>
-        <location filename="../src/route/routecontroller.cpp" line="6353"/>
-        <location filename="../src/route/routecontroller.cpp" line="6375"/>
+        <location filename="../src/route/routecontroller.cpp" line="2964"/>
+        <location filename="../src/route/routecontroller.cpp" line="5376"/>
+        <location filename="../src/route/routecontroller.cpp" line="5377"/>
+        <location filename="../src/route/routecontroller.cpp" line="5387"/>
+        <location filename="../src/route/routecontroller.cpp" line="5455"/>
+        <location filename="../src/route/routecontroller.cpp" line="6100"/>
+        <location filename="../src/route/routecontroller.cpp" line="6106"/>
+        <location filename="../src/route/routecontroller.cpp" line="6355"/>
+        <location filename="../src/route/routecontroller.cpp" line="6355"/>
+        <location filename="../src/route/routecontroller.cpp" line="6377"/>
         <source>, </source>
         <translation>, </translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2724"/>
+        <location filename="../src/route/routecontroller.cpp" line="2726"/>
         <source>Arrival and Approach</source>
         <translation>Llegada y aproximación</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2731"/>
+        <location filename="../src/route/routecontroller.cpp" line="2733"/>
         <source>Landing Wind</source>
         <translation>Viento en el aterrizaje</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2733"/>
+        <location filename="../src/route/routecontroller.cpp" line="2735"/>
         <source>Headwind on landing runway indicated by %1 and tailwind by %2
 as well as crosswind (%3 or %4).
 The wind information is taken from the selected METAR source in
@@ -39424,67 +39477,67 @@ menú &quot;Meteorología&quot; -&gt; &quot;Fuente meteorológica del aeropuerto
 Si no está disponible, se toma del aeropuerto más cercano.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2751"/>
+        <location filename="../src/route/routecontroller.cpp" line="2753"/>
         <source>Error Messages about parking</source>
         <translation>Mensajes de error sobre el estacionamiento</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2752"/>
+        <location filename="../src/route/routecontroller.cpp" line="2754"/>
         <source>Show minor error messages for parking spots in the flight plan missing at the airport.</source>
         <translation>Mostrar mensajes de error menores cuando faltan en el aeropuerto los puestos de estacionamiento indicados en el plan de vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="2962"/>
+        <location filename="../src/route/routecontroller.cpp" line="2964"/>
         <source> and </source>
         <translation> y </translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3080"/>
+        <location filename="../src/route/routecontroller.cpp" line="3082"/>
         <source>selected navaids</source>
         <translation>radioayudas seleccionadas</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3090"/>
+        <location filename="../src/route/routecontroller.cpp" line="3092"/>
         <source> (not an airport)</source>
         <translation> (no es un aeropuerto)</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3124"/>
+        <location filename="../src/route/routecontroller.cpp" line="3126"/>
         <source>&amp;Files</source>
         <translation>&amp;Archivos</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3155"/>
+        <location filename="../src/route/routecontroller.cpp" line="3157"/>
         <source>&amp;More</source>
         <translation>&amp;Más</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3935"/>
+        <location filename="../src/route/routecontroller.cpp" line="3937"/>
         <source>&lt;p&gt;You can use this feature to allow editing of a procedure or to avoid problems with simulators or add-ons when loading an exported flight plan.&lt;/p&gt;&lt;p&gt;Note that you can undo this conversion.&lt;/p&gt;&lt;p&gt;Converting a procedure to waypoints loses information:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Several approach procedure leg types like holds and turns cannot be converted and will appear as straight lines.&lt;/li&gt;&lt;li&gt;Speed and altitude restrictions are included as remarks and are not followed in the elevation profile.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;Puede usar esta función para permitir la edición de un procedimiento o para evitar problemas con simuladores o complementos al cargar un plan de vuelo exportado.&lt;/p&gt;&lt;p&gt;Tenga en cuenta que puede deshacer esta conversión.&lt;/p&gt;&lt;p&gt;Convertir un procedimiento en puntos de ruta supone una pérdida de información:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Varios tipos de tramos de aproximación, como esperas y virajes, no se pueden convertir y aparecerán como líneas rectas.&lt;/li&gt;&lt;li&gt;Las restricciones de velocidad y altitud se incluyen como observaciones y no se siguen en el perfil de elevación.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3951"/>
+        <location filename="../src/route/routecontroller.cpp" line="3953"/>
         <source>Convert Procedure</source>
         <translation>Convertir procedimiento</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="3991"/>
+        <location filename="../src/route/routecontroller.cpp" line="3993"/>
         <source>Procedure converted.</source>
         <translation>Procedimiento convertido.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4453"/>
+        <location filename="../src/route/routecontroller.cpp" line="4455"/>
         <source>Select destination runway.</source>
         <translation>Seleccionar pista de aterrizaje.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4453"/>
+        <location filename="../src/route/routecontroller.cpp" line="4455"/>
         <source>Select destination airport and runway.</source>
         <translation>Seleccionar aeropuerto y pista de destino.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4454"/>
+        <location filename="../src/route/routecontroller.cpp" line="4456"/>
         <source>
 Select the airport to clear approach procedures or runway assignments.
 Selecting a runway from the list will insert additional waypoints for approach guidance in the flight plan.</source>
@@ -39493,22 +39546,22 @@ Seleccione el aeropuerto para borrar los procedimientos de aproximación o las a
 Si selecciona una pista de la lista, se insertarán en el plan de vuelo puntos de ruta adicionales para guiar la aproximación.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4490"/>
+        <location filename="../src/route/routecontroller.cpp" line="4492"/>
         <source>Destination changed</source>
         <translation>Destino modificado</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4545"/>
+        <location filename="../src/route/routecontroller.cpp" line="4547"/>
         <source>Select departure runway.</source>
         <translation>Seleccionar pista de despegue.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4545"/>
+        <location filename="../src/route/routecontroller.cpp" line="4547"/>
         <source>Select departure airport and runway.</source>
         <translation>Seleccionar aeropuerto y pista de salida.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4546"/>
+        <location filename="../src/route/routecontroller.cpp" line="4548"/>
         <source>
 Select the airport to clear departure procedures or runway assignments.
 Selecting a runway from the list will insert additional waypoints for departure guidance in the flight plan.</source>
@@ -39517,79 +39570,79 @@ Seleccione el aeropuerto para borrar los procedimientos de salida o las asignaci
 Si selecciona una pista de la lista, se insertarán en el plan de vuelo puntos de ruta adicionales para guiar la salida.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4586"/>
+        <location filename="../src/route/routecontroller.cpp" line="4588"/>
         <source>Departure changed</source>
         <translation>Salida modificada</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="4877"/>
+        <location filename="../src/route/routecontroller.cpp" line="4879"/>
         <source>Direct to</source>
         <translation>Directo a</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5003"/>
+        <location filename="../src/route/routecontroller.cpp" line="5005"/>
         <source>Changed flight plan for direct to.</source>
         <translation>Plan de vuelo modificado para ir directo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5041"/>
+        <location filename="../src/route/routecontroller.cpp" line="5043"/>
         <source>PPOS</source>
         <translation>PPOS</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5459"/>
+        <location filename="../src/route/routecontroller.cpp" line="5461"/>
         <source>Press &quot;Ctrl+E&quot; or double click to edit remarks.</source>
         <translation>Pulse &quot;Ctrl+E&quot; o haga doble clic para editar las observaciones.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="5983"/>
+        <location filename="../src/route/routecontroller.cpp" line="5985"/>
         <source>Parking or start position &quot;%1&quot; not found at departure airport.</source>
         <translation>No se ha encontrado el puesto de estacionamiento o la posición de inicio &quot;%1&quot; en el aeropuerto de salida.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6099"/>
+        <location filename="../src/route/routecontroller.cpp" line="6101"/>
         <source>Save and reload flight plan or select new procedures to fix this.</source>
         <translation>Guarde y recargue el plan de vuelo o seleccione nuevos procedimientos para solucionarlo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6104"/>
+        <location filename="../src/route/routecontroller.cpp" line="6106"/>
         <source>alternates</source>
         <translation>alternativos</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6104"/>
+        <location filename="../src/route/routecontroller.cpp" line="6106"/>
         <source>alternate</source>
         <translation>alternativo</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6324"/>
+        <location filename="../src/route/routecontroller.cpp" line="6326"/>
         <source>Remarks changed</source>
         <translation>Comentarios cambiados</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6355"/>
+        <location filename="../src/route/routecontroller.cpp" line="6357"/>
         <source>Aircraft Performance: </source>
         <translation>Rendimiento de aeronave: </translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6366"/>
-        <location filename="../src/route/routecontroller.cpp" line="6369"/>
+        <location filename="../src/route/routecontroller.cpp" line="6368"/>
+        <location filename="../src/route/routecontroller.cpp" line="6371"/>
         <source>%1%2</source>
         <translation>%1%2</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6366"/>
-        <location filename="../src/route/routecontroller.cpp" line="6369"/>
+        <location filename="../src/route/routecontroller.cpp" line="6368"/>
+        <location filename="../src/route/routecontroller.cpp" line="6371"/>
         <source> cycle %1</source>
         <translation> ciclo %1</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6375"/>
+        <location filename="../src/route/routecontroller.cpp" line="6377"/>
         <source>Scenery data: </source>
         <translation>Datos de escenario: </translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6403"/>
+        <location filename="../src/route/routecontroller.cpp" line="6405"/>
         <source>No flight plan.
 
 Remarks for the flight plan.</source>
@@ -39598,12 +39651,12 @@ Remarks for the flight plan.</source>
 Comentarios para el plan de vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="6408"/>
+        <location filename="../src/route/routecontroller.cpp" line="6410"/>
         <source>Remarks for the flight plan.</source>
         <translation>Comentarios para el plan de vuelo.</translation>
     </message>
     <message>
-        <location filename="../src/route/routecontroller.cpp" line="1625"/>
+        <location filename="../src/route/routecontroller.cpp" line="1627"/>
         <source>Insert</source>
         <translation>Insertar</translation>
     </message>

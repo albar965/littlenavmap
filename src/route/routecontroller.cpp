@@ -462,11 +462,13 @@ RouteController::RouteController(MainWindow *parentWindow, QTableView *tableView
   connect(this, &RouteController::routeChanged, this, &RouteController::updateFooterErrorLabel);
   connect(this, &RouteController::routeAltitudeChanged, this, &RouteController::updateFooterErrorLabel);
 
-  // UI editor cannot deal with line breaks - set text here
-  ui->textBrowserViewRoute->setPlaceholderText(
-    tr("No flight plan.\n\n"
-       "Right-click the center of an airport symbol on the map and select it as departure/destination from the context menu, "
-       "or use the airport search (press \"F4\") to select departure/destination from the context menu of the search result table."));
+  // Placeholder cannot deal with line breaks - set text here instead of set placeholder
+  atools::gui::updateTextEditPlaceholder(ui->textBrowserViewRoute,
+                                         tr("No flight plan.\n\n"
+                                            "Right-click the center of an airport symbol on the map and select it as "
+                                            "departure/destination from the context menu, "
+                                            "or use the airport search (press \"F4\") to select departure/destination "
+                                            "from the context menu of the search result table."));
   updatePlaceholderWidget();
 }
 

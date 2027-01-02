@@ -238,6 +238,13 @@ ProcedureSearch::ProcedureSearch(MainWindow *main, QTreeWidget *treeWidgetParam,
 
   lineInputEventFilter = new SearchWidgetKeyEventFilter(this);
   ui->lineEditProcedureSearchIdentFilter->installEventFilter(lineInputEventFilter);
+
+  // Placeholder cannot deal with line breaks - set text here instead of set placeholder
+  atools::gui::updateTextEditPlaceholder(ui->textBrowserApproachSearch,
+                                         tr("No airport selected.\n\n"
+                                            "Use the right-click context menu in the map or "
+                                            "in the the airport search result table (\"F4\") "
+                                            "and select \"Show Procedures\" for an airport."));
 }
 
 ProcedureSearch::~ProcedureSearch()
@@ -254,6 +261,14 @@ ProcedureSearch::~ProcedureSearch()
   ATOOLS_DELETE_LOG(currentAirportNav);
   ATOOLS_DELETE_LOG(currentAirportSim);
   ATOOLS_DELETE_LOG(savedAirportSim);
+}
+
+void ProcedureSearch::updatePlaceholderWidget()
+{
+  Ui::MainWindow *ui = NavApp::getMainUi();
+  bool showPlaceholder = !currentAirportSim->isValid();
+  ui->treeWidgetApproachSearch->setVisible(!showPlaceholder);
+  ui->textBrowserApproachSearch->setVisible(showPlaceholder);
 }
 
 QString ProcedureSearch::tooltipFunction(const QString&)
@@ -339,6 +354,7 @@ void ProcedureSearch::optionsChanged(const optc::OptionChangeFlags& changeFlags)
     fillProcedureTreeWidget();
 
     treeWidgetStateRestore(state);
+    updatePlaceholderWidget();
   }
   linkTooltipHandler->setShowTooltips(OptionData::instance().getFlags().testFlag(opts::ENABLE_TOOLTIPS_LINK));
 }
@@ -372,6 +388,7 @@ void ProcedureSearch::postDatabaseLoad()
   resetSearch();
   updateFilterBoxes();
   updateHeaderLabel();
+  updatePlaceholderWidget();
   updateProcedureWind();
   clearSelection();
 
@@ -475,6 +492,7 @@ void ProcedureSearch::showProceduresInternal(const map::MapAirport& airportSim, 
 
   updateHeaderLabel();
   updateWidgets();
+  updatePlaceholderWidget();
 }
 
 void ProcedureSearch::treeWidgetStateFromRoute()
@@ -577,16 +595,6 @@ void ProcedureSearch::updateHeaderLabel()
     }
     else
       html.br().text(tr("Airport has no procedure.")).nbsp();
-  }
-  else
-  {
-    html.warning(tr("No Airport selected.")).br().nbsp();
-    ui->labelProcedureSearch->setText(html.getHtml());
-
-    tooltip = tr("<p style='white-space:pre'>Use the right-click context menu in the map or<br/>"
-                 "the airport search result table (<code>F4</code>)<br/>"
-                 "and select \"Show Procedures\" for an airport.</p>");
-    statusTip = tr("Select \"Show Procedures\" for an airport to fill this list");
   }
 
   if(!runwayMismatches.isEmpty())
@@ -1140,6 +1148,7 @@ void ProcedureSearch::restoreState()
 
   updateHeaderLabel();
   updateWidgets();
+  updatePlaceholderWidget();
 }
 
 void ProcedureSearch::updateTreeHeader()
@@ -1251,6 +1260,7 @@ void ProcedureSearch::itemSelectionChangedInternal(bool noFollow)
 
   updateHeaderLabel();
   updateWidgets();
+  updatePlaceholderWidget();
 }
 
 void ProcedureSearch::updateProcedureItemCourseDist(QTreeWidgetItem *procedureItem, int transitionId)
