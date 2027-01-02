@@ -1,0 +1,12 @@
+atools_nl.ts | FlightplanIO | %1 | Invalid position in LNMPLN file "%1".
+littlenavmap_de.ts | OnlineClientSearch | %alt% | Altitude %alt%
+littlenavmap_fr.ts | AirportSearch | %distshort% | Longest Runway Width %distshort%
+littlenavmap_fr.ts | LogdataDialog | %poids% %weight% | %weight%
+littlenavmap_fr.ts | LogdataDialog | %poids% %weight% | Weight (%weight%)
+littlenavmap_fr.ts | RangeMarkerDialog | %dist% | Space separated list of range ring radii. A range ring will be added for each ra
+littlenavmap_nl.ts | AirportSearch | %distshort% | Longest Runway Width %distshort%
+littlenavmap_nl.ts | DatabaseManager | %5 %6 | <p><big>Last Update: %1. Database Version: %2. Program Version: %3.%4</big></p>
+littlenavmap_nl.ts | MainWindow | %1 | &Add Userpoint ...
+littlenavmap_nl.ts | MainWindow | %1 | Edit one or more userpoints
+littlenavmap_nl.ts | MapHtmlInfoBuilder | %1 | (%1 %2)
+littlenavmap_nl.ts | MapPainter | %2 | %1min
