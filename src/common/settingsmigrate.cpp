@@ -86,11 +86,13 @@ void checkAndMigrateSettings()
       QString trackFile = atools::settings::Settings::getConfigFilename(lnm::AIRCRAFT_TRACK_SUFFIX);
       QString mapStyleFile = atools::settings::Settings::getConfigFilename(lnm::MAPSTYLE_INI_SUFFIX);
       QString darkStyleFile = atools::settings::Settings::getConfigFilename(lnm::DARKSTYLE_INI_SUFFIX);
+      QString fusionStyleFile = atools::settings::Settings::getConfigFilename(lnm::FUSIONSTYLE_INI_SUFFIX);
 
       // Backup most important files with from/to version suffix ============================================
       backupFileAndLog(trackFile, true /* keepOriginalFile */);
-      backupFileAndLog(mapStyleFile, true /* keepOriginalFile */);
-      backupFileAndLog(darkStyleFile, true /* keepOriginalFile */);
+      backupFileAndLog(mapStyleFile, false /* keepOriginalFile */);
+      backupFileAndLog(darkStyleFile, false /* keepOriginalFile */);
+      backupFileAndLog(fusionStyleFile, false /* keepOriginalFile */);
       backupFileAndLog(Settings::getFilename(), true /* keepOriginalFile */);
 
       QSettings mapStyleSettings(mapStyleFile, QSettings::IniFormat);

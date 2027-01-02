@@ -74,8 +74,6 @@ public:
   void applyStyleSheet(QWidget *parentWidget) const;
   void applyMenuStyleSheet(QMenu *menu, QString menuStylesheet = QString()) const;
 
-  static void logPalette(const QPalette& palette);
-
 signals:
   /* Sent on change */
   void preStyleChange();

@@ -209,40 +209,6 @@ StyleHandler::~StyleHandler()
   ATOOLS_DELETE_LOG(currentStyle);
 }
 
-void StyleHandler::logPalette(const QPalette& palette)
-{
-  qDebug() << "Palette =========================================";
-  qDebug() << "Active ====================";
-  qDebug() << Q_FUNC_INFO << "Window" << palette.color(QPalette::Active, QPalette::Window).name(QColor::HexRgb)
-           << "WindowText" << palette.color(QPalette::Active, QPalette::WindowText).name(QColor::HexRgb)
-           << "Base" << palette.color(QPalette::Active, QPalette::Base).name(QColor::HexRgb)
-           << "AlternateBase" << palette.color(QPalette::Active, QPalette::AlternateBase).name(QColor::HexRgb);
-
-  qDebug() << Q_FUNC_INFO << "ToolTipBase" << palette.color(QPalette::Active, QPalette::ToolTipBase).name(QColor::HexRgb)
-           << "ToolTipText" << palette.color(QPalette::Active, QPalette::ToolTipText).name(QColor::HexRgb)
-           << "PlaceholderText" << palette.color(QPalette::Active, QPalette::PlaceholderText).name(QColor::HexRgb);
-
-  qDebug() << Q_FUNC_INFO << "Text" << palette.color(QPalette::Active, QPalette::Text).name(QColor::HexRgb)
-           << "Button" << palette.color(QPalette::Active, QPalette::Button).name(QColor::HexRgb)
-           << "ButtonText" << palette.color(QPalette::Active, QPalette::ButtonText).name(QColor::HexRgb)
-           << "BrightText" << palette.color(QPalette::Active, QPalette::BrightText).name(QColor::HexRgb);
-
-  qDebug() << "Inactive ====================";
-  qDebug() << Q_FUNC_INFO << "Window" << palette.color(QPalette::Inactive, QPalette::Window).name(QColor::HexRgb)
-           << "WindowText" << palette.color(QPalette::Inactive, QPalette::WindowText).name(QColor::HexRgb)
-           << "Base" << palette.color(QPalette::Inactive, QPalette::Base).name(QColor::HexRgb)
-           << "AlternateBase" << palette.color(QPalette::Inactive, QPalette::AlternateBase).name(QColor::HexRgb);
-
-  qDebug() << Q_FUNC_INFO << "ToolTipBase" << palette.color(QPalette::Inactive, QPalette::ToolTipBase).name(QColor::HexRgb)
-           << "ToolTipText" << palette.color(QPalette::Inactive, QPalette::ToolTipText).name(QColor::HexRgb)
-           << "PlaceholderText" << palette.color(QPalette::Inactive, QPalette::PlaceholderText).name(QColor::HexRgb);
-
-  qDebug() << Q_FUNC_INFO << "Text" << palette.color(QPalette::Inactive, QPalette::Text).name(QColor::HexRgb)
-           << "Button" << palette.color(QPalette::Inactive, QPalette::Button).name(QColor::HexRgb)
-           << "ButtonText" << palette.color(QPalette::Inactive, QPalette::ButtonText).name(QColor::HexRgb)
-           << "BrightText" << palette.color(QPalette::Inactive, QPalette::BrightText).name(QColor::HexRgb);
-}
-
 void StyleHandler::applyCurrentStyleInitial()
 {
   applyCurrentStyle(true /* initial */);
@@ -517,7 +483,7 @@ void StyleHandler::applyCurrentStyle(bool initial)
     QApplication::setPalette(palette);
     QToolTip::setPalette(palette);
     mainWindow->setPalette(palette);
-    logPalette(palette);
+    atools::gui::PaletteSettings::logPalette(palette);
   }
   else
     qWarning() << Q_FUNC_INFO << "Style is null" << styleDescription.getStyleName();
